@@ -1,0 +1,59 @@
+RAM-GATE FreePhysicalMemory=4441064KB min=524288KB waited=0s at 2026-12-06T06:08:32.493Z
+judgebox run, commit 39e523c9775d9715b3245610db1e00e81093967f tree 13f3c059950229ca05b504f880165d762e94f632 (card ff6a862a, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 11485384 kB
+== control (unmutated): loom-contract connection::  ran=36 failed=0
+== k12 create-stores-the-secret-untrimmed  file=crates/loom-contract/src/connection/new.rs  filter=connection::
+-          secret: Secret::from(js_trim(input.secret)),
++          secret: Secret::from(input.secret),
+k12 KILLED ran=36 failed=1
+test connection::new::tests::a_valid_create_is_stored_trimmed ... FAILED
+test result: FAILED. 35 passed; 1 failed; 0 ignored; 0 measured; 152 filtered out; finished in 0.00s
+thread 'connection::new::tests::a_valid_create_is_stored_trimmed' (363757) panicked at crates/loom-contract/src/connection/new/tests.rs:12:5:
+  left: NewFields { name: "gh", host: "api.github.com", secret: <redacted>, allow_plain_http: false, api_key_header: None }
+ right: NewFields { name: "gh", host: "api.github.com", secret: <redacted>, allow_plain_http: false, api_key_header: None }
+== control (unmutated): loom-gateway connection_routes::tests  ran=17 failed=0
+== k43 create-checks-the-scope-project-after-the-field-validation  file=crates/loom-gateway/src/connection_routes.rs  filter=connection_routes::tests
+-      let project_id = match scope_of(&state, &input).await {
+        Ok(id) => id,
+        Err(reply) => return *reply,
+    };
+    let reserved = reserved_ports(&state).await;
+    let new = NewInput {
+        name,
+        host,
+        auth_scheme: &scheme,
+        secret,
+        allow_plain_http: input.get("allowPlainHttp"),
+        api_key_header: input.get("apiKeyHeader"),
+    };
+    let fields = match validate_new(&new, &reserved) {
+        Ok(fields) => fields,
+        Err(message) => return invalid(message),
+    };
+
++      let reserved = reserved_ports(&state).await;
+    let new = NewInput {
+        name,
+        host,
+        auth_scheme: &scheme,
+        secret,
+        allow_plain_http: input.get("allowPlainHttp"),
+        api_key_header: input.get("apiKeyHeader"),
+    };
+    let fields = match validate_new(&new, &reserved) {
+        Ok(fields) => fields,
+        Err(message) => return invalid(message),
+    };
+    let project_id = match scope_of(&state, &input).await {
+        Ok(id) => id,
+        Err(reply) => return *reply,
+    };
+
+k43 KILLED ran=17 failed=1
+test connection_routes::tests::a_create_is_refused_in_the_reference_order_with_the_reference_text ... FAILED
+test result: FAILED. 16 passed; 1 failed; 0 ignored; 0 measured; 489 filtered out; finished in 0.13s
+thread 'connection_routes::tests::a_create_is_refused_in_the_reference_order_with_the_reference_text' (367946) panicked at crates/loom-gateway/src/connection_routes/tests.rs:193:9:
+  left: (400, "name must be a non-empty string of at most 200 characters")
+ right: (400, "projectId, when given, must be an existing project's id")
+EXIT-mutants=0
+EXIT=0

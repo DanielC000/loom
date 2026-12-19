@@ -1,0 +1,78 @@
+RAM-GATE FreePhysicalMemory=13701564KB min=2621440KB waited=3s at 2026-12-10T06:55:23.076Z
+chunk 32/40: 31 of 1272 scenarios
+board-columns-put-refuses-a-board-without-a-terminal-lane
+db-platform-home-marker-naming-an-ordinary-project-is-replaced-by-the-platform-homes-own-id
+db-mainline-ledger-worker-branch-column-is-added-once-to-a-table-that-has-the-worker-tip-and-a-landing-then-fills-it-branch-keyed
+db-project-update-merges-config-instead-of-replacing-it
+db-a-wake-that-fires-while-its-session-is-busy-is-stored-and-delivered-at-the-turn-end
+db-a-a-gate-completion-notice-handed-over-at-once-cancels-the-fallback-wake-set-while-the-gate-ran
+merge-quarantine-clear-sweeps-a-temp-file-that-only-repeats-the-cleared-tokens-and-keeps-one-with-no-repository-and-one-of-a-folder-that-shares-the-key
+manager-checkout-refuses-everything-after-main-moves-outside-loom-and-files-one-alert-per-episode
+merge-quarantine-clear-by-path-of-the-last-of-3-missing-folders-sharing-torn-json-and-safety-tmp-latch-files-keeps-them-and-all-return-on-a-restart
+merge-confirm-after-a-restart-of-an-already-merged-worker-whose-worktree-directory-is-back-mints-a-fresh-op-that-reports-merged-without-the-gate
+boot-sweep-keeps-a-worker-landed-on-main-while-the-watermark-row-is-unreadable-and-finalizes-it-once-the-row-is-repaired
+merge-quarantine-boot-keeps-an-unreadable-latch-under-a-subfolder-hash-with-its-own-project-and-not-the-others
+merge-quarantine-boot-keeps-a-repository-held-after-clearing-the-unrelated-missing-entry-that-occupies-its-key-and-has-a-corrupt-safety-copy
+worker-merge-review-alone-does-not-drop-the-report-copy-a-busy-manager-holds
+mcp-notify-lead-relays-an-assistants-message-to-its-live-manager-framed-or-boards-a-card-when-none-is-live-and-caps-a-flood
+mcp-authenticated-request-redacts-the-secret-in-every-echoed-encoding
+mcp-lead-list-all-tasks-spills-an-oversized-page-as-ndjson-and-counts-only-answers-exact-totals
+batch-merge-lands-oldest-work-first-skips-a-main-forward-merge-drops-a-content-merge-and-forfeits-when-main-moves
+worker-park-wake-is-deferred-while-the-parked-workers-merge-is-in-flight-and-nothing-is-dropped
+pty-kickoff-memory-drop-line-names-each-dropped-note-with-its-title-and-warns-about-a-cited-one
+pty-answering-a-request-tells-the-manager-which-deferred-cards-wait-on-exactly-that-request
+worker-run-gate-pins-the-test-concurrency-env
+ws-companion-survives-malformed-frames
+rest-remote-head-is-admitted-for-two-reads-only
+rest-agent-rename-checks-names-and-keeps-built-in-agents-pinned
+rest-setup-sessions-refuse-a-fork-or-resume-beside-another-live-setup-session-and-allow-both-when-none-is-live
+contract-worker-kickoff-full-text
+e2e-settings-platform-bounds-and-merge
+merge-quarantine-leaked-index-lock-removed-and-retried
+platform-lead-manages-projects-agents-and-cards
+queue-human-entries-edit-reorder-delete
+
+(node:9016) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  board-columns-put-refuses-a-board-without-a-terminal-lane  PUT columns with no terminal (done) lane is a 400 naming the one-terminal rule and leaves the stored board and its cards alone, while the same layout with the terminal role kept is accepted  (6 checks, 1571ms)
+PASS  db-platform-home-marker-naming-an-ordinary-project-is-replaced-by-the-platform-homes-own-id  on a dev install a platform marker pointing at an ordinary project is put back on the Loom Platform home at the next boot, with no third home, no agent added to either home and the setup marker unchanged  (3 checks, 2737ms)
+PASS  db-mainline-ledger-worker-branch-column-is-added-once-to-a-table-that-has-the-worker-tip-and-a-landing-then-fills-it-branch-keyed  a ledger table that has the worker tip column but not the worker branch column opens in place: the branch column is added once, every old row keeps its commit ids and worker tip with a null branch, a further boot changes nothing, and a real landing afterwards writes its worker's branch beside its tip while the old rows stay as they were  (6 checks, 32327ms)
+PASS  db-project-update-merges-config-instead-of-replacing-it  a manager's project_update patch is a deep merge onto the stored config: an unrelated patch keeps sessionEnv, the human-only gate command and its timeout, the sibling orchestration keys and the memory budget while its own key lands; a columns-only patch keeps the rest; an agent-submitted gateCommand is refused and leaves the stored one alone  (8 checks, 7571ms)
+PASS  db-a-wake-that-fires-while-its-session-is-busy-is-stored-and-delivered-at-the-turn-end  a wake that falls due while its session is mid-turn is stored as an undelivered queued message carrying the wake's text, is not delivered during that turn and is delivered once, with its stored message marked delivered, after the turn ends  (7 checks, 81878ms)
+PASS  db-a-a-gate-completion-notice-handed-over-at-once-cancels-the-fallback-wake-set-while-the-gate-ran  a worker's gate that settles while the worker is idle hands the completion notice over at once and cancels the wake the worker set after the gate started, while the wake set before it started stays pending  (7 checks, 38266ms)
+PASS  merge-quarantine-clear-sweeps-a-temp-file-that-only-repeats-the-cleared-tokens-and-keeps-one-with-no-repository-and-one-of-a-folder-that-shares-the-key  a clear by path of a repository R lifts its latch and sweeps a temp file beside it whose tokens R's latch already held, and keeps a temp file whose record names no repository and a temp file of a registered folder D that shares R's key, which stays held as an entry of its own  (4 checks, 2302ms)
+PASS  manager-checkout-refuses-everything-after-main-moves-outside-loom-and-files-one-alert-per-episode  after a commit is made on main outside Loom, project_checkout_branch refuses both the same branch and another trusted one, leaves canonical on main, files a single HIGH mainline_moved_outside_loom alert across repeated refusals, and accepts the retry once the owner's reset has adopted main's new tip  (13 checks, 31666ms)
+PASS  merge-quarantine-clear-by-path-of-the-last-of-3-missing-folders-sharing-torn-json-and-safety-tmp-latch-files-keeps-them-and-all-return-on-a-restart  a clear by path of the last of 3 missing folders sharing torn json-and-safety-tmp latch file(s) keeps every file, lists only that folder as lifted and all return after a restart  (8 checks, 4868ms)
+PASS  merge-confirm-after-a-restart-of-an-already-merged-worker-whose-worktree-directory-is-back-mints-a-fresh-op-that-reports-merged-without-the-gate  a re-confirm after the daemon restarted, with an empty worktree directory planted after the boot, is a fresh op that reports merged true, runs no gate and adds no commit  (4 checks, 40813ms)
+PASS  boot-sweep-keeps-a-worker-landed-on-main-while-the-watermark-row-is-unreadable-and-finalizes-it-once-the-row-is-repaired  after a restart over a corrupt watermark row, a worker whose trailer commit is on main keeps its worktree and card and the sweep files a withheld event; after a second restart over a repaired row it is finalized  (6 checks, 105679ms)
+PASS  merge-quarantine-boot-keeps-an-unreadable-latch-under-a-subfolder-hash-with-its-own-project-and-not-the-others  a latch file that is not valid JSON, filed under the hash of one subfolder-bound project's own folder, quarantines that project's repository with a corrupt-latch reason and leaves an unrelated registered repository free, and the same holds for a leftover temp file of that hash  (4 checks, 3467ms)
+PASS  merge-quarantine-boot-keeps-a-repository-held-after-clearing-the-unrelated-missing-entry-that-occupies-its-key-and-has-a-corrupt-safety-copy  a registered repository sub whose key is held by the latch of a different missing repository X, and whose own corrupt safety copy sits beside it, is held at boot, is still held after X is cleared by its path, and is still held after a restart  (3 checks, 3489ms)
+PASS  worker-merge-review-alone-does-not-drop-the-report-copy-a-busy-manager-holds  a worker's done report held behind a sleeping manager stays queued, and stays unhandled in its stored message, through the manager's worker_merge review and reaches the manager when it wakes  (7 checks, 69699ms)
+PASS  mcp-notify-lead-relays-an-assistants-message-to-its-live-manager-framed-or-boards-a-card-when-none-is-live-and-caps-a-flood  notify_lead is on an assistant session's tools and not on a manager's, delivers an assistant's text live to its own project's live manager framed with the sender's name and session id and files an assistant_relay_message event naming that manager without boarding a card, boards a card on the assistant's own project with the event naming no target once the manager has been stopped or when the project has none, and refuses calls past a twenty a minute window with a rate limit error  (15 checks, 21533ms)
+PASS  mcp-authenticated-request-redacts-the-secret-in-every-echoed-encoding  authenticated_request redacts the injected secret from the body, a header and a redirect location whatever encoding the upstream echoes it in (percent, html, json, base64 and an embedded basic header), for an api-key, a custom-header and a bearer connection, while unrelated text, a different case and near misses are left alone  (75 checks, 53357ms)
+PASS  mcp-lead-list-all-tasks-spills-an-oversized-page-as-ndjson-and-counts-only-answers-exact-totals  the Lead's list_all_tasks over a 106-card backlog with long titles answers a file pointer carrying the whole pagination envelope, the file holding one task per line under the Lead's own scratch directory, while a small board stays a bare array and countsOnly answers exact column and priority totals on both list_all_tasks and the in-project tasks_list  (19 checks, 12105ms)
+        > callSettled b1-merge.mjs:149<-runner.mjs:281 merge_batch: answered 5209ms
+        > callSettled b1-merge.mjs:157<-runner.mjs:281 merge_batch: answered 4917ms
+        > callSettled b1-merge.mjs:169<-runner.mjs:281 merge_batch: answered 7554ms
+warning: in the working copy of 'moved.txt', LF will be replaced by CRLF the next time Git touches it
+        > callSettled b1-merge.mjs:178<-runner.mjs:281 merge_batch: went pending (op 4aea62d3-cf77-4322-a29f-654bade89f08) 12360ms
+PASS  batch-merge-lands-oldest-work-first-skips-a-main-forward-merge-drops-a-content-merge-and-forfeits-when-main-moves  merge_batch lands branches oldest author date first whatever order they are named in, a branch carrying only a main-forward merge lands without it, a branch carrying a merge of other content is dropped, and a batch whose main moved during the gate is forfeited and lands nothing  (11 checks, 216670ms)
+PASS  worker-park-wake-is-deferred-while-the-parked-workers-merge-is-in-flight-and-nothing-is-dropped  while worker_merge_confirm of a parked worker holds its gate, the worker's due park wake is deferred: the same wake is kept, the worker stays parked, exited and not booted, and no wake is dropped  (6 checks, 136337ms)
+PASS  pty-kickoff-memory-drop-line-names-each-dropped-note-with-its-title-and-warns-about-a-cited-one  when the budget drops pinned notes the digest says so on one line that lists every dropped note as key, a dash and its title (a note without a title as the bare key, a title over the cut-off cut with an ellipsis), marks one that never reached a kickoff, and adds a warning naming the notes the kickoff cited by key that were dropped  (9 checks, 14494ms)
+PASS  pty-answering-a-request-tells-the-manager-which-deferred-cards-wait-on-exactly-that-request  when a human answers a request, the manager's answer note carries one deferred-trigger line for each card whose deferredUntilEvent is request-answered with that request's id, two lines for two such cards, none naming a card bound to another request or to the same key under another event kind, and no deferred-trigger line at all when no card is bound to the answered request  (17 checks, 13127ms)
+PASS  worker-run-gate-pins-the-test-concurrency-env  the gate command a worker's run_gate runs sees exactly three test lanes in its environment  (3 checks, 26479ms)
+PASS  ws-companion-survives-malformed-frames  a /ws/companion socket that sends a bare null, number, string or array keeps its socket, and the next chat frame is still recorded in the companion's log, as is a later one  (7 checks, 1227ms)
+PASS  rest-remote-head-is-admitted-for-two-reads-only  through the proxy listener a HEAD of the raw vault file and of a question attachment reaches its Tier-1 read (with the real Content-Length), no other HEAD does, and neither route is opened to another method  (11 checks, 2683ms)
+PASS  rest-agent-rename-checks-names-and-keeps-built-in-agents-pinned  a human agent rename trims, refuses empty, duplicate-name and duplicate-slug names with nothing written, allows an own-name re-save and a case-only change and a rename in another project, lets the seeded Companion be renamed without a second one seeding at the next boot, and refuses to rename or to take the name of the setup home's built-in Platform agent  (10 checks, 2335ms)
+PASS  rest-setup-sessions-refuse-a-fork-or-resume-beside-another-live-setup-session-and-allow-both-when-none-is-live  forking the live setup session or an exited one beside a live sibling and resuming an exited one beside a live sibling are 409s with the singleton message that change nothing, while a fork or resume with no live setup session succeeds and a non-setup fork is untouched by the rule  (21 checks, 30896ms)
+PASS  contract-worker-kickoff-full-text  the kickoff of a worker whose agent has a startupPrompt, on a project with a reference repo, a registered second repo and a pinned memory note, is pinned in full  (6 checks, 30542ms)
+PASS  e2e-settings-platform-bounds-and-merge  platform config PATCH: bounds in raw ms, whole-ms integers, sibling preservation, group clear, mutes, clamped resolve  (45 checks, 1112ms)
+PASS  merge-quarantine-leaked-index-lock-removed-and-retried  a cleanup reset that hangs, is killed and leaves its index.lock behind has that lock removed and is retried once, so the merge fails as an ordinary squash-commit failure with a clean canonical tree  (8 checks, 67367ms)
+PASS  platform-lead-manages-projects-agents-and-cards  the Platform Lead creates and edits projects, agents, cards, profiles and schedules over MCP and REST sees every change  (47 checks, 6386ms)
+PASS  queue-human-entries-edit-reorder-delete  the human's queued composer messages can be edited, reordered and deleted while the session is busy, and edits of missing things say so  (19 checks, 47884ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+31/31 scenarios green, 415 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+CHUNK 32/40 EXIT=0
+EXIT=0

@@ -1,0 +1,3 @@
+OK   m2969-notify-lead-has-no-rate-limit  exit=1  killed (rule-3 confirmed) by mcp-notify-lead-relays-an-assistants-message-to-its-live-manager-framed-or-boards-a-card-when-none-is-live-and-caps-a-flood: x (6) a flood is refused with a rate limit error -- null  107s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)

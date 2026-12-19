@@ -1,0 +1,234 @@
+[
+ {
+  "id": "m3811-a-settle-reads-only-its-own-alerted-flag-for-the-open-alert",
+  "firstPass": "killed",
+  "scenario": "db-recycle-resolved-a-reattempt-after-the-halted-alert-files-one-resolved-from-its-own-settle-and-keeps-an-unrelated-question",
+  "check": "exactly one resolved event is filed under the predecessor naming the successor -- expected [1,{\"successorId\":\"0f264897-0d0c-4606-852b-6e8158dc5621\"}] got [0,null]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "exactly one resolved event is filed under the predecessor naming the successor -- expected [1,{\"successorId\":\"3d018435-8b2f-42e6-bb99-e298d6a87c02\"}] got [0,null]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "exactly one resolved event is filed under the predecessor naming the successor -- expected [1,{\"successorId\":\"f11e3b38-cb56-46a2-8135-85d33dd58756\"}] got [0,null]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "ffa904157859d7ff8a20c5f5f446ec8592a2adec",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-01T10:52:25.904Z"
+ },
+ {
+  "id": "m3812-an-open-alert-for-any-successor-counts-as-this-ones",
+  "firstPass": "killed",
+  "scenario": "db-recycle-resolved-an-unresolved-alert-naming-an-unrelated-successor-is-not-resolved-by-a-clean-recycle",
+  "check": "no resolved event exists and the decoy alert is untouched -- expected [0,[\"6f63cdad-5b1c-4f78-a5ea-240e4f5da117-decoy-successor\"],\"6f63cdad-5b1c-4f78-a5ea-240e4f5da117\"] got [1,[\"6f63cdad-5b1c-4f78-a5ea-240e4f5da117-decoy-successor\"],\"6f63cdad-5b1c-4f78-a5ea-24",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "no resolved event exists and the decoy alert is untouched -- expected [0,[\"3ef79f72-7f7f-44fe-aadc-4bd24016029d-decoy-successor\"],\"3ef79f72-7f7f-44fe-aadc-4bd24016029d\"] got [1,[\"3ef79f72-7f7f-44fe-aadc-4bd24016029d-decoy-successor\"],\"3ef79f72-7f7f-44fe-aadc-4b",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "no resolved event exists and the decoy alert is untouched -- expected [0,[\"b2dc29c8-2b02-48aa-8277-9f502bb27be4-decoy-successor\"],\"b2dc29c8-2b02-48aa-8277-9f502bb27be4\"] got [1,[\"b2dc29c8-2b02-48aa-8277-9f502bb27be4-decoy-successor\"],\"b2dc29c8-2b02-48aa-8277-9f",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "ffa904157859d7ff8a20c5f5f446ec8592a2adec",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-01T10:52:25.904Z"
+ },
+ {
+  "id": "m3813-an-open-alert-needs-no-unresolved-kind",
+  "firstPass": "survived",
+  "scenario": null,
+  "check": null,
+  "error": null,
+  "confirmation": null,
+  "judgeSha": "ffa904157859d7ff8a20c5f5f446ec8592a2adec",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-01T10:52:25.904Z"
+ },
+ {
+  "id": "m3814-the-reattempt-leaves-the-predecessors-questions-on-it",
+  "firstPass": "killed",
+  "scenario": "db-recycle-resolved-a-reattempt-after-the-halted-alert-files-one-resolved-from-its-own-settle-and-keeps-an-unrelated-question",
+  "check": "the unrelated question stays pending and now belongs to the successor -- expected [\"pending\",\"44cb72db-930f-406f-a3bb-bdfbcf9a71ee\"] got [\"cancelled\",\"cee8fe2b-f23d-4ff2-989d-67a7a92e5e3d\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the unrelated question stays pending and now belongs to the successor -- expected [\"pending\",\"406ea879-3e76-486c-90b8-631d08500369\"] got [\"cancelled\",\"b0a33894-71b8-4f76-bcc0-e3c47655c817\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the unrelated question stays pending and now belongs to the successor -- expected [\"pending\",\"8b741f0e-84b3-4e9c-8047-5c243566a5de\"] got [\"cancelled\",\"a7819a27-cac2-47aa-8e4f-8815944a2bd9\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "ffa904157859d7ff8a20c5f5f446ec8592a2adec",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-01T10:52:25.904Z"
+ },
+ {
+  "id": "m3815-an-open-alert-is-never-found",
+  "firstPass": "killed",
+  "scenario": "db-recycle-resolved-an-unresolved-alert-naming-the-real-successor-is-resolved-by-a-clean-recycle",
+  "check": "exactly one resolved event names the successor -- expected [1,{\"successorId\":\"02f24021-946d-4b7b-a404-4b1b11a2bfa5\"}] got [0,null]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "exactly one resolved event names the successor -- expected [1,{\"successorId\":\"86512b06-0a4e-4dea-b802-a1782909a8b4\"}] got [0,null]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "exactly one resolved event names the successor -- expected [1,{\"successorId\":\"a97ca7a1-2091-4a1f-baf2-3ecf7a10c926\"}] got [0,null]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "ffa904157859d7ff8a20c5f5f446ec8592a2adec",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-01T10:52:25.904Z"
+ },
+ {
+  "id": "m3816-a-settle-files-resolved-without-an-open-alert",
+  "firstPass": "killed",
+  "scenario": "db-recycle-resolved-an-unresolved-alert-naming-an-unrelated-successor-is-not-resolved-by-a-clean-recycle",
+  "check": "no resolved event exists and the decoy alert is untouched -- expected [0,[\"2e3723fb-d202-44a3-9118-714f7ce4e9c8-decoy-successor\"],\"2e3723fb-d202-44a3-9118-714f7ce4e9c8\"] got [1,[\"2e3723fb-d202-44a3-9118-714f7ce4e9c8-decoy-successor\"],\"2e3723fb-d202-44a3-9118-71",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "no resolved event exists and the decoy alert is untouched -- expected [0,[\"012a56b0-5a14-46f2-ba8c-cc8a53d8fd44-decoy-successor\"],\"012a56b0-5a14-46f2-ba8c-cc8a53d8fd44\"] got [1,[\"012a56b0-5a14-46f2-ba8c-cc8a53d8fd44-decoy-successor\"],\"012a56b0-5a14-46f2-ba8c-cc",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "no resolved event exists and the decoy alert is untouched -- expected [0,[\"6df2db8f-f7a2-4c9a-bd0e-5655cc135650-decoy-successor\"],\"6df2db8f-f7a2-4c9a-bd0e-5655cc135650\"] got [1,[\"6df2db8f-f7a2-4c9a-bd0e-5655cc135650-decoy-successor\"],\"6df2db8f-f7a2-4c9a-bd0e-56",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "ffa904157859d7ff8a20c5f5f446ec8592a2adec",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-01T10:52:25.904Z"
+ }
+]

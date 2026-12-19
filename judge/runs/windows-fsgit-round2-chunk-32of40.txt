@@ -1,0 +1,33 @@
+chunk 32/40: 13 of 523 scenarios
+companion-session-state-scope-and-order
+db-card-policy-waivers-are-scoped-to-the-project-they-were-given-in
+manager-checkout-remote-tracking-shadow-matches-the-exact-name-only
+mcp-tasks-create-guards-titles-priority-and-columns
+merge-gate-interval-counter-resets-after-a-green-periodic-gate
+rest-profile-roles-workspace-auditor-and-auditor-are-not-mintable
+rest-proxy-listener-serves-the-shell-publicly-and-only-the-shell
+contract-responses-platform
+e2e-fleet-status-push
+mcp-platform-surface
+worker-merge-subject-is-coerced
+rest-vault-write-read
+tasks-authenticated-request
+
+(node:17924) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  companion-session-state-scope-and-order  sessions_status state live equals the default, exited and all stay inside the granted project, and an exited page is capped newest first with a true total  (15 checks, 30877ms)
+PASS  db-card-policy-waivers-are-scoped-to-the-project-they-were-given-in  a card-policy waiver clears only the project it was granted in: a card that moves to another project with a same-named policy is unmet there, moving back finds the waiver again, a waiver granted or revoked in the second project leaves the first project's row alone, a legacy waiver is carried once under the card's project at that boot and a later boot does not re-derive it for the card's new project  (14 checks, 9607ms)
+PASS  manager-checkout-remote-tracking-shadow-matches-the-exact-name-only  project_checkout_branch treats a switch to zzz as a remote-tracking shadow only when refs/remotes/origin/zzz exists, and refs/remotes/origin/hotfix/zzz is an ordinary missing-branch refusal  (5 checks, 6933ms)
+PASS  mcp-tasks-create-guards-titles-priority-and-columns  tasks_create refuses an unknown column leaving no card, defaults to the default lane and to p2, stores titles and bodies byte for byte, and tasks_list filters by minPriority  (15 checks, 5199ms)
+PASS  merge-gate-interval-counter-resets-after-a-green-periodic-gate  with interval 2 the first two landings are ungated, the third runs the real gate, and the counter then restarts so the fourth is ungated again  (1 checks, 107541ms)
+PASS  rest-profile-roles-workspace-auditor-and-auditor-are-not-mintable  a REST profile with role workspace-auditor or auditor is refused 400 while manager, worker, platform, setup and a null role are accepted, and the Setup Assistant's profile_create refuses workspace-auditor, auditor, platform and setup but allows manager and worker  (16 checks, 6345ms)
+PASS  rest-proxy-listener-serves-the-shell-publicly-and-only-the-shell  the trusted-proxy listener serves the web shell and its assets to a trusted Host with no token (and a client-router deep link, and HEAD /), never an API path, an MCP path or another method, still needs the trusted Host and Origin and refuses Funnel, serves nothing outside the web dist or a dotfile inside it, and is not rate limited for static bytes  (16 checks, 3505ms)
+PASS  contract-responses-platform  the platform lead's list, project, task, template, skill and config tools answer with their full pinned response shapes  (14 checks, 6771ms)
+PASS  e2e-fleet-status-push  /ws/fleet pushes a status frame on each pause/resume that equals GET /api/orchestration/status  (7 checks, 1640ms)
+PASS  mcp-platform-surface  a platform session mounts loom-platform with its documented tool set  (4 checks, 4937ms)
+PASS  worker-merge-subject-is-coerced  a card title that is not a conventional commit is coerced to chore: and the review says so  (3 checks, 30097ms)
+PASS  rest-vault-write-read  vault file write/read/list round trip within the project vault  (4 checks, 739ms)
+PASS  tasks-authenticated-request  authenticated_request calls a granted connection with the secret injected server-side, refuses caller auth headers, bad paths, ungranted connections and redirects, and never echoes the secret  (12 checks, 9802ms)
+
+13/13 scenarios green, 126 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+CHUNK 32/40 EXIT=0

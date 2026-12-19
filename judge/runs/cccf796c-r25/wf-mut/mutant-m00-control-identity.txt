@@ -1,0 +1,16 @@
+judge: target=unset elements=2 daemon=C:\hostedtoolcache\windows\node\22.24.0\x64\node.exe D:\a\loom\loom\packages\daemon\.judge-mutant-m00-control-identity\index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+PASS  db-the-companion-chat-history-is-chronological-isolated-per-session-records-a-reply-with-or-without-a-viewer-and-keeps-the-newest-two-hundred  two companions' histories list their owner lines and replies in the order they happened with the right author, one never shows the other's rows, a reply is stored once with the owner's chat socket attached and again after it is closed, and 205 owner lines leave the newest 200 in order  (5 checks, 16063ms)
+PASS  db-companion-lang-and-voice-commands-write-the-per-route-preference-row-keep-each-others-field-and-answer-a-usage-line-when-malformed  the owner's /lang and /voice in the in-app chat answer an acknowledgement and write one preference row that the read route lists, a later command keeps the other field, a malformed command answers its usage line and writes nothing, and an unknown /word is still sent to the companion as a turn  (14 checks, 12193ms)
+PASS  db-the-memory-duplicate-ticker-files-one-card-updates-it-in-place-keeps-a-closed-pairs-reviewed-and-resurfaces-an-edited-pair  on a daemon with a short ticker interval a near-duplicate pair of project memory notes is reported on one board card, a second pair updates that same card, a card moved to the terminal column stays closed with no new card while no note changed, and an edited note brings its pair back on a new card  (6 checks, 12022ms)
+PASS  db-the-usage-sampler-writes-first-sight-and-incremental-deltas-skips-a-silent-session-samples-the-tail-at-exit-and-rebuilds-after-the-one-shot-reset  with a sixty second sampler, three sessions' appended usage lines become one first sample each, then only the increment, a session with no usage never gets a row, a stopped session's last lines become its tail sample, and a boot with the markers deleted clears a stale sample once and re-seeds one sample per session from the transcripts  (9 checks, 188780ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+4/4 scenarios green, 34 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:7572) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=0

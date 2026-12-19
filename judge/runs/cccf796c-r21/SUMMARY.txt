@@ -1,0 +1,18 @@
+sourceTree=72532486dcea92c95d2373c2f3232003fd2ed9da
+completeness=UNCHECKED, a --tree run has no request to plan from
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+linux-m00-control-identity	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=eb88e5f0cacc21299154e602b2d594bbab2091c6	run=unset.unset
+linux-m7134-the-withheld-notice-is-claimed-with-no-live-manager	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=eb88e5f0cacc21299154e602b2d594bbab2091c6	run=unset.unset
+linux-m7135-the-first-orchestration-call-delivers-no-withheld-notice	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=eb88e5f0cacc21299154e602b2d594bbab2091c6	run=unset.unset
+linux-m7136-a-garbage-withheld-marker-reads-as-an-existing-one	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=eb88e5f0cacc21299154e602b2d594bbab2091c6	run=unset.unset
+linux-m7137-the-lock-check-reads-a-worktree-vaults-git-file	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=eb88e5f0cacc21299154e602b2d594bbab2091c6	run=unset.unset
+linux-m7138-the-alert-marker-is-written-under-the-vaults-git-file	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=eb88e5f0cacc21299154e602b2d594bbab2091c6	run=unset.unset
+linux-m7139-the-clear-check-reads-a-worktree-vaults-git-file	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=eb88e5f0cacc21299154e602b2d594bbab2091c6	run=unset.unset
+linux-m7140-the-sweep-keeps-a-stale-task-column-map	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=eb88e5f0cacc21299154e602b2d594bbab2091c6	run=unset.unset
+linux-m7141-the-terminal-card-skip-needs-the-worktree-on-disk	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=eb88e5f0cacc21299154e602b2d594bbab2091c6	run=unset.unset
+linux-m7142-the-context-renudge-ignores-the-cadence	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=eb88e5f0cacc21299154e602b2d594bbab2091c6	run=unset.unset
+linux-m7143-the-context-watcher-never-escalates	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=eb88e5f0cacc21299154e602b2d594bbab2091c6	run=unset.unset
+linux-m7144-an-escalation-leaves-the-nudge-policy-watching	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=eb88e5f0cacc21299154e602b2d594bbab2091c6	run=unset.unset
+linux-m7145-the-emergency-interrupt-fires-again-in-a-later-turn	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=eb88e5f0cacc21299154e602b2d594bbab2091c6	run=unset.unset

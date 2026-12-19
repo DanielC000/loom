@@ -1,0 +1,24 @@
+RAM-GATE FreePhysicalMemory=5521376KB min=524288KB waited=0s at 2026-12-11T08:38:23.396Z
+judgebox run, commit 98c2540e43039931d90c13a92f95631b755ff6ac tree d75c79cf98ce12c912c5c476f534a5f3c1abc405 (card 3666fd82, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 7000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/3666fd82/mutants.json m7010 m7011
+MEM MemAvailable: 11553860 kB
+== control (unmutated): loom boot_order the_state_the_daemon_serves_refuses_a_session_with_a_row_and_no_process  ran=1 failed=0
+== m7010 app-state-serves-always-reachable  file=crates/loom/src/wiring.rs  filter=the_state_the_daemon_serves_refuses_a_session_with_a_row_and_no_process
+-          liveness,
+        secret,
++          liveness: Arc::new(loom_mcp::AlwaysReachable),
+        secret,
+m7010 BAD-SPEC old occurs 0 times
+== control (unmutated): loom-mcp lib session_spawn_answers_the_reference_session_key_set_not_the_full_row  ran=1 failed=0
+== m7011 session-spawn-drops-the-harness-key  file=crates/loom-mcp/src/setup_tools/session_spawn.rs  filter=session_spawn_answers_the_reference_session_key_set_not_the_full_row
+-  "role" | "harness" => !value.is_null(),
++  "role" => !value.is_null(),
+            "harness" => false,
+m7011 KILLED ran=1 failed=1
+test setup_tools::tests::session_spawn_answers_the_reference_session_key_set_not_the_full_row ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 183 filtered out; finished in 0.03s
+thread 'setup_tools::tests::session_spawn_answers_the_reference_session_key_set_not_the_full_row' (3838663) panicked at crates/loom-mcp/src/setup_tools/tests.rs:708:5:
+  left: ["agentId", "browserTesting", "busy", "capabilities", "connections", "createdAt", "cwd", "documentConversion", "engineSessionId", "id", "lastActivity", "lastError", "noCommit", "processState", "projectId", "restrictedTools", "resumability", "role", "scheduledSpawn", "skills", "title", "vault
+ right: ["agentId", "browserTesting", "busy", "capabilities", "connections", "createdAt", "cwd", "documentConversion", "engineSessionId", "harness", "id", "lastActivity", "lastError", "noCommit", "processState", "projectId", "restrictedTools", "resumability", "role", "scheduledSpawn", "skills", "tit
+EXIT-mutants=0
+EXIT=0

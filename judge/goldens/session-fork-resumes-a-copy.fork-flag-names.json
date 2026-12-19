@@ -1,0 +1,10 @@
+[
+  "--resume",
+  "--fork-session",
+  "--session-id",
+  "--settings",
+  "--permission-mode",
+  "--append-system-prompt",
+  "--strict-mcp-config",
+  "--mcp-config"
+]

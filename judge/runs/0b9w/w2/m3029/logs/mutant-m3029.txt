@@ -1,0 +1,16 @@
+judge: target=unset elements=2 daemon=C:\hostedtoolcache\windows\node\22.23.5\x64\node.exe D:\a\loom\loom\packages\daemon\.judge-mutant-m3029-retained-nothing-protects-a-live-workers-worktree\index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+FAIL  rest-retained-worktrees-leave-out-a-live-worker-and-name-a-redirected-worktree-as-a-verification-refusal  after a restart the retained list names a stopped worker's committed worktree and a staged-only one, with no refusal marker, and leaves out a worker that is live again though its worktree holds an unmerged commit; once the staged worker's private commondir is redirected to a decoy clone holding a same-named branch with the matching staged content, the next read still lists it, now with verificationRefused true, a dirty-tree reason and a detail naming the refused probe, and the other entry carries no marker  (8 checks, 35625ms)
+        x (b) only the two stopped workers are listed: the live worker's worktree is left out -- expected [2,["45046426-6bbf-47fd-bf50-7a47c67cfcb3","d46a6b59-4ffc-4339-8d11-5ad90281fad8"]] got [3,["45046426-6bbf-47fd-bf50-7a47c67cfcb3","6748a625-036b-4b4e-b155-32c16635fb36","d46a6b59-4ffc-4339-8d11-5ad90281fad8"]]
+        x (d) the redirected worktree is still listed, with the other entry and no more -- expected [2,["45046426-6bbf-47fd-bf50-7a47c67cfcb3","d46a6b59-4ffc-4339-8d11-5ad90281fad8"]] got [3,["45046426-6bbf-47fd-bf50-7a47c67cfcb3","6748a625-036b-4b4e-b155-32c16635fb36","d46a6b59-4ffc-4339-8d11-5ad90281fad8"]]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 8 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:8052) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] rest-retained-worktrees-leave-out-a-live-worker-and-name-a-redirected-worktree-as-a-verification-refusal: kept D:\a\loom\loom\out-kept-failures\rest-retained-worktrees-leave-out-a-live-worker-and-name-a-redirected-worktree-a-1797202851093.log
+
+EXIT=1

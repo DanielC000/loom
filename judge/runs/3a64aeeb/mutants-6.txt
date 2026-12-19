@@ -1,0 +1,26 @@
+RAM-GATE FreePhysicalMemory=1674292KB min=524288KB waited=0s at 2026-12-08T23:03:14.117Z
+judgebox run, commit 68d3ca3d2781e80b4b48b54385c54841c2744df1 tree f9ad39955fb7ea51b0208fddc5ad2a146bac08f7 (card 3a64aeeb, leg mutants-fix, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3400 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/3a64aeeb/mutants-fix.json m6629 m6630
+MEM MemAvailable: 11885352 kB
+== control (unmutated): loom lib a_subprocess_mount_with_no_command_string_is_refused  ran=1 failed=0
+== m6629 a-mount-with-no-command-is-emitted-unwrapped  file=crates/loom/src/spawn/mcp_servers.rs  filter=a_subprocess_mount_with_no_command_string_is_refused
+-  let real_command = mount.get("command").and_then(Value::as_str).map(str::to_owned).ok_or_else(|| malformed(key))?;
++  let Some(real_command) = mount.get("command").and_then(Value::as_str).map(str::to_owned) else { return Ok(()) };
+m6629 KILLED ran=1 failed=1
+test spawn::mcp_servers::tests::a_subprocess_mount_with_no_command_string_is_refused_never_emitted_unwrapped ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 281 filtered out; finished in 0.00s
+thread 'spawn::mcp_servers::tests::a_subprocess_mount_with_no_command_string_is_refused_never_emitted_unwrapped' (1308554) panicked at crates/loom/src/spawn/mcp_servers/tests.rs:245:13:
+  left: Ok(Object {"loom-tasks": Object {"type": String("http"), "url": String("http://127.0.0.1:4317/mcp/s1")}, "gh": Object {"type": String("stdio"), "env": Object {"LOOM_MCP_TOKEN": String("")}}})
+ right: Err(MalformedStdioMount { key: "gh" })
+== control (unmutated): loom lib a_pass_through_name_that_is_reserved_is_dropped  ran=1 failed=0
+== m6630 a-reserved-pass-through-name-is-not-dropped  file=crates/loom/src/spawn/mcp_servers.rs  filter=a_pass_through_name_that_is_reserved_is_dropped
+-  .filter(|name| pass_env_is_allowed(session_id, name))
++  .filter(|_| true)
+m6630 KILLED ran=1 failed=1
+test spawn::mcp_servers::tests::a_pass_through_name_that_is_reserved_is_dropped_and_any_other_is_kept ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 281 filtered out; finished in 0.00s
+thread 'spawn::mcp_servers::tests::a_pass_through_name_that_is_reserved_is_dropped_and_any_other_is_kept' (1309157) panicked at crates/loom/src/spawn/mcp_servers/tests.rs:229:5:
+  left: String("HTTPS_PROXY,LOOM_MCP_TOKEN,loom_x,CLAUDE_CODE_OAUTH,NO_PROXY")
+ right: "HTTPS_PROXY,NO_PROXY"
+EXIT-mutants-fix=0
+EXIT=0

@@ -1,0 +1,134 @@
+[
+ {
+  "id": "m3064-a-drained-turn-takes-the-held-fyi-and-drops-it",
+  "firstPass": "killed",
+  "scenario": "pty-held-fyi-rides-the-drained-turn-of-a-busy-manager-first-with-the-queued-text-last",
+  "check": "(drain) the drained turn carries the block, counting one notice, ahead of the queued line -- DRAIN-27620-mwzy61i4-3",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(drain) the drained turn carries the block, counting one notice, ahead of the queued line -- DRAIN-19812-mwzy7639-3",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(drain) the drained turn carries the block, counting one notice, ahead of the queued line -- DRAIN-43448-mwzy8ai8-3",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "bde22b51cbd306a3bc050e4a562b55af6a77c5be",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-27T17:49:37.707Z"
+ },
+ {
+  "id": "m3074-the-busy-worker-watcher-flags-an-idle-worker-too",
+  "firstPass": "killed",
+  "scenario": "pty-worker-in-one-turn-past-its-projects-window-draws-one-busy-long-advisory-and-one-worker-stuck-event-and-an-idle-one-or-one-of-a-project-with-the-watchdog-off-draws-none",
+  "check": "(advisory) the idle sibling is named in nothing the first manager received",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(advisory) the idle sibling is named in nothing the first manager received",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(advisory) the idle sibling is named in nothing the first manager received",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "bde22b51cbd306a3bc050e4a562b55af6a77c5be",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-27T17:49:37.707Z"
+ },
+ {
+  "id": "m3075-a-held-fyi-notice-no-longer-supersedes-its-own-earlier-copy",
+  "firstPass": "killed",
+  "scenario": "pty-held-fyi-of-a-still-idle-worker-is-superseded-by-the-watchers-renudge-not-added-to",
+  "check": "(supersede) its block counts ONE held notice and ends at its closing tag with the turn's own text after it -- [loom:fyi, no action needed] 2 background notice(s) held until this turn — informational o",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(supersede) its block counts ONE held notice and ends at its closing tag with the turn's own text after it -- [loom:fyi, no action needed] 2 background notice(s) held until this turn — informational o",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(supersede) its block counts ONE held notice and ends at its closing tag with the turn's own text after it -- [loom:fyi, no action needed] 2 background notice(s) held until this turn — informational o",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "bde22b51cbd306a3bc050e4a562b55af6a77c5be",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-27T17:49:37.707Z"
+ }
+]

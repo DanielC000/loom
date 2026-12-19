@@ -1,0 +1,7 @@
+RAM-GATE FreePhysicalMemory=4529508KB min=2621440KB waited=0s at 2026-12-10T11:18:17.189Z
+OK   m6773-the-merged-commit-map-cache-ignores-the-base-r32-three-workers  exit=1  killed (rule-3 confirmed) by boot-sweep-reads-two-bases-for-one-repository-when-two-projects-share-its-path: x project 2's worker, read against the checked-out stray branch, was finalized -- expected [1,"done",false] got [0,"review",true]  785s
+OK   m6774-the-batch-build-gate-event-duration-is-recomputed-at-settle-r32  exit=1  killed (rule-3 confirmed) by merge-batch-retry-keeps-its-gate-slot-so-a-merge-queued-from-another-project-waits-behind-it: x the row and the settled op carry the first attempt's own time read while the retry was held, and the total span is longer (TS L233-L235) -- expected  415s
+OK   m6775-control-identity-fsgit-r32-fix-round-scenarios  exit=0  (control: must be green)  240s
+
+2/2 mutants killed (rule-3 confirmed) [2 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control green; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

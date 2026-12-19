@@ -1,0 +1,13 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  rest-no-gate-by-design-is-human-only  noGateByDesign round-trips on project create, PATCH and setup project-init, a non-boolean PATCH is a 400 that changes nothing, an unrelated PATCH leaves it, and neither operator surface's project_create, project_init or project_update accepts it (nothing created or renamed) or lists it in its schema, nor does a profile  (27 checks, 12047ms)
+        x a PATCH sets it and round-trips -- expected [200,true,true] got [200,false,false]
+        x and left it unchanged -- expected true got false
+        x an unrelated PATCH leaves it set -- expected [200,true] got [200,false]
+
+0/1 scenarios green (stopped at first red: --bail), 27 checks, 0 skipped
+
+--- stderr ---
+(node:24064) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

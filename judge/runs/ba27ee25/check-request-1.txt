@@ -1,0 +1,17 @@
+RAM-GATE FreePhysicalMemory=3076092KB min=2621440KB waited=0s at 2026-12-12T21:06:10.531Z
+5 filters, 13 expectTests
+OK   event_routes::tests::a_sessions_wakes_come_soonest_first_in_the_reference_field_order_with_the_route_parsed
+OK   event_routes::tests::a_session_with_no_wakes_and_an_unknown_session_both_answer_an_empty_list
+OK   event_routes::tests::a_managers_events_come_oldest_first_with_null_ids_kept_and_an_absent_detail_left_out
+OK   event_routes::tests::the_kinds_filter_reads_across_every_manager_newest_first_and_only_the_named_kinds
+OK   event_routes::tests::kinds_wins_over_a_manager_id_that_is_also_present
+OK   event_routes::tests::an_unfiltered_read_returns_nothing_by_construction_whatever_the_log_holds
+OK   event_routes::tests::an_unknown_kind_is_a_400_before_anything_is_read
+OK   event_routes::tests::a_kinds_read_is_bounded_to_the_newest_five_hundred
+OK   event_routes::tests::the_read_a_query_asks_for_is_decided_in_the_reference_order
+OK   wakes::tests::a_sessions_wakes_list_soonest_first_and_never_include_another_sessions
+OK   wakes::tests::the_wire_shape_is_camel_case_in_order_with_the_route_parsed_and_left_out_when_absent_or_empty
+OK   event_kinds::tests::the_list_has_the_reference_count_and_no_repeat
+OK   remote_tier::tests::every_tier_one_row_is_a_registered_route_or_a_named_unported_one_and_never_both
+12 tests of the card in the log; unselected: 0
+EXIT=0

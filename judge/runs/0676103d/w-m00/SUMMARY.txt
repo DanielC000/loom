@@ -1,0 +1,20 @@
+sourceTree=bf8b381fa07b4b1d12d1356f36b023c7c69a1d4a
+snapshotTree=bc4f471e2f76b6754f8b454befa1934cc55befb8
+jobsPlanned=8
+mode=mutants
+tag=r40-mut
+oses=windows
+mutantsRun=m00-control-identity,m7601-first-sight-resolver-is-treated-as-failed-without-waiting-on-the-boot-r40,m7602-first-sight-resolver-is-treated-as-failed-without-waiting-on-a-landing-r40,m7603-solo-advance-files-the-seeded-stray-notice-before-its-compare-and-set-r40,m7604-solo-advance-files-the-seeded-stray-notice-before-its-repopath-guard-r40,m7606-first-sight-resolver-is-treated-as-failed-without-waiting-on-a-batch-r40,m7607-checkmainlinemove-does-not-wait-for-its-head-read-on-the-landing-corrected-r40,m7608-checkmainlinemove-does-not-wait-for-its-head-read-on-the-boot-corrected-r40
+coverage=PARTIAL, the listed mutants only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+windows-m00-control-identity	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=0e971db178427c9f42e33483bc63f8635bf3eb9c	run=49873529028.1
+windows-m7601-first-sight-resolver-is-treated-as-failed-without-waiting-on-the-b	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=0e971db178427c9f42e33483bc63f8635bf3eb9c	run=49873529028.1
+windows-m7602-first-sight-resolver-is-treated-as-failed-without-waiting-on-a-lan	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=0e971db178427c9f42e33483bc63f8635bf3eb9c	run=49873529028.2
+windows-m7603-solo-advance-files-the-seeded-stray-notice-before-its-compare-and-	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=0e971db178427c9f42e33483bc63f8635bf3eb9c	run=49873529028.1
+windows-m7604-solo-advance-files-the-seeded-stray-notice-before-its-repopath-gua	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=0e971db178427c9f42e33483bc63f8635bf3eb9c	run=49873529028.1
+windows-m7606-first-sight-resolver-is-treated-as-failed-without-waiting-on-a-bat	EXIT=0	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=0e971db178427c9f42e33483bc63f8635bf3eb9c	run=49873529028.1
+windows-m7607-checkmainlinemove-does-not-wait-for-its-head-read-on-the-landing-c	EXIT=1	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=0e971db178427c9f42e33483bc63f8635bf3eb9c	run=49873529028.1
+windows-m7608-checkmainlinemove-does-not-wait-for-its-head-read-on-the-boot-corr	EXIT=1	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=0e971db178427c9f42e33483bc63f8635bf3eb9c	run=49873529028.1

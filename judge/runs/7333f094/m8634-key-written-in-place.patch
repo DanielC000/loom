@@ -1,0 +1,21 @@
+diff --git a/crates/loom-gateway/src/secret.rs b/crates/loom-gateway/src/secret.rs
+index f58ce78a5..1f84424fe 100644
+--- a/crates/loom-gateway/src/secret.rs
++++ b/crates/loom-gateway/src/secret.rs
+@@ -114,14 +114,14 @@ fn rename_over(
+ 
+ /// Writes `secret` to `temp` (created exclusively), syncs it and renames it over `path`. The temp is removed when any step fails.
+ fn replace_with(path: &Path, temp: &Path, secret: &str) -> io::Result<()> {
+-    let mut file = new_options().open(temp)?;
++    let mut file = new_options().create_new(false).create(true).truncate(true).open(path)?;
+     let written = file.write_all(secret.as_bytes()).and_then(|()| file.sync_all());
+     drop(file);
+     if let Err(error) = written {
+         let _ = fs::remove_file(temp);
+         return Err(error);
+     }
+-    rename_over(&mut |from, to| fs::rename(from, to), &mut std::thread::sleep, temp, path)
++    Ok(())
+ }
+ 
+ impl LoopbackSecret {

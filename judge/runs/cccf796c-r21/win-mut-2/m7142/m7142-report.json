@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7142-the-context-renudge-ignores-the-cadence",
+  "firstPass": "killed",
+  "scenario": "db-context-watcher-nudge-state-persists-across-a-restart-paces-the-renudge-by-the-cadence-and-escalates-once-at-the-cap",
+  "check": "inside the cadence no nudge repeats, a planted-escalated manager is silent, and the escalated capped manager is not nudged by a later tick -- expected [0,0,0,0,0,0] got [2,0,0,0,1,0]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "inside the cadence no nudge repeats, a planted-escalated manager is silent, and the escalated capped manager is not nudged by a later tick -- expected [0,0,0,0,0,0] got [2,0,0,0,1,0]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "inside the cadence no nudge repeats, a planted-escalated manager is silent, and the escalated capped manager is not nudged by a later tick -- expected [0,0,0,0,0,0] got [2,0,0,0,1,0]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "1095a9a10fbd4c88c6b81f34456aba77a16f0e13",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-12T19:39:35.861Z"
+ }
+]

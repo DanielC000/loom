@@ -1,0 +1,7 @@
+{
+  "mode": "mutants",
+  "oses": ["windows"],
+  "mutants": ["m8151*", "m8153*", "m8154*", "m8155*", "m8156*", "m8157*"],
+  "tag": "r25g-mut",
+  "retention_days": 7
+}

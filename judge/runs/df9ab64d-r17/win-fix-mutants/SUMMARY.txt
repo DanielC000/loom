@@ -1,0 +1,23 @@
+sourceTree=0949382bc8abbb9f8ecfdf7fda949adc6203b54e
+snapshotTree=09fee1fb8d07e53924690bfd609bcf6799515ada
+jobsPlanned=11
+mode=mutants
+tag=r17-fix-mutants
+oses=windows
+mutantsRun=m00-control-identity,m8491-control-identity-rest-r17-scenarios,m8502-identity-clear-never-reports-a-kept-latch,m8503-every-clear-reports-a-kept-latch,m8561-rpr-identity-clear-sweeps-orphan,m8570-project-clear-drops-the-latch-kept-note,m8571-project-clear-edit-on-the-by-path-legs,m8560-rpr-m8493-on-symlink-alone,m8572-start-detach-refuses-whatever-guard-is-held-on-the-short-spelling,m8573-refused-start-detach-calls-npm,m8574-by-path-edit-on-the-project-clear-legs
+coverage=PARTIAL, the listed mutants only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+windows-m00-control-identity	EXIT=0	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=417c6288f7cdd951f2e3c68d5c7f849a9e5c6743	run=50207300414.1
+windows-m8491-control-identity-rest-r17-scenarios	EXIT=0	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=417c6288f7cdd951f2e3c68d5c7f849a9e5c6743	run=50207300414.1
+windows-m8502-identity-clear-never-reports-a-kept-latch	EXIT=0	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=417c6288f7cdd951f2e3c68d5c7f849a9e5c6743	run=50207300414.1
+windows-m8503-every-clear-reports-a-kept-latch	EXIT=0	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=417c6288f7cdd951f2e3c68d5c7f849a9e5c6743	run=50207300414.1
+windows-m8560-rpr-m8493-on-symlink-alone	EXIT=0	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=417c6288f7cdd951f2e3c68d5c7f849a9e5c6743	run=50207300414.1
+windows-m8561-rpr-identity-clear-sweeps-orphan	EXIT=0	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=417c6288f7cdd951f2e3c68d5c7f849a9e5c6743	run=50207300414.1
+windows-m8570-project-clear-drops-the-latch-kept-note	EXIT=0	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=417c6288f7cdd951f2e3c68d5c7f849a9e5c6743	run=50207300414.1
+windows-m8571-project-clear-edit-on-the-by-path-legs	EXIT=1	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=417c6288f7cdd951f2e3c68d5c7f849a9e5c6743	run=50207300414.1
+windows-m8572-start-detach-refuses-whatever-guard-is-held-on-the-short-spelling	EXIT=0	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=417c6288f7cdd951f2e3c68d5c7f849a9e5c6743	run=50207300414.1
+windows-m8573-refused-start-detach-calls-npm	EXIT=0	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=417c6288f7cdd951f2e3c68d5c7f849a9e5c6743	run=50207300414.1
+windows-m8574-by-path-edit-on-the-project-clear-legs	EXIT=1	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=417c6288f7cdd951f2e3c68d5c7f849a9e5c6743	run=50207300414.1

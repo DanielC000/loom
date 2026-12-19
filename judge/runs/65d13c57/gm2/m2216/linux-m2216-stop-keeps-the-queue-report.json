@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m2216-stop-keeps-the-queue",
+  "firstPass": "killed",
+  "scenario": "pty-stopping-a-busy-session-clears-its-queue-and-nothing-queued-is-ever-delivered",
+  "check": "the queue is empty as soon as the stop is accepted -- expected [] got [{\"id\":\"3ca9254f-54bd-4d10-b777-410464833a41\",\"text\":\"BETA-QUEUED-BEHIND\",\"source\":\"human\",\"kind\":\"agent\"}]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the queue is empty as soon as the stop is accepted -- expected [] got [{\"id\":\"b154f854-fcec-4905-83a6-ca1fa5eb6a92\",\"text\":\"BETA-QUEUED-BEHIND\",\"source\":\"human\",\"kind\":\"agent\"}]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the queue is empty as soon as the stop is accepted -- expected [] got [{\"id\":\"26e63ee8-b235-46b3-a77e-8e933fd413b9\",\"text\":\"BETA-QUEUED-BEHIND\",\"source\":\"human\",\"kind\":\"agent\"}]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "bb1711994ec15fe2dafec659605b8b0c5249fe38",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-19T04:10:10.700Z"
+ }
+]

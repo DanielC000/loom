@@ -1,0 +1,21 @@
+sourceTree=2303ae3cc9fd7cd2311caa231d98b5606d92f982
+completeness=UNCHECKED, a --tree run has no request to plan from
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+linux-m00-control-identity	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=f4bed6cb7bcea8c9ceda7c60960d412f677fd70a	run=unset.unset
+linux-m7990-seeded-platform-lead-prompt-differs-from-the-clean-text-r25	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=f4bed6cb7bcea8c9ceda7c60960d412f677fd70a	run=unset.unset
+linux-m7991-seeded-platform-auditor-prompt-differs-from-the-clean-text-r25	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=f4bed6cb7bcea8c9ceda7c60960d412f677fd70a	run=unset.unset
+linux-m7992-agents-table-never-gains-profile-id-r25	EXIT=1	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=f4bed6cb7bcea8c9ceda7c60960d412f677fd70a	run=unset.unset
+linux-m7993-profile-prompt-column-is-renamed-and-added-back-r25	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=f4bed6cb7bcea8c9ceda7c60960d412f677fd70a	run=unset.unset
+linux-m7994-profile-prompt-rename-loses-the-stored-text-r25	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=f4bed6cb7bcea8c9ceda7c60960d412f677fd70a	run=unset.unset
+linux-m7995-topics-rename-blanks-the-agent-name-r25	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=f4bed6cb7bcea8c9ceda7c60960d412f677fd70a	run=unset.unset
+linux-m7996-topics-rename-blanks-the-agent-prompt-r25	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=f4bed6cb7bcea8c9ceda7c60960d412f677fd70a	run=unset.unset
+linux-m7997-skill-warning-is-filed-under-the-session-itself-r25	EXIT=1	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=f4bed6cb7bcea8c9ceda7c60960d412f677fd70a	run=unset.unset
+linux-m7998-skill-warning-carries-no-task-id-r25	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=f4bed6cb7bcea8c9ceda7c60960d412f677fd70a	run=unset.unset
+linux-m7999-skill-warning-names-another-scope-r25	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=f4bed6cb7bcea8c9ceda7c60960d412f677fd70a	run=unset.unset
+linux-m8000-skill-warning-persists-the-content-hash-r25	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=f4bed6cb7bcea8c9ceda7c60960d412f677fd70a	run=unset.unset
+linux-m8001-skill-warning-carries-is-repeat-for-every-role-r25	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=f4bed6cb7bcea8c9ceda7c60960d412f677fd70a	run=unset.unset
+linux-m8002-skill-warning-is-appended-twice-r25	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=f4bed6cb7bcea8c9ceda7c60960d412f677fd70a	run=unset.unset
+linux-m8003-pristine-refresh-treats-a-short-prompt-as-stale-r25	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=f4bed6cb7bcea8c9ceda7c60960d412f677fd70a	run=unset.unset
+linux-m8004-rest-merge-route-answers-merged-false-r25	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=f4bed6cb7bcea8c9ceda7c60960d412f677fd70a	run=unset.unset

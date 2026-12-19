@@ -1,0 +1,9 @@
+--- a/crates/loom/src/boot.rs
++++ b/crates/loom/src/boot.rs
+@@ -456,5 +456,5 @@
+
+     let share = lock.clone();
+-    let after_open = guard.clone();
++    let after_open: Arc<BootGuard> = Arc::new(|_| Ok(()));
+     let store = match Store::boot_locked_guarded(lock, guard, permit, opened).await {
+         Ok(store) => store,

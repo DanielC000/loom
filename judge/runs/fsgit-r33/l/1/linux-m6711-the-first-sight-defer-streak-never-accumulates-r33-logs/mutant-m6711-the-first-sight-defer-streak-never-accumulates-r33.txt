@@ -1,0 +1,17 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-0eb30996cb6799f89162f7b0930bc2b6aa71b633-72a37c64/packages/daemon/.judge-mutant-m6711-the-first-sight-defer-streak-never-accumulates-r33/index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+FAIL  boot-first-sight-defer-files-its-one-event-at-the-third-consecutive-deferred-boot-and-not-before-or-after  with origin/HEAD holding garbage and no watermark row, boots one and two defer the seed without the event, boot three files exactly one, boot four adds none  (6 checks, 186702ms)
+        x the streak row read 1, 2, 3 and 4 after the four boots (the anchor: one deferred attempt per boot, none lost) -- expected [1,2,3,4] got [1,1,1,1]
+        x exactly one event after boot three: low severity, boot source, the checked-out branch -- expected [["primary","low","boot",["first-sight-resolve-deferred"],"master"]] got []
+        x still one event after boot four (the streak row reached 4 first): it fires once, never past the threshold -- expected [1,true] got [0,true]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 6 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:3969756) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] boot-first-sight-defer-files-its-one-event-at-the-third-consecutive-deferred-boot-and-not-before-or-after: kept <home>/loom-judge/r-0eb30996cb6799f89162f7b0930bc2b6aa71b633-72a37c64/t/judge-failures/boot-first-sight-defer-files-its-one-event-at-the-third-consecutive-deferred-boo-1796906833385.log
+
+EXIT=1

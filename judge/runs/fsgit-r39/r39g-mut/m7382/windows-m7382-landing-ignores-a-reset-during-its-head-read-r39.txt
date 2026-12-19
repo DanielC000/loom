@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=13511432KB min=2621440KB waited=3s at 2026-12-13T14:15:26.691Z
+OK   m7382-landing-ignores-a-reset-during-its-head-read-r39  exit=1  killed (rule-3 confirmed) by landing-files-nothing-off-the-old-watermark-when-a-human-reset-is-answered-during-its-held-head-read: x the whole list of mainline events is exactly the reset's own -- expected [{"projectId":"9e202ec4-848d-4f32-b58b-f19ba70862a8","repoKey":"primary","s  270s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

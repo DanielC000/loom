@@ -1,0 +1,41 @@
+chunk 14/24: 17 of 403 scenarios
+project-git-log-routes
+db-legacy-project-memory-store-created-at-boot
+merge-solo-confirm-is-not-fooled-by-a-forged-tip-advance-ref-and-never-refuses-an-unreviewed-worker
+mcp-tasks-held-flag-request-link-and-terminal-move-warning
+mcp-lead-cannot-set-or-clear-the-human-only-harness-default
+orch-worker-set-mode-validation-and-audit
+setup-templates-agent-surface-refuses-a-field-carrying-profile-collision
+companion-capability-grants
+contract-platform-handoff-text
+e2e-fleet-event-push-and-resync
+requests-cancel-amend-and-dismiss
+merge-quarantine-latch-survives-a-restart
+merge-gate-runs-refuses-red-and-can-be-switched-off
+platform-agent-clone-and-profile-assign
+rest-git-readonly
+session-hook-token-required
+mcp-credentials-do-not-cross-sessions
+
+(node:21672) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  project-git-log-routes  the repos and reference-repos log routes answer 404 for an index with no registered repo, and a reference repo's log lists its commits  (7 checks, 1932ms)
+PASS  db-legacy-project-memory-store-created-at-boot  a DB with no project memory table, search index or sync triggers gets them at boot: writes, keyed updates and forgets work and the search index follows each of them  (7 checks, 7890ms)
+PASS  merge-solo-confirm-is-not-fooled-by-a-forged-tip-advance-ref-and-never-refuses-an-unreviewed-worker  a worker that writes a refs/loom/tip-advance ref naming its reviewed tip does not launder a later commit, which is still refused, while a worker that was never reviewed lands as before  (3 checks, 52144ms)
+PASS  mcp-tasks-held-flag-request-link-and-terminal-move-warning  held and heldBy project on tasks_list, heldRequestId accepts only a real request of the project and resolves live through answering, and moving a card to done names its still-pending requests without blocking  (19 checks, 11852ms)
+PASS  mcp-lead-cannot-set-or-clear-the-human-only-harness-default  the Lead's project_configure refuses to set the top-level harness key and refuses every unset spelling, descendant path and replace that would drop a stored one, leaves a string-prefix sibling alone, and the Setup Assistant's config tools have no unset parameter  (28 checks, 10048ms)
+PASS  orch-worker-set-mode-validation-and-audit  worker_set_mode refuses bypassPermissions, unknown modes, plan for a worker and a worker that is not the caller's, and every accepted call files a set_worker_mode event under the manager  (11 checks, 19911ms)
+PASS  setup-templates-agent-surface-refuses-a-field-carrying-profile-collision  through the setup assistant's tool a template apply is refused when a profile of a bundled name carries vaultWrite, and nothing is written  (4 checks, 6810ms)
+PASS  companion-capability-grants  grants are per capability and project, validate the capability, mode and project, warn when co-granted risky levers, update only what exists, and delete by capability  (17 checks, 5222ms)
+PASS  contract-platform-handoff-text  the continuation a recycled platform lead's successor receives is pinned in full  (4 checks, 15790ms)
+PASS  e2e-fleet-event-push-and-resync  /ws/fleet pushes each orchestration event as it is appended, the frame equals the REST row, and a reconnect resyncs missed events from REST  (15 checks, 6161ms)
+PASS  requests-cancel-amend-and-dismiss  a manager amends then cancels its own pending ask, the human dismisses another, and neither can clobber an answer  (16 checks, 6133ms)
+PASS  merge-quarantine-latch-survives-a-restart  a latch outlives a daemon restart with the same fields and is cleared only by a human  (7 checks, 75537ms)
+PASS  merge-gate-runs-refuses-red-and-can-be-switched-off  a confirmed merge runs the project's gate command and lands only on green; a red gate leaves main and the worktree untouched; with the human-only merge gate off the landing is recorded as ungated  (6 checks, 78970ms)
+PASS  platform-agent-clone-and-profile-assign  agent_clone and agent_clone_batch copy an agent across projects and refuse a human-only rig; profile_assign binds a rig and refuses elevated or human-only ones  (19 checks, 7078ms)
+PASS  rest-git-readonly  git log/branches read-only views reflect the repo  (6 checks, 222ms)
+PASS  session-hook-token-required  POST /internal/hook refuses a missing or wrong per-session token  (3 checks, 4956ms)
+PASS  mcp-credentials-do-not-cross-sessions  a session credential opens only its own mount: not another project's manager, not its own manager's, not a worker's  (10 checks, 12787ms)
+
+17/17 scenarios green, 182 checks, 0 skipped
+CHUNK 14/24 EXIT=0

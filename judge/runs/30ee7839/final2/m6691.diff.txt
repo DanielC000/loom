@@ -1,0 +1,6 @@
+m6691: the runner's call site treats every scenario as green until its teardown (ok: true instead of ok: res.ok)
+--- a/judge/lib/runner.mjs
++++ b/judge/lib/runner.mjs
+@@ -309 +309 @@
+-        Object.assign(res, settleTeardown({ ok: res.ok, error: res.error, stopError, stuck, detail, daemonCrashed, daemonNote: daemon && (!sc.own || exitedBefore) ? daemonState(daemon) : null }));
++        Object.assign(res, settleTeardown({ ok: true, error: res.error, stopError, stuck, detail, daemonCrashed, daemonNote: daemon && (!sc.own || exitedBefore) ? daemonState(daemon) : null }));

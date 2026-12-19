@@ -1,0 +1,10 @@
+# command: sha256sum of the 8 goldens, worktree copy vs kept box tree ($HOME/loom-judge/r-dab44f9d...); only the "*" binary marker differs
+ab2f149c2fd0320e3c4d25213a6812649db582a1bb33e61628e438f6d67447a5  contract-tools-list-manager-linked.orchestration.json
+c76ea5dcad6fe77a9a44e07c14bc468531acf5829b1524297b8729a2f7e4a193  contract-tools-list-manager-supervised.orchestration.json
+5f1d8c7ac3ca78188225899d3fd4c50014cf1d23229b56c3ebf20982edd75c3c  contract-tools-list-manager.orchestration.json
+c590f3db949163ebba81d965bc4e22bb1c5a593adf802caa86a4849b0e45477c  contract-tools-list-worker.orchestration.json
+59ae79c2b316678b665d805593efb98ef8fb518a707613ba547372ee12c494b8  mcp-agent-surfaces-omit-human-only-tools.worker-tool-names.json
+52349b1f4930f06a5af6af220ab126099fd1c45c4b85aa58b2cef3cf200c6719  mcp-conformance-suite.loom-orchestration.json
+85eb92eb87705d1959c7dafe71fe60497fe0763d08fa4fd206621a0c1b99fc15  mcp-conformance-suite.loom-platform.json
+05ad56ae5cbcd0d7de742cc4380e74f59b0fd6a9b338c0882cbc3f16c0b72ac1  mcp-manager-surface.manager-tool-names.json
+EXIT=0

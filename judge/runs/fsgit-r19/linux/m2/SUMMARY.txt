@@ -1,0 +1,10 @@
+sourceTree=b71c0addaba4fe672702c052867b0c18a21e286a
+completeness=UNCHECKED, a --tree run has no request to plan from
+cargoChecks=n/a
+daemonChecks=NOT RUN for linux-m4072-control-identity-fsgit-r19-scenarios: no recorded job and no --request, so the judged daemon was not checked; cite no scenario result from them
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+linux-m00-control-identity	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=901f241a64a41b9a1b534202d8aa0132e5d8c1ae	run=unset.unset
+linux-m4072-control-identity-fsgit-r19-scenarios	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=901f241a64a41b9a1b534202d8aa0132e5d8c1ae	run=unset.unset
+linux-m4074-the-identity-wide-check-for-a-lingering-latch-file-counts-a-file-of-	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=901f241a64a41b9a1b534202d8aa0132e5d8c1ae	run=unset.unset
+linux-m4075-the-identity-wide-check-for-a-lingering-latch-file-counts-no-temp-fi	EXIT=1	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=901f241a64a41b9a1b534202d8aa0132e5d8c1ae	run=unset.unset
+linux-m4076-the-token-aware-check-for-a-lingering-latch-file-counts-no-temp-file	EXIT=1	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=901f241a64a41b9a1b534202d8aa0132e5d8c1ae	run=unset.unset

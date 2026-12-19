@@ -1,0 +1,16 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-db5dcbbde955283888dfa28ed5856374fa153f9b-5546141b-lane1/packages/daemon/.judge-mutant-m7813-first-sight-solo-landing-records-no-ledger-row-r24/index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+        > callSettled b1-db-r23-batch-ledger.mjs:23<-runner.mjs:292 merge_batch: answered 12261ms
+FAIL  db-a-two-candidate-batch-writes-one-ledger-row-and-both-candidates-still-read-as-landed-once-their-branches-are-gone  after a warm-up landing and a two-candidate merge_batch the project has one ledger row from the warm-up and one more for the whole batch, both worker branches are gone, the batch's last landed commit is the main tip and the first is a strict ancestor of it, and a confirm on either candidate lands nothing new  (13 checks, 100551ms)
+        x the warm-up's first-sight landing wrote exactly one ledger row -- expected 1 got 0
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 13 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:4051123) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] db-a-two-candidate-batch-writes-one-ledger-row-and-both-candidates-still-read-as-landed-once-their-branches-are-gone: kept <home>/loom-judge/r-db5dcbbde955283888dfa28ed5856374fa153f9b-5546141b/out-kept-failures-linux-m7813-first-sight-solo-landing-records-no-ledger-row-r24/db-a-two-candidate-batch-writes-one-ledger-row-and-both-candidates-still-read-as-1797483124775.log
+
+EXIT=1

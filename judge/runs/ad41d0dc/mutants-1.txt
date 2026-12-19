@@ -1,0 +1,118 @@
+RAM-GATE FreePhysicalMemory=5974332KB min=524288KB waited=0s at 2026-12-08T10:58:43.989Z
+judgebox run, commit 6debe92d4cf8a093e3e9f9dc405803d26850038d tree 5fc9ce7563086d79036e675fd3a98045675bba09 (card ad41d0dc, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 11522848 kB
+== control (unmutated): loom lib spawn_env  ran=20 failed=0
+== m6386 the-token-rides-when-it-should-not  file=crates/loom/src/spawn_env.rs  filter=spawn_env
+-  .filter(|t| rides_env && !t.as_str().is_empty())
++  .filter(|t| !rides_env && !t.as_str().is_empty())
+m6386 KILLED ran=20 failed=5
+test spawn_env::tests::a_credential_cannot_stand_in_for_a_pinned_name ... FAILED
+test spawn_env::tests::a_token_that_does_not_ride_leaves_the_name_absent_whatever_the_daemon_or_session_env_hold ... FAILED
+test spawn_env::tests::every_pinned_name_is_overwritten_by_the_daemons_value_over_the_daemon_env_and_session_env ... FAILED
+thread 'spawn_env::tests::a_credential_cannot_stand_in_for_a_pinned_name' (3148101) panicked at crates/loom/src/spawn_env/tests.rs:195:5:
+thread 'spawn_env::tests::a_token_that_does_not_ride_leaves_the_name_absent_whatever_the_daemon_or_session_env_hold' (3148108) panicked at crates/loom/src/spawn_env/tests.rs:101:9:
+thread 'spawn_env::tests::every_pinned_name_is_overwritten_by_the_daemons_value_over_the_daemon_env_and_session_env' (3148110) panicked at crates/loom/src/spawn_env/tests.rs:115:9:
+  left: []
+== m6387 a-credential-beats-a-session-env-entry  file=crates/loom/src/spawn_env.rs  filter=spawn_env
+-  Some(entry) => entry.1.clone_from(value),
++  Some(_) => {}
+m6387 KILLED ran=20 failed=1
+test spawn_env::tests::a_credential_is_delivered_and_a_session_env_entry_of_the_same_name_wins ... FAILED
+test result: FAILED. 19 passed; 1 failed; 0 ignored; 0 measured; 59 filtered out; finished in 0.28s
+thread 'spawn_env::tests::a_credential_is_delivered_and_a_session_env_entry_of_the_same_name_wins' (3148844) panicked at crates/loom/src/spawn_env/tests.rs:182:5:
+  left: Some("from-credential")
+ right: Some("from-session")
+== m6388 the-pinned-names-keep-their-inherited-spellings  file=crates/loom/src/spawn_env.rs  filter=spawn_env
+-          remove_env_name(env, name, platform);
+
++          let _ = (&env, name, platform);
+
+m6388 BAD-SPEC old occurs 0 times
+== m6389 pin-env-no-longer-removes-the-old-spellings  file=crates/loom-engine/src/env.rs  filter=spawn_env
+-      remove_env_name(env, key, platform);
+    env.push
++      env.push
+m6389 BAD-SPEC old occurs 0 times
+== m6390 the-windows-removal-is-case-sensitive  file=crates/loom-engine/src/env.rs  filter=spawn_env
+-  env.retain(|(k, _)| k.to_uppercase() != upper);
+        }
+        EnvPlatform::Posix
++  env.retain(|(k, _)| k != key);
+        }
+        EnvPlatform::Posix
+m6390 BAD-SPEC old occurs 0 times
+== m6391 pwd-is-not-set-on-posix  file=crates/loom/src/spawn_env.rs  filter=spawn_env
+-          pin_env(env, "PWD", input.cwd, platform);
+
++  
+m6391 BAD-SPEC old occurs 0 times
+== m6392 term-is-not-set-on-posix  file=crates/loom/src/spawn_env.rs  filter=spawn_env
+-          pin_env(env, "TERM", TERM_NAME, platform);
+
++  
+m6392 BAD-SPEC old occurs 0 times
+== m6393 term-and-pwd-are-set-on-windows-too  file=crates/loom/src/spawn_env.rs  filter=spawn_env
+-      if platform == EnvPlatform::Posix {
++      if true {
+m6393 KILLED ran=20 failed=1
+test spawn_env::tests::on_windows_term_and_pwd_are_left_as_the_daemon_and_session_env_have_them ... FAILED
+test result: FAILED. 19 passed; 1 failed; 0 ignored; 0 measured; 59 filtered out; finished in 0.00s
+thread 'spawn_env::tests::on_windows_term_and_pwd_are_left_as_the_daemon_and_session_env_have_them' (3149492) panicked at crates/loom/src/spawn_env/tests.rs:167:5:
+  left: Some("xterm-256color")
+ right: None
+== m6394 the-project-work-dir-is-not-pinned  file=crates/loom/src/spawn_env.rs  filter=spawn_env
+-          pin_env(env, PROJECT_WORK_DIR_ENV_VAR, dir, platform);
+
++          let _ = dir;
+
+m6394 BAD-SPEC old occurs 0 times
+== m6395 the-daemon-home-is-not-pinned  file=crates/loom/src/spawn_env.rs  filter=spawn_env
+-      pin_env(env, DAEMON_HOME_ENV_VAR, input.loom_home, platform);
+
++  
+m6395 BAD-SPEC old occurs 0 times
+== m6396 a-session-env-real-home-opt-in-is-carried  file=crates/loom-engine/src/env.rs  filter=spawn_env
+-  } else if is_allow_real_home_env_key(key, input.platform) {
++  } else if false {
+m6396 KILLED ran=20 failed=2
+test spawn_env::tests::a_session_env_real_home_opt_in_is_dropped_by_its_exact_name_on_posix ... FAILED
+test spawn_env::tests::a_session_env_real_home_opt_in_is_dropped_with_every_case_variant_on_windows ... FAILED
+test result: FAILED. 18 passed; 2 failed; 0 ignored; 0 measured; 59 filtered out; finished in 0.00s
+thread 'spawn_env::tests::a_session_env_real_home_opt_in_is_dropped_by_its_exact_name_on_posix' (3150077) panicked at crates/loom/src/spawn_env/tests.rs:261:5:
+thread 'spawn_env::tests::a_session_env_real_home_opt_in_is_dropped_with_every_case_variant_on_windows' (3150078) panicked at crates/loom/src/spawn_env/tests.rs:254:5:
+== m6397 a-nameless-call-writes-a-marker  file=crates/loom/src/spawn_env.rs  filter=spawn_env
+-  project_name.filter(|n| !n.is_empty())
++  Some(project_name.unwrap_or(""))
+m6397 KILLED ran=20 failed=1
+test spawn_env::tests::a_nameless_call_creates_the_dir_but_leaves_an_existing_marker_untouched ... FAILED
+test result: FAILED. 19 passed; 1 failed; 0 ignored; 0 measured; 59 filtered out; finished in 0.00s
+thread 'spawn_env::tests::a_nameless_call_creates_the_dir_but_leaves_an_existing_marker_untouched' (3150620) panicked at crates/loom/src/spawn_env/tests.rs:323:5:
+== m6398 a-claude-child-scrubs-openai-names  file=crates/loom/src/spawn_env.rs  filter=spawn_env
+-  Harness::Claude => OpenAiMode::Off,
++  Harness::Claude => OpenAiMode::Scrub,
+m6398 KILLED ran=20 failed=1
+test spawn_env::tests::a_codex_child_scrubs_openai_names_unless_the_openai_hatch_is_1_and_a_claude_child_never_applies_the_rule ... FAILED
+test result: FAILED. 19 passed; 1 failed; 0 ignored; 0 measured; 59 filtered out; finished in 0.00s
+thread 'spawn_env::tests::a_codex_child_scrubs_openai_names_unless_the_openai_hatch_is_1_and_a_claude_child_never_applies_the_rule' (3150927) panicked at crates/loom/src/spawn_env/tests.rs:288:5:
+  left: None
+ right: Some("k")
+== m6399 the-codex-hatch-reads-the-wrong-variable  file=crates/loom/src/spawn_env.rs  filter=spawn_env
+-  is_pass_openai_env_enabled(hatch(PASS_OPENAI_ENV_VAR))
++  is_pass_openai_env_enabled(hatch(PASS_ANTHROPIC_ENV_VAR))
+m6399 KILLED ran=20 failed=1
+test spawn_env::tests::a_codex_child_scrubs_openai_names_unless_the_openai_hatch_is_1_and_a_claude_child_never_applies_the_rule ... FAILED
+test result: FAILED. 19 passed; 1 failed; 0 ignored; 0 measured; 59 filtered out; finished in 0.00s
+thread 'spawn_env::tests::a_codex_child_scrubs_openai_names_unless_the_openai_hatch_is_1_and_a_claude_child_never_applies_the_rule' (3151281) panicked at crates/loom/src/spawn_env/tests.rs:293:5:
+  left: None
+ right: Some("k")
+== m6400 the-windows-hatch-lookup-is-case-sensitive  file=crates/loom/src/spawn_env.rs  filter=spawn_env
+-  EnvPlatform::Windows => key.eq_ignore_ascii_case(name),
++  EnvPlatform::Windows => key == name,
+m6400 KILLED ran=20 failed=1
+test spawn_env::tests::on_windows_the_hatch_name_is_matched_in_any_case ... FAILED
+test result: FAILED. 19 passed; 1 failed; 0 ignored; 0 measured; 59 filtered out; finished in 0.00s
+thread 'spawn_env::tests::on_windows_the_hatch_name_is_matched_in_any_case' (3151635) panicked at crates/loom/src/spawn_env/tests.rs:279:5:
+  left: None
+ right: Some("k")
+EXIT-mutants=0
+EXIT=0

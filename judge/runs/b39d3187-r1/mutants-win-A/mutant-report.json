@@ -1,0 +1,618 @@
+[
+ {
+  "id": "m188-batch-lands-on-a-red-gate",
+  "firstPass": "killed",
+  "scenario": "batch-merge-red-gate-conflict-drop-order-and-authorship",
+  "check": "a red gate does not land the batch -- {\"pending\":false,\"opId\":\"b87c7adf-299c-480d-b04f-f554132d1bfa\",\"verdict\":{\"ok\":true,\"opId\":\"b87c7adf-299c-480d-b04f-f554132d1bfa\",\"landed\":[{\"workerSessionId\":\"38",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a red gate does not land the batch -- {\"pending\":false,\"opId\":\"1f462abb-c0c8-49f8-b831-d79e7f6e107f\",\"verdict\":{\"ok\":true,\"opId\":\"1f462abb-c0c8-49f8-b831-d79e7f6e107f\",\"landed\":[{\"workerSessionId\":\"a3",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a red gate does not land the batch -- {\"pending\":false,\"opId\":\"c022f548-9200-40aa-8541-e3d02528f4d6\",\"verdict\":{\"ok\":true,\"opId\":\"c022f548-9200-40aa-8541-e3d02528f4d6\",\"landed\":[{\"workerSessionId\":\"bc",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "d4a88f71b1cb26ba9dfb069376e8f78815af0130",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-30T09:20:55.014Z"
+ },
+ {
+  "id": "m252-batch-stamps-the-trailer-on-every-landed-commit",
+  "firstPass": "killed",
+  "scenario": "batch-merge-red-gate-conflict-drop-order-and-authorship",
+  "check": "only the branch's tip commit carries its Loom-Worker-Branch trailer -- expected [true,false] got [true,true]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "only the branch's tip commit carries its Loom-Worker-Branch trailer -- expected [true,false] got [true,true]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "only the branch's tip commit carries its Loom-Worker-Branch trailer -- expected [true,false] got [true,true]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "d4a88f71b1cb26ba9dfb069376e8f78815af0130",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-30T09:20:55.014Z"
+ },
+ {
+  "id": "m253-batch-lands-newest-work-first",
+  "firstPass": "killed",
+  "scenario": "batch-merge-lands-oldest-work-first-skips-a-main-forward-merge-drops-a-content-merge-and-forfeits-when-main-moves",
+  "check": "the older work is on main first although it was named second -- expected [2,\"feat(judge): landing older\",\"feat(judge): landing newer\"] got [2,\"feat(judge): landing newer\",\"feat(judge): landing older\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the older work is on main first although it was named second -- expected [2,\"feat(judge): landing older\",\"feat(judge): landing newer\"] got [2,\"feat(judge): landing newer\",\"feat(judge): landing older\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the older work is on main first although it was named second -- expected [2,\"feat(judge): landing older\",\"feat(judge): landing newer\"] got [2,\"feat(judge): landing newer\",\"feat(judge): landing older\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "d4a88f71b1cb26ba9dfb069376e8f78815af0130",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-30T09:20:55.014Z"
+ },
+ {
+  "id": "m254-batch-ignores-main-moving-during-the-gate",
+  "firstPass": "killed",
+  "scenario": "batch-merge-lands-oldest-work-first-skips-a-main-forward-merge-drops-a-content-merge-and-forfeits-when-main-moves",
+  "check": "the settle note says the batch landed nothing, routes both candidates to a per-branch re-gate and names main advancing as each one's reason -- expected [true,true,false,true,true] got [true,true,false",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the settle note says the batch landed nothing, routes both candidates to a per-branch re-gate and names main advancing as each one's reason -- expected [true,true,false,true,true] got [true,true,false",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the settle note says the batch landed nothing, routes both candidates to a per-branch re-gate and names main advancing as each one's reason -- expected [true,true,false,true,true] got [true,true,false",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "d4a88f71b1cb26ba9dfb069376e8f78815af0130",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-30T09:20:55.014Z"
+ },
+ {
+  "id": "m255-batch-accepts-a-content-merge-commit",
+  "firstPass": "killed",
+  "scenario": "batch-merge-lands-oldest-work-first-skips-a-main-forward-merge-drops-a-content-merge-and-forfeits-when-main-moves",
+  "check": "only the clean branch lands -- expected [\"5b87a4d3-6b74-4f13-b3fd-5311e54af77a\"] got [\"8cb2cc74-a687-4863-b42e-95eb9346ee78\",\"5b87a4d3-6b74-4f13-b3fd-5311e54af77a\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "only the clean branch lands -- expected [\"2a9ef0bc-4c34-4a18-87cf-4aec6e1483c0\"] got [\"1fb8c9a7-bffe-40bc-bfe8-4805d808e87b\",\"2a9ef0bc-4c34-4a18-87cf-4aec6e1483c0\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "only the clean branch lands -- expected [\"69e8818e-3833-48bf-a7ac-d9b3657a4624\"] got [\"31f3df13-1222-4d1e-8438-8d5c117fe793\",\"69e8818e-3833-48bf-a7ac-d9b3657a4624\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "d4a88f71b1cb26ba9dfb069376e8f78815af0130",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-30T09:20:55.014Z"
+ },
+ {
+  "id": "m256-batch-drops-a-main-forward-merge",
+  "firstPass": "killed",
+  "scenario": "batch-merge-lands-oldest-work-first-skips-a-main-forward-merge-drops-a-content-merge-and-forfeits-when-main-moves",
+  "check": "a branch whose only merge commit is a main-forward merge lands -- {\"ok\":true,\"opId\":\"d8a64480-9263-4dc9-936b-9acbf681f493\",\"landed\":[{\"workerSessionId\":\"83f981ef-a438-46cb-9dc3-5274ba59635d\",\"taskId\":",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a branch whose only merge commit is a main-forward merge lands -- {\"ok\":true,\"opId\":\"d5b79fca-84fb-4559-ba95-0cec9ceb7f21\",\"landed\":[{\"workerSessionId\":\"3ef3ed40-3ac3-4da0-b42b-807e1118c7c1\",\"taskId\":",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a branch whose only merge commit is a main-forward merge lands -- {\"ok\":true,\"opId\":\"40dafa8b-188e-4f72-ab8c-dfd527b450eb\",\"landed\":[{\"workerSessionId\":\"b8047e6c-72f4-4a53-a406-b303381dd61d\",\"taskId\":",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "d4a88f71b1cb26ba9dfb069376e8f78815af0130",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-30T09:20:55.014Z"
+ },
+ {
+  "id": "m2919-a-dropped-batch-candidate-files-its-event-under-another-kind",
+  "firstPass": "killed",
+  "scenario": "merge-batch-files-a-drop-event-per-dropped-candidate-with-its-own-reason-and-flags-a-conflict",
+  "check": "(2) one drop event per candidate, both carrying the batch op id and the candidate's own branch -- expected [1,1,\"e5b1f5d9-e413-4660-a403-2decf9a7f5e5\",\"e5b1f5d9-e413-4660-a403-2decf9a7f5e5\",\"loom/32e9",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(2) one drop event per candidate, both carrying the batch op id and the candidate's own branch -- expected [1,1,\"45052622-792d-43c8-9bcf-1b5d4ee52207\",\"45052622-792d-43c8-9bcf-1b5d4ee52207\",\"loom/af12",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(2) one drop event per candidate, both carrying the batch op id and the candidate's own branch -- expected [1,1,\"2f0624ee-f403-44ff-afcd-524f42734015\",\"2f0624ee-f403-44ff-afcd-524f42734015\",\"loom/dfae",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "d4a88f71b1cb26ba9dfb069376e8f78815af0130",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-30T09:20:55.014Z"
+ },
+ {
+  "id": "m2920-the-drop-event-never-flags-a-conflict",
+  "firstPass": "killed",
+  "scenario": "merge-batch-files-a-drop-event-per-dropped-candidate-with-its-own-reason-and-flags-a-conflict",
+  "check": "(3) the conflicting candidate's event is flagged conflict:true under the second batch's op id and names the cherry-pick conflict -- expected [1,true,true,true,true] got [1,false,true,true,true]",
+  "error": null,
+  "confirmation": {
+   "status": "unconfirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "other",
+     "check": null,
+     "error": "Error: the replay of settled merge_batch op 0448df1d-b9ae-4bcc-9814-7f541af22144 answered {\"ok\":false,\"opId\":\"0763a806-41f7-41c4-a498-2c50e37d63a2\",\"landed\":[],\"fallback\":[{\"workerSessionId\":\"8301ff7a"
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(3) the conflicting candidate's event is flagged conflict:true under the second batch's op id and names the cherry-pick conflict -- expected [1,true,true,true,true] got [1,false,true,true,true]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "d4a88f71b1cb26ba9dfb069376e8f78815af0130",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-30T09:20:55.014Z"
+ },
+ {
+  "id": "m2921-the-drop-event-carries-a-generic-reason",
+  "firstPass": "killed",
+  "scenario": "merge-batch-files-a-drop-event-per-dropped-candidate-with-its-own-reason-and-flags-a-conflict",
+  "check": "(2) the manager's settle note carries each candidate's event reason (clipped as the note clips it), and the two reasons differ -- expected [true,true,\"string\",true] got [false,false,\"string\",false]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(2) the manager's settle note carries each candidate's event reason (clipped as the note clips it), and the two reasons differ -- expected [true,true,\"string\",true] got [false,false,\"string\",false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(2) the manager's settle note carries each candidate's event reason (clipped as the note clips it), and the two reasons differ -- expected [true,true,\"string\",true] got [false,false,\"string\",false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "d4a88f71b1cb26ba9dfb069376e8f78815af0130",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-30T09:20:55.014Z"
+ },
+ {
+  "id": "m2922-a-second-merge-batch-gets-its-own-op",
+  "firstPass": "killed",
+  "scenario": "merge-batch-called-twice-for-the-same-candidates-runs-one-batch-and-hands-both-callers-its-result",
+  "check": "(held) a raw second call answers pending under the in-flight op's id, the one merge op row is that op and still unsettled, and the gate has run once -- expected [\"pending\",\"string\",[[true,true]],1] go",
+  "error": "Error: the replay of settled merge_batch op 01fef189-08b7-4e24-b972-a2f24c7b5fb9 answered {\"ok\":false,\"opId\":\"a28f288d-3748-499a-8b6d-2e26b2cecf5a\",\"landed\":[],\"fallback\":[{\"workerSessionId\":\"5c4c8a03",
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(held) a raw second call answers pending under the in-flight op's id, the one merge op row is that op and still unsettled, and the gate has run once -- expected [\"pending\",\"string\",[[true,true]],1] go",
+     "error": "Error: the replay of settled merge_batch op ef217088-f00f-4fd9-91b7-0c808a43fed4 answered {\"ok\":false,\"opId\":\"6fd57d6c-4350-41a8-bfc8-00c887224723\",\"landed\":[],\"fallback\":[{\"workerSessionId\":\"cdc8004a"
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(held) a raw second call answers pending under the in-flight op's id, the one merge op row is that op and still unsettled, and the gate has run once -- expected [\"pending\",\"string\",[[true,true]],1] go",
+     "error": "Error: the replay of settled merge_batch op abeb9410-5002-4818-b004-b781004208ad answered {\"ok\":false,\"opId\":\"c9fa5055-0c58-4793-9f2c-52ead437ff0a\",\"landed\":[],\"fallback\":[{\"workerSessionId\":\"6a5912d2"
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "d4a88f71b1cb26ba9dfb069376e8f78815af0130",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-30T09:20:55.014Z"
+ },
+ {
+  "id": "m2928-a-repeat-merge-batch-call-gets-a-counter-keyed-op-of-its-own",
+  "firstPass": "killed",
+  "scenario": "merge-batch-called-twice-for-the-same-candidates-runs-one-batch-and-hands-both-callers-its-result",
+  "check": "(held) a raw second call answers pending under the in-flight op's id, the one merge op row is that op and still unsettled, and the gate has run once -- expected [\"pending\",\"string\",[[true,true]],1] go",
+  "error": "Error: the replay of settled merge_batch op d7d9fc32-e2aa-454a-b4cb-cd93ccfdb3ac answered {\"ok\":false,\"opId\":\"ee665d79-d13a-42b4-90c9-fb4e3ec47512\",\"landed\":[],\"fallback\":[{\"workerSessionId\":\"04dd2bc7",
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(held) a raw second call answers pending under the in-flight op's id, the one merge op row is that op and still unsettled, and the gate has run once -- expected [\"pending\",\"string\",[[true,true]],1] go",
+     "error": "Error: the replay of settled merge_batch op d05bd558-12d1-47d8-9cc5-694099fa76c4 answered {\"ok\":false,\"opId\":\"6c377b6c-2374-416d-bef7-41460f4ab963\",\"landed\":[],\"fallback\":[{\"workerSessionId\":\"0d366eb6"
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(held) a raw second call answers pending under the in-flight op's id, the one merge op row is that op and still unsettled, and the gate has run once -- expected [\"pending\",\"string\",[[true,true]],1] go",
+     "error": "Error: the replay of settled merge_batch op 8c80f29c-70fd-41d3-89c0-b8de2506790e answered {\"ok\":false,\"opId\":\"2c3dd1a2-763e-4c9c-860e-84b8a5aae90e\",\"landed\":[],\"fallback\":[{\"workerSessionId\":\"05505f04"
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "d4a88f71b1cb26ba9dfb069376e8f78815af0130",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-30T09:20:55.014Z"
+ },
+ {
+  "id": "m2211-repeat-rejection-of-the-same-commit-notifies-again",
+  "firstPass": "killed",
+  "scenario": "pty-merge-rejection-note-is-withheld-for-a-done-card-and-repeated-for-a-rerun-only-when-the-commit-differs",
+  "check": "(D) re-running the same failing commit is refused again, reports notified false and adds no second note, while both rejections are recorded -- expected [false,false,1,2] got [false,true,2,2]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(D) re-running the same failing commit is refused again, reports notified false and adds no second note, while both rejections are recorded -- expected [false,false,1,2] got [false,true,2,2]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(D) re-running the same failing commit is refused again, reports notified false and adds no second note, while both rejections are recorded -- expected [false,false,1,2] got [false,true,2,2]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "d4a88f71b1cb26ba9dfb069376e8f78815af0130",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-30T09:20:55.014Z"
+ },
+ {
+  "id": "m2212-rejection-for-a-done-card-still-notifies",
+  "firstPass": "killed",
+  "scenario": "pty-merge-rejection-note-is-withheld-for-a-done-card-and-repeated-for-a-rerun-only-when-the-commit-differs",
+  "check": "(C) a rejection for a done card is recorded and sent to nobody: notified false and no note -- expected [false,false,0,1] got [false,true,1,1]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(C) a rejection for a done card is recorded and sent to nobody: notified false and no note -- expected [false,false,0,1] got [false,true,1,1]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(C) a rejection for a done card is recorded and sent to nobody: notified false and no note -- expected [false,false,0,1] got [false,true,1,1]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "d4a88f71b1cb26ba9dfb069376e8f78815af0130",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-30T09:20:55.014Z"
+ },
+ {
+  "id": "m2213-rejection-dedupe-ignores-which-commit-failed",
+  "firstPass": "killed",
+  "scenario": "pty-merge-rejection-note-is-withheld-for-a-done-card-and-repeated-for-a-rerun-only-when-the-commit-differs",
+  "check": "(E) the same reason for a new commit is a new rejection: notified true and a second note -- expected [false,true,2,3] got [false,false,1,3]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(E) the same reason for a new commit is a new rejection: notified true and a second note -- expected [false,true,2,3] got [false,false,1,3]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(E) the same reason for a new commit is a new rejection: notified true and a second note -- expected [false,true,2,3] got [false,false,1,3]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "d4a88f71b1cb26ba9dfb069376e8f78815af0130",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-30T09:20:55.014Z"
+ }
+]

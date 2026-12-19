@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m8164-chat-history-cap-is-199-r25",
+  "firstPass": "killed",
+  "scenario": "db-the-companion-chat-history-is-chronological-isolated-per-session-records-a-reply-with-or-without-a-viewer-and-keeps-the-newest-two-hundred",
+  "check": "(3) 205 owner lines leave the newest 200, the oldest five dropped, in order (TS L93 to L95) -- expected [[\"user\",\"cap-005\"],[\"user\",\"cap-006\"],[\"user\",\"cap-007\"],[\"user\",\"cap-008\"],[\"user\",\"cap-009\"],[\"user\",\"cap-010\"],[\"user\",\"cap-011\"],[\"user\",\"cap-012\"],[\"user\",\"cap-013\"],[\"user\",\"cap-014\"],",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(3) 205 owner lines leave the newest 200, the oldest five dropped, in order (TS L93 to L95) -- expected [[\"user\",\"cap-005\"],[\"user\",\"cap-006\"],[\"user\",\"cap-007\"],[\"user\",\"cap-008\"],[\"user\",\"cap-009\"],[\"user\",\"cap-010\"],[\"user\",\"cap-011\"],[\"user\",\"cap-012\"],[\"user\",\"cap-013\"],[\"user\",\"cap-014\"],",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(3) 205 owner lines leave the newest 200, the oldest five dropped, in order (TS L93 to L95) -- expected [[\"user\",\"cap-005\"],[\"user\",\"cap-006\"],[\"user\",\"cap-007\"],[\"user\",\"cap-008\"],[\"user\",\"cap-009\"],[\"user\",\"cap-010\"],[\"user\",\"cap-011\"],[\"user\",\"cap-012\"],[\"user\",\"cap-013\"],[\"user\",\"cap-014\"],",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "91fda74a22af54bc33c23620925d56284493bae7",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-17T13:58:20.743Z"
+ }
+]

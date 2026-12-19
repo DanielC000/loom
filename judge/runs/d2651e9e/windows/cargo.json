@@ -1,0 +1,34 @@
+{
+  "mode": "cargo",
+  "oses": [
+    "windows",
+    "linux"
+  ],
+  "packages": [
+    "loom"
+  ],
+  "testFilter": [
+    "boot::pin_tests::usage_gate::",
+    "boot::pin_tests::usage_guard::",
+    "usage::tests::"
+  ],
+  "expectTests": [
+    "boot::pin_tests::usage_gate::an_unswapped_home_leaves_the_gate_as_the_record_and_the_window_say",
+    "boot::pin_tests::usage_gate::a_swap_no_assertion_has_seen_yet_holds_the_gate_and_marks_the_home_refused",
+    "boot::pin_tests::usage_gate::a_refused_cap_record_holds_the_gate_and_the_hold_outlives_the_swap",
+    "boot::pin_tests::usage_gate::a_gate_read_after_the_store_closed_holds_and_does_not_mark_the_home_refused",
+    "boot::pin_tests::usage_gate::the_gate_the_orchestration_builds_stays_held_after_a_refused_swap_and_is_open_on_an_untouched_home",
+    "boot::pin_tests::usage_guard::a_record_and_both_clears_while_the_home_led_elsewhere_touch_neither_home_and_work_once_it_is_back",
+    "boot::pin_tests::usage_guard::a_record_after_the_store_closed_is_refused_as_a_released_pin_and_does_not_mark_the_home_refused",
+    "usage::tests::a_refused_home_check_holds_the_gate_before_the_window_or_the_record_is_read",
+    "usage::tests::the_home_check_is_asked_before_the_record_is_read",
+    "usage::tests::the_gate_reads_tmp_claude_usage_json_under_the_home_it_was_given",
+    "usage::tests::an_unreadable_window_holds_the_gate_closed_even_with_no_record"
+  ],
+  "expectOses": [
+    "windows",
+    "linux"
+  ],
+  "tag": "d2651e9e-cargo",
+  "retention_days": 7
+}

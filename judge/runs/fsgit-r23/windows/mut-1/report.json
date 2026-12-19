@@ -1,0 +1,90 @@
+[
+ {
+  "id": "m5972-a-clear-of-one-claimant-does-not-name-a-torn-file-another-claimant-shares",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-clear-of-one-of-two-missing-folders-sharing-a-torn-latch-keeps-the-file-and-both-return-on-a-restart-until-it-is-cleared-by-id",
+  "check": "(clear w2 alone) the whole reason says the cleared folder shares the file and MAY RE-DIVERT, naming the other folder (the shared-file mark) -- expected \"this identity's own quarantine record is lifted, but it shares a corrupt/unreadable latch file that is still needed by 1 other pending claimant(s) (<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-5fRBDD\\\\",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(clear w2 alone) the whole reason says the cleared folder shares the file and MAY RE-DIVERT, naming the other folder (the shared-file mark) -- expected \"this identity's own quarantine record is lifted, but it shares a corrupt/unreadable latch file that is still needed by 1 other pending claimant(s) (<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-KRnQtn\\\\",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(clear w2 alone) the whole reason says the cleared folder shares the file and MAY RE-DIVERT, naming the other folder (the shared-file mark) -- expected \"this identity's own quarantine record is lifted, but it shares a corrupt/unreadable latch file that is still needed by 1 other pending claimant(s) (<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-HCfylu\\\\",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "ebe47332309df03fa22b9a68005de95cbd40682f",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-07T04:19:20.476Z"
+ },
+ {
+  "id": "m5973-a-clear-of-one-claimant-forgets-the-claimant-that-holds-a-temp-file",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-clear-of-one-of-two-missing-folders-sharing-a-torn-tmp-latch-keeps-the-file-and-both-return-on-a-restart",
+  "check": "(clear w2 alone) the whole reason says the cleared folder shares the file and MAY RE-DIVERT, naming the other folder (the shared-file mark) -- expected \"this identity's own quarantine record is lifted, but it shares a corrupt/unreadable latch file that is still needed by 1 other pending claimant(s) (<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-wSVZEt\\\\",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(clear w2 alone) the whole reason says the cleared folder shares the file and MAY RE-DIVERT, naming the other folder (the shared-file mark) -- expected \"this identity's own quarantine record is lifted, but it shares a corrupt/unreadable latch file that is still needed by 1 other pending claimant(s) (<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-sAkJOx\\\\",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(clear w2 alone) the whole reason says the cleared folder shares the file and MAY RE-DIVERT, naming the other folder (the shared-file mark) -- expected \"this identity's own quarantine record is lifted, but it shares a corrupt/unreadable latch file that is still needed by 1 other pending claimant(s) (<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-GEUIdH\\\\",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "ebe47332309df03fa22b9a68005de95cbd40682f",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-07T04:19:20.476Z"
+ }
+]

@@ -1,0 +1,27 @@
+{
+  "mode": "cargo",
+  "oses": [
+    "windows"
+  ],
+  "packages": [
+    "loom",
+    "loom-store"
+  ],
+  "testFilter": [
+    "recycle_settle::a_late_ready",
+    "recycle_settle::a_hand_back_whose",
+    "lineage::tests::the_general_alert_match",
+    "queued_messages::tests::a_remint_of",
+    "the_hand_back_re"
+  ],
+  "expectTests": [
+    "resume::tests::recycle_settle::a_late_ready_resolves_a_halted_alert",
+    "resume::tests::recycle_settle::a_late_ready_resolves_a_non_timeout_alert",
+    "resume::tests::recycle_settle::a_hand_back_whose_durable_read_fails_files_no_recovery_and_no_nudge_but_still_clears_the_marker",
+    "lineage::tests::the_general_alert_match_takes_any_reason_and_halted_alerts_but_only_the_latest_fleet_event_naming_the_successor",
+    "queued_messages::tests::a_remint_of_a_record_resolved_since_it_was_read_appends_nothing_and_says_so",
+    "the_hand_back_re_mints_the_dead_successors_unresolved_records_onto_the_predecessor_with_no_stale_purge"
+  ],
+  "tag": "cargo",
+  "retention_days": 7
+}

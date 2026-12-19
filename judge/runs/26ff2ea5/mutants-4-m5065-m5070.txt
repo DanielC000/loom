@@ -1,0 +1,20 @@
+RAM-GATE FreePhysicalMemory=3190420KB min=2621440KB waited=64s at 2026-12-05T12:29:49.110Z
+m5065-the-refusal-marker-loses-the-user-name-category -> tools/scrub-selftest.mjs: exit 1, 1 FAIL line(s)
+    FAIL  the refusal marker names a category, never the name
+m5065-the-refusal-marker-loses-the-user-name-category -> tools/gated-run-selftest.mjs: exit 1, 1 FAIL line(s)
+    FAIL  gated-run refuses a user name that survives (split across two lines): exit 211, a category in the log, never the name
+m5066-gated-run-does-not-export-the-derived-names -> tools/gated-run-selftest.mjs: exit 1, 5 FAIL line(s)
+    FAIL  remoteScrubEnv names the login user (id -un) as JUDGE_SCRUB_BARE_NAMES
+    FAIL  remoteScrubEnv adds ssh -G's user (a safety net) and the caller's list, lower-cased and once
+    FAIL  remoteScrubEnv: a user line of ssh -G that is no usable name is ignored, never fatal
+    FAIL  remoteScrubEnv accepts CRLF line endings and no trailing newline, and refuses a failed or timed-out probe
+m5067-the-home-line-is-not-checked -> tools/gated-run-selftest.mjs: exit 1, 1 FAIL line(s)
+    FAIL  remoteScrubEnv refuses (null, so exit 2) every login output that is not exactly an absolute home line then a usable user name: a banner for the home; no user line; an empty user line; a third li
+m5068-extra-login-output-lines-are-accepted -> tools/gated-run-selftest.mjs: exit 1, 0 FAIL line(s)
+m5069-a-failed-login-probe-does-not-refuse -> tools/gated-run-selftest.mjs: exit 1, 0 FAIL line(s)
+m5069-a-failed-login-probe-does-not-refuse -> tools/scrub-selftest.mjs: exit 1, 2 FAIL line(s)
+    FAIL  scrub-log --remote: ssh could not run the login probe: refused with exit 2, the file untouched
+    FAIL  scrub-log --remote: the probe answered a banner: refused with exit 2, the file untouched
+m5070-scrub-log-remote-ignores-the-derived-names -> tools/scrub-selftest.mjs: exit 1, 1 FAIL line(s)
+    FAIL  scrub-log --remote: the login user (id -un over ssh) and ssh -G's user are replaced by <user> as whole words, a longer word is kept
+EXIT=0

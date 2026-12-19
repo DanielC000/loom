@@ -1,0 +1,13 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-b6775e94a8907a89d5d7ca033b7d71992f806090-20b8bf56/packages/daemon/.judge-mutant-m00-control-identity/index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+PASS  pty-escalation-notice-states-its-filing-instant-and-the-cards-column-read-at-delivery  an escalation delivered to an idle Lead states the instant the card was created, and a notice queued behind a busy Lead whose card was closed meanwhile states the closed column as terminal with a read time after the filing instant  (10 checks, 27508ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+1/1 scenarios green, 10 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:4002001) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=0

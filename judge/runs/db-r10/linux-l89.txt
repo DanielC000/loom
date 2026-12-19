@@ -1,0 +1,3 @@
+OK   m2589-a-resume-leaves-the-session-archived  exit=1  killed (rule-3 confirmed) by db-resume-lets-a-human-force-a-retired-recycle-successor-once-and-the-next-automatic-wake-refuses-it-again: x a human resume is refused while the predecessor is live, naming it -- expected [409,"07506f07-d3bf-44df-926c-ba51d68d3d53","exited"] got [200,null,"  359s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)

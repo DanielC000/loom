@@ -1,0 +1,4 @@
+mem=4117348
+OK   m2617-a-retain-event-with-no-tip-is-read-as-an-unreadable-commit  exit=1  killed (rule-3 confirmed) by merge-batch-retained-branch-with-an-unusable-hold-record-is-refused-naming-what-is-missing: x (no-tip) the review presents no late range and warns that the retain event records no readable tip -- expected [null,true] got [null,false]  567s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)

@@ -1,0 +1,6 @@
+RAM-GATE FreePhysicalMemory=4491624KB min=2621440KB waited=0s at 2026-12-01T10:58:42Z
+OK   m3745-control-identity-rest-r12-scenarios  exit=0  (control: must be green)  81s
+OK   m3755-refresh-resends-the-persona-twice  exit=1  killed (rule-3 confirmed) by ws-companion-tier2-commands-ack-in-chat-and-never-become-a-turn-and-help-flags-every-dm-only-command: x (/refresh) re-sent the persona to the engine exactly once, counted by occurrence in everything typed up to the ordinary line after it -- expected 1   69s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control green; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

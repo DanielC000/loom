@@ -1,0 +1,4 @@
+tag	run	snapshot
+ec1fe86d-r13-scenarios	50046455786	cf9ab36a299e6a3a67cb3903eb6fab5a46a54112
+ec1fe86d-r13-mutants	50046455834	226434a327e90f359e3f3e33641a128aa5bbabb8
+# source: tip bd32b1838; scenarios 10/10 (70 checks) windows+linux; mutants m8020-m8024,m8026-m8030 all killed rule-3 windows+linux, m00 controls green

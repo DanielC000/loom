@@ -1,0 +1,11 @@
+RAM-GATE FreePhysicalMemory=976000KB min=524288KB waited=0s at 2026-12-12T07:27:42.324Z
+judgebox run, commit daf2e9ca71c0cde44fa22e5a154f423935d8f68e tree 48dae021af8f0318d81d5625e0fecf11e07898e1 (card f9e197c0, leg loop, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: sh judge/runs/f9e197c0/loop.sh 250 1 0 recovery::the_early_settle_reconcile_runs_before_the_stale_reconcile_so_the_derivation_sees_the_corrected_lineage
+MEM MemAvailable: 8318304 kB
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 58.72s
+  Executable tests/boot_order.rs (target/debug/deps/boot_order-43340e0cc5d20580)
+BIN=<home>/loom-judge/f9e197c0-loop-4319/target/debug/deps/boot_order-43340e0cc5d20580 iterations=250 test-threads=1 burners=0 filter=recovery::the_early_settle_reconcile_runs_before_the_stale_reconcile_so_the_derivation_sees_the_corrected_lineage
+burner pids:
+LOOP-DONE runs=250 failed=0 runs-that-waited-out-a-refusal=0 elapsed=115s
+EXIT-loop=0
+EXIT=0

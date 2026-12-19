@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m6773-the-merged-commit-map-cache-ignores-the-base-r32-three-workers",
+  "firstPass": "killed",
+  "scenario": "boot-sweep-reads-two-bases-for-one-repository-when-two-projects-share-its-path",
+  "check": "project 2's worker, read against the checked-out stray branch, was finalized -- expected [1,\"done\",false] got [0,\"review\",true]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "project 2's worker, read against the checked-out stray branch, was finalized -- expected [1,\"done\",false] got [0,\"review\",true]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "project 2's worker, read against the checked-out stray branch, was finalized -- expected [1,\"done\",false] got [0,\"review\",true]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "adfafcad0dfe648c4f9241c4575a94471f237afe",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-10T11:07:23.548Z"
+ }
+]

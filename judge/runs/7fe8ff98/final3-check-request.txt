@@ -1,0 +1,21 @@
+RAM-GATE FreePhysicalMemory=8500764KB min=2621440KB waited=0s at 2026-12-11T04:19:29.109Z
+OK   7 filters (at most 8)
+OK   16 expectTests (at most 16)
+OK   expected resume::tests::stop::a_hard_stop_kills_the_tree_at_once_and_the_session_leaves_the_registry is a passing test in the log and selected by a filter
+OK   expected resume::tests::stop::a_graceful_stop_sends_ctrl_c_and_does_not_kill_a_session_that_exits_on_it is a passing test in the log and selected by a filter
+OK   expected resume::tests::stop::a_hard_stop_during_a_graceful_one_kills_promptly is a passing test in the log and selected by a filter
+OK   expected resume::tests::stop::an_unknown_session_is_answered_and_leaves_no_trace is a passing test in the log and selected by a filter
+OK   expected resume::tests::stop::stopping_a_worker_cancels_its_wakes_and_files_the_retirement_before_the_answer is a passing test in the log and selected by a filter
+OK   expected resume::tests::stop::stopping_anything_but_a_worker_retires_nothing is a passing test in the log and selected by a filter
+OK   expected resume::tests::stop::the_shutdown_waits_for_a_stop_that_was_answered_but_has_not_finished is a passing test in the log and selected by a filter
+OK   expected session_routes::stop_tests::only_a_body_mode_of_hard_is_a_hard_stop is a passing test in the log and selected by a filter
+OK   expected session_routes::stop_tests::an_unknown_session_is_not_an_error is a passing test in the log and selected by a filter
+OK   expected session_routes::stop_tests::a_failed_retirement_is_the_default_500 is a passing test in the log and selected by a filter
+OK   expected wakes::tests::cancelling_a_sessions_wakes_removes_exactly_that_sessions_and_counts_them is a passing test in the log and selected by a filter
+OK   expected a_hard_stop_during_a_start_kills_the_engine_once_it_is_up is a passing test in the log and selected by a filter
+OK   expected a_graceful_stop_during_a_start_reaches_the_engine_once_it_is_up is a passing test in the log and selected by a filter
+OK   expected a_hard_stop_outranks_a_graceful_one_recorded_for_the_same_start is a passing test in the log and selected by a filter
+OK   expected a_start_that_fails_after_a_pending_stop_ends_clean_and_leaves_no_stop_behind is a passing test in the log and selected by a filter
+OK   expected resume::tests::stop::a_stop_during_a_resumes_start_kills_the_engine_that_comes_up_and_files_the_retirement_first is a passing test in the log and selected by a filter
+OK   17 tests of the card in the log, 16 expected, all selected
+EXIT=0

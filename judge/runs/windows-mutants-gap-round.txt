@@ -1,0 +1,76 @@
+# Mutants added or re-targeted by card 0085e66c, each run alone against a mutated copy of the built TS daemon (node judge/mutants/run-mutants.mjs --only <id>), no control run: the 307-scenario unmutated tree is the control (windows-gap-round-chunks.txt).
+# m441 first died on a timed-out wait (an error, not an assertion); its scenario was changed to assert, and the second line is the re-run.
+### mut1
+OK   m440-pinned-geometry-reports-platform-default  exit=1  killed by e2e-terminal-pinned-geometry: x a session started after the override is pinned to it -- expected [60,16] got [80,24]  12s
+OK   m441-shell-delete-keeps-the-shell  exit=1  killed by e2e-terminal-shell-echo: ! Error: timed out waiting for shell gone from the list |     at waitFor (file:///<home>..........loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b
+OK   m442-shell-list-empty  exit=1  killed by e2e-terminal-shell-echo: x it is listed -- not listed  3s
+OK   m443-board-position-not-validated  exit=1  killed by e2e-board-position-priority-writes: x a string position is refused -> HTTP 400 -- got 200: {"ok":true}  2s
+OK   m444-board-any-priority-accepted  exit=1  killed by e2e-board-position-priority-writes: x an unknown priority is refused -> HTTP 400 -- got 200: {"ok":true}  2s
+OK   m445-board-child-done-never-counted  exit=1  killed by e2e-board-hierarchy-rollups: x epic rollup counts 2 children, 1 done -- expected [2,1] got [2,0]  2s
+OK   m446-board-open-blocker-count-zero  exit=1  killed by e2e-board-hierarchy-rollups: x k1 reports one open blocker with its title -- expected [1,{"id":"0b7883af-bb3c-4ce8-b815-e24c0c5e2047","title":"blocker"}] got [0,{"id":"0b7
+OK   m447-board-blocks-cycle-allowed  exit=1  killed by e2e-board-relation-edits-and-released-edges: x a two-card cycle among live edges is refused -> HTTP 400 -- got 200: {"ok":true}  2s
+OK   m448-board-released-edge-reads-live  exit=1  killed by e2e-board-relation-edits-and-released-edges: x the edge survives as released history -- expected [["1b04b90e-bdc2-467d-a3eb-ea03d6f9582c"],true,false] got [["1b04b90e-bdc
+### mut2
+OK   m441-shell-delete-keeps-the-shell  exit=1  killed by e2e-terminal-shell-echo: x a deleted shell is no longer listed -- still listed  23s
+OK   m449-connection-header-name-not-validated  exit=1  killed by e2e-connections-api-key-header-and-host-rules: x an invalid header name -> HTTP 400 -- got 200: {"id":"cbe1ba6b-d652-4225-821f-3fbe507a41bc","name":"cn-11248-mwj9n0
+OK   m450-connection-header-on-bearer-accepted  exit=1  killed by e2e-connections-api-key-header-and-host-rules: x a header on a bearer connection is refused -- expected [400,"apiKeyHeader applies to an api-key connection only"] g
+OK   m451-connection-url-host-accepted  exit=1  killed by e2e-connections-api-key-header-and-host-rules: x names the scheme and the plain-http opt-in -- {"error":"host must not contain a path, query, fragment, user info or backsla
+OK   m452-connection-plain-http-opt-in-not-reported  exit=1  killed by e2e-connections-api-key-header-and-host-rules: x the opt-in is stored -- expected true got undefined  2s
+OK   m453-profile-partial-put-drops-harness  exit=1  killed by e2e-profile-harness-persistence: x restrictedTools on a codex profile -> HTTP 400 -- got 200: {"id":"bd67a1fc-885d-4a14-8669-5cc2464d0769","name":"prof-9860-mwj9nbco-1
+OK   m454-profile-codex-with-restricted-tools-accepted  exit=1  killed by e2e-profile-harness-persistence: x restrictedTools on a codex profile -> HTTP 400 -- got 200: {"id":"17af59d6-f85c-465f-b4d1-82bd55e73d89","name":"prof-1688
+OK   m455-reference-repo-not-checked-for-git  exit=1  killed by e2e-settings-project-repos-and-reference-repos: x a non-repo path is refused -> HTTP 400 -- got 200: {"id":"2877df38-e24c-4016-8cc6-a36f7c90eb23","name":"p-10668-mwj9
+OK   m456-repo-entry-drops-landing-check-command  exit=1  killed by e2e-settings-project-repos-and-reference-repos: x both commands are stored on the entry -- expected {"key":"side","path":"<home>...........\AppData\\Local\\Temp\\
+OK   m457-token-rotate-closes-no-socket  exit=1  killed by e2e-gateway-token-lifecycle-closes-sockets: x rotated: /ws/fleet is closed 1008 with the named reason -- expected {"code":1008,"reason":"gateway token rotated"} got null  
+OK   m458-token-delete-closes-no-socket  exit=1  killed by e2e-gateway-token-lifecycle-closes-sockets: x deleted: /ws/fleet is closed 1008 with the named reason -- expected {"code":1008,"reason":"gateway token deleted"} got null  
+OK   m459-pdf-gets-the-sandbox-csp  exit=1  killed by e2e-gateway-remote-vault-and-attachments: x a PDF embed gets the real bytes as application/pdf with no sandbox CSP and no forced download -- expected [200,"application/pdf","%P
+OK   m460-pdf-document-load-not-a-download  exit=1  killed by e2e-gateway-remote-vault-and-attachments: x the same PDF opened as a top-level document is a download -- expected [200,"attachment"] got [200,null]  10s
+OK   m461-svg-not-forced-to-download  exit=1  killed by e2e-gateway-remote-vault-and-attachments: x a scriptable SVG is never served inline: it is a forced download under the sandbox CSP -- {"content-type":"image/svg+xml","content
+OK   m462-query-token-accepted-on-plain-route  exit=1  killed by e2e-gateway-token-gate-and-tiers: x a ?token= query is NOT accepted on a plain HTTP route -> HTTP 401 -- got 200: {"version":"0.32.0"}  4s
+OK   m463-tier0-open-to-a-token-holder  exit=1  killed by e2e-gateway-token-gate-and-tiers: x Tier-0 platform config read is refused even with a valid token -- expected [403,{"error":"forbidden"}] got [200,{"override":{"remoteAcce
+OK   m464-proxy-untrusted-host-allowed  exit=1  killed by e2e-gateway-token-gate-and-tiers: x an untrusted Host header is refused 403 with the host-header body even with a valid token -- expected [403,{"error":"host header not all
+OK   m465-remote-viewer-attaches-to-a-host-shell  exit=1  killed by e2e-gateway-remote-terminal-is-view-only: x a host shell is refused to a remote viewer with the named 1008 reason -- expected {"code":1008,"reason":"host shell te
+### mut3
+OK   m466-platform-config-per-key-null-keeps-the-key  exit=1  killed by e2e-settings-platform-bounds-and-merge: x the cleared key is gone from the override while its siblings stay -- expected [false,120000,3960000] got [true,12000
+OK   m467-profile-document-conversion-reads-off  exit=1  killed by e2e-profile-document-conversion-and-agent-connection-grant: x a profile GET reads it back on -- expected true got false  2s
+OK   m468-agent-connection-grant-not-stored  exit=1  killed by e2e-profile-document-conversion-and-agent-connection-grant: x the grant reads back on the agent list -- expected ["f4250302-0061-4c42-8f83-ef22327e721e"] got []  2s
+OK   m469-image-attachment-forced-download  exit=1  killed by e2e-gateway-remote-vault-and-attachments: x an image attachment is served byte-exact as image/png, inline, under the strict policy -- expected [200,"image/png",true,nul
+### mut4
+OK   m470-token-buckets-shared  exit=1  killed by e2e-gateway-per-token-rate-limit: x another token has its own bucket -- expected 200 got 429  63s
+OK   m471-429-carries-no-retry-after  exit=1  killed by e2e-gateway-per-token-rate-limit: x Retry-After is a whole number of seconds in 1..60 -- undefined  64s
+### mut5
+OK   m360-kickoff-reference-repo-heading-reworded  exit=1  killed by contract-worker-kickoff-full-text: x golden kickoff -- contract-worker-kickoff-full-text.kickoff.txt  32s
+OK   m361-kickoff-registry-heading-reworded  exit=1  killed by contract-worker-kickoff-full-text: x golden kickoff -- contract-worker-kickoff-full-text.kickoff.txt  32s
+OK   m362-kickoff-startup-prompt-separator-changed  exit=1  killed by contract-worker-kickoff-full-text: x golden kickoff -- contract-worker-kickoff-full-text.kickoff.txt  32s
+OK   m363-kickoff-memory-intro-reworded  exit=1  killed by contract-worker-kickoff-full-text: x golden kickoff -- contract-worker-kickoff-full-text.kickoff.txt  32s
+### mut6
+OK   m250-merge-confirm-reuses-a-different-op-id  exit=1  killed by contract-responses-orchestration-fleet-and-landing: x the merge reuses the worker's own run_gate verdict: reusedOpId is that run's opId -- expected "344542ca-cb7c
+### mut7
+OK   m364-manager-daemon-restart-description-changed  exit=1  killed by contract-tools-list-manager-supervised: x golden orchestration -- contract-tools-list-manager-supervised.orchestration.json  8s
+OK   m365-platform-daemon-restart-description-changed  exit=1  killed by contract-tools-list-platform-dev: x golden platform -- contract-tools-list-platform-dev.platform.json  7s
+### mut8
+OK   m251-owed-gate-ignored-under-a-wide-interval  exit=1  killed by merge-gate-red-owed-gate-forces-a-landing-under-a-wide-interval: x the gate is still owed, the counter did not move, and the failure is kept -- expected [true,0,
+### mut9
+OK   m252-batch-stamps-the-trailer-on-every-landed-commit  exit=1  killed by batch-merge-red-gate-conflict-drop-order-and-authorship: x the batch reports exactly the clean branch as landed -- {"ok":false,"opId":"ff83bb52-8175-42ab
+### mut10
+OK   m253-batch-lands-newest-work-first  exit=1  killed by batch-merge-lands-oldest-work-first-skips-a-main-forward-merge-drops-a-content-merge-and-forfeits-when-main-moves: x the older work is on main first although it was named 
+OK   m254-batch-ignores-main-moving-during-the-gate  exit=1  killed by batch-merge-lands-oldest-work-first-skips-a-main-forward-merge-drops-a-content-merge-and-forfeits-when-main-moves: x every candidate is handed to a per-branch 
+### mut11
+OK   m255-batch-accepts-a-content-merge-commit  exit=1  killed by batch-merge-lands-oldest-work-first-skips-a-main-forward-merge-drops-a-content-merge-and-forfeits-when-main-moves: x only the clean branch lands -- expected ["62ec8
+OK   m256-batch-drops-a-main-forward-merge  exit=1  killed by batch-merge-lands-oldest-work-first-skips-a-main-forward-merge-drops-a-content-merge-and-forfeits-when-main-moves: x a branch whose only merge commit is a main-forward 
+### mut12
+OK   m257-queued-worker-message-reports-no-position  exit=1  killed by orch-worker-message-delivery-itself-arms-busy: x the next message queues at position 1 -- expected [false,true,1] got [false,true,0]  28s
+OK   m258-lead-project-configure-skips-schema-validation  exit=1  killed by connections-are-not-a-project-config-field: x the Platform Lead's project_configure refuses a connections key naming it -- {"ok":true,"projectId":"cc40d81
+### mut13
+OK   m259-exited-view-keeps-archived-dead-sessions  exit=1  killed by companion-session-state-an-archived-dead-session-leaves-the-exited-view: x the dead archived session leaves the exited view and the resumable one stays -- expec
+### mut14
+OK   m260-gate-priority-inverted  exit=1  killed by gate-slots-are-shared-by-self-checks-and-merges-and-a-merge-outranks-a-later-self-check: x they ran one at a time: the first self-check, then the merge, then the queued self-chec
+OK   m261-gate-cap-ignored  exit=1  killed by gate-slots-are-shared-by-self-checks-and-merges-and-a-merge-outranks-a-later-self-check: x one gate slot: a self-check from another project waits behind the running one -- expected [1,
+### mut15
+OK   m262-lead-batch-update-hides-a-per-id-error  exit=1  killed by platform-cross-project-task-unknown-column-unknown-project-and-prefix: x a bad id in a batch reports its own error and the good ones still apply -- [{"taskId":"3e
+### mut15b
+OK   m263-lead-batch-update-accepts-a-title  exit=1  killed by platform-cross-project-task-unknown-column-unknown-project-and-prefix: x taskIds with a title is refused  8s
+OK   m264-allow-duplicate-still-advises  exit=1  killed by platform-cross-project-task-unknown-column-unknown-project-and-prefix: x allowDuplicate creates it with no advisory -- {"id":"95ad2fc4-81a7-4a54-aa6b-c44ae962e0b3","projec
+### mut16
+OK   m267-batch-commit-kill-raises-no-latch  exit=1  killed by merge-quarantine-batch-candidate-commit-raise: x the unconfirmed kill raised one latch -- expected 1 got 0  183s
+### mut17
+OK   m366-linked-manager-peer-list-description-changed  exit=1  killed by contract-tools-list-manager-linked: x golden orchestration -- contract-tools-list-manager-linked.orchestration.json  9s

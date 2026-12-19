@@ -1,0 +1,78 @@
+RAM-GATE FreePhysicalMemory=1277580KB min=524288KB waited=0s at 2026-12-08T08:40:33.723Z
+judgebox run, commit b940cf6c83c408568bc14201fa739a6d1b2a6686 tree 6651abc5648c90dbc0306545f141b49bd490212b (card f6235db9, leg mutants2, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/f6235db9/mutants-r2.json m6297 m6301 m6302 m6315 m6316 m6317 m6318 m6319
+MEM MemAvailable: 11373640 kB
+== control (unmutated): loom-session start_with _  ran=14 failed=0
+== m6297 a-park-wake-judges-the-cap-after-the-claim  file=crates/loom-session/src/claim.rs  filter=_
+-  self == ClaimMode::ParkWake
++  false
+m6297 KILLED ran=14 failed=2
+test a_full_cap_gives_way_to_a_refusal_of_the_claims_facts ... FAILED
+test each_resume_path_judges_the_cap_and_the_claim_as_the_reference_does ... FAILED
+test result: FAILED. 12 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+thread 'a_full_cap_gives_way_to_a_refusal_of_the_claims_facts' (2590311) panicked at crates/loom-session/tests/start_with.rs:363:5:
+  left: Parked
+ right: CapFull { cap: 1 }
+thread 'each_resume_path_judges_the_cap_and_the_claim_as_the_reference_does' (2590332) panicked at crates/loom-session/tests/start_with.rs:334:5:
+== control (unmutated): loom-session lib tests  ran=163 failed=0
+== m6301 a-park-wakes-full-cap-is-not-transient  file=crates/loom-session/src/claim.rs  filter=tests
+-  transient: mode == ClaimMode::ParkWake }
++  transient: false }
+m6301 KILLED ran=163 failed=1
+test claim::tests::only_a_claim_that_clears_on_its_own_is_transient ... FAILED
+test result: FAILED. 162 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+thread 'claim::tests::only_a_claim_that_clears_on_its_own_is_transient' (2591187) panicked at crates/loom-session/src/claim.rs:308:9:
+== m6302 a-managers-resume-judges-the-cap-before-the-claim  file=crates/loom-session/src/claim.rs  filter=_
+-  self == ClaimMode::ParkWake
++  matches!(self, ClaimMode::ParkWake | ClaimMode::WorkerResume)
+m6302 KILLED ran=14 failed=1
+test each_resume_path_judges_the_cap_and_the_claim_as_the_reference_does ... FAILED
+test result: FAILED. 13 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+thread 'each_resume_path_judges_the_cap_and_the_claim_as_the_reference_does' (2591739) panicked at crates/loom-session/tests/start_with.rs:327:5:
+  left: CapFull { cap: 1 }
+ right: LiveWorker
+== m6315 a-managers-resume-cap-refusal-uses-the-spawn-wording  file=crates/loom-session/src/claim.rs  filter=tests
+-  format!("worker concurrency cap reached ({cap}); retry when a slot frees (a resume is not queued)")
++  format!("concurrency cap reached ({cap})")
+m6315 KILLED ran=163 failed=1
+test claim::tests::every_refusal_carries_the_reference_wording_for_its_path ... FAILED
+test result: FAILED. 162 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+thread 'claim::tests::every_refusal_carries_the_reference_wording_for_its_path' (2592085) panicked at crates/loom-session/src/claim.rs:296:13:
+  left: "concurrency cap reached (3)"
+ right: "worker concurrency cap reached (3); retry when a slot frees (a resume is not queued)"
+== m6316 a-full-cap-does-not-ask-the-claims-facts-first  file=crates/loom-session/src/registry.rs  filter=_
+-  Err(StartError::Refused(full)) if matches!(full.kind, ClaimRefusal::CapFull { .. }) && !claim.mode.cap_before_claim() => {
++  Err(StartError::Refused(full)) if false && matches!(full.kind, ClaimRefusal::CapFull { .. }) && !claim.mode.cap_before_claim() => {
+m6316 KILLED ran=14 failed=1
+test a_full_cap_gives_way_to_a_refusal_of_the_claims_facts ... FAILED
+test result: FAILED. 13 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+thread 'a_full_cap_gives_way_to_a_refusal_of_the_claims_facts' (2592627) panicked at crates/loom-session/tests/start_with.rs:357:5:
+  left: CapFull { cap: 1 }
+ right: MergeInFlight { op: "op7" }
+== m6317 a-recycles-successor-and-predecessor-count-twice  file=crates/loom-session/src/registry.rs  filter=_
+-  Slot::Starting { replaces: Some(old), .. } => sessions.get(old).is_some_and(same_manager),
++  Slot::Starting { replaces: Some(_), .. } => false,
+m6317 KILLED ran=14 failed=1
+test a_recycles_starting_successor_and_its_live_predecessor_are_one_cap_seat ... FAILED
+test result: FAILED. 13 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+thread 'a_recycles_starting_successor_and_its_live_predecessor_are_one_cap_seat' (2593040) panicked at crates/loom-session/tests/start_with.rs:378:5:
+== m6318 a-recycle-checks-the-start-in-flight-before-the-live-holder  file=crates/loom-session/src/registry.rs  filter=_
+-  (false, false) => [&live_holder, &spawn_in_flight, &cap_full],
++  (false, false) if claim.mode == ClaimMode::Recycle => [&spawn_in_flight, &live_holder, &cap_full],
+        (false, false) => [&live_holder, &spawn_in_flight, &cap_full],
+m6318 KILLED ran=14 failed=1
+test a_recycle_with_a_start_in_flight_and_another_live_holder_names_the_live_holder ... FAILED
+test result: FAILED. 13 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+thread 'a_recycle_with_a_start_in_flight_and_another_live_holder_names_the_live_holder' (2593443) panicked at crates/loom-session/tests/start_with.rs:412:5:
+  left: (SpawnInFlight, None)
+ right: (LiveWorker, Some("q"))
+== m6319 the-panic-path-does-not-wait-for-the-actors-own-exit-write  file=crates/loom-session/src/registry.rs  filter=tests
+-              actors_write.wait().await;
++              drop(actors_write);
+m6319 KILLED ran=163 failed=1
+test tests_exit_write::a_panic_after_the_actors_exit_write_started_holds_the_id_until_that_write_has_ended ... FAILED
+test result: FAILED. 162 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+thread 'tests_exit_write::a_panic_after_the_actors_exit_write_started_holds_the_id_until_that_write_has_ended' (2593942) panicked at crates/loom-session/src/actor.rs:239:9:
+thread 'tests_exit_write::a_panic_after_the_actors_exit_write_started_holds_the_id_until_that_write_has_ended' (2593942) panicked at crates/loom-session/src/tests_exit_write.rs:258:5:
+EXIT-mutants2=0
+EXIT=0

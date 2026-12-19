@@ -1,0 +1,35 @@
+RAM-GATE FreePhysicalMemory=3502740KB min=524288KB waited=1s at 2026-12-12T23:35:05.469Z
+judgebox run, commit 3c0fb151dfd340dfe2215c6219aa37eddf3fc24f tree bdc41c58066bb784dcd8deb2b9a747f527747cbd (card 1a3ce834, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/1a3ce834/mutants.json m7222 m7223 m7224
+MEM MemAvailable: 11251732 kB
+== control (unmutated): loom lib a_parked_worker_rides_the_recycle  ran=1 failed=0
+== m7222 a parked worker does not ride the recycle  file=crates/loom-store/src/recycle.rs  filter=a_parked_worker_rides_the_recycle
+-  if state == "live" || is_worker_parked(tx, &id)? {
++  if state == "live" {
+m7222 KILLED ran=1 failed=1
+test resume::tests::recycle_settle::a_parked_worker_rides_the_recycle_and_an_exited_unparked_one_stays ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 722 filtered out; finished in 0.19s
+thread 'resume::tests::recycle_settle::a_parked_worker_rides_the_recycle_and_an_exited_unparked_one_stays' (3735252) panicked at crates/loom/src/resume/tests/recycle_settle.rs:178:5:
+  left: Some("d208ecbe-c09c-48f8-b29d-2802826aeb64")
+ right: Some("5b11dde2-5e84-4af3-b407-bfb90ae1cc30")
+== control (unmutated): loom lib a_prompt_that_could_not_be_composed  ran=1 failed=0
+== m7223 a successor whose prompt was not composed is started  file=crates/loom/src/resume/recycle.rs  filter=a_prompt_that_could_not_be_composed
+-  prompt.ok_or(RecycleError::PromptNotComposed)
++  Ok(prompt.unwrap_or_default())
+m7223 KILLED ran=1 failed=1
+test resume::tests::recycle::a_prompt_that_could_not_be_composed_refuses_the_recycle_and_a_composed_one_passes ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 722 filtered out; finished in 0.00s
+thread 'resume::tests::recycle::a_prompt_that_could_not_be_composed_refuses_the_recycle_and_a_composed_one_passes' (3736609) panicked at crates/loom/src/resume/tests/recycle.rs:91:62:
+== control (unmutated): loom lib an_incomplete_handoff_halts  ran=1 failed=0
+== m7224 a halted recycle also starts the settle that retires the predecessor  file=crates/loom/src/recycle.rs  filter=an_incomplete_handoff_halts
+-  self.halt(&old.id, &fresh, &steps, &carried.failed_refs, workers_failed).await;
++  self.halt(&old.id, &fresh, &steps, &carried.failed_refs, workers_failed).await;
+            self.spawn_settle(old.id.clone(), fresh.id.clone());
+m7224 KILLED ran=1 failed=1
+test resume::tests::recycle_settle::an_incomplete_handoff_halts_with_both_managers_live_the_marker_cleared_and_the_halt_event_filed ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 722 filtered out; finished in 0.18s
+thread 'resume::tests::recycle_settle::an_incomplete_handoff_halts_with_both_managers_live_the_marker_cleared_and_the_halt_event_filed' (3737242) panicked at crates/loom/src/resume/tests/recycle_settle.rs:104:5:
+  left: 1
+ right: 0
+EXIT-mutants=0
+EXIT=0

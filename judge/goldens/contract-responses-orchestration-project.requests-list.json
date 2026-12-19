@@ -1,0 +1,36 @@
+{
+  "isError": false,
+  "data": {
+    "items": [
+      {
+        "id": "<id:1>",
+        "projectId": "<id:2>",
+        "loomSessionId": "<id:3>",
+        "filedBySessionId": "<id:3>",
+        "agentId": "<id:4>",
+        "taskId": null,
+        "type": "decision",
+        "title": "Contract question",
+        "state": "pending",
+        "createdAt": "<ts>",
+        "answeredAt": null,
+        "consumedAt": null,
+        "chosenOption": null,
+        "note": null,
+        "attachments": [],
+        "provisioning": {
+          "requested": null,
+          "connectionId": null,
+          "bindingState": "none"
+        },
+        "cancelledReason": null,
+        "cancelledBy": null,
+        "stale": false
+      }
+    ],
+    "total": 1,
+    "returned": 1,
+    "offset": 0,
+    "hasMore": false
+  }
+}

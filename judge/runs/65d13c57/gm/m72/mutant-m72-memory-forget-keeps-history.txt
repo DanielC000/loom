@@ -1,0 +1,17 @@
+judge: target=unset elements=2 daemon=/opt/hostedtoolcache/node/22.23.5/x64/bin/node <home>/work/loom/loom/packages/daemon/.judge-mutant-m72-memory-forget-keeps-history/index.js
+reference TS contract: primary main 011789bcace073c480903e597e6c820d759b50d5 (fix(orchestration): keep the parked notice for a resent wedged message), fork point 934382b4
+PASS  contract-responses-tasks-memory-wake  the project memory tools, the wake timers, the card's requests and the decision lookup answer with their full pinned response shapes  (13 checks, 7852ms)
+FAIL  tasks-memory-curation-and-wakes  memory_list shows every note with its live annotations, memory_history keeps the prior texts of an edit, memory_forget is idempotent and takes the history with it, and wake_cancel cancels one pending wake  (22 checks, 6793ms)
+        x the forgotten note's history is gone with it -- expected {"entries":[]} got {"entries":[{"id":"acceaf24-e6a4-41d3-9ef6-23e2bd36a19f","projectId":"d0cb6f65-6a26-42a5-8e6b-6a1e39d32203","key":"n1-3783-mxsygk6s-3","version":4,"oldText":"v2","newText":"v3","updatedAt":"2026-12-18T12:19:19.807Z","writer":{"sessionId":"70f13c54-e694-407f-bfee-b207c8acfe2e","role":null,"agentName"
+        x a re-created key starts a new lineage -- expected [1,[]] got [1,[{"id":"acceaf24-e6a4-41d3-9ef6-23e2bd36a19f","projectId":"d0cb6f65-6a26-42a5-8e6b-6a1e39d32203","key":"n1-3783-mxsygk6s-3","version":4,"oldText":"v2","newText":"v3","updatedAt":"2026-12-18T12:19:19.807Z","writer":{"sessionId":"70f13c54-e694-407f-bfee-b207c8acfe2e","role":null,"agentName":"a-3783
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+1/2 scenarios green (stopped at first red: --bail), 35 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:3783) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] tasks-memory-curation-and-wakes: kept <home>/work/loom/loom/out-kept-failures-linux-m72-memory-forget-keeps-history/tasks-memory-curation-and-wakes-1797596359937.log
+
+EXIT=1

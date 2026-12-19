@@ -1,0 +1,21 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-3ad1cd2ef4706e23ab152b4a16826ac2ea4fae59-4b08927f-lane1/packages/daemon/.judge-mutant-m8491-control-identity-rest-r17-scenarios/index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+PASS  merge-quarantine-clear-of-one-of-two-folders-sharing-a-torn-latch-hands-back-the-other-with-a-route-by-the-latch-id-and-following-it-lifts-it  a clear by path of one of two missing folders sharing a torn latch names the other as a still-blocked co-occupant whose route carries the shared latch id, and a clear by that id lifts the other and removes the file  (3 checks, 2063ms)
+PASS  merge-quarantine-identity-clear-of-a-latch-strands-the-foreign-orphan-holding-its-token-and-says-so-and-clearing-the-orphan-directly-lifts-it  a clear by path of A lifts A, reports the latch kept and names the foreign orphan O and the clear-by-path route in its reason, leaves O held with both tokens (also after a restart), and a clear by path of O then lifts it  (7 checks, 3078ms)
+PASS  merge-quarantine-clear-of-a-latch-no-orphan-references-reports-no-kept-latch-and-no-reason  a clear by path of a latch whose record references no orphan file lifts it, reports no kept latch, no co-occupant and no reason  (1 checks, 1977ms)
+PASS  cli-start-detach-refuses-while-another-launcher-holds-the-start-guard-for-the-same-home-and-port  loom start --detach exits 0 saying a start is already in progress, writing nothing into the home, while the guard is held for the same home and port, and a guard held for another port or another home does not refuse it  (6 checks, 1030ms)
+PASS  cli-start-detach-keys-the-start-guard-on-the-real-home-through-a-symlinked-ancestor-whether-or-not-the-home-exists  with the guard held for a real directory's .loom, loom start --detach on the same home reached through a symlinked or junctioned ancestor is refused both while the .loom directory does not exist and once it does  (6 checks, 177ms)
+PARTIAL  cli-start-detach-keys-the-start-guard-on-the-long-spelling-of-an-8dot3-short-home  on Windows with the guard held for a long-named directory, loom start --detach on the same directory spelt by its 8.3 short alias is refused  (1 checks, 1 SKIPPED, 5ms)
+        ~ SKIPPED 8.3 short names exist only on Windows -- this platform is not Windows
+PASS  ws-companion-reply-in-a-daemon-started-heartbeat-turn-is-tagged-proactive-in-the-frame-and-the-history-and-an-owner-turn-reply-is-not  an in-app reply given inside a heartbeat turn is a chat frame with proactive true and a history row with proactive true, and a reply to the owner's own line has no proactive key in its frame and proactive false in its row  (5 checks, 70251ms)
+PASS  rest-git-log-answers-a-commitless-repository-with-an-empty-list-under-a-foreign-host-locale  a daemon started under LC_ALL and LANG fr_FR.UTF-8 answers the project and registered-repo log routes of a commitless repository with 200 and an empty list, and a repository with a commit with that commit  (4 checks, 1121ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+8/8 scenarios green, 33 checks, 1 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:2612337) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=0

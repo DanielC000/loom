@@ -1,0 +1,8 @@
+RAM-GATE FreePhysicalMemory=6588520KB min=524288KB waited=0s at 2026-12-10T08:35:16.056Z
+bin
+Cargo.lock
+Cargo.toml
+/dev/nvme0n1p2  468G  339G  106G  77% /
+Mem:              13           4           0           0           9           9
+12
+EXIT=0

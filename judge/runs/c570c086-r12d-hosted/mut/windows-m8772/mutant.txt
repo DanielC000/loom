@@ -1,0 +1,15 @@
+judge: target=unset elements=2 daemon=C:\hostedtoolcache\windows\node\22.24.0\x64\node.exe D:\a\loom\loom\packages\daemon\.judge-mutant-m8772-recheck-timer-sends-its-notice-again-a-tenth-of-a-second-later\index.js
+reference TS contract: primary main 011789bcace073c480903e597e6c820d759b50d5 (fix(orchestration): keep the parked notice for a resent wedged message), fork point 934382b4
+FAIL  mcp-never-started-worker-has-no-delivered-broken-spawn-notice-before-the-holdoff-and-exactly-one-from-the-recheck-timer-after-it  a tasked worker with an established engine session and no completed turn that goes idle several times inside the first minute has exactly one never-started notice delivered to its manager, reporting at least the 60 s holdoff since the pty last started and no more than the time since its engine boot plus a slack, and drawn by the kickoff-confirm recheck timer (a timer-sourced escalation event)  (7 checks, 69591ms)
+        x (3) exactly one never-started notice reached the manager for the worker, read after a delivery barrier -- expected 1 got 2
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 7 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries, 70 s wall
+
+--- stderr ---
+(node:6184) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] mcp-never-started-worker-has-no-delivered-broken-spawn-notice-before-the-holdoff-and-exactly-one-from-the-recheck-timer-after-it: kept D:\a\loom\loom\out-kept-failures-windows-m8772-recheck-timer-sends-its-notice-again-a-tenth-of-a-second-later\mcp-never-started-worker-has-no-delivered-broken-spawn-notice-before-the-holdoff-1797693773582.log
+
+EXIT=1

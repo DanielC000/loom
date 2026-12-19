@@ -1,0 +1,266 @@
+[
+ {
+  "id": "m4911-parking-resolves-a-report-awaiting-review",
+  "firstPass": "killed",
+  "scenario": "worker-park-is-no-unexpected-exit-and-does-not-resolve-an-awaiting-review-report-while-a-stop-resolves-it",
+  "check": "parking left the done report awaiting review, and the parked worker is exited and unarchived -- expected [\"done\",true,\"exited\",false] got [null,false,\"exited\",false]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "parking left the done report awaiting review, and the parked worker is exited and unarchived -- expected [\"done\",true,\"exited\",false] got [null,false,\"exited\",false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "parking left the done report awaiting review, and the parked worker is exited and unarchived -- expected [\"done\",true,\"exited\",false] got [null,false,\"exited\",false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "a43e8ea89fd11671433c569f4a0fde24a41205d3",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-05T00:40:26.262Z"
+ },
+ {
+  "id": "m4912-park-me-parks-the-worker-mid-turn",
+  "firstPass": "killed",
+  "scenario": "worker-park-me-needs-a-wake-schedules-it-at-once-and-parks-the-worker-only-when-its-turn-ends",
+  "check": "while the turn still runs the worker is live, not parked and has filed no park event -- expected [true,\"live\",false,0] got [true,\"live\",true,1]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "while the turn still runs the worker is live, not parked and has filed no park event -- expected [true,\"live\",false,0] got [true,\"live\",true,1]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "while the turn still runs the worker is live, not parked and has filed no park event -- expected [true,\"live\",false,0] got [true,\"live\",true,1]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "a43e8ea89fd11671433c569f4a0fde24a41205d3",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-05T00:40:26.262Z"
+ },
+ {
+  "id": "m4913-a-refusal-at-the-idle-edge-still-parks-the-worker",
+  "firstPass": "killed",
+  "scenario": "worker-park-me-with-manager-direction-queued-is-refused-at-the-call-and-a-gate-at-the-turn-end-leaves-the-worker-live-with-its-wake",
+  "check": "the park was refused at the idle edge: one deferral event names the gate, the worker is live and not parked, and its wake is kept -- expected [[{\"phase\":\"self_park_refused\",\"reason\":\"gate-in-flight\"}],\"live\",false,0,[\"296e6b4b-4705-4451-97cc-cf1ef0a2a81f\"]] got [[],\"exited\",true,1,[\"296e6b4b-4705-4451-97cc-cf1ef0a2a81f\"]]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the park was refused at the idle edge: one deferral event names the gate, the worker is live and not parked, and its wake is kept -- expected [[{\"phase\":\"self_park_refused\",\"reason\":\"gate-in-flight\"}],\"live\",false,0,[\"a1bd72e0-a696-4bcc-8d91-093dd4557b4f\"]] got [[],\"exited\",true,1,[\"a1bd72e0-a696-4bcc-8d91-093dd4557b4f\"]]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the park was refused at the idle edge: one deferral event names the gate, the worker is live and not parked, and its wake is kept -- expected [[{\"phase\":\"self_park_refused\",\"reason\":\"gate-in-flight\"}],\"live\",false,0,[\"342cb874-fefc-4266-ba95-e33e927ed1b5\"]] got [[],\"exited\",true,1,[\"342cb874-fefc-4266-ba95-e33e927ed1b5\"]]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "a43e8ea89fd11671433c569f4a0fde24a41205d3",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-05T00:40:26.262Z"
+ },
+ {
+  "id": "m4914-adoption-ignores-parked-workers",
+  "firstPass": "killed",
+  "scenario": "platform-adopt-orphaned-workers-takes-a-stopped-managers-parked-workers-and-the-new-manager-can-unpark-and-resume-them",
+  "check": "the adoption is accepted and names the parked worker -- expected [null,[\"46dc77e0-1599-4b12-82c0-8b60906d71ac\"],1] got [\"manager 4ec09c7f has no live workers (and no parked ones) to adopt\",null,null]",
+  "error": "Error: timed out waiting for a new engine boot of 46dc77e0-1599-4b12-82c0-8b60906d71ac |     at waitFor (fil<repo>/judge/lib/client.mjs:32:9) |     at async Object.run (fil<repo>/judge/scenarios/b1-pa",
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the adoption is accepted and names the parked worker -- expected [null,[\"b8357be7-b26c-41e7-9353-bf8dac0984ac\"],1] got [\"manager fce545ac has no live workers (and no parked ones) to adopt\",null,null]",
+     "error": "Error: timed out waiting for a new engine boot of b8357be7-b26c-41e7-9353-bf8dac0984ac |     at waitFor (fil<repo>/judge/lib/client.mjs:32:9) |     at async Object.run (fil<repo>/judge/scenarios/b1-pa"
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the adoption is accepted and names the parked worker -- expected [null,[\"efdf3c4b-88cd-4bf5-9f6c-c36b27457646\"],1] got [\"manager cea2f20e has no live workers (and no parked ones) to adopt\",null,null]",
+     "error": "Error: timed out waiting for a new engine boot of efdf3c4b-88cd-4bf5-9f6c-c36b27457646 |     at waitFor (fil<repo>/judge/lib/client.mjs:32:9) |     at async Object.run (fil<repo>/judge/scenarios/b1-pa"
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "a43e8ea89fd11671433c569f4a0fde24a41205d3",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-05T00:40:26.262Z"
+ },
+ {
+  "id": "m4915-boot-collection-does-not-protect-a-parked-workers-worktree",
+  "firstPass": "killed",
+  "scenario": "worker-boot-recovery-after-a-crash-resumes-a-cut-off-worker-but-leaves-a-parked-one-parked-and-its-timed-wake-still-resumes-it",
+  "check": "the timed wake unparked the second worker after the restart",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the timed wake unparked the second worker after the restart",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the timed wake unparked the second worker after the restart",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "a43e8ea89fd11671433c569f4a0fde24a41205d3",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-05T00:40:26.262Z"
+ },
+ {
+  "id": "m4916-the-exit-of-a-parked-worker-archives-it",
+  "firstPass": "killed",
+  "scenario": "worker-park-timed-wake-resumes-the-same-engine-session-delivers-its-note-and-clears-the-park",
+  "check": "the park holds: process gone, parked, unarchived and no second boot -- expected [\"exited\",true,false,1] got [\"dangling\",null,true,1]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the park holds: process gone, parked, unarchived and no second boot -- expected [\"exited\",true,false,1] got [\"dangling\",null,true,1]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the park holds: process gone, parked, unarchived and no second boot -- expected [\"exited\",true,false,1] got [\"dangling\",null,true,1]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "a43e8ea89fd11671433c569f4a0fde24a41205d3",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-05T00:40:26.262Z"
+ }
+]

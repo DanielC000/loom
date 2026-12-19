@@ -1,0 +1,34 @@
+RAM-GATE FreePhysicalMemory=31314744KB min=524288KB waited=0s at 2026-12-19T11:54:24.109Z
+# source sha (git get-tar-commit-id of the uploaded archive): e504ef21cc2b0c5e21a87ce7154f786e54ec5fdc
+# leg: env-manifest  args: 
+DISK-FREE-KB 80889032
+MEM MemAvailable: 11314316 kB
+   Compiling loom-fspath v0.0.0 (<home>/loom-judge/86cf53d9-r4/tree-env-manifest/crates/loom-fspath)
+   Compiling loom-sqlite-handle v0.0.0 (<home>/loom-judge/86cf53d9-r4/tree-env-manifest/crates/loom-sqlite-handle)
+   Compiling loom-pty v0.0.0 (<home>/loom-judge/86cf53d9-r4/tree-env-manifest/crates/loom-pty)
+   Compiling loom v0.0.0 (<home>/loom-judge/86cf53d9-r4/tree-env-manifest/crates/loom)
+   Compiling loom-authz v0.0.0 (<home>/loom-judge/86cf53d9-r4/tree-env-manifest/crates/loom-authz)
+   Compiling loom-contract v0.0.0 (<home>/loom-judge/86cf53d9-r4/tree-env-manifest/crates/loom-contract)
+   Compiling loom-session v0.0.0 (<home>/loom-judge/86cf53d9-r4/tree-env-manifest/crates/loom-session)
+   Compiling loom-keys v0.0.0 (<home>/loom-judge/86cf53d9-r4/tree-env-manifest/crates/loom-keys)
+   Compiling loom-skills v0.0.0 (<home>/loom-judge/86cf53d9-r4/tree-env-manifest/crates/loom-skills)
+   Compiling loom-setup-host v0.0.0 (<home>/loom-judge/86cf53d9-r4/tree-env-manifest/crates/loom-setup-host)
+   Compiling loom-store v0.0.0 (<home>/loom-judge/86cf53d9-r4/tree-env-manifest/crates/loom-store)
+   Compiling loom-engine v0.0.0 (<home>/loom-judge/86cf53d9-r4/tree-env-manifest/crates/loom-engine)
+   Compiling loom-mcp v0.0.0 (<home>/loom-judge/86cf53d9-r4/tree-env-manifest/crates/loom-mcp)
+   Compiling loom-gateway v0.0.0 (<home>/loom-judge/86cf53d9-r4/tree-env-manifest/crates/loom-gateway)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1m 03s
+     Running tests/env_manifest.rs (<home>/loom-judge/86cf53d9-target/debug/deps/env_manifest-b90962d9f1dc0294)
+
+running 5 tests
+test a_later_or_dropped_row_cites_its_scope_row_or_porting_step ... ok
+test every_row_has_a_known_status_and_a_reason_and_names_are_unique ... ok
+test the_scanner_finds_names_and_skips_prefix_fragments ... ok
+test the_read_rows_are_exactly_the_variables_env_consults ... ok
+test the_manifest_names_exactly_the_loom_variables_in_the_ts_reference ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.64s
+
+EXIT-env-manifest=0
+EXIT=0
+EXIT=0

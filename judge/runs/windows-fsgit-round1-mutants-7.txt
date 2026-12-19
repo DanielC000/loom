@@ -1,0 +1,4 @@
+OK   m1227-forged-base-reaches-git-as-a-flag  exit=1  killed by merge-forged-worker-base-trailer-never-reaches-git-as-an-option: x (2) no file lands at or under the marker path -- expected [] got ["direct.marker..d5bb5b5dc9b717d2465dd5846475a0e518f19705"]  34s
+OK   m1228-forged-base-unvalidated-but-fenced  exit=0  (no-op rewrite: must stay green)  33s
+
+1/1 mutants killed; 1 no-op rewrite(s) 1 green; control NOT green / not run

@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7091-a-project-delete-keeps-the-withheld-marker",
+  "firstPass": "killed",
+  "scenario": "db-finalize-withheld-marker-is-cleared-by-the-watermark-reset-route-a-repo-path-rebind-and-a-project-delete-and-only-for-that-project",
+  "check": "deleting the project clears its marker and leaves the bystander's -- expected [true,false,false,false] got [true,false,false,true]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "deleting the project clears its marker and leaves the bystander's -- expected [true,false,false,false] got [true,false,false,true]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "deleting the project clears its marker and leaves the bystander's -- expected [true,false,false,false] got [true,false,false,true]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "87b23935bd2a469eadcc2e27cf93d8fd189d8971",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-12T10:24:07.432Z"
+ }
+]

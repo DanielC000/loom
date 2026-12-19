@@ -1,0 +1,321 @@
+RAM-GATE FreePhysicalMemory=2858208KB min=524288KB waited=0s at 2026-12-06T01:59:01.276Z
+judgebox run, commit ff5c4290b90b7d31944ff42a5dbe9a26937a9233 tree 4afd9ca57feb7f3bfa6ba8b124a08065b745ab64 (card d666500e, leg routes, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 10956012 kB
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling libc v0.2.191
+   Compiling cfg-if v1.0.5
+   Compiling typenum v1.20.1
+   Compiling itoa v1.0.19
+   Compiling stable_deref_trait v1.2.1
+   Compiling memchr v2.8.3
+   Compiling pin-project-lite v0.2.17
+   Compiling serde_core v1.0.229
+   Compiling syn v3.0.10
+   Compiling version_check v0.9.5
+   Compiling generic-array v0.14.7
+   Compiling bytes v1.12.1
+   Compiling smallvec v1.16.5
+   Compiling foldhash v0.2.0
+   Compiling hashbrown v0.17.1
+   Compiling futures-core v0.3.34
+   Compiling serde v1.0.229
+   Compiling writeable v0.6.4
+   Compiling litemap v0.8.3
+   Compiling utf_types v1.0.0
+   Compiling icu_properties_data v2.4.0
+   Compiling utf8_iter v1.1.0
+   Compiling icu_normalizer_data v2.4.0
+   Compiling shlex v2.0.1
+   Compiling zmij v1.0.23
+   Compiling find-msvc-tools v0.1.15
+   Compiling crypto-common v0.1.7
+   Compiling cc v1.11.2
+   Compiling equivalent v1.0.3
+   Compiling serde_json v1.0.154
+   Compiling indexmap v2.14.2
+   Compiling errno v0.3.15
+   Compiling percent-encoding v2.3.2
+   Compiling form_urlencoded v1.2.2
+   Compiling signal-hook-registry v1.4.8
+   Compiling mio v1.2.5
+   Compiling synstructure v0.14.0
+   Compiling socket2 v0.6.5
+   Compiling http v1.5.0
+   Compiling futures-sink v0.3.34
+   Compiling futures-channel v0.3.34
+   Compiling slab v0.4.12
+   Compiling once_cell v1.21.4
+   Compiling futures-io v0.3.34
+   Compiling futures-task v0.3.34
+   Compiling thiserror v2.0.21
+   Compiling cpufeatures v0.2.17
+   Compiling getrandom v0.3.4
+   Compiling subtle v2.6.1
+   Compiling zeroize v1.9.2
+   Compiling http-body v1.1.0
+   Compiling zerofrom-derive v0.1.8
+   Compiling yoke-derive v0.8.4
+   Compiling zerovec-derive v0.11.7
+   Compiling displaydoc v0.2.7
+   Compiling serde_derive v1.0.229
+   Compiling tokio-macros v2.7.2
+   Compiling futures-macro v0.3.34
+   Compiling zerofrom v0.1.8
+   Compiling yoke v0.8.4
+   Compiling zerovec v0.11.9
+   Compiling zerotrie v0.2.5
+   Compiling tokio v1.54.1
+   Compiling futures-util v0.3.34
+   Compiling tinystr v0.8.5
+   Compiling icu_locale_core v2.4.0
+   Compiling potential_utf v0.1.6
+   Compiling icu_collections v2.4.0
+   Compiling icu_provider v2.4.0
+   Compiling icu_normalizer v2.4.0
+   Compiling icu_properties v2.4.0
+   Compiling thiserror-impl v2.0.21
+   Compiling getrandom v0.4.3
+   Compiling zerocopy v0.8.66
+   Compiling rand_core v0.10.1
+   Compiling tracing-core v0.1.36
+   Compiling idna_adapter v1.2.2
+   Compiling idna v1.1.0
+   Compiling ring v0.17.14
+   Compiling hybrid-array v0.4.15
+   Compiling url v2.5.8
+   Compiling autocfg v1.5.1
+   Compiling httparse v1.10.1
+   Compiling num-traits v0.2.19
+   Compiling loom-contract v0.0.0 (<home>/loom-judge/d666500e-routes-1418/crates/loom-contract)
+   Compiling syn v2.0.119
+   Compiling cpufeatures v0.3.1
+   Compiling tower-service v0.3.3
+   Compiling vcpkg v0.2.15
+   Compiling pkg-config v0.3.34
+   Compiling libsqlite3-sys v0.40.0
+   Compiling block-buffer v0.12.1
+   Compiling crypto-common v0.2.2
+   Compiling ppv-lite86 v0.2.21
+   Compiling rand_core v0.9.5
+   Compiling http-body-util v0.1.5
+   Compiling block-buffer v0.10.4
+   Compiling inout v0.1.4
+   Compiling getrandom v0.2.17
+   Compiling log v0.4.35
+   Compiling untrusted v0.9.0
+   Compiling base64 v0.23.1
+   Compiling ref-cast v1.0.27
+   Compiling const-oid v0.10.3
+   Compiling digest v0.11.3
+   Compiling cipher v0.4.4
+   Compiling digest v0.10.7
+   Compiling rand_chacha v0.9.0
+   Compiling tracing-attributes v0.1.31
+   Compiling uuid v1.29.2
+   Compiling rustls-pki-types v1.16.0
+   Compiling ref-cast-impl v1.0.27
+   Compiling tracing v0.1.44
+   Compiling universal-hash v0.5.1
+   Compiling serde_derive_internals v0.30.0
+   Compiling opaque-debug v0.3.1
+   Compiling unicode-general-category v1.1.0
+   Compiling polyval v0.6.2
+   Compiling chrono v0.4.45
+   Compiling rand v0.9.5
+   Compiling schemars_derive v1.2.3
+   Compiling sha1 v0.10.7
+   Compiling sha2 v0.11.1
+   Compiling chacha20 v0.10.2
+   Compiling futures-executor v0.3.34
+   Compiling serde_path_to_error v0.1.20
+   Compiling hashlink v0.12.2
+   Compiling atomic-waker v1.1.2
+   Compiling sync_wrapper v1.0.2
+   Compiling rmcp v3.10.0
+   Compiling rustls v0.23.47
+   Compiling bitflags v2.13.2
+   Compiling fallible-streaming-iterator v0.1.9
+   Compiling httpdate v1.0.3
+   Compiling tower-layer v0.3.3
+   Compiling dyn-clone v1.0.20
+   Compiling data-encoding v2.11.1
+   Compiling fallible-iterator v0.3.0
+   Compiling schemars v1.2.3
+   Compiling tungstenite v0.29.0
+   Compiling hyper v1.12.0
+   Compiling futures v0.3.34
+   Compiling rand v0.10.4
+   Compiling ghash v0.5.1
+   Compiling rustls-webpki v0.103.17
+   Compiling aes v0.8.4
+   Compiling ctr v0.9.2
+   Compiling sse-stream v0.2.6
+   Compiling tokio-util v0.7.20
+   Compiling tokio-stream v0.1.19
+   Compiling async-trait v0.1.92
+   Compiling aead v0.5.2
+   Compiling time-core v0.1.9
+   Compiling num-conv v0.2.2
+   Compiling deranged v0.5.9
+   Compiling powerfmt v0.2.1
+   Compiling pastey v0.2.3
+   Compiling ryu v1.0.23
+   Compiling mime v0.3.18
+   Compiling axum-core v0.5.6
+   Compiling time v0.3.55
+   Compiling rusqlite v0.43.0
+   Compiling serde_urlencoded v0.7.1
+   Compiling aes-gcm v0.10.3
+   Compiling hyper-util v0.1.21
+   Compiling loom-store v0.0.0 (<home>/loom-judge/d666500e-routes-1418/crates/loom-store)
+   Compiling tokio-tungstenite v0.29.0
+   Compiling tower v0.5.3
+   Compiling lazy_static v1.5.1
+   Compiling base64 v0.22.1
+   Compiling matchit v0.8.4
+   Compiling axum v0.8.9
+   Compiling tokio-rustls v0.26.6
+   Compiling sharded-slab v0.1.7
+   Compiling loom-keys v0.0.0 (<home>/loom-judge/d666500e-routes-1418/crates/loom-keys)
+   Compiling yasna v0.6.0
+   Compiling pem v4.0.0
+   Compiling tracing-log v0.2.0
+   Compiling thread_local v1.1.10
+   Compiling loom-authz v0.0.0 (<home>/loom-judge/d666500e-routes-1418/crates/loom-authz)
+   Compiling nu-ansi-term v0.50.3
+   Compiling rcgen v0.14.11
+   Compiling tracing-subscriber v0.3.23
+   Compiling loom-mcp v0.0.0 (<home>/loom-judge/d666500e-routes-1418/crates/loom-mcp)
+   Compiling loom-gateway v0.0.0 (<home>/loom-judge/d666500e-routes-1418/crates/loom-gateway)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 40.36s
+     Running unittests src/lib.rs (target/debug/deps/loom_contract-55be4b8e81ab199b)
+
+running 3 tests
+test preset::tests::the_bound_counts_utf16_code_units_and_the_text_is_not_trimmed_first ... ok
+test preset::tests::a_field_must_be_a_string_that_is_not_blank_and_within_its_bound ... ok
+test preset::tests::a_suggestion_checks_label_then_prompt_then_the_rationale ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 90 filtered out; finished in 0.00s
+
+     Running tests/config_tiers.rs (target/debug/deps/config_tiers-0edcc5d87e1beaa9)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 11 filtered out; finished in 0.00s
+
+     Running tests/config_vectors.rs (target/debug/deps/config_vectors-1c1fadc5cfaf147e)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s
+
+     Running tests/validator_vectors.rs (target/debug/deps/validator_vectors-7b9bd7ea2d4f0831)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/loom_gateway-16d7e75c647a3f17)
+
+running 53 tests
+test preset_routes::tests::a_create_refuses_the_label_before_the_prompt_and_stores_nothing ... ok
+test preset_routes::tests::a_body_the_framework_refuses_never_reaches_a_preset_handler ... ok
+test archive_routes::tests::an_unknown_or_live_session_is_not_an_archived_one ... ok
+test archive_routes::tests::a_snapshot_directory_linked_out_of_the_root_does_not_count_for_the_single_read ... ok
+test archive_routes::tests::a_project_archive_is_its_archived_sessions_newest_first_with_total_and_limit ... ok
+test archive_routes::tests::one_archived_session_is_its_row_then_snapshot_exists_then_the_dispatcher ... ok
+test archive_routes::tests::the_archive_reads_are_open_to_loopback_without_the_secret ... ok
+test archive_routes::tests::a_snapshot_is_found_only_inside_the_archives_root ... ok
+test archive_routes::tests::the_dispatcher_is_the_spawn_event_manager_else_the_parent_else_null ... ok
+test archive_routes::tests::a_search_narrows_the_page_before_it_is_cut_and_a_blank_search_is_none ... ok
+test preset_routes::tests::a_suggestion_is_refused_label_then_prompt_then_rationale ... ok
+test preset_routes::tests::a_preset_is_created_trimmed_at_the_end_of_the_list_edited_and_deleted ... ok
+test preset_routes::tests::a_suggestion_is_stored_trimmed_and_a_repeat_of_any_known_text_answers_deduped_with_200 ... ok
+test preset_routes::tests::adopting_makes_a_preset_and_a_second_adopt_or_a_dismiss_is_a_409_naming_the_status ... ok
+test archive_routes::tests::the_cross_project_archive_filters_by_a_known_role_ignores_an_unknown_one_and_searches_project_names ... ok
+test preset_routes::tests::an_update_answers_404_before_it_reads_the_body_and_then_checks_label_prompt_position_in_order ... ok
+test preset_routes::tests::an_unknown_suggestion_is_a_404_and_a_status_outside_the_three_is_named_as_stored ... ok
+test preset_routes::tests::the_writes_need_the_loopback_secret_and_the_reads_do_not ... ok
+test preset_routes::tests::dismissing_marks_it_and_a_second_dismiss_or_an_adopt_is_a_409_naming_the_status ... ok
+test preset_routes::tests::an_update_with_nothing_to_change_answers_the_row_untouched_and_an_unknown_field_is_ignored ... ok
+test remote_guard::tests::a_forwarded_request_refused_at_tier_zero_gets_the_proxy_header_body ... ok
+test remote_guard::tests::a_tier_one_route_needs_a_valid_gateway_token_and_every_failure_is_the_same_401 ... ok
+test remote_guard::tests::a_tier_one_write_passes_a_remote_caller_with_a_token_and_needs_the_loopback_secret_otherwise ... ok
+test remote_guard::tests::a_head_never_inherits_its_gets_remote_tier ... ok
+test remote_guard::tests::the_proxy_listener_checks_its_own_host_and_origin_and_refuses_funnel_and_tier_zero ... ok
+test remote_tier::tests::a_registered_route_under_another_parameter_name_is_still_the_unported_row ... ok
+test remote_guard::tests::a_route_not_on_the_remote_tier_list_is_refused_before_any_token_is_read_whatever_its_loopback_tier ... ok
+test project_routes::tests::a_body_the_reference_refuses_is_refused_before_archive_restore_or_a_permanent_delete_acts ... ok
+test remote_tier::tests::every_tier_one_row_is_a_registered_route_or_a_named_unported_one_and_never_both ... FAILED
+test remote_tier::tests::the_matched_pattern_decides_never_the_request_path_and_the_wall_routes_are_websockets ... ok
+test remote_guard::tests::with_the_trust_tier_wall_off_every_remote_class_request_is_refused_even_through_a_wall_and_with_a_valid_token ... ok
+test remote_tier::tests::every_registered_row_is_tier_zero_remotely_unless_listed_and_a_head_never_inherits_its_gets_tier ... FAILED
+test tier::tests::a_flag_gated_get_lists_its_head_and_both_are_refused_at_its_tier ... ok
+test tier::tests::a_head_probe_of_a_human_get_is_refused_like_the_get_and_a_public_head_answers ... ok
+test remote_tier::tests::the_config_gets_are_public_on_loopback_and_refused_remotely_and_only_two_heads_are_admitted ... ok
+test tier::tests::a_public_api_write_cannot_be_registered - should panic ... ok
+test archive_routes::tests::limit_and_offset_are_read_like_number_and_the_limit_is_clamped_by_the_store ... ok
+test project_routes::tests::the_lists_hold_live_and_archived_projects_apart_and_mask_the_delivered_secrets ... ok
+test tier::tests::every_internal_route_but_the_hook_relay_is_human_tier_and_no_row_repeats ... ok
+test tier::tests::every_non_get_api_row_is_human_tier_except_the_references_key_authed_run_writes ... ok
+test tier::tests::the_scan_flags_a_direct_registration_and_ignores_the_tier_module ... ok
+test tier::tests::an_unlisted_path_under_the_daemons_prefixes_is_a_json_404_with_no_credential ... ok
+test tier::tests::json_answers_carry_the_charset_the_reference_sends ... ok
+test project_routes::tests::a_purge_needs_an_archived_idle_project_and_the_exact_name ... ok
+test tier::tests::a_method_a_route_does_not_answer_is_the_apps_json_404_and_is_never_guarded_first ... ok
+test tier::tests::the_table_is_exactly_the_routes_registered_and_the_test_routes_exist_only_when_asked_for ... ok
+test project_routes::tests::the_purge_preview_lists_the_fifteen_kinds_for_an_archived_project_only ... ok
+test project_write_routes::tests::a_vault_inside_a_live_and_an_archived_repo_names_the_live_one ... ok
+test project_write_routes::tests::an_archived_projects_repo_and_vault_are_still_foreign_at_create ... ok
+test project_write_routes::tests::an_archived_projects_repo_and_vault_are_still_foreign_at_patch ... ok
+test project_write_routes::tests::patching_an_archived_project_keeps_its_own_stored_vault_exemption ... ok
+test tier::tests::every_row_answers_what_its_tier_promises_to_a_caller_with_no_credential ... ok
+test tier::tests::no_source_file_registers_a_route_outside_the_tier_module ... ok
+
+failures:
+
+---- remote_tier::tests::every_tier_one_row_is_a_registered_route_or_a_named_unported_one_and_never_both stdout ----
+
+thread 'remote_tier::tests::every_tier_one_row_is_a_registered_route_or_a_named_unported_one_and_never_both' (3260692) panicked at crates/loom-gateway/src/remote_tier.rs:274:9:
+[("GET", "/api/archived-sessions"), ("GET", "/api/archived-sessions/{id}"), ("GET", "/api/projects/{id}/archive")] is registered now (parameter names ignored): move it to PORTED
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- remote_tier::tests::every_registered_row_is_tier_zero_remotely_unless_listed_and_a_head_never_inherits_its_gets_tier stdout ----
+
+thread 'remote_tier::tests::every_registered_row_is_tier_zero_remotely_unless_listed_and_a_head_never_inherits_its_gets_tier' (3260691) panicked at crates/loom-gateway/src/remote_tier.rs:293:13:
+assertion `left == right` failed: GET /api/archived-sessions
+  left: One
+ right: Zero
+
+
+failures:
+    remote_tier::tests::every_registered_row_is_tier_zero_remotely_unless_listed_and_a_head_never_inherits_its_gets_tier
+    remote_tier::tests::every_tier_one_row_is_a_registered_route_or_a_named_unported_one_and_never_both
+
+test result: FAILED. 51 passed; 2 failed; 0 ignored; 0 measured; 390 filtered out; finished in 0.26s
+
+error: test failed, to rerun pass `-p loom-gateway --lib`
+     Running tests/gateway.rs (target/debug/deps/gateway-e8b48b609dcde85c)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 12 filtered out; finished in 0.00s
+
+   Doc-tests loom_contract
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests loom_gateway
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: 1 target failed:
+    `-p loom-gateway --lib`
+EXIT-routes=101
+EXIT=101

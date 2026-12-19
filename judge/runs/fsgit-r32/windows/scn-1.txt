@@ -1,0 +1,49 @@
+RAM-GATE FreePhysicalMemory=4495092KB min=2621440KB waited=0s at 2026-12-10T08:50:57.079Z
+(node:19464) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+judge: target=unset elements=2 daemon=C:\Program Files\nodejs\node.exe <home>\.loom-worktrees\c36e8691-44d8-44ae-91ed-1bae3c632b33\rust-port\79193176150c\packages\daemon\dist\index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+warning: in the working copy of 'mc-mixed-new.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'mc-mixed-new.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'mc-shared.txt', LF will be replaced by CRLF the next time Git touches it
+        > callSettled b1-fsgit-r29-batch-assembly.mjs:43<-runner.mjs:281 merge_batch: went pending (op ebdc42a3-1a22-4109-a135-77d717f70ae5) 12593ms
+[diag] merge-batch-drops-a-multi-commit-branch-whole-when-one-of-its-commits-is-already-in-the-batch-tree: kept <home>\AppData\Local\Temp\judge-failures\merge-batch-drops-a-multi-commit-branch-whole-when-one-of-its-commits-is-already-1796892747153.log
+FAIL  merge-batch-drops-a-multi-commit-branch-whole-when-one-of-its-commits-is-already-in-the-batch-tree  a branch whose second commit repeats a file another branch already landed is dropped whole at assembly with an empty-commit reason, and its first commit does not reach the batch  (5 checks, 92017ms)
+        x the batch's own landed tip holds only the fresh commit on top of the base and does not hold the dropped branch's first file (TS L252, L259, L261) -- expected ["1",false,true] got ["2",true,true]
+        > callSettled b1-fsgit-r29-batch-retry.mjs:21<-runner.mjs:281 merge_batch: answered 7890ms
+PASS  merge-batch-lands-both-branches-after-a-passing-single-file-retry-and-says-it-was-a-weaker-pass  a batch gate that fails once on one named test file is retried for that file alone with --only=, passes, lands both branches and records the retry as a weaker pass for the batch  (8 checks, 55226ms)
+        > callSettled b1-fsgit-r29-batch-retry.mjs:42<-runner.mjs:281 merge_batch: answered 11484ms
+PASS  merge-batch-refuses-and-gates-each-branch-alone-when-its-single-file-retry-fails-too  a batch gate that fails on one named test file whose retry fails too lands nothing as a batch, records the retry as failed with the first failure kept, and gates each branch alone  (5 checks, 58153ms)
+        > callSettled b1-fsgit-r29-batch-retry.mjs:59<-runner.mjs:281 merge_batch: answered 12372ms
+PASS  merge-batch-never-retries-a-failure-whose-name-cannot-be-a-test-file-and-records-why  a batch gate failing on a name that is a path, not a bare file name, is never retried, and the history row records that the name could not be parsed  (2 checks, 58831ms)
+        > callSettled b1-fsgit-r29-batch-retry.mjs:72<-runner.mjs:281 merge_batch: answered 11222ms
+PASS  merge-batch-resumes-only-the-steps-its-failed-chain-never-ran-after-a-passing-retry-and-lands-both  a three-step gate failing on its second step is retried for that file, then the third step alone is run, and only then are both branches landed  (5 checks, 59250ms)
+        > callSettled b1-fsgit-r29-batch-retry.mjs:91<-runner.mjs:281 merge_batch: went pending (op 5452d2d2-5a65-4883-855a-32efff325307) 12402ms
+PASS  merge-batch-lands-nothing-when-the-step-resumed-after-a-passing-retry-fails  a three-step gate whose retry passes but whose resumed third step fails refuses the batch with the rescued-then-rejected warning and lands nothing  (5 checks, 63534ms)
+        > callSettled b1-fsgit-r29-batch-retry.mjs:107<-runner.mjs:281 merge_batch: went pending (op 8de56e29-f816-44c7-8cff-763a671e9872) 12561ms
+PASS  merge-batch-forfeits-a-passing-retry-when-main-advanced-during-the-gate-and-claims-no-landing  a batch whose gate failed once and passed on retry, with main advanced by someone else meanwhile, lands nothing and its warning carries no batch clause  (6 checks, 68390ms)
+        > callSettled b1-fsgit-r29-batch-retry.mjs:132<-runner.mjs:281 merge_batch: went pending (op 84b35307-8aac-438c-a76f-c185a55ac2da) 12452ms
+PASS  merge-batch-forfeits-a-clean-gate-when-main-advanced-during-it-and-keeps-the-batch-count  a batch whose gate passed at once, with main advanced by someone else during it, lands nothing, and the settled op keeps its branch count and has no retry warning  (5 checks, 63554ms)
+        > callSettled b1-fsgit-r30-batch-retry.mjs:18<-runner.mjs:281 merge_batch: went pending (op 9bc96da5-5b17-41c0-9018-b8a2312e58dd) 12436ms
+PASS  merge-batch-answer-read-from-the-settle-note-when-its-gate-outlasts-the-inline-wait  a batch whose first gate run takes longer than the daemon's 12 s inline wait answers pending, and the verdict read from the manager's settle note for that op says both branches landed after the retry  (5 checks, 73858ms)
+        > callSettled b1-fsgit-r30-batch-retry.mjs:31<-runner.mjs:281 merge_batch: answered 9257ms
+PASS  merge-batch-retries-two-failing-files-together-in-one-retry-and-words-the-pass-for-both  a batch gate printing the failure line of two test files is retried for both together in one --only= retry, which passes and lands both branches with the two-file weaker-pass wording  (3 checks, 57736ms)
+        > callSettled b1-fsgit-r30-batch-retry.mjs:42<-runner.mjs:281 merge_batch: went pending (op f42c3f5e-55c9-488d-8963-dc2c03c1e8c9) 12342ms
+PASS  merge-batch-words-a-failed-two-file-retry-as-ruling-out-the-rest-of-the-suite-only  a batch whose two-file retry fails too lands nothing and its warning rules out pollution from the rest of the suite only, never among the two retried files  (3 checks, 60760ms)
+        > callSettled b1-fsgit-r30-batch-retry.mjs:55<-runner.mjs:281 merge_batch: answered 7357ms
+PASS  merge-batch-words-a-passing-retry-of-a-file-killed-on-a-timeout-as-not-evidence-of-pollution  a batch gate whose output shows one file killed on a timeout, retried once and passing, lands both branches with the timeout wording, not the generic one  (4 checks, 54681ms)
+        > callSettled b1-fsgit-r30-batch-retry.mjs:68<-runner.mjs:281 merge_batch: answered 12071ms
+PASS  merge-batch-words-a-failed-retry-of-a-file-killed-on-a-timeout-as-host-contention  a batch gate whose output shows one file killed on a timeout, whose retry fails too, lands nothing and its warning says host contention, never the reproduces-in-isolation claim  (3 checks, 59503ms)
+        > callSettled b1-fsgit-r30-batch-retry.mjs:86<-runner.mjs:281 merge_batch: answered 9912ms
+PASS  merge-batch-retry-keeps-its-gate-slot-so-a-merge-queued-from-another-project-waits-behind-it  with one gate slot, a merge from a second project that queues while the batch's first gate run holds the slot is not admitted into the gap before the batch's retry: the retry runs first and the batch lands  (8 checks, 80284ms)
+        > callSettled b1-fsgit-r31-batch-retry.mjs:19<-runner.mjs:281 merge_batch: answered 7519ms
+PASS  merge-batch-words-a-timeout-killed-second-step-then-resumes-the-third-and-lands-both  a three-step gate whose second step is killed on a timeout is retried for that file, then the third step alone is run, and both branches land with the timeout wording of the weaker pass  (3 checks, 53571ms)
+        > callSettled b1-fsgit-r31-batch-retry.mjs:31<-runner.mjs:281 merge_batch: answered 8324ms
+PASS  merge-batch-refuses-the-managers-cancel-of-its-running-retry-and-still-lands-both  while a batch's retry is running, the manager's gate_cancel of the batch op is refused with the running-merge-gate reason, and the retry then finishes and both branches land  (5 checks, 54635ms)
+PASS  boot-sweep-reads-two-bases-for-one-repository-when-two-projects-share-its-path  after a restart, with two projects bound to one repository path, the sweep finalizes the worker of the project with no watermark row at setup (the boot tripwire may seed it with the stray branch first; either way it scans the stray branch) and keeps the worker of the project whose stored watermark names main, though both trailer commits are on the stray branch only  (6 checks, 84493ms)
+PASS  boot-sweep-holds-its-watermark-base-scan-while-a-branches-read-of-the-checked-out-base-is-answered  while the boot sweep's scan of the stored watermark base (main) is held inside git, the branches read of the same repository answers from the checked-out stray branch, and reports the worker branch merged  (8 checks, 56704ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+17/18 scenarios green, 89 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+EXIT=1

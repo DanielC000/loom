@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=15023360KB min=2621440KB waited=0s at 2026-12-19T11:28:38.880Z
+OK   m8708-control-stale-request-real-cancel  exit=0  (control: must be green)  22s
+
+0/0 mutants killed (rule-3 confirmed); 0 no-op rewrite(s) 0 green; control green; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

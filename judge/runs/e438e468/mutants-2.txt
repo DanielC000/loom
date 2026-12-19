@@ -1,0 +1,16 @@
+RAM-GATE FreePhysicalMemory=4771448KB min=524288KB waited=0s at 2026-12-12T07:09:55.827Z
+judgebox run, commit 59fd2d9db35add90110fbbeb028d80d3d3efe2db tree 5e2f401d4b900d60b84522bf894dbf297ccdfcb8 (card e438e468, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/e438e468/mutants.json m7056
+MEM MemAvailable: 10965340 kB
+== control (unmutated): loom-engine lib cmd_exe_scan::tests::a_real_argv_for_every_role  ran=1 failed=0
+== m7056 a-generated-disallow-entry-carries-an-unquoted-operator  file=crates/loom-engine/src/disallow.rs  filter=cmd_exe_scan::tests::a_real_argv_for_every_role
+-  pub const HUMAN_PROMPT_TOOLS: &[&str] = &["AskUserQuestion"
++  pub const HUMAN_PROMPT_TOOLS: &[&str] = &["AskUser&Question"
+m7056 KILLED ran=1 failed=1
+test cmd_exe_scan::tests::a_real_argv_for_every_role_and_spawn_shape_is_not_refused_on_a_cmd ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 453 filtered out; finished in 0.12s
+thread 'cmd_exe_scan::tests::a_real_argv_for_every_role_and_spawn_shape_is_not_refused_on_a_cmd' (1126163) panicked at crates/loom-engine/src/cmd_exe_scan/tests.rs:223:25:
+  left: Err(CmdExe(CmdExeHit { index: 10, flag: Some("--disallowedTools"), class: "a cmd.exe operator (one of & | < > ^ ( )) outside quotes" }))
+ right: Ok(())
+EXIT-mutants=0
+EXIT=0

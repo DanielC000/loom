@@ -1,0 +1,16 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+        > callSettled b1-db-r13-batch.mjs:30<-runner.mjs:278 merge_batch: went pending (op ea0b6bdd-428b-4887-8010-7fcb2f69348b)
+        > callSettled b1-db-r13-batch.mjs:10<-b1-db-r13-batch.mjs:47 merge_batch: answered
+FAIL  merge-batch-files-a-drop-event-per-dropped-candidate-with-its-own-reason-and-flags-a-conflict  merge_batch files one batch_merge_dropped event per dropped candidate carrying the batch op id, its branch and its own reason, even when nothing landed, and flags a candidate that conflicts with a landed one  (9 checks, 115563ms)
+        x (3) the conflicting candidate's event is flagged conflict:true under the second batch's op id and names the cherry-pick conflict -- expected [1,true,true,true,true] got [1,false,true,true,true]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 9 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:30880) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] merge-batch-files-a-drop-event-per-dropped-candidate-with-its-own-reason-and-flags-a-conflict: kept <home>\AppData\Local\Temp\judge-failures\merge-batch-files-a-drop-event-per-dropped-candidate-with-its-own-reason-and-fla-1796062455683.log
+
+EXIT=1

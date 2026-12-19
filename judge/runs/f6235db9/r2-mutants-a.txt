@@ -1,0 +1,70 @@
+RAM-GATE FreePhysicalMemory=4976936KB min=524288KB waited=0s at 2026-12-08T06:19:52.280Z
+judgebox run, commit 6ad5a48954fde8a53fe4ef26268b7cbfc4a11ac6 tree a7b36cc457e8e6c8206987396f96c45ae2442491 (card f6235db9, leg mutants2, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/f6235db9/mutants-r2.json m6297 m6301 m6302 m6315 m6316 m6317 m6318
+MEM MemAvailable: 11438384 kB
+== control (unmutated): loom-session start_with _  ran=13 failed=0
+== m6297 a-park-wake-judges-the-cap-after-the-claim  file=crates/loom-session/src/claim.rs  filter=_
+-  self == ClaimMode::ParkWake
++  false
+m6297 KILLED ran=13 failed=2
+test a_full_cap_gives_way_to_a_refusal_of_the_claims_facts ... FAILED
+test each_resume_path_judges_the_cap_and_the_claim_as_the_reference_does ... FAILED
+test result: FAILED. 11 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+thread 'a_full_cap_gives_way_to_a_refusal_of_the_claims_facts' (2268632) panicked at crates/loom-session/tests/start_with.rs:358:5:
+  left: Parked
+ right: CapFull { cap: 1 }
+thread 'each_resume_path_judges_the_cap_and_the_claim_as_the_reference_does' (2268651) panicked at crates/loom-session/tests/start_with.rs:329:5:
+== control (unmutated): loom-session lib tests  ran=162 failed=0
+== m6301 a-park-wakes-full-cap-is-not-transient  file=crates/loom-session/src/claim.rs  filter=tests
+-  transient: mode == ClaimMode::ParkWake }
++  transient: false }
+m6301 KILLED ran=162 failed=1
+test claim::tests::only_a_claim_that_clears_on_its_own_is_transient ... FAILED
+test result: FAILED. 161 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+thread 'claim::tests::only_a_claim_that_clears_on_its_own_is_transient' (2269505) panicked at crates/loom-session/src/claim.rs:308:9:
+== m6302 a-managers-resume-judges-the-cap-before-the-claim  file=crates/loom-session/src/claim.rs  filter=_
+-  self == ClaimMode::ParkWake
++  matches!(self, ClaimMode::ParkWake | ClaimMode::WorkerResume)
+m6302 KILLED ran=13 failed=1
+test each_resume_path_judges_the_cap_and_the_claim_as_the_reference_does ... FAILED
+test result: FAILED. 12 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+thread 'each_resume_path_judges_the_cap_and_the_claim_as_the_reference_does' (2270062) panicked at crates/loom-session/tests/start_with.rs:327:5:
+  left: CapFull { cap: 1 }
+ right: LiveWorker
+== m6315 a-managers-resume-cap-refusal-uses-the-spawn-wording  file=crates/loom-session/src/claim.rs  filter=tests
+-  format!("worker concurrency cap reached ({cap}); retry when a slot frees (a resume is not queued)")
++  format!("concurrency cap reached ({cap})")
+m6315 KILLED ran=162 failed=1
+test claim::tests::every_refusal_carries_the_reference_wording_for_its_path ... FAILED
+test result: FAILED. 161 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+thread 'claim::tests::every_refusal_carries_the_reference_wording_for_its_path' (2270400) panicked at crates/loom-session/src/claim.rs:296:13:
+  left: "concurrency cap reached (3)"
+ right: "worker concurrency cap reached (3); retry when a slot frees (a resume is not queued)"
+== m6316 a-full-cap-does-not-ask-the-claims-facts-first  file=crates/loom-session/src/registry.rs  filter=_
+-  Err(StartError::Refused(full)) if matches!(full.kind, ClaimRefusal::CapFull { .. }) && !claim.mode.cap_before_claim() => {
++  Err(StartError::Refused(full)) if false && matches!(full.kind, ClaimRefusal::CapFull { .. }) && !claim.mode.cap_before_claim() => {
+m6316 KILLED ran=13 failed=1
+test a_full_cap_gives_way_to_a_refusal_of_the_claims_facts ... FAILED
+test result: FAILED. 12 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+thread 'a_full_cap_gives_way_to_a_refusal_of_the_claims_facts' (2270944) panicked at crates/loom-session/tests/start_with.rs:352:5:
+  left: CapFull { cap: 1 }
+ right: MergeInFlight { op: "op7" }
+== m6317 a-recycles-successor-and-predecessor-count-twice  file=crates/loom-session/src/registry.rs  filter=_
+-  Slot::Starting { replaces: Some(old), .. } => sessions.get(old).is_some_and(same_manager),
++  Slot::Starting { replaces: Some(_), .. } => false,
+m6317 KILLED ran=13 failed=1
+test a_recycles_starting_successor_and_its_live_predecessor_are_one_cap_seat ... FAILED
+test result: FAILED. 12 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+thread 'a_recycles_starting_successor_and_its_live_predecessor_are_one_cap_seat' (2271348) panicked at crates/loom-session/tests/start_with.rs:373:5:
+== m6318 a-recycle-checks-the-start-in-flight-before-the-live-holder  file=crates/loom-session/src/registry.rs  filter=_
+-  (false, false) => [&live_holder, &spawn_in_flight, &cap_full],
++  (false, false) if claim.mode == ClaimMode::Recycle => [&spawn_in_flight, &live_holder, &cap_full],
+        (false, false) => [&live_holder, &spawn_in_flight, &cap_full],
+m6318 KILLED ran=13 failed=1
+test a_recycle_with_a_start_in_flight_and_another_live_holder_names_the_live_holder ... FAILED
+test result: FAILED. 12 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+thread 'a_recycle_with_a_start_in_flight_and_another_live_holder_names_the_live_holder' (2271756) panicked at crates/loom-session/tests/start_with.rs:392:5:
+  left: (SpawnInFlight, None)
+ right: (LiveWorker, Some("q"))
+EXIT-mutants2=0
+EXIT=0

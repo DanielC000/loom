@@ -1,0 +1,15 @@
+RAM-GATE FreePhysicalMemory=5145224KB min=524288KB waited=0s at 2026-12-08T21:31:47.845Z
+# source sha: db6d68f08124f60951806095745e5ca2c69f6a4e
+# MemAvailable kB: 10725240
+xtask check: ok
+xtask ci: cargo check --locked --workspace: ok
+xtask ci: cargo check -p loom-gateway alone: ok
+xtask ci cargo steps: ok
+xtask ci: ok
+    Checking tokio-rustls v0.26.6
+    Checking rcgen v0.14.11
+    Checking loom-gateway v0.0.0 (<home>/loom-judge/r-9fdc5868/crates/loom-gateway)
+    Checking loom v0.0.0 (<home>/loom-judge/r-9fdc5868/crates/loom)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 2.90s
+EXIT=0
+EXIT=0

@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=13395748KB min=2621440KB waited=13s at 2026-12-17T17:26:14.016Z
+OK   m8018-voice-command-writes-nothing-r25  exit=1  killed (rule-3 confirmed) by db-companion-lang-and-voice-commands-write-the-per-route-preference-row-keep-each-others-field-and-answer-a-usage-line-when-malformed: x (2) /voice on keeps the language the earlier /lang wrote, a partial write (TS L115 and L260) -- expected [{"channel":"in-app","chatId":"8f8c405a-3ad  71s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

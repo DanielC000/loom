@@ -1,0 +1,10 @@
+--- a/crates/loom-gateway/src/listener/mod.rs
++++ b/crates/loom-gateway/src/listener/mod.rs
+@@ -222,7 +222,6 @@
+     let served = hyper::server::conn::http1::Builder::new()
+         .timer(TokioTimer::new())
+         .header_read_timeout(limits.headers)
+-        .max_header_size(MAX_HEADER_BYTES)
+         .max_headers(MAX_HEADERS)
+         .serve_connection(io, service)
+         .with_upgrades()

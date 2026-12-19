@@ -1,0 +1,5 @@
+diff --git a/judge/lib/rejection-guard.mjs b/judge/lib/rejection-guard.mjs
+--- a/judge/lib/rejection-guard.mjs
++++ b/judge/lib/rejection-guard.mjs
+@@ -36 +35,0 @@ export async function guardRejections(fn) {
+-    process.on("rejectionHandled", onHandled);

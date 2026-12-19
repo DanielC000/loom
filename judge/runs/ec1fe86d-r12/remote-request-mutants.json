@@ -1,0 +1,23 @@
+{
+  "mode": "mutants",
+  "oses": ["windows", "linux"],
+  "mutants": [
+    "m7722-the-linked-fixes-line-reaches-a-managers-idle-nudge-through-both-gates",
+    "m7723-the-leads-linked-fixes-scan-reads-escalations-of-every-board",
+    "m7724-a-usage-cap-replay-drops-the-turns-reply-route",
+    "m7725-a-usage-cap-replay-drops-the-turns-owner-text",
+    "m7726-a-parked-session-drains-its-queue-on-the-next-stop",
+    "m7728-a-usage-cap-park-leaves-the-session-unparked",
+    "m7729-refresh-also-clears-the-conversation",
+    "m7730-the-persona-reinject-reports-success-and-types-nothing",
+    "m7731-new-types-no-clear",
+    "m7732-new-types-the-persona-before-the-clear",
+    "m7733-the-persona-reinject-is-stored-as-an-owner-message",
+    "m7734-the-escalation-notice-column-is-read-at-filing",
+    "m7735-the-column-tail-is-stamped-with-the-filing-instant",
+    "m7736-a-closed-column-is-not-marked-terminal",
+    "m7737-a-deleted-card-leaves-no-column-marker"
+  ],
+  "tag": "ec1fe86d-r12-mut",
+  "retention_days": 7
+}

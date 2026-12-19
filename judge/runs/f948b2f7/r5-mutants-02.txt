@@ -1,0 +1,25 @@
+RAM-GATE FreePhysicalMemory=3685924KB min=524288KB waited=0s at 2026-12-15T13:08:19.354Z
+# MemAvailable=11093284kB min=6815744kB
+# source sha (git get-tar-commit-id of the uploaded archive): 5afc6800b85d8bc648615c93688f353c4d2bba57
+# leg: mutants  args: 
+# rustc 1.99.0 (b940084d7 2026-09-28)
+TREE BEFORE
+tree-hash-1 (sha1 of git ls-files -s): 2977f3cb5028a39df7f7e9976cd85965221eda06
+tree-hash-2 (sha256 of sorted per-file sha256 of crates/**/*.rs): 028a7a01be52aa6a70df72b058cfc217fb724ce9e410cd1d94ce8c6f3ef15dbd
++ node judge/tools/scheduler-mutate.mjs reconcile-skips-a-slot-due-now,run-skips-the-reconcile,gate-on-an-empty-board-alone,gate-claims-a-missing-project,gate-claims-unreadable-columns,gate-claims-a-read-fault,gate-ignores-the-review-lane,gate-counts-a-held-card,gate-ignores-a-stuck-deferral,gate-counts-a-terminal-card
+RED       reconcile-skips-a-slot-due-now  [predicted-killer-failed] <- scheduler::tests::the_boot_reconcile_skips_a_missed_slot_and_records_it_for_an_enabled_schedule_only
+RED       run-skips-the-reconcile  [predicted-killer-failed] <- scheduler::tests::the_runner_reconciles_first_then_ticks_until_it_is_cancelled
+RED       gate-on-an-empty-board-alone  [predicted-killer-failed] <- scheduler::owner_gate::tests::a_board_with_no_actionable_card_is_not_gated_without_a_pending_request
+RED       gate-claims-a-missing-project  [predicted-killer-failed] <- scheduler::owner_gate::tests::a_board_that_cannot_be_read_or_a_missing_project_never_gates
+RED       gate-claims-unreadable-columns  [predicted-killer-failed] <- scheduler::owner_gate::tests::a_board_that_cannot_be_read_or_a_missing_project_never_gates
+RED       gate-claims-a-read-fault  [predicted-killer-failed] <- scheduler::owner_gate::tests::a_card_list_that_cannot_be_read_never_gates
+RED       gate-ignores-the-review-lane  [predicted-killer-failed] <- scheduler::owner_gate::tests::a_card_in_the_review_lane_is_always_actionable
+RED       gate-counts-a-held-card  [predicted-killer-failed] <- scheduler::owner_gate::tests::a_pending_request_gates_an_empty_board_and_a_board_of_only_waiting_cards
+RED       gate-ignores-a-stuck-deferral  [predicted-killer-failed] <- scheduler::owner_gate::tests::one_actionable_card_keeps_the_project_open_and_a_stuck_deferral_counts_as_actionable
+RED       gate-counts-a-terminal-card  [predicted-killer-failed] <- scheduler::owner_gate::tests::a_pending_request_gates_an_empty_board_and_a_board_of_only_waiting_cards
+EXIT=0
+TREE AFTER
+tree-hash-1 (sha1 of git ls-files -s): 2977f3cb5028a39df7f7e9976cd85965221eda06
+tree-hash-2 (sha256 of sorted per-file sha256 of crates/**/*.rs): 028a7a01be52aa6a70df72b058cfc217fb724ce9e410cd1d94ce8c6f3ef15dbd
+GIT-DIFF-LINES=0
+EXIT=0

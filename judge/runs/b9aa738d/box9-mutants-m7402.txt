@@ -1,0 +1,34 @@
+RAM-GATE FreePhysicalMemory=4663988KB min=524288KB waited=0s at 2026-12-13T12:41:14.768Z
+judgebox run, commit 4e13899899a55952432fa048668948759bb21c19 tree a3d690551a53fe6289970a5ac46ea9524321bf86 (card b9aa738d, leg mutants3, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: pnpm install --frozen-lockfile && timeout 5400 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/b9aa738d/mutants-3.json m7402
+MEM MemAvailable: 11267856 kB
+Scope: all 4 workspace projects
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +433
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 433, reused 433, downloaded 0, added 431
+Progress: resolved 433, reused 433, downloaded 0, added 432
+Progress: resolved 433, reused 433, downloaded 0, added 433, done
+
+devDependencies:
++ @modelcontextprotocol/conformance 0.1.16
++ @types/node 22.19.19
++ turbo 2.9.14
++ typescript 5.9.3
+
+╭ Warning ─────────────────────────────────────────────────────────────────────╮│                                                                              ││   Ignored build scripts: cpu-features, ssh2.                                 ││   Run "pnpm approve-builds" to pick which dependencies should be allowed     ││   to run scripts.                                                            ││                                                                              │╰──────────────────────────────────────────────────────────────────────────────╯
+
+Done in 4s using pnpm v10.6.4
+== control (unmutated): loom-store lib whose_spawn_failed  ran=3 failed=0
+== m7402 L5: the archive runs before the failure's event while the banner stays the last write (only the event order is swapped)  file=crates/loom-store/src/session_exit.rs  filter=whose_spawn_failed
+-  write_spawn_failure(tx, id, failure)?;
++  tx.execute("UPDATE sessions SET last_error = ?1 WHERE id = ?2", rusqlite::params![failure.last_error, id])?; archive_on_exit_isolated(tx, id)?; write_spawn_failure_event(tx, id, failure)?; return Ok(state);
+m7402 KILLED ran=3 failed=1
+test exit_archive::tests::a_kept_visible_manager_whose_spawn_failed_files_the_failure_event_before_the_orphaned_fleet_event ... FAILED
+test result: FAILED. 2 passed; 1 failed; 0 ignored; 0 measured; 1001 filtered out; finished in 0.16s
+thread 'exit_archive::tests::a_kept_visible_manager_whose_spawn_failed_files_the_failure_event_before_the_orphaned_fleet_event' (2073637) panicked at crates/loom-store/src/exit_archive/tests.rs:181:5:
+  left: ["manager_exited_with_live_workers", "spawn_failed_no_pid"]
+ right: ["spawn_failed_no_pid", "manager_exited_with_live_workers"]
+EXIT-mutants3=0
+EXIT=0

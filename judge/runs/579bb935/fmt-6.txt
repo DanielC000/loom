@@ -1,0 +1,27 @@
+RAM-GATE FreePhysicalMemory=3332608KB min=524288KB waited=1s at 2026-12-10T12:09:28.355Z
+judgebox run, commit c9a18857e0cd27634c5246034c339fe9fcd1ae70 tree b16a649964b7d3e2fbc1559c58687701b7f6c18a (card 579bb935, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: cargo fmt --all -- --check
+MEM MemAvailable: 10703024 kB
+Diff in <home>/loom-judge/579bb935-fmt-4564/crates/loom/src/recover/task/tests.rs:8:
+ 
+ use super::*;
+ use crate::recover::{NudgeIntent, NudgeKind, NudgeSink, RecordOnly, SessionFacts};
+-use crate::spawn::testing::capture;
+ use crate::resume::ResumeError;
++use crate::spawn::testing::capture;
+ 
+ #[derive(Default)]
+ struct Counting {
+Diff in <home>/loom-judge/579bb935-fmt-4564/crates/loom/src/recover/task.rs:100:
+     pub async fn stop(mut self, bound: Duration) {
+         self.stopping.cancel();
+         match tokio::time::timeout(bound, &mut self.task).await {
+-            Err(_) => tracing::warn!("[crash-recovery] the pass is still finishing an attempt after its stop bound; leaving it to end on its own"),
++            Err(_) => {
++                tracing::warn!("[crash-recovery] the pass is still finishing an attempt after its stop bound; leaving it to end on its own")
++            }
+             Ok(Err(joined)) => tracing::error!("[crash-recovery] the pass ended abnormally: {joined}"),
+             Ok(Ok(())) => {}
+         }
+EXIT-fmt=1
+EXIT=1

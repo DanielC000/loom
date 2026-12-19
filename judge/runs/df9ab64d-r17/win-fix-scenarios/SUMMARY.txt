@@ -1,0 +1,14 @@
+sourceTree=0949382bc8abbb9f8ecfdf7fda949adc6203b54e
+snapshotTree=296d289e3fce7096aac4fee260db5a9881e95a75
+jobsPlanned=1
+mode=scenarios
+tag=r17-fix-scenarios
+oses=windows
+target=ts
+scenarios=merge-quarantine-identity-clear-of-a-latch-strands-the-foreign-orphan-holding-its-token-and-says-so-and-clearing-the-orphan-directly-lifts-it,merge-quarantine-clear-of-a-latch-no-orphan-references-reports-no-kept-latch-and-no-reason,merge-quarantine-project-clear-of-a-latch-strands-the-foreign-orphan-holding-its-token-and-says-so,merge-quarantine-project-clear-of-a-latch-no-orphan-references-reports-no-kept-latch-and-no-reason
+coverage=PARTIAL, the listed scenarios only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+windows-scenarios	EXIT=0	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=417c6288f7cdd951f2e3c68d5c7f849a9e5c6743	run=50207300447.1

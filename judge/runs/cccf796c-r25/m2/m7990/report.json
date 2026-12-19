@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7990-seeded-platform-lead-prompt-differs-from-the-clean-text-r25",
+  "firstPass": "killed",
+  "scenario": "db-platform-prompt-migration-refreshes-an-unedited-prior-prompt-leaves-an-edited-one-and-never-runs-twice",
+  "check": "(a) the seeded Lead and Auditor prompts are byte-identical to the TS clean constants (TS L69 and L70) -- expected [true,true] got [false,true]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(a) the seeded Lead and Auditor prompts are byte-identical to the TS clean constants (TS L69 and L70) -- expected [true,true] got [false,true]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(a) the seeded Lead and Auditor prompts are byte-identical to the TS clean constants (TS L69 and L70) -- expected [true,true] got [false,true]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "735dfc5a4e4b122ae6228952f742346fd6bbbeaa",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-17T09:00:25.364Z"
+ }
+]

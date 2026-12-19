@@ -1,0 +1,39 @@
+chunk 21/24: 16 of 403 scenarios
+audit-list-sessions-and-transcripts
+db-legacy-card-policy-sticky-matches-and-waivers-carry-over
+merge-batch-refuses-a-shallow-canonical-repo-before-assembly-and-lands-on-a-full-clone
+mcp-lead-cannot-clear-a-stored-gate-command-by-any-spelling
+mcp-lead-git-writes-refuse-a-project-whose-repo-is-the-operational-home
+platform-list-all-sessions-summary-full-paging-and-state
+setup-templates-bind-bundled-profiles-and-gate-collisions
+contract-internal-routes
+contract-tools-list-manager-linked
+e2e-gateway-remote-terminal-is-view-only
+profiles-edit-reset-and-adopt-guards
+merge-quarantine-batch-candidate-commit-raise
+orch-manager-end-and-recycle
+platform-adopt-orphaned-workers-refusals
+session-transcript-and-paging
+setup-project-configure-update-archive
+
+(node:19836) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  audit-list-sessions-and-transcripts  list_sessions lists sessions across projects as bounded summaries with scope, state and project filters, and transcript_read pages a live or archived transcript and refuses a short prefix and a path escape  (21 checks, 16775ms)
+PASS  db-legacy-card-policy-sticky-matches-and-waivers-carry-over  card-policy matches and waivers recorded in the pre-project-scope tables are carried once into the project-scoped ones: a retitled card keeps its sticky policy and its waiver, a row with no card is not carried, a retitle after the upgrade records its own match, and a further boot keeps everything  (9 checks, 5367ms)
+PASS  merge-batch-refuses-a-shallow-canonical-repo-before-assembly-and-lands-on-a-full-clone  merge_batch on a depth-limited clone refuses before the gate with canonicalRepoShallow, no fallback attempt and nothing landed, while the same two-branch batch on a full clone lands both  (8 checks, 97018ms)
+PASS  mcp-lead-cannot-clear-a-stored-gate-command-by-any-spelling  the Lead's project_configure refuses a blank, whitespace or non-string gateCommand and every unset or replace spelling that would drop a stored one, naming the key and the human Settings route, while changing it and unrelated unsets still work  (29 checks, 7413ms)
+PASS  mcp-lead-git-writes-refuse-a-project-whose-repo-is-the-operational-home  the Lead's git_checkout, git_create_branch, git_commit and git_push refuse a project whose repo path is the operational home or a folder inside it, before git runs (no branch, no commit, the new file left untracked), while the same tools work on an ordinary repo  (19 checks, 8844ms)
+PASS  platform-list-all-sessions-summary-full-paging-and-state  list_all_sessions returns bounded summaries newest first, full:true restores the heavy fields, limit and offset page one stable order, and state selects live, exited or all  (12 checks, 22087ms)
+PASS  setup-templates-bind-bundled-profiles-and-gate-collisions  applied template agents are bound to the existing bundled profiles with their roles, a human apply is allowed a field-carrying profile collision but never an elevated role, and a refused apply writes nothing  (13 checks, 2148ms)
+PASS  contract-internal-routes  the loopback internal routes answer with their full pinned status and body (update refusal, quarantine list/clear, shutdown without credentials, hook refusals)  (10 checks, 6503ms)
+PASS  contract-tools-list-manager-linked  a manager of a project linked to another project also gets the peer tools; its loom-orchestration tools/list is pinned in full  (9 checks, 6339ms)
+PASS  e2e-gateway-remote-terminal-is-view-only  a remote /ws/term viewer is told readOnly first, its stdin never reaches the engine while a loopback viewer's does, and host shells are refused outright  (10 checks, 9040ms)
+PASS  profiles-edit-reset-and-adopt-guards  a bundled profile edit is validated and marks it customized, reset restores it, and bundled-only operations refuse a user profile  (21 checks, 2115ms)
+PASS  merge-quarantine-batch-candidate-commit-raise  an unconfirmed kill of a batch candidate's commit aborts the whole batch before any gate runs and latches the repo; main does not move, and after a clear the same batch lands both branches and runs its gate  (12 checks, 98974ms)
+PASS  orch-manager-end-and-recycle  end_me refuses while the manager has live workers and stops it otherwise; recycle_me hands the seat to a successor and closes the old session  (6 checks, 58949ms)
+PASS  platform-adopt-orphaned-workers-refusals  session_adopt_orphaned_workers refuses an unknown session, the same session twice, a manager that is still live and a stopped manager with no live workers  (7 checks, 10091ms)
+PASS  session-transcript-and-paging  a session's transcript is its turns in order, offset and limit page it with a continuation, bad paging is a 400 and an unknown session has no turns  (7 checks, 4991ms)
+PASS  setup-project-configure-update-archive  project_configure merges and guards the agent config tier, project_update is atomic, and project_archive refuses the reserved home  (27 checks, 5332ms)
+
+16/16 scenarios green, 220 checks, 0 skipped
+CHUNK 21/24 EXIT=0

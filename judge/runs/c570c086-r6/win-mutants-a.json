@@ -1,0 +1,266 @@
+[
+ {
+  "id": "m3033-a-report-copy-carried-to-a-recycled-managers-successor-loses-its-report-id",
+  "firstPass": "killed",
+  "scenario": "report-nudge-carried-to-a-recycled-managers-successor-is-dropped-when-the-successor-reads-the-report",
+  "check": "(carry) the carried message is the worker's report copy and names the report's own event -- expected [\"f7b1eb3f-73c3-480c-a51e-31a73a2421c3\",true,\"6f694ee5-f731-44ff-a2b7-b165b4fde931\"] got [\"f7b1eb3f",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(carry) the carried message is the worker's report copy and names the report's own event -- expected [\"d61c3e23-ff61-45f5-b347-c588d5ee3276\",true,\"da00ff32-3cc4-4eac-82f1-8c9b51cfbe5f\"] got [\"d61c3e23",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(carry) the carried message is the worker's report copy and names the report's own event -- expected [\"7780e8d2-66c3-4993-9f79-fd3e6368c13f\",true,\"8476f1a6-0621-4b09-a724-85f828bbe7dd\"] got [\"7780e8d2",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "5dd31c731c4a8a0497c161785e44243e405a3271",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T11:02:39.418Z"
+ },
+ {
+  "id": "m3056-a-landing-hands-the-dropped-report-copies-off-latest-first",
+  "firstPass": "killed",
+  "scenario": "report-nudge-held-for-a-busy-manager-is-dropped-for-every-report-of-a-worker-once-its-branch-lands-and-not-for-another-worker",
+  "check": "(a) the landed worker's two stored messages were handed off in the order they were queued, the earlier report first -- expected [\"7dc79ade-603d-41df-9f52-ab36d1b7a4c4\",\"a0cdc461-ceee-440c-af68-4cd7536",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(a) the landed worker's two stored messages were handed off in the order they were queued, the earlier report first -- expected [\"dc32692f-83f0-41f1-a542-c51293b13e06\",\"b4966f98-1b61-4832-9604-7b893fd",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(a) the landed worker's two stored messages were handed off in the order they were queued, the earlier report first -- expected [\"4658f5a0-e57c-4161-b2e0-2b5db7e75b4a\",\"639c7b81-c677-4cb1-b174-f5e18ad",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "5dd31c731c4a8a0497c161785e44243e405a3271",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T11:02:39.418Z"
+ },
+ {
+  "id": "m3057-a-landing-also-drops-the-queued-messages-that-carry-no-report-id",
+  "firstPass": "killed",
+  "scenario": "report-nudge-held-for-a-busy-manager-is-dropped-for-every-report-of-a-worker-once-its-branch-lands-and-not-for-another-worker",
+  "check": "(a) the queue now holds exactly the human message, which carries no report id, and the other worker's copy, in that order -- expected [2,true,true] got [1,false,null]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(a) the queue now holds exactly the human message, which carries no report id, and the other worker's copy, in that order -- expected [2,true,true] got [1,false,null]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(a) the queue now holds exactly the human message, which carries no report id, and the other worker's copy, in that order -- expected [2,true,true] got [1,false,null]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "5dd31c731c4a8a0497c161785e44243e405a3271",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T11:02:39.418Z"
+ },
+ {
+  "id": "m3326-a-merge-in-flight-parks-only-a-worker-that-has-reported",
+  "firstPass": "killed",
+  "scenario": "idle-notice-for-a-worker-that-never-reported-whose-own-branch-is-in-a-merge-gate-names-the-gate-and-not-the-missing-report",
+  "check": "(a) one notice for the never-reported worker whose branch is in its merge gate -- expected 1 got 0",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(a) one notice for the never-reported worker whose branch is in its merge gate -- expected 1 got 0",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(a) one notice for the never-reported worker whose branch is in its merge gate -- expected 1 got 0",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "5dd31c731c4a8a0497c161785e44243e405a3271",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T11:02:39.418Z"
+ },
+ {
+  "id": "m3327-a-manager-s-idle-message-counts-every-live-worker-as-unreported",
+  "firstPass": "killed",
+  "scenario": "manager-idle-message-does-not-call-a-worker-unreported-once-it-reported-done-or-blocked",
+  "check": "(done) it does not call the worker unreported, say nobody else watches it or say there are no live workers -- [loom:idle] You've been idle ~0 min and your 1 live worker(s) are ALSO idle and unreported",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(done) it does not call the worker unreported, say nobody else watches it or say there are no live workers -- [loom:idle] You've been idle ~0 min and your 1 live worker(s) are ALSO idle and unreported",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(done) it does not call the worker unreported, say nobody else watches it or say there are no live workers -- [loom:idle] You've been idle ~0 min and your 1 live worker(s) are ALSO idle and unreported",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "5dd31c731c4a8a0497c161785e44243e405a3271",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T11:02:39.418Z"
+ },
+ {
+  "id": "m3328-a-worker-re-engaging-no-longer-drops-the-idle-notice-queued-behind-the-managers-report-turn",
+  "firstPass": "killed",
+  "scenario": "idle-notice-queued-behind-the-turn-a-delivered-report-starts-is-dropped-when-the-manager-replies-and-kept-when-it-does-not",
+  "check": "(answered) the manager is still busy with its report turn and the worker's stale notice is gone from its queue -- expected [true,0] got [true,1]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(answered) the manager is still busy with its report turn and the worker's stale notice is gone from its queue -- expected [true,0] got [true,1]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(answered) the manager is still busy with its report turn and the worker's stale notice is gone from its queue -- expected [true,0] got [true,1]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "5dd31c731c4a8a0497c161785e44243e405a3271",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T11:02:39.418Z"
+ }
+]

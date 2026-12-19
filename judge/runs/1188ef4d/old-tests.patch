@@ -1,0 +1,74 @@
+diff --git a/crates/loom/src/resume/tests.rs b/crates/loom/src/resume/tests.rs
+index 149ab2c03..5a0690626 100644
+--- a/crates/loom/src/resume/tests.rs
++++ b/crates/loom/src/resume/tests.rs
+@@ -598,12 +598,9 @@ fn spawns_entered(rig: &Rig) -> usize {
+     rig.backend.args.lock().unwrap().len()
+ }
+ 
+-/// The bound of every wait on an observable fact: it only caps how long a real failure takes to report on a loaded host.
+-const WAIT_BOUND: std::time::Duration = std::time::Duration::from_secs(20);
+-
+ /// Waits for an observable condition, with a bound so a broken build fails instead of hanging.
+ async fn until(what: &str, mut done: impl FnMut() -> bool) {
+-    let waited = tokio::time::timeout(WAIT_BOUND, async {
++    let waited = tokio::time::timeout(std::time::Duration::from_secs(20), async {
+         while !done() {
+             tokio::time::sleep(std::time::Duration::from_millis(2)).await;
+         }
+@@ -702,11 +699,17 @@ async fn a_caller_that_is_dropped_after_the_flip_still_gets_its_session_started_
+     until("the spawn to be in flight", || spawns_entered(&rig) == 1).await;
+     call.abort();
+     rig.backend.open();
+-    let deadline = tokio::time::Instant::now() + WAIT_BOUND;
+-    while get(&rig, "s1").await.resumability != "resumable" {
+-        assert!(tokio::time::Instant::now() < deadline, "the bookkeeping after the start never ran");
++    let store = rig.store.clone();
++    let mut settled = false;
++    for _ in 0..1000 {
++        let row = store.session_get("s1".to_owned()).await.unwrap().expect("the row");
++        if !row.busy {
++            settled = true;
++            break;
++        }
+         tokio::time::sleep(std::time::Duration::from_millis(2)).await;
+     }
++    assert!(settled, "the bookkeeping after the start never ran");
+     let stored = get(&rig, "s1").await;
+     assert_eq!((stored.process_state.as_str(), stored.archived_at, stored.resumability.as_str()), ("live", None, "resumable"));
+     assert_eq!(rig.backend.fake.spawns(), 1);
+diff --git a/crates/loom/src/resume/tests/recycle_settle.rs b/crates/loom/src/resume/tests/recycle_settle.rs
+index b18477c41..13f6cdc49 100644
+--- a/crates/loom/src/resume/tests/recycle_settle.rs
++++ b/crates/loom/src/resume/tests/recycle_settle.rs
+@@ -80,9 +80,9 @@ async fn events_of(rig: &Rig, kind: &str, manager: &str) -> Vec<serde_json::Valu
+         .unwrap()
+ }
+ 
+-/// Waits for `condition` to hold by polling the observable state. The wait is on the asserted fact itself; the bound only caps how long a failure takes.
++/// Waits for `condition` to hold by polling the observable state, up to ten seconds.
+ async fn until<F: std::future::Future<Output = bool>>(what: &str, mut condition: impl FnMut() -> F) {
+-    let deadline = tokio::time::Instant::now() + WAIT_BOUND;
++    let deadline = tokio::time::Instant::now() + Duration::from_secs(10);
+     while !condition().await {
+         assert!(tokio::time::Instant::now() < deadline, "timed out waiting for {what}");
+         tokio::time::sleep(Duration::from_millis(5)).await;
+diff --git a/crates/loom/src/resume/tests/recycle_settle/halted/owed.rs b/crates/loom/src/resume/tests/recycle_settle/halted/owed.rs
+index cc807d7f0..c0f7723d1 100644
+--- a/crates/loom/src/resume/tests/recycle_settle/halted/owed.rs
++++ b/crates/loom/src/resume/tests/recycle_settle/halted/owed.rs
+@@ -164,13 +164,9 @@ async fn markers_of(rig: &Rig, old: &str) -> usize {
+ 
+ /// The bound is per episode, and an episode ends only with the recycle that proceeded past it: the alert is filed once and stands, so it bounds nothing
+ /// (a third episode used to proceed with no refusal at all). Three episodes, each refused three times and then let through, with one alert in all.
+-/// Each proceeded recycle leaves a live, never-ready successor whose settle would file its own timeout alert at the default bound: a slow host must not make the
+-/// alert count depend on how long the test ran.
+-const NO_SETTLE_TIMEOUT: (&str, &str) = ("LOOM_RECYCLE_SUCCESSOR_SETTLE_TIMEOUT_MS", "3600000");
+-
+ #[tokio::test]
+ async fn every_episode_of_a_reopened_pair_gets_a_fresh_three_refusals_and_no_second_alert() {
+-    let rig = rig_in("owed-reopened", &[FAST[0], FAST[1], FAST[2], NO_SETTLE_TIMEOUT], false).await;
++    let rig = rig_in("owed-reopened", &FAST, false).await;
+     let (old, _fresh) = claimed_but_unfinished(&rig).await;
+     let recycling = recycler(&rig);
+     for episode in 1..=3 {

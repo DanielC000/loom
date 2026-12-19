@@ -1,0 +1,11 @@
+--- a/crates/loom/src/rate_limit/watcher.rs
++++ b/crates/loom/src/rate_limit/watcher.rs
+@@ -214,7 +214,7 @@
+         } else {
+             tracing::info!("[rate-limit-watcher] {id} park cleared, live not held: no lift");
+         }
+-        if role == Some("manager") {
++        if role == Some("manager") && lifted {
+             self.host.drain_cap_queue(id);
+         }
+         Ok(lifted)

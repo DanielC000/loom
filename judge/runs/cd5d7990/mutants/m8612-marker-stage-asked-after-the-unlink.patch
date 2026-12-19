@@ -1,0 +1,11 @@
+--- a/crates/loom/src/shutdown_marker.rs
++++ b/crates/loom/src/shutdown_marker.rs
+@@ -155,7 +155,7 @@
+         return Ok(None);
+     }
+-    guard()?;
+     newest.insert(path.to_owned(), ticket);
+     let Ok(bytes) = std::fs::read(path) else { return Ok(None) };
+     let _ = std::fs::remove_file(path);
++    guard()?;
+     drop(newest);

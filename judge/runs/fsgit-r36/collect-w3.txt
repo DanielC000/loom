@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=5966708KB min=2621440KB waited=1s at 2026-12-13T03:53:25.519Z
+collected 4 files into judge/runs/fsgit-r36/w3
+linux-scenarios	EXIT=0	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=e0ab522ae8a5ed57e27d2bd375902a0bfca9f4bc	run=49056416452.1
+windows-scenarios	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=e0ab522ae8a5ed57e27d2bd375902a0bfca9f4bc	run=49056416452.1
+EXIT=0

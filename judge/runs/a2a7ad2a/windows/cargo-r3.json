@@ -1,0 +1,28 @@
+{
+  "mode": "cargo",
+  "oses": [
+    "windows",
+    "linux"
+  ],
+  "packages": [
+    "loom"
+  ],
+  "testFilter": [
+    "a_permanent_delete_over_a_swapped_home",
+    "boot::pin_tests::backup_guard::"
+  ],
+  "expectTests": [
+    "a_permanent_delete_over_a_swapped_home_is_refused_by_the_boots_pin_and_deletes_nothing",
+    "boot::pin_tests::backup_guard::a_periodic_tick_after_the_home_went_away_and_back_copies_and_rotates_nothing",
+    "boot::pin_tests::backup_guard::a_periodic_tick_while_the_home_leads_elsewhere_is_refused_at_the_first_assertion",
+    "boot::pin_tests::backup_guard::a_periodic_tick_after_the_store_closed_is_refused_as_a_released_pin",
+    "boot::pin_tests::backup_guard::a_pre_purge_backup_after_the_home_went_away_and_back_is_refused_and_writes_nothing",
+    "boot::pin_tests::backup_guard::a_claim_taken_before_the_store_closed_keeps_the_home_locked_until_it_is_dropped"
+  ],
+  "expectOses": [
+    "windows",
+    "linux"
+  ],
+  "tag": "a2a7ad2a-r3-cargo",
+  "retention_days": 7
+}

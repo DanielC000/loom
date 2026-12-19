@@ -1,0 +1,33 @@
+chunk 11/40: 13 of 523 scenarios
+audit-and-card-policy-reads
+db-legacy-projects-columns-migrate-in-place
+merge-canonical-edit-on-a-path-main-already-carries-does-not-refuse
+vault-routes-refuse-an-operational-directory-and-its-ancestors-and-create-no-git
+mcp-session-env-cannot-override-the-minted-mcp-token
+merge-gate-red-owed-gate-forces-a-landing-under-a-wide-interval
+rest-sessionenv-rotates-a-dotted-key-stored-before-the-guard-but-takes-no-new-one
+tasks-version-counter-is-content-only
+contract-tools-list-platform-dev
+requests-input-and-note-only-answers
+orch-project-update-and-archive
+platform-git-and-vault-writes
+session-spawn-env-scrub-and-disallowed-tools
+
+(node:19260) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  audit-and-card-policy-reads  audit timelines and card-policy views answer 404 for unknown ids and an empty shape for a card with no policy, and waivers validate their body  (13 checks, 1716ms)
+PASS  db-legacy-projects-columns-migrate-in-place  a projects table without no_gate_by_design, deny_globs, repos, reference_repos and vault_only opens in place: defaults backfill, vault_only is derived once from equal repo and vault paths and then left alone, everything else survives  (9 checks, 5888ms)
+PASS  merge-canonical-edit-on-a-path-main-already-carries-does-not-refuse  when main already carries the branch's content at a path that is edited again in the canonical checkout, the confirm finishes without a gate as ALREADY_MERGED and keeps the newer edit, and with a late commit on a new path the real gate runs, the late content lands and the edit is still kept  (11 checks, 63338ms)
+PASS  vault-routes-refuse-an-operational-directory-and-its-ancestors-and-create-no-git  a project whose vault is the daemon's own home, a directory holding a loom.db, a directory holding a worktrees folder or an ancestor of the home gets an operational-directory refusal on the vault write, create and delete routes, with no file written and no git repository created, while a sibling directory of the home and an ordinary vault still write and commit  (2 checks, 5165ms)
+PASS  mcp-session-env-cannot-override-the-minted-mcp-token  a project sessionEnv that names the MCP token variable cannot replace the token minted for the session, which still opens the session's MCP mounts  (4 checks, 736ms)
+PASS  merge-gate-red-owed-gate-forces-a-landing-under-a-wide-interval  under a wide interval a red gate that was owed refuses the landing and stays owed, and once repaired the very next landing runs it although the interval alone would not  (8 checks, 37074ms)
+PASS  rest-sessionenv-rotates-a-dotted-key-stored-before-the-guard-but-takes-no-new-one  a project that already stores a dotted sessionEnv key (planted as an older release could have stored it) can rotate that key's value over the config PATCH and the engine sees the new value, while a new dotted key, alone or beside the rotation, is still refused naming it and nothing of that write is stored; a project that already stores a CLAUDE_CONFIG_DIR key gets no such rotation: rewriting its value is refused and the stored value stays  (12 checks, 9698ms)
+PASS  tasks-version-counter-is-content-only  the task version advances on title/body writes only, a stale or omitted baseVersion returns the current task with distinct wording, and field moves never invalidate a composer's base  (16 checks, 5161ms)
+PASS  contract-tools-list-platform-dev  a platform lead's loom-platform tools/list on a dev daemon (LOOM_DEV=1), with its dev-gated tools, is pinned in full  (7 checks, 6386ms)
+PASS  requests-input-and-note-only-answers  an input ask takes a free-text note, a decision with options also accepts a note alone, and an option on an option-less ask is refused  (7 checks, 5961ms)
+PASS  orch-project-update-and-archive  project_update renames the manager's own project and refuses another; project_archive archives it  (7 checks, 6139ms)
+PASS  platform-git-and-vault-writes  git_create_branch, git_checkout, git_commit and git_push act on the project's repo and refuse unsafe input; vault_write confines itself to the vault and commits  (27 checks, 11206ms)
+PASS  session-spawn-env-scrub-and-disallowed-tools  the engine's env drops the daemon's inherited Claude and Anthropic variables, and each role gets its own --disallowedTools set  (12 checks, 12766ms)
+
+13/13 scenarios green, 135 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+CHUNK 11/40 EXIT=0

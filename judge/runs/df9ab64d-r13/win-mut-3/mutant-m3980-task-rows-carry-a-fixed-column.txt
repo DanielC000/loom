@@ -1,0 +1,14 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  rest-usage-history-task-partition-puts-each-session-in-exactly-one-of-task-overhead-and-unattributed  after a manager, two tasked workers, a review worker of one of those tasks and a plain session append usage to their transcripts and exit, GET /api/usage/sessions/history with taskBreakdown for the project ranks the tasks by cost with their title and column, sums the review worker into the task it reviewed, puts the manager's usage under orchestrationOverhead and the plain session's under unattributed, the three together equal the totals, and each session reports its role  (11 checks, 32554ms)
+        x (2) byTask ranks the tasks by cost with each title and column, the review worker's usage summed into the task it reviewed -- expected [{"taskId":"c47226bc-c3db-45b6-8f8e-9612b4a5fd73","taskTitle":"feat(judge): usage task two","taskColumnKey":"in_progress","samples":1,"inputTokens":4000,"outputTokens":1000,"cacheCreationTokens":0,"cacheReadTokens":0,"costUsd":0.027,"cacheHitRatio":0},{"taskId":"dcac3207-007c-41ad-ac61-dbbf09a98776" got [{"taskId":"c47226bc-c3db-45b6-8f8e-9612b4a5fd73","taskTitle":"feat(judge): usage task two","taskColumnKey":"backlog","samples":1,"inputTokens":4000,"outputTokens":1000,"cacheCreationTokens":0,"cacheReadTokens":0,"costUsd":0.027,"cacheHitRatio":0},{"taskId":"dcac3207-007c-41ad-ac61-dbbf09a98776","ta
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 11 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:24384) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] rest-usage-history-task-partition-puts-each-session-in-exactly-one-of-task-overhead-and-unattributed: kept <home>\AppData\Local\Temp\judge-failures\rest-usage-history-task-partition-puts-each-session-in-exactly-one-of-task-overh-1796177697382.log
+
+EXIT=1

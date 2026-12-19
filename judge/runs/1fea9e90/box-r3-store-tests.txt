@@ -1,0 +1,165 @@
+RAM-GATE FreePhysicalMemory=1938840KB min=524288KB waited=0s at 2026-12-15T09:34:24.257Z
+judgebox run, commit fda99d549181fc0a0394de05669b0aab3c8a409d tree 57400ce203131412a0cc5d7252db0e7a30300889 (card 1fea9e90, leg red, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 10367932 kB
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling stable_deref_trait v1.2.1
+   Compiling libc v0.2.191
+   Compiling writeable v0.6.4
+   Compiling utf_types v1.0.0
+   Compiling litemap v0.8.3
+   Compiling utf8_iter v1.1.0
+   Compiling icu_normalizer_data v2.4.0
+   Compiling icu_properties_data v2.4.0
+   Compiling serde_core v1.0.229
+   Compiling foldhash v0.2.0
+   Compiling smallvec v1.16.5
+   Compiling syn v3.0.10
+   Compiling hashbrown v0.17.1
+   Compiling shlex v2.0.1
+   Compiling find-msvc-tools v0.1.15
+   Compiling cc v1.11.2
+   Compiling zmij v1.0.23
+   Compiling vcpkg v0.2.15
+   Compiling pkg-config v0.3.34
+   Compiling unicode-general-category v1.1.0
+   Compiling percent-encoding v2.3.2
+   Compiling libsqlite3-sys v0.40.0
+   Compiling getrandom v0.4.3
+   Compiling itoa v1.0.19
+   Compiling serde_json v1.0.154
+   Compiling serde v1.0.229
+   Compiling equivalent v1.0.3
+   Compiling indexmap v2.14.2
+   Compiling synstructure v0.14.0
+   Compiling form_urlencoded v1.2.2
+   Compiling errno v0.3.15
+   Compiling syn v2.0.119
+   Compiling tinyvec v1.13.3
+   Compiling cfg-if v1.0.5
+   Compiling pin-project-lite v0.2.17
+   Compiling thiserror v2.0.21
+   Compiling once_cell v1.21.4
+   Compiling zerofrom-derive v0.1.8
+   Compiling yoke-derive v0.8.4
+   Compiling zerofrom v0.1.8
+   Compiling zerovec-derive v0.11.7
+   Compiling yoke v0.8.4
+   Compiling displaydoc v0.2.7
+   Compiling zerotrie v0.2.5
+   Compiling zerovec v0.11.9
+   Compiling serde_derive v1.0.229
+   Compiling tinystr v0.8.5
+   Compiling icu_locale_core v2.4.0
+   Compiling potential_utf v0.1.6
+   Compiling icu_collections v2.4.0
+   Compiling icu_provider v2.4.0
+   Compiling memchr v2.8.3
+   Compiling icu_properties v2.4.0
+   Compiling icu_normalizer v2.4.0
+   Compiling idna_adapter v1.2.2
+   Compiling tracing-attributes v0.1.31
+   Compiling idna v1.1.0
+   Compiling url v2.5.8
+   Compiling tracing-core v0.1.36
+   Compiling thiserror-impl v2.0.21
+   Compiling tokio-macros v2.7.2
+   Compiling unicode-normalization v0.1.24
+   Compiling signal-hook-registry v1.4.8
+   Compiling hashlink v0.12.2
+   Compiling mio v1.2.5
+   Compiling socket2 v0.6.5
+   Compiling bitflags v2.13.2
+   Compiling bytes v1.12.1
+   Compiling fallible-streaming-iterator v0.1.9
+   Compiling fallible-iterator v0.3.0
+   Compiling loom-contract v0.0.0 (<home>/loom-judge/1fea9e90-red-1417/crates/loom-contract)
+   Compiling tokio v1.54.1
+   Compiling rusqlite v0.43.0
+   Compiling uuid v1.29.2
+   Compiling tracing v0.1.44
+   Compiling serde_path_to_error v0.1.20
+   Compiling loom-store v0.0.0 (<home>/loom-judge/1fea9e90-red-1417/crates/loom-store)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 40.76s
+     Running unittests src/lib.rs (target/debug/deps/loom_store-140c725c3457033d)
+
+running 49 tests
+test question_answer::tests::a_provisioned_credential_answer_keeps_no_copy_of_the_secret ... ok
+test question_answer::tests::clearing_an_ssh_approval_cancels_only_an_answered_or_consumed_ssh_hold ... ok
+test cascade::tests::a_cascade_that_deletes_no_question_says_so ... ok
+test question_answer::tests::a_credential_answer_without_an_env_var_name_delivers_nothing ... ok
+test question_answer::tests::a_snooze_does_not_touch_state_and_clears_with_none ... ok
+test question_answer::tests::a_secret_is_never_written_onto_a_request_that_is_not_a_pending_credential ... ok
+test question_answer::tests::a_failed_delivery_insert_rolls_the_answer_back ... ok
+test question_answer::tests::an_answer_writes_its_fields_and_refuses_a_credential_or_a_non_pending_request ... ok
+test question_answer::tests::a_credential_answer_of_the_wrong_route_is_refused_without_a_write_or_a_delivery ... ok
+test question_answer::tests::a_credential_answer_seals_into_the_question_and_one_delivered_row ... ok
+test question_answer::tests::cancel_stamps_a_pending_request_and_names_the_real_state_of_any_other ... ok
+test question_answer::tests::amend_edits_only_the_given_fields_of_a_pending_request ... ok
+test question_answer::tests::escalation_needs_a_pending_unescalated_request ... ok
+test question_answer::tests::only_a_human_answered_permission_with_the_authorize_option_is_claimed ... ok
+test question_answer::tests::read_keeps_the_first_stamp_and_dismiss_touches_only_undismissed_notices ... ok
+test question_answer::tests::racing_escalations_of_one_request_have_exactly_one_winner ... ok
+test question_answer::tests::racing_cancels_of_one_request_have_exactly_one_winner_and_the_rest_name_cancelled ... ok
+test question_answer::tests::racing_acknowledgements_of_one_answer_have_exactly_one_winner ... ok
+test question_answer::tests::racing_clears_of_one_ssh_approval_have_exactly_one_winner ... ok
+test question_answer::tests::racing_credential_answers_have_exactly_one_winner_and_one_delivered_row ... ok
+test question_answer::tests::the_answer_split_into_check_then_write_is_accepted_by_every_racer ... ok
+test question_answer::tests::racing_dismissals_of_one_notice_stamp_it_once ... ok
+test question_answer::tests::racing_answers_of_one_request_have_exactly_one_winner_and_the_first_answer_stands ... ok
+test question_answer::tests::racing_claims_of_one_approval_have_exactly_one_winner ... ok
+test question_answer::tests::the_claim_split_into_check_then_write_is_won_by_every_racer ... ok
+test question_answer::tests::the_credential_answer_split_into_check_then_write_delivers_once_per_racer ... ok
+test question_answer::tests::the_cancel_split_into_check_then_write_is_won_by_every_racer ... ok
+test question_answer::tests::the_secret_appears_in_exactly_the_two_ciphertext_columns_and_in_no_debug_output_or_event ... ok
+test question_cancel::tests::a_blank_reason_is_stored_as_null ... ok
+test question_cancel::tests::a_pending_request_of_the_askers_lineage_is_cancelled_with_a_trimmed_reason_by_the_agent ... ok
+test question_cancel::tests::every_refusal_names_its_cause_and_writes_nothing ... ok
+test question_cancel::tests::the_agent_route_and_the_generic_cancel_land_the_same_row_shape ... ok
+test question_cancel::tests::the_stale_read_takes_only_pending_requests_of_that_session_filed_strictly_after_the_alert ... ok
+test question_cancel::tests::the_reason_is_trimmed_as_javascript_trims_it ... ok
+test question_insert::tests::a_caller_in_the_unresolved_settle_window_is_admitted_with_its_successor_named_until_that_successor_is_ready ... ok
+test question_insert::tests::a_duplicate_id_is_an_error_and_files_nothing_more ... ok
+test question_insert::tests::a_filed_request_reads_back_with_its_ask_time_columns_and_empty_answer_columns ... ok
+test question_insert::tests::a_notice_is_refused_in_the_filing_once_the_cap_is_reached_and_not_before ... ok
+test question_answer::tests::the_escalation_split_into_check_then_stamp_is_won_by_every_racer ... ok
+test question_insert::tests::a_superseded_asker_is_refused_inside_the_filing_and_nothing_is_filed ... ok
+test question_insert::tests::the_notice_count_is_per_agent_lineage_notices_at_or_after_the_cutoff_in_any_state ... ok
+test question_pull::tests::a_bounded_pull_takes_the_oldest_prefix_within_budget_and_always_at_least_one ... ok
+test question_pull::tests::a_pull_by_agent_takes_the_lineages_answers_oldest_first_and_never_an_ssh_hold ... ok
+test question_pull::tests::an_answered_request_is_flipped_once ... ok
+test sealed::tests::a_null_question_blob_is_not_sealed ... ok
+test question_pull::tests::racing_pulls_deliver_each_answer_to_exactly_one_racer ... ok
+test question_pull::tests::racing_bounded_pulls_never_hand_out_a_row_twice_and_lose_none ... ok
+test question_pull::tests::the_pull_split_into_read_then_flip_hands_every_answer_to_every_racer ... ok
+test session_lifecycle::tests::only_a_question_the_inbox_displays_counts_as_open_for_its_own_session ... ok
+
+test result: ok. 49 passed; 0 failed; 0 ignored; 0 measured; 990 filtered out; finished in 3.54s
+
+     Running tests/home_lock_fork.rs (target/debug/deps/home_lock_fork-e89ac378433555d1)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running tests/home_reclaim.rs (target/debug/deps/home_reclaim-144ddd248d3d2069)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.00s
+
+     Running tests/two_process.rs (target/debug/deps/two_process-87cf93ab1592afae)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+   Doc-tests loom_store
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+EXIT-red=0
+EXIT=0

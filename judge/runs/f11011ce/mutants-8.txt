@@ -1,0 +1,16 @@
+RAM-GATE FreePhysicalMemory=2166060KB min=524288KB waited=1s at 2026-12-08T19:57:59.718Z
+judgebox run, commit a7f91def83326a8a3b129cc19c06a58664379e81 tree 0552d654d9bbdbe842add521a22c53a78ad936d7 (card f11011ce, leg mutants-fix, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3400 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/f11011ce/mutants-fix.json m6561
+MEM MemAvailable: 11826152 kB
+== control (unmutated): loom lib a_caller_that_stops_waiting  ran=2 failed=0
+== m6561 the-start-runs-on-the-callers-own-future  file=crates/loom/src/start.rs  filter=a_caller_that_stops_waiting
+-  match tokio::spawn(async move { ctx.run_start(start).await }).await {
++  match async move { Ok::<_, tokio::task::JoinError>(ctx.run_start(start).await) }.await {
+m6561 KILLED ran=2 failed=2
+test start::tests::a_caller_that_stops_waiting_before_the_spawn_fails_still_withdraws_its_offer ... FAILED
+test start::tests::a_caller_that_stops_waiting_mid_start_still_has_its_started_session_owned ... FAILED
+test result: FAILED. 0 passed; 2 failed; 0 ignored; 0 measured; 247 filtered out; finished in 20.19s
+thread 'start::tests::a_caller_that_stops_waiting_before_the_spawn_fails_still_withdraws_its_offer' (595449) panicked at crates/loom/src/start/tests.rs:129:65:
+thread 'start::tests::a_caller_that_stops_waiting_mid_start_still_has_its_started_session_owned' (595450) panicked at crates/loom/src/start/tests.rs:129:65:
+EXIT-mutants-fix=0
+EXIT=0

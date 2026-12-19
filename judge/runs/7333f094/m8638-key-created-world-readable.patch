@@ -1,0 +1,13 @@
+diff --git a/crates/loom-gateway/src/secret.rs b/crates/loom-gateway/src/secret.rs
+index e410a3332..bf7ddb3ff 100644
+--- a/crates/loom-gateway/src/secret.rs
++++ b/crates/loom-gateway/src/secret.rs
+@@ -63,7 +63,7 @@ fn new_options() -> OpenOptions {
+     let mut options = OpenOptions::new();
+     options.write(true).create_new(true);
+     #[cfg(unix)]
+-    std::os::unix::fs::OpenOptionsExt::mode(&mut options, 0o600);
++    std::os::unix::fs::OpenOptionsExt::mode(&mut options, 0o644);
+     options
+ }
+ 

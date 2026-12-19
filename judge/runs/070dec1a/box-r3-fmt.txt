@@ -1,0 +1,16 @@
+RAM-GATE FreePhysicalMemory=2370624KB min=524288KB waited=1s at 2026-12-17T04:32:36.975Z
+judgebox run, commit e7d7033a15f2223836035c6cd77133241713a1a9 tree fedfca8b9a1c321f76fc00598f36564c2c46fb6b (card 070dec1a, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+/dev/nvme0n1p2  468G  339G  106G  77% /
+MEM MemAvailable: 10619000 kB
+Diff in <home>/loom-judge/070dec1a-fmt-15458/crates/loom/src/boot/pin_tests.rs:17:
+ use crate::stopping::{Coordinator, MarkerSink, MarkerWriter};
+ 
+ /// Every assertion site, in the order a plain boot reaches them.
+-const STAGES: [&str; 7] = ["EnsureDirs", "SeedGlobalSkills", "the backup", "the backup source", "the DB open", "loom.db migrations", "loom.db migrated"];
++const STAGES: [&str; 7] =
++    ["EnsureDirs", "SeedGlobalSkills", "the backup", "the backup source", "the DB open", "loom.db migrations", "loom.db migrated"];
+ const REACH: &str = "reach.txt";
+ 
+ struct Scene {
+EXIT-fmt=1
+EXIT=1

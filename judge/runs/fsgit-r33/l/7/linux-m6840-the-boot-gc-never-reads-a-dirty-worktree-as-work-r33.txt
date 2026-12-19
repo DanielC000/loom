@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=11328916KB min=2621440KB waited=0s at 2026-12-10T15:49:33.700Z
+OK   m6840-the-boot-gc-never-reads-a-dirty-worktree-as-work-r33  exit=1  killed (rule-3 confirmed) by boot-reconcile-keeps-uncommitted-and-unmerged-worktrees-and-finishes-landed-ones-even-with-injected-skill-noise: x the retained list names exactly the uncommitted-only and the unmerged-commit workers -- expected ["939d2d3f-b081-457c-a29b-fc52ad39b34b","cff24798-f  870s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

@@ -1,0 +1,530 @@
+[
+ {
+  "id": "m3018-repos-rebind-omitting-repos-skips-the-registry-check",
+  "firstPass": "killed",
+  "scenario": "rest-repos-registry-refuses-a-rebind-onto-an-entry-path-a-differently-spelled-alias-and-a-registry-edit-beside-a-live-worktree-and-grandfathers-only-the-stored-legacy-keys",
+  "check": "(A1) a repoPath rebind onto an entry's path is a 400 naming the conflict, with the repoPath and the registry unchanged -- expected [400,{\"error\":\"repoPath/vaultPath rebind conflicts with the existing ",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(A1) a repoPath rebind onto an entry's path is a 400 naming the conflict, with the repoPath and the registry unchanged -- expected [400,{\"error\":\"repoPath/vaultPath rebind conflicts with the existing ",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(A1) a repoPath rebind onto an entry's path is a 400 naming the conflict, with the repoPath and the registry unchanged -- expected [400,{\"error\":\"repoPath/vaultPath rebind conflicts with the existing ",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "2bfdf504d1e69e2f5bbea6cb7f723c1f1592f0fc",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-27T14:12:42.641Z"
+ },
+ {
+  "id": "m3019-repos-paths-are-compared-uncanonicalized",
+  "firstPass": "killed",
+  "scenario": "rest-repos-registry-refuses-a-rebind-onto-an-entry-path-a-differently-spelled-alias-and-a-registry-edit-beside-a-live-worktree-and-grandfathers-only-the-stored-legacy-keys",
+  "check": "(C1) the forward-slash spelling of the primary repo as an entry is a 400 alias -- expected [400,{\"error\":\"repos entry \\\"same\\\" path aliases the project's primary repoPath — give it a distinct repo or ",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(C1) the forward-slash spelling of the primary repo as an entry is a 400 alias -- expected [400,{\"error\":\"repos entry \\\"same\\\" path aliases the project's primary repoPath — give it a distinct repo or ",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(C1) the forward-slash spelling of the primary repo as an entry is a 400 alias -- expected [400,{\"error\":\"repos entry \\\"same\\\" path aliases the project's primary repoPath — give it a distinct repo or ",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "2bfdf504d1e69e2f5bbea6cb7f723c1f1592f0fc",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-27T14:12:42.641Z"
+ },
+ {
+  "id": "m3020-repos-registry-edit-ignores-a-live-worktree-session",
+  "firstPass": "killed",
+  "scenario": "rest-repos-registry-refuses-a-rebind-onto-an-entry-path-a-differently-spelled-alias-and-a-registry-edit-beside-a-live-worktree-and-grandfathers-only-the-stored-legacy-keys",
+  "check": "(D1) repathing the registry beside a live worktree session is a 400 naming that session, the registry unchanged -- expected [400,{\"error\":\"cannot make this change while 1 live worktree session(s) exis",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(D1) repathing the registry beside a live worktree session is a 400 naming that session, the registry unchanged -- expected [400,{\"error\":\"cannot make this change while 1 live worktree session(s) exis",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(D1) repathing the registry beside a live worktree session is a 400 naming that session, the registry unchanged -- expected [400,{\"error\":\"cannot make this change while 1 live worktree session(s) exis",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "2bfdf504d1e69e2f5bbea6cb7f723c1f1592f0fc",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-27T14:12:42.641Z"
+ },
+ {
+  "id": "m3021-repos-stored-stale-shaped-key-is-no-longer-grandfathered",
+  "firstPass": "killed",
+  "scenario": "rest-repos-registry-refuses-a-rebind-onto-an-entry-path-a-differently-spelled-alias-and-a-registry-edit-beside-a-live-worktree-and-grandfathers-only-the-stored-legacy-keys",
+  "check": "(E1) a repoPath-only rebind succeeds beside the stored stale-shaped key, which survives unchanged -- expected [200,\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-bxPUho\",[{\"key\":\"svc.stale-1\",\"path\":\"<home>\\\\AppD",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(E1) a repoPath-only rebind succeeds beside the stored stale-shaped key, which survives unchanged -- expected [200,\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-FbfATd\",[{\"key\":\"svc.stale-1\",\"path\":\"<home>\\\\AppD",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(E1) a repoPath-only rebind succeeds beside the stored stale-shaped key, which survives unchanged -- expected [200,\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-0byVrg\",[{\"key\":\"svc.stale-1\",\"path\":\"<home>\\\\AppD",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "2bfdf504d1e69e2f5bbea6cb7f723c1f1592f0fc",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-27T14:12:42.641Z"
+ },
+ {
+  "id": "m3022-repos-stored-case-pair-is-no-longer-grandfathered",
+  "firstPass": "killed",
+  "scenario": "rest-repos-registry-refuses-a-rebind-onto-an-entry-path-a-differently-spelled-alias-and-a-registry-edit-beside-a-live-worktree-and-grandfathers-only-the-stored-legacy-keys",
+  "check": "(G1) a repoPath-only rebind succeeds beside the stored case-only-distinct pair, which survives -- expected [200,\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-Isr2iK\",[{\"key\":\"Svc\",\"path\":\"<home>\\\\AppData\\\\Local\\",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(G1) a repoPath-only rebind succeeds beside the stored case-only-distinct pair, which survives -- expected [200,\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-a6yRSi\",[{\"key\":\"Svc\",\"path\":\"<home>\\\\AppData\\\\Local\\",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(G1) a repoPath-only rebind succeeds beside the stored case-only-distinct pair, which survives -- expected [200,\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-LFFZhW\",[{\"key\":\"Svc\",\"path\":\"<home>\\\\AppData\\\\Local\\",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "2bfdf504d1e69e2f5bbea6cb7f723c1f1592f0fc",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-27T14:12:42.641Z"
+ },
+ {
+  "id": "m3023-repos-keys-are-not-case-folded",
+  "firstPass": "killed",
+  "scenario": "rest-repos-registry-refuses-a-rebind-onto-an-entry-path-a-differently-spelled-alias-and-a-registry-edit-beside-a-live-worktree-and-grandfathers-only-the-stored-legacy-keys",
+  "check": "(I1) adding a key that differs only in case from the single stored key is a 400 and the registry is unchanged -- expected [400,{\"error\":\"repos entry key \\\"DISTINCT\\\" differs only in case from entry ke",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(I1) adding a key that differs only in case from the single stored key is a 400 and the registry is unchanged -- expected [400,{\"error\":\"repos entry key \\\"DISTINCT\\\" differs only in case from entry ke",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(I1) adding a key that differs only in case from the single stored key is a 400 and the registry is unchanged -- expected [400,{\"error\":\"repos entry key \\\"DISTINCT\\\" differs only in case from entry ke",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "2bfdf504d1e69e2f5bbea6cb7f723c1f1592f0fc",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-27T14:12:42.641Z"
+ },
+ {
+  "id": "m3024-hook-session-start-keeps-the-first-engine-id-for-ever",
+  "firstPass": "killed",
+  "scenario": "hook-engine-session-rotation-moves-the-tracked-id-files-one-event-per-rotation-and-follows-the-new-transcript",
+  "check": "(3) the tracked id moved and exactly one event names the old and the new id -- expected [\"engine-b-2208-mwz62i9i-5\",1,{\"previousEngineSessionId\":\"8a2efaa5-b414-4322-9a1b-d0c6f5f8f1ab\",\"newEngineSessio",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(3) the tracked id moved and exactly one event names the old and the new id -- expected [\"engine-b-21324-mwz63l5s-5\",1,{\"previousEngineSessionId\":\"247fad3e-fe18-445b-bb6a-6b76bc4ce812\",\"newEngineSessi",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(3) the tracked id moved and exactly one event names the old and the new id -- expected [\"engine-b-37716-mwz64o31-5\",1,{\"previousEngineSessionId\":\"c66d3982-bde7-42b2-8d53-2b5f5a33fec0\",\"newEngineSessi",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "2bfdf504d1e69e2f5bbea6cb7f723c1f1592f0fc",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-27T14:12:42.641Z"
+ },
+ {
+  "id": "m3025-hook-session-start-repeat-of-the-same-id-rotates",
+  "firstPass": "killed",
+  "scenario": "hook-engine-session-rotation-moves-the-tracked-id-files-one-event-per-rotation-and-follows-the-new-transcript",
+  "check": "(5) the repeat filed nothing: the two events are first-to-second and second-to-third, in that order -- expected [{\"previousEngineSessionId\":\"9e85adeb-2bc4-4b4d-85fa-01404bcd4bae\",\"newEngineSessionId\":",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(5) the repeat filed nothing: the two events are first-to-second and second-to-third, in that order -- expected [{\"previousEngineSessionId\":\"116d94af-6519-46c2-ba67-1afb700ec97e\",\"newEngineSessionId\":",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(5) the repeat filed nothing: the two events are first-to-second and second-to-third, in that order -- expected [{\"previousEngineSessionId\":\"892c3d46-71bf-44fb-8114-2ec1e3450971\",\"newEngineSessionId\":",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "2bfdf504d1e69e2f5bbea6cb7f723c1f1592f0fc",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-27T14:12:42.641Z"
+ },
+ {
+  "id": "m3026-hook-session-start-live-id-never-moves",
+  "firstPass": "killed",
+  "scenario": "hook-engine-session-rotation-moves-the-tracked-id-files-one-event-per-rotation-and-follows-the-new-transcript",
+  "check": "(4) the context is read from the rotated-to transcript, input plus cache read, not the abandoned one -- expected 150010 got 1000",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(4) the context is read from the rotated-to transcript, input plus cache read, not the abandoned one -- expected 150010 got 1000",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(4) the context is read from the rotated-to transcript, input plus cache read, not the abandoned one -- expected 150010 got 1000",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "2bfdf504d1e69e2f5bbea6cb7f723c1f1592f0fc",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-27T14:12:42.641Z"
+ },
+ {
+  "id": "m3027-hook-rotation-event-swaps-the-old-and-new-ids",
+  "firstPass": "killed",
+  "scenario": "hook-engine-session-rotation-moves-the-tracked-id-files-one-event-per-rotation-and-follows-the-new-transcript",
+  "check": "(3) the tracked id moved and exactly one event names the old and the new id -- expected [\"engine-b-6016-mwz684h2-5\",1,{\"previousEngineSessionId\":\"2f5de72f-70ab-4c71-afa6-64323aad31c5\",\"newEngineSessio",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(3) the tracked id moved and exactly one event names the old and the new id -- expected [\"engine-b-32696-mwz68cj4-5\",1,{\"previousEngineSessionId\":\"86d36e55-379f-41b4-9d90-45379bbcfd5b\",\"newEngineSessi",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(3) the tracked id moved and exactly one event names the old and the new id -- expected [\"engine-b-22992-mwz68kjg-5\",1,{\"previousEngineSessionId\":\"db38138f-fcd1-46f3-b9b0-f4063b5a99e8\",\"newEngineSessi",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "2bfdf504d1e69e2f5bbea6cb7f723c1f1592f0fc",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-27T14:12:42.641Z"
+ },
+ {
+  "id": "m3028-retained-redirected-worktree-is-not-marked-as-refused",
+  "firstPass": "killed",
+  "scenario": "rest-retained-worktrees-leave-out-a-live-worker-and-name-a-redirected-worktree-as-a-verification-refusal",
+  "check": "(d) it is named as a verification refusal with a dirty-tree reason and the refused probe -- expected [true,\"dirty-tree\",\"the worktree's own dirty-tree probe refused (a redirected commondir)\"] got [nul",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(d) it is named as a verification refusal with a dirty-tree reason and the refused probe -- expected [true,\"dirty-tree\",\"the worktree's own dirty-tree probe refused (a redirected commondir)\"] got [nul",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(d) it is named as a verification refusal with a dirty-tree reason and the refused probe -- expected [true,\"dirty-tree\",\"the worktree's own dirty-tree probe refused (a redirected commondir)\"] got [nul",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "2bfdf504d1e69e2f5bbea6cb7f723c1f1592f0fc",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-27T14:12:42.641Z"
+ },
+ {
+  "id": "m3029-retained-nothing-protects-a-live-workers-worktree",
+  "firstPass": "killed",
+  "scenario": "rest-retained-worktrees-leave-out-a-live-worker-and-name-a-redirected-worktree-as-a-verification-refusal",
+  "check": "(b) only the two stopped workers are listed: the live worker's worktree is left out -- expected [2,[\"7ebb44b2-1b2d-45e4-9207-a724720c489e\",\"aeb40bc2-3264-47bc-91ed-85d54b3427ed\"]] got [3,[\"7ebb44b2-1b",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(b) only the two stopped workers are listed: the live worker's worktree is left out -- expected [2,[\"2aa51717-ec27-46d2-b002-4ec9cb22b7e8\",\"9e0728a2-2ec2-464b-bff3-e0e94bd68675\"]] got [3,[\"2aa51717-ec",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(b) only the two stopped workers are listed: the live worker's worktree is left out -- expected [2,[\"bd1504fb-1c9e-4459-a329-71f4b3cb51cd\",\"d62feeb2-fa7c-4dca-8d62-fb33f72b3fe0\"]] got [2,[\"108653bb-2c",
+     "error": "TypeError: Cannot read properties of undefined (reading 'reason') |     at Object.run (fil<repo>/judge/scenarios/b1-rest-r8-retained-redirect.mjs:36:143) |     at process.processTicksAndRejections (no"
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "2bfdf504d1e69e2f5bbea6cb7f723c1f1592f0fc",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-27T14:12:42.641Z"
+ }
+]

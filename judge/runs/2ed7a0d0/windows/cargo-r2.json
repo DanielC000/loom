@@ -1,0 +1,41 @@
+{
+  "mode": "cargo",
+  "oses": [
+    "windows",
+    "linux"
+  ],
+  "packages": [
+    "loom-store",
+    "loom"
+  ],
+  "testFilter": [
+    "crash_recovery::tests::",
+    "session_exit::tests::an_intended_stop",
+    "resume::tests::crash_episode::",
+    "crash_watch::judge::tests::"
+  ],
+  "expectTests": [
+    "crash_recovery::tests::an_intended_stop_with_no_open_episode_files_nothing",
+    "crash_recovery::tests::an_intended_stop_clears_a_crash_loop_banner_and_only_that",
+    "crash_recovery::tests::an_intended_stop_counts_only_the_attempts_after_the_last_recovery",
+    "crash_recovery::tests::a_genuine_crash_after_the_marker_is_a_new_episode_counted_from_the_marker",
+    "crash_recovery::tests::the_open_episode_test_reads_position_when_every_event_has_the_same_ts",
+    "crash_recovery::tests::closing_the_episode_of_a_stopped_dead_manager_files_one_marker_under_itself_and_clears_the_banner",
+    "crash_recovery::tests::a_retirement_whose_episode_close_cannot_be_filed_cancels_nothing_and_files_nothing",
+    "crash_recovery::tests::retiring_a_worker_cancels_every_wake_and_stamps_the_count_into_the_event",
+    "resume::tests::crash_episode::stopping_a_dead_worker_closes_its_episode_so_the_watcher_neither_resumes_it_nor_pages_the_manager",
+    "resume::tests::crash_episode::stopping_a_dead_manager_closes_its_episode_so_the_watcher_does_not_resume_it",
+    "resume::tests::crash_episode::stopping_a_session_with_no_open_episode_files_no_marker",
+    "resume::tests::crash_episode::a_close_that_cannot_be_filed_never_fails_the_stop_of_a_manager",
+    "resume::tests::crash_episode::a_close_that_cannot_be_filed_fails_the_stop_of_a_worker_and_retires_nothing",
+    "session_exit::tests::an_intended_stop_closes_the_open_episode_in_the_transaction_of_the_exit_row",
+    "crash_watch::judge::tests::an_attempt_counts_by_its_place_in_the_log_even_when_the_clock_stepped_back_or_tied",
+    "crash_watch::judge::tests::a_trigger_after_the_recovery_in_the_log_opens_a_new_episode_even_at_the_same_millisecond"
+  ],
+  "expectOses": [
+    "windows",
+    "linux"
+  ],
+  "tag": "2ed7a0d0-cargo-r2",
+  "retention_days": 7
+}

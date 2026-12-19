@@ -1,0 +1,20 @@
+[
+  {
+    "id": "m124",
+    "name": "foreign-context-skips-the-archived-projects",
+    "file": "crates/loom-gateway/src/project_write_routes.rs",
+    "old": "state.store.projects_list_live_then_archived().await?",
+    "new": "state.store.projects_list_all().await?",
+    "crate": "loom-gateway",
+    "filter": "project_write_routes"
+  },
+  {
+    "id": "m125",
+    "name": "the-archived-projects-are-listed-before-the-live-ones",
+    "file": "crates/loom-store/src/projects.rs",
+    "old": "list_all(conn)?.into_iter().chain(list_archived(conn)?).collect()",
+    "new": "list_archived(conn)?.into_iter().chain(list_all(conn)?).collect()",
+    "crate": "loom-gateway",
+    "filter": "project_write_routes"
+  }
+]

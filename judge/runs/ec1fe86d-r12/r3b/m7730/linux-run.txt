@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=11181428KB min=2621440KB waited=0s at 2026-12-17T07:18:54.498Z
+OK   m7730-the-persona-reinject-reports-success-and-types-nothing  exit=1  killed (rule-3 confirmed) by pty-companion-refresh-types-the-persona-again-with-no-clear-and-leaves-history-and-viewer-untouched: x what was typed for the command starts with the persona behind the reinject tag, so no clear came first -- expected true got false  156s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

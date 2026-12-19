@@ -1,0 +1,17 @@
+RAM-GATE FreePhysicalMemory=3768176KB min=524288KB waited=0s at 2026-12-03T02:30:10.052Z
+BASE_SHA=7312a5ec17e1ba7af51d1ba9d658aa42bb5a7c27
+MUTANT m13: Cancelled maps to 409
+FILE crates/loom-gateway/src/error.rs
+- ErrorKind::Cancelled => (StatusCode::SERVICE_UNAVAILABLE
++ ErrorKind::Cancelled => (StatusCode::CONFLICT
+RED LINES (7):
+test error::tests::each_refusal_code_has_its_own_status_and_an_unknown_one_is_a_conflict ... ok
+test error::tests::each_kind_maps_to_its_status ... FAILED
+---- error::tests::each_kind_maps_to_its_status stdout ----
+thread 'error::tests::each_kind_maps_to_its_status' (1063536) panicked at crates/loom-gateway/src/error.rs:73:9:
+    error::tests::each_kind_maps_to_its_status
+test result: FAILED. 11 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+error: test failed, to rerun pass `-p loom-gateway --lib`
+CARGO_EXIT=101
+MUTANT m13 KILLED
+EXIT=0

@@ -1,0 +1,25 @@
+{
+  "mode": "cargo",
+  "oses": ["windows", "linux"],
+  "packages": ["loom-contract", "loom-store", "loom-engine", "loom"],
+  "testFilter": [
+    "claude_usage::tests::",
+    "rate_limit::tests::",
+    "usage::tests::",
+    "iso_date::tests::an_instant_is_written"
+  ],
+  "expectTests": [
+    "claude_usage::tests::a_hit_with_no_reset_keeps_the_reset_the_record_already_had",
+    "claude_usage::tests::a_record_over_a_directory_fails_and_leaves_the_directory_and_no_temp_file",
+    "claude_usage::tests::a_reset_beyond_the_time_range_is_refused_and_the_record_is_left_as_it_was",
+    "claude_usage::tests::clear_reports_the_record_removed_when_only_the_legacy_temp_cannot_be_removed",
+    "claude_usage::tests::a_symlink_at_the_path_is_held_on_windows_even_when_it_points_at_a_regular_file",
+    "claude_usage::tests::a_record_one_byte_over_the_cap_is_held_and_one_at_the_cap_is_read",
+    "rate_limit::tests::the_first_pass_comes_one_interval_after_the_start_the_rest_no_sooner_and_a_cancel_ends_it",
+    "rate_limit::tests::a_stop_interrupts_a_pass_that_is_hung_in_the_host",
+    "iso_date::tests::an_instant_is_written_as_to_iso_string_writes_it_and_parses_back"
+  ],
+  "expectOses": ["windows"],
+  "tag": "43808cfa-cargo-2",
+  "retention_days": 7
+}

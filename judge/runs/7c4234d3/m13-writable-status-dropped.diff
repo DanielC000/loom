@@ -1,0 +1,14 @@
+diff --git a/crates/loom-store/src/api_keys.rs b/crates/loom-store/src/api_keys.rs
+index 5feba9016..a1763513a 100644
+--- a/crates/loom-store/src/api_keys.rs
++++ b/crates/loom-store/src/api_keys.rs
+@@ -27,8 +27,7 @@ pub(crate) fn status(raw: Option<String>) -> KeyStatus {
+ /// store one; a foreign database that holds one is still read (and refused as revoked by the gate).
+ pub(crate) fn writable_status(status: &KeyStatus) -> Result<&str, StoreError> {
+     match status {
+-        KeyStatus::Other(_) => Err(StoreError::Invariant("a key status must be active, paused or revoked")),
+-        known => Ok(known.as_str()),
++        other => Ok(other.as_str()),
+     }
+ }
+ 

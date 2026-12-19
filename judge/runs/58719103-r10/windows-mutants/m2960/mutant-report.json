@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m2960-refusal-preview-drops-the-preview-marker",
+  "firstPass": "killed",
+  "scenario": "mcp-refused-done-report-previews-queued-direction-as-a-marked-fragment-without-the-delivery-header-and-leaves-the-queue-untouched",
+  "check": "(1) each of the two queued instructions is previewed with the preview-only marker -- expected 2 got 0",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) each of the two queued instructions is previewed with the preview-only marker -- expected 2 got 0",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) each of the two queued instructions is previewed with the preview-only marker -- expected 2 got 0",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "115847ceb422c100f9616e9f6a5506e6352c24ad",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T05:26:06.710Z"
+ }
+]

@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m4206-the-retire-leaves-the-base-snapshot-behind",
+  "firstPass": "killed",
+  "scenario": "skill-boot-retires-only-a-pristine-retired-bundled-name-that-has-no-asset-and-keeps-an-edited-one-a-user-one-and-a-re-shipped-one",
+  "check": "(boot) the retired pristine skill's store directory and base snapshot are gone -- expected [false,false] got [false,true]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(boot) the retired pristine skill's store directory and base snapshot are gone -- expected [false,false] got [false,true]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(boot) the retired pristine skill's store directory and base snapshot are gone -- expected [false,false] got [false,true]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-03T00:54:13.796Z"
+ }
+]

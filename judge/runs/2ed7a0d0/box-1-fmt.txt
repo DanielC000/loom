@@ -1,0 +1,73 @@
+RAM-GATE FreePhysicalMemory=27352476KB min=524288KB waited=0s at 2026-12-19T04:17:42.394Z
+judgebox run, commit 25a3c11b24e0121c58210a3d9ceae536501684a2 tree 93d9596711c2290bb4514f7e23c4b04d92cf07df (card 2ed7a0d0, leg fmt, fresh git archive via box-cargo-leg.sh, --locked, nice 10)
+DISK-FREE-KB 144979736
+MEM MemAvailable: 11248536 kB
+Diff in <home>/loom-judge/2ed7a0d0-fmt-26439/crates/loom/src/resume/tests/crash_episode.rs:93:
+         assert_eq!(self.stub.calls.load(Ordering::SeqCst), 1, "the first crash is resumed");
+         self.exit_of("w1", CRASH).await;
+         let banner = "[loom:crash-loop] worker w1 died 3x after auto-resume".to_owned();
+-        self.rig.store.call(move |c| Ok(c.execute("UPDATE sessions SET last_error = ? WHERE id = 'w1'", [banner]).map(|_| ())?)).await.unwrap();
++        self.rig
++            .store
++            .call(move |c| Ok(c.execute("UPDATE sessions SET last_error = ? WHERE id = 'w1'", [banner]).map(|_| ())?))
++            .await
++            .unwrap();
+     }
+ 
+     async fn tick(&self) {
+Diff in <home>/loom-judge/2ed7a0d0-fmt-26439/crates/loom/src/resume/tests/crash_episode.rs:261:
+     life.tick().await;
+     assert_eq!(life.stub.calls.load(Ordering::SeqCst), 2, "a genuine crash after the stop is resumed");
+     let attempts = event_rows(&life.rig, "session_resume_attempt").await;
+-    assert_eq!(attempts.last().and_then(|e| e.detail.as_ref()).map(|d| d["attempt"].clone()), Some(json!(1)), "its cap counts from the marker");
++    assert_eq!(
++        attempts.last().and_then(|e| e.detail.as_ref()).map(|d| d["attempt"].clone()),
++        Some(json!(1)),
++        "its cap counts from the marker"
++    );
+ }
+ 
+ #[tokio::test]
+Diff in <home>/loom-judge/2ed7a0d0-fmt-26439/crates/loom-store/src/crash_recovery/tests.rs:228:
+         assert_eq!(record_exit(&conn, id, true, &ROLES).unwrap(), ExitFiled::EpisodeClosed);
+     }
+     assert_eq!(banner(&conn, "w"), None, "the closed episode leaves no crash-loop banner");
+-    assert_eq!(banner(&conn, "other").as_deref(), Some("some other failure"), "a banner that is not the crash-loop one is not ours to clear");
++    assert_eq!(
++        banner(&conn, "other").as_deref(),
++        Some("some other failure"),
++        "a banner that is not the crash-loop one is not ours to clear"
++    );
+ }
+ 
+ #[test]
+Diff in <home>/loom-judge/2ed7a0d0-fmt-26439/crates/loom-store/src/crash_recovery/tests.rs:243:
+     attempt(&conn, "w");
+     record_exit(&conn, "w", true, &ROLES).unwrap();
+     let closed = recovered(&conn, "w");
+-    assert_eq!(closed.last().and_then(|e| e.detail.as_ref()).map(|d| d["afterAttempts"].clone()), Some(json!(1)), "the earlier episode's two do not count");
++    assert_eq!(
++        closed.last().and_then(|e| e.detail.as_ref()).map(|d| d["afterAttempts"].clone()),
++        Some(json!(1)),
++        "the earlier episode's two do not count"
++    );
+ }
+ 
+ #[test]
+Diff in <home>/loom-judge/2ed7a0d0-fmt-26439/crates/loom-store/src/crash_recovery.rs:104:
+     }
+     let episode = &events[events.iter().rposition(|e| e.kind == "session_recovered").map_or(0, |recovered| recovered + 1)..];
+     let attempts = episode.iter().filter(|e| e.kind == "session_resume_attempt").count();
+-    file(
+-        conn,
+-        session,
+-        "session_recovered",
+-        json!({ "afterAttempts": attempts, "reason": SESSION_RECOVERED_REASON_INTENDED_STOP }),
+-    )?;
++    file(conn, session, "session_recovered", json!({ "afterAttempts": attempts, "reason": SESSION_RECOVERED_REASON_INTENDED_STOP }))?;
+     if session.last_error.as_deref().is_some_and(|banner| banner.starts_with("[loom:crash-loop]")) {
+         set_last_error(conn, &session.id, None)?;
+     }
+EXIT-fmt=1
+EXIT-leg-fmt=1
+EXIT=1

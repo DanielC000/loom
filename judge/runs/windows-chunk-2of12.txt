@@ -1,0 +1,55 @@
+chunk 2/12: 25 of 297 scenarios
+project-links-lifecycle
+project-git-log-routes
+board-columns-stale-save-protocol
+batch-merge-red-gate-conflict-drop-order-and-authorship
+platform-lead-recycle-guards-lineage-and-chain
+companion-write-routes-refuse-a-non-assistant-session
+session-spawn-disallowed-tools-platform-lead
+companion-provision-config-and-status
+contract-responses-platform
+contract-manager-continuation-text
+e2e-board-position-priority-writes
+e2e-fleet-status-push
+e2e-settings-project-repos-and-reference-repos
+presets-crud-and-validation
+mcp-manager-surface
+merge-quarantine-leaked-index-lock-removed-and-retried
+orch-served-status-matches-deploy-status
+orch-worker-recycle-and-revive
+persist-restart-keeps-state
+platform-skill-tools
+rest-profile-crud
+session-grant-drift-and-repin
+session-kickoff-delivered-after-ready
+setup-skill-tools
+rest-write-tier-sweep
+
+PASS  project-links-lifecycle  a link joins two distinct existing projects once, is listed, and deleting it is idempotent  (11 checks, 1803ms)
+PASS  project-git-log-routes  the repos and reference-repos log routes answer 404 for an index with no registered repo, and a reference repo's log lists its commits  (7 checks, 328ms)
+PASS  board-columns-stale-save-protocol  a stale column editor gets a 409 naming added and removed keys with the current layout and moves nothing, a clean save re-homes removed columns' cards, and baseKeys is validated  (21 checks, 394ms)
+PASS  batch-merge-red-gate-conflict-drop-order-and-authorship  merge_batch lands several branches in order without squashing, keeps each author and commit subject, drops a conflicting branch, and a red gate leaves main untouched  (9 checks, 130230ms)
+PASS  platform-lead-recycle-guards-lineage-and-chain  recycle_me refuses a blank continuation without tearing anything down, a second recycle of the same Lead, hands over a gen+1 successor that inherits the warm-up and the handoff, chains to gen+2, and a second Lead cannot be spawned beside the successor  (17 checks, 20682ms)
+PASS  companion-write-routes-refuse-a-non-assistant-session  the companion bindings, allowed-senders and pairing writes refuse a worker session with 400 and an unknown session with 404, write nothing, and still accept an assistant session  (10 checks, 6757ms)
+PASS  session-spawn-disallowed-tools-platform-lead  the Platform Lead spawns with the task-tracking tools disallowed and nothing else, before --strict-mcp-config  (2 checks, 6514ms)
+PASS  companion-provision-config-and-status  provisioning makes a companion with an in-app route, config reads mask the token, edits validate and keep the stored token, status lists it, and deleting the config retires the session  (22 checks, 6121ms)
+PASS  contract-responses-platform  the platform lead's list, project, task, template, skill and config tools answer with their full pinned response shapes  (14 checks, 6858ms)
+PASS  contract-manager-continuation-text  the continuation a recycled manager's successor receives is pinned in full  (4 checks, 25019ms)
+PASS  e2e-board-position-priority-writes  POST /api/tasks/:id persists position and priority, refuses a non-finite position or unknown priority, and leaves neighbours alone  (11 checks, 179ms)
+PASS  e2e-fleet-status-push  /ws/fleet pushes a status frame on each pause/resume that equals GET /api/orchestration/status  (7 checks, 1678ms)
+PASS  e2e-settings-project-repos-and-reference-repos  project PATCH validates reference repos and registered repos; create refuses a bad reference repo by name  (22 checks, 704ms)
+PASS  presets-crud-and-validation  preset prompts are created, edited and deleted with field validation, and unknown ids are a 404 on edit  (13 checks, 21ms)
+PASS  mcp-manager-surface  a manager session mounts the orchestration router with its documented tool set  (5 checks, 10777ms)
+PASS  merge-quarantine-leaked-index-lock-removed-and-retried  a cleanup reset that hangs, is killed and leaves its index.lock behind has that lock removed and is retried once, so the merge fails as an ordinary squash-commit failure with a clean canonical tree  (7 checks, 72352ms)
+PASS  orch-served-status-matches-deploy-status  served_status is always registered and returns the same field set as the unprivileged GET /api/deploy-status  (6 checks, 7891ms)
+PASS  orch-worker-recycle-and-revive  worker_recycle hands a worker's worktree to a fresh generation, and worker_revive forks a merged worker onto a follow-up card; bad targets are refused  (11 checks, 49077ms)
+PASS  persist-restart-keeps-state  projects, agents, tasks and config survive a graceful daemon restart  (4 checks, 3347ms)
+PASS  platform-skill-tools  skill_list, skill_write and skill_edit manage user skills behind the confirm gate and refuse bundled skills on a non-dev install  (22 checks, 7324ms)
+PASS  rest-profile-crud  profile create/get/delete round-trip  (4 checks, 14ms)
+PASS  session-grant-drift-and-repin  grant drift and re-pin are for manager, worker and lead sessions only: a plain session is a 409, an unknown one a 404, and a manager reports no drift and re-pins  (8 checks, 10555ms)
+PASS  session-kickoff-delivered-after-ready  a worker's kickoff reaches the engine as its first prompt after the SessionStart hook, never on argv  (6 checks, 24664ms)
+PASS  setup-skill-tools  skill_list and skill_write manage user skills behind the confirm gate and refuse bundled skill names  (9 checks, 6966ms)
+PASS  rest-write-tier-sweep  every REST write route in the reference inventory is default-denied without the loopback secret  (6 checks, 5102ms)
+
+25/25 scenarios green, 258 checks, 0 skipped
+CHUNK 2/12 EXIT=0

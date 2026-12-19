@@ -1,0 +1,14 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  rest-companion-provision-refuses-a-home-it-cannot-bind-with-the-message-of-its-own-cause  POST /api/companion/provision refuses a home before any session exists: an in-app home, a numeric telegram home that is not the chat the call binds, an other-channel home, a malformed home, a non-numeric and a group-shaped telegram home each get their own 400 text and create no companion, while a provision with no home still creates one  (4 checks, 1978ms)
+        x (1) each refused home is a 400 with the whole text of its own cause -- expected [[400,{"error":"home cannot target the in-app channel before the session exists — its in-app route is bound automatically to the new session's own id once it's created"}],[400,{"error":"home (channel=telegram, chatId=343343343) must be the chat this provision binds (allowedChatId) or in-app — no oth got [[400,{"error":"home cannot target the in-app channel before the session exists — its in-app route is bound automatically to the new session's own id once it's created"}],[400,{"error":"home (channel=telegram, chatId=343343343) must be the chat this provision binds (allowedChatId) or in-app — no oth
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 4 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:50248) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] rest-companion-provision-refuses-a-home-it-cannot-bind-with-the-message-of-its-own-cause: kept <home>\AppData\Local\Temp\judge-failures\rest-companion-provision-refuses-a-home-it-cannot-bind-with-the-message-of-its-o-1795909241447.log
+
+EXIT=1

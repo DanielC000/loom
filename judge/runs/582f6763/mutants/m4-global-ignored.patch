@@ -1,0 +1,13 @@
+diff --git a/crates/loom-gateway/src/pause_latch.rs b/crates/loom-gateway/src/pause_latch.rs
+index 168dfd922..13b1fc134 100644
+--- a/crates/loom-gateway/src/pause_latch.rs
++++ b/crates/loom-gateway/src/pause_latch.rs
+@@ -44,7 +44,7 @@ impl PauseLatch {
+ 
+     /// A manager is paused when the global scope is paused or its own scope is.
+     pub fn is_paused(&self, manager_id: &str) -> bool {
+-        self.scopes.lock().unwrap_or_else(PoisonError::into_inner).iter().any(|held| held == GLOBAL_SCOPE || held == manager_id)
++        self.scopes.lock().unwrap_or_else(PoisonError::into_inner).iter().any(|held| held == manager_id)
+     }
+ 
+     /// The global scope itself, whatever any manager's own scope says.

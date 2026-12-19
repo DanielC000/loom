@@ -1,0 +1,15 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  db-mainline-rebind-of-the-repo-path-resets-the-baseline-and-files-one-audit-event-and-a-no-op-rebind-does-not  a no-op repo path rebind or a rename keeps the watermark and files nothing, a rebind to another repo deletes the watermark and files one low rebind event naming both paths, the next boot re-seeds the new repo's tip without an alert, and a stale watermark read against the new repo is a loud alert  (11 checks, 4130ms)
+        x the rebind deletes the watermark and files one low rebind event naming both paths -- expected [null,1,"low","rebind",true,"primary","<home>\\AppData\\Local\\Temp\\ljr-XUBGWY/","<home>\\AppData\\Local\\Temp\\ljr-9XtGTZ"] got [{"branch":"master","sha":"33ca5e32c9cc3d79959b259ef8f552f936d17250"},0,null,null,null,null,null,null]
+        ! Error: ENOENT: no such file or directory, realpath '<home>\.loom-worktrees\c36e8691-44d8-44ae-91ed-1bae3c632b33\rust-port\798d6b709cc6\undefined' |     at Function.native (node:fs:2849:18) |     at normPath (file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/798d6b709cc6/judge/lib/mainline.mjs:22:60) |     at Object.run (file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/798d6b709cc6/judge/scenarios/b1-db-r15-mainline.mjs:73:69)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 11 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:26088) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] db-mainline-rebind-of-the-repo-path-resets-the-baseline-and-files-one-audit-event-and-a-no-op-rebind-does-not: kept <home>\AppData\Local\Temp\judge-failures\db-mainline-rebind-of-the-repo-path-resets-the-baseline-and-files-one-audit-even-1795970623208.log
+
+EXIT=1

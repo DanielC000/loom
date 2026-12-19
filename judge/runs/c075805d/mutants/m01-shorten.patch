@@ -1,0 +1,13 @@
+diff --git a/crates/loom-engine/src/claude_usage.rs b/crates/loom-engine/src/claude_usage.rs
+index 122ec8746..85f6a9b10 100644
+--- a/crates/loom-engine/src/claude_usage.rs
++++ b/crates/loom-engine/src/claude_usage.rs
+@@ -216,7 +216,7 @@ fn merged_reset(prior: Option<f64>, new_seconds: Option<f64>, now_ms: f64) -> Op
+     let live = prior.filter(|ms| *ms <= ceiling && *ms > now_ms);
+     let new = new_seconds.filter(|seconds| seconds.is_finite()).map(|seconds| seconds * 1000.0).filter(|ms| *ms <= ceiling);
+     match live {
+-        Some(live) => Some(new.map_or(live, |new| live.max(new))),
++        Some(live) => Some(new.unwrap_or(live)),
+         None => new,
+     }
+ }

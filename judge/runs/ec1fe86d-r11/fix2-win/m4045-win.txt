@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=3437700KB min=2621440KB waited=0s at 2026-12-02T16:54:06.947Z
+OK   m4045-the-companions-dropped-answer-also-claims-routing-to-the-successor  exit=1  killed (rule-3 confirmed) by pty-session-message-to-a-live-session-that-has-a-successor-is-dropped-naming-it-and-nothing-is-delivered-redirected-or-boarded-for-the-lead-and-the-companion: x the companion's message to a live-but-recycled session is dropped without a tool error, names the successor and carries nothing but a note -- expect  230s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

@@ -1,0 +1,46 @@
+RAM-GATE FreePhysicalMemory=2901572KB min=524288KB waited=0s at 2026-12-04T13:47:42.528Z
+# card 016eacf5 mutant run 'tier-public', tree 0d710706378e25b30bb681153c143048348b717c
+# box MemAvailable: 11103096 kB
+## cargo test -p loom-gateway --lib -- config_routes::tests:: tier::tests::
+   Compiling thiserror v2.0.21
+   Compiling thiserror-impl v2.0.21
+   Compiling serde_path_to_error v0.1.20
+test config_routes::tests::an_invalid_patch_is_refused_and_writes_nothing ... ok
+test config_routes::tests::the_resolved_view_names_the_platform_group_and_remote_access ... ok
+test config_routes::tests::an_unknown_project_is_a_404_for_the_patch_and_the_history ... ok
+test config_routes::tests::only_a_human_reaches_the_project_routes ... FAILED
+test config_routes::tests::only_a_human_reaches_the_routes_and_a_refused_caller_changes_nothing ... ok
+test config_routes::tests::a_legacy_history_row_with_raw_secrets_is_masked_on_the_way_out ... ok
+test config_routes::tests::history_lists_each_change_newest_first_and_a_no_op_records_nothing ... ok
+test config_routes::tests::history_masks_both_secrets_while_the_live_response_keeps_the_webhook_url ... ok
+test tier::tests::a_flag_gated_get_lists_its_head_and_both_are_refused_at_its_tier ... ok
+test config_routes::tests::a_null_deletes_a_key_and_a_group_merges_field_by_field ... ok
+test config_routes::tests::the_body_is_read_as_the_reference_reads_it ... ok
+test config_routes::tests::dropping_a_column_re_keys_its_cards_to_the_landing_lane_in_the_same_write ... ok
+test tier::tests::a_head_probe_of_a_human_get_is_refused_like_the_get_and_a_public_head_answers ... ok
+test tier::tests::every_internal_route_but_the_hook_relay_is_human_tier_and_no_row_repeats ... ok
+test tier::tests::the_scan_flags_a_direct_registration_and_ignores_the_tier_module ... ok
+test tier::tests::an_unlisted_path_under_the_daemons_prefixes_is_a_json_404_with_no_credential ... ok
+test config_routes::tests::a_cadence_change_reaches_the_gate_owed_seam_and_an_unrelated_write_does_not ... ok
+test tier::tests::json_answers_carry_the_charset_the_reference_sends ... ok
+test tier::tests::the_table_is_exactly_the_routes_registered_and_the_test_routes_exist_only_when_asked_for ... FAILED
+test tier::tests::a_method_a_route_does_not_answer_is_the_apps_json_404_and_is_never_guarded_first ... ok
+test tier::tests::every_row_answers_what_its_tier_promises_to_a_caller_with_no_credential ... ok
+test config_routes::tests::the_response_carries_the_gate_command_warning_for_what_this_patch_wrote ... ok
+test config_routes::tests::the_response_masks_session_env_and_a_masked_echo_is_refused_without_touching_the_secret ... ok
+test config_routes::tests::two_platform_patches_of_different_keys_both_survive ... ok
+test config_routes::tests::the_vault_rescan_runs_only_when_shared_vault_roots_changed ... ok
+test config_routes::tests::two_project_patches_of_different_keys_both_survive ... ok
+test tier::tests::no_source_file_registers_a_route_outside_the_tier_module ... ok
+failures:
+---- config_routes::tests::only_a_human_reaches_the_project_routes stdout ----
+thread 'config_routes::tests::only_a_human_reaches_the_project_routes' (474059) panicked at crates/loom-gateway/src/config_routes.rs:678:17:
+assertion `left == right` failed: GET /api/projects/p1/config/history
+---- tier::tests::the_table_is_exactly_the_routes_registered_and_the_test_routes_exist_only_when_asked_for stdout ----
+thread 'tier::tests::the_table_is_exactly_the_routes_registered_and_the_test_routes_exist_only_when_asked_for' (474146) panicked at crates/loom-gateway/src/tier.rs:267:13:
+assertion `left == right` failed: test_routes=false
+failures:
+test result: FAILED. 25 passed; 2 failed; 0 ignored; 0 measured; 95 filtered out; finished in 0.11s
+error: test failed, to rerun pass `-p loom-gateway --lib`
+test exit=101
+EXIT=0

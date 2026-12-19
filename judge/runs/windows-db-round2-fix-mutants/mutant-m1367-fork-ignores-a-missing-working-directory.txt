@@ -1,0 +1,12 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  db-fork-of-a-session-whose-working-directory-is-gone-is-refused  forking a stopped session whose working directory no longer exists is refused with a conflict that names the missing worktree, creates no session and starts no engine, while forking one whose directory exists succeeds  (4 checks, 12267ms)
+        x the fork is refused as a conflict naming the missing worktree or directory -- expected [409,true] got [200,false]
+        x no session was created and no engine was started for it -- expected [0,2] got [1,2]
+
+0/1 scenarios green (stopped at first red: --bail), 4 checks, 0 skipped
+
+--- stderr ---
+(node:20944) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

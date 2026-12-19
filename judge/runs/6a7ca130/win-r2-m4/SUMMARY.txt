@@ -1,0 +1,17 @@
+sourceTree=1e56a802bbaf35ce15c3b29dddc58db4536b02da
+snapshotTree=5cd081dfc27172f964c8ff3843c461bffbb2daf9
+jobsPlanned=1
+mode=cargo
+tag=verbatim-fold-m4-r2-6a7ca130
+oses=windows
+packages=loom-setup-host
+locked=true
+testFilter=realpath_resolves_what_exists
+expectTests=project_validate::probe::tests::realpath_resolves_what_exists_and_has_no_verbatim_prefix
+expectOses=windows
+coverage=PARTIAL, the listed packages or filter only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+windows-cargo	EXIT=101	tests=0 passed, 1 failed, 0 ignored	failedTests=project_validate::probe::tests::realpath_resolves_what_exists_and_has_no_verbatim_prefix	fileSymlink=ok	dirSymlink=ok	junction=ok	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=25f406003eb9447cef51c70017c02f14080ee1bc	run=49724861968.1

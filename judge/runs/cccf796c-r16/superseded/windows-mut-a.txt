@@ -1,0 +1,8 @@
+RAM-OK FreePhysicalMemory=3249056
+OK   m3541-a-rewind-with-a-raw-reflog-is-no-longer-an-alert  exit=1  killed (rule-3 confirmed) by db-mainline-boot-reads-a-rewind-a-dangling-watermark-and-a-forged-divergent-move-as-high-alerts-and-keeps-porcelain-moves-silent: x a bare rewind of main files ONE high boot event with the rewind evidence, the old watermark as from, the rewound tip as to and as the only suspect,   102s
+OK   m3542-a-watermark-naming-no-commit-is-explained  exit=1  killed (rule-3 confirmed) by db-mainline-boot-reads-a-rewind-a-dangling-watermark-and-a-forged-divergent-move-as-high-alerts-and-keeps-porcelain-moves-silent: x a watermark naming no commit files ONE high boot event with the missing-watermark evidence, the tip as its only suspect and the reason -- expected [  68s
+OK   m3543-the-loom-branch-signal-is-ignored  exit=1  killed (rule-3 confirmed) by db-mainline-boot-reads-a-rewind-a-dangling-watermark-and-a-forged-divergent-move-as-high-alerts-and-keeps-porcelain-moves-silent: x a divergent move onto a loom branch's own commit, under a porcelain-looking message, files ONE high boot event with the loom-branch evidence naming   70s
+OK   m3544-every-reflog-entry-counts-as-raw  exit=1  killed (rule-3 confirmed) by db-mainline-boot-reads-a-rewind-a-dangling-watermark-and-a-forged-divergent-move-as-high-alerts-and-keeps-porcelain-moves-silent: x a forward move by a porcelain commit files nothing and the watermark follows it -- expected [0,"ac2fe1406f6b519d257e8884a4745cd9cbf5d6b6"] got [1,"d  90s
+
+4/4 mutants killed (rule-3 confirmed) [4 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

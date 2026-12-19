@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=10443608KB min=2621440KB waited=0s at 2026-12-10T03:09:16.045Z
+OK   m6703-the-boot-sweep-skips-a-worker-when-no-watermark-row-names-a-branch-r31  exit=1  killed (rule-3 confirmed) by boot-sweep-finalizes-a-worker-landed-on-the-checked-out-branch-while-the-boot-tripwire-declines-to-seed-the-absent-row: x the worker landed on the checked-out branch was finalized: one merge done event, its card done, its worktree and branch gone -- expected [1,"done",f  632s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

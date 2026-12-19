@@ -1,0 +1,83 @@
+RAM-GATE FreePhysicalMemory=26863516KB min=524288KB waited=0s at 2026-12-19T13:54:33.075Z
+judgebox run, commit c1ecd976909ccd2d1b26fedaa3a86908487297e1 tree a899d2361621a749d540c2ca9f11dc05e51ce32a (card 7619ce82, leg mutants-r2, fresh git archive via box-cargo-leg.sh, --locked, nice 10)
+DISK-FREE-KB 96441344
+MEM MemAvailable: 11323820 kB
+MUTANT-START-m8768
+   Compiling loom-fspath v0.0.0 (<home>/loom-judge/7619ce82-mutants-r2-432/crates/loom-fspath)
+   Compiling loom-sqlite-handle v0.0.0 (<home>/loom-judge/7619ce82-mutants-r2-432/crates/loom-sqlite-handle)
+   Compiling loom-contract v0.0.0 (<home>/loom-judge/7619ce82-mutants-r2-432/crates/loom-contract)
+   Compiling loom-store v0.0.0 (<home>/loom-judge/7619ce82-mutants-r2-432/crates/loom-store)
+   Compiling loom-skills v0.0.0 (<home>/loom-judge/7619ce82-mutants-r2-432/crates/loom-skills)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 13.07s
+     Running unittests src/lib.rs (<home>/loom-judge/7619ce82-target/debug/deps/loom_skills-422b417740f7cb65)
+
+running 10 tests
+test home_root_tests::a_released_pin_hands_out_no_share_and_refuses_every_write ... ok
+test home_root_tests::a_store_built_without_a_home_guard_writes_and_runs_its_lock ... ok
+test home_root_tests::the_pin_is_asserted_before_any_component_is_looked_at ... ok
+test home_root_tests::an_agent_write_into_a_shut_home_is_refused_as_the_home_before_its_provenance_stamp ... FAILED
+test home_root_tests::the_lock_holds_a_share_of_the_home_claim_for_the_whole_job ... ok
+test home_root_tests::a_call_waiting_for_the_mutex_already_holds_its_share ... ok
+test home_root_tests::a_publish_into_a_shut_home_is_refused_and_the_bundled_asset_is_not_written ... ok
+test home_root_tests::each_fs_guard_operation_under_the_home_root_asserts_the_pin_first ... ok
+test home_root_tests::a_seed_that_only_backfills_writes_nothing_into_a_shut_home ... ok
+test home_root_tests::every_store_write_is_refused_while_the_home_is_shut_and_changes_nothing ... ok
+
+failures:
+
+---- home_root_tests::an_agent_write_into_a_shut_home_is_refused_as_the_home_before_its_provenance_stamp stdout ----
+
+thread 'home_root_tests::an_agent_write_into_a_shut_home_is_refused_as_the_home_before_its_provenance_stamp' (1002848) panicked at crates/loom-skills/src/home_root_tests.rs:95:5:
+an agent write into a shut home was not refused as the home: Ok(false)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    home_root_tests::an_agent_write_into_a_shut_home_is_refused_as_the_home_before_its_provenance_stamp
+
+test result: FAILED. 9 passed; 1 failed; 0 ignored; 0 measured; 279 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p loom-skills --lib`
+error: 1 target failed:
+    `-p loom-skills --lib`
+MUTANT-END-m8768 rc=101
+MUTANT-START-m8769
+   Compiling loom-skills v0.0.0 (<home>/loom-judge/7619ce82-mutants-r2-432/crates/loom-skills)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.97s
+     Running unittests src/lib.rs (<home>/loom-judge/7619ce82-target/debug/deps/loom_skills-422b417740f7cb65)
+
+running 10 tests
+test home_root_tests::a_released_pin_hands_out_no_share_and_refuses_every_write ... ok
+test home_root_tests::a_store_built_without_a_home_guard_writes_and_runs_its_lock ... ok
+test home_root_tests::a_call_waiting_for_the_mutex_already_holds_its_share ... ok
+test home_root_tests::the_lock_holds_a_share_of_the_home_claim_for_the_whole_job ... ok
+test home_root_tests::an_agent_write_into_a_shut_home_is_refused_as_the_home_before_its_provenance_stamp ... ok
+test home_root_tests::the_pin_is_asserted_before_any_component_is_looked_at ... ok
+test home_root_tests::a_publish_into_a_shut_home_is_refused_and_the_bundled_asset_is_not_written ... FAILED
+test home_root_tests::each_fs_guard_operation_under_the_home_root_asserts_the_pin_first ... ok
+test home_root_tests::a_seed_that_only_backfills_writes_nothing_into_a_shut_home ... ok
+test home_root_tests::every_store_write_is_refused_while_the_home_is_shut_and_changes_nothing ... ok
+
+failures:
+
+---- home_root_tests::a_publish_into_a_shut_home_is_refused_and_the_bundled_asset_is_not_written stdout ----
+
+thread 'home_root_tests::a_publish_into_a_shut_home_is_refused_and_the_bundled_asset_is_not_written' (1003159) panicked at crates/loom-skills/src/home_root_tests.rs:116:5:
+assertion `left == right` failed: a refused publish wrote the bundled asset
+  left: "---\nname: w\ndescription: w skill\n---\n\nedited\n"
+ right: "---\nname: w\ndescription: w skill\n---\n\nshipped\n"
+
+
+failures:
+    home_root_tests::a_publish_into_a_shut_home_is_refused_and_the_bundled_asset_is_not_written
+
+test result: FAILED. 9 passed; 1 failed; 0 ignored; 0 measured; 279 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p loom-skills --lib`
+error: 1 target failed:
+    `-p loom-skills --lib`
+MUTANT-END-m8769 rc=101
+MUTANTS killed=2 survived=0
+EXIT-mutants-r2=101
+EXIT-leg-mutants-r2=101
+EXIT=101

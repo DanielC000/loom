@@ -1,0 +1,97 @@
+PASS  real tree: round files load without error
+PASS  real tree: every round row is already in b1-tests.tsv
+PASS  real tree: round rows are numerous enough to be the real corpus
+PASS  a tampered round note is reported as drift on exactly that test
+PASS  the later round of the same family wins, with its own row content
+PASS  the superseded earlier row is listed with old and new status and round
+PASS  a test whose rows disagree across two families is an error
+PASS  a later round number in another family does not override: it is still an error
+PASS  a b1-review row for a test a round owns is reported as shadowed
+PASS  real tree: no b1-review row is shadowed by a round
+ok   every hostile key is removed
+ok   every benign key survives
+ok   the input env is not mutated
+ok   the TS strip-list parity keys are removed
+ok   win32: a differently-cased key (Git_Dir) is removed
+ok   the daemon child keeps a scenario's explicit GIT_DIR / GIT_CONFIG_COUNT
+ok   the daemon child drops the host's copies of every other hostile key, incl. GIT_CONFIG_GLOBAL
+ok   the daemon child keeps benign host env
+ok   control: a hostile GIT_DIR really redirects an unscrubbed git call
+ok   scrubProcessGitEnv removes them from process.env
+ok   a git call after the scrub targets its own cwd repo
+ok   the global gitconfig is pinned to an empty judge-owned file
+ok   the first-notice rule is right on the normal order
+ok   the first-notice rule is wrong when a later turn's notice comes first
+ok   the gen=1 rule is wrong when the kickoff's notice is gen 2
+ok   the normal order gives the kickoff's length
+ok   a later turn's notice first still gives the kickoff's length
+ok   a kickoff notice at gen 2 is still picked
+ok   with two notices for the same reported length, gen 1 wins
+ok   a later turn's notice with none for the kickoff gives null, not the later length
+ok   no notice at all gives null
+PASS  synthetic: helper, wrapper and label-less sites; comment and helper bodies skipped
+PASS  synthetic: labels are the leading literal
+PASS  note grammar: asserted and not asserted ranges
+PASS  note grammar: a keyword that does not start a clause counts for nothing
+PASS  note grammar: unparseable range text is an error, not dropped
+PASS  a fully pinned row that lists a not-asserted line is a contradiction
+PASS  a pinned in part row may list not-asserted lines
+PASS  real worker-spawn-held-guard: its six sites are extracted
+PASS  real worker-spawn-held-guard: a note with the TS (4) site omitted is flagged at exactly that line (round 1 finding)
+PASS  real worker-spawn-held-guard: the accounted note is clean
+PASS  real worker-spawn-held-guard: a prose-only note is flagged on every site
+PASS  real worker-spawn-agent-name: the foreign-name (4') site left out is flagged (round 1 overclaim)
+PASS  real connections-redact-variants: the probe lines round 2 named are all extracted sites
+PASS  real connections-redact-variants: a note naming only the first sites flags the later probes (round 2 finding)
+PASS  real operational-home-manager-profile-guard: the ancestor (A1) and exact (A1-exact) sites are both extracted
+PASS  real operational-home-manager-profile-guard: leaving the ancestor case out of the note is flagged
+PASS  committed round 1 rows that carry accounting are clean
+PASS  per-family strict-from: mcp and db round 1 are info only, round 2 is strict
+PASS  per-family strict-from: rest round 1 and any unknown family are strict from round 1
+PASS  checkFiles defaults: the committed mcp and db round 1 rows are info only
+PASS  --strict-from override applies to every file
+PASS  over-wide Asserted range: endpoints that are not sites are errors
+PASS  over-wide Not asserted range is an error too
+PASS  a range covers only the sites inside it (L101-L107 leaves L113, L116, L122)
+PASS  a listed line that is not a site is an error
+PASS  a site on both lists is flagged
+PASS  zero-site row fails
+PASS  the failed++ counter shape extracts sites from workspace-trust-dialog-signature.mjs
+PASS  the failed++ counter shape extracts sites from powershell-env.mjs
+PASS  a wrapper with a prefixed label template is a helper: its calls are the sites
+PASS  real ws-fleet-questions-signal: the expectSignal calls are sites (L128-L142 included)
+PASS  a named node:assert import is a helper
+PASS  end to end: a strict row with no anchor exits 1 naming the re-anchor step
+PASS  end to end: --anchor records the sha and the clean row then exits 0
+PASS  end to end: an anchor at another reference sha is STALE and fails a strict row
+PASS  end to end: the same stale row is only information in a non-strict round
+PASS  end to end: an incomplete strict row exits 1 and names its unaccounted sites
+PASS  end to end: --strict-from NaN is a usage error
+PASS  end to end: a b1 tsv that is not a round file is named, not skipped silently
+check-row-notes self-test passed
+row notes: not row-disposition files, not checked: b1-followup.tsv, b1-review.tsv, b1-sample.tsv, b1-tests.tsv
+row notes: 421 pinned rows checked, 100 incomplete (0 in strict rounds)
+(node:34040) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+PASS  mcp-card-repo-key-retarget-is-refused-while-a-stopped-worker-keeps-its-worktree-or-branch-and-allowed-once-both-are-gone  on a two-repo project tasks_update and the human route refuse to retarget a card's repoKey while any session bound to it (even a stopped one) still holds its worktree on disk or its branch in the old repo, the refusal leaves the key unchanged, the retarget succeeds only once both are gone, and an unrelated card with no session retargets freely  (17 checks, 12671ms)
+PASS  mcp-a-no-op-done-report-auto-retires-only-when-declared-and-never-for-a-worker-with-commits  a worker that reports done with noChanges true and no commits is auto-retired with no forgot-to-commit warning, its slot freed and a stop event naming the declared no-op, while a 0-commit done without the flag (or with noChanges false) still warns and stays live, and a worker with a commit ignores the flag, stays live and gets no warning  (18 checks, 83426ms)
+warning: in the working copy of 'frobnicator.txt', LF will be replaced by CRLF the next time Git touches it
+PASS  mcp-worker-spawn-flags-a-card-whose-title-already-shipped-on-the-mainline-and-spawns-anyway  worker_spawn on a card whose normalised title already matches a mainline commit subject answers a shippedMatch naming that commit's sha, its coerced subject and the real mainline branch yet still spawns a live worker with a worktree, while a card whose title never shipped answers no shippedMatch key, and so does a taskless spawn  (7 checks, 9247ms)
+warning: in the working copy of 'packages/daemon/src/mcp/orchestration.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'packages/web/src/App.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'small.txt', LF will be replaced by CRLF the next time Git touches it
+PASS  mcp-worker-merge-review-scopes-the-diff-to-a-file-or-glob-and-spills-an-oversized-patch-to-a-readable-file  worker_merge's review answers a bounded diffstat with no patch by default and the inline patch under fullDiff, a files or pathGlob filter scopes the stat and the patch to the matching file only (a filter matching nothing answers 0 files and an empty patch), and an oversized patch is left out of the answer and written to a UTF-8 file with real line breaks under the manager's own scratch directory at the same path on a repeat pull  (18 checks, 10857ms)
+PASS  mcp-escalation-status-follows-the-platform-card-from-pending-to-triaged-to-resolved-and-closed  a manager's escalation_status reads its filed escalation as pending in the landing lane, in_progress with the refined title once the Lead moves it, triaged (never resolved) in the terminal column with or without a destination link, resolved only once the destination card's own commit is verified merged, and closed with its filed title once the card is deleted, with the list bounded to open items unless includeResolved is passed  (20 checks, 13815ms)
+PASS  mcp-escalation-status-is-scoped-to-the-managers-own-project-resolves-an-id-prefix-and-collapses-a-re-escalated-card-to-one-row  escalation_status never shows another project's escalation (a real foreign id, an 8-character prefix of it and an unknown id all read found false, with an empty list for a manager that filed nothing), an 8-character prefix of an own card resolves to the same escalation as its full id, and a card re-escalated ten times is one row with a count of 11 in the list, by prefix and by full id  (14 checks, 19125ms)
+PASS  mcp-worker-list-reads-no-completed-turn-as-decidable-and-keeps-an-unmeasured-context-null-on-every-row-shape  worker_list and worker_status read neverCompletedTurn true while a worker's first turn runs and false once it ends, contextTelemetry true on a claude worker and null (never false) on the cap-queued placeholder, ctxInputTokens and ctxPct null and never 0 on a worker with no measurement, and the healthy worker carries null in the modal-hold and unconfirmed-delivery fields  (19 checks, 25586ms)
+PASS  mcp-worker-list-last-engine-output-advances-with-output-and-freezes-when-the-worker-is-silent  a live worker's lastEngineOutputAt is a number that advances when the engine prints again after a delivered message and stays frozen across reads while the worker is idle, it differs from lastActivity, and worker_status carries the same reading  (8 checks, 29623ms)
+PASS  mcp-worker-context-percent-follows-the-stored-tokens-and-model-and-the-report-carries-it-or-says-unknown  after the judge stores a measured ctxInputTokens for two workers, worker_list and worker_status report ctxPct as the rounded share of the model's window (70 for 700000 on a 1M model, 75 for 150000 on the default 200k window), a worker with no measurement stays null, and each worker's own done report reaches the manager as a notification carrying ctx 70% or 75% with the token count or ctx unknown, with the same ctxInputTokens and ctxPct in the stored report event (null for the unmeasured worker)  (15 checks, 36377ms)
+PASS  mcp-worker-message-and-redirect-warn-of-a-heavy-context-at-or-above-the-ratio-and-never-below-or-unmeasured-or-disabled  worker_message and worker_redirect answer a contextWarning naming the live percentage and advising a recycle exactly when the stored context is at or above the project's workerContextWarnRatio (60% exactly fires, 50% does not, an unmeasured worker does not, a ratio of 0 disables it), the warning rides a held message and a redirect that discards a queued one beside that redirect's own advisory, and an exhausted worker gets an exhaustion warning naming worker_recycle even with the ratio off  (19 checks, 44985ms)
+PASS  mcp-worker-list-counts-the-other-sessions-sharing-a-worktree-path-and-reads-zero-when-nothing-does  after a worker is stopped and the same card is spawned again onto the same worktree path, worker_list and worker_status read worktreePathAliases 1 on the new worker (a plain re-spawn is not a recycle: gen 0 and no recycledFrom), a worker alone on its path reads a measured 0, and the stopped worker's own row reads 1 too  (9 checks, 10258ms)
+PASS  mcp-fields-projection-keeps-exactly-the-asked-keys-on-events-and-requests-and-ignores-an-unknown-name-and-never-adds-an-id  events_search and requests_list return the full rows by default, and with a fields list their rows carry exactly the named keys (the totals and paging stay untouched), an unknown field name is silently dropped and the id key is never added on its own  (13 checks, 6506ms)
+PASS  mcp-worker-list-flags-a-worker-that-exited-without-a-report-and-clears-it-for-an-intended-stop-a-no-op-retire-or-a-moved-card  a worker whose engine exits without ever reporting stays in worker_list with archivedWithoutReport true (and worker_status agrees) while its card is still in progress, moving the card to review clears it, while a worker the manager stopped and a worker that reported noChanges and auto-retired are never flagged and worker_status reads archivedWithoutReport false for them  (18 checks, 31241ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+13/13 scenarios green, 195 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck

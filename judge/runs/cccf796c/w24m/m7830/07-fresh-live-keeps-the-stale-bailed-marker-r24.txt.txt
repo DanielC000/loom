@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=13591684KB min=2621440KB waited=3s at 2026-12-17T07:20:51.631Z
+OK   m7830-fresh-live-keeps-the-stale-bailed-marker-r24  exit=1  killed (rule-3 confirmed) by db-a-resumed-session-clears-the-stale-usage-limit-bail-marker-its-predecessor-left: x the live resumed session no longer carries the bailed marker, in the route and in the database file -- expected ["live",null,null] got ["live","2026  72s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

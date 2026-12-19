@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=15086068KB min=2621440KB waited=0s at 2026-12-18T12:19:38.111Z
+OK   m326-tasks-memory-not-found-reworded  exit=1  killed (rule-3 confirmed) by contract-responses-tasks-memory-wake: x golden memory-read-unknown -- contract-responses-tasks-memory-wake.memory-read-unknown.json  38s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

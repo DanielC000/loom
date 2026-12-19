@@ -1,0 +1,7 @@
+# DELIBERATE UNDER-LOAD run, 24 burners; selftest=judge\tools\reap-engines-selftest.mjs; started 2026-12-01T04:45:03.494Z; FreePhysicalMemory=3417224 KB
+burner pids: 10352,39460,18260,42060,46852,47852,29560,32628,33196,24916,44344,47548,48104,18488,44840,41596,5144,23520,21568,50552,49596,41640,31740,43648
+--- selftest output ---
+[teardown] command-line read of pid 42240 timed out (attempt 1/3)
+reap-engines-selftest OK
+--- end ---
+exit=0 elapsed=237s burners left alive=0

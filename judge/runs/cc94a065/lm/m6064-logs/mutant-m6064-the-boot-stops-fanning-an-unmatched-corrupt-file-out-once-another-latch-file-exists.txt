@@ -1,0 +1,16 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-388d6927713fc1c96ab8de2d773e2dcb2430c28f-df118928-lane1/packages/daemon/.judge-mutant-m6064-the-boot-stops-fanning-an-unmatched-corrupt-file-out-once-another-latch-file-exists/index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+FAIL  merge-quarantine-clear-keeps-an-unmatched-corrupt-latch-file-the-other-repository-still-needs-and-says-the-cleared-one-will-not-re-divert  a clear by path of one of two registered repositories that both name an unmatched corrupt latch file keeps the file and says the cleared one may re-divert, which a restart shows  (6 checks, 3545ms)
+        x (restart) A is listed AGAIN and B still is, as the reason says: the boot fans the file out to every repository -- expected [[[true,true]],[[true,true]]] got [[],[[true,true]]]
+        x (restart) the latch directory holds the corrupt file and the fail-closed file of each repository: A's file is written again -- expected ["352fa99a657e7f0890893a49.json","774270a0dabf7100f0770b88.json","ffcf5645743bb973a140a4b5.json"] got ["352fa99a657e7f0890893a49.json","ffcf5645743bb973a140a4b5.json"]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 6 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:1717924) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] merge-quarantine-clear-keeps-an-unmatched-corrupt-latch-file-the-other-repository-still-needs-and-says-the-cleared-one-will-not-re-divert: kept <home>/loom-judge/r-388d6927713fc1c96ab8de2d773e2dcb2430c28f-df118928/t/judge-failures/merge-quarantine-clear-keeps-an-unmatched-corrupt-latch-file-the-other-repositor-1796880636483.log
+
+EXIT=1

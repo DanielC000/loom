@@ -1,0 +1,64 @@
+RAM-GATE FreePhysicalMemory=27266984KB min=524288KB waited=0s at 2026-12-19T12:29:14.614Z
+# source sha (git get-tar-commit-id of the uploaded archive): 0d89a7826e5f89e3b8fbfa9add345e9e3af863c5
+# leg: mutant-engine  args: m8759-other-projects-repo-path-is-asserted.patch deny_rules::
+DISK-FREE-KB 84364612
+MEM MemAvailable: 10789312 kB
+   Compiling loom-fspath v0.0.0 (<home>/loom-judge/86cf53d9-r5/tree-mutant/crates/loom-fspath)
+   Compiling loom-pty v0.0.0 (<home>/loom-judge/86cf53d9-r5/tree-mutant/crates/loom-pty)
+   Compiling loom-contract v0.0.0 (<home>/loom-judge/86cf53d9-r5/tree-mutant/crates/loom-contract)
+   Compiling loom-engine v0.0.0 (<home>/loom-judge/86cf53d9-r5/tree-mutant/crates/loom-engine)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 26.09s
+     Running unittests src/lib.rs (<home>/loom-judge/86cf53d9-mutant-target/debug/deps/loom_engine-c6df2f5e6aec3901)
+
+running 29 tests
+test deny_rules::tests::a_relocated_root_adds_its_absolute_forms_beside_the_home_relative_rule_never_instead_of_it ... ok
+test deny_rules::tests::a_file_is_an_exact_rule_and_a_dir_is_a_recursive_one ... ok
+test deny_rules::tests::a_rebound_home_gets_each_entry_at_the_root_its_own_reader_follows_and_never_the_other ... ok
+test deny_rules::tests::a_rebound_root_is_canonicalized_and_one_that_is_the_real_home_adds_nothing ... ok
+test deny_rules::tests::a_relocated_root_is_folded_the_way_node_path_join_folds_it_on_posix ... ok
+test deny_rules::tests::a_relocated_root_is_folded_the_way_node_path_join_folds_it_on_windows ... ok
+test deny_rules::tests::an_empty_config_dir_is_unset_so_it_adds_nothing ... ok
+test deny_rules::tests::an_unaliased_settings_dir_is_one_rule_and_an_aliased_one_adds_the_real_directorys ... ok
+test deny_rules::tests::another_projects_absolute_rules_use_the_folded_root_too ... ok
+test deny_rules::tests::a_session_with_no_role_still_gets_the_settings_dir_and_the_data_registry_but_no_transcript_deny ... ok
+test deny_rules::tests::another_projects_rules_name_it_by_id_and_by_its_repo_directory_and_gain_absolute_siblings_when_relocated ... ok
+test deny_rules::tests::on_windows_the_two_spellings_are_one_when_only_the_case_or_the_slashes_differ ... ok
+test deny_rules::tests::composing_twice_changes_nothing ... ok
+test deny_rules::tests::on_windows_a_home_rule_has_both_forms_and_a_trailing_slash_on_the_home_is_not_doubled ... ok
+test deny_rules::tests::the_deny_list_keeps_the_projects_own_rules_first_then_transcript_then_settings_then_home ... ok
+test deny_rules::tests::the_platform_lead_is_exempt_at_a_rebound_root_too ... ok
+test deny_rules::tests::on_windows_a_rebound_root_that_differs_from_the_home_only_in_case_or_slashes_adds_nothing ... ok
+test deny_rules::tests::the_data_registry_applies_to_every_role_and_to_a_session_with_none ... ok
+test deny_rules::tests::the_role_scope_is_the_blanket_set_for_the_blanket_roles_the_projects_for_a_worker_and_nothing_else ... ok
+test deny_rules::tests::the_transcript_rule_is_the_home_relative_glob_alone_until_the_config_dir_relocates_the_root ... ok
+test deny_rules::tests::unsafe_roots::a_posix_home_with_a_backslash_is_refused_even_though_the_rule_text_would_hide_it ... ok
+test deny_rules::tests::the_instruction_registry_denies_every_role_but_the_platform_lead_and_exempts_a_session_with_no_role ... ok
+test deny_rules::tests::two_projects_whose_repo_paths_encode_alike_yield_the_rule_twice_as_the_reference_does ... ok
+test deny_rules::tests::unsafe_roots::the_config_dir_is_checked_only_once_it_is_set ... ok
+test deny_rules::tests::unsafe_roots::another_projects_repo_path_is_never_checked_because_no_rule_splices_it ... FAILED
+test deny_rules::tests::unsafe_roots::the_role_transcript_rules_refuse_only_for_a_role_that_gets_them ... ok
+test deny_rules::tests::unsafe_roots::the_settings_directory_refuses_on_either_spelling ... ok
+test deny_rules::tests::unsafe_roots::a_rebound_platform_root_refuses_by_its_own_label_only_where_a_rule_is_emitted ... ok
+test deny_rules::tests::unsafe_roots::the_home_refuses_on_the_raw_or_the_real_spelling_and_a_windows_profile_with_brackets_is_one ... ok
+
+failures:
+
+---- deny_rules::tests::unsafe_roots::another_projects_repo_path_is_never_checked_because_no_rule_splices_it stdout ----
+
+thread 'deny_rules::tests::unsafe_roots::another_projects_repo_path_is_never_checked_because_no_rule_splices_it' (802863) panicked at crates/loom-engine/src/deny_rules/tests/unsafe_roots.rs:89:5:
+assertion failed: other_project_transcript_deny_rules(&set, POSIX, "p",
+        Path::new("C:/x[a]/repo"), false).is_ok()
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    deny_rules::tests::unsafe_roots::another_projects_repo_path_is_never_checked_because_no_rule_splices_it
+
+test result: FAILED. 28 passed; 1 failed; 0 ignored; 0 measured; 526 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p loom-engine --lib`
+error: 1 target failed:
+    `-p loom-engine --lib`
+EXIT-mutant-m8759-other-projects-repo-path-is-asserted.patch=101
+EXIT=101
+EXIT=0

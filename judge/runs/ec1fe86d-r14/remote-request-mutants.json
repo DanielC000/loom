@@ -1,0 +1,14 @@
+{
+  "mode": "mutants",
+  "oses": ["windows", "linux"],
+  "mutants": [
+    "m8467-the-merge-purge-never-drops-an-idle-notice-queued-behind-the-busy-manager",
+    "m8468-a-rate-limit-clear-replays-the-killed-turn-into-a-session-being-stopped",
+    "m8469-a-note-the-kickoff-cites-is-never-moved-to-the-front-of-the-rotation",
+    "m8470-the-cited-reserve-has-no-count-bound",
+    "m8471-the-cited-reserve-may-fill-the-whole-token-cap",
+    "m8473-every-platform-lead-lineage-claims-the-plain-resume-doc"
+  ],
+  "tag": "ec1fe86d-r14-mut",
+  "retention_days": 7
+}

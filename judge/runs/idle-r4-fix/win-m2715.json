@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m2715-the-periodic-watcher-never-notifies-a-worker-default-board",
+  "firstPass": "killed",
+  "scenario": "idle-watcher-says-nothing-of-a-worker-that-reported-done-or-blocked-once-its-card-left-the-active-lane",
+  "check": "(marker) the watcher's parked-after-done copy for the marker reached its sleeping manager, so a pass that walks the first project's older workers has run",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(marker) the watcher's parked-after-done copy for the marker reached its sleeping manager, so a pass that walks the first project's older workers has run",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(marker) the watcher's parked-after-done copy for the marker reached its sleeping manager, so a pass that walks the first project's older workers has run",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "f7cbe0957c407800fd01a3e948315b27c8426952",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-25T11:56:39.507Z"
+ }
+]

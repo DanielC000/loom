@@ -1,0 +1,19 @@
+RAM-GATE FreePhysicalMemory=3450580KB min=524288KB waited=0s at 2026-12-08T12:05:51.320Z
+judgebox run, commit 810eeb2fbe5c0bfd599ef9ba7e2ac46fe76674f6 tree a45633757fd3ceef69a742106f361839ec02194f (card 263146cc, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: cargo fmt --all -- --check
+MEM MemAvailable: 11383560 kB
+Diff in <home>/loom-judge/263146cc-fmt-14429/crates/loom/src/cap_queue/tests.rs:364:
+     let record = record_of(&queue);
+     assert_eq!(record.len(), CAP_QUEUE_MAX - 1);
+     assert_eq!(record.first().map(|r| r.0.as_str()), Some("o1"), "o0 was evicted");
+-    assert_eq!(record.get(49), Some(&("o50".to_owned(), "m".to_owned(), Gone::Reaped)), "o50 kept its place (index 50, minus the evicted o0)");
++    assert_eq!(
++        record.get(49),
++        Some(&("o50".to_owned(), "m".to_owned(), Gone::Reaped)),
++        "o50 kept its place (index 50, minus the evicted o0)"
++    );
+ }
+ 
+ /// When the oldest key is the one being re-marked, the eviction removes it and the set appends it as a new key at the end.
+EXIT-fmt=1
+EXIT=1

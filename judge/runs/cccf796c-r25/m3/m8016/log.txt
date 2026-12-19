@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=10270356KB min=2621440KB waited=0s at 2026-12-17T09:30:10.853Z
+OK   m8016-duplicate-report-relists-every-pair-once-one-changed-r25  exit=1  killed (rule-3 confirmed) by db-the-memory-duplicate-ticker-files-one-card-updates-it-in-place-keeps-a-closed-pairs-reviewed-and-resurfaces-an-edited-pair: x (4) an edited note brings its pair back on a new open card, the closed card stays closed, and the pair that did not change is not repeated -- expect  52s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

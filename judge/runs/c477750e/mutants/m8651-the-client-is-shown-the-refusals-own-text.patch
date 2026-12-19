@@ -1,0 +1,13 @@
+diff --git a/crates/loom/src/rate_limit/clear.rs b/crates/loom/src/rate_limit/clear.rs
+index 85b884096..1fc50724a 100644
+--- a/crates/loom/src/rate_limit/clear.rs
++++ b/crates/loom/src/rate_limit/clear.rs
+@@ -59,7 +59,7 @@ impl<H: RateLimitHost + 'static> Inner<H> {
+         let usage = Arc::clone(&self.usage);
+         let (logged, shown) = match tokio::task::spawn_blocking(move || usage.clear()).await {
+             Ok(Ok(())) => return Ok(()),
+-            Ok(Err(error)) if is_home_refusal(&error) => (error.to_string(), HOME_REFUSED_TEXT.to_owned()),
++            Ok(Err(error)) if is_home_refusal(&error) => (error.to_string(), error.to_string()),
+             Ok(Err(error)) => (error.to_string(), error.to_string()),
+             Err(error) => {
+                 let text = format!("the usage record clear did not finish: {error}");

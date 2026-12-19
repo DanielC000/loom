@@ -1,0 +1,13 @@
+diff --git a/crates/loom-store/src/crash_recovery.rs b/crates/loom-store/src/crash_recovery.rs
+index a0a761408..79bad6864 100644
+--- a/crates/loom-store/src/crash_recovery.rs
++++ b/crates/loom-store/src/crash_recovery.rs
+@@ -93,7 +93,7 @@ fn has_role<R: AsRef<str>>(session: &Session, roles: &[R]) -> bool {
+ }
+ 
+ fn resumable<R: AsRef<str>>(session: &Session, roles: &[R]) -> bool {
+-    has_role(session, roles) && session.engine_session_id.as_deref().is_some_and(|id| !id.is_empty()) && session.resumability != "dead"
++    session.engine_session_id.as_deref().is_some_and(|id| !id.is_empty()) && session.resumability != "dead"
+ }
+ 
+ /// The one close of an intended stop (TS `recordIntendedStop`), shared by the exit recorder and both durable stop paths. A session of a recoverable role

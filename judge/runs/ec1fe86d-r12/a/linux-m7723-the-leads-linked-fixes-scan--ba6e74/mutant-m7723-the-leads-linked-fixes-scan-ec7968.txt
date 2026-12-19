@@ -1,0 +1,16 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-522513dc7ef5d7b55ce814092437e626243607ac-03d7bdde-lane2/packages/daemon/.judge-mutant-m7723-the-leads-linked-fixes-scan-reads-escalations-of-every-board/index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+FAIL  pty-manager-idle-nudge-carries-no-linked-fixes-line-for-a-landed-fix-escalation-relocated-onto-its-board  a project manager's idle nudges carry no linked-fixes line though an escalation a Lead linked to a landed fix was relocated onto its board, while the Lead's own nudge in the same state names only the escalation that stayed on the Platform board  (16 checks, 36123ms)
+        x the Lead's last nudge ends with one linked-fixes line naming only the escalation that stayed on the Platform board -- expected "[loom:linked-fixes] 1 Platform card has a linked fix merged: 6a0d7ca6." got "[loom:linked-fixes] 2 Platform cards have linked fixes merged: 72cc8d2b, 6a0d7ca6."
+        x no Lead nudge names the relocated escalation -- expected 0 got 1
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 16 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:3773645) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] pty-manager-idle-nudge-carries-no-linked-fixes-line-for-a-landed-fix-escalation-relocated-onto-its-board: kept <home>/loom-judge/r-522513dc7ef5d7b55ce814092437e626243607ac-03d7bdde/out-kept-failures-linux-m7723-the-leads-linked-fixes-scan-reads-escalations-of-every-board/pty-manager-idle-nudge-carries-no-linked-fixes-line-for-a-landed-fix-escalation--1797475191370.log
+
+EXIT=1

@@ -1,0 +1,101 @@
+RAM-GATE FreePhysicalMemory=2871300KB min=524288KB waited=1s at 2026-12-16T18:47:49.030Z
+judgebox run, commit 47d3b23fdab97db60b28fa8fba3cf4a0f609e763 tree 4ee4ff41fe62f2e4e72ce80f1caa80a68f984d42 (card 86dda757, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+/dev/nvme0n1p2  468G  351G   94G  79% /
+MEM MemAvailable: 11424644 kB
+Diff in <home>/loom-judge/86dda757-fmt-4091/crates/loom/src/backup.rs:5:
+ 
+ use loom_contract::config::{resolve_config, BackupConfig};
+ use loom_store::{
+-    auto_backup_dir, take_backup_guarded, take_backup_holding, BackupWatcher, BootGuard, GuardRefused, HomeLock, Ticker, WatcherConfig, DB_FILE,
++    auto_backup_dir, take_backup_guarded, take_backup_holding, BackupWatcher, BootGuard, GuardRefused, HomeLock, Ticker, WatcherConfig,
++    DB_FILE,
+ };
+ 
+ use crate::env::Env;
+Diff in <home>/loom-judge/86dda757-fmt-4091/crates/loom/src/boot/pin_tests.rs:82:
+ /// `swap_test` with the swap at `moment` of `swap_stage`; the refusal is expected at `stage`.
+ async fn swap_at_moment(name: &str, moment: Moment, swap_stage: &'static str, stage: &'static str, to_protected: bool) {
+     let Some(scene) = scene(name) else { return };
+-    let (to, swapped_to) =
+-        if to_protected { (scene.scratch.0.join("real"), scene.stamp.clone()) } else { (scene.scratch.0.join("t2"), scene.t2_home.clone()) };
++    let (to, swapped_to) = if to_protected {
++        (scene.scratch.0.join("real"), scene.stamp.clone())
++    } else {
++        (scene.scratch.0.join("t2"), scene.t2_home.clone())
++    };
+     let (hook, swap) = swap_at(&scene.x, moment, swap_stage, to);
+     let progress = BootProgress::default();
+     let outcome = prepare_at_stages(&scene.env, &progress, || {}, hook).await;
+Diff in <home>/loom-judge/86dda757-fmt-4091/crates/loom/src/boot/pin_tests.rs:115:
+     let seen = Arc::new(Mutex::new(Vec::new()));
+     let sink = seen.clone();
+     let progress = BootProgress::default();
+-    let outcome = prepare_at_stages(&scene.env, &progress, || {}, move |moment, stage| {
+-        if moment == Moment::Before {
+-            sink.lock().unwrap().push(stage);
+-        }
+-    })
++    let outcome = prepare_at_stages(
++        &scene.env,
++        &progress,
++        || {},
++        move |moment, stage| {
++            if moment == Moment::Before {
++                sink.lock().unwrap().push(stage);
++            }
++        },
++    )
+     .await;
+     let prepared = outcome.unwrap_or_else(|e| unreachable!("a plain linked home was refused: {e:#}"));
+     assert_eq!(*seen.lock().unwrap(), STAGES, "the assertion sites reached, in order");
+Diff in <home>/loom-judge/86dda757-fmt-4091/crates/loom/src/boot/pin_tests.rs:249:
+     };
+     let progress = BootProgress::default();
+     let outcome = prepare_at_stages(&scene.env, &progress, || {}, hook).await;
+-    assert!(swapped.load(Ordering::SeqCst), "the lock file was not swapped for a link that reaches the protected lock: this test proved nothing");
++    assert!(
++        swapped.load(Ordering::SeqCst),
++        "the lock file was not swapped for a link that reaches the protected lock: this test proved nothing"
++    );
+     let error = match outcome {
+         Ok(prepared) => {
+             prepared.store.close().await;
+Diff in <home>/loom-judge/86dda757-fmt-4091/crates/loom/src/boot.rs:409:
+     let (seeding, stage) = (skills.clone(), guard.clone());
+     let seeded = held(&lock, move || {
+         stage("SeedGlobalSkills").map_err(refused_error)?;
+-        seeding
+-            .lock()
+-            .run(|| seeding.seed_global_skills())
+-            .context("copying a bundled skill or its base snapshot into the store")
++        seeding.lock().run(|| seeding.seed_global_skills()).context("copying a bundled skill or its base snapshot into the store")
+     })
+     .await
+     .context("seeding the global skills")??;
+Diff in <home>/loom-judge/86dda757-fmt-4091/crates/loom-store/src/backup.rs:132:
+     snapshot_guarded(src, dest_dir, keep, reason, iso, &|_: &'static str| Ok(())).unwrap_or_default()
+ }
+ 
+-fn snapshot_guarded(src: &Path, dest_dir: &Path, keep: i64, reason: &str, iso: &str, guard: &BootGuard) -> Result<Option<PathBuf>, GuardRefused> {
++fn snapshot_guarded(
++    src: &Path,
++    dest_dir: &Path,
++    keep: i64,
++    reason: &str,
++    iso: &str,
++    guard: &BootGuard,
++) -> Result<Option<PathBuf>, GuardRefused> {
+     if !src.exists() {
+         return Ok(None);
+     }
+Diff in <home>/loom-judge/86dda757-fmt-4091/crates/loom-store/src/db_thread.rs:1:
+ //! The DB thread: a bounded queue of closures run in arrival order against the single connection.
+ 
+-use std::panic::{catch_unwind, AssertUnwindSafe};
+ use std::mem::ManuallyDrop;
++use std::panic::{catch_unwind, AssertUnwindSafe};
+ use std::path::Path;
+ use std::sync::Arc;
+ use std::time::{Duration, Instant};
+EXIT-fmt=1
+EXIT=1

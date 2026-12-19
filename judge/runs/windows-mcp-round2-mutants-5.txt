@@ -1,0 +1,7 @@
+OK   m747-deny-glob-warns-on-modified-files  exit=1  killed by mcp-merge-review-flags-files-added-under-a-deny-glob-without-blocking: x (C) modifying an existing mockup has no warning -- "DENY-GLOB: branch adds 1 file(s) under a project-configured deny path (mockups/**): mockups/exis  127s
+OK   m748-deny-glob-never-warns  exit=1  killed by mcp-merge-review-flags-files-added-under-a-deny-glob-without-blocking: x (A) an added mockup file raises a DENY-GLOB warning -- {"filesChanged":1,"insertions":1,"deletions":0,"files":[{"file":"mockups/schedules-history/di  127s
+OK   m749-merge-request-event-drops-denied-adds  exit=1  killed by mcp-merge-review-flags-files-added-under-a-deny-glob-without-blocking: x the event of (A) carries deniedAdds 1 -- [{"id":"6697b4f6-091a-4659-a8fb-cf7487a77dca","ts":"2026-11-17T04:37:16.778Z","kind":"merge_request","detai  127s
+OK   m750-deny-glob-matches-anywhere-in-the-path  exit=1  killed by mcp-merge-review-flags-files-added-under-a-deny-glob-without-blocking: x (E) my-mockups/ is not under mockups/, so no warning -- "DENY-GLOB: branch adds 1 file(s) under a project-configured deny path (mockups/**): my-mock  127s
+OK   m751-review-numstat-not-nul-separated  exit=1  killed by mcp-merge-review-flags-files-added-under-a-deny-glob-without-blocking: x (A) an added mockup file raises a DENY-GLOB warning -- {"filesChanged":1,"insertions":1,"deletions":0,"files":[{"file":"mockups/schedules-history/di  126s
+
+5/5 mutants killed; 0 no-op rewrite(s) 0 green; control NOT green / not run

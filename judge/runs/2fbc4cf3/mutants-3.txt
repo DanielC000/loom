@@ -1,0 +1,44 @@
+RAM-GATE FreePhysicalMemory=1274708KB min=524288KB waited=1s at 2026-12-11T00:23:43.447Z
+judgebox run, commit 6040a8563d7c89abbde9946a8e2ddedd8cd9873d tree 9005b0ec14e170198eda0efd3d70a8f6e52df0ea (card 2fbc4cf3, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 11272572 kB
+== control (unmutated): loom claim_builder a_live_gate_refuses_a_managers_resume  ran=1 failed=0
+== m6942 a-park-wake-takes-the-session-gate-fact  file=crates/loom/src/spawn/claim.rs  filter=a_live_gate_refuses_a_managers_resume
+-          let gate_session = (mode == ClaimMode::WorkerResume).then_some(session.id.as_str());
++          let gate_session = Some(session.id.as_str());
+m6942 KILLED ran=1 failed=1
+test a_live_gate_refuses_a_managers_resume_even_for_a_taskless_worker_but_never_a_park_wake ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 18 filtered out; finished in 1.16s
+thread 'a_live_gate_refuses_a_managers_resume_even_for_a_taskless_worker_but_never_a_park_wake' (2027586) panicked at crates/loom/tests/claim_builder.rs:340:9:
+  left: Some(ClaimRefused { kind: MergeInFlight { op: "gate-op" }, mode: ParkWake, holder: None, task_id: Some("t1"), transient: true })
+ right: None
+== control (unmutated): loom lib a_resume_of_a_parked_worker_ends_the_park  ran=1 failed=0
+== m6943 the-parks-own-wake-is-not-deleted-at-unpark  file=crates/loom/src/resume.rs  filter=a_resume_of_a_parked_worker_ends_the_park
+-              if let Err(error) = store.wake_delete(wake.id).await {
++              if let Err(error) = store.wake_get(wake.id).await.map(|_| true) {
+m6943 KILLED ran=1 failed=1
+test resume::tests::unpark::a_resume_of_a_parked_worker_ends_the_park_and_deletes_its_own_wake_and_no_other ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 591 filtered out; finished in 4.18s
+thread 'resume::tests::unpark::a_resume_of_a_parked_worker_ends_the_park_and_deletes_its_own_wake_and_no_other' (2030225) panicked at crates/loom/src/resume/tests/unpark.rs:69:5:
+  left: Some(WakeRow { id: "park-wake", session_id: "w1", wake_at: "2999-01-01T00:00:00.000Z", note: "note park-wake", created_at: "2026-12-01T00:00:00.000Z", route: None })
+ right: None
+== m6944 the-unpark-event-is-never-filed  file=crates/loom/src/resume.rs  filter=a_resume_of_a_parked_worker_ends_the_park
+-          if was_parked {
++          if false && was_parked {
+m6944 KILLED ran=1 failed=1
+test resume::tests::unpark::a_resume_of_a_parked_worker_ends_the_park_and_deletes_its_own_wake_and_no_other ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 591 filtered out; finished in 0.27s
+thread 'resume::tests::unpark::a_resume_of_a_parked_worker_ends_the_park_and_deletes_its_own_wake_and_no_other' (2030914) panicked at crates/loom/src/resume/tests/unpark.rs:69:5:
+  left: Some(WakeRow { id: "park-wake", session_id: "w1", wake_at: "2999-01-01T00:00:00.000Z", note: "note park-wake", created_at: "2026-12-01T00:00:00.000Z", route: None })
+ right: None
+== control (unmutated): loom lib a_wake_with_a_companion_route_is_never_claimed  ran=1 failed=0
+== m6945 a-wake-with-a-companion-route-is-claimed  file=crates/loom/src/wake.rs  filter=a_wake_with_a_companion_route_is_never_claimed
+-              if wake.route.is_some() {
++              if false && wake.route.is_some() {
+m6945 KILLED ran=1 failed=1
+test wake::tests::a_wake_with_a_companion_route_is_never_claimed ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 591 filtered out; finished in 0.27s
+thread 'wake::tests::a_wake_with_a_companion_route_is_never_claimed' (2031608) panicked at crates/loom/src/wake/tests.rs:256:5:
+  left: []
+ right: ["w1"]
+EXIT-mutants=0
+EXIT=0

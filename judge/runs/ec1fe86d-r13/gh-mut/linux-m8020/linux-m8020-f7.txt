@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=14986840KB min=2621440KB waited=0s at 2026-12-17T11:54:01.725Z
+OK   m8020-the-persona-reinject-is-stored-as-an-owner-message-before-the-new-archive  exit=1  killed (rule-3 confirmed) by pty-companion-new-clears-then-types-the-persona-again-and-starts-an-empty-history: x the archived conversation answers 200 and holds exactly the rows it held before the command, with no persona row -- expected [200,[["user","hello be  66s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

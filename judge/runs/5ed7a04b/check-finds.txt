@@ -1,0 +1,20 @@
+NON-UNIQUE FIND m94-graceful-stop-never-escalates: 0 match(es) in pty/host.js, need exactly 1
+NON-UNIQUE FIND m189-worker-gate-result-drops-duration: 0 match(es) in sessions/service.js, need exactly 1
+NON-UNIQUE FIND m504-seq-live-worker-claim-ignored: 0 match(es) in sessions/service.js, need exactly 1
+NON-UNIQUE FIND m1942-exited-worker-is-never-archived-on-exit: 0 match(es) in sessions/service.js, need exactly 1
+NON-UNIQUE FIND m1190-hard-stop-never-kills-the-engine: 0 match(es) in pty/host.js, need exactly 1
+NON-UNIQUE FIND m1191-hard-stop-kills-only-the-root-pid (edit 0): 0 match(es) in pty/host.js, need exactly 1
+NON-UNIQUE FIND m1646-an-exited-manager-is-never-archived: 0 match(es) in sessions/service.js, need exactly 1
+NON-UNIQUE FIND m2093-the-emergency-kill-does-not-retire-the-workers-it-stops: 2 match(es) in sessions/service.js, need exactly 1
+NON-UNIQUE FIND m2095-a-crashed-worker-loses-its-wakes: 0 match(es) in sessions/service.js, need exactly 1
+NON-UNIQUE FIND m2101-a-resume-of-a-worker-without-a-project-lifts-the-retirement: 0 match(es) in sessions/service.js, need exactly 1
+NON-UNIQUE FIND m2026-done-card-never-backfills: 0 match(es) in gateway/server.js, need exactly 1
+NON-UNIQUE FIND m3029-retained-nothing-protects-a-live-workers-worktree: 0 match(es) in sessions/service.js, need exactly 1
+NON-UNIQUE FIND m1455-checkout-dedupe-ignores-the-owners-reset: 0 match(es) in sessions/service.js, need exactly 1
+NON-UNIQUE FIND m1495-a-card-with-a-live-worker-is-claimed-again-by-an-id-prefix: 0 match(es) in sessions/service.js, need exactly 1
+NON-UNIQUE FIND m1979-a-role-less-session-no-longer-has-its-busy-flag-written: 2 match(es) in sessions/service.js, need exactly 1
+NON-UNIQUE FIND m1884-exited-worker-note-is-sent-twice: 0 match(es) in sessions/service.js, need exactly 1
+NON-UNIQUE FIND m2235-gate-child-gets-no-project-work-dir: 0 match(es) in sessions/service.js, need exactly 1
+NON-UNIQUE FIND m2237-gate-stamp-drops-the-callers-own-env-override: 0 match(es) in sessions/service.js, need exactly 1
+NON-UNIQUE FIND m2345-gate-child-work-dir-is-the-project-worktree-root: 0 match(es) in sessions/service.js, need exactly 1
+refusing to run: a find that is not unique mutates the wrong site

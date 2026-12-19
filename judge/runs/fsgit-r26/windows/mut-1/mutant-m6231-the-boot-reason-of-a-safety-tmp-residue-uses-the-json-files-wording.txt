@@ -1,0 +1,16 @@
+judge: target=unset elements=2 daemon=C:\Program Files\nodejs\node.exe <home>\.loom-worktrees\c36e8691-44d8-44ae-91ed-1bae3c632b33\rust-port\79193176150c\packages\daemon\.judge-mutant-m6231-the-boot-reason-of-a-safety-tmp-residue-uses-the-json-files-wording\index.js
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+PASS  merge-quarantine-boot-reasons-of-two-missing-folders-sharing-json-and-tmp-latch-files-each-carry-their-own-files-wording  at the boot each of two missing folders sharing a torn json file and a torn tmp residue is listed once per file, and the two reasons are the wording of the json file and the wording of the tmp residue, the same for both folders  (2 checks, 4775ms)
+FAIL  merge-quarantine-boot-reasons-of-two-missing-folders-sharing-json-and-safety-tmp-latch-files-each-carry-their-own-files-wording  at the boot each of two missing folders sharing a torn json file and a torn safety-tmp residue is listed once per file, and the two reasons are the wording of the json file and the wording of the safety-tmp residue, the same for both folders  (2 checks, 4466ms)
+        x (boot) each folder is listed with the wording of the json file and the wording of the residue, each naming its own file -- expected [["boot found a CORRUPT/unparsable quarantine latch (98454574513428140882cee7.json) matching this repo's hash, while <home>\\AppData\\Local\\Temp\\ljr-yn0Hsv\\a did not currently resolve — fail-closed rather than risk discarding a real quarantine, but not armed under any walked-up key","bo got [["boot found a CORRUPT/unparsable quarantine latch (98454574513428140882cee7.json) matching this repo's hash, while <home>\\AppData\\Local\\Temp\\ljr-yn0Hsv\\a did not currently resolve — fail-closed rather than risk discarding a real quarantine, but not armed under any walked-up key","bo
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+1/2 scenarios green, 4 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:36736) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] merge-quarantine-boot-reasons-of-two-missing-folders-sharing-json-and-safety-tmp-latch-files-each-carry-their-own-files-wording: kept <home>\AppData\Local\Temp\judge-failures\merge-quarantine-boot-reasons-of-two-missing-folders-sharing-json-and-safety-tmp-1796699302206.log
+
+EXIT=1

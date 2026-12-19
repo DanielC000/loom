@@ -1,0 +1,29 @@
+RAM-GATE FreePhysicalMemory=2699100KB min=524288KB waited=0s at 2026-12-12T22:35:21.379Z
+judgebox run, commit 127b93788cbf11417de97d93cdd8c20ea4033f8c tree 26c3db58f084e6ff580ab4bea53d13449407a369 (card 01f6bce7, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/01f6bce7/mutants.json m7153 m7159
+MEM MemAvailable: 11163048 kB
+== control (unmutated): loom-mcp lib question_ask  ran=25 failed=0
+== m7153 supersede-cancels-the-old-ask-before-the-new-one-is-filed  file=crates/loom-mcp/src/question_ask.rs  filter=question_ask
+-  let guard = FilingGuard { refuse_if_superseded: unresolved.is_none(), notice_cap: cap.clone() };
++  if let Some(old) = a.supersedes.as_deref().filter(|s| !s.is_empty()) { let _ = supersede(store, session_id, old, &question).await?; } let guard = FilingGuard { refuse_if_superseded: unresolved.is_none(), notice_cap: cap.clone() };
+m7153 KILLED ran=25 failed=2
+test question_ask::tests::a_new_ask_that_cannot_be_filed_leaves_the_ask_it_would_replace_pending ... FAILED
+test question_ask::tests::a_superseded_ask_is_cancelled_with_a_reason_naming_the_new_one_and_the_result_says_so ... FAILED
+test result: FAILED. 23 passed; 2 failed; 0 ignored; 0 measured; 205 filtered out; finished in 0.21s
+thread 'question_ask::tests::a_new_ask_that_cannot_be_filed_leaves_the_ask_it_would_replace_pending' (3577696) panicked at crates/loom-mcp/src/question_ask/tests.rs:385:5:
+  left: Some("cancelled")
+ right: Some("pending")
+thread 'question_ask::tests::a_superseded_ask_is_cancelled_with_a_reason_naming_the_new_one_and_the_result_says_so' (3577724) panicked at crates/loom-mcp/src/question_ask/tests.rs:345:5:
+== m7159 the-notice-cap-admits-one-notice-past-the-limit  file=crates/loom-store/src/question_insert.rs  filter=question_ask
+-  unwrap_or(i32::MAX)) >= cap.limit)
++  unwrap_or(i32::MAX)) > cap.limit)
+m7159 KILLED ran=25 failed=2
+test question_ask::tests::two_concurrent_notices_one_below_the_cap_file_exactly_one ... FAILED
+test question_ask::tests::the_seventh_notice_in_an_hour_is_refused_and_the_sixth_is_not ... FAILED
+test result: FAILED. 23 passed; 2 failed; 0 ignored; 0 measured; 205 filtered out; finished in 0.20s
+thread 'question_ask::tests::two_concurrent_notices_one_below_the_cap_file_exactly_one' (3578401) panicked at crates/loom-mcp/src/question_ask/tests.rs:444:5:
+  left: 2
+ right: 1
+thread 'question_ask::tests::the_seventh_notice_in_an_hour_is_refused_and_the_sixth_is_not' (3578398) panicked at crates/loom-mcp/src/question_ask/tests.rs:242:5:
+EXIT-mutants=0
+EXIT=0

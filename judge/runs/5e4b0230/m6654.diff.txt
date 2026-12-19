@@ -1,0 +1,5 @@
+m6654 (re-run, its target line changed): the working-directory check is skipped (spec mutants-r2.json)
+file: crates/loom/src/resume/checks.rs, in `Checks::working_directory`
+-        if !self.probe(move || probes.cwd_exists(&cwd)).await? {
++        if false {
+red log: mut-r3-a.txt (KILLED by a_missing_working_directory_stamps_the_row_dead)

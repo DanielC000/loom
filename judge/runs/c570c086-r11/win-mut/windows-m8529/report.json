@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m8529-completed-turn-guard-dropped-alone",
+  "firstPass": "killed",
+  "scenario": "mcp-large-held-message-after-a-completed-turn-and-a-resume-reads-no-pending-field-and-no-stop-warning",
+  "check": "(1) worker_list reads no pending field: the worker has a completed turn -- expected null got {\"composerDirtyLen\":12065,\"windowMs\":100650,\"sinceMs\":9409}",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) worker_list reads no pending field: the worker has a completed turn -- expected null got {\"composerDirtyLen\":12065,\"windowMs\":100650,\"sinceMs\":9439}",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) worker_list reads no pending field: the worker has a completed turn -- expected null got {\"composerDirtyLen\":12065,\"windowMs\":100650,\"sinceMs\":9330}",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "14eb3953888a3c58ce43d43dff89812ee5653817",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-18T02:59:18.500Z"
+ }
+]

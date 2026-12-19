@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=13829028KB min=2621440KB waited=3s at 2026-12-03T08:10:49.551Z
+OK   m4248-pass-a-does-not-record-its-own-merge-done-in-the-boot-lookup  exit=1  killed (rule-3 confirmed) by db-reconcile-a-landing-found-for-one-row-in-a-boot-is-not-finished-again-for-a-second-row-sharing-its-branch: x (Pass A) exactly one merge_done is filed for the two rows, and it is the first-visited row's (the one active last) -- expected [1,"349da9cd-0c37-495  281s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

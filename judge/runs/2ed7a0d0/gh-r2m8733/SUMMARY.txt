@@ -1,0 +1,18 @@
+sourceTree=04ee8d744fa5de3e10cd3c180d759b1d7f88dfce
+snapshotTree=24ace32d5ff420186a8e61204aa17ba233b90db2
+jobsPlanned=2
+mode=cargo
+tag=2ed7a0d0-m8733
+oses=windows,linux
+packages=loom-store
+locked=true
+testFilter=crash_recovery::tests::
+expectTests=crash_recovery::tests::an_intended_stop_with_no_open_episode_files_nothing
+expectOses=windows,linux
+coverage=PARTIAL, the listed packages or filter only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+linux-cargo	EXIT=101	tests=17 passed, 5 failed, 0 ignored	failedTests=crash_recovery::tests::an_intended_stop_closes_the_open_episode_and_a_later_death_opens_a_new_one,crash_recovery::tests::an_intended_stop_with_no_open_episode_files_nothing,crash_recovery::tests::closing_the_episode_of_a_stopped_dead_manager_files_one_marker_under_itself_and_clears_the_banner,crash_recovery::tests::retiring_a_killed_worker_files_the_retirement_and_closes_its_open_episode_once,crash_recovery::tests::the_open_episode_test_reads_position_when_every_event_has_the_same_ts	fileSymlink=ok	dirSymlink=ok	junction=ok	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=ffab25363a66d74c039d04d227ca508c385a69a8	run=50484643424.1
+windows-cargo	EXIT=101	tests=17 passed, 5 failed, 0 ignored	failedTests=crash_recovery::tests::an_intended_stop_closes_the_open_episode_and_a_later_death_opens_a_new_one,crash_recovery::tests::an_intended_stop_with_no_open_episode_files_nothing,crash_recovery::tests::closing_the_episode_of_a_stopped_dead_manager_files_one_marker_under_itself_and_clears_the_banner,crash_recovery::tests::retiring_a_killed_worker_files_the_retirement_and_closes_its_open_episode_once,crash_recovery::tests::the_open_episode_test_reads_position_when_every_event_has_the_same_ts	fileSymlink=ok	dirSymlink=ok	junction=ok	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=ffab25363a66d74c039d04d227ca508c385a69a8	run=50484643424.1

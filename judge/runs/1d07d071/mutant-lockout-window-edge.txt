@@ -1,0 +1,6 @@
+RAM-GATE FreePhysicalMemory=3040880KB min=524288KB waited=0s at 2026-12-06T04:15:49.879Z
+judgebox run, commit ed25b329b366237a0c751393f187d1de2444f5d1 tree 7b45fe56dfed4ddf40ba82db5deba0ef25942498 (card 1d07d071, leg mutant-lockout-window-edge-is-exclusive, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 11465028 kB
+RED       lockout-window-edge-is-exclusive  <- lockout::tests::extreme_stored_values_saturate_instead_of_overflowing, lockout::tests::failures_inside_the_window_accumulate_and_the_window_start_is_kept
+EXIT-mutant-lockout-window-edge-is-exclusive=0
+EXIT=0

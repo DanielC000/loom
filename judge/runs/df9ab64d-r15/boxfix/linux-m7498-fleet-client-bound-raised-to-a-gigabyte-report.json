@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7498-fleet-client-bound-raised-to-a-gigabyte",
+  "firstPass": "killed",
+  "scenario": "ws-fleet-closes-a-client-that-stops-reading-and-keeps-serving-the-others",
+  "check": "(1) the paused client's connection ends within 20 s of its resuming, before ws's own 30 s close timeout (timing-dependent) -- still-open",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) the paused client's connection ends within 20 s of its resuming, before ws's own 30 s close timeout (timing-dependent) -- still-open",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) the paused client's connection ends within 20 s of its resuming, before ws's own 30 s close timeout (timing-dependent) -- still-open",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "1325ba06942afd78d7acc94d9694ca2dc5f866c4",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-14T07:32:22.020Z"
+ }
+]

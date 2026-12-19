@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7265-generic-tail-resumed-r37",
+  "firstPass": "killed",
+  "scenario": "boot-filed-first-sight-defer-notice-reaches-a-manager-resumed-at-boot-on-its-first-engine-mcp-call-and-only-once",
+  "check": "read after that marker line, the manager's stdin holds neither the bypass framing nor the git log instruction (TS L466) -- expected [false,false] got [true,true]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "read after that marker line, the manager's stdin holds neither the bypass framing nor the git log instruction (TS L466) -- expected [false,false] got [true,true]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "read after that marker line, the manager's stdin holds neither the bypass framing nor the git log instruction (TS L466) -- expected [false,false] got [true,true]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "7b9abf91051d1ce690520eecc988b7cc104a08ee",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-13T05:52:40.120Z"
+ }
+]

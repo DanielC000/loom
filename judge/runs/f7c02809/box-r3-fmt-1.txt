@@ -1,0 +1,20 @@
+RAM-GATE FreePhysicalMemory=6925416KB min=524288KB waited=0s at 2026-12-17T09:34:42.240Z
+judgebox run, commit 13ec604151846f79ff570a221793742d75934688 tree 2855ce4661075ef723322a9e3a20c7d43e5615c5 (card f7c02809, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+/dev/nvme0n1p2  468G  293G  152G  66% /
+DISK-FREE-KB 158906144
+MEM MemAvailable: 11139360 kB
+Diff in <home>/loom-judge/f7c02809-fmt-8864/crates/loom/src/boot/pin_tests.rs:857:
+ }
+ 
+ /// The guard and the open check of a premise run: both only drive the away-and-back hook, and the check records where the opened database was.
+-fn premise_hooks(scene: &Scene, shape: Shape, stages: (&'static str, (&'static str, &'static str))) -> (Arc<BootGuard>, Arc<OpenedCheck>, Aba, Premise) {
++fn premise_hooks(
++    scene: &Scene,
++    shape: Shape,
++    stages: (&'static str, (&'static str, &'static str)),
++) -> (Arc<BootGuard>, Arc<OpenedCheck>, Aba, Premise) {
+     let (other_id, claimed_id) = (home_id(&scene.t2_home), home_id(&scene.claimed));
+     let (hook, aba) = away_and_back(&scene.x, shape.moves(scene), stages.0, stages.1);
+     let hook = Arc::new(hook);
+EXIT-fmt=1
+EXIT=1

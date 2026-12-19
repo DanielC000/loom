@@ -1,0 +1,13 @@
+diff --git a/crates/loom-engine/src/deny_rules.rs b/crates/loom-engine/src/deny_rules.rs
+index 99c1b15d2..ea9c8020d 100644
+--- a/crates/loom-engine/src/deny_rules.rs
++++ b/crates/loom-engine/src/deny_rules.rs
+@@ -114,7 +114,7 @@ pub fn settings_dir_read_deny_rules(
+ /// case-insensitive; as written on POSIX, where `\` is a filename character and `/x/we\ird` is not `/x/we/ird` (decision 3e11a790).
+ fn comparison_key(path: &str, platform: EnvPlatform) -> String {
+     match platform {
+-        EnvPlatform::Windows => path.replace('\\', "/").to_lowercase(),
++        EnvPlatform::Windows => path.to_lowercase(),
+         EnvPlatform::Posix => path.to_owned(),
+     }
+ }

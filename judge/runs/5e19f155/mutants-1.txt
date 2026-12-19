@@ -1,0 +1,85 @@
+RAM-GATE FreePhysicalMemory=3843604KB min=524288KB waited=0s at 2026-12-10T10:32:15.983Z
+judgebox run, commit 8722822ff56c794465f741c6416d3d1afb7e4051 tree 23f406c210e2a0cdd8298f1af9f2b549eb65f7c0 (card 5e19f155, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3400 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/5e19f155/mutants.json m6794 m6795 m6796 m6797 m6798 m6799 m6800 m6801
+MEM MemAvailable: 10512328 kB
+== control (unmutated): loom-keys lib health::tests::a_missing_key_over_sealed_rows_raises_once  ran=1 failed=0
+== m6794 a-missing-key-raises-the-episode-on-every-observation  file=crates/loom-keys/src/health.rs  filter=health::tests::a_missing_key_over_sealed_rows_raises_once
+-          return Ok(Health::unchanged(onset));
++          store.meta_set(MISSING_SINCE_META, now)?;
+        return Ok(Health { missing_since: Some(now.to_owned()), transition: Some(Transition::Raised) });
+m6794 KILLED ran=1 failed=1
+test health::tests::a_missing_key_over_sealed_rows_raises_once_and_keeps_its_onset ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 100 filtered out; finished in 0.03s
+thread 'health::tests::a_missing_key_over_sealed_rows_raises_once_and_keeps_its_onset' (3148468) panicked at crates/loom-keys/src/health.rs:127:9:
+  left: Health { missing_since: Some("t2"), transition: Some(Raised) }
+ right: Health { missing_since: Some("t1"), transition: None }
+== control (unmutated): loom-keys lib health::tests::an_unreadable_key_keeps_the_episode_open  ran=1 failed=0
+== m6795 an-unreadable-key-file-closes-the-episode  file=crates/loom-keys/src/health.rs  filter=health::tests::an_unreadable_key_keeps_the_episode_open
+-          (KeyFileState::Unreadable(_), onset) => Ok(Health::unchanged(onset)),
++          (KeyFileState::Unreadable(_), Some(onset)) => observe_returned(store, key_path, &onset),
+        (KeyFileState::Unreadable(_), None) => Ok(Health::unchanged(None)),
+m6795 KILLED ran=1 failed=1
+test health::tests::an_unreadable_key_keeps_the_episode_open_and_changes_nothing ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 100 filtered out; finished in 0.03s
+thread 'health::tests::an_unreadable_key_keeps_the_episode_open_and_changes_nothing' (3149018) panicked at crates/loom-keys/src/health.rs:141:9:
+  left: Health { missing_since: None, transition: Some(Cleared) }
+ right: Health { missing_since: Some("t1"), transition: None }
+== control (unmutated): loom-keys lib health::tests::a_stale_onset_with_nothing_sealed  ran=1 failed=0
+== m6796 a-stale-onset-with-nothing-sealed-is-left-in-app-meta  file=crates/loom-keys/src/health.rs  filter=health::tests::a_stale_onset_with_nothing_sealed
+-              store.meta_delete(MISSING_SINCE_META)?;
++              let _ = ();
+m6796 KILLED ran=1 failed=1
+test health::tests::a_stale_onset_with_nothing_sealed_is_closed_quietly ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 100 filtered out; finished in 0.00s
+thread 'health::tests::a_stale_onset_with_nothing_sealed_is_closed_quietly' (3149542) panicked at crates/loom-keys/src/health.rs:212:9:
+  left: Some("t0")
+ right: None
+== control (unmutated): loom-keys lib health::tests::a_wrong_key_closes_the_episode  ran=1 failed=0
+== m6797 the-clear-line-claims-the-secrets-read-again  file=crates/loom-keys/src/health.rs  filter=health::tests::a_wrong_key_closes_the_episode
+-  {opened} of {total} sealed secret(s) open with it{tail}
++  {total} sealed secret(s) read again{tail}
+m6797 KILLED ran=1 failed=1
+test health::tests::a_wrong_key_closes_the_episode_and_counts_what_opens_without_claiming_a_read ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 100 filtered out; finished in 0.00s
+thread 'health::tests::a_wrong_key_closes_the_episode_and_counts_what_opens_without_claiming_a_read' (3150065) panicked at crates/loom-keys/src/health.rs:194:9:
+  left: "[secret-key] secret.key is present again (missing since t1): 2 sealed secret(s) read again, 2 don't open."
+ right: "[secret-key] secret.key is present again (missing since t1): 0 of 2 sealed secret(s) open with it, 2 don't open."
+== control (unmutated): loom-keys lib status::tests::a_fresh_key_refuses_in_the_reference_order  ran=1 failed=0
+== m6798 a-fresh-key-starts-with-nothing-sealed  file=crates/loom-keys/src/status.rs  filter=status::tests::a_fresh_key_refuses_in_the_reference_order
+-      if !store.has_sealed_secret_rows()? {
++      if false && !store.has_sealed_secret_rows()? {
+m6798 KILLED ran=1 failed=1
+test status::tests::a_fresh_key_refuses_in_the_reference_order_with_the_reference_texts ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 100 filtered out; finished in 0.00s
+thread 'status::tests::a_fresh_key_refuses_in_the_reference_order_with_the_reference_texts' (3150589) panicked at crates/loom-keys/src/status.rs:272:41:
+== control (unmutated): loom-store lib sealed::tests::the_list_has_the_reference_order  ran=1 failed=0
+== m6799 the-sealed-list-counts-a-delivered-credentials-source-question-twice  file=crates/loom-store/src/sealed.rs  filter=sealed::tests::the_list_has_the_reference_order
+-  AND NOT EXISTS (SELECT 1 FROM delivered_credentials d WHERE d.source_question_id = q.id)
++  AND NOT EXISTS (SELECT 1 FROM delivered_credentials d WHERE d.source_question_id = q.id AND 1 = 0)
+m6799 KILLED ran=1 failed=1
+test sealed::tests::the_list_has_the_reference_order_names_and_never_lists_one_secret_twice ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 927 filtered out; finished in 0.05s
+thread 'sealed::tests::the_list_has_the_reference_order_names_and_never_lists_one_secret_twice' (3153459) panicked at crates/loom-store/src/sealed.rs:259:9:
+  left: [(Connection, "c1", "conn"), (Webhook, "w1", "hook"), (Companion, "s1", "s1"), (Delivered, "d1", "K"), (Question, "q-copied", "COPIED"), (Question, "q-lone", "")]
+ right: [(Connection, "c1", "conn"), (Webhook, "w1", "hook"), (Companion, "s1", "s1"), (Delivered, "d1", "K"), (Question, "q-lone", "")]
+== control (unmutated): loom-keys lib status::tests::the_json_has_the_reference_keys  ran=1 failed=0
+== m6800 the-status-names-the-resolved-key-path  file=crates/loom-keys/src/status.rs  filter=status::tests::the_json_has_the_reference_keys
+-          file: DISPLAY_PATH,
++          file: Box::leak(key_path.to_string_lossy().into_owned().into_boxed_str()),
+m6800 KILLED ran=1 failed=1
+test status::tests::the_json_has_the_reference_keys_in_the_reference_order ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 100 filtered out; finished in 0.00s
+thread 'status::tests::the_json_has_the_reference_keys_in_the_reference_order' (3154001) panicked at crates/loom-keys/src/status.rs:261:9:
+  left: "{\"state\":\"present\",\"reason\":null,\"file\":\"<home>/loom-judge/5e19f155-tmp/lk-status-json-3154000-0/secret.key\",\"checkedAt\":\"2026-12-10T10:00:00.000Z\",\"freshKeyStartedAt\":\"t0\",\"missingSince\":null,\"rows\":[{\"kind\":\"connection\",\"id\":\"c\",\"name\":\"n\",\"project
+ right: "{\"state\":\"present\",\"reason\":null,\"file\":\"<LOOM_HOME>/secret.key\",\"checkedAt\":\"2026-12-10T10:00:00.000Z\",\"freshKeyStartedAt\":\"t0\",\"missingSince\":null,\"rows\":[{\"kind\":\"connection\",\"id\":\"c\",\"name\":\"n\",\"projectId\":\"p\",\"projectName\":\"P\",\"revoked\":false
+== control (unmutated): loom-gateway lib secret_key_routes::tests::every_observation_is_one_store_job  ran=1 failed=0
+== m6801 an-observation-is-issued-as-two-store-jobs  file=crates/loom-gateway/src/secret_key_health.rs  filter=secret_key_routes::tests::every_observation_is_one_store_job
+-      store
+        .secret_key_job(move |s| loom_keys::observe_key_health(s, &key_path, &now))
++      let (second_path, second_now) = (key_path.clone(), now.clone());
+    let _ = store.secret_key_job(move |s| loom_keys::observe_key_health(s, &second_path, &second_now)).await;
+    store
+        .secret_key_job(move |s| loom_keys::observe_key_health(s, &key_path, &now))
+m6801 BAD-SPEC old occurs 0 times
+EXIT-mutants=0
+EXIT=0

@@ -1,0 +1,58 @@
+[
+ {
+  "id": "m6233-the-merge-of-main-into-the-worktree-gets-no-fallback-identity",
+  "firstPass": "killed",
+  "scenario": "merge-main-into-the-worktree-with-no-git-identity-commits-under-the-fallback-identity",
+  "check": "the worktree's head is a merge commit of the branch and main -- expected 3 got 2",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the worktree's head is a merge commit of the branch and main -- expected 3 got 2",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the worktree's head is a merge commit of the branch and main -- expected 3 got 2",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "1945e89bdbc69fb8005520d37a8d46ecb2664426",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-08T02:15:59.116Z"
+ },
+ {
+  "id": "m6234-an-already-landed-branch-takes-the-ordinary-path",
+  "firstPass": "survived",
+  "scenario": null,
+  "check": null,
+  "error": null,
+  "confirmation": null,
+  "judgeSha": "1945e89bdbc69fb8005520d37a8d46ecb2664426",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-08T02:15:59.116Z"
+ }
+]

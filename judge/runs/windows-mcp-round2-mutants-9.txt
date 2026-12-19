@@ -1,0 +1,7 @@
+OK   m782-worker-miss-hint-ignores-task-ids  exit=1  killed by mcp-worker-lookups-that-miss-hint-at-the-right-id-and-never-leak-another-manager: x worker_status: the worker's task id gets a did-you-mean naming the worker and the id -- {"error":"no such worker session 'e78a895f-fb05-42dc-8334-4f  16s
+OK   m783-worker-miss-hint-needs-the-whole-id  exit=1  killed by mcp-worker-lookups-that-miss-hint-at-the-right-id-and-never-leak-another-manager: x worker_status: an 8-character prefix of the task id gets the same hint -- {"error":"no such worker session 'e0d526da'"}  16s
+OK   m784-foreign-worker-reads-as-a-plain-miss  exit=1  killed by mcp-worker-lookups-that-miss-hint-at-the-right-id-and-never-leak-another-manager: x worker_status: another manager's real worker reads exactly 'not your worker' -- expected "not your worker" got "no such worker session '4ae8f647-95d  16s
+OK   m785-id-prefix-never-resolves  exit=1  killed by mcp-lead-project-task-tools-resolve-a-project-id-prefix: x create by prefix lands on the project -- {"error":"project not found"}  7s
+OK   m786-id-prefix-miss-not-labelled  exit=1  killed by mcp-lead-project-task-tools-resolve-a-project-id-prefix: x create with 99999999 is 'project not found' -- expected "project not found" got "not found"  7s
+
+5/5 mutants killed; 0 no-op rewrite(s) 0 green; control NOT green / not run

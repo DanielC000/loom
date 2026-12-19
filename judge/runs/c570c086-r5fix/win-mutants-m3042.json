@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m3042-a-message-from-the-manager-no-longer-ends-a-report-reminder-episode",
+  "firstPass": "killed",
+  "scenario": "worker-report-reminder-is-sent-once-per-episode-and-again-once-the-manager-sends-fresh-direction",
+  "check": "(b) fresh manager direction re-opened the episode: the first worker is told a second time and the later worker is not -- expected [2,1] got [1,1]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(b) fresh manager direction re-opened the episode: the first worker is told a second time and the later worker is not -- expected [2,1] got [1,1]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(b) fresh manager direction re-opened the episode: the first worker is told a second time and the later worker is not -- expected [2,1] got [1,1]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "7fbf196e72e6c8f692504e9406afe707b1d0f137",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T00:44:14.447Z"
+ }
+]

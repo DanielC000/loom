@@ -1,0 +1,17 @@
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+FAIL  platform-adopt-orphaned-workers-takes-a-stopped-managers-parked-workers-and-the-new-manager-can-unpark-and-resume-them  session_adopt_orphaned_workers of a stopped manager whose only worker is parked is accepted and answers that worker, re-parents it to the new manager (parked and unarchived), the new manager unparks it, and after a worker_stop the new manager's worker_resume of it is accepted  (5 checks, 70077ms)
+        x the adoption is accepted and names the parked worker -- expected [null,["46dc77e0-1599-4b12-82c0-8b60906d71ac"],1] got ["manager 4ec09c7f has no live workers (and no parked ones) to adopt",null,null]
+        x the worker now belongs to the new manager, parked, exited and not archived, and the old manager's list no longer holds it -- expected [true,"exited",false,"7510355a-f1f5-4371-89c4-cd60085be653"] got [null,null,false,"4ec09c7f-755d-41a3-b70d-402587e4ed00"]
+        x the new manager's worker_unpark of the adopted worker is accepted -- expected [true,true,1] got [null,null,0]
+        ! Error: timed out waiting for a new engine boot of 46dc77e0-1599-4b12-82c0-8b60906d71ac |     at waitFor (file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/36232cddba33/judge/lib/client.mjs:32:9) |     at async Object.run (file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/36232cddba33/judge/scenarios/b1-park-r2-adopt.mjs:35:5) |     at async runScenarios (file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/36232cddba33/judge/lib/runner.mjs:280:9)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 5 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:44208) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] platform-adopt-orphaned-workers-takes-a-stopped-managers-parked-workers-and-the-new-manager-can-unpark-and-resume-them: kept <home>\AppData\Local\Temp\judge-failures\platform-adopt-orphaned-workers-takes-a-stopped-managers-parked-workers-and-the--1796478137457.log
+
+EXIT=1

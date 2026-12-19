@@ -1,0 +1,11 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  cli-parses-its-arguments-and-refuses-bad-ones  loom --help and -h list the commands, --version and -v print the daemon's version, and an unknown command or flag, a port outside 1-65535 or not a number, and an unknown or empty update channel exit 2 with a message naming the problem and nothing on stdout  (14 checks, 3576ms)
+        x loom bogus exits 2 with nothing on stdout and a message naming it -- 1 "" "loom: unknown command 'bogus' (try 'loom --help')\n"
+
+0/1 scenarios green (stopped at first red: --bail), 14 checks, 0 skipped
+
+--- stderr ---
+(node:23344) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

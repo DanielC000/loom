@@ -1,0 +1,92 @@
+m7680-global-band-no-floor.txt | m7680 | crate=undefined | pkg=loom | compiled=loom-fspath+loom-pty+loom-authz+loom+loom-contract+loom-session+loom-skills+loom-setup-host+loom-keys+loom-store+loom-engine+loom-mcp+loom-gateway | exit=101 | kill=crates/loom/src/rate_limit/decide/tests.rs:156:5: | STALE-CANDIDATES=none
+m7681-global-band-no-ceiling.txt | m7681 | crate=loom | pkg=loom | compiled=loom | exit=0 | kill=no failure | STALE-CANDIDATES=none
+m7681-global-band-no-ceiling-r2.txt | m7681 | crate=loom | pkg=loom | compiled=loom | exit=101 | kill=crates/loom/src/rate_limit/decide/tests.rs:173:5: | STALE-CANDIDATES=none
+m7682-hook-no-plausibility.txt | m7682 | crate=loom | pkg=loom | compiled=loom | exit=101 | kill=crates/loom/src/rate_limit/decide/tests.rs:105:5: | STALE-CANDIDATES=none
+m7683-backoff-ignores-reset.txt | m7683 | crate=loom | pkg=loom | compiled=loom | exit=101 | kill=crates/loom/src/rate_limit/decide/tests.rs:231:5: | STALE-CANDIDATES=none
+m7684-bail-gt.txt | m7684 | crate=loom | pkg=loom | compiled=loom | exit=101 | kill=crates/loom/src/rate_limit/decide/tests.rs:239:5: | STALE-CANDIDATES=none
+m7685-quick-gap-lt.txt | m7685 | crate=loom | pkg=loom | compiled=loom | exit=101 | kill=crates/loom/src/rate_limit/decide/tests.rs:216:5: | STALE-CANDIDATES=none
+m7686-stopfailure-no-hold.txt | m7686 | crate=loom-session | pkg=loom-session | compiled=loom-pty+loom-session | exit=101 | kill=crates/loom-session/src/actor.rs:1192:9: | STALE-CANDIDATES=none
+m7687-stopfailure-keeps-busy.txt | m7687 | crate=loom-session | pkg=loom-session | compiled=loom-session | exit=101 | kill=crates/loom-session/src/actor.rs:1104:9: | STALE-CANDIDATES=none
+m7688-resume-without-was-held.txt | m7688 | crate=loom-session | pkg=loom-session | compiled=loom-session | exit=101 | kill=crates/loom-session/src/actor.rs:1142:9: | STALE-CANDIDATES=none
+m7689-resume-drops-busy-guard.txt | m7689 | crate=loom-session | pkg=loom-session | compiled=loom-session | exit=101 | kill=crates/loom-session/src/actor.rs:1152:9: | STALE-CANDIDATES=none
+m7690-racing-false.txt | m7690 | crate=loom-session | pkg=loom-session | compiled=loom-session | exit=101 | kill=crates/loom-session/src/actor.rs:1193:9: | STALE-CANDIDATES=none
+m7691-hold-not-lifted.txt | m7691 | crate=loom-session | pkg=loom-session | compiled=loom-session | exit=101 | kill=crates/loom-session/src/actor.rs:1182:9: | STALE-CANDIDATES=none
+m7692-no-arm-on-bail.txt | m7692 | crate=loom | pkg=loom | compiled=loom-session+loom | exit=101 | kill=crates/loom/src/rate_limit/tests/cap.rs:85:5: | STALE-CANDIDATES=none
+m7693-record-second-clock-read.txt | m7693 | crate=loom | pkg=loom | compiled=loom | exit=101 | kill=crates/loom/src/rate_limit/tests/cap.rs:64:5: | STALE-CANDIDATES=none
+m7694-detail-no-js-round-trip.txt | m7694 | crate=loom | pkg=loom | compiled=loom | exit=101 | kill=crates/loom/src/rate_limit/cap/tests.rs:83:5: | STALE-CANDIDATES=none
+m7695-absent-merged-as-null.txt | m7695 | crate=loom | pkg=loom | compiled=loom | exit=101 | kill=crates/loom/src/rate_limit/cap/tests.rs:81:5: | STALE-CANDIDATES=none
+m7696-record-err-skips-park.txt | m7696 | crate=loom | pkg=loom | compiled=loom | exit=101 | kill=crates/loom/src/rate_limit/tests/cap.rs:127:72: | STALE-CANDIDATES=none
+m7696-record-err-skips-park-r2.txt | m7696 | crate=loom | pkg=loom | compiled=loom | exit=101 | kill=crates/loom/src/rate_limit/tests/cap.rs:152:5: | STALE-CANDIDATES=none
+m7697-retry-covers-refusal.txt | m7697 | crate=loom | pkg=loom | compiled=loom | exit=101 | kill=crates/loom/src/rate_limit/cap/tests.rs:49:5: | STALE-CANDIDATES=none
+m7698-tick-returns-step-err.txt | m7698 | crate=loom | pkg=loom | compiled=loom | exit=101 | kill=crates/loom/src/rate_limit/tests.rs:592:48: | STALE-CANDIDATES=none
+m7699-resume-unfinished-false.txt | m7699 | crate=loom | pkg=loom | compiled=loom | exit=101 | kill=crates/loom/src/rate_limit/tests.rs:658:5: | STALE-CANDIDATES=none
+m7700-resumed-gt-capped.txt | m7700 | crate=loom | pkg=loom | compiled=loom | exit=101 | kill=crates/loom/src/rate_limit/tests.rs:650:9: | STALE-CANDIDATES=none
+m7701-park-cleared-before-reads.txt | m7701 | crate=loom | pkg=loom | compiled=loom | exit=101 | kill=crates/loom/src/rate_limit/tests.rs:593:5: | STALE-CANDIDATES=none
+m7702-clear-hold-ignores-record-err.txt | m7702 | crate=loom | pkg=loom | compiled=loom | exit=101 | kill=crates/loom/src/rate_limit/tests/clear.rs:95:51: | STALE-CANDIDATES=none
+m7703-session-lifts-park-before-record.txt | m7703 | crate=loom | pkg=loom | compiled=loom | exit=101 | kill=crates/loom/src/rate_limit/tests/clear.rs:168:5: | STALE-CANDIDATES=none
+m7704-had-hit-after-clear.txt | m7704 | crate=loom | pkg=loom | compiled=loom | exit=101 | kill=crates/loom/src/rate_limit/tests/clear.rs:60:5: | STALE-CANDIDATES=none
+m7705-latch-event-only-if-resumed.txt | m7705 | crate=loom | pkg=loom | compiled=loom | exit=0 | kill=no failure | STALE-CANDIDATES=none
+m7705-latch-event-only-if-resumed-r2.txt | m7705 | crate=loom | pkg=loom | compiled=loom-fspath+loom-pty+loom-authz+loom+loom-contract+loom-session+loom-store+loom-skills+loom-setup-host+loom-keys+loom-engine+loom-mcp+loom-gateway | exit=101 | kill=crates/loom/src/rate_limit/tests/clear.rs:96:5: | STALE-CANDIDATES=none
+m7706-clear-hold-resumes-non-live.txt | m7706 | crate=loom | pkg=loom | compiled=loom | exit=101 | kill=crates/loom/src/rate_limit/tests/clear.rs:125:5: | STALE-CANDIDATES=none
+m7707-remove-entry-follows-link.txt | m7707 | crate=loom-engine | pkg=loom-engine | compiled=loom-pty+loom-contract+loom-engine | exit=101 | kill=crates/loom-engine/src/claude_usage/tests.rs:720:5: | STALE-CANDIDATES=none
+m7708-remove-entry-recursive.txt | m7708 | crate=loom-engine | pkg=loom-engine | compiled=loom-engine | exit=101 | kill=crates/loom-engine/src/claude_usage/tests.rs:703:31: | STALE-CANDIDATES=none
+m7709-has-hit-false-for-held.txt | m7709 | crate=loom-engine | pkg=loom-engine | compiled=loom-engine | exit=101 | kill=crates/loom-engine/src/claude_usage/tests.rs:669:5: | STALE-CANDIDATES=none
+m7710-order-ratelimit-before-watcher.txt | m7710 | crate=loom | pkg=loom | compiled=loom-engine+loom-gateway+loom | exit=101 | kill=crates/loom/src/background/tests.rs:18:5: | STALE-CANDIDATES=none
+m7711-hook-kind-flag-false.txt | m7711 | crate=loom | pkg=loom | compiled=loom | exit=101 | kill=crates/loom/src/spawn/hook_consumer/tests.rs:399:5: | STALE-CANDIDATES=none
+m7712-sink-not-called.txt | m7712 | crate=loom | pkg=loom | compiled=loom | exit=101 | kill=crates/loom/src/spawn/hook_consumer/tests.rs:399:5: | STALE-CANDIDATES=none
+m7713-route-ignores-session-clear-err.txt | m7713 | crate=loom-gateway | pkg=loom-gateway | compiled=loom-pty+loom-store+loom-setup-host+loom-engine+loom-mcp+loom-gateway | exit=101 | kill=crates/loom-gateway/src/usage_routes/tests.rs:92:5: | STALE-CANDIDATES=none
+m7714-route-hold-200-on-err.txt | m7714 | crate=loom-gateway | pkg=loom-gateway | compiled=loom-gateway | exit=101 | kill=crates/loom-gateway/src/usage_routes/tests.rs:62:5: | STALE-CANDIDATES=none
+m7780-watcher-reads-store-busy.txt | m7780 | crate=loom | pkg=loom | compiled=loom-fspath+loom-pty+loom-authz+loom+loom-contract+loom-session+loom-setup-host+loom-keys+loom-store+loom-skills+loom-engine+loom-mcp+loom-gateway | exit=101 | kill=crates/loom/src/rate_limit/tests.rs:547:5: | STALE-CANDIDATES=none
+m7781-watcher-skip-in-flight-removed.txt | m7781 | crate=loom | pkg=loom | compiled=loom | exit=101 | kill=crates/loom/src/rate_limit/tests.rs:518:5: | STALE-CANDIDATES=none
+m7782-watcher-ignores-actor-hold.txt | m7782 | crate=loom | pkg=loom | compiled=loom | exit=101 | kill=crates/loom/src/rate_limit/tests.rs:535:5: | STALE-CANDIDATES=none
+m7783-mark-dropped-before-handler.txt | m7783 | crate=loom | pkg=loom | compiled=loom | exit=101 | kill=crates/loom/src/rate_limit/tests/cap.rs:211:5: | STALE-CANDIDATES=none
+m7785-non-cap-stopfailure-ignored.txt | m7785 | crate=loom-session | pkg=loom-session | compiled=loom-pty+loom-session | exit=101 | kill=crates/loom-session/src/actor.rs:1123:9: | STALE-CANDIDATES=none
+m7786-exit-keeps-episode.txt | m7786 | crate=loom-store | pkg=loom-store | compiled=loom-contract+loom-store | exit=101 | kill=crates/loom-store/src/session_exit.rs:179:13: | STALE-CANDIDATES=none
+m7787-fresh-live-keeps-bail-marker.txt | m7787 | crate=loom-store | pkg=loom-store | compiled=loom-store | exit=101 | kill=crates/loom-store/src/session_lifecycle/tests.rs:29:5: | STALE-CANDIDATES=none
+m7788-resume-door-plain-live.txt | m7788 | crate=loom | pkg=loom | compiled=loom-fspath+loom-pty+loom-authz+loom+loom-contract+loom-session+loom-skills+loom-setup-host+loom-keys+loom-store+loom-engine+loom-mcp+loom-gateway | exit=0 | kill=no failure | STALE-CANDIDATES=none
+m7788-resume-door-plain-live-r2.txt | m7788 | crate=loom | pkg=loom | compiled=loom-fspath+loom-pty+loom+loom-authz+loom-contract+loom-session+loom-setup-host+loom-keys+loom-store+loom-skills+loom-engine+loom-mcp+loom-gateway | exit=101 | kill=crates/loom/src/resume/tests.rs:312:5: | STALE-CANDIDATES=none
+m7789-fallback-ignores-hook-reset.txt | m7789 | crate=loom | pkg=loom | compiled=loom | exit=101 | kill=crates/loom/src/rate_limit/tests/cap.rs:173:9: | STALE-CANDIDATES=none
+m7790-no-fallback-arm.txt | m7790 | crate=loom | pkg=loom | compiled=loom | exit=101 | kill=crates/loom/src/rate_limit/tests/cap.rs:172:77: | STALE-CANDIDATES=none
+m7791-refusal-text-names-path.txt | m7791 | crate=loom-engine | pkg=loom-engine | compiled=loom-pty+loom-contract+loom-engine | exit=101 | kill=crates/loom-engine/src/claude_usage/tests.rs:707:5: | STALE-CANDIDATES=none
+m7792-clear-hold-swallows-row-failure.txt | m7792 | crate=loom | pkg=loom | compiled=loom-engine+loom-gateway+loom | exit=101 | kill=crates/loom/src/rate_limit/tests/clear.rs:135:51: | STALE-CANDIDATES=none
+m7793-unreadable-not-retried.txt | m7793 | crate=loom | pkg=loom | compiled=loom | exit=101 | kill=crates/loom/src/rate_limit/cap/tests.rs:67:5: | STALE-CANDIDATES=none
+m7794-directory-block-named-write.txt | m7794 | crate=loom-engine | pkg=loom-engine | compiled=loom-engine | exit=101 | kill=crates/loom-engine/src/claude_usage/tests.rs:684:5: | STALE-CANDIDATES=none
+m7795-snapshot-never-held.txt | m7795 | crate=loom-session | pkg=loom-session | compiled=loom-pty+loom-session | exit=101 | kill=crates/loom-session/src/actor.rs:1110:9: | STALE-CANDIDATES=none
+m7796-host-is-busy-always-false.txt | m7796 | crate=loom | pkg=loom | compiled=loom-fspath+loom-pty+loom+loom-authz+loom-contract+loom-session+loom-store+loom-skills+loom-setup-host+loom-keys+loom-engine+loom-mcp+loom-gateway | exit=101 | kill=crates/loom/src/spawn/hook_consumer/tests.rs:441:5: | STALE-CANDIDATES=none
+m7797-host-is-held-always-false.txt | m7797 | crate=loom | pkg=loom | compiled=loom | exit=101 | kill=crates/loom/src/spawn/hook_consumer/tests.rs:124:65: | STALE-CANDIDATES=none
+m7692-no-arm-on-bail-rerun.txt | m7692 | crate=loom | pkg=loom | compiled=loom-fspath+loom-pty+loom+loom-authz+loom-contract+loom-session+loom-keys+loom-store+loom-skills+loom-setup-host+loom-engine+loom-mcp+loom-gateway | exit=101 | kill=crates/loom/src/rate_limit/tests/cap.rs:85:5: | STALE-CANDIDATES=none
+m7693-record-second-clock-read-rerun.txt | m7693 | crate=loom | pkg=loom | compiled=loom | exit=101 | kill=crates/loom/src/rate_limit/tests/cap.rs:64:5: | STALE-CANDIDATES=none
+m7694-detail-no-js-round-trip-rerun.txt | m7694 | crate=loom | pkg=loom | compiled=loom | exit=101 | kill=crates/loom/src/rate_limit/cap/tests.rs:117:5: | STALE-CANDIDATES=none
+m7695-absent-merged-as-null-rerun.txt | m7695 | crate=loom | pkg=loom | compiled=loom | exit=101 | kill=crates/loom/src/rate_limit/cap/tests.rs:110:5: | STALE-CANDIDATES=none
+m7696-record-err-skips-park-rerun.txt | m7696 | crate=loom | pkg=loom | compiled=loom | exit=101 | kill=crates/loom/src/rate_limit/tests/cap.rs:131:5: | STALE-CANDIDATES=none
+m7798-retry-covers-link.txt | m7798 | crate=loom | pkg=loom | compiled=loom | exit=101 | kill=crates/loom/src/rate_limit/cap/tests.rs:78:5: | STALE-CANDIDATES=none
+m7699-resume-unfinished-false-rerun.txt | m7699 | crate=loom | pkg=loom | compiled=loom | exit=101 | kill=crates/loom/src/rate_limit/tests.rs:524:5: | STALE-CANDIDATES=none
+m7700-resumed-gt-capped-rerun.txt | m7700 | crate=loom | pkg=loom | compiled=loom | exit=101 | kill=crates/loom/src/rate_limit/tests.rs:725:9: | STALE-CANDIDATES=none
+m7701-park-cleared-before-reads-rerun.txt | m7701 | crate=loom | pkg=loom | compiled=loom | exit=101 | kill=crates/loom/src/rate_limit/tests.rs:668:5: | STALE-CANDIDATES=none
+m7698-tick-returns-step-err-r2.txt | m7698 | crate=loom | pkg=loom | compiled=loom | exit=101 | kill=crates/loom/src/rate_limit/tests.rs:350:50: | STALE-CANDIDATES=none
+m7686-stopfailure-no-hold-rerun.txt | m7686 | crate=loom-session | pkg=loom-session | compiled=loom-pty+loom-session | exit=101 | kill=crates/loom-session/src/actor.rs:1196:9: | STALE-CANDIDATES=none
+m7687-stopfailure-keeps-busy-rerun.txt | m7687 | crate=loom-session | pkg=loom-session | compiled=loom-session | exit=101 | kill=crates/loom-session/src/actor.rs:1178:9: | STALE-CANDIDATES=none
+m7688-resume-without-was-held-rerun.txt | m7688 | crate=loom-session | pkg=loom-session | compiled=loom-session | exit=101 | kill=crates/loom-session/src/actor.rs:1146:9: | STALE-CANDIDATES=none
+m7689-resume-drops-busy-guard-rerun.txt | m7689 | crate=loom-session | pkg=loom-session | compiled=loom-session | exit=101 | kill=crates/loom-session/src/actor.rs:1156:9: | STALE-CANDIDATES=none
+m7690-racing-false-rerun.txt | m7690 | crate=loom-session | pkg=loom-session | compiled=loom-session | exit=101 | kill=crates/loom-session/src/actor.rs:1178:9: | STALE-CANDIDATES=none
+m7691-hold-not-lifted-rerun.txt | m7691 | crate=loom-session | pkg=loom-session | compiled=loom-session | exit=101 | kill=crates/loom-session/src/actor.rs:1186:9: | STALE-CANDIDATES=none
+m7702-clear-hold-ignores-record-err-rerun.txt | m7702 | crate=loom | pkg=loom | compiled=loom-session+loom | exit=101 | kill=crates/loom/src/rate_limit/tests/clear.rs:107:51: | STALE-CANDIDATES=none
+m7703-session-lifts-park-before-record-rerun.txt | m7703 | crate=loom | pkg=loom | compiled=loom | exit=101 | kill=crates/loom/src/rate_limit/tests/clear.rs:206:5: | STALE-CANDIDATES=none
+m7704-had-hit-after-clear-rerun.txt | m7704 | crate=loom | pkg=loom | compiled=loom | exit=101 | kill=crates/loom/src/rate_limit/tests/clear.rs:96:5: | STALE-CANDIDATES=none
+m7705-latch-event-only-if-resumed-rerun.txt | m7705 | crate=loom | pkg=loom | compiled=loom | exit=101 | kill=crates/loom/src/rate_limit/tests/clear.rs:96:5: | STALE-CANDIDATES=none
+m7706-clear-hold-resumes-non-live-rerun.txt | m7706 | crate=loom | pkg=loom | compiled=loom | exit=101 | kill=crates/loom/src/rate_limit/tests/clear.rs:41:5: | STALE-CANDIDATES=none
+m7707-remove-entry-follows-link-rerun.txt | m7707 | crate=loom-engine | pkg=loom-engine | compiled=loom-pty+loom-contract+loom-engine | exit=101 | kill=crates/loom-engine/src/claude_usage/tests.rs:726:5: | STALE-CANDIDATES=none
+m7708-remove-entry-recursive-rerun.txt | m7708 | crate=loom-engine | pkg=loom-engine | compiled=loom-engine | exit=101 | kill=crates/loom-engine/src/claude_usage/tests.rs:705:31: | STALE-CANDIDATES=none
+m7709-has-hit-false-for-held-rerun.txt | m7709 | crate=loom-engine | pkg=loom-engine | compiled=loom-engine | exit=101 | kill=crates/loom-engine/src/claude_usage/tests.rs:669:5: | STALE-CANDIDATES=none
+m7711-hook-kind-flag-false-r2.txt | m7711 | crate=loom | pkg=loom | compiled=loom-engine+loom-gateway+loom | exit=101 | kill=crates/loom/src/spawn/hook_consumer/tests.rs:410:5: | STALE-CANDIDATES=none
+m7712-sink-not-called-r2.txt | m7712 | crate=loom | pkg=loom | compiled=loom | exit=101 | kill=crates/loom/src/spawn/hook_consumer/tests.rs:410:5: | STALE-CANDIDATES=none
+m7940-drain-exception-dropped.txt | m7940 | crate=loom-store | pkg=loom-store | compiled=loom-contract+loom-store | exit=101 | kill=crates/loom-store/src/session_exit.rs:227:13: | STALE-CANDIDATES=none
+m7941-ticket-after-delivery-survived-r8.txt | m7941 | crate=loom | pkg=loom | compiled=loom-store+loom-mcp+loom-gateway+loom | exit=0 | kill=no failure | STALE-CANDIDATES=none
+m7941-ticket-after-delivery.txt | m7941 | crate=loom | pkg=loom | compiled=loom | exit=101 | kill=crates/loom/src/spawn/hook_consumer/tests.rs:445:5: | STALE-CANDIDATES=none
+m7943-caps-in-flight-not-shared.txt | m7943 | crate=loom | pkg=loom | compiled=loom | exit=101 | kill=crates/loom/src/start/tests.rs:184:65: | STALE-CANDIDATES=none
+m7942-flip-keeps-bail-marker.txt | m7942 | crate=loom-store | pkg=loom | compiled=loom-store+loom-mcp+loom-gateway+loom | exit=101 | kill=crates/loom/src/resume/tests/fresh.rs:37:5: | STALE-CANDIDATES=none
+m7944-is-held-always-false.txt | m7944 | crate=loom | pkg=loom | compiled=loom-store+loom-mcp+loom-gateway+loom | exit=101 | kill=crates/loom/src/spawn/hook_consumer/tests.rs:482:5: | STALE-CANDIDATES=none
+m7981-ticket-after-delivery.txt | m7981 | crate=loom | pkg=loom | compiled=loom-fspath+loom-contract+loom-pty+loom-store+loom-keys+loom-skills+loom-setup-host+loom-mcp+loom-engine+loom-authz+loom+loom-gateway+loom-session | exit=101 | kill=crates/loom/src/spawn/hook_consumer/tests.rs:445:5: | STALE-CANDIDATES=none
+m7982-exit-written-at-daemon-stop.txt | m7982 | crate=loom | pkg=loom | compiled=loom | exit=101 | kill=crates/loom/src/start/tests.rs:496:5: | STALE-CANDIDATES=none
+m7983-exit-keeps-episode.txt | m7983 | crate=loom-store | pkg=loom | compiled=loom-store+loom-mcp+loom-gateway+loom | exit=101 | kill=crates/loom/src/start/tests.rs:406:5: | STALE-CANDIDATES=none
+m7984-caps-in-flight-not-shared.txt | m7984 | crate=loom | pkg=loom | compiled=loom-store+loom-mcp+loom-gateway+loom | exit=101 | kill=crates/loom/src/start/tests.rs:184:65: | STALE-CANDIDATES=none

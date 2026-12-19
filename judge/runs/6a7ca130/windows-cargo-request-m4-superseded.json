@@ -1,0 +1,10 @@
+{
+  "mode": "cargo",
+  "oses": ["windows"],
+  "packages": ["loom-setup-host"],
+  "testFilter": ["realpath_resolves_what_exists"],
+  "expectTests": ["project_validate::probe::tests::realpath_resolves_what_exists_and_has_no_verbatim_prefix"],
+  "expectOses": ["windows"],
+  "tag": "verbatim-fold-m4-r2-6a7ca130",
+  "retention_days": 7
+}

@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m6574-the-batch-retry-is-never-engaged-so-the-pending-answer-reads-a-refusal",
+  "firstPass": "killed",
+  "scenario": "merge-batch-answer-read-from-the-settle-note-when-its-gate-outlasts-the-inline-wait",
+  "check": "the verdict read from the settle note: the batch landed both branches -- expected [true,2] got [false,0]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the verdict read from the settle note: the batch landed both branches -- expected [true,2] got [false,0]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the verdict read from the settle note: the batch landed both branches -- expected [true,2] got [false,0]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "9ac9b37523297477c89cb941d4f538b57b6380e2",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-09T01:32:02.275Z"
+ }
+]

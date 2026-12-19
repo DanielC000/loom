@@ -1,0 +1,16 @@
+sourceTree=07c92c193d699532297942026ac921765ec00546
+snapshotTree=7dbbaaccfcc4eb66763e36af4020b724fb4a0745
+jobsPlanned=4
+mode=mutants
+tag=waits-mut
+oses=windows
+mutantsRun=m00-control-identity,m7161-recycled-manager-continuation-is-queued-twice,m7162-first-run-launch-on-an-install-with-a-project-comes-late,m7163-control-judge-waits
+coverage=PARTIAL, the listed mutants only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+windows-m00-control-identity	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=767912e1ef97027e4b2bf02a947b2a044325f79a	run=49011707055.1
+windows-m7161-recycled-manager-continuation-is-queued-twice	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=767912e1ef97027e4b2bf02a947b2a044325f79a	run=49011707055.1
+windows-m7162-first-run-launch-on-an-install-with-a-project-comes-late	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=767912e1ef97027e4b2bf02a947b2a044325f79a	run=49011707055.1
+windows-m7163-control-judge-waits	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=767912e1ef97027e4b2bf02a947b2a044325f79a	run=49011707055.1

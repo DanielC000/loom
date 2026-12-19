@@ -1,0 +1,34 @@
+[package]
+name = "loom-store"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[dependencies]
+loom-contract.workspace = true
+loom-fspath.workspace = true
+loom-sqlite-handle.workspace = true
+rusqlite = { workspace = true, features = ["backup"] }
+serde.workspace = true
+serde_json.workspace = true
+serde_path_to_error.workspace = true
+thiserror.workspace = true
+tokio = { workspace = true, features = ["sync", "fs", "time"] }
+uuid.workspace = true
+tracing.workspace = true
+url.workspace = true
+
+# Only `O_NOFOLLOW`, the open flag the home lock needs; no `unsafe` here.
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+[features]
+# Test seams on the DB thread; only another crate's dev-dependency on this one enables it.
+test-hooks = []
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["rt", "macros", "process", "io-util", "fs", "test-util"] }
+
+[lints]
+workspace = true

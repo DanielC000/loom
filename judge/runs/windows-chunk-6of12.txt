@@ -1,0 +1,55 @@
+chunk 6/12: 25 of 297 scenarios
+event-triggers-crud
+project-purge-archived-only-and-confirmed
+companion-config-heartbeat-prompt-and-home
+orch-worker-set-mode-validation-and-audit
+merge-gate-skips-a-docs-only-landing-but-not-a-code-one
+worker-run-gate-failure-nudge-reaches-the-worker
+board-column-layout-contract
+companion-lifecycle-flags-and-logs
+contract-responses-orchestration-project
+contract-tools-list-worker
+e2e-board-bulk-hold-priority
+e2e-gateway-token-lifecycle-closes-sockets
+e2e-terminal-shell-echo
+profiles-edit-reset-and-adopt-guards
+merge-confirm-behind-main-needs-a-git-identity
+orch-gate-observability-and-intents
+orch-companion-chat-reply-and-notify-lead
+worker-merge-subject-is-coerced
+platform-git-checkout-refuses-unsafe-names
+rest-loopback-write-guard
+rest-preset-prompts-crud
+queue-agent-entries-are-read-only
+session-stop-resume
+tasks-defer-items-handoff
+config-tiers-human-elevated-agent
+
+PASS  event-triggers-crud  an event trigger needs a known event kind, a mode and its matching target, can be edited and disabled, and is deleted idempotently  (19 checks, 6563ms)
+PASS  project-purge-archived-only-and-confirmed  an archived project can be purged only with its exact name, after a preview, and an active or unknown one is refused  (10 checks, 188ms)
+PASS  companion-config-heartbeat-prompt-and-home  the masked config reports a raw null heartbeatPrompt beside the resolved default, round-trips a real override, and a non-companion session cannot be configured  (7 checks, 5566ms)
+PASS  orch-worker-set-mode-validation-and-audit  worker_set_mode refuses bypassPermissions, unknown modes, plan for a worker and a worker that is not the caller's, and every accepted call files a set_worker_mode event under the manager  (11 checks, 20289ms)
+PASS  merge-gate-skips-a-docs-only-landing-but-not-a-code-one  under a red gate command a landing that changes only files under docs/ is let through without running the gate, while a landing that changes code is refused  (3 checks, 54039ms)
+PASS  worker-run-gate-failure-nudge-reaches-the-worker  a worker gate that outlasts the sync wait and then fails pushes exactly one failure nudge naming the op id into the worker's own session  (4 checks, 46333ms)
+PASS  board-column-layout-contract  PUT columns validates the layout, rejects a stale editor with 409 and the current layout, and applies a rename  (9 checks, 167ms)
+PASS  companion-lifecycle-flags-and-logs  restricted tools, lead mode and auto-recycle are boolean switches set per companion, recycle needs an exhausted context, upgrade answers the session, and the conversation logs start empty  (22 checks, 9826ms)
+PASS  contract-responses-orchestration-project  the manager's agent, board column, schedule, request, escalation, event and gate-read tools answer with their full pinned response shapes  (15 checks, 7681ms)
+PASS  contract-tools-list-worker  a worker session's loom-tasks and loom-orchestration tools/list are pinned in full  (7 checks, 6584ms)
+PASS  e2e-board-bulk-hold-priority  bulk hold/release and priority writes persist per card, stamp heldBy, and a refused write leaves the rest alone  (17 checks, 304ms)
+PASS  e2e-gateway-token-lifecycle-closes-sockets  revoke, pause, rotate and delete each close a token's live sockets with 1008 and a named reason; a name edit closes nothing; the dead credential is refused afterwards  (42 checks, 8547ms)
+PASS  e2e-terminal-shell-echo  a plain shell spawned over REST streams a typed command's real output to a loopback viewer, and is listed until deleted  (9 checks, 933ms)
+PASS  profiles-edit-reset-and-adopt-guards  a bundled profile edit is validated and marks it customized, reset restores it, and bundled-only operations refuse a user profile  (21 checks, 1621ms)
+PASS  merge-confirm-behind-main-needs-a-git-identity  confirming a worker whose file main also changed elsewhere is refused with git's own identity error while the canonical repo has no git identity, leaves main untouched, and merges once it has one  (6 checks, 33063ms)
+PASS  orch-gate-observability-and-intents  gate_queue, gate_status, gate_history and gate_cancel report an empty gate, and a declared gate intent shows in the queue until it is withdrawn  (15 checks, 6049ms)
+PASS  orch-companion-chat-reply-and-notify-lead  chat_reply reaches a connected in-app chat and says so when nobody is listening; notify_lead files a durable message for the lead  (7 checks, 9624ms)
+PASS  worker-merge-subject-is-coerced  a card title that is not a conventional commit is coerced to chore: and the review says so  (3 checks, 29247ms)
+PASS  platform-git-checkout-refuses-unsafe-names  the Platform Lead's git_checkout refuses option-like, reflog and ref-path branch names itself and leaves HEAD where it was  (5 checks, 6828ms)
+PASS  rest-loopback-write-guard  writes need the loopback bearer secret; reads do not  (4 checks, 13ms)
+PASS  rest-preset-prompts-crud  preset prompt create/list/delete  (6 checks, 13ms)
+PASS  queue-agent-entries-are-read-only  a manager's queued direction cannot be edited, reordered or deleted by the human  (5 checks, 24962ms)
+PASS  session-stop-resume  graceful stop leaves a resumable session; resume restarts the engine with --resume <engine id>  (4 checks, 6535ms)
+PASS  tasks-defer-items-handoff  tasks_defer_item records a hand-off that the receiving card sees as incoming until it is acknowledged, declined or reopened  (12 checks, 5259ms)
+PASS  config-tiers-human-elevated-agent  human-only config keys are accepted over REST, refused to the elevated platform agent, and unreachable to managers  (6 checks, 12162ms)
+
+25/25 scenarios green, 269 checks, 0 skipped
+CHUNK 6/12 EXIT=0

@@ -1,0 +1,38 @@
+RAM-GATE FreePhysicalMemory=3723936KB min=524288KB waited=0s at 2026-12-08T19:30:53.521Z
+judgebox run, commit 67eb12538b40174439975921bdec46025fcbc35c tree 59d2cb257893f1c7d23662c6570fbd32cea020e4 (card f11011ce, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: cargo fmt --all -- --check
+MEM MemAvailable: 11466764 kB
+Diff in <home>/loom-judge/f11011ce-fmt-59195/crates/loom/src/spawn/skill_scan/tests.rs:169:
+ fn the_mtime_in_milliseconds_is_nodes_msfromtimespec_not_a_seconds_float_times_a_thousand() {
+     let age = Duration::new(1_754_633_562, 442_334_086);
+     assert_eq!(node_mtime_ms(age), 1_754_633_562_442.334);
+-    assert_ne!(age.as_secs_f64() * 1000.0, 1_754_633_562_442.334, "the other formula lands on a different float, so the test can tell them apart");
++    assert_ne!(
++        age.as_secs_f64() * 1000.0,
++        1_754_633_562_442.334,
++        "the other formula lands on a different float, so the test can tell them apart"
++    );
+     assert_eq!(node_mtime_ms(Duration::new(1_700_000_000, 123_456_789)), 1_700_000_000_123.456_8);
+ }
+ 
+Diff in <home>/loom-judge/f11011ce-fmt-59195/crates/loom/src/start/tests.rs:2:
+ 
+ #![allow(clippy::disallowed_methods, reason = "a test inspects its own temp directory synchronously")]
+ 
+-use std::future::Future;
+ use std::ffi::OsString;
++use std::future::Future;
+ use std::sync::{Arc, Mutex};
+ use std::time::Duration;
+ 
+Diff in <home>/loom-judge/f11011ce-fmt-59195/crates/loom-session/src/registry.rs:452:
+             snapshot: Arc::clone(&snapshot_tx),
+             recorder: Arc::clone(&self.inner.recorder),
+         });
+-        let token =self.inner.tokens.fetch_add(1, Ordering::SeqCst) + 1;
++        let token = self.inner.tokens.fetch_add(1, Ordering::SeqCst) + 1;
+         let handle = SessionHandle {
+             id: Arc::clone(&id),
+             queue,
+EXIT-fmt=1
+EXIT=1

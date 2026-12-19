@@ -1,0 +1,15 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  pty-peer-letter-of-a-recycled-managers-successor-says-none-for-its-session-and-the-predecessors-delivery-time-for-its-project  a manager that has had a peer's letter delivered live and then recycles has a successor whose first letter to that peer carries last-inbound none for its own session and, for its project, an ISO time inside the window the predecessor's delivery took place in  (6 checks, 14595ms)
+        x the successor's letter names the successor, says none for its own session and carries an ISO time for its project -- expected ["[loom:from-manager · p-8696-mx2zv89v-2 · projectId:b6f9a961-4d3f-4ff2-a368-1fb3c40f5a6f · sessionId:11d0c3e5-8579-4a34-8146-c26c9eabd57e","none",true] got ["[loom:from-manager · p-8696-mx2zv89v-2 · projectId:b6f9a961-4d3f-4ff2-a368-1fb3c40f5a6f · sessionId:11d0c3e5-8579-4a34-8146-c26c9eabd57e","none",false]
+        x the project's time lies inside the window the predecessor's letter was delivered in -- none not in 1796026611746..1796026611760
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 6 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:8696) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] pty-peer-letter-of-a-recycled-managers-successor-says-none-for-its-session-and-the-predecessors-delivery-time-for-its-project: kept /tmp/judge-failures/pty-peer-letter-of-a-recycled-managers-successor-says-none-for-its-session-and-t-1796026612332.log
+
+EXIT=1

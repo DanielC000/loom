@@ -1,0 +1,17 @@
+judge: target=unset elements=2 daemon=C:\hostedtoolcache\windows\node\22.24.0\x64\node.exe D:\a\loom\loom\packages\daemon\.judge-mutant-m00-control-identity\index.js
+reference TS contract: primary main 011789bcace073c480903e597e6c820d759b50d5 (fix(orchestration): keep the parked notice for a resent wedged message), fork point 934382b4
+PASS  mcp-parked-large-kickoff-is-escalated-at-the-next-boot-and-never-twice  a large kickoff parked inside its window when the daemon stops draws, at the next boot, one kickoff_confirm_escalated event with source boot and one broken-spawn notice to its manager, and a further boot sends nothing more  (12 checks, 98111ms)
+PASS  stale-requests-of-a-busy-asker-escalate-as-one-event-each-in-one-pass-once-only-and-a-cancelled-one-never  three Requests planted as pending past the threshold while their asker is mid-turn each draw exactly one request_escalated event, all from one pass, a later marker Request escalates without re-firing them, and a planted cancelled Request of the same age draws none  (9 checks, 21665ms)
+PASS  mcp-worker-idle-at-turn-zero-draws-no-broken-spawn-notice-inside-the-holdoff-and-one-past-it  a tasked worker with an established engine session and no completed turn that goes idle several times inside the first minute draws no never-started notice for those edges, and exactly one, reporting at least the 60 s holdoff, once an edge lands past it  (5 checks, 69989ms)
+PASS  mcp-parked-large-kickoff-is-escalated-once-at-a-restart-intent-boot-and-nudged-only-at-the-next  a large kickoff parked inside its window when a restart intent is left draws, at the boot over it, one boot-sourced kickoff_confirm_escalated event and one broken-spawn notice and no continuation nudge while its healthy sibling gets one; a second intent boot escalates nothing more and then nudges it  (13 checks, 103229ms)
+PASS  lead-parked-by-idle-report-is-woken  a manager's escalation reaches a Lead that called idle_report('waiting') as delivered-live with one escalation notice naming its task, and the same escalation filed while the Lead is mid-turn is queued and still reaches it once  (14 checks, 44972ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+5/5 scenarios green, 53 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries, 338 s wall
+
+--- stderr ---
+(node:6784) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=0

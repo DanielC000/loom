@@ -1,0 +1,14 @@
+RAM-GATE FreePhysicalMemory=1932964KB min=524288KB waited=0s at 2026-12-08T19:51:30.618Z
+judgebox run, commit a7f91def83326a8a3b129cc19c06a58664379e81 tree 0552d654d9bbdbe842add521a22c53a78ad936d7 (card f11011ce, leg mutants-fix, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3400 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/f11011ce/mutants-fix.json m6557
+MEM MemAvailable: 11715108 kB
+== control (unmutated): loom lib an_exit_before_own  ran=1 failed=0
+== m6557 an-exit-does-not-remove-an-offer-no-run-has-bound  file=crates/loom/src/spawn/runs.rs  filter=an_exit_before_own
+-  if book.offers.get(session_id).is_some_and(|offer| offer.run.is_none() || offer.run == Some(run)) {
++  if book.offers.get(session_id).is_some_and(|offer| offer.run == Some(run)) {
+m6557 KILLED ran=1 failed=1
+test spawn::runs::tests::an_exit_before_own_removes_the_offered_files_and_token_and_the_own_after_it_only_drops_state ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 248 filtered out; finished in 0.00s
+thread 'spawn::runs::tests::an_exit_before_own_removes_the_offered_files_and_token_and_the_own_after_it_only_drops_state' (558145) panicked at crates/loom/src/spawn/runs/tests.rs:147:5:
+EXIT-mutants-fix=0
+EXIT=0

@@ -1,0 +1,13 @@
+diff --git a/crates/loom-engine/src/deny_rules.rs b/crates/loom-engine/src/deny_rules.rs
+index 99c1b15d2..d3b97a477 100644
+--- a/crates/loom-engine/src/deny_rules.rs
++++ b/crates/loom-engine/src/deny_rules.rs
+@@ -115,7 +115,7 @@ pub fn settings_dir_read_deny_rules(
+ fn comparison_key(path: &str, platform: EnvPlatform) -> String {
+     match platform {
+         EnvPlatform::Windows => path.replace('\\', "/").to_lowercase(),
+-        EnvPlatform::Posix => path.to_owned(),
++        EnvPlatform::Posix => path.replace('\\', "/"),
+     }
+ }
+ 

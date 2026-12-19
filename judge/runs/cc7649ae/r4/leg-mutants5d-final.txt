@@ -1,0 +1,33 @@
+RAM-GATE FreePhysicalMemory=2588288KB min=524288KB waited=0s at 2026-12-05T23:24:06.996Z
+# MemAvailable=10794672kB min=6815744kB
+# source sha (git get-tar-commit-id of the uploaded archive): 33ab6f245736c83aac1204672ff46e26ac34d61b
+# leg: mutants5d  args: 
+# rustc 1.99.0 (b940084d7 2026-09-28)
+TREE BEFORE
+tree-hash-1 (sha1 of git ls-files -s): a0ca9b6d1ecea82ed8ceb69148dcc18db9456805
+tree-hash-2 (sha256 of sorted per-file sha256 of crates/**/*.rs): 4821e9b39b5d436058dc5ca870e55099168d2541563633db0d684bfe88c1348a
+== control (unmutated): loom-gateway project_write_routes  ran=38 failed=0
+== m124 foreign-context-skips-the-archived-projects  file=crates/loom-gateway/src/project_write_routes.rs  filter=project_write_routes
+-  state.store.projects_list_live_then_archived().await?
++  state.store.projects_list_all().await?
+m124 KILLED ran=38 failed=3
+test project_write_routes::tests::an_archived_projects_repo_and_vault_are_still_foreign_at_create ... FAILED
+test project_write_routes::tests::an_archived_projects_repo_and_vault_are_still_foreign_at_patch ... FAILED
+test project_write_routes::tests::patching_an_archived_project_keeps_its_own_stored_vault_exemption ... FAILED
+thread 'project_write_routes::tests::an_archived_projects_repo_and_vault_are_still_foreign_at_create' (3018662) panicked at crates/loom-gateway/src/project_write_routes/tests.rs:135:46:
+thread 'project_write_routes::tests::an_archived_projects_repo_and_vault_are_still_foreign_at_patch' (3018667) panicked at crates/loom-gateway/src/project_write_routes/tests.rs:135:46:
+thread 'project_write_routes::tests::patching_an_archived_project_keeps_its_own_stored_vault_exemption' (3018693) panicked at crates/loom-gateway/src/project_write_routes/tests.rs:799:5:
+  left: (400, Null)
+== m125 the-archived-projects-are-listed-before-the-live-ones  file=crates/loom-store/src/projects.rs  filter=project_write_routes
+-  list_all(conn)?.into_iter().chain(list_archived(conn)?).collect()
++  list_archived(conn)?.into_iter().chain(list_all(conn)?).collect()
+m125 KILLED ran=38 failed=1
+test project_write_routes::tests::a_vault_inside_a_live_and_an_archived_repo_names_the_live_one ... FAILED
+test result: FAILED. 37 passed; 1 failed; 0 ignored; 0 measured; 369 filtered out; finished in 0.24s
+thread 'project_write_routes::tests::a_vault_inside_a_live_and_an_archived_repo_names_the_live_one' (3019545) panicked at crates/loom-gateway/src/project_write_routes/tests.rs:783:5:
+  left: "vaultPath is inside another project's repo at /code/lo/sub — the vault auto-committer would commit into that project's repo (if it is a shared notes vault, add its git root under Settings → Platform → Shared vault roots)"
+ right: "vaultPath is inside another project's repo at /code/lo — the vault auto-committer would commit into that project's repo (if it is a shared notes vault, add its git root under Settings → Platform → Shared vault roots)"
+TREE AFTER
+tree-hash-1 (sha1 of git ls-files -s): a0ca9b6d1ecea82ed8ceb69148dcc18db9456805
+tree-hash-2 (sha256 of sorted per-file sha256 of crates/**/*.rs): 4821e9b39b5d436058dc5ca870e55099168d2541563633db0d684bfe88c1348a
+EXIT=0

@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7722-the-linked-fixes-line-reaches-a-managers-idle-nudge-through-both-gates",
+  "firstPass": "killed",
+  "scenario": "pty-manager-idle-nudge-carries-no-linked-fixes-line-for-a-landed-fix-escalation-relocated-onto-its-board",
+  "check": "no manager nudge carries a linked-fixes line -- expected 0 got 1",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "no manager nudge carries a linked-fixes line -- expected 0 got 1",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "no manager nudge carries a linked-fixes line -- expected 0 got 1",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "611db6b2e319ddede4c008110531edd6cc103531",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-17T02:29:27.028Z"
+ }
+]

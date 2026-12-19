@@ -1,0 +1,22 @@
+{
+  "mode": "cargo",
+  "oses": [
+    "windows"
+  ],
+  "packages": [
+    "loom-store"
+  ],
+  "testFilter": [
+    "backup::tests::a_refused",
+    "backup::tests::an_abandoned_backup_job",
+    "home_job::tests::"
+  ],
+  "expectTests": [
+    "home_job::tests::a_cancelled_task_is_its_own_error_and_never_a_refusal"
+  ],
+  "expectOses": [
+    "windows"
+  ],
+  "tag": "a2a7ad2a-r2-m8428",
+  "retention_days": 7
+}

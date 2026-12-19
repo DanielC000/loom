@@ -1,0 +1,82 @@
+[
+ {
+  "id": "m3302-the-stray-branch-nudge-is-enqueued-twice-on-the-first-landing",
+  "firstPass": "killed",
+  "scenario": "db-mainline-first-landing-on-a-stray-branch-seeds-the-watermark-and-files-one-low-event-and-one-nudge-once",
+  "check": "one nudge reached the manager and it names both branches and the remedy -- expected [1,true,true,true] got [2,true,true,true]",
+  "error": null,
+  "confirmation": {
+   "status": "unmutated-red",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "one nudge reached the manager and it names both branches and the remedy -- expected [1,true,true,true] got [2,true,true,true]",
+     "error": "Error: Command failed: git -c user.email=judge@loom.test -c user.name=judge -c commit.gpgsign=false add second.txt |     at genericNodeError (node:internal/errors:983:15) |     at wrappedFn (node:inte"
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "other",
+     "check": null,
+     "error": "exit 3221225794"
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "other",
+     "check": null,
+     "error": "exit 3221225794"
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "other",
+     "check": null,
+     "error": "exit 3221225794"
+    }
+   ]
+  },
+  "judgeSha": "47cddcbe11e5ffee5ffc6200f4159fc4213a4082",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T02:18:09.162Z"
+ },
+ {
+  "id": "m3303-a-deduped-second-first-sight-landing-nudges-again",
+  "firstPass": "survived",
+  "scenario": null,
+  "check": null,
+  "error": null,
+  "confirmation": null,
+  "judgeSha": "47cddcbe11e5ffee5ffc6200f4159fc4213a4082",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T02:18:09.162Z"
+ },
+ {
+  "id": "m3304-a-delivered-marker-is-read-as-unread-at-a-rebind",
+  "firstPass": "survived",
+  "scenario": null,
+  "check": null,
+  "error": null,
+  "confirmation": null,
+  "judgeSha": "47cddcbe11e5ffee5ffc6200f4159fc4213a4082",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T02:18:09.162Z"
+ },
+ {
+  "id": "m3305-only-the-primary-repo-key-resets-at-a-path-change",
+  "firstPass": "survived",
+  "scenario": null,
+  "check": null,
+  "error": null,
+  "confirmation": null,
+  "judgeSha": "47cddcbe11e5ffee5ffc6200f4159fc4213a4082",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T02:18:09.162Z"
+ }
+]

@@ -1,0 +1,53 @@
+chunk 9/12: 24 of 296 scenarios
+merge-gate-status-and-gate-next
+audit-list-sessions-and-transcripts
+connections-api-key-limits-and-no-tool-surface
+event-triggers-watermark-seed-allowlist-and-atomic-edits
+requests-amend-lead-surface-and-foreign-refusal
+requests-typed-ask-and-pull-contract
+companion-read-levers-are-scoped-to-granted-projects
+connections-oauth-create-and-consent-url
+contract-rest-global-reads
+contract-tools-list-auditor
+e2e-companion-heartbeat-default-and-token-collision
+e2e-profile-harness-persistence
+requests-question-resolve-uses-the-owners-words
+mcp-project-scoping
+merge-quarantine-auto-clears-when-the-held-process-dies
+orch-schedule-tools
+gate-concurrency-is-bounded-by-the-cap
+orchestration-pause-resume-kill
+platform-session-levers
+rest-board-defaults
+rest-vault-write-read
+session-mcp-call-audit
+setup-project-create-init-and-reads
+tasks-authenticated-request
+
+PASS  merge-gate-status-and-gate-next  the merge-gate status reports cadence and counters, gate-next marks the next landing as gated, and unknown projects or repos are 404  (9 checks, 1291ms)
+PASS  audit-list-sessions-and-transcripts  list_sessions lists sessions across projects as bounded summaries with scope, state and project filters, and transcript_read pages a live or archived transcript and refuses a short prefix and a path escape  (21 checks, 13881ms)
+PASS  connections-api-key-limits-and-no-tool-surface  an API-key create refuses missing and over-long fields without writing a row, and no MCP surface exposes a connection tool  (13 checks, 9238ms)
+PASS  event-triggers-watermark-seed-allowlist-and-atomic-edits  an event trigger's watermark is seeded to the bus max on create and re-enable and not on a no-op enable, rate_limit_bailed is allowed while its siblings are not, rejected edits change nothing, and target normalisation follows the mode  (21 checks, 24807ms)
+PASS  requests-amend-lead-surface-and-foreign-refusal  the Platform Lead amends its own ask and a project manager cannot amend the Lead's  (5 checks, 10156ms)
+PASS  requests-typed-ask-and-pull-contract  an ask defaults to a decision, an input ask drops options, a permission ask stores its payload and needs an action, a pull reports lapsed expiries and fulfilment states, and a credential pull is an ack naming its env var  (29 checks, 5138ms)
+PASS  companion-read-levers-are-scoped-to-granted-projects  sessions_status, decisions_list, decision_get, board_list, board_get and vault_lookup read only the granted projects, track what the owner was already told, and refuse an ungranted project, a notice and secret-shaped notes  (33 checks, 14388ms)
+PASS  connections-oauth-create-and-consent-url  an OAuth connection is validated and created, and its consent step answers a PKCE authorisation URL carrying a fresh state each time; the SonarQube validator checks its inputs  (14 checks, 22ms)
+PASS  contract-rest-global-reads  the workspace-wide REST reads (projects, profiles, skills, setup, platform, gates, events, schedules, version) answer with their full pinned shapes on a fresh daemon  (19 checks, 1299ms)
+PASS  contract-tools-list-auditor  an auditor's loom-tasks and loom-audit tools/list are pinned in full  (7 checks, 4621ms)
+PASS  e2e-companion-heartbeat-default-and-token-collision  an unset heartbeat prompt reads back as raw null beside the resolved default and an explicit one is stored and clearable; a token held by an enabled companion cannot arm a second one  (17 checks, 542ms)
+PASS  e2e-profile-harness-persistence  a profile's harness persists, a partial PUT omitting it keeps it with its siblings, codex is refused alongside restrictedTools, and a clear-then-switch lands atomically  (16 checks, 20ms)
+PASS  requests-question-resolve-uses-the-owners-words  question_resolve records the owner's own latest message as the answer, refuses without one, and never for an option that was not offered; clear-ssh-approval refuses a non-ssh request  (8 checks, 9345ms)
+PASS  mcp-project-scoping  a session's MCP tools only ever see its own project's board  (4 checks, 8883ms)
+PASS  merge-quarantine-auto-clears-when-the-held-process-dies  in the process that raised it, a latch lifts itself once the unconfirmed git process is gone, with no human clear, and the merge then goes through  (5 checks, 61462ms)
+PASS  orch-schedule-tools  schedule_create validates its cron, and get/update/list round-trip the same schedule  (11 checks, 4979ms)
+PASS  gate-concurrency-is-bounded-by-the-cap  worker self-check gates from different workers never run more at once than gate_queue's cap  (1 checks, 67402ms)
+PASS  orchestration-pause-resume-kill  pause blocks worker spawns fleet-wide, resume reopens them, kill stops every live worker  (7 checks, 6058ms)
+PASS  platform-session-levers  the Lead spawns plain and manager sessions, reads their transcript, messages, stops and reaps them, and refuses the roles it may never mint  (27 checks, 6347ms)
+PASS  rest-board-defaults  a fresh project's board has the default columns and roles  (2 checks, 28ms)
+PASS  rest-vault-write-read  vault file write/read/list round trip within the project vault  (4 checks, 135ms)
+PASS  session-mcp-call-audit  every MCP tool call a session makes is recorded and readable over REST with its router, tool and outcome  (3 checks, 4549ms)
+PASS  setup-project-create-init-and-reads  project_create and project_init bind a project through the agent validator and refuse bad paths and human-only config; project_get and list_all_projects read it back  (18 checks, 4887ms)
+PASS  tasks-authenticated-request  authenticated_request calls a granted connection with the secret injected server-side, refuses caller auth headers, bad paths, ungranted connections and redirects, and never echoes the secret  (12 checks, 8902ms)
+
+24/24 scenarios green, 306 checks, 0 skipped
+CHUNK 9/12 EXIT=0

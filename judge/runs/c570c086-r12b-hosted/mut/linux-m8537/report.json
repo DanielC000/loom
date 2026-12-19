@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m8537-stale-request-one-per-pass",
+  "firstPass": "killed",
+  "scenario": "stale-requests-of-a-busy-asker-escalate-as-one-event-each-in-one-pass-once-only-and-a-cancelled-one-never",
+  "check": "(1) all three came from one pass of the watcher (one timestamp) -- expected 1 got 3",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) all three came from one pass of the watcher (one timestamp) -- expected 1 got 3",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) all three came from one pass of the watcher (one timestamp) -- expected 1 got 3",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "6ea29aa19c28b43061e50de2e4acadfd0d2f88ab",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-19T12:09:04.085Z"
+ }
+]

@@ -1,0 +1,33 @@
+chunk 38/40: 13 of 523 scenarios
+db-legacy-credential-requests-backfill-deliveries
+db-fresh-home-seeds-the-companion-profile-and-agent-once
+manager-checkout-refuses-a-trusted-branch-whose-tip-moved-by-any-route-and-names-the-mismatch-odd
+mcp-deferral-behind-a-blocker-card-clears-only-when-it-lands
+orch-concurrent-spawns-get-distinct-worktrees-and-kill-latches-the-pause
+cli-resolves-its-port-from-the-home-env-file-when-the-environment-names-none
+rest-remote-ws-upgrade-takes-its-token-by-subprotocol-or-query-and-never-echoes-it
+contract-rest-project-reads
+e2e-gateway-per-token-rate-limit
+merge-quarantine-latch-survives-a-restart
+session-manager-and-worker-role-guards
+session-diff-of-worker-branch
+mcp-credentials-do-not-cross-sessions
+
+(node:14940) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  db-legacy-credential-requests-backfill-deliveries  answered and consumed credential Requests with no delivery rows are backfilled into deliveries once at boot (pending, provisioned and cancelled ones are not), keep their sealed bytes and answer time, a further boot adds none, and a table without undeliverable_notified_at or the provisioning columns opens in place  (15 checks, 12968ms)
+PASS  db-fresh-home-seeds-the-companion-profile-and-agent-once  a fresh home carries one Companion profile (assistant role, restricted tools, a description and an icon) and one Companion agent in the Platform home bound to it with a light persona prompt and listed after the operator, with no session or companion config created; a further boot seeds neither again and keeps a customised profile and agent prompt  (11 checks, 3085ms)
+PASS  manager-checkout-refuses-a-trusted-branch-whose-tip-moved-by-any-route-and-names-the-mismatch-odd  (the odd-numbered routes of ten) after a trusted branch's tip is moved outside Loom by delete and recreate, branch -f onto a descendant or an unrelated commit, a forged porcelain-looking update-ref message, a commit made through a parked worktree or a commit carrying a forged Loom trailer, project_checkout_branch refuses the switch and files a HIGH alert whose evidence names untrusted-tip-mismatch, also when canonical was already checked out on the moved branch, while an untouched trusted branch switches  (16 checks, 163960ms)
+PASS  mcp-deferral-behind-a-blocker-card-clears-only-when-it-lands  a card deferred behind one blocker card stays deferred until the blocker's branch lands on main, then clears once (persisted, nulling the blocker id, with no further write on later reads, from a list read as well as a get), a held flag survives the clear, a dangling blocker leaves it deferred, a plain deferral never clears, and a re-deferral after the clear sticks  (21 checks, 7710ms)
+PASS  orch-concurrent-spawns-get-distinct-worktrees-and-kill-latches-the-pause  two worker_spawn calls fired together get distinct sessions, worktrees and branches, and the kill switch latches the global pause until resume  (7 checks, 8473ms)
+PASS  cli-resolves-its-port-from-the-home-env-file-when-the-environment-names-none  with LOOM_PORT absent from the environment, loom open --print-url builds its URL from the LOOM_PORT line of the data directory's .env file, and a LOOM_PORT in the environment wins over that file  (2 checks, 171ms)
+PASS  rest-remote-ws-upgrade-takes-its-token-by-subprotocol-or-query-and-never-echoes-it  a remote WebSocket upgrade authenticates by the two-entry subprotocol offer in either order or by a ?token= query, a bearer entry without the generic marker or a wrong token or none is refused 401 with the token-required body, an accepted upgrade negotiates only the generic marker and never the token, and the 401 body is the same for a wrong token as for none and echoes nothing  (19 checks, 3303ms)
+PASS  contract-rest-project-reads  one project's REST reads (board, tasks, a task, agents, memory, config history, merge gate, git log, an agent's sessions, a session transcript) answer with their full pinned shapes  (10 checks, 5141ms)
+PASS  e2e-gateway-per-token-rate-limit  a remote token past its per-minute cap gets 429 with a Retry-After in 1..60s while other tokens and the loopback surface are untouched  (7 checks, 63376ms)
+PASS  merge-quarantine-latch-survives-a-restart  a latch outlives a daemon restart with the same fields and is cleared only by a human  (7 checks, 75472ms)
+PASS  session-manager-and-worker-role-guards  a second live manager on one agent is a 409, and a worker cannot be ended by the human composer route  (5 checks, 12180ms)
+PASS  session-diff-of-worker-branch  a worker's diff shows its committed change as a patch, a session with no branch is 404, and an unknown session is 404  (7 checks, 6856ms)
+PASS  mcp-credentials-do-not-cross-sessions  a session credential opens only its own mount: not another project's manager, not its own manager's, not a worker's  (10 checks, 13009ms)
+
+13/13 scenarios green, 137 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+CHUNK 38/40 EXIT=0

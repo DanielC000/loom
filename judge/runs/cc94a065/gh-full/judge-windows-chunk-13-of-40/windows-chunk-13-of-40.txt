@@ -1,0 +1,76 @@
+RAM-GATE FreePhysicalMemory=13582340KB min=2621440KB waited=3s at 2026-12-10T06:55:46.938Z
+chunk 13/40: 32 of 1272 scenarios
+platform-housekeeping-routes
+db-legacy-card-policy-waivers-created-at-boot
+db-a-solo-merge-confirm-whose-manager-recycled-mid-gate-is-finished-under-the-successor
+db-task-claim-a-boot-fleet-resume-skips-a-worker-whose-task-another-resumed-worker-holds-without-filing-it-as-a-failure
+db-recycled-session-keeps-the-connections-it-was-spawned-with-and-a-fresh-spawn-reads-the-live-grant
+db-a-peer-message-held-for-a-recycled-manager-reaches-the-successor-labelled-as-inherited
+merge-batch-retains-a-worktree-edited-during-the-gate-and-removes-a-clean-one
+skill-boot-seeds-from-the-bundled-assets-by-default-and-from-LOOM_ASSET_SKILLS-when-set-with-the-base-snapshots-of-every-file
+merge-quarantine-clear-by-path-records-a-cleared-token-durably-unless-a-temp-file-of-the-same-repository-in-a-strict-name-holds-another-token-pending-tier
+merge-solo-landing-runs-the-commit-msg-hook-once-and-stamps-base-and-path-set-trailers
+skills-a-submodule-shaped-repository-gets-its-exclude-file-in-its-own-git-directory
+merge-confirm-refuses-a-pass-gated-on-a-worktree-detached-before-the-gate
+merge-quarantine-boot-reads-a-torn-temp-latch-of-a-repository-once-and-keeps-an-undeletable-residue-listed-for-the-entry
+idle-notice-fires-at-the-end-of-a-workers-very-first-turn
+mcp-tasks-relations-parents-blocks-related-and-discovered-from
+mcp-worker-merge-reviews-a-large-branch-as-a-bounded-diffstat-without-a-patch-and-returns-the-full-patch-only-on-request
+mcp-merge-review-pathglob-crosses-directories-for-a-bare-star-and-hints-on-a-miss
+mcp-companion-my-context-reports-its-bindings-voice-mode-and-last-delivery
+worker-park-is-refused-while-manager-direction-is-queued-for-the-worker-and-nothing-changes
+pty-message-delivered-on-its-own-first-write-carries-no-late-delivery-stamp-and-one-held-behind-two-turns-carries-the-time-it-was-sent
+pty-worktree-vanished-notices-reach-the-worker-and-its-manager-once-per-damaged-worktree
+pty-worker-spawn-that-outlasts-the-synchronous-wait-and-succeeds-draws-no-spawn-failed-notice
+cli-stop-presents-the-loopback-secret-and-falls-back-to-a-signal-when-refused
+rest-usage-history-task-partition-puts-each-session-in-exactly-one-of-task-overhead-and-unattributed
+rest-board-done-window-trims-only-the-terminal-lane-and-fails-open
+rest-project-patch-edits-the-vault-path-and-refuses-a-vault-only-unbind-a-blank-name-and-a-non-string
+companion-lifecycle-flags-and-logs
+e2e-board-bulk-hold-priority
+mcp-initialize-and-tools
+gate-concurrency-is-bounded-by-the-cap
+rest-profile-crud
+setup-skill-tools
+
+(node:8608) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  platform-housekeeping-routes  clearing the usage hold, the provisioning retries and the worktree reclaimers answer their documented shapes on an empty host  (10 checks, 2048ms)
+PASS  db-legacy-card-policy-waivers-created-at-boot  method: drop-table. A DB with none of the four card-policy tables gets them at boot with the project-scoped shapes, a waiver can be set, re-set with a new reason, revoked and set again, a retitle records the old title's match, and a further boot keeps the waiver and the match  (10 checks, 6217ms)
+PASS  db-a-solo-merge-confirm-whose-manager-recycled-mid-gate-is-finished-under-the-successor  a solo worker_merge_confirm whose manager recycles while the gate runs still lands the branch, and the one merge_done event is attributed to the successor that now owns the worker, not to the retired manager  (5 checks, 42125ms)
+PASS  db-task-claim-a-boot-fleet-resume-skips-a-worker-whose-task-another-resumed-worker-holds-without-filing-it-as-a-failure  a restart intent that names a worker and the exited, unretired worker whose task it was given to resumes the holder and skips the exited one without filing it as a failed resume, while a worker whose resume truly fails in the same boot is the one failure the fleet_resume_failed event names  (7 checks, 54798ms)
+PASS  db-recycled-session-keeps-the-connections-it-was-spawned-with-and-a-fresh-spawn-reads-the-live-grant  a manager or worker spawned while its agent holds no connection keeps none after the owner grants one and the session is recycled, a manager started fresh afterwards carries the grant, and a manager's own worker spawn on an agent that now holds a connection is refused as needing the human  (11 checks, 35703ms)
+PASS  db-a-peer-message-held-for-a-recycled-manager-reaches-the-successor-labelled-as-inherited  a peer message held for a busy manager that recycles before reading it is stored again for the successor with the sender unchanged, led by an inherited-by-recycle label naming the predecessor with the original peer frame intact behind it, while a plain manager direction held for a recycled worker is carried without any label  (14 checks, 55326ms)
+        > callSettled b1-fsgit-r1-refusals.mjs:147<-runner.mjs:281 merge_batch: answered 9568ms
+PASS  merge-batch-retains-a-worktree-edited-during-the-gate-and-removes-a-clean-one  a merge_batch whose gate edits two candidates' worktrees without committing lands all three branches, keeps the two edited worktrees and their branches with the edited files listed on the landed rows, keeps the uncommitted files off main, and removes the clean third candidate's worktree and branch  (12 checks, 75109ms)
+PASS  skill-boot-seeds-from-the-bundled-assets-by-default-and-from-LOOM_ASSET_SKILLS-when-set-with-the-base-snapshots-of-every-file  with the override unset a boot seeds the worker skill from the repository's assets byte for byte; with it set a boot seeds only the judge's own skill, its reference file and both base snapshots, and a file added later backfills  (7 checks, 8842ms)
+PASS  merge-quarantine-clear-by-path-records-a-cleared-token-durably-unless-a-temp-file-of-the-same-repository-in-a-strict-name-holds-another-token-pending-tier  a clear by path of a repository that does not exist records the cleared token when the temp file of that repository left beside it, at another hash, holds ANOTHER token and has no latch-writer name, and withholds it when the name is a writer's or a safety name  (16 checks, 6275ms)
+PASS  merge-solo-landing-runs-the-commit-msg-hook-once-and-stamps-base-and-path-set-trailers  a commit-msg hook fires exactly once for a solo landing, its trailer survives onto the one landed commit beside Loom-Worker-Base and Loom-Worker-PathSet, and the stamped path-set digest equals an independent digest of the landed change, for a plain landing and for one onto a path main renamed  (6 checks, 56290ms)
+PASS  skills-a-submodule-shaped-repository-gets-its-exclude-file-in-its-own-git-directory  a project whose repository's .git is a gitdir pointer file to an external directory with no commondir file still gets its skills delivered, an exclude file created in that external directory that names them, and git status lists no untracked skill file  (6 checks, 3737ms)
+PASS  merge-confirm-refuses-a-pass-gated-on-a-worktree-detached-before-the-gate  a worker whose worktree was detached and committed to before the confirm gets its passing gate refused as gateTipMoved with headOffBranch, naming the worktree's own head apart from the branch tip, with nothing landed, the detached commit kept and the worktree retained, and once the worktree is back on its branch a re-call gates again and lands  (6 checks, 36251ms)
+PASS  merge-quarantine-boot-reads-a-torn-temp-latch-of-a-repository-once-and-keeps-an-undeletable-residue-listed-for-the-entry  a torn temp latch file of a repository that is still a repository is deleted at the first boot and leaves one token in the latch it is folded into however often the daemon boots again, and a residue that cannot be deleted (a folder named like the temp file or like the safety temp file) is listed among the entry's orphan latch files and stays on disk, for a repository that is still one and for one that walked up  (14 checks, 11097ms)
+PASS  idle-notice-fires-at-the-end-of-a-workers-very-first-turn  a worker whose kickoff turn is its first and ends with no report draws the did-NOT-report notice at that very edge, and no spawn-broken notice, delivered to a manager that was busy when the worker was spawned  (7 checks, 46599ms)
+PASS  mcp-tasks-relations-parents-blocks-related-and-discovered-from  tasks_update refuses a parent that is too deep, cyclic, self, in another project or that carries too tall a subtree, and rejects a whole patch with an unresolvable relation; blocks refuse 2- and 3-node cycles and self-blocks, resolve when the blocker is done and re-open when it moves back; related is symmetric and discoveredFrom lists its discoveries  (29 checks, 8776ms)
+PASS  mcp-worker-merge-reviews-a-large-branch-as-a-bounded-diffstat-without-a-patch-and-returns-the-full-patch-only-on-request  worker_merge on a twelve-file branch of 400 added lines each answers one row per file with its added and removed counts, the totals and the diffstat-only note and no patch, at under a tenth of the size of the full patch, and with fullDiff the same stat rows plus a patch too large to inline, written to a file that holds the whole diff  (8 checks, 29753ms)
+PASS  mcp-merge-review-pathglob-crosses-directories-for-a-bare-star-and-hints-on-a-miss  worker_merge's review scoped by a bare leading-star pathGlob matches a nested file and its patch, a zero-match glob answers with a hint naming the pattern and every changed file, a slash-containing glob stays literal, a double-star glob matches, and a files miss carries no hint  (14 checks, 31494ms)
+PASS  mcp-companion-my-context-reports-its-bindings-voice-mode-and-last-delivery  a companion's my_context carries a companion block naming each bound channel with its effective voice-reply mode (off until the owner turns it on) and its last delivered reply with the stored send time, the last of two replies wins over the earlier one and over an owner line after them, and a manager's my_context has no companion block  (7 checks, 18105ms)
+PASS  worker-park-is-refused-while-manager-direction-is-queued-for-the-worker-and-nothing-changes  worker_park of an idle worker that holds a queued worker_message (its engine is rate-limited, so the drain holds) is refused queued-direction, whole, naming the drain, and leaves the worker live with its queue, wakes and events as they were  (3 checks, 27617ms)
+PASS  pty-message-delivered-on-its-own-first-write-carries-no-late-delivery-stamp-and-one-held-behind-two-turns-carries-the-time-it-was-sent  a manager's worker_message to an idle worker is delivered with no mint-time stamp, one held behind only the worker's sleeping turn is delivered as the only turn of its text with none, one held behind the sleeping turn and one more turn of another sender is delivered with exactly one stamp lying between the daemon's last event before the send and the event its own call filed, and a worker_redirect held for an interrupt carries a stamp between the same two bounds  (12 checks, 93938ms)
+PASS  pty-worktree-vanished-notices-reach-the-worker-and-its-manager-once-per-damaged-worktree  a worker whose worktree lost its git pointer file or whose pointer names a git directory that is gone is told to stop and report blocked, its manager is told to check it and recycle or re-dispatch, one worktree_vanished event with the reason and path is recorded, nothing repeats on later ticks, and a worker whose worktree is intact hears nothing  (14 checks, 23108ms)
+PASS  pty-worker-spawn-that-outlasts-the-synchronous-wait-and-succeeds-draws-no-spawn-failed-notice  a worker spawn held past 12 s answers pending with an op id, and when it then starts the manager gets no [loom:spawn-failed] notice  (5 checks, 21792ms)
+PASS  cli-stop-presents-the-loopback-secret-and-falls-back-to-a-signal-when-refused  loom stop sends the loopback secret as a bearer credential on POST /internal/shutdown, reports a graceful stop and removes its PID file when the daemon accepts it, and when the daemon refuses it with 401 says so and still ends the recorded process  (9 checks, 1141ms)
+PASS  rest-usage-history-task-partition-puts-each-session-in-exactly-one-of-task-overhead-and-unattributed  after a manager, two tasked workers, a review worker of one of those tasks and a plain session append usage to their transcripts and exit, GET /api/usage/sessions/history with taskBreakdown for the project ranks the tasks by cost with their title and column, sums the review worker into the task it reviewed, puts the manager's usage under orchestrationOverhead and the plain session's under unattributed, the three together equal the totals, and each session reports its role  (11 checks, 32005ms)
+PASS  rest-board-done-window-trims-only-the-terminal-lane-and-fails-open  GET /api/projects/:id/board with ?doneLimit=N ships the N most recently done cards of the terminal-role lane (whatever its key) newest first with the lane's true doneTotal and the limit echoed, leaves every other lane whole, a limit past the lane returns it all and 0 is a real empty window, a fraction floors, a malformed limit answers the exact bytes of the no-parameter board, which carries no window keys, and a parent's child counts ignore the window  (12 checks, 826ms)
+PASS  rest-project-patch-edits-the-vault-path-and-refuses-a-vault-only-unbind-a-blank-name-and-a-non-string  the project PATCH trims a name, unbinds a repo-bound project's vault with an empty vaultPath and leaves it when the field is omitted, and refuses a blank name, a non-string vaultPath and an unbind on a vault-only project, which stays unchanged  (10 checks, 290ms)
+PASS  companion-lifecycle-flags-and-logs  restricted tools, lead mode and auto-recycle are boolean switches set per companion, recycle needs an exhausted context, upgrade answers the session, and the conversation logs start empty  (22 checks, 12574ms)
+PASS  e2e-board-bulk-hold-priority  bulk hold/release and priority writes persist per card, stamp heldBy, and a refused write leaves the rest alone  (17 checks, 367ms)
+PASS  mcp-initialize-and-tools  loom-tasks answers initialize and lists exactly its documented tool set  (5 checks, 7956ms)
+PASS  gate-concurrency-is-bounded-by-the-cap  worker self-check gates from different workers never run more at once than gate_queue's cap  (1 checks, 75039ms)
+PASS  rest-profile-crud  profile create/get/delete round-trip  (4 checks, 34ms)
+PASS  setup-skill-tools  skill_list and skill_write manage user skills behind the confirm gate and refuse bundled skill names  (9 checks, 7339ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+32/32 scenarios green, 323 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+CHUNK 13/40 EXIT=0
+EXIT=0

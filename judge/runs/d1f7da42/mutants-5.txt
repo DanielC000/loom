@@ -1,0 +1,27 @@
+RAM-GATE FreePhysicalMemory=1073096KB min=524288KB waited=0s at 2026-12-09T11:05:56.569Z
+judgebox run, commit 7d946ce43e6ab073d7887de5924199940f824e6d tree 0e690d6129a7e0ba97d702d0e1d8e0d12bc3983c (card d1f7da42, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/d1f7da42/mutants.json m6668 m6669 m6670
+MEM MemAvailable: 11195596 kB
+== control (unmutated): loom fleet_signals a_session_change_and_an_inbox_change  ran=1 failed=0
+== m6668 a-session-change-marks-nothing  file=crates/loom/src/fleet_signals.rs  filter=a_session_change_and_an_inbox_change
+-  self.feed.mark_dirty(session_id);
++  let _ = session_id;
+m6668 KILLED ran=1 failed=1
+test a_session_change_and_an_inbox_change_reach_a_connected_socket_as_their_frames ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1 filtered out; finished in 30.20s
+== m6669 an-inbox-change-broadcasts-nothing  file=crates/loom/src/fleet_signals.rs  filter=a_session_change_and_an_inbox_change
+-  self.hub.broadcast(&json!({ "t": "questions" }));
++  let _ = &self.hub;
+m6669 KILLED ran=1 failed=1
+test a_session_change_and_an_inbox_change_reach_a_connected_socket_as_their_frames ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1 filtered out; finished in 30.16s
+== control (unmutated): loom fleet_signals a_batch_waiting_on_its_timer  ran=1 failed=0
+== m6670 the-teardown-skips-the-feed-shutdown  file=crates/loom/src/fleet_signals.rs  filter=a_batch_waiting_on_its_timer
+-  fleet.shutdown().await;
++  let _ = &fleet;
+m6670 KILLED ran=1 failed=1
+test a_batch_waiting_on_its_timer_does_not_keep_the_store_open_past_the_teardown ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1 filtered out; finished in 62.16s
+thread 'a_batch_waiting_on_its_timer_does_not_keep_the_store_open_past_the_teardown' (3129561) panicked at crates/loom/tests/fleet_signals.rs:61:5:
+EXIT-mutants=0
+EXIT=0

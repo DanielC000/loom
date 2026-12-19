@@ -1,0 +1,57 @@
+RAM-GATE FreePhysicalMemory=2907784KB min=524288KB waited=0s at 2026-12-07T06:35:01.565Z
+judgebox run, commit 769bdaaf3227600a664c76bfb464709fd9eda90c tree da24900e727bbe55a6cc0b097b58fd0ef640a4c9 (card b43be087, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/b43be087/mutants.json m6011 m6015 m6017 m6018 m6094
+MEM MemAvailable: 11357980 kB
+== control (unmutated): loom-engine lib quote::tests  ran=6 failed=0
+== m6011 quote-allows-a-dollar-sign  file=crates/loom-engine/src/quote.rs  filter=quote::tests
+-  '"' | '$' | '`' | '%' | '\u{2018}'
++  '"' | '`' | '%' | '\u{2018}'
+m6011 KILLED ran=6 failed=2
+test quote::tests::a_refusal_names_what_was_refused_and_never_the_value ... FAILED
+test quote::tests::a_value_that_would_expand_or_end_the_quote_is_refused ... FAILED
+test result: FAILED. 4 passed; 2 failed; 0 ignored; 0 measured; 218 filtered out; finished in 0.00s
+thread 'quote::tests::a_refusal_names_what_was_refused_and_never_the_value' (620830) panicked at crates/loom-engine/src/quote.rs:112:64:
+thread 'quote::tests::a_value_that_would_expand_or_end_the_quote_is_refused' (620831) panicked at crates/loom-engine/src/quote.rs:91:13:
+== control (unmutated): loom-engine lib trust_lock::tests  ran=20 failed=0
+== m6015 stuck-lock-memo-never-consulted  file=crates/loom-engine/src/trust_lock.rs  filter=trust_lock::tests
+-  .contains(&own) {
++  .contains(&own) && false {
+m6015 KILLED ran=20 failed=1
+test trust_lock::tests::a_stuck_lock_is_waited_out_once_and_then_degraded_at_once_until_it_changes_incarnation ... FAILED
+test result: FAILED. 19 passed; 1 failed; 0 ignored; 0 measured; 204 filtered out; finished in 0.00s
+thread 'trust_lock::tests::a_stuck_lock_is_waited_out_once_and_then_degraded_at_once_until_it_changes_incarnation' (621462) panicked at crates/loom-engine/src/trust_lock/tests.rs:263:5:
+== control (unmutated): loom-engine lib claude_config::tests  ran=28 failed=0
+== m6017 a-humans-warning-shown-decision-is-overwritten  file=crates/loom-engine/src/claude_config.rs  filter=claude_config::tests
+-  if is_external_import_decided(cfg.entry(canonical_key)?.as_ref()) {
++  if flag(cfg.entry(canonical_key)?.as_ref(), "hasClaudeMdExternalIncludesApproved") {
+m6017 KILLED ran=28 failed=1
+test claude_config::tests::a_humans_own_import_decision_is_never_overwritten ... FAILED
+test result: FAILED. 27 passed; 1 failed; 0 ignored; 0 measured; 196 filtered out; finished in 1.53s
+thread 'claude_config::tests::a_humans_own_import_decision_is_never_overwritten' (622214) panicked at crates/loom-engine/src/claude_config/tests.rs:262:9:
+  left: Object {"hasClaudeMdExternalIncludesWarningShown": Bool(true), "hasClaudeMdExternalIncludesApproved": Bool(false)}
+ right: Object {"hasClaudeMdExternalIncludesWarningShown": Bool(true)}
+== m6018 unparseable-engine-config-read-as-empty  file=crates/loom-engine/src/claude_config.rs  filter=claude_config::tests
+-  config.root()?;
++  if config.root().is_err() { return Ok(ConfigText { path, text: "{}".to_owned() }); }
+m6018 KILLED ran=28 failed=3
+test claude_config::tests::a_config_that_is_present_but_not_a_json_object_is_an_error_and_is_left_untouched ... FAILED
+test claude_config::tests::the_resilient_call_gives_up_after_one_retry_and_never_retries_what_a_pause_cannot_fix ... FAILED
+test claude_config::tests::the_resilient_call_retries_once_after_the_pause_when_the_config_was_caught_mid_write ... FAILED
+thread 'claude_config::tests::a_config_that_is_present_but_not_a_json_object_is_an_error_and_is_left_untouched' (622625) panicked at crates/loom-engine/src/claude_config/tests.rs:271:62:
+thread 'claude_config::tests::the_resilient_call_gives_up_after_one_retry_and_never_retries_what_a_pause_cannot_fix' (622660) panicked at crates/loom-engine/src/claude_config/tests.rs:319:89:
+thread 'claude_config::tests::the_resilient_call_retries_once_after_the_pause_when_the_config_was_caught_mid_write' (622661) panicked at crates/loom-engine/src/claude_config/tests.rs:309:5:
+  left: 0
+== control (unmutated): loom-engine lib settings::tests  ran=24 failed=0
+== m6094 a-violation-text-carries-the-hook-it-describes  file=crates/loom-engine/src/settings.rs  filter=settings::tests
+-  js_typeof(hook)
++  hook
+m6094 KILLED ran=24 failed=2
+test settings::tests::a_violation_text_never_carries_a_hooks_command_or_token ... FAILED
+test settings::tests::the_shape_check_names_every_way_the_nesting_can_be_wrong ... FAILED
+test result: FAILED. 22 passed; 2 failed; 0 ignored; 0 measured; 200 filtered out; finished in 0.01s
+thread 'settings::tests::a_violation_text_never_carries_a_hooks_command_or_token' (623334) panicked at crates/loom-engine/src/settings/tests.rs:337:5:
+thread 'settings::tests::the_shape_check_names_every_way_the_nesting_can_be_wrong' (623347) panicked at crates/loom-engine/src/settings/tests.rs:318:9:
+  left: ["Stop[0].hooks[0]: not { type: \"command\", command: <string> } (got {\"type\":\"command\"})"]
+ right: ["Stop[0].hooks[0]: not { type: \"command\", command: <string> } (got object)"]
+EXIT-mutants=0
+EXIT=0

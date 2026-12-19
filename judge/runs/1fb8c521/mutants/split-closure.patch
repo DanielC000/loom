@@ -1,0 +1,28 @@
+--- a/crates/loom-store/src/question_attachments.rs
++++ b/crates/loom-store/src/question_attachments.rs
+@@ -100,9 +100,23 @@ impl Store {
+     pub async fn question_attachment_mark_opened(
+         &self,
+         question_id: String,
+         attachment_id: String,
+         opened_at: String,
+     ) -> Result<Option<StoredAttachment>, StoreError> {
+-        self.call(move |conn| mark_opened(conn, &question_id, &attachment_id, &opened_at)).await
++        let (q, a) = (question_id.clone(), attachment_id.clone());
++        let loaded = self.call(move |conn| stored_array(conn, &q)).await?;
++        self.call(move |conn| {
++            let Some(mut items) = loaded else { return Ok(None) };
++            let Some(item) = items.iter_mut().find(|x| has_id(x, &a)) else { return Ok(None) };
++            if item.get("openedAt").is_some_and(truthy) {
++                return Ok(serde_json::from_value(item.clone()).ok());
++            }
++            let Some(fields) = item.as_object_mut() else { return Ok(None) };
++            fields.insert("openedAt".to_owned(), Value::String(opened_at));
++            let Ok(stamped) = serde_json::from_value::<StoredAttachment>(item.clone()) else { return Ok(None) };
++            conn.execute("UPDATE questions SET attachments_json = ? WHERE id = ?", params![serde_json::to_string(&items)?, question_id])?;
++            Ok(Some(stamped))
++        })
++        .await
+     }
+ }
+

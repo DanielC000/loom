@@ -1,0 +1,6 @@
+OK   m2057-clear-hold-cascade-skips-a-bailed-only-session  exit=1  killed (rule-3 confirmed) by rest-a-bailed-live-session-is-reachable-from-both-human-clear-routes: x (B) the global clear-hold answers 200 and counts the bailed live session as resumed -- expected [200,true] got [200,false]  270s
+OK   m2058-session-clear-keeps-the-bailed-marker  exit=1  killed (rule-3 confirmed) by rest-a-bailed-live-session-is-reachable-from-both-human-clear-routes: x (A) the per-session clear answers 200 with the bailed marker cleared on the response and the row -- expected [200,null,null] got [200,"2026-11-23T17  114s
+OK   m2366-session-clear-resumes-a-second-time-later  exit=1  killed (rule-3 confirmed) by rest-a-bailed-live-session-is-reachable-from-both-human-clear-routes: x (A) the held turn was re-submitted exactly once on the cleared session -- expected 1 got 2  114s
+OK   m2367-clear-hold-cascade-resumes-a-second-time-later  exit=1  killed (rule-3 confirmed) by rest-a-bailed-live-session-is-reachable-from-both-human-clear-routes: x (B) the cascade re-submitted the held turn once -- expected 1 got 2  114s
+
+4/4 mutants killed (rule-3 confirmed) [4 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)

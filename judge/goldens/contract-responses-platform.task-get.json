@@ -1,0 +1,62 @@
+{
+  "isError": false,
+  "data": {
+    "id": "<id:1>",
+    "projectId": "<id:2>",
+    "title": "feat(judge): platform card",
+    "body": "",
+    "columnKey": "backlog",
+    "position": "<epoch>",
+    "priority": "p2",
+    "held": false,
+    "deferred": false,
+    "deferredUntilTaskId": null,
+    "parentId": null,
+    "deferredStuck": false,
+    "deferredAt": null,
+    "deferredReason": null,
+    "deferredItems": [],
+    "deferredUntilEvent": null,
+    "heldBy": null,
+    "heldRequestId": null,
+    "repoKey": null,
+    "mergedSha": null,
+    "mergedRepoKey": null,
+    "mergedDate": null,
+    "createdAt": "<ts>",
+    "updatedAt": "<ts>",
+    "version": 1,
+    "merged": null,
+    "mergedVerificationAtMerge": null,
+    "mergeGate": null,
+    "parent": null,
+    "children": {
+      "done": 0,
+      "total": 0,
+      "items": []
+    },
+    "relations": {
+      "blockedBy": [],
+      "blocks": [],
+      "related": [],
+      "discoveredFrom": [],
+      "discoveries": []
+    },
+    "requests": {
+      "total": 0,
+      "pending": 0,
+      "answered": 0,
+      "cancelled": 0,
+      "notices": 0,
+      "items": []
+    },
+    "incomingDeferredItems": {
+      "total": 0,
+      "open": 0,
+      "acknowledged": 0,
+      "declined": 0,
+      "items": []
+    },
+    "heldRequestState": null
+  }
+}

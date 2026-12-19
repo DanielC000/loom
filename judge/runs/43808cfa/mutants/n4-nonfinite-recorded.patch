@@ -1,0 +1,7 @@
+--- a/crates/loom-engine/src/claude_usage.rs
++++ b/crates/loom-engine/src/claude_usage.rs
+@@ -115,3 +115,3 @@
+     pub fn record(&self, now_ms: i64, resets_at_seconds: Option<f64>) -> io::Result<()> {
+-        let resets_at = resets_at_seconds.filter(|seconds| seconds.is_finite()).map(reset_iso).transpose()?;
++        let resets_at = resets_at_seconds.map(reset_iso).transpose()?;
+         let _write = WRITE_LOCK.lock().unwrap_or_else(PoisonError::into_inner);

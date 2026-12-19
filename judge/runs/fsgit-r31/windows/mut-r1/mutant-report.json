@@ -1,0 +1,222 @@
+[
+ {
+  "id": "m6700-the-several-file-weaker-pass-loses-its-one-retry-clause",
+  "firstPass": "killed",
+  "scenario": "merge-batch-retries-two-failing-files-together-in-one-retry-and-words-the-pass-for-both",
+  "check": "the answer names both files, that the retry passed, and the two-file weaker-pass wording with the batch clause -- expected [\"flaky-two-a,flaky-two-b\",true,\"⚠ WEAKER PASS: the first gate attempt failed; passed only after retrying 2 files together in ONE isolated retry ('flaky-two-a', 'flaky-two-b'). The cause is n",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the answer names both files, that the retry passed, and the two-file weaker-pass wording with the batch clause -- expected [\"flaky-two-a,flaky-two-b\",true,\"⚠ WEAKER PASS: the first gate attempt failed; passed only after retrying 2 files together in ONE isolated retry ('flaky-two-a', 'flaky-two-b'). The cause is n",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the answer names both files, that the retry passed, and the two-file weaker-pass wording with the batch clause -- expected [\"flaky-two-a,flaky-two-b\",true,\"⚠ WEAKER PASS: the first gate attempt failed; passed only after retrying 2 files together in ONE isolated retry ('flaky-two-a', 'flaky-two-b'). The cause is n",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "53ea89ca41b4864ceddb323fefffdfe6bdb78a49",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-10T01:56:32.503Z"
+ },
+ {
+  "id": "m6701-the-merged-commit-map-cache-ignores-the-base",
+  "firstPass": "killed",
+  "scenario": "boot-sweep-reads-two-bases-for-one-repository-when-two-projects-share-its-path",
+  "check": "the worker of the project with no watermark row was finalized: one merge done event, its card done, its worktree and branch gone -- expected [1,\"done\",false,\"\"] got [0,\"review\",true,\"+ loom/fc3a878ae0b0\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the worker of the project with no watermark row was finalized: one merge done event, its card done, its worktree and branch gone -- expected [1,\"done\",false,\"\"] got [0,\"review\",true,\"+ loom/d1846d2cbf11\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the worker of the project with no watermark row was finalized: one merge done event, its card done, its worktree and branch gone -- expected [1,\"done\",false,\"\"] got [0,\"review\",true,\"+ loom/ac517a499205\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "53ea89ca41b4864ceddb323fefffdfe6bdb78a49",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-10T01:56:32.503Z"
+ },
+ {
+  "id": "m6702-a-running-merge-gate-can-be-cancelled-by-the-manager",
+  "firstPass": "killed",
+  "scenario": "merge-batch-refuses-the-managers-cancel-of-its-running-retry-and-still-lands-both",
+  "check": "the manager's cancel of the running retry is refused with the whole running-merge-gate reason, naming the same op -- expected [\"not_cancelled\",\"cancelling a RUNNING merge gate is not supported — interrupting one risks leaving staged residue in the canonical checkout that fails closed and needs a HUMAN to clear it by",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the manager's cancel of the running retry is refused with the whole running-merge-gate reason, naming the same op -- expected [\"not_cancelled\",\"cancelling a RUNNING merge gate is not supported — interrupting one risks leaving staged residue in the canonical checkout that fails closed and needs a HUMAN to clear it by",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the manager's cancel of the running retry is refused with the whole running-merge-gate reason, naming the same op -- expected [\"not_cancelled\",\"cancelling a RUNNING merge gate is not supported — interrupting one risks leaving staged residue in the canonical checkout that fails closed and needs a HUMAN to clear it by",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "53ea89ca41b4864ceddb323fefffdfe6bdb78a49",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-10T01:56:32.503Z"
+ },
+ {
+  "id": "m6703-the-boot-sweep-skips-a-worker-when-no-watermark-row-names-a-branch-r31",
+  "firstPass": "killed",
+  "scenario": "boot-sweep-finalizes-a-worker-landed-on-the-checked-out-branch-while-the-boot-tripwire-declines-to-seed-the-absent-row",
+  "check": "the worker landed on the checked-out branch was finalized: one merge done event, its card done, its worktree and branch gone -- expected [1,\"done\",false,\"\"] got [0,\"review\",true,\"+ loom/61689f7adeb8\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the worker landed on the checked-out branch was finalized: one merge done event, its card done, its worktree and branch gone -- expected [1,\"done\",false,\"\"] got [0,\"review\",true,\"+ loom/e9ae7910ae03\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the worker landed on the checked-out branch was finalized: one merge done event, its card done, its worktree and branch gone -- expected [1,\"done\",false,\"\"] got [0,\"review\",true,\"+ loom/6016c16d1e6e\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "53ea89ca41b4864ceddb323fefffdfe6bdb78a49",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-10T01:56:32.503Z"
+ },
+ {
+  "id": "m6704-a-file-killed-on-a-timeout-is-never-recognised-r31",
+  "firstPass": "killed",
+  "scenario": "merge-batch-words-a-timeout-killed-second-step-then-resumes-the-third-and-lands-both",
+  "check": "the batch landed both branches after the retry, with the timeout wording of the weaker pass for the batch of 2 -- expected [true,2,\"flaky-batch-mid-timeout\",true,\"⚠ WEAKER PASS: the first gate attempt killed 'flaky-batch-mid-timeout' on a timeout, not an assertion failure — passed only after retrying it in isolat",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the batch landed both branches after the retry, with the timeout wording of the weaker pass for the batch of 2 -- expected [true,2,\"flaky-batch-mid-timeout\",true,\"⚠ WEAKER PASS: the first gate attempt killed 'flaky-batch-mid-timeout' on a timeout, not an assertion failure — passed only after retrying it in isolat",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the batch landed both branches after the retry, with the timeout wording of the weaker pass for the batch of 2 -- expected [true,2,\"flaky-batch-mid-timeout\",true,\"⚠ WEAKER PASS: the first gate attempt killed 'flaky-batch-mid-timeout' on a timeout, not an assertion failure — passed only after retrying it in isolat",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "53ea89ca41b4864ceddb323fefffdfe6bdb78a49",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-10T01:56:32.503Z"
+ }
+]

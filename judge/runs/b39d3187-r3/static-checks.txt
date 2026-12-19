@@ -1,0 +1,58 @@
+### node judge/tools/check-row-notes.mjs
+row notes: not row-disposition files, not checked: b1-followup.tsv, b1-review.tsv, b1-sample.tsv, b1-tests.tsv
+row notes: 689 pinned rows checked, 100 incomplete (0 in strict rounds)
+exit=0
+### node judge/traceability/map-b1.mjs --check
+(node:46648) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+b1-tests.tsv regenerates unchanged: 1623 B1 tests; scenario 755, covered-by 82, candidate 0, not yet 751, dropped 35; reviewed 905, round rows 706
+exit=0
+### node judge/traceability/build-matrix.mjs --check
+superseded (information): pty-interrupt-redirect.mjs: scenario (b1-pty-round9.tsv, round 9) -> scenario (b1-pty-round12.tsv, round 12)
+superseded (information): recycle-halted-successor-self-recycles.mjs: scenario (b1-db-round12.tsv, round 12) -> scenario (b1-db-round13.tsv, round 13)
+superseded (information): platform-session-id-prefix.mjs: scenario (b1-mcp-round12.tsv, round 12) -> scenario (b1-mcp-round13.tsv, round 13)
+superseded (information): companion-recycle-rest.mjs: scenario (b1-rest-round12.tsv, round 12) -> scenario (b1-rest-round13.tsv, round 13)
+superseded (information): companion-reply-status.mjs: scenario (b1-rest-round6.tsv, round 6) -> scenario (b1-rest-round13.tsv, round 13)
+superseded (information): wake-survives-failed-delivery.mjs: not yet (b1-db-round13.tsv, round 13) -> scenario (b1-db-round14.tsv, round 14)
+superseded (information): recycle-reattempt-watch-standdown.mjs: not yet (b1-db-round13.tsv, round 13) -> scenario (b1-db-round14.tsv, round 14)
+superseded (information): mainline-watch-rebind-reset.mjs: not yet (b1-db-round8.tsv, round 8) -> scenario (b1-db-round15.tsv, round 15)
+superseded (information): mainline-watch-boot-dedupe.mjs: not yet (b1-db-round8.tsv, round 8) -> scenario (b1-db-round15.tsv, round 15)
+superseded (information): mainline-watch-first-sight-no-stray-seed.mjs: not yet (b1-db-round8.tsv, round 8) -> scenario (b1-db-round15.tsv, round 15)
+superseded (information): mainline-watch-ff-unverified.mjs: not yet (b1-db-round8.tsv, round 8) -> scenario (b1-db-round15.tsv, round 15)
+superseded (information): mainline-ledger-landed-tip-migration.mjs: not yet (b1-db-round1.tsv, round 1) -> scenario (b1-db-round15.tsv, round 15)
+superseded (information): wake-auto-cancel-on-settle.mjs: scenario (b1-db-round14.tsv, round 14) -> scenario (b1-db-round15.tsv, round 15)
+superseded (information): recycle-manager-halted-successor-dies.mjs: scenario (b1-db-round14.tsv, round 14) -> scenario (b1-db-round15.tsv, round 15)
+superseded (information): merge-done-crash-recovery.mjs: scenario (b1-db-round7.tsv, round 7) -> scenario (b1-db-round15.tsv, round 15)
+superseded (information): mainline-watch-reads.mjs: not yet (b1-db-round8.tsv, round 8) -> scenario (b1-db-round16.tsv, round 16)
+superseded (information): mainline-watch-boot.mjs: not yet (b1-db-round8.tsv, round 8) -> scenario (b1-db-round16.tsv, round 16)
+superseded (information): mainline-watch-batch.mjs: not yet (b1-db-round8.tsv, round 8) -> scenario (b1-db-round16.tsv, round 16)
+superseded (information): mainline-watch-branch-divert.mjs: not yet (b1-db-round8.tsv, round 8) -> scenario (b1-db-round16.tsv, round 16)
+superseded (information): mainline-worker-branch-migration.mjs: not yet (b1-db-round1.tsv, round 1) -> scenario (b1-db-round16.tsv, round 16)
+superseded (information): recycle-manager-halted-successor-dies.mjs: scenario (b1-db-round15.tsv, round 15) -> scenario (b1-db-round17.tsv, round 17)
+round rows: 706 rows reproduce in b1-tests.tsv
+b1-tests.tsv regenerates unchanged: 1623 B1 tests; scenario 755, covered-by 82, candidate 0, not yet 751, dropped 35; reviewed 905, round rows 706
+row notes: not row-disposition files, not checked: b1-followup.tsv, b1-review.tsv, b1-sample.tsv, b1-tests.tsv
+row notes: 689 pinned rows checked, 100 incomplete (0 in strict rounds)
+exit=0
+### node judge/tools/check-label-length.mjs
+ok: no new check label over 150 characters, no stale allowlist entry
+exit=0
+### node judge/mutants/run-mutants.mjs --check-finds
+2537 mutant(s): every find matches exactly once
+exit=0
+### node judge/tools/verdict-of-op-selftest.mjs
+PASS  the helpers satisfy every case
+PASS  a variant that calls the mutating tool again is caught (15 cases fail)
+PASS  a batch-only re-caller is caught by the batch cases alone
+PASS  a solo-only re-caller is caught by the solo cases alone
+PASS  a variant that ignores the op id gate_status names is caught
+PASS  callSettled, callUntilSettled and batchResultOfLanded satisfy every case
+PASS  the old callSettled (a second call after a pending answer) is caught by the callSettled cases alone
+PASS  a batch reader that replays any settled verdict is caught by the landed cases alone
+PASS  a callUntilSettled that calls again after a pending answer is caught by the until cases alone
+PASS  soloCallUntilSettled satisfies every case
+exit=0
+### node packages/daemon/test/working-tree-eol-guard.mjs (after --fix)
+
+✅ ALL PASS — the guard fires on a simulated flip in a real fixture repo, and every tracked AND untracked text file i
+exit=0

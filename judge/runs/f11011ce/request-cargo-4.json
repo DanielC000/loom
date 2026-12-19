@@ -1,0 +1,28 @@
+{
+  "mode": "cargo",
+  "oses": ["windows", "linux"],
+  "packages": ["loom"],
+  "testFilter": [
+    "spawn::runs::tests::",
+    "start::tests::",
+    "spawn::skill_scan::tests::",
+    "spawn::spawn_log::tests::",
+    "spawn::node_code::tests::"
+  ],
+  "expectTests": [
+    "spawn::runs::tests::an_exit_before_own_removes_the_offered_files_and_token_and_the_own_after_it_only_drops_state",
+    "spawn::runs::tests::a_late_own_of_run_one_leaves_the_files_and_the_token_of_run_two",
+    "start::tests::a_caller_that_stops_waiting_mid_start_still_has_its_started_session_owned",
+    "start::tests::a_caller_that_stops_waiting_before_the_spawn_fails_still_withdraws_its_offer",
+    "start::tests::a_child_that_exited_before_the_launch_leaves_no_file_and_no_token",
+    "start::tests::the_boot_built_context_starts_a_session_over_the_environments_directories",
+    "start::tests::a_prepare_that_failed_before_the_skill_delivery_never_scans_the_working_directory",
+    "spawn::skill_scan::tests::the_mtime_in_milliseconds_is_nodes_msfromtimespec_not_a_seconds_float_times_a_thousand",
+    "spawn::skill_scan::tests::an_incomplete_entry_carries_nodes_error_code_or_none",
+    "spawn::skill_scan::tests::a_skill_directory_with_no_skill_file_is_silent_and_an_unreadable_one_makes_the_scan_incomplete",
+    "spawn::spawn_log::tests::two_secrets_that_overlap_leave_no_tail_whatever_the_list_order",
+    "spawn::node_code::tests::an_error_with_no_os_code_has_no_node_code"
+  ],
+  "tag": "cargo",
+  "retention_days": 7
+}

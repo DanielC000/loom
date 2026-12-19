@@ -1,0 +1,59 @@
+chunk 18/20: 25 of 500 scenarios
+project-purge-archived-only-and-confirmed
+db-legacy-credential-requests-backfill-deliveries
+db-legacy-tasks-oldest-shape-backfills-and-keeps-cas
+db-fresh-home-seeds-the-companion-profile-and-agent-once
+merge-batch-retains-a-worktree-edited-during-the-gate-and-removes-a-clean-one
+mcp-tasks-held-flag-request-link-and-terminal-move-warning
+mcp-deferral-behind-several-blockers-needs-all-of-them
+mcp-recycle-tools-take-each-others-hand-over-name-as-an-alias
+orch-manager-writes-stay-inside-its-own-project
+companion-write-routes-refuse-a-non-assistant-session
+cli-update-refuses-while-a-daemon-with-no-pid-record-will-not-stop
+ws-frame-size-cap-closes-an-oversized-frame-with-1009
+rest-remote-head-is-admitted-for-two-reads-only
+companion-bindings-senders-home-pairing
+contract-responses-tasks-memory-wake
+e2e-board-done-window
+e2e-profile-document-conversion-and-agent-connection-grant
+profiles-edit-reset-and-adopt-guards
+merge-quarantine-batch-present-index-lock
+orch-peer-message-tools
+persist-graceful-shutdown-exit
+rest-task-crud
+session-rate-limit-clear-and-modal-hold
+setup-project-configure-update-archive
+vault-write-tree-raw-and-guards
+
+(node:32950) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  project-purge-archived-only-and-confirmed  an archived project can be purged only with its exact name, after a preview, and an active or unknown one is refused  (10 checks, 897ms)
+PASS  db-legacy-credential-requests-backfill-deliveries  answered and consumed credential Requests with no delivery rows are backfilled into deliveries once at boot (pending, provisioned and cancelled ones are not), keep their sealed bytes and answer time, a further boot adds none, and a table without undeliverable_notified_at or the provisioning columns opens in place  (15 checks, 9027ms)
+PASS  db-legacy-tasks-oldest-shape-backfills-and-keeps-cas  a tasks table with none of the migrated columns opens in place: version backfills to 1 and gates edits by compare-and-set, merge and deferral provenance read null and are never invented, a hold gains a human holder, and deferred defaults off and survives omitted patches  (19 checks, 6570ms)
+PASS  db-fresh-home-seeds-the-companion-profile-and-agent-once  a fresh home carries one Companion profile (assistant role, restricted tools, a description and an icon) and one Companion agent in the Platform home bound to it with a light persona prompt and listed after the operator, with no session or companion config created; a further boot seeds neither again and keeps a customised profile and agent prompt  (11 checks, 1972ms)
+PARTIAL  merge-batch-retains-a-worktree-edited-during-the-gate-and-removes-a-clean-one  a merge_batch whose gate edits two candidates' worktrees without committing lands all three branches, keeps the two edited worktrees and their branches with the edited files listed on the landed rows, keeps the uncommitted files off main, and removes the clean third candidate's worktree and branch  (1 checks, 1 SKIPPED, 4824ms)
+        ~ SKIPPED the merge_batch landing -- this host's git lacks merge-tree --write-tree (needs git >= 2.38)
+PASS  mcp-tasks-held-flag-request-link-and-terminal-move-warning  held and heldBy project on tasks_list, heldRequestId accepts only a real request of the project and resolves live through answering, and moving a card to done names its still-pending requests without blocking  (19 checks, 9618ms)
+PASS  mcp-deferral-behind-several-blockers-needs-all-of-them  a card deferred behind a list of blockers stays deferred until every one has landed, a dangling or zero-commit-closed blocker marks it stuck even with a healthy sibling, two open blockers are not stuck, a one-element or duplicated list collapses to a single id, an empty list is refused, and an unrelated update keeps the list  (13 checks, 5290ms)
+PASS  mcp-recycle-tools-take-each-others-hand-over-name-as-an-alias  worker_recycle takes continuationPrompt for handoffSummary and recycle_me takes handoffSummary for continuationPrompt, each hand-over text reaches the successor, the canonical name wins when both are given, and neither (or an empty string) is refused naming both without recycling  (20 checks, 128504ms)
+PASS  orch-manager-writes-stay-inside-its-own-project  a manager's agent, schedule and profile writes refuse a foreign project's agent or schedule, name the blocking foreign or archived reference on profile_delete, and leave the foreign state untouched  (25 checks, 6020ms)
+PASS  companion-write-routes-refuse-a-non-assistant-session  the companion bindings, allowed-senders and pairing writes refuse a worker session with 400 and an unknown session with 404, write nothing, and still accept an assistant session  (10 checks, 5057ms)
+PASS  cli-update-refuses-while-a-daemon-with-no-pid-record-will-not-stop  loom update against a daemon that answers on the port, has no PID record and ignores the shutdown hook exits 1 refusing to update and naming the still-running daemon, never reaches the npm install step and never signals the daemon  (6 checks, 90ms)
+PASS  ws-frame-size-cap-closes-an-oversized-frame-with-1009  a /ws/fleet or /ws/term frame over 8 MiB is closed 1009 and its payload never acted on, a frame just under it is processed and the socket stays open, and the daemon serves a new socket afterwards  (9 checks, 6172ms)
+PASS  rest-remote-head-is-admitted-for-two-reads-only  through the proxy listener a HEAD of the raw vault file and of a question attachment reaches its Tier-1 read (with the real Content-Length), no other HEAD does, and neither route is opened to another method  (11 checks, 2196ms)
+PASS  companion-bindings-senders-home-pairing  a chat binding needs a companion, a channel, a numeric DM chat id and a scope, a route binds once, allowed senders and pairing codes validate, and a home needs a live binding  (33 checks, 4625ms)
+PASS  contract-responses-tasks-memory-wake  the project memory tools, the wake timers, the card's requests and the decision lookup answer with their full pinned response shapes  (13 checks, 4658ms)
+PASS  e2e-board-done-window  GET board?doneLimit=N windows only the done lane, reports the true doneTotal and effective doneLimit, and fails open on garbage  (11 checks, 119ms)
+PASS  e2e-profile-document-conversion-and-agent-connection-grant  documentConversion reads back on the profile after a PUT and clears again, and a connection grant is stored on the AGENT row while the bound profile gains nothing  (13 checks, 45ms)
+PASS  profiles-edit-reset-and-adopt-guards  a bundled profile edit is validated and marks it customized, reset restores it, and bundled-only operations refuse a user profile  (21 checks, 1064ms)
+PARTIAL  merge-quarantine-batch-present-index-lock  a real .git/index.lock in the canonical repo refuses a batch before anything is assembled, raises no latch, and the same batch lands both branches once the lock is gone  (1 checks, 1 SKIPPED, 4814ms)
+        ~ SKIPPED the batch landing -- this host's git lacks merge-tree --write-tree (needs git >= 2.38)
+PASS  orch-peer-message-tools  peer tools appear only once the owner links two projects; a manager messages its linked peer, cannot reach an unlinked, unknown or own project, and reads delivery status only for its own messages  (12 checks, 13876ms)
+PASS  persist-graceful-shutdown-exit  POST /internal/shutdown stops the process cleanly with exit code 0  (4 checks, 1042ms)
+PASS  rest-task-crud  task create/get/move/validation/delete  (10 checks, 49ms)
+PASS  session-rate-limit-clear-and-modal-hold  clearing a rate limit answers the session row, releasing a modal hold needs a held session, and both refuse an unknown session  (6 checks, 4527ms)
+PASS  setup-project-configure-update-archive  project_configure merges and guards the agent config tier, project_update is atomic, and project_archive refuses the reserved home  (27 checks, 4778ms)
+PASS  vault-write-tree-raw-and-guards  vault files are created, overwritten, read, served raw under a sandbox policy and deleted, each write commits to the vault's git, and escapes and gaps are refused  (26 checks, 363ms)
+
+25/25 scenarios green, 346 checks, 2 skipped, 0 engines outlived a stop, 0 engines stuck
+CHUNK 18/20 EXIT=0

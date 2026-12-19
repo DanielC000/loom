@@ -1,0 +1,33 @@
+{
+  "mode": "cargo",
+  "oses": ["windows", "linux"],
+  "packages": ["loom", "loom-store"],
+  "testFilter": [
+    "the_reason_is_trimmed",
+    "a_failed_settle_marker_clear",
+    "a_store_failure_after_a_good",
+    "a_failed_reparent_write",
+    "a_stop_after_the",
+    "a_recovered_lineage",
+    "a_platform_predecessor",
+    "nudge"
+  ],
+  "expectTests": [
+    "question_cancel::tests::the_reason_is_trimmed_as_javascript_trims_it",
+    "recycle::tests::a_failed_settle_marker_clear_leaves_no_event",
+    "a_store_failure_after_a_good_successor_resume_never_falls_through_to_the_predecessor",
+    "a_failed_reparent_write_in_the_deferred_hand_back_still_leaves_the_successor_retired",
+    "a_stop_after_the_recovered_rows_leaves_the_deferred_and_stranded_ones_alone",
+    "a_stop_after_the_deferred_rows_leaves_the_stranded_ones_alone",
+    "a_stop_after_the_halted_recovered_rows_leaves_the_consolidated_ones_alone",
+    "a_failed_settle_marker_clear_files_no_recovery_event",
+    "a_failed_settle_marker_clear_leaves_a_stranded_row_with_no_event",
+    "a_platform_predecessor_is_told_only_about_its_wakes_and_questions",
+    "a_recovered_lineage_is_archived_resumed_announced_and_only_then_its_marker_clears",
+    "a_recovered_lineage_whose_predecessor_will_not_resume_is_stranded_visibly_and_the_successor_stays_retired",
+    "a_halted_recovered_lineage_completes_only_once_its_nudge_is_dispatched",
+    "an_undispatched_nudge_leaves_the_halted_marker_set_and_the_completion_unfiled_for_a_later_boot"
+  ],
+  "tag": "cargo",
+  "retention_days": 7
+}

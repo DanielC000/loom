@@ -1,0 +1,58 @@
+PASS  synthetic: helper, wrapper and label-less sites; comment and helper bodies skipped
+PASS  synthetic: labels are the leading literal
+PASS  note grammar: asserted and not asserted ranges
+PASS  note grammar: a keyword that does not start a clause counts for nothing
+PASS  note grammar: unparseable range text is an error, not dropped
+PASS  a fully pinned row that lists a not-asserted line is a contradiction
+PASS  a pinned in part row may list not-asserted lines
+PASS  real worker-spawn-held-guard: its six sites are extracted
+PASS  real worker-spawn-held-guard: a note with the TS (4) site omitted is flagged at exactly that line (round 1 finding)
+PASS  real worker-spawn-held-guard: the accounted note is clean
+PASS  real worker-spawn-held-guard: a prose-only note is flagged on every site
+PASS  real worker-spawn-agent-name: the foreign-name (4') site left out is flagged (round 1 overclaim)
+PASS  real connections-redact-variants: the probe lines round 2 named are all extracted sites
+PASS  real connections-redact-variants: a note naming only the first sites flags the later probes (round 2 finding)
+PASS  real operational-home-manager-profile-guard: the ancestor (A1) and exact (A1-exact) sites are both extracted
+PASS  real operational-home-manager-profile-guard: leaving the ancestor case out of the note is flagged
+PASS  committed round 1 rows that carry accounting are clean
+PASS  per-family strict-from: mcp and db round 1 are info only, round 2 is strict
+PASS  per-family strict-from: rest round 1 and any unknown family are strict from round 1
+PASS  checkFiles defaults: the committed mcp and db round 1 rows are info only
+PASS  --strict-from override applies to every file
+PASS  over-wide Asserted range: endpoints that are not sites are errors
+PASS  over-wide Not asserted range is an error too
+PASS  a range covers only the sites inside it (L101-L107 leaves L113, L116, L122)
+PASS  a listed line that is not a site is an error
+PASS  a site on both lists is flagged
+PASS  zero-site row fails
+PASS  the failed++ counter shape extracts sites from workspace-trust-dialog-signature.mjs
+PASS  the failed++ counter shape extracts sites from powershell-env.mjs
+PASS  a wrapper with a prefixed label template is a helper: its calls are the sites
+PASS  real ws-fleet-questions-signal: the expectSignal calls are sites (L128-L142 included)
+PASS  a named node:assert import is a helper
+PASS  end to end: a strict row with no anchor exits 1 naming the re-anchor step
+PASS  end to end: --anchor records the sha and the clean row then exits 0
+PASS  end to end: an anchor at another reference sha is STALE and fails a strict row
+PASS  end to end: the same stale row is only information in a non-strict round
+PASS  end to end: an incomplete strict row exits 1 and names its unaccounted sites
+PASS  end to end: --strict-from NaN is a usage error
+PASS  end to end: a b1 tsv that is not a round file is named, not skipped silently
+check-row-notes self-test passed
+row notes: not row-disposition files, not checked: b1-followup.tsv, b1-review.tsv, b1-sample.tsv, b1-tests.tsv
+row notes: 133 pinned rows checked, 100 incomplete (0 in strict rounds)
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+(node:386) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  rest-profile-roles-workspace-auditor-and-auditor-are-not-mintable  a REST profile with role workspace-auditor or auditor is refused 400 while manager, worker, platform, setup and a null role are accepted, and the Setup Assistant's profile_create refuses workspace-auditor, auditor, platform and setup but allows manager and worker  (16 checks, 6359ms)
+PASS  rest-a-profile-spawn-never-confers-the-workspace-auditor-role  the seeded Workspace Auditor profile can be bound to an agent over REST, but the session a default spawn of that agent starts is a plain one: no role, none of the loom-user-audit surface, the same MCP mounts as an unprofiled agent, while a worker-role profile's session keeps its role  (11 checks, 1706ms)
+PASS  rest-the-seeded-profiles-gate-the-platform-auditor-on-dev-mode-only  without LOOM_DEV the profile list holds the Workspace Auditor and the Platform-lead rigs and not the Platform-audit one  (3 checks, 6ms)
+PASS  rest-the-seeded-profiles-include-the-platform-auditor-under-dev-mode  with LOOM_DEV=1 the profile list holds the Workspace Auditor, Platform-lead and Platform-audit rigs  (3 checks, 1256ms)
+PASS  cli-parses-its-arguments-and-refuses-bad-ones  loom --help and -h list the commands, --version and -v print the daemon's version, and an unknown command or flag, a port outside 1-65535 or not a number, and an unknown or empty update channel exit 2 with a message naming the problem and nothing on stdout  (30 checks, 1006ms)
+PASS  cli-open-print-url-prints-the-credential-url-only-on-request  loom open --print-url prints exactly one line, the tokenized URL for the chosen host and port with the token URL-encoded, and warns on stderr that it is a live credential, refuses any host but 127.0.0.1 and localhost with exit 2, exits 1 with nothing on stdout when the credential is missing or unreadable, and loom status never prints the token  (29 checks, 1394ms)
+PASS  cli-stop-presents-the-loopback-secret-and-falls-back-to-a-signal-when-refused  loom stop sends the loopback secret as a bearer credential on POST /internal/shutdown, reports a graceful stop and removes its PID file when the daemon accepts it, and when the daemon refuses it with 401 says so and still ends the recorded process  (9 checks, 450ms)
+PASS  rest-sessionenv-claude-config-dir-and-dotted-keys-are-refused  a sessionEnv key named CLAUDE_CONFIG_DIR or containing a dot, or an own __proto__ key, fails the whole config PATCH with a 400 naming the key and the reason, and nothing of that write is stored  (18 checks, 512ms)
+PASS  rest-sessionenv-masked-echo-write-is-refused-and-the-secret-survives  a masked sessionEnv value fed back as a write (merge or replace) is refused naming the key and the stored secret is unchanged, a different-length mask too, while a real rotation, a brand-new all-filler key and a value merely containing filler are accepted  (18 checks, 1406ms)
+PASS  rest-sessionenv-is-masked-on-the-platform-and-setup-home-reads  the reserved homes' GET /api/platform/home and /api/setup/home mask a stored sessionEnv at the same length and keep the other config verbatim  (14 checks, 1231ms)
+PASS  rest-sessionenv-rotates-a-dotted-key-stored-before-the-guard-but-takes-no-new-one  a project that already stores a dotted sessionEnv key (planted as an older release could have stored it) can rotate that key's value over the config PATCH and the engine sees the new value, while a new dotted key, alone or beside the rotation, is still refused naming it and nothing of that write is stored  (10 checks, 7768ms)
+
+11/11 scenarios green, 161 checks, 0 skipped

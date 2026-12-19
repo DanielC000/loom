@@ -1,0 +1,43 @@
+RAM-GATE FreePhysicalMemory=4143136KB min=524288KB waited=0s at 2026-12-13T17:10:11.537Z
+judgebox run, commit afc81cd1d7be63c3987c41ca1114c652af22f4ca tree 9d1783900392c128342f10853cad3713b8fdf8b7 (card b9cb561b, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/b9cb561b/mutants.json m7347 m7348 m7349 m7350
+MEM MemAvailable: 10669920 kB
+== control (unmutated): loom lib a_claim_that_stopped_before_its_recovery  ran=1 failed=0
+== m7347 the boot finish starts no finisher for an owed pair  file=crates/loom/src/recycle/finish.rs  filter=a_claim_that_stopped_before_its_recovery
+-  self.spawn_finisher(pair.predecessor_id, pair.fresh_id);
++  ();
+m7347 KILLED ran=1 failed=1
+test resume::tests::recycle_settle::halted::finish::a_claim_that_stopped_before_its_recovery_is_finished_at_the_next_boot_exactly_once ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 886 filtered out; finished in 0.42s
+thread 'resume::tests::recycle_settle::halted::finish::a_claim_that_stopped_before_its_recovery_is_finished_at_the_next_boot_exactly_once' (2608779) panicked at crates/loom/src/resume/tests/recycle_settle/halted/finish.rs:85:5:
+  left: "359fbb00-c308-400c-8837-07739f86cb61"
+ right: "f82fe6be-d615-490e-9e33-5f2dbae780aa"
+== control (unmutated): loom lib a_second_trigger_for_the_same_pair  ran=1 failed=0
+== m7348 the finisher dedupe set admits every trigger  file=crates/loom/src/recycle/finish.rs  filter=a_second_trigger_for_the_same_pair
+-  self.running.lock().unwrap_or_else(PoisonError::into_inner).insert(pair.clone())
++  { self.running.lock().unwrap_or_else(PoisonError::into_inner).insert(pair.clone()); true }
+m7348 KILLED ran=1 failed=1
+test resume::tests::recycle_settle::halted::finish::a_second_trigger_for_the_same_pair_starts_no_second_finisher ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 886 filtered out; finished in 0.20s
+thread 'resume::tests::recycle_settle::halted::finish::a_second_trigger_for_the_same_pair_starts_no_second_finisher' (2609473) panicked at crates/loom/src/resume/tests/recycle_settle/halted/finish.rs:639:5:
+  left: 2
+ right: 1
+== control (unmutated): loom lib a_stop_ends_the_background_finisher  ran=1 failed=0
+== m7349 the finisher sits out its slow poll instead of ending on a stop  file=crates/loom/src/recycle/finish.rs  filter=a_stop_ends_the_background_finisher
+-  if !sleep_or_cancel(self.timings.slow_poll, &self.shutdown).await {
++  tokio::time::sleep(self.timings.slow_poll).await; if false {
+m7349 KILLED ran=1 failed=1
+test resume::tests::recycle_settle::halted::finish::a_stop_ends_the_background_finisher_and_leaves_the_hand_back_for_the_next_boot ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 886 filtered out; finished in 10.20s
+thread 'resume::tests::recycle_settle::halted::finish::a_stop_ends_the_background_finisher_and_leaves_the_hand_back_for_the_next_boot' (2610123) panicked at crates/loom/src/resume/tests/recycle_settle/halted/finish.rs:656:5:
+== m7350 the died nudge is filed before the recovery marker  file=crates/loom/src/recycle/settle.rs  filter=a_claim_that_stopped_before_its_recovery
+-          self.store.event_append(event(old, RECOVERED_KIND, detail)).await?;
+        self.nudge(old, hand_back_text(fresh, scope, &moved, replacement.as_deref())).await;
++          self.nudge(old, hand_back_text(fresh, scope, &moved, replacement.as_deref())).await;
+        self.store.event_append(event(old, RECOVERED_KIND, detail)).await?;
+m7350 KILLED ran=1 failed=1
+test resume::tests::recycle_settle::halted::finish::a_claim_that_stopped_before_its_recovery_is_finished_at_the_next_boot_exactly_once ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 886 filtered out; finished in 0.21s
+thread 'resume::tests::recycle_settle::halted::finish::a_claim_that_stopped_before_its_recovery_is_finished_at_the_next_boot_exactly_once' (2610521) panicked at crates/loom/src/resume/tests/recycle_settle/halted/finish.rs:88:5:
+EXIT-mutants=0
+EXIT=0

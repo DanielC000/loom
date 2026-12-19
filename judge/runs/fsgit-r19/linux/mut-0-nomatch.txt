@@ -1,0 +1,9 @@
+RAM-GATE FreePhysicalMemory=4521504KB min=524288KB waited=0s at 2026-12-06T19:30:17.950Z
+LANE-HELD lane 5 after 0s
+box-run: no mutant matches m4061
+tar: <home>/loom-judge/r-4185ee79a8a3d2da776f7e3a9cfab8ea7a4834f0-98d1a16c/out: Cannot open: No such file or directory
+tar: Error is not recoverable: exiting now
+tar: This does not look like a tar archive
+tar: Exiting with failure status due to previous errors
+ssh-run: judge exit 2, logs NOT fetched, tree 4185ee79a8a3d2da776f7e3a9cfab8ea7a4834f0, kept $HOME/loom-judge/r-4185ee79a8a3d2da776f7e3a9cfab8ea7a4834f0-98d1a16c on the box
+EXIT=2

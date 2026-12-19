@@ -1,0 +1,21 @@
+RAM-GATE FreePhysicalMemory=5139392KB min=2621440KB waited=0s at 2026-12-09T12:08:19.314Z
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: (f) thrown in the body: never a teardown failure
++ actual - expected
+
++ 'Error: boom'
+- null
+
+    at file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/908e11b13554/judge/tools/teardown-retry-selftest.mjs:74:10 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 'Error: boom',
+  expected: null,
+  operator: 'strictEqual'
+}
+
+Node.js v22.16.0
+EXIT=1

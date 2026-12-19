@@ -1,0 +1,19 @@
+{
+  "mode": "cargo",
+  "oses": ["windows"],
+  "packages": ["loom-pty", "loom-engine"],
+  "testFilter": [
+    "sys::tests::a_stat_says_whether_the_path_is_a_directory",
+    "trust_lock::tests::real::",
+    "trust_lock::tests::a_directory_whose_create_is_access_denied_degrades_at_once_with_no_retry_spent"
+  ],
+  "expectTests": [
+    "sys::tests::a_stat_says_whether_the_path_is_a_directory",
+    "trust_lock::tests::real::a_young_real_directory_at_the_lock_path_degrades_and_is_left_alone",
+    "trust_lock::tests::real::an_old_real_directory_at_the_lock_path_is_not_moved_aside_and_loses_nothing",
+    "trust_lock::tests::a_directory_whose_create_is_access_denied_degrades_at_once_with_no_retry_spent"
+  ],
+  "expectOses": ["windows"],
+  "tag": "e77c8572-mutants",
+  "retention_days": 7
+}

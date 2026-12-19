@@ -1,0 +1,74 @@
+RAM-GATE FreePhysicalMemory=4007432KB min=524288KB waited=0s at 2026-12-06T09:28:20.019Z
+judgebox run, commit 39c737f441d119e625e4d90fa11dc5b90ee1d7d6 tree af5e4a6ddbe9bc0dc4db01e66855c4bbdba231c6 (card 03baf4ff, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 11510408 kB
+== control (unmutated): loom-store lib seed::retire::tests  ran=13 failed=0
+== m5473 retire-leaves-the-name-migration-sentinel  file=crates/loom-store/src/seed/retire.rs  filter=seed::retire::tests
+-  meta::delete(tx, &migrated_key(OPERATOR_MARKER))?;
++  ();
+m5473 KILLED ran=13 failed=1
+test seed::retire::tests::a_pristine_seeded_agent_and_profile_are_deleted_for_either_shipped_prompt ... FAILED
+test result: FAILED. 12 passed; 1 failed; 0 ignored; 0 measured; 682 filtered out; finished in 0.94s
+thread 'seed::retire::tests::a_pristine_seeded_agent_and_profile_are_deleted_for_either_shipped_prompt' (1497702) panicked at crates/loom-store/src/seed/retire/tests.rs:70:9:
+  left: Some("t")
+ right: None
+== m5474 an-archived-session-counts-as-history  file=crates/loom-store/src/agents.rs  filter=seed::retire::tests
+-  SELECT COUNT(*) FROM sessions WHERE agent_id = ? AND archived_at IS NULL
++  SELECT COUNT(*) FROM sessions WHERE agent_id = ?
+m5474 KILLED ran=13 failed=1
+test seed::retire::tests::an_agent_with_history_or_an_endpoint_is_kept_and_an_archived_session_is_no_history ... FAILED
+test result: FAILED. 12 passed; 1 failed; 0 ignored; 0 measured; 682 filtered out; finished in 1.13s
+thread 'seed::retire::tests::an_agent_with_history_or_an_endpoint_is_kept_and_an_archived_session_is_no_history' (1498270) panicked at crates/loom-store/src/seed/retire/tests.rs:113:5:
+  left: RetireOperatorResult { changed: true, config_key_stripped: false, sessions_demoted: 0, agent_deleted: false, agent_kept: true, profiles_deleted: 0, profiles_demoted: 1 }
+ right: RetireOperatorResult { changed: true, config_key_stripped: false, sessions_demoted: 0, agent_deleted: true, agent_kept: false, profiles_deleted: 1, profiles_demoted: 0 }
+== control (unmutated): loom-contract lib profile::customization::tests  ran=24 failed=0
+== m5475 a-missing-snapshot-reads-as-the-empty-one  file=crates/loom-contract/src/profile/customization.rs  filter=profile::customization::tests
+-  let Some(text) = snapshot.filter(|text| !text.is_empty()) else { return Ok(false) };
++  let text = snapshot.unwrap_or("{}");
+m5475 KILLED ran=24 failed=1
+test profile::customization::tests::a_missing_or_empty_snapshot_reads_as_customized ... FAILED
+test result: FAILED. 23 passed; 1 failed; 0 ignored; 0 measured; 249 filtered out; finished in 0.00s
+thread 'profile::customization::tests::a_missing_or_empty_snapshot_reads_as_customized' (1499410) panicked at crates/loom-contract/src/profile/customization/tests.rs:258:5:
+  left: Ok(true)
+ right: Ok(false)
+== m5476 a-renamed-profile-still-reads-as-pristine  file=crates/loom-store/src/seed/retire.rs  filter=seed::retire::tests
+-  if profile.name != OPERATOR_PROFILE_NAME {
++  if false {
+m5476 KILLED ran=13 failed=2
+test seed::retire::tests::a_retired_role_profile_is_deleted_only_when_pristine_and_unbound_otherwise_its_role_is_cleared ... FAILED
+test seed::retire::tests::an_edited_or_snapshotless_bound_profile_keeps_the_agent_even_on_the_shipped_prompt ... FAILED
+test result: FAILED. 11 passed; 2 failed; 0 ignored; 0 measured; 682 filtered out; finished in 1.11s
+thread 'seed::retire::tests::a_retired_role_profile_is_deleted_only_when_pristine_and_unbound_otherwise_its_role_is_cleared' (1500104) panicked at crates/loom-store/src/seed/retire/tests.rs:160:5:
+  left: RetireOperatorResult { changed: true, config_key_stripped: false, sessions_demoted: 0, agent_deleted: false, agent_kept: false, profiles_deleted: 2, profiles_demoted: 1 }
+ right: RetireOperatorResult { changed: true, config_key_stripped: false, sessions_demoted: 0, agent_deleted: false, agent_kept: false, profiles_deleted: 1, profiles_demoted: 2 }
+thread 'seed::retire::tests::an_edited_or_snapshotless_bound_profile_keeps_the_agent_even_on_the_shipped_prompt' (1500115) panicked at crates/loom-store/src/seed/retire/tests.rs:133:5:
+== m5477 retire-does-not-demote-the-operator-sessions  file=crates/loom-store/src/seed/retire.rs  filter=seed::retire::tests
+-  let sessions_demoted = profiles::retire_operator_session_roles(tx)?;
++  let sessions_demoted = 0;
+m5477 KILLED ran=13 failed=1
+test seed::retire::tests::stored_operator_sessions_become_plain_and_every_other_role_is_left ... FAILED
+test result: FAILED. 12 passed; 1 failed; 0 ignored; 0 measured; 682 filtered out; finished in 0.98s
+thread 'seed::retire::tests::stored_operator_sessions_become_plain_and_every_other_role_is_left' (1500458) panicked at crates/loom-store/src/seed/retire/tests.rs:172:5:
+  left: RetireOperatorResult { changed: false, config_key_stripped: false, sessions_demoted: 0, agent_deleted: false, agent_kept: false, profiles_deleted: 0, profiles_demoted: 0 }
+ right: RetireOperatorResult { changed: true, config_key_stripped: false, sessions_demoted: 2, agent_deleted: false, agent_kept: false, profiles_deleted: 0, profiles_demoted: 0 }
+== control (unmutated): loom-store lib seed::notice::tests  ran=12 failed=0
+== m5478 the-notice-one-shot-marker-is-ignored  file=crates/loom-store/src/seed/notice.rs  filter=seed::notice::tests
+-  if meta::get(conn, NOTICE_MARKER)?.is_some_and(|stamp| !stamp.is_empty()) {
++  if false {
+m5478 KILLED ran=12 failed=3
+test seed::notice::tests::a_set_marker_means_done_whatever_the_summary_says ... FAILED
+test seed::notice::tests::the_card_is_filed_once_with_connection_names_and_never_again_even_after_it_is_deleted ... FAILED
+test seed::notice::tests::the_boot_files_the_notice_on_the_home_it_seeds_in_the_same_run_and_only_once ... FAILED
+thread 'seed::notice::tests::a_set_marker_means_done_whatever_the_summary_says' (1501155) panicked at crates/loom-store/src/seed/notice/tests.rs:140:5:
+thread 'seed::notice::tests::the_card_is_filed_once_with_connection_names_and_never_again_even_after_it_is_deleted' (1501165) panicked at crates/loom-store/src/seed/notice/tests.rs:129:5:
+thread 'seed::notice::tests::the_boot_files_the_notice_on_the_home_it_seeds_in_the_same_run_and_only_once' (1501162) panicked at crates/loom-store/src/seed/notice/tests.rs:195:5:
+== m5479 the-notice-lands-in-the-default-board-not-the-homes-own  file=crates/loom-store/src/seed/notice.rs  filter=seed::notice::tests
+-  &landing_column(&home.config)?,
++  &landing_column(&serde_json::json!({}))?,
+m5479 KILLED ran=12 failed=1
+test seed::notice::tests::the_card_lands_in_the_homes_own_default_landing_column ... FAILED
+test result: FAILED. 11 passed; 1 failed; 0 ignored; 0 measured; 683 filtered out; finished in 0.58s
+thread 'seed::notice::tests::the_card_lands_in_the_homes_own_default_landing_column' (1501519) panicked at crates/loom-store/src/seed/notice/tests.rs:151:5:
+  left: "backlog"
+ right: "inbox"
+EXIT-mutants=0
+EXIT=0

@@ -1,0 +1,11 @@
+--- a/crates/loom-store/src/commondir.rs
++++ b/crates/loom-store/src/commondir.rs
+@@ -39,7 +39,7 @@
+     if p.is_empty() {
+         return String::new();
+     }
+-    let resolved = loom_fspath::resolve(Path::new(p));
++    let resolved = std::path::absolute(Path::new(p)).unwrap_or_default();
+     let text = resolved.to_string_lossy();
+     fold(text.trim_end_matches(['/', '\\']))
+ }

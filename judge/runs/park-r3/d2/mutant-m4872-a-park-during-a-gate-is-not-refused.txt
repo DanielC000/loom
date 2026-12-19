@@ -1,0 +1,16 @@
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+FAIL  worker-park-is-refused-while-the-worker-has-a-gate-self-check-running-and-the-gate-and-both-its-wakes-are-left-alone  worker_park of an idle worker whose run_gate self-check is still running is refused gate-in-flight, whole, and cancels neither the gate nor either of the worker's wakes; once the gate has settled the same worker parks  (8 checks, 45345ms)
+        x the park is refused gate-in-flight, whole, naming a self-check or a merge -- expected [false,{"parked":false,"refused":true,"reason":"gate-in-flight","message":"a gate run (self-check or merge) is live for this worker; park after it settles"}] got [false,{"parked":true,"workerSessionId":"a8b06c7f-8fa0-47f1-9609-29588df530ad","wakeId":"6af533b8-140a-46a1-9efe-3040fcb4a13c","wakeAt":"2026-12-06T08:26:21.436Z"}]
+        x the refusal changed nothing: the gate is still running, both wakes are pending and no park event exists -- expected [true,{"listed":true,"processState":"live","parked":false,"parkedWakeAt":null,"wakes":["a54bdf5a-9abf-4d01-8a8e-22dc7d779bb5","ba370b08-3adf-4abe-95ae-99b6523e1306"],"events":[],"boots":1,"archived":false}] got [true,{"listed":true,"processState":"live","parked":true,"parkedWakeAt":"2026-12-06T08:26:21.436Z","wakes":["6af533b8-140a-46a1-9efe-3040fcb4a13c","a54bdf5a-9abf-4d01-8a8e-22dc7d779bb5","ba370b08-3adf-4abe-95ae-99b6523e1306"],"events":["6968a4bc-0f74-4906-82b9-e8b20052775b"],"boots":1,"archived":fal
+        x (control) once the gate has settled the same worker parks, with its own wake pending -- expected [true,true] got [true,false]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 8 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:27120) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] worker-park-is-refused-while-the-worker-has-a-gate-self-check-running-and-the-gate-and-both-its-wakes-are-left-alone: kept <home>\AppData\Local\Temp\judge-failures\worker-park-is-refused-while-the-worker-has-a-gate-self-check-running-and-the-ga-1796485584310.log
+
+EXIT=1

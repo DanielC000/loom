@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=10251008KB min=2621440KB waited=0s at 2026-12-10T15:58:07.963Z
+OK   m6839-a-diverted-batch-verdict-is-served-from-the-cache-r33  exit=1  killed (rule-3 confirmed) by merge-batch-refused-by-a-divert-in-its-gate-starts-no-fallback-files-one-event-and-lands-on-a-second-call-after-the-restore: x the second call, with the same workers, ran the gate again (two runs in all), not a replay of the divert verdict -- expected [false,2] got [false,1]  332s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

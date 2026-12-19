@@ -1,0 +1,3 @@
+RAM-GATE FreePhysicalMemory=3257612KB min=2621440KB waited=0s at 2026-12-10T03:05:28.888Z
+sandbox-env selftest: ok
+EXIT=0

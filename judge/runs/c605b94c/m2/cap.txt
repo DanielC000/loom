@@ -1,0 +1,14 @@
+RAM-GATE FreePhysicalMemory=1325284KB min=524288KB waited=0s at 2026-12-05T22:48:34.039Z
+mutant cap: file=crates/loom-gateway/src/listener/drain.rs filter=listener:: fleet::
+find:    (n < self.cap).then_some(n + 1)
+replace: Some(n + 1)
+find-count=1
+test listener::drain::tests::the_cap_refuses_a_drain_over_it_and_frees_a_slot_when_one_ends ... FAILED
+test listener::drain::tests::over_the_cap_a_dropped_connection_is_closed_at_once_without_a_drain ... FAILED
+thread 'listener::drain::tests::the_cap_refuses_a_drain_over_it_and_frees_a_slot_when_one_ends' (2927306) panicked at crates/loom-gateway/src/listener/drain.rs:249:9:
+thread 'listener::drain::tests::over_the_cap_a_dropped_connection_is_closed_at_once_without_a_drain' (2927305) panicked at crates/loom-gateway/src/listener/drain.rs:263:9:
+test result: FAILED. 59 passed; 2 failed; 0 ignored; 0 measured; 240 filtered out; finished in 3.23s
+error: test failed, to rerun pass `-p loom-gateway --lib`
+CARGO-EXIT=101
+restored-diff=none
+EXIT=0

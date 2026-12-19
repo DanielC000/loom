@@ -1,0 +1,21 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  pty-held-fyi-wakes-no-turn-and-rides-the-next-ordinary-turn-first-with-the-real-text-last-but-never-a-slash-command-turn  the wake-parked idle notice of a worker whose turn ended is held on an idle manager and starts no turn, a slash command typed to the manager reaches it bare, and the next ordinary turn carries the notice in one block ahead of its own text  (11 checks, 41062ms)
+        x (rides) the ordinary turn starts with the block header counting one held notice -- ORD-46936-mx0v1n2x-3
+
+[loom:fyi, no action needed] 1 background notice(s) held until this turn — informational only, nothing below this block asks you to reply to them:
+- [loom:worker-idle] worker a8c
+        x (rides) the block ends at its closing tag and the turn's own text follows it, last and alone -- 03.947Z) — no reply owed; it will continue on its own. Only step in if you want to redirect it: worker_transcript a8c2dfa4-6374-48b7-8408-2d2acb68ee77 to check on it, or worker_message it.
+[/loom:fyi]
+        x (rides) the block carries the worker's wake-parked notice as its one line -- you to reply to them:
+- [loom:worker-idle] worker a8c2dfa4-6374-48b7-8408-2d2acb68ee77 (task ff0e0ad7-9ab0-41c2-a43d-4f4b58b66597) reported worker_report(progress) and is parked on its OWN scheduled wake (self-resumes at 2026-11-29T06:26:03.947Z) — no reply owed; it will continue on its own. Only step in if you want to redirect it: worker_transcript a8c2dfa4-6374-48b7-8408-2d2acb68ee77 to check on it,
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 11 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:46936) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] pty-held-fyi-wakes-no-turn-and-rides-the-next-ordinary-turn-first-with-the-real-text-last-but-never-a-slash-command-turn: kept <home>\AppData\Local\Temp\judge-failures\pty-held-fyi-wakes-no-turn-and-rides-the-next-ordinary-turn-first-with-the-real--1795897574151.log
+
+EXIT=1

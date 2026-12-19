@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m6331-the-batch-does-not-skip-a-policy-blocked-candidate",
+  "firstPass": "killed",
+  "scenario": "merge-batch-lands-the-unblocked-candidates-and-reports-the-policy-blocked-one-not-started-until-its-policy-is-met",
+  "check": "the unblocked candidates landed and the blocked one did not -- expected [[\"loom/0c0c6e410eed\",\"loom/fbb8f32d99dc\"],false,true,true] got [[\"loom/0c0c6e410eed\",\"loom/12d236b6a487\",\"loom/fbb8f32d99dc\"],true,true,true]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the unblocked candidates landed and the blocked one did not -- expected [[\"loom/9dfa0570ab63\",\"loom/cec7e462d85e\"],false,true,true] got [[\"loom/9dfa0570ab63\",\"loom/cec7e462d85e\",\"loom/d80051284d1f\"],true,true,true]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the unblocked candidates landed and the blocked one did not -- expected [[\"loom/29de17a7ec85\",\"loom/6d08343f6714\"],false,true,true] got [[\"loom/29de17a7ec85\",\"loom/6d08343f6714\",\"loom/7e87b8d609c3\"],true,true,true]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "f244c5ca5c7ab89ad9fcb91ce73f4c59bc6fdfc6",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-08T08:05:16.714Z"
+ }
+]

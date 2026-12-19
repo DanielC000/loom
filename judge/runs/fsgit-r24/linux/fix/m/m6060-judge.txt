@@ -1,0 +1,15 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-5f43f96db49118c9f082e61812d48fcf3ba7cd3e-ede984a6-lane2/packages/daemon/.judge-mutant-m6060-a-kept-file-that-no-claimant-shares-gets-the-shared-file-wording/index.js
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+FAIL  merge-quarantine-clear-keeps-an-unmatched-corrupt-latch-file-the-other-repository-still-needs-and-says-the-cleared-one-will-not-re-divert  a clear by path of one of two registered repositories that both name an unmatched corrupt latch file keeps the file and says the cleared one will not re-divert  (4 checks, 2426ms)
+        x (clear A) the whole reason is the one for a kept file whose other claimants are not sharing a corrupt claim: A will not re-divert -- expected "this identity's own quarantine is lifted and will NOT itself re-divert, but a latch file it referenced is still needed by 1 other claimant(s) that still structurally depend on it (<home>/loom-judge/r-5f43f96db49118c9f082e61812d48fcf3ba7cd3e-ede984a6/t/ljr-8g2c7J) — it stays on disk, and every got "this identity's own quarantine record is lifted, but it shares a corrupt/unreadable latch file that is still needed by 0 other pending claimant(s) () — the file stays on disk, so this identity MAY RE-DIVERT from that shared latch on the next restart, along with those claimants, until the shared lat
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 4 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:697925) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] merge-quarantine-clear-keeps-an-unmatched-corrupt-latch-file-the-other-repository-still-needs-and-says-the-cleared-one-will-not-re-divert: kept <home>/loom-judge/r-5f43f96db49118c9f082e61812d48fcf3ba7cd3e-ede984a6/t/judge-failures/merge-quarantine-clear-keeps-an-unmatched-corrupt-latch-file-the-other-repositor-1796627369853.log
+
+EXIT=1

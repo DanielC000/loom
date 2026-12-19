@@ -1,0 +1,11 @@
+--- a/judge/ci/request.mjs
++++ b/judge/ci/request.mjs
+@@ -32,7 +32,7 @@
+   const p = [];
+   for (const k of Object.keys(req)) if (!KEYS.includes(k)) p.push(`unknown key ${JSON.stringify(k)}`);
+   if (!MODES.includes(req.mode)) p.push(`mode must be one of: ${MODES.join(", ")}`);
+-  for (const [mode, keys] of Object.entries(MODE_KEYS)) if (mode !== req.mode) for (const k of keys) if (req[k] !== undefined) p.push(`${k} belongs to ${mode} mode only`);
++  for (const [mode, keys] of Object.entries(MODE_KEYS)) if (mode !== req.mode && !(req.mode === "scenarios" && mode === "cargo")) for (const k of keys) if (req[k] !== undefined) p.push(`${k} belongs to ${mode} mode only`);
+   if (!Array.isArray(req.oses) || !req.oses.length || new Set(req.oses).size !== req.oses.length || req.oses.some((o) => !known(RUNNERS, o))) p.push(`oses must be a non-empty list without repeats of: ${Object.keys(RUNNERS).join(", ")}`);
+   if (typeof req.tag !== "string" || !/^[\w.-]{1,40}$/.test(req.tag)) p.push("tag must be 1-40 characters of [A-Za-z0-9_.-]");
+   if (req.retention_days !== undefined && !isInt(req.retention_days, 1, 90)) p.push("retention_days must be an integer from 1 to 90");

@@ -1,0 +1,7 @@
+RAM-GATE FreePhysicalMemory=3211864KB min=2621440KB waited=0s at 2026-12-13T12:23:18.291Z
+OK   m7289-solo-guard-normalises-only-the-projects-path-noop-order-r39  exit=1  killed (rule-3 confirmed) by landing-advances-the-watermark-after-a-no-op-rebind-to-the-trailing-separator-spelling-and-back-to-the-plain-repo-while-the-gate-runs: x (setup) the seeding landing merges and stores the watermark at the tip -- expected [true,"5954a69ea954ed31e2b1e97934a71a219b3b340c"] got [true,null]  299s
+OK   m7290-solo-guard-normalises-only-the-callers-path-noop-order-r39  exit=1  killed (rule-3 confirmed) by landing-advances-the-watermark-after-a-no-op-rebind-to-the-trailing-separator-spelling-and-back-to-the-plain-repo-while-the-gate-runs: x (setup) the seeding landing merges and stores the watermark at the tip -- expected [true,"09ab63e9965052b8702dc94ad2a6028e66aac194"] got [true,null]  173s
+OK   m7297-solo-guard-normalises-only-the-callers-path-on-the-noop-order-alone-r39  exit=1  killed (rule-3 confirmed) by landing-advances-the-watermark-after-a-no-op-rebind-to-the-trailing-separator-spelling-and-back-to-the-plain-repo-while-the-gate-runs: x (setup) the seeding landing merges and stores the watermark at the tip -- expected [true,"c4097c0c037656eb0b7501cd041033f4b49f2806"] got [true,null]  179s
+
+3/3 mutants killed (rule-3 confirmed) [3 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

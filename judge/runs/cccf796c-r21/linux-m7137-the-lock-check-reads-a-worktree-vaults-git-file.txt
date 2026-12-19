@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=10822700KB min=2621440KB waited=0s at 2026-12-12T17:30:29.597Z
+OK   m7137-the-lock-check-reads-a-worktree-vaults-git-file  exit=1  killed (rule-3 confirmed) by vault-ticker-reads-a-linked-worktree-vaults-lock-and-marker-in-its-private-git-dir-and-files-one-stale-and-one-cleared-event: x the stale event names the worktree vault and the lock in its PRIVATE git dir, not a path under the vault's .git file -- expected ["014548b2-1ca2-4f2  301s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

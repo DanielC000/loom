@@ -1,0 +1,58 @@
+[
+ {
+  "id": "m6330-a-merged-worker-with-a-lingering-worktree-directory-is-not-idempotent",
+  "firstPass": "survived",
+  "scenario": null,
+  "check": null,
+  "error": null,
+  "confirmation": null,
+  "judgeSha": "afedf259f064fae88dad5c32fa8a8463f664b988",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-08T06:34:30.994Z"
+ },
+ {
+  "id": "m6332-the-batch-commit-gets-no-fallback-identity",
+  "firstPass": "killed",
+  "scenario": "merge-batch-with-no-git-identity-commits-under-the-fallback-identity-and-keeps-the-workers-author",
+  "check": "the batch lands both candidates -- expected [\"pass\",true,2] got [\"skipped\",false,0]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the batch lands both candidates -- expected [\"pass\",true,2] got [\"skipped\",false,0]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the batch lands both candidates -- expected [\"pass\",true,2] got [\"skipped\",false,0]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "afedf259f064fae88dad5c32fa8a8463f664b988",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-08T06:34:30.994Z"
+ }
+]

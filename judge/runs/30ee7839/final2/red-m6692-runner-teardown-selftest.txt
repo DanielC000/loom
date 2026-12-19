@@ -1,0 +1,26 @@
+RAM-GATE FreePhysicalMemory=2981784KB min=2621440KB waited=0s at 2026-12-09T12:50:41.258Z
+[diag] rt-red-check: kept <home>\AppData\Local\Temp\rts-XukngW\rt-red-check-1796820642933.log
+[diag] rt-thrown: kept <home>\AppData\Local\Temp\rts-XukngW\rt-thrown-1796820642945.log
+[diag] rt-no-checks: kept <home>\AppData\Local\Temp\rts-XukngW\rt-no-checks-1796820642957.log
+[diag] rt-red-check: kept <home>\AppData\Local\Temp\rts-XukngW\rt-red-check-1796820644695.log
+[diag] rt-thrown: kept <home>\AppData\Local\Temp\rts-XukngW\rt-thrown-1796820644699.log
+[diag] rt-no-checks: kept <home>\AppData\Local\Temp\rts-XukngW\rt-no-checks-1796820644706.log
+[diag] rt-teardown-only: kept <home>\AppData\Local\Temp\rts-XukngW\rt-teardown-only-1796820644718.log
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: tier 2: exactly one TEARDOWN-RETRY line
+
+0 !== 1
+
+    at file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/908e11b13554/judge/tools/runner-teardown-selftest.mjs:60:8 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 0,
+  expected: 1,
+  operator: 'strictEqual'
+}
+
+Node.js v22.16.0
+EXIT=1

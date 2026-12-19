@@ -1,0 +1,70 @@
+RAM-GATE FreePhysicalMemory=3576288KB min=524288KB waited=0s at 2026-12-08T16:47:48.804Z
+judgebox run, commit b3d16d761214cc097367bce175e8d2fe74e05493 tree 17b1a79fe3d3f1318026ddc414101873e6c4bc69 (card 6f09b933, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/6f09b933/mutants.json m6529 m6530 m6531 m6532 m6533 m6534 m6535 m6536
+MEM MemAvailable: 11471408 kB
+== control (unmutated): loom lib a_world_read_for_another_project  ran=1 failed=0
+== m6529 a-world-read-for-another-project-is-accepted  file=crates/loom/src/spawn/prepare.rs  filter=a_world_read_for_another_project
+-  if input.world.project_id.as_deref() != spawn_project {
++  if false && input.world.project_id.as_deref() != spawn_project {
+m6529 KILLED ran=1 failed=1
+test spawn::prepare::tests::a_world_read_for_another_project_is_refused_before_anything_is_written ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 214 filtered out; finished in 0.00s
+thread 'spawn::prepare::tests::a_world_read_for_another_project_is_refused_before_anything_is_written' (4189807) panicked at crates/loom/src/spawn/prepare/tests.rs:400:5:
+== control (unmutated): loom lib a_secret_in_the_map_alone_forces_the_file  ran=1 failed=0
+== m6530 the-closure-no-longer-reads-the-map-for-a-secret  file=crates/loom/src/spawn/prepare.rs  filter=a_secret_in_the_map_alone_forces_the_file
+-  if !(mcp_config_has_secret(&input.mcp_servers) || has_token) {
++  if !(false || has_token) {
+m6530 KILLED ran=1 failed=1
+test spawn::prepare::tests::a_secret_in_the_map_alone_forces_the_file_whether_it_is_an_env_value_or_a_header ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 214 filtered out; finished in 0.00s
+thread 'spawn::prepare::tests::a_secret_in_the_map_alone_forces_the_file_whether_it_is_an_env_value_or_a_header' (4190699) panicked at crates/loom/src/spawn/prepare/tests.rs:361:9:
+== control (unmutated): loom-engine lib a_secret_is_any_truthy_value  ran=1 failed=0
+== m6531 a-secret-is-again-only-a-non-empty-string  file=crates/loom-engine/src/settings.rs  filter=a_secret_is_any_truthy_value
+-  .is_some_and(|values| values.values().any(loom_contract::js_json::is_js_truthy))
++  .is_some_and(|values| values.values().any(|v| v.as_str().is_some_and(|s| !s.is_empty())))
+m6531 KILLED ran=1 failed=1
+test settings::tests::a_secret_is_any_truthy_value_not_only_a_string ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 428 filtered out; finished in 0.00s
+thread 'settings::tests::a_secret_is_any_truthy_value_not_only_a_string' (964) panicked at crates/loom-engine/src/settings/tests.rs:439:9:
+== control (unmutated): loom lib a_claimed_skill_is_trusted_only  ran=1 failed=0
+== m6532 a-claimed-skill-is-trusted-by-name-alone  file=crates/loom/src/spawn/skill_scan.rs  filter=a_claimed_skill_is_trusted_only
+-  if claimed_names.contains(&name) && is_unmodified_placement(&name, &skill_dir, claimed_fingerprints) {
++  if claimed_names.contains(&name) {
+m6532 KILLED ran=1 failed=1
+test spawn::skill_scan::tests::a_claimed_skill_is_trusted_only_while_its_content_still_matches_the_fingerprint_recorded_at_placement ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 214 filtered out; finished in 0.00s
+thread 'spawn::skill_scan::tests::a_claimed_skill_is_trusted_only_while_its_content_still_matches_the_fingerprint_recorded_at_placement' (2512) panicked at crates/loom/src/spawn/skill_scan/tests.rs:65:5:
+  left: 0
+ right: 1
+== control (unmutated): loom lib a_codex_provider_on_the_bound_profile  ran=1 failed=0
+== m6533 the-grant-projection-passes-the-codex-provider  file=crates/loom/src/spawn/grants.rs  filter=a_codex_provider_on_the_bound_profile
+-  slice.allow_delta = bound.allow_delta.clone();
++  slice.allow_delta = bound.allow_delta.clone();
+        slice.codex_provider = bound.codex_provider.clone();
+m6533 KILLED ran=1 failed=1
+test spawn::grants::tests::a_codex_provider_on_the_bound_profile_is_invisible_to_the_check_as_in_the_reference ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 214 filtered out; finished in 0.00s
+thread 'spawn::grants::tests::a_codex_provider_on_the_bound_profile_is_invisible_to_the_check_as_in_the_reference' (3308) panicked at crates/loom/src/spawn/grants/tests.rs:39:5:
+  left: Some("cannot spawn as role \"manager\": the bound profile's own role is \"worker\" and it (or this agent) carries human-set codexProvider (it points the codex harness at a model endpoint billed to a stored Connection's API key — a spend surface) — ask the human to authorize this spawn, or re
+ right: None
+== control (unmutated): loom claim_builder a_resumed_worker_counts_against  ran=1 failed=0
+== m6534 a-plain-resume-drops-the-rows-manager  file=crates/loom/src/spawn/claim.rs  filter=a_resumed_worker_counts_against
+-  let held = Held { task_id: task.map(str::to_owned), manager_id: session.parent_session_id.clone() };
++  let held = Held { task_id: task.map(str::to_owned), manager_id: None };
+m6534 KILLED ran=1 failed=1
+test a_resumed_worker_counts_against_its_own_managers_cap ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 15 filtered out; finished in 0.14s
+== control (unmutated): loom claim_builder a_store_that_cannot_answer  ran=1 failed=0
+== m6535 an-unreadable-parked-fact-lets-the-start-through  file=crates/loom/src/spawn/claim.rs  filter=a_store_that_cannot_answer
+-  Some(ClaimRefused::facts_unavailable(mode, Some(task)))
++  None
+m6535 KILLED ran=1 failed=1
+test a_store_that_cannot_answer_refuses_the_start_instead_of_passing_it ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 15 filtered out; finished in 0.21s
+== control (unmutated): loom-store lib a_retirement_after_the_park  ran=1 failed=0
+== m6536 a-retirement-after-the-park-no-longer-ends-it  file=crates/loom-store/src/session_parked.rs  filter=a_retirement_after_the_park
+-             AND ({retired} IS NULL OR {retired} <= {parked})
++             AND 1 = 1
+m6536 MISBUILT error: named argument never used | error: could not compile `loom-store` (lib test) due to 1 previous error
+EXIT-mutants=0
+EXIT=0

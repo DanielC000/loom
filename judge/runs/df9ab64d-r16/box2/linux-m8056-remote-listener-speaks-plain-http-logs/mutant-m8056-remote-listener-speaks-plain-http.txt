@@ -1,0 +1,16 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-157c13bff5f1106f4d616b910b7f152ebb4ea50f-f2352876-lane1/packages/daemon/.judge-mutant-m8056-remote-listener-speaks-plain-http/index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+FAIL  rest-remote-listener-is-a-separate-tls-server-whose-every-request-is-remote-class  with remote access enabled on a loopback-range bind, a gateway token and a TLS pair, the daemon opens a second listener on its own port that speaks TLS only (the loopback listener stays plain HTTP), where a request without a token is refused with the token-required body even from a loopback peer, a write is Tier-0 forbidden even with a token, the browser origin must be the listener's own, and a WebSocket upgrade is forwarded  (5 checks, 1917ms)
+        x (A) the remote listener serves a TLS GET carrying the gateway token -- expected 200 got 0
+        ! TypeError: Cannot read properties of undefined (reading 'slice') |     at Object.run (file://<home>/loom-judge/r-157c13bff5f1106f4d616b910b7f152ebb4ea50f-f2352876-lane1/judge/scenarios/b1-rest-r16-remote-listener.mjs:33:117) |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5) |     at async runPasses (file://<home>/loom-judge/r-157c13bff5f1106f4d616b910b7f152ebb4ea50f-f2352876-lane1/judge/lib/runner.mjs:292:9)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 5 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:650082) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] rest-remote-listener-is-a-separate-tls-server-whose-every-request-is-remote-class: kept <home>/loom-judge/r-157c13bff5f1106f4d616b910b7f152ebb4ea50f-f2352876/out-kept-failures-linux-m8056-remote-listener-speaks-plain-http/rest-remote-listener-is-a-separate-tls-server-whose-every-request-is-remote-clas-1797501707524.log
+
+EXIT=1

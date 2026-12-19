@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7143-the-context-watcher-never-escalates",
+  "firstPass": "killed",
+  "scenario": "db-context-watcher-nudge-state-persists-across-a-restart-paces-the-renudge-by-the-cadence-and-escalates-once-at-the-cap",
+  "check": "(S) the manager planted at the cap draws its escalation",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(S) the manager planted at the cap draws its escalation",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(S) the manager planted at the cap draws its escalation",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "7b678ea402a4883fb4643a5444c55869cb1c516f",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-12T19:07:57.398Z"
+ }
+]

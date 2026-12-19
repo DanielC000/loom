@@ -1,0 +1,15 @@
+judge: target=unset elements=2 daemon=/opt/hostedtoolcache/node/22.23.5/x64/bin/node <home>/work/loom/loom/packages/daemon/.judge-mutant-m7725-a-usage-cap-replay-drops-the-turns-owner-text/index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+FAIL  pty-companion-turn-killed-by-a-usage-cap-is-replayed-with-its-reply-route-and-owner-text  a companion's in-app owner turn that a usage-cap park interrupted is typed again by the watcher's resume and its tool call is proposed again, not refused for a missing route or missing owner text  (7 checks, 10960ms)
+        x the replayed turn's call reaches the pending proposal's confirm step, so it has its owner text and route -- expected ["confirm-mismatch","that doesn't contain the exact confirm token — ask the owner to reply again with it verbatim"] got [null,"no owner text this turn — board_relocate can only act on an owner-authored turn"]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 7 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:3640) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] pty-companion-turn-killed-by-a-usage-cap-is-replayed-with-its-reply-route-and-owner-text: kept <home>/work/loom/loom/out-kept-failures-linux-m7725-a-usage-cap-replay-drops-the-turns-owner-text/pty-companion-turn-killed-by-a-usage-cap-is-replayed-with-its-reply-route-and-ow-1797485250631.log
+
+EXIT=1

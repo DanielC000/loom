@@ -1,0 +1,25 @@
+RAM-GATE FreePhysicalMemory=4353732KB min=524288KB waited=0s at 2026-12-15T13:06:30.731Z
+# MemAvailable=11332304kB min=6815744kB
+# source sha (git get-tar-commit-id of the uploaded archive): 5afc6800b85d8bc648615c93688f353c4d2bba57
+# leg: mutants  args: 
+# rustc 1.99.0 (b940084d7 2026-09-28)
+TREE BEFORE
+tree-hash-1 (sha1 of git ls-files -s): 2977f3cb5028a39df7f7e9976cd85965221eda06
+tree-hash-2 (sha256 of sorted per-file sha256 of crates/**/*.rs): 028a7a01be52aa6a70df72b058cfc217fb724ce9e410cd1d94ce8c6f3ef15dbd
++ node judge/tools/scheduler-mutate.mjs claim-after-start,no-reentrancy-guard,pause-ignored,usage-ignored,deferral-written-every-tick,deferral-ignores-a-changed-reason,cap-breaks-the-pass,no-in-tick-count,manager-cap-counts-auditors,gone-agent-stays-enabled
+RED       claim-after-start  [predicted-killer-failed] <- scheduler::tests::a_start_that_fails_has_already_consumed_its_slot_and_is_recorded_never_retried
+RED       no-reentrancy-guard  [predicted-killer-failed] <- scheduler::tests::two_overlapping_ticks_start_a_due_schedule_once
+RED       pause-ignored  [predicted-killer-failed] <- scheduler::tests::a_pause_or_a_usage_limit_holds_every_slot_untouched_until_it_clears
+RED       usage-ignored  [predicted-killer-failed] <- scheduler::tests::a_pause_or_a_usage_limit_holds_every_slot_untouched_until_it_clears
+RED       deferral-written-every-tick  [predicted-killer-failed] <- scheduler::tests::the_manager_cap_defers_a_manager_and_records_the_deferral_on_a_transition_only
+RED       deferral-ignores-a-changed-reason  [predicted-killer-failed] <- scheduler::tests::the_manager_cap_defers_a_manager_and_records_the_deferral_on_a_transition_only
+RED       cap-breaks-the-pass  [predicted-killer-failed] <- scheduler::tests::a_capped_manager_never_blocks_an_auditor_behind_it_and_the_auditor_budget_is_its_own
+RED       no-in-tick-count  [predicted-killer-failed] <- scheduler::tests::each_start_counts_against_the_budget_within_the_tick
+RED       manager-cap-counts-auditors  [predicted-killer-failed] <- scheduler::tests::the_manager_cap_defers_a_manager_and_records_the_deferral_on_a_transition_only
+RED       gone-agent-stays-enabled  [predicted-killer-failed] <- scheduler::tests::a_schedule_whose_agent_is_gone_is_disabled_silently_and_the_pass_goes_on
+EXIT=0
+TREE AFTER
+tree-hash-1 (sha1 of git ls-files -s): 2977f3cb5028a39df7f7e9976cd85965221eda06
+tree-hash-2 (sha256 of sorted per-file sha256 of crates/**/*.rs): 028a7a01be52aa6a70df72b058cfc217fb724ce9e410cd1d94ce8c6f3ef15dbd
+GIT-DIFF-LINES=0
+EXIT=0

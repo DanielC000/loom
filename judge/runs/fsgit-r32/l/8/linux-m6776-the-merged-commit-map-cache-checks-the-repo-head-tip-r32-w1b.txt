@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=11363972KB min=2621440KB waited=0s at 2026-12-10T11:58:52.803Z
+OK   m6776-the-merged-commit-map-cache-checks-the-repo-head-tip-r32-w1b  exit=1  killed (rule-3 confirmed) by boot-sweep-reads-two-bases-for-one-repository-when-two-projects-share-its-path: x both of project 1's workers (read against main, the second after project 2's read) are kept: no merge done, in review, worktree and branch kept -- e  650s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

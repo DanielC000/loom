@@ -1,0 +1,53 @@
+chunk 10/12: 24 of 297 scenarios
+merge-quarantine-internal-routes
+audit-repo-reads
+connections-create-name-collisions-across-kinds
+orch-worker-advisories-short-hold-redirect-count-and-idle
+setup-templates-human-apply-onto-the-reserved-project-keeps-the-manager-role
+requests-stale-flag-follows-the-routing-session
+companion-decision-resolve-confirm-flow
+connections-ssh-create-edit-and-guards
+contract-responses-tasks-board
+contract-tools-list-workspace-auditor
+e2e-connections-api-key-header-and-host-rules
+e2e-profile-harness-persistence
+requests-question-resolve-uses-the-owners-words
+mcp-project-scoping
+merge-quarantine-auto-clears-when-the-held-process-dies
+orch-schedule-tools
+gate-concurrency-is-bounded-by-the-cap
+orchestration-pause-resume-kill
+platform-session-levers
+rest-board-defaults
+rest-vault-write-read
+session-mcp-call-audit
+setup-project-create-init-and-reads
+tasks-authenticated-request
+
+PASS  merge-quarantine-internal-routes  the loopback quarantine routes validate their bodies, report nothing quarantined on a clean repo, and list no entries  (13 checks, 1672ms)
+PASS  audit-repo-reads  repo_read_file, repo_grep and repo_glob read the source repo with bounds and refuse paths that leave it, binary files and bad patterns  (20 checks, 5514ms)
+PASS  connections-create-name-collisions-across-kinds  a connection name collides across api-key, ssh and oauth creates and after trimming, nothing is persisted by a refusal, and names are case-sensitive  (21 checks, 100ms)
+PASS  orch-worker-advisories-short-hold-redirect-count-and-idle  worker_message carries no advisory on an idle delivery or a short hold, and worker_redirect's advisory names the exact discarded count and the re-send remedy only when something was discarded  (8 checks, 26671ms)
+PASS  setup-templates-human-apply-onto-the-reserved-project-keeps-the-manager-role  a human template apply onto the reserved setup home succeeds with its manager-role Orchestrator agent  (3 checks, 1625ms)
+PASS  requests-stale-flag-follows-the-routing-session  a pending ask whose routing session is live reads stale:false, once that session exits it reads stale:true, and an answered ask is never stale  (5 checks, 11583ms)
+PASS  companion-decision-resolve-confirm-flow  decision_resolve needs the owner's own turn, proposes a confirm code the owner must type back, then resolves the request as the owner's answer, stays warm for ordinary decisions, and refuses an option, a note or a project it was not given  (22 checks, 35782ms)
+PASS  connections-ssh-create-edit-and-guards  an SSH connection needs a parseable key and a pinned fingerprint, edits are validated, and a re-pin refuses a stale or unreadable fingerprint  (32 checks, 95ms)
+PASS  contract-responses-tasks-board  tasks_create, tasks_get, tasks_list and tasks_update answer with their full pinned response shapes  (8 checks, 5145ms)
+PASS  contract-tools-list-workspace-auditor  a workspace auditor's mounts are pinned in full  (7 checks, 5132ms)
+PASS  e2e-connections-api-key-header-and-host-rules  apiKeyHeader is stored, validated and cleared on an api-key connection only; a URL-shaped host is refused naming the scheme; plain http is an explicit opt-in  (22 checks, 53ms)
+PASS  e2e-profile-harness-persistence  a profile's harness persists, a partial PUT omitting it keeps it with its siblings, codex is refused alongside restrictedTools, and a clear-then-switch lands atomically  (16 checks, 30ms)
+PASS  requests-question-resolve-uses-the-owners-words  question_resolve records the owner's own latest message as the answer, refuses without one, and never for an option that was not offered; clear-ssh-approval refuses a non-ssh request  (8 checks, 11033ms)
+PASS  mcp-project-scoping  a session's MCP tools only ever see its own project's board  (4 checks, 9871ms)
+PASS  merge-quarantine-auto-clears-when-the-held-process-dies  in the process that raised it, a latch lifts itself once the unconfirmed git process is gone, with no human clear, and the merge then goes through  (5 checks, 73666ms)
+PASS  orch-schedule-tools  schedule_create validates its cron, and get/update/list round-trip the same schedule  (11 checks, 6043ms)
+PASS  gate-concurrency-is-bounded-by-the-cap  worker self-check gates from different workers never run more at once than gate_queue's cap  (1 checks, 73274ms)
+PASS  orchestration-pause-resume-kill  pause blocks worker spawns fleet-wide, resume reopens them, kill stops every live worker  (7 checks, 8223ms)
+PASS  platform-session-levers  the Lead spawns plain and manager sessions, reads their transcript, messages, stops and reaps them, and refuses the roles it may never mint  (27 checks, 9233ms)
+PASS  rest-board-defaults  a fresh project's board has the default columns and roles  (2 checks, 148ms)
+PASS  rest-vault-write-read  vault file write/read/list round trip within the project vault  (4 checks, 564ms)
+PASS  session-mcp-call-audit  every MCP tool call a session makes is recorded and readable over REST with its router, tool and outcome  (3 checks, 5054ms)
+PASS  setup-project-create-init-and-reads  project_create and project_init bind a project through the agent validator and refuse bad paths and human-only config; project_get and list_all_projects read it back  (18 checks, 5700ms)
+PASS  tasks-authenticated-request  authenticated_request calls a granted connection with the secret injected server-side, refuses caller auth headers, bad paths, ungranted connections and redirects, and never echoes the secret  (12 checks, 9864ms)
+
+24/24 scenarios green, 279 checks, 0 skipped
+CHUNK 10/12 EXIT=0

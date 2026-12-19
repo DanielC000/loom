@@ -1,0 +1,67 @@
+RAM-GATE FreePhysicalMemory=29442644KB min=524288KB waited=0s at 2026-12-19T09:28:06.837Z
+judgebox run, commit c67cb96ef75bf9881c72295428a1c00ad37d643a tree c6fc964178b61ec2786f283e0e2f6a55179a1e90 (card b9352b96, leg mutant-loomrc-m8672-recycle-skips-inherit, fresh git archive via box-cargo-leg.sh, --locked, nice 10)
+DISK-FREE-KB 85781948
+MEM MemAvailable: 11322120 kB
+patching file crates/loom/src/resume/recycle.rs
+   Compiling loom-fspath v0.0.0 (<home>/loom-judge/b9352b96-mutant-loomrc-m8672-recycle-skips-inherit-36430/crates/loom-fspath)
+   Compiling loom-pty v0.0.0 (<home>/loom-judge/b9352b96-mutant-loomrc-m8672-recycle-skips-inherit-36430/crates/loom-pty)
+   Compiling loom-sqlite-handle v0.0.0 (<home>/loom-judge/b9352b96-mutant-loomrc-m8672-recycle-skips-inherit-36430/crates/loom-sqlite-handle)
+   Compiling loom v0.0.0 (<home>/loom-judge/b9352b96-mutant-loomrc-m8672-recycle-skips-inherit-36430/crates/loom)
+   Compiling loom-contract v0.0.0 (<home>/loom-judge/b9352b96-mutant-loomrc-m8672-recycle-skips-inherit-36430/crates/loom-contract)
+   Compiling loom-authz v0.0.0 (<home>/loom-judge/b9352b96-mutant-loomrc-m8672-recycle-skips-inherit-36430/crates/loom-authz)
+   Compiling loom-session v0.0.0 (<home>/loom-judge/b9352b96-mutant-loomrc-m8672-recycle-skips-inherit-36430/crates/loom-session)
+   Compiling loom-skills v0.0.0 (<home>/loom-judge/b9352b96-mutant-loomrc-m8672-recycle-skips-inherit-36430/crates/loom-skills)
+   Compiling loom-setup-host v0.0.0 (<home>/loom-judge/b9352b96-mutant-loomrc-m8672-recycle-skips-inherit-36430/crates/loom-setup-host)
+   Compiling loom-store v0.0.0 (<home>/loom-judge/b9352b96-mutant-loomrc-m8672-recycle-skips-inherit-36430/crates/loom-store)
+   Compiling loom-keys v0.0.0 (<home>/loom-judge/b9352b96-mutant-loomrc-m8672-recycle-skips-inherit-36430/crates/loom-keys)
+   Compiling loom-engine v0.0.0 (<home>/loom-judge/b9352b96-mutant-loomrc-m8672-recycle-skips-inherit-36430/crates/loom-engine)
+   Compiling loom-mcp v0.0.0 (<home>/loom-judge/b9352b96-mutant-loomrc-m8672-recycle-skips-inherit-36430/crates/loom-mcp)
+   Compiling loom-gateway v0.0.0 (<home>/loom-judge/b9352b96-mutant-loomrc-m8672-recycle-skips-inherit-36430/crates/loom-gateway)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1m 08s
+     Running unittests src/lib.rs (<home>/loom-judge/b9352b96-mutant-target/debug/deps/loom-d4c6d81e9ff8f20a)
+
+running 13 tests
+test resume::tests::recycle::a_prompt_that_could_not_be_composed_refuses_the_recycle_and_a_composed_one_passes ... ok
+test resume::tests::recycle::a_barred_project_refuses_the_recycle_and_files_the_barred_event_leaving_the_manager_untouched ... ok
+test resume::tests::recycle::only_a_manager_session_is_recycled ... ok
+test resume::tests::recycle::a_row_pinned_grant_is_carried_from_the_old_row_to_the_successor ... ok
+test resume::tests::recycle::a_blank_handoff_is_refused_before_anything_is_written ... ok
+test resume::tests::recycle::a_successor_of_an_unparked_manager_starts_unparked_and_unheld ... ok
+test resume::tests::recycle::a_manager_is_recycled_at_most_once ... ok
+test resume::tests::recycle::a_successor_inherits_the_predecessors_park_and_cap_instant_and_none_of_its_counters ... FAILED
+test resume::tests::recycle::a_recycle_starts_a_linked_marked_successor_one_generation_on_and_hands_it_the_handoff ... ok
+test resume::tests::recycle::the_anti_double_recycle_check_precedes_the_project_and_agent_reads ... ok
+test resume::tests::recycle::a_successor_that_fails_to_start_is_archived_without_the_park_it_inherited ... ok
+test resume::tests::recycle::a_failed_spawn_unlinks_and_archives_the_successor_clears_the_marker_and_files_the_failure_under_the_predecessor ... ok
+test resume::tests::recycle::a_held_successors_handoff_is_delivered_once_and_first_and_a_carried_report_waits_behind_it ... FAILED
+
+failures:
+
+---- resume::tests::recycle::a_successor_inherits_the_predecessors_park_and_cap_instant_and_none_of_its_counters stdout ----
+
+thread 'resume::tests::recycle::a_successor_inherits_the_predecessors_park_and_cap_instant_and_none_of_its_counters' (452274) panicked at crates/loom/src/resume/tests/recycle.rs:250:5:
+assertion `left == right` failed
+  left: (None, None, None)
+ right: (Some("2999-01-01T00:00:00.000Z"), Some("2999-01-01T06:00:00.000Z"), Some("usage limit — resumes 2999-01-01T00:00:00.000Z"))
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- resume::tests::recycle::a_held_successors_handoff_is_delivered_once_and_first_and_a_carried_report_waits_behind_it stdout ----
+
+thread 'resume::tests::recycle::a_held_successors_handoff_is_delivered_once_and_first_and_a_carried_report_waits_behind_it' (452269) panicked at crates/loom/src/resume/tests/recycle.rs:293:5:
+assertion `left == right` failed: the handoff is queued with the report
+  left: 1
+ right: 2
+
+
+failures:
+    resume::tests::recycle::a_held_successors_handoff_is_delivered_once_and_first_and_a_carried_report_waits_behind_it
+    resume::tests::recycle::a_successor_inherits_the_predecessors_park_and_cap_instant_and_none_of_its_counters
+
+test result: FAILED. 11 passed; 2 failed; 0 ignored; 0 measured; 1312 filtered out; finished in 14.59s
+
+error: test failed, to rerun pass `-p loom --lib`
+error: 1 target failed:
+    `-p loom --lib`
+EXIT-mutant-loomrc-m8672-recycle-skips-inherit=101
+EXIT-leg-mutant-loomrc-m8672-recycle-skips-inherit=101
+EXIT=101

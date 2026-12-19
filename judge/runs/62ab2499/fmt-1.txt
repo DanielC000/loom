@@ -1,0 +1,126 @@
+RAM-GATE FreePhysicalMemory=2630916KB min=524288KB waited=0s at 2026-12-08T14:40:00.800Z
+judgebox run, commit 693dc694b8ca470a033364ef0790d07b12fb89d4 tree 3bd1b00f30a03cb20457a3600179bc3da17238a9 (card 62ab2499, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: cargo fmt --all -- --check
+MEM MemAvailable: 10901768 kB
+Diff in <home>/loom-judge/62ab2499-fmt-29477/crates/loom/src/spawn/canonical_root/tests.rs:48:
+     let main = plain_repo(&scratch, "main");
+     let worktree = linked_worktree(&scratch, &main, "wt");
+     assert_eq!(main_checkout_root(&worktree), Some(real(&main)));
+-    assert_eq!(main_checkout_root(&worktree.join("deep")), Some(real(&main)), "a directory that does not exist yet resolves through its parent");
++    assert_eq!(
++        main_checkout_root(&worktree.join("deep")),
++        Some(real(&main)),
++        "a directory that does not exist yet resolves through its parent"
++    );
+ }
+ 
+ #[test]
+Diff in <home>/loom-judge/62ab2499-fmt-29477/crates/loom/src/spawn/prepare/model.rs:8:
+ use loom_contract::enums::{PermissionMode, SessionRole};
+ use loom_contract::secret::Secret;
+ use loom_engine::{
+-    CanonicalRootResolver, ClaudeDirs, CommandLineRefused, DroppedHook, EnvPlatform, LandedMode, LockPlatform, SpawnEnvWarnings, TrustError,
+-    TrustLock,
++    CanonicalRootResolver, ClaudeDirs, CommandLineRefused, DroppedHook, EnvPlatform, LandedMode, LockPlatform, SpawnEnvWarnings,
++    TrustError, TrustLock,
+ };
+ use loom_skills::inject::Injector;
+ use serde_json::Value;
+Diff in <home>/loom-judge/62ab2499-fmt-29477/crates/loom/src/spawn/prepare/model.rs:16:
+ 
+ use crate::spawn::session_files::SessionFilePaths;
+-use crate::spawn_env::ProjectIdRefused;
+ use crate::spawn::trust_pause::TrustPause;
+ use crate::spawn::world::SpawnWorld;
++use crate::spawn_env::ProjectIdRefused;
+ 
+ /// Everything one daemon holds for its whole life and every spawn reads. One value, shared by `Arc`.
+ pub struct PrepareCtx<P: LockPlatform> {
+Diff in <home>/loom-judge/62ab2499-fmt-29477/crates/loom/src/spawn/prepare/tests/deny.rs:65:
+     input.role = Some(SessionRole::Setup);
+     input.world.platform_home = PlatformHomePaths { repo_paths: vec![rebound], vault_path: None };
+     let deny = deny_of(run(&ctx, input));
+-    assert!(deny.iter().any(|rule| rule.starts_with("Edit(") && rule.contains("rebound-lead-home") && rule.contains("CLAUDE.md")), "{deny:?}");
++    assert!(
++        deny.iter().any(|rule| rule.starts_with("Edit(") && rule.contains("rebound-lead-home") && rule.contains("CLAUDE.md")),
++        "{deny:?}"
++    );
+ }
+ 
+ #[test]
+Diff in <home>/loom-judge/62ab2499-fmt-29477/crates/loom/src/spawn/prepare/tests/env.rs:57:
+     raw.process_env = autostart("1");
+     let ctx = Arc::new(raw);
+     let inherited = env_of(&run(&ctx, input(&fx, "s1")).result.unwrap());
+-    assert_eq!(inherited.get("LOOM_OBSIDIAN_PREFLIGHT"), Some(&preflight_script(&fx)), "`env.LOOM_OBSIDIAN_AUTOSTART` is the built env, inherited names included");
++    assert_eq!(
++        inherited.get("LOOM_OBSIDIAN_PREFLIGHT"),
++        Some(&preflight_script(&fx)),
++        "`env.LOOM_OBSIDIAN_AUTOSTART` is the built env, inherited names included"
++    );
+     let mut off = input(&fx, "s2");
+     off.session_env = autostart("0");
+     assert!(!env_of(&run(&ctx, off).result.unwrap()).contains_key("LOOM_OBSIDIAN_PREFLIGHT"), "the project's value wins the merge");
+Diff in <home>/loom-judge/62ab2499-fmt-29477/crates/loom/src/spawn/prepare/tests.rs:245:
+     let fx = Fx::new("prep-heal");
+     fs::write(fx.claude_json(), "{ broken").unwrap();
+     let claude_json = fx.claude_json();
+-    let pause = TrustPause {
+-        entropy: Box::new(|| 0),
+-        sleep: Box::new(move |_| fs::write(&claude_json, "{}").unwrap()),
+-    };
++    let pause = TrustPause { entropy: Box::new(|| 0), sleep: Box::new(move |_| fs::write(&claude_json, "{}").unwrap()) };
+     let ctx = Arc::new(raw_ctx(&fx, pause));
+     let run = run(&ctx, input(&fx, "s1"));
+     run.result.unwrap();
+Diff in <home>/loom-judge/62ab2499-fmt-29477/crates/loom/src/spawn/prepare.rs:123:
+     /// when the lock could not be taken; that is reported, not refused (decision 5b97da80).
+     fn trust(&mut self) -> Result<(), PrepareError> {
+         let ctx = self.ctx;
+-        let trust = TrustContext { dirs: &ctx.dirs, lock: &ctx.trust_lock, resolver: ctx.resolver.as_ref(), retry_limit: ctx.fs_retry_limit };
++        let trust =
++            TrustContext { dirs: &ctx.dirs, lock: &ctx.trust_lock, resolver: ctx.resolver.as_ref(), retry_limit: ctx.fs_retry_limit };
+         let trusted = ensure_trusted_resilient(&trust, &self.input.cwd, &mut || ctx.trust_pause.pause()).map_err(|error| {
+             let failure = TrustFailure::from(&error);
+             tracing::warn!("[claude-config] ensureTrusted failed, so the spawn is refused: {failure}");
+Diff in <home>/loom-judge/62ab2499-fmt-29477/crates/loom/src/spawn/prepare.rs:300:
+ fn settings_refusal(session_id: &str) -> impl Fn(SettingsError) -> PrepareError + '_ {
+     move |error| match error {
+         SettingsError::InvalidHooks { violations, .. } => {
+-            tracing::error!("[pty][settings-invalid] {session_id} — refusing: settings.hooks failed shape validation:\n  {}", violations.join("\n  "));
++            tracing::error!(
++                "[pty][settings-invalid] {session_id} — refusing: settings.hooks failed shape validation:\n  {}",
++                violations.join("\n  ")
++            );
+             PrepareError::SettingsInvalid
+         }
+         SettingsError::NotAbsolute { .. } => PrepareError::SettingsRejected("a hook script path is not absolute"),
+Diff in <home>/loom-judge/62ab2499-fmt-29477/crates/loom/tests/spawn_world.rs:65:
+ async fn any_other_role_or_a_missing_project_reads_no_other_projects() -> TestResult {
+     let (store, _home) = booted("others").await?;
+     sql(&store, SEED).await?;
+-    for (role, project) in [(Some(SessionRole::Manager), Some("me")), (None, Some("me")), (Some(SessionRole::Worker), None), (Some(SessionRole::Worker), Some(""))] {
++    for (role, project) in [
++        (Some(SessionRole::Manager), Some("me")),
++        (None, Some("me")),
++        (Some(SessionRole::Worker), None),
++        (Some(SessionRole::Worker), Some("")),
++    ] {
+         let world = read_spawn_world(&store, role.as_ref(), project).await?;
+         assert!(world.other_projects.is_empty(), "{role:?} {project:?}");
+     }
+Diff in <home>/loom-judge/62ab2499-fmt-29477/crates/loom-store/src/session_cwds/tests.rs:50:
+     seed_session(&conn, "worker", &[("role", "worker"), ("cwd", "/worker")]);
+     insert_project(&conn, "q");
+     insert_agent_row(&conn, "q", "qa");
+-    insert_row(
+-        &conn,
+-        "sessions",
+-        &[("id", "theirs"), ("project_id", "q"), ("agent_id", "qa"), ("role", "platform"), ("cwd", "/theirs")],
+-    );
++    insert_row(&conn, "sessions", &[("id", "theirs"), ("project_id", "q"), ("agent_id", "qa"), ("role", "platform"), ("cwd", "/theirs")]);
+     assert_eq!(cwds_for_project_role(&conn, "p", "platform").unwrap(), ["/mine"]);
+     assert_eq!(cwds_for_project_role(&conn, "q", "platform").unwrap(), ["/theirs"]);
+ }
+EXIT-fmt=1
+EXIT=1

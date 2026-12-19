@@ -1,0 +1,13 @@
+RAM-GATE FreePhysicalMemory=4920988KB min=524288KB waited=1s at 2026-12-16T20:42:22.137Z
+judgebox run, commit 4ff61d6f1884c50c537a1e177f1cc7b5f2e92001 tree 82e01b8f53cd568588aa7e1af46eb372fd0e5dca (card 0cce76a6, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 11218892 kB
+== control (unmutated): loom lib kill_in_flight::the_crash_recoverer_is_held_by_the_latch_the_gateway_pauses  ran=1 failed=0
+== w31 private-latch-for-the-crash-recoverer  file=crates/loom/src/orchestration.rs  filter=kill_in_flight::the_crash_recoverer_is_held_by_the_latch_the_gateway_pauses
+-  ResumeRecoverer::new(resume.clone(), self.pause_control())
++  ResumeRecoverer::new(resume.clone(), Arc::new(PauseLatch::new()))
+w31 KILLED ran=1 failed=1
+test resume::tests::kill_in_flight::the_crash_recoverer_is_held_by_the_latch_the_gateway_pauses ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1133 filtered out; finished in 1.51s
+thread 'resume::tests::kill_in_flight::the_crash_recoverer_is_held_by_the_latch_the_gateway_pauses' (3000918) panicked at crates/loom/src/resume/tests/kill_in_flight.rs:502:5:
+EXIT-mutants=0
+EXIT=0

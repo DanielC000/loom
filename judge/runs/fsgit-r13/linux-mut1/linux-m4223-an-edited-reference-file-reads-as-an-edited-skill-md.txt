@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=9663304KB min=2621440KB waited=0s at 2026-12-03T01:26:09.418Z
+OK   m4223-an-edited-reference-file-reads-as-an-edited-skill-md  exit=1  killed (rule-3 confirmed) by skill-boot-advances-a-pristine-reference-file-with-a-backup-and-never-an-edited-binary-orphaned-or-line-ending-only-one: x (SKILL.md flag) an edited reference file under a pristine SKILL.md reads customized for the skill and not for SKILL.md -- expected [true,false] got   16s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

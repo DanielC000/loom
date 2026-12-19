@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m1894-reading-a-report-drops-no-note",
+  "firstPass": "killed",
+  "scenario": "pty-reading-a-report-drops-only-that-reports-queued-note-and-leaves-an-unread-earlier-one",
+  "check": "reading it dropped the done report's note only: the unread progress note and the unrelated message are still queued -- expected [0,1,1,2] got [1,1,1,3]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "reading it dropped the done report's note only: the unread progress note and the unrelated message are still queued -- expected [0,1,1,2] got [1,1,1,3]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "reading it dropped the done report's note only: the unread progress note and the unrelated message are still queued -- expected [0,1,1,2] got [1,1,1,3]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "7fbf196e72e6c8f692504e9406afe707b1d0f137",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T00:44:14.447Z"
+ }
+]

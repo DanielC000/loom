@@ -1,0 +1,134 @@
+[
+ {
+  "id": "m3066-a-slow-spawn-that-succeeds-draws-a-spawn-failed-notice",
+  "firstPass": "killed",
+  "scenario": "pty-worker-spawn-that-outlasts-the-synchronous-wait-and-succeeds-draws-no-spawn-failed-notice",
+  "check": "(ok) the success drew no notice -- expected 0 got 1",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(ok) the success drew no notice -- expected 0 got 1",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(ok) the success drew no notice -- expected 0 got 1",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "3950ffde11249ed8cff70b6cf4ca00c8ca0ebc62",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T06:25:31.847Z"
+ },
+ {
+  "id": "m3074-the-busy-worker-watcher-flags-an-idle-worker-too",
+  "firstPass": "killed",
+  "scenario": "pty-worker-in-one-turn-past-its-projects-window-draws-one-busy-long-advisory-and-one-worker-stuck-event-and-an-idle-one-or-one-of-a-project-with-the-watchdog-off-draws-none",
+  "check": "(advisory) the idle sibling is named in nothing the first manager received",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(advisory) the idle sibling is named in nothing the first manager received",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(advisory) the idle sibling is named in nothing the first manager received",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "3950ffde11249ed8cff70b6cf4ca00c8ca0ebc62",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T06:25:31.847Z"
+ },
+ {
+  "id": "m3075-a-held-fyi-notice-no-longer-supersedes-its-own-earlier-copy",
+  "firstPass": "killed",
+  "scenario": "pty-held-fyi-of-a-still-idle-worker-is-superseded-by-the-watchers-renudge-not-added-to",
+  "check": "(supersede) its block counts ONE held notice and ends at its closing tag with the turn's own text after it -- [loom:fyi, no action needed] 2 background notice(s) held until this turn — informational o",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(supersede) its block counts ONE held notice and ends at its closing tag with the turn's own text after it -- [loom:fyi, no action needed] 2 background notice(s) held until this turn — informational o",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(supersede) its block counts ONE held notice and ends at its closing tag with the turn's own text after it -- [loom:fyi, no action needed] 2 background notice(s) held until this turn — informational o",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "3950ffde11249ed8cff70b6cf4ca00c8ca0ebc62",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T06:25:31.847Z"
+ }
+]

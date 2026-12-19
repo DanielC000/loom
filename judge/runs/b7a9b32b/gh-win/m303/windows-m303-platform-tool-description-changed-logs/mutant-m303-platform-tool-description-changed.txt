@@ -1,0 +1,21 @@
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+FAIL  contract-tools-list-platform  a platform lead's loom-tasks and loom-platform tools/list are pinned in full  (7 checks, 10582ms)
+        x golden platform -- contract-tools-list-platform.platform.json
+golden 2310 lines, actual 2310 lines; first difference at line 1152
+      {
+        "name": "project_create",
+  -     "description": "Create a Loom project bound to an existing git repo. repoPath MUST exist and be a git repo...
+  +     "description": "Reads nothing. Create a Loom project bound to an existing git repo. repoPath MUST exist an...
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 7 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:6072) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] contract-tools-list-platform: kept <home>\AppData\Local\Temp\judge-failures\contract-tools-list-platform-1796420760065.log
+
+EXIT=1

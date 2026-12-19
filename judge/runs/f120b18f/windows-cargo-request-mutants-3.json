@@ -1,0 +1,12 @@
+{
+  "mode": "cargo",
+  "oses": ["windows"],
+  "packages": ["loom"],
+  "testFilter": ["spawn::canonical_root::tests"],
+  "expectTests": [
+    "spawn::canonical_root::tests::a_directory_with_a_trailing_dot_or_space_segment_is_missing_though_win32_would_open_the_stripped_sibling"
+  ],
+  "expectOses": ["windows"],
+  "tag": "dotsites-win-m3-r2-f120b18f",
+  "retention_days": 7
+}

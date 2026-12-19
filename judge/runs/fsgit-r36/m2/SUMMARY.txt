@@ -1,0 +1,17 @@
+sourceTree=24809c290cd11ecaf3b515d6f0118774a2f928ae
+completeness=UNCHECKED, a --tree run has no request to plan from
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+linux-m00-control-identity	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=4b3eb18c8e0c86003aae47aac11dce9de373931a	run=unset.unset
+linux-m7110-tracked-edit-is-not-work-r35	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=4b3eb18c8e0c86003aae47aac11dce9de373931a	run=unset.unset
+linux-m7111-every-status-reads-as-work-r35	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=4b3eb18c8e0c86003aae47aac11dce9de373931a	run=unset.unset
+linux-m7112-staged-skill-counts-as-work-r35	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=4b3eb18c8e0c86003aae47aac11dce9de373931a	run=unset.unset
+linux-m7113-untracked-claude-counts-as-work-r35	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=4b3eb18c8e0c86003aae47aac11dce9de373931a	run=unset.unset
+linux-m7114-tracked-claude-edit-is-noise-r35	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=4b3eb18c8e0c86003aae47aac11dce9de373931a	run=unset.unset
+linux-m7115-control-status-shapes-r35	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=4b3eb18c8e0c86003aae47aac11dce9de373931a	run=unset.unset
+linux-m7225-defer-branch-no-longer-delivers-r36	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=4b3eb18c8e0c86003aae47aac11dce9de373931a	run=unset.unset
+linux-m7226-live-claim-never-marks-delivered-r36	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=4b3eb18c8e0c86003aae47aac11dce9de373931a	run=unset.unset
+linux-m7227-live-manager-told-twice-r36	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=4b3eb18c8e0c86003aae47aac11dce9de373931a	run=unset.unset
+linux-m7228-settings-local-json-is-work-r36	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=4b3eb18c8e0c86003aae47aac11dce9de373931a	run=unset.unset
+linux-m7229-exclude-forgets-injected-skills-r36	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=4b3eb18c8e0c86003aae47aac11dce9de373931a	run=unset.unset

@@ -1,0 +1,14 @@
+RAM-GATE FreePhysicalMemory=3172240KB min=2621440KB waited=0s at 2026-12-06T17:33:05.710Z
+PASS  a valid table loads clean (positive control)
+PASS  a B1 test is refused
+PASS  a bucket that disagrees with classification-v2.csv is refused
+PASS  a test unknown to classification-v2.csv is refused
+PASS  a nonexistent Rust test is refused
+PASS  a covered row naming no Rust test is refused
+PASS  a not-covered row naming a Rust test is refused
+PASS  an unknown status is refused
+PASS  a Rust path outside crates/ is refused
+PASS  a ref with no ::fn is refused
+PASS  a duplicated test is refused
+crate-coverage self-test passed
+EXIT=0

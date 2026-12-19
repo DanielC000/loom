@@ -1,0 +1,14 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  pty-lead-idle-nudge-names-the-escalation-cards-whose-linked-fix-landed-and-leaves-out-unlanded-terminal-and-unlinked-ones  the Platform Lead's last idle nudge before it is silenced ends with one linked-fixes line naming exactly the open escalation whose fix card landed, in singular wording  (9 checks, 26347ms)
+        x the Lead's last nudge ends with one linked-fixes line naming exactly the open escalation whose fix landed, by its 8-character id, in singular wording -- expected "[loom:linked-fixes] 1 Platform card has a linked fix merged: 01d39520." got "[loom:linked-fixes] 1 Platform cards have linked fix merged: 01d39520."
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 9 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:21778) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] pty-lead-idle-nudge-names-the-escalation-cards-whose-linked-fix-landed-and-leaves-out-unlanded-terminal-and-unlinked-ones: kept /tmp/judge-failures/pty-lead-idle-nudge-names-the-escalation-cards-whose-linked-fix-landed-and-leave-1796211173769.log
+
+EXIT=1

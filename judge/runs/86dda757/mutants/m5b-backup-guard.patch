@@ -1,0 +1,12 @@
+diff --git a/crates/loom-store/src/backup.rs b/crates/loom-store/src/backup.rs
+index c08d9ac87..60aa5542f 100644
+--- a/crates/loom-store/src/backup.rs
++++ b/crates/loom-store/src/backup.rs
+@@ -143,7 +143,6 @@ fn snapshot_guarded(
+     if !src.exists() {
+         return Ok(None);
+     }
+-    guard("the backup")?;
+     let dest = dest_dir.join(snapshot_filename(iso));
+     let partial = dest_dir.join(partial_filename(iso));
+     let copied = std::fs::create_dir_all(dest_dir)

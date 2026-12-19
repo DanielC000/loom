@@ -1,0 +1,6 @@
+diff --git a/judge/run.mjs b/judge/run.mjs
+--- a/judge/run.mjs
++++ b/judge/run.mjs
+@@ -98 +98 @@
+-process.exit(runExitCode({ passed: pass, total: results.length, tooManyStartRetries: tooManyRetries, teardownRetries: teardownRetries(), maxTeardownRetries: MAX_TEARDOWN_RETRIES, orphanLeaks: orphanLeakCount() }));
++process.exit(runExitCode({ passed: pass, total: results.length, tooManyStartRetries: tooManyRetries, teardownRetries: teardownRetries(), maxTeardownRetries: MAX_TEARDOWN_RETRIES, orphanLeaks: 0 }));

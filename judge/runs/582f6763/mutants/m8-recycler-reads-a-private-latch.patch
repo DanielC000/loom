@@ -1,0 +1,14 @@
+diff --git a/crates/loom/src/recycle.rs b/crates/loom/src/recycle.rs
+index 93950decd..298d4e636 100644
+--- a/crates/loom/src/recycle.rs
++++ b/crates/loom/src/recycle.rs
+@@ -100,7 +100,8 @@ impl Recycler {
+         nudges: Arc<dyn Nudges>,
+     ) -> Self {
+         let Lifecycle { draining: shutdown, boot_seq, pause } = life;
+-        let recovery = Recovery::new(store.clone(), resume.clone(), env.clone(), pause);
++        let _ = pause;
++        let recovery = Recovery::new(store.clone(), resume.clone(), env.clone(), Arc::new(loom_gateway::PauseLatch::new()));
+         Self {
+             resume,
+             store,

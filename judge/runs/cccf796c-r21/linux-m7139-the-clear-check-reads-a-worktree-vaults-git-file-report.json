@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7139-the-clear-check-reads-a-worktree-vaults-git-file",
+  "firstPass": "killed",
+  "scenario": "vault-ticker-reads-a-linked-worktree-vaults-lock-and-marker-in-its-private-git-dir-and-files-one-stale-and-one-cleared-event",
+  "check": "the removed lock files one cleared event naming the worktree vault, drops the marker from the private git dir and files no further stale event -- expected [1,\"569ebb31-413b-4d68-a1c8-6926d64310f0\",\"<home>/loom-judge/r-72532486dcea92c95d2373c2f3232003fd2ed9da-726087ee/t/ljw-UHn49Q/wt\",false,1] got [0,null,\"<home>/loom-judge/r-72532486dcea92c95d2",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the removed lock files one cleared event naming the worktree vault, drops the marker from the private git dir and files no further stale event -- expected [1,\"1bb76fe9-8174-47e9-b1fc-929507bffedd\",\"<home>/loom-judge/r-72532486dcea92c95d2373c2f3232003fd2ed9da-726087ee/t/ljw-FrPJx3/wt\",false,1] got [0,null,\"<home>/loom-judge/r-72532486dcea92c95d2",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the removed lock files one cleared event naming the worktree vault, drops the marker from the private git dir and files no further stale event -- expected [1,\"cb459e66-6f40-4cde-85b6-6d0c31596ed6\",\"<home>/loom-judge/r-72532486dcea92c95d2373c2f3232003fd2ed9da-726087ee/t/ljw-fq8Mrd/wt\",false,1] got [0,null,\"<home>/loom-judge/r-72532486dcea92c95d2",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "036132dfe417d0a56b6d46e7a554f5b6bcc36c60",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-12T17:19:12.548Z"
+ }
+]

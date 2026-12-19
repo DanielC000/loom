@@ -1,0 +1,324 @@
+RAM-GATE FreePhysicalMemory=2913864KB min=524288KB waited=0s at 2026-12-06T16:48:35.396Z
+judgebox run, commit da47f27713d0a4629b58ab0b913f210840600f2f tree 6452fe7c5e779bc0b6471c35befbe2a4a569cd07 (card 82301263, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 11415868 kB
+== control (unmutated): loom-mcp lib setup_tools::tests  ran=128 failed=0
+== m5642 config-refusal-text-changed  file=crates/loom-mcp/src/setup_tools/project_writers.rs  filter=setup_tools::tests
+-  .map_err(|e| format!("invalid config: {e}")),
++  .map_err(|e| format!("bad config: {e}")),
+m5642 KILLED ran=128 failed=3
+test setup_tools::tests::project_create::a_valid_config_is_stored_and_no_session_env_key_ever_reaches_the_reply ... FAILED
+test setup_tools::tests::project_create::the_refusals_run_in_the_references_order_and_each_writes_nothing ... FAILED
+test setup_tools::tests::project_init::the_config_is_judged_before_the_target_and_a_refused_target_makes_nothing ... FAILED
+thread 'setup_tools::tests::project_create::a_valid_config_is_stored_and_no_session_env_key_ever_reaches_the_reply' (2722449) panicked at crates/loom-mcp/src/setup_tools/tests/project_create.rs:240:5:
+thread 'setup_tools::tests::project_create::the_refusals_run_in_the_references_order_and_each_writes_nothing' (2722475) panicked at crates/loom-mcp/src/setup_tools/tests/project_create.rs:131:13:
+thread 'setup_tools::tests::project_init::the_config_is_judged_before_the_target_and_a_refused_target_makes_nothing' (2722508) panicked at crates/loom-mcp/src/setup_tools/tests/project_init.rs:76:5:
+== m5643 create-empty-vault-path-validated  file=crates/loom-mcp/src/setup_tools/project_writers.rs  filter=setup_tools::tests
+-  if vault_path.as_deref().is_some_and(|v| !v.is_empty()) {
++  if vault_path.is_some() {
+m5643 KILLED ran=128 failed=1
+test setup_tools::tests::project_create::an_empty_vault_path_binds_no_vault_and_is_not_validated ... FAILED
+test result: FAILED. 127 passed; 1 failed; 0 ignored; 0 measured; 45 filtered out; finished in 1.08s
+thread 'setup_tools::tests::project_create::an_empty_vault_path_binds_no_vault_and_is_not_validated' (2723164) panicked at crates/loom-mcp/src/setup_tools/tests/project_create.rs:92:5:
+  left: (None, None)
+ right: (Some(""), Some(false))
+== m5644 create-git-repo-check-dropped  file=crates/loom-mcp/src/setup_tools/project_writers.rs  filter=setup_tools::tests
+-  if !on_pool(move || walker.is_git_repo(&checked)).await? {
++  if !on_pool(move || walker.is_git_repo(&checked)).await? && false {
+m5644 KILLED ran=128 failed=1
+test setup_tools::tests::project_create::the_refusals_run_in_the_references_order_and_each_writes_nothing ... FAILED
+test result: FAILED. 127 passed; 1 failed; 0 ignored; 0 measured; 45 filtered out; finished in 1.07s
+thread 'setup_tools::tests::project_create::the_refusals_run_in_the_references_order_and_each_writes_nothing' (2723863) panicked at crates/loom-mcp/src/setup_tools/tests/project_create.rs:133:13:
+  left: ""
+ right: "repoPath is not an existing git repository: /no/such/repo"
+== m5645 create-repo-not-git-text-changed  file=crates/loom-mcp/src/setup_tools/project_writers.rs  filter=setup_tools::tests
+-  format!("repoPath is not an existing git repository: {repo}")
++  format!("repoPath is not a git repository: {repo}")
+m5645 KILLED ran=128 failed=1
+test setup_tools::tests::project_create::the_refusals_run_in_the_references_order_and_each_writes_nothing ... FAILED
+test result: FAILED. 127 passed; 1 failed; 0 ignored; 0 measured; 45 filtered out; finished in 1.11s
+thread 'setup_tools::tests::project_create::the_refusals_run_in_the_references_order_and_each_writes_nothing' (2724561) panicked at crates/loom-mcp/src/setup_tools/tests/project_create.rs:133:13:
+  left: "repoPath is not a git repository: /no/such/repo"
+ right: "repoPath is not an existing git repository: /no/such/repo"
+== m5646 create-code-triple-skipped  file=crates/loom-mcp/src/setup_tools/project_writers.rs  filter=setup_tools::tests
+-  (repo.clone(), vault.clone(), Vec::new()), false).await? {
++  (repo.clone(), vault.clone(), Vec::new()), false).await?.or(Ok::<(), String>(())) {
+m5646 KILLED ran=128 failed=3
+test setup_tools::tests::project_create::a_vault_equal_to_the_repo_of_a_code_project_is_refused ... FAILED
+test setup_tools::tests::project_create::a_vault_inside_another_projects_repo_is_refused_on_both_branches ... FAILED
+test setup_tools::tests::project_create::a_vault_inside_the_repo_is_refused_and_no_vault_root_is_made ... FAILED
+thread 'setup_tools::tests::project_create::a_vault_equal_to_the_repo_of_a_code_project_is_refused' (2725230) panicked at crates/loom-mcp/src/setup_tools/tests/project_create.rs:83:5:
+thread 'setup_tools::tests::project_create::a_vault_inside_another_projects_repo_is_refused_on_both_branches' (2725234) panicked at crates/loom-mcp/src/setup_tools/tests/project_create.rs:162:9:
+thread 'setup_tools::tests::project_create::a_vault_inside_the_repo_is_refused_and_no_vault_root_is_made' (2725236) panicked at crates/loom-mcp/src/setup_tools/tests/project_create.rs:72:5:
+== m5647 create-code-pairing-made-intentional  file=crates/loom-mcp/src/setup_tools/project_writers.rs  filter=setup_tools::tests
+-  (repo.clone(), vault.clone(), Vec::new()), false)
++  (repo.clone(), vault.clone(), Vec::new()), true)
+m5647 KILLED ran=128 failed=1
+test setup_tools::tests::project_create::a_vault_equal_to_the_repo_of_a_code_project_is_refused ... FAILED
+test result: FAILED. 127 passed; 1 failed; 0 ignored; 0 measured; 45 filtered out; finished in 1.08s
+thread 'setup_tools::tests::project_create::a_vault_equal_to_the_repo_of_a_code_project_is_refused' (2725920) panicked at crates/loom-mcp/src/setup_tools/tests/project_create.rs:83:5:
+== m5648 create-vault-root-never-made  file=crates/loom-mcp/src/setup_tools/project_writers.rs  filter=setup_tools::tests
+-  on_pool(move || ensure_vault_root(Path::new(&root))).await?;
++  on_pool(move || drop(root)).await?;
+m5648 KILLED ran=128 failed=1
+test setup_tools::tests::project_create::a_vault_beside_the_repo_is_bound_and_its_root_is_made ... FAILED
+test result: FAILED. 127 passed; 1 failed; 0 ignored; 0 measured; 45 filtered out; finished in 1.10s
+thread 'setup_tools::tests::project_create::a_vault_beside_the_repo_is_bound_and_its_root_is_made' (2726607) panicked at crates/loom-mcp/src/setup_tools/tests/project_create.rs:62:5:
+== m5649 create-vault-root-made-before-the-triple-check  file=crates/loom-mcp/src/setup_tools/project_writers.rs  filter=setup_tools::tests
+-                  if let Err(error) = self.triple_check(None, (repo.clone(), vault.clone(), Vec::new()), false).await? {
+                    return Ok(refusal(error));
+                }
+                if !vault.is_empty() {
+                    let root = vault.clone();
+                    on_pool(move || ensure_vault_root(Path::new(&root))).await?;
+                }
+
++                  if !vault.is_empty() {
+                    let root = vault.clone();
+                    on_pool(move || ensure_vault_root(Path::new(&root))).await?;
+                }
+                if let Err(error) = self.triple_check(None, (repo.clone(), vault.clone(), Vec::new()), false).await? {
+                    return Ok(refusal(error));
+                }
+
+m5649 KILLED ran=128 failed=1
+test setup_tools::tests::project_create::a_vault_inside_the_repo_is_refused_and_no_vault_root_is_made ... FAILED
+test result: FAILED. 127 passed; 1 failed; 0 ignored; 0 measured; 45 filtered out; finished in 1.08s
+thread 'setup_tools::tests::project_create::a_vault_inside_the_repo_is_refused_and_no_vault_root_is_made' (2727315) panicked at crates/loom-mcp/src/setup_tools/tests/project_create.rs:73:5:
+== m5650 create-vault-defaults-to-the-repo  file=crates/loom-mcp/src/setup_tools/project_writers.rs  filter=setup_tools::tests
+-  let vault = vault_path.unwrap_or_default();
++  let vault = vault_path.unwrap_or_else(|| repo.clone());
+m5650 KILLED ran=128 failed=7
+test setup_tools::tests::project_create::a_code_project_binds_with_the_references_row_and_no_vault_unless_one_is_given ... FAILED
+test setup_tools::tests::project_create::a_leading_tilde_is_expanded_before_the_repo_is_looked_at_and_before_it_is_stored ... FAILED
+test setup_tools::tests::project_create::a_pin_that_appears_between_the_walk_and_the_insert_is_refused_by_the_insert_itself ... FAILED
+thread 'setup_tools::tests::project_create::a_code_project_binds_with_the_references_row_and_no_vault_unless_one_is_given' (2727984) panicked at crates/loom-mcp/src/setup_tools/tests/project_create.rs:41:5:
+  left: ["error"]
+ right: ["id", "name", "repoPath", "vaultPath", "config", "createdAt", "archivedAt", "reserved", "referenceRepos", "noGateByDesign", "denyGlobs", "repos", "vaultOnly"]
+thread 'setup_tools::tests::project_create::a_leading_tilde_is_expanded_before_the_repo_is_looked_at_and_before_it_is_stored' (2727986) panicked at crates/loom-mcp/src/setup_tools/tests/project_create.rs:251:5:
+== m5651 create-neither-path-text-changed  file=crates/loom-mcp/src/setup_tools/project_writers.rs  filter=setup_tools::tests
+-  "provide repoPath (an existing git repo) or vaultPath (an existing notes folder for a vault-only project)",
++  "provide repoPath or vaultPath",
+m5651 KILLED ran=128 failed=1
+test setup_tools::tests::project_create::the_refusals_run_in_the_references_order_and_each_writes_nothing ... FAILED
+test result: FAILED. 127 passed; 1 failed; 0 ignored; 0 measured; 45 filtered out; finished in 1.11s
+thread 'setup_tools::tests::project_create::the_refusals_run_in_the_references_order_and_each_writes_nothing' (2728715) panicked at crates/loom-mcp/src/setup_tools/tests/project_create.rs:133:13:
+  left: "provide repoPath or vaultPath"
+ right: "provide repoPath (an existing git repo) or vaultPath (an existing notes folder for a vault-only project)"
+== m5652 create-vault-not-a-directory-text-changed  file=crates/loom-mcp/src/setup_tools/project_writers.rs  filter=setup_tools::tests
+-  format!("vaultPath is not an existing directory: {vault}")
++  format!("vaultPath is not a directory: {vault}")
+m5652 KILLED ran=128 failed=1
+test setup_tools::tests::project_create::the_refusals_run_in_the_references_order_and_each_writes_nothing ... FAILED
+test result: FAILED. 127 passed; 1 failed; 0 ignored; 0 measured; 45 filtered out; finished in 1.17s
+thread 'setup_tools::tests::project_create::the_refusals_run_in_the_references_order_and_each_writes_nothing' (2729412) panicked at crates/loom-mcp/src/setup_tools/tests/project_create.rs:133:13:
+  left: "vaultPath is not a directory: /no/such/notes"
+ right: "vaultPath is not an existing directory: /no/such/notes"
+== m5653 create-vault-only-triple-skipped  file=crates/loom-mcp/src/setup_tools/project_writers.rs  filter=setup_tools::tests
+-  (vault.clone(), vault.clone(), Vec::new()), true).await? {
++  (vault.clone(), vault.clone(), Vec::new()), true).await?.or(Ok::<(), String>(())) {
+m5653 KILLED ran=128 failed=1
+test setup_tools::tests::project_create::a_vault_inside_another_projects_repo_is_refused_on_both_branches ... FAILED
+test result: FAILED. 127 passed; 1 failed; 0 ignored; 0 measured; 45 filtered out; finished in 1.08s
+thread 'setup_tools::tests::project_create::a_vault_inside_another_projects_repo_is_refused_on_both_branches' (2730084) panicked at crates/loom-mcp/src/setup_tools/tests/project_create.rs:162:9:
+== m5654 create-vault-only-pairing-not-intentional  file=crates/loom-mcp/src/setup_tools/project_writers.rs  filter=setup_tools::tests
+-  (vault.clone(), vault.clone(), Vec::new()), true)
++  (vault.clone(), vault.clone(), Vec::new()), false)
+m5654 KILLED ran=128 failed=1
+test setup_tools::tests::project_create::a_vault_only_project_binds_the_folder_as_repo_and_vault_and_runs_no_git ... FAILED
+test result: FAILED. 127 passed; 1 failed; 0 ignored; 0 measured; 45 filtered out; finished in 1.08s
+thread 'setup_tools::tests::project_create::a_vault_only_project_binds_the_folder_as_repo_and_vault_and_runs_no_git' (2730781) panicked at crates/loom-mcp/src/setup_tools/tests/project_create.rs:144:5:
+  left: ["error"]
+ right: ["id", "name", "repoPath", "vaultPath", "config", "createdAt", "archivedAt", "reserved", "referenceRepos", "noGateByDesign", "denyGlobs", "repos", "vaultOnly"]
+== m5655 create-vault-only-flag-not-set  file=crates/loom-mcp/src/setup_tools/project_writers.rs  filter=setup_tools::tests
+-  let project = new_project(a.name, repo.clone(), vault, config, !code_project);
++  let project = new_project(a.name, repo.clone(), vault, config, false);
+m5655 KILLED ran=128 failed=1
+test setup_tools::tests::project_create::a_vault_only_project_binds_the_folder_as_repo_and_vault_and_runs_no_git ... FAILED
+test result: FAILED. 127 passed; 1 failed; 0 ignored; 0 measured; 45 filtered out; finished in 1.13s
+thread 'setup_tools::tests::project_create::a_vault_only_project_binds_the_folder_as_repo_and_vault_and_runs_no_git' (2731478) panicked at crates/loom-mcp/src/setup_tools/tests/project_create.rs:145:5:
+  left: (Some("/n/notes"), Some("/n/notes"), Some(false))
+ right: (Some("/n/notes"), Some("/n/notes"), Some(true))
+== m5656 create-insert-pin-conflict-ignored  file=crates/loom-mcp/src/setup_tools/project_writers.rs  filter=setup_tools::tests
+-          if let PinWrite::PinConflict(text) = self.store.project_insert(project.clone(), walks).await.map_err(|e| store_error(&e))? {
+            return Ok(refusal(text));
++          if let PinWrite::PinConflict(text) = self.store.project_insert(project.clone(), walks).await.map_err(|e| store_error(&e))? {
+            let _ = text;
+m5656 KILLED ran=128 failed=2
+test setup_tools::tests::project_create::a_pin_that_appears_between_the_walk_and_the_insert_is_refused_by_the_insert_itself ... FAILED
+test setup_tools::tests::project_create::a_repo_another_project_pins_elsewhere_is_refused_with_the_pin_text_and_writes_nothing ... FAILED
+test result: FAILED. 126 passed; 2 failed; 0 ignored; 0 measured; 45 filtered out; finished in 1.11s
+thread 'setup_tools::tests::project_create::a_pin_that_appears_between_the_walk_and_the_insert_is_refused_by_the_insert_itself' (2732147) panicked at crates/loom-mcp/src/setup_tools/tests/project_create.rs:217:5:
+thread 'setup_tools::tests::project_create::a_repo_another_project_pins_elsewhere_is_refused_with_the_pin_text_and_writes_nothing' (2732150) panicked at crates/loom-mcp/src/setup_tools/tests/project_create.rs:199:5:
+== m5657 create-identity-read-for-a-vault-only-project  file=crates/loom-mcp/src/setup_tools/project_writers.rs  filter=setup_tools::tests
+-  let warning = if code_project { self.identity_warning(repo).await? } else { None };
++  let warning = self.identity_warning(repo).await?;
+m5657 KILLED ran=128 failed=1
+test setup_tools::tests::project_create::a_vault_only_project_binds_the_folder_as_repo_and_vault_and_runs_no_git ... FAILED
+test result: FAILED. 127 passed; 1 failed; 0 ignored; 0 measured; 45 filtered out; finished in 1.11s
+thread 'setup_tools::tests::project_create::a_vault_only_project_binds_the_folder_as_repo_and_vault_and_runs_no_git' (2732858) panicked at crates/loom-mcp/src/setup_tools/tests/project_create.rs:150:5:
+== m5658 create-identity-advisory-dropped  file=crates/loom-mcp/src/setup_tools/project_writers.rs  filter=setup_tools::tests
+-  let warning = if code_project { self.identity_warning(repo).await? } else { None };
++  let warning: Option<String> = None;
+m5658 KILLED ran=128 failed=2
+test setup_tools::tests::project_create::an_identity_the_repository_lacks_rides_the_reply_last_and_never_blocks_the_bind ... FAILED
+test setup_tools::tests::project_create::an_identity_wrong_for_the_origin_host_is_the_hosts_advisory ... FAILED
+test result: FAILED. 126 passed; 2 failed; 0 ignored; 0 measured; 45 filtered out; finished in 1.10s
+thread 'setup_tools::tests::project_create::an_identity_the_repository_lacks_rides_the_reply_last_and_never_blocks_the_bind' (2733561) panicked at crates/loom-mcp/src/setup_tools/tests/project_create.rs:175:5:
+  left: ["id", "name", "repoPath", "vaultPath", "config", "createdAt", "archivedAt", "reserved", "referenceRepos", "noGateByDesign", "denyGlobs", "repos", "vaultOnly"]
+ right: ["id", "name", "repoPath", "vaultPath", "config", "createdAt", "archivedAt", "reserved", "referenceRepos", "noGateByDesign", "denyGlobs", "repos", "vaultOnly", "identityWarning"]
+thread 'setup_tools::tests::project_create::an_identity_wrong_for_the_origin_host_is_the_hosts_advisory' (2733565) panicked at crates/loom-mcp/src/setup_tools/tests/project_create.rs:186:5:
+== m5659 reply-advisory-key-renamed  file=crates/loom-mcp/src/setup_tools/project_writers.rs  filter=setup_tools::tests
+-  members.insert("identityWarning".into(), Value::String(warning));
++  members.insert("warning".into(), Value::String(warning));
+m5659 KILLED ran=128 failed=3
+test setup_tools::tests::project_create::an_identity_the_repository_lacks_rides_the_reply_last_and_never_blocks_the_bind ... FAILED
+test setup_tools::tests::project_create::an_identity_wrong_for_the_origin_host_is_the_hosts_advisory ... FAILED
+test setup_tools::tests::project_init::an_explicit_directory_name_names_the_directory_and_a_missing_identity_is_the_advisory_last ... FAILED
+thread 'setup_tools::tests::project_create::an_identity_the_repository_lacks_rides_the_reply_last_and_never_blocks_the_bind' (2734252) panicked at crates/loom-mcp/src/setup_tools/tests/project_create.rs:175:5:
+  left: ["id", "name", "repoPath", "vaultPath", "config", "createdAt", "archivedAt", "reserved", "referenceRepos", "noGateByDesign", "denyGlobs", "repos", "vaultOnly", "warning"]
+ right: ["id", "name", "repoPath", "vaultPath", "config", "createdAt", "archivedAt", "reserved", "referenceRepos", "noGateByDesign", "denyGlobs", "repos", "vaultOnly", "identityWarning"]
+thread 'setup_tools::tests::project_create::an_identity_wrong_for_the_origin_host_is_the_hosts_advisory' (2734255) panicked at crates/loom-mcp/src/setup_tools/tests/project_create.rs:186:5:
+== m5660 new-project-without-the-default-deny-globs  file=crates/loom-mcp/src/setup_tools/project_writers.rs  filter=setup_tools::tests
+-  deny_globs: DEFAULT_DENY_GLOBS.iter().map(|g| (*g).to_owned()).collect(),
++  deny_globs: Vec::new(),
+m5660 KILLED ran=128 failed=1
+test setup_tools::tests::project_create::a_code_project_binds_with_the_references_row_and_no_vault_unless_one_is_given ... FAILED
+test result: FAILED. 127 passed; 1 failed; 0 ignored; 0 measured; 45 filtered out; finished in 1.12s
+thread 'setup_tools::tests::project_create::a_code_project_binds_with_the_references_row_and_no_vault_unless_one_is_given' (2734913) panicked at crates/loom-mcp/src/setup_tools/tests/project_create.rs:50:5:
+  left: (Array [], Array [], Array [])
+ right: (Array [String("mockups/**")], Array [], Array [])
+== m5661 create-tilde-not-expanded  file=crates/loom-mcp/src/setup_tools/project_writers.rs  filter=setup_tools::tests
+-  let repo_path = a.repo_path.map(|path| expand_tilde(&path, &home, WINDOWS));
++  let repo_path = a.repo_path;
+m5661 KILLED ran=128 failed=1
+test setup_tools::tests::project_create::a_leading_tilde_is_expanded_before_the_repo_is_looked_at_and_before_it_is_stored ... FAILED
+test result: FAILED. 127 passed; 1 failed; 0 ignored; 0 measured; 45 filtered out; finished in 1.13s
+thread 'setup_tools::tests::project_create::a_leading_tilde_is_expanded_before_the_repo_is_looked_at_and_before_it_is_stored' (2735606) panicked at crates/loom-mcp/src/setup_tools/tests/project_create.rs:251:5:
+  left: Null
+ right: "/home/u/code"
+== m5662 init-default-kind-is-vault  file=crates/loom-mcp/src/setup_tools/project_writers.rs  filter=setup_tools::tests
+-  let is_git = !matches!(a.kind, Some(ProjectKind::Vault));
++  let is_git = matches!(a.kind, Some(ProjectKind::Git));
+m5662 KILLED ran=128 failed=4
+test setup_tools::tests::project_init::a_failed_git_init_is_its_text_and_leaves_no_directory_and_no_project ... FAILED
+test setup_tools::tests::project_init::a_fault_while_the_directory_is_being_made_removes_what_was_made ... FAILED
+test setup_tools::tests::project_init::a_git_project_gets_a_new_directory_a_git_init_the_decision_store_and_no_vault ... FAILED
+thread 'setup_tools::tests::project_init::a_failed_git_init_is_its_text_and_leaves_no_directory_and_no_project' (2736347) panicked at crates/loom-mcp/src/setup_tools/tests/project_init.rs:115:5:
+  left: ""
+ right: "git init failed: boom"
+thread 'setup_tools::tests::project_init::a_fault_while_the_directory_is_being_made_removes_what_was_made' (2736353) panicked at crates/loom-mcp/src/setup_tools/tests/project_init.rs:153:5:
+== m5663 init-vault-kind-binds-no-vault  file=crates/loom-mcp/src/setup_tools/project_writers.rs  filter=setup_tools::tests
+-  let vault_path = if is_git { String::new() } else { target_text.clone() };
++  let vault_path = String::new();
+m5663 KILLED ran=128 failed=1
+test setup_tools::tests::project_init::a_vault_project_is_a_plain_folder_that_is_its_own_vault_and_runs_no_git ... FAILED
+test result: FAILED. 127 passed; 1 failed; 0 ignored; 0 measured; 45 filtered out; finished in 1.09s
+thread 'setup_tools::tests::project_init::a_vault_project_is_a_plain_folder_that_is_its_own_vault_and_runs_no_git' (2737060) panicked at crates/loom-mcp/src/setup_tools/tests/project_init.rs:50:5:
+  left: (Some("<home>/loom-judge/82301263-tmp/loom-mcp-setup-2736812-83/workspaces/notes"), Some(""), Some(true))
+ right: (Some("<home>/loom-judge/82301263-tmp/loom-mcp-setup-2736812-83/workspaces/notes"), Some("<home>/loom-judge/82301263-tmp/loom-mcp-setup-2736812-83/workspaces/notes"), Some(true))
+== m5664 init-pin-preflight-dropped  file=crates/loom-mcp/src/setup_tools/project_writers.rs  filter=setup_tools::tests
+-          if let Some(text) = self.store.project_pin_preflight(project.clone(), walks).await.map_err(|e| store_error(&e))? {
+            return Ok(refusal(text));
+        }
+
++          let _ = (&walks, &project);
+
+m5664 KILLED ran=128 failed=1
+test setup_tools::tests::project_init::a_pin_held_on_the_predicted_directory_is_refused_before_anything_is_made ... FAILED
+test result: FAILED. 127 passed; 1 failed; 0 ignored; 0 measured; 45 filtered out; finished in 1.16s
+thread 'setup_tools::tests::project_init::a_pin_held_on_the_predicted_directory_is_refused_before_anything_is_made' (2737750) panicked at crates/loom-mcp/src/setup_tools/tests/project_init.rs:95:5:
+== m5665 init-directory-kept-when-making-it-faults  file=crates/loom-mcp/src/setup_tools/project_writers.rs  filter=setup_tools::tests
+-                  self.remove_made(&base, &target).await;
+                return Err(fault);
+            }
+        }
+        let written
++                  return Err(fault);
+            }
+        }
+        let written
+m5665 KILLED ran=128 failed=1
+test setup_tools::tests::project_init::a_fault_while_the_directory_is_being_made_removes_what_was_made ... FAILED
+test result: FAILED. 127 passed; 1 failed; 0 ignored; 0 measured; 45 filtered out; finished in 1.09s
+thread 'tokio-rt-worker' (2738440) panicked at crates/loom-mcp/src/setup_tools/tests.rs:85:17:
+thread 'setup_tools::tests::project_init::a_fault_while_the_directory_is_being_made_removes_what_was_made' (2738439) panicked at crates/loom-mcp/src/setup_tools/tests/project_init.rs:154:5:
+== m5666 init-directory-kept-when-the-insert-faults  file=crates/loom-mcp/src/setup_tools/project_writers.rs  filter=setup_tools::tests
+-                  self.remove_made(&base, &target).await;
+                return Err(fault);
+            }
+        }
+        let warning = if is_git
++                  return Err(fault);
+            }
+        }
+        let warning = if is_git
+m5666 KILLED ran=128 failed=1
+test setup_tools::tests::project_init::a_fault_after_the_directory_is_made_removes_it_and_creates_no_project ... FAILED
+test result: FAILED. 127 passed; 1 failed; 0 ignored; 0 measured; 45 filtered out; finished in 1.05s
+thread 'tokio-rt-worker' (2739127) panicked at crates/loom-mcp/src/setup_tools/tests/project_init.rs:140:76:
+  left: 1
+ right: 1
+thread 'setup_tools::tests::project_init::a_fault_after_the_directory_is_made_removes_it_and_creates_no_project' (2739126) panicked at crates/loom-mcp/src/setup_tools/tests/project_init.rs:144:5:
+== m5667 init-directory-removed-on-an-insert-pin-conflict  file=crates/loom-mcp/src/setup_tools/project_writers.rs  filter=setup_tools::tests
+-  Ok(PinWrite::PinConflict(text)) => return Ok(refusal(text)),
++  Ok(PinWrite::PinConflict(text)) => {
+                self.remove_made(&base, &target).await;
+                return Ok(refusal(text));
+            }
+m5667 KILLED ran=128 failed=1
+test setup_tools::tests::project_init::a_pin_that_appears_after_the_directory_is_made_is_refused_and_the_directory_stays ... FAILED
+test result: FAILED. 127 passed; 1 failed; 0 ignored; 0 measured; 45 filtered out; finished in 1.08s
+thread 'setup_tools::tests::project_init::a_pin_that_appears_after_the_directory_is_made_is_refused_and_the_directory_stays' (2739838) panicked at crates/loom-mcp/src/setup_tools/tests/project_init.rs:134:5:
+== m5668 init-identity-read-for-a-vault-project  file=crates/loom-mcp/src/setup_tools/project_writers.rs  filter=setup_tools::tests
+-  let warning = if is_git { self.identity_warning(target_text).await? } else { None };
++  let warning = self.identity_warning(target_text).await?;
+m5668 KILLED ran=128 failed=1
+test setup_tools::tests::project_init::a_vault_project_is_a_plain_folder_that_is_its_own_vault_and_runs_no_git ... FAILED
+test result: FAILED. 127 passed; 1 failed; 0 ignored; 0 measured; 45 filtered out; finished in 1.10s
+thread 'setup_tools::tests::project_init::a_vault_project_is_a_plain_folder_that_is_its_own_vault_and_runs_no_git' (2740532) panicked at crates/loom-mcp/src/setup_tools/tests/project_init.rs:55:5:
+== m5669 init-git-never-run  file=crates/loom-mcp/src/setup_tools/project_writers.rs  filter=setup_tools::tests
+-  bootstrap_project_dir(&make_base, &make_target, is_git.then_some(git.as_ref()))
++  bootstrap_project_dir(&make_base, &make_target, None)
+m5669 KILLED ran=128 failed=3
+test setup_tools::tests::project_init::a_failed_git_init_is_its_text_and_leaves_no_directory_and_no_project ... FAILED
+test setup_tools::tests::project_init::a_fault_while_the_directory_is_being_made_removes_what_was_made ... FAILED
+test setup_tools::tests::project_init::a_git_project_gets_a_new_directory_a_git_init_the_decision_store_and_no_vault ... FAILED
+thread 'setup_tools::tests::project_init::a_failed_git_init_is_its_text_and_leaves_no_directory_and_no_project' (2741208) panicked at crates/loom-mcp/src/setup_tools/tests/project_init.rs:115:5:
+  left: ""
+ right: "git init failed: boom"
+thread 'setup_tools::tests::project_init::a_fault_while_the_directory_is_being_made_removes_what_was_made' (2741212) panicked at crates/loom-mcp/src/setup_tools/tests/project_init.rs:153:5:
+== m5670 update-project-found-by-exact-id-only  file=crates/loom-mcp/src/setup_tools/project_writers.rs  filter=setup_tools::tests
+-  let project = match self.writable_project(&project_id, true).await? {
++  let project = match self.writable_project(&project_id, false).await? {
+m5670 KILLED ran=128 failed=2
+test setup_tools::tests::a_reserved_project_and_its_agent_resolve_by_prefix_and_then_get_the_reserved_refusal ... FAILED
+test setup_tools::tests::project_update::a_prefix_resolves_and_a_reserved_project_is_refused_before_any_path_is_judged ... FAILED
+test result: FAILED. 126 passed; 2 failed; 0 ignored; 0 measured; 45 filtered out; finished in 1.13s
+thread 'setup_tools::tests::a_reserved_project_and_its_agent_resolve_by_prefix_and_then_get_the_reserved_refusal' (2741674) panicked at crates/loom-mcp/src/setup_tools/tests.rs:717:9:
+thread 'setup_tools::tests::project_update::a_prefix_resolves_and_a_reserved_project_is_refused_before_any_path_is_judged' (2741943) panicked at crates/loom-mcp/src/setup_tools/tests/project_update.rs:41:5:
+  left: Null
+ right: "zz-update-target"
+== m5671 update-vault-path-check-dropped  file=crates/loom-mcp/src/setup_tools/project_writers.rs  filter=setup_tools::tests
+-  check_vault_path_update(&project, vault_path.as_deref(), Host { home: &self.validator_env.home }) {
++  check_vault_path_update(&project, None, Host { home: &self.validator_env.home }) {
+m5671 KILLED ran=128 failed=5
+test setup_tools::tests::project_update::a_project_deleted_between_the_checks_and_the_write_is_not_found ... FAILED
+test setup_tools::tests::project_update::a_project_that_moves_on_a_fact_the_checks_never_read_is_updated ... FAILED
+test setup_tools::tests::project_update::a_project_that_moves_on_a_judged_fact_between_the_checks_and_the_write_is_refused_and_nothing_is_written ... FAILED
+thread 'setup_tools::tests::project_update::a_project_deleted_between_the_checks_and_the_write_is_not_found' (2742636) panicked at crates/loom-mcp/src/setup_tools/tests/project_update.rs:250:5:
+  left: ""
+ right: "project not found"
+thread 'setup_tools::tests::project_update::a_project_that_moves_on_a_fact_the_checks_never_read_is_updated' (2742641) panicked at crates/loom-mcp/src/setup_tools/tests/project_update.rs:235:5:
+== m5672 update-triple-check-dropped  file=crates/loom-mcp/src/setup_tools/project_writers.rs  filter=setup_tools::tests
+-  if let Some(vault) = &vault {
++  if let Some(vault) = &vault.clone().filter(|_| false) {
+m5672 KILLED ran=128 failed=4
+test setup_tools::tests::project_update::a_project_deleted_between_the_checks_and_the_write_is_not_found ... FAILED
+test setup_tools::tests::project_update::a_project_that_moves_on_a_fact_the_checks_never_read_is_updated ... FAILED
+test setup_tools::tests::project_update::a_project_that_moves_on_a_judged_fact_between_the_checks_and_the_write_is_refused_and_nothing_is_written ... FAILED
+thread 'setup_tools::tests::project_update::a_project_deleted_between_the_checks_and_the_write_is_not_found' (2743330) panicked at crates/loom-mcp/src/setup_tools/tests/project_update.rs:250:5:
+  left: ""
+ right: "project not found"
+thread 'setup_tools::tests::project_update::a_project_that_moves_on_a_fact_the_checks_never_read_is_updated' (2743333) panicked at crates/loom-mcp/src/setup_tools/tests/project_update.rs:235:5:
+EXIT-mutants=0
+EXIT=0

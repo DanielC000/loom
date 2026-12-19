@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=4767116KB min=524288KB waited=0s at 2026-12-15T06:36:26.086Z
+# card 4e3b35f6 leg=fmt commit=e015c2feb1b1d7553f94ccea73ec79c0fcb613e1 tree=6f0c2fcf6c26b26ba90a626858e098fa792ad676
+MemAvailable=11143720 kB (needs >= 6815744)
+LEG-EXIT=0
+EXIT=0

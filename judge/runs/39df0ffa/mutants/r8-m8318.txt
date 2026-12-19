@@ -1,0 +1,11 @@
+RAM-GATE FreePhysicalMemory=4673416KB min=524288KB waited=0s at 2026-12-17T17:42:33.192Z
+# source sha (git get-tar-commit-id of the uploaded archive): 04e7d6c4275a21c6df45742a71d5f220039238bf
+# leg: mutant  args: m8318.patch loom-session actor::tests
+DISK-FREE-KB 119417484
+MEM MemAvailable: 11390320 kB
+error: patch failed: crates/loom-session/src/actor.rs:383
+error: crates/loom-session/src/actor.rs: patch does not apply
+PATCH-FAILED
+EXIT-mutant-m8318.patch=6
+EXIT=6
+EXIT=0

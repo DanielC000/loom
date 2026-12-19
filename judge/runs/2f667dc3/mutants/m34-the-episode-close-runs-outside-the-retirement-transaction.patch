@@ -1,0 +1,26 @@
+diff --git a/crates/loom-store/src/crash_recovery.rs b/crates/loom-store/src/crash_recovery.rs
+index a802b767f..c15f79386 100644
+--- a/crates/loom-store/src/crash_recovery.rs
++++ b/crates/loom-store/src/crash_recovery.rs
+@@ -213,6 +213,11 @@ fn file_abandoned(conn: &Connection, event: &EventInput, banner: &str) -> Result
+ /// open crash episode is closed as an intended stop, so the watcher never counts a retired worker's refused resumes into a false give-up. A session that is
+ /// not a worker is left alone. Returns whether a worker was retired.
+ fn retire_killed(conn: &Connection, id: &str, reason: &str) -> Result<bool, StoreError> {
++    if let Some(session) = get(conn, id)? {
++        if session.role.as_deref() == Some("worker") && episode_is_open(&events_of(conn, id)?) {
++            file(conn, &session, "session_recovered", json!({ "closedBy": "intended_stop" }))?;
++        }
++    }
+     in_tx(conn, |tx| {
+         let Some(session) = get(tx, id)? else { return Ok(false) };
+         if session.role.as_deref() != Some("worker") {
+@@ -231,9 +236,6 @@ fn retire_killed(conn: &Connection, id: &str, reason: &str) -> Result<bool, Stor
+                 task_id: session.task_id.as_deref(),
+             },
+         )?;
+-        if episode_is_open(&events_of(tx, id)?) {
+-            file(tx, &session, "session_recovered", json!({ "closedBy": "intended_stop" }))?;
+-        }
+         Ok(true)
+     })
+ }

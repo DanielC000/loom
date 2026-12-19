@@ -1,0 +1,49 @@
+RAM-GATE FreePhysicalMemory=3366412KB min=524288KB waited=1s at 2026-12-13T10:01:30.166Z
+judgebox run, commit 33b4bf06e21ac7c9be41218259a12c9ddf613451 tree 9f7e050ea17516ba95fa3d1e2563fa955bf30671 (card b9aa738d, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: cargo fmt --all -- --check
+MEM MemAvailable: 11162520 kB
+Diff in <home>/loom-judge/b9aa738d-fmt-12089/crates/loom/tests/boot_order.rs:1941:
+     // A manager that exits with a live worker is kept on the rail: the hub carries its upsert with the banner.
+     assert!(recorder.record_exit("kept", exit).await.is_ok());
+     let kept = next(&mut socket).await?;
+-    assert_eq!((&kept["t"], &kept["session"]["id"], &kept["session"]["processState"]), (&json!("session:upsert"), &json!("kept"), &json!("exited")));
+-    assert!(kept["session"]["lastError"].as_str().is_some_and(|e| e.starts_with("[loom:orphaned-fleet] This manager exited while 1 worker(s)")));
++    assert_eq!(
++        (&kept["t"], &kept["session"]["id"], &kept["session"]["processState"]),
++        (&json!("session:upsert"), &json!("kept"), &json!("exited"))
++    );
++    assert!(kept["session"]["lastError"]
++        .as_str()
++        .is_some_and(|e| e.starts_with("[loom:orphaned-fleet] This manager exited while 1 worker(s)")));
+     // A run session is never archived by its exit, so it upserts above; a worker is archived by it and leaves the live feed like an archived row.
+     for id in ["exiting", "archived", "missing"] {
+         assert!(recorder.record_exit(id, exit).await.is_ok(), "{id}");
+Diff in <home>/loom-judge/b9aa738d-fmt-12089/crates/loom-store/src/exit_archive/tests.rs:31:
+ }
+ 
+ fn failure() -> SpawnFailureWrite {
+-    SpawnFailureWrite { last_error: "spawn failed".into(), code: Some(1), elapsed_ms: 5000, free_mem_bytes: None, possible_conpty_timeout: false }
++    SpawnFailureWrite {
++        last_error: "spawn failed".into(),
++        code: Some(1),
++        elapsed_ms: 5000,
++        free_mem_bytes: None,
++        possible_conpty_timeout: false,
++    }
+ }
+ 
+ fn exit_and_archived(conn: &Connection, id: &str) -> (Option<String>, bool) {
+Diff in <home>/loom-judge/b9aa738d-fmt-12089/crates/loom-store/src/session_exit.rs:52:
+         "UPDATE sessions SET last_error = @error, last_activity = @now WHERE id = @id",
+         named_params! {"@error": failure.last_error, "@now": iso_now(), "@id": id},
+     )?;
+-    let row: Option<(Option<String>, Option<String>)> = conn
+-        .query_row("SELECT parent_session_id, task_id FROM sessions WHERE id = ?", [id], |r| Ok((r.get(0)?, r.get(1)?)))
+-        .optional()?;
++    let row: Option<(Option<String>, Option<String>)> =
++        conn.query_row("SELECT parent_session_id, task_id FROM sessions WHERE id = ?", [id], |r| Ok((r.get(0)?, r.get(1)?))).optional()?;
+     let (parent, task) = row.unwrap_or((None, None));
+     append(
+         conn,
+EXIT-fmt=1
+EXIT=1

@@ -1,0 +1,118 @@
+RAM-GATE MemAvailable=15010128KB min=2621440KB waited=0s at 2026-12-18T12:22:04.226Z
+judge: target=unset elements=2 daemon=/opt/hostedtoolcache/node/22.23.5/x64/bin/node <home>/work/loom/loom/packages/daemon/dist/index.js
+chunk 33/40: 34 of 1386 scenarios
+orch-board-column-delete-refuses-to-empty-the-board
+db-platform-home-archived-home-without-a-marker-counts-as-seeded-and-no-live-twin-is-minted
+db-mainline-boot-pass-skips-a-repo-with-no-branch-head-without-a-store-or-an-event-and-still-stores-the-keys-after-it
+db-scheduler-fires-a-due-schedule-only-when-enabled
+db-seeded-home-agents-are-found-by-an-id-marker-so-a-rename-never-seeds-a-second-copy
+db-a-manager-start-that-throws-leaves-an-exited-row-with-the-failed-start-error
+merge-solo-confirm-refuses-work-committed-after-the-review-until-it-is-re-reviewed
+skills-a-session-gets-its-own-copy-of-each-skill-so-removing-the-working-directory-copies-leaves-the-store-whole
+taskless-guard-list-is-validated-for-the-human-and-refused-to-a-manager
+merge-union-gate-lands-only-the-branchs-own-change-when-the-union-with-main-is-green
+merge-batch-refuses-and-gates-each-branch-alone-when-its-single-file-retry-fails-too
+boot-first-sight-defer-streak-restarts-after-a-settled-read-and-a-settled-no-default-read-seeds
+forced-confirm-clears-the-admin-record-of-a-locked-dirty-worktree-and-a-plain-dirty-one-and-sweeps-an-unregistered-directory
+merge-quarantine-boot-arms-a-torn-latch-of-a-folder-that-is-still-a-repository-at-its-own-key-without-marking-its-origin-unknown
+mcp-large-size-with-a-started-first-turn-reads-no-pending-field-and-no-stop-warning-and-the-size-outlives-the-stop
+mcp-skill-write-refuses-permission-widening-content-on-lead-and-setup
+mcp-the-lead-resolves-an-eight-character-session-prefix-for-message-reap-and-stop-and-names-an-ambiguous-one
+mcp-merge-review-flags-files-added-under-a-deny-glob-without-blocking
+mcp-worker-list-counts-the-other-sessions-sharing-a-worktree-path-and-reads-zero-when-nothing-does
+worker-park-stops-the-process-keeps-the-session-unretired-with-its-wake-and-a-second-park-is-idempotent-while-stop-retires
+platform-git-branch-name-shape-and-pathspec-refusals
+pty-kickoff-memory-cited-note-the-plain-rotation-drops-is-packed-first
+pty-stopping-a-busy-session-clears-its-queue-and-nothing-queued-is-ever-delivered
+pty-manager-recycled-while-its-context-nudge-and-emergency-redirect-are-still-queued-hands-its-successor-neither-and-still-hands-it-the-queued-report
+rest-sessionenv-claude-config-dir-and-dotted-keys-are-refused
+rest-a-session-whose-log-cannot-be-opened-keeps-running-and-the-daemon-survives
+rest-setup-home-has-no-resolved-lead-on-a-dev-install
+rest-card-policy-read-routes-render-the-view-and-fail-closed
+companion-read-levers-are-scoped-to-granted-projects
+contract-tools-list-auditor
+requests-question-resolve-uses-the-owners-words
+orch-agent-and-profile-admin
+platform-schedules-and-requests
+session-spawn-recipe
+
+(node:3509) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  orch-board-column-delete-refuses-to-empty-the-board  board_column_delete on a project's only lane is refused by the at-least-one-column floor, naming that rule, and leaves the lane and its card in place  (7 checks, 6261ms)
+PASS  db-platform-home-archived-home-without-a-marker-counts-as-seeded-and-no-live-twin-is-minted  on a dev install a Loom Platform home stored archived and without its id marker is found by name on the next boot: the marker is stamped onto it and no second, live platform home is minted  (2 checks, 1663ms)
+PASS  db-mainline-boot-pass-skips-a-repo-with-no-branch-head-without-a-store-or-an-event-and-still-stores-the-keys-after-it  at boot a repo whose HEAD is detached keeps its watermark and files nothing while the next repo key is still stored, so the trailing-key wait alone proves nothing about the key before it, and the next boot with the branch back moves the watermark to the tip, and so does a check whose ancestry read fails  (17 checks, 8253ms)
+PASS  db-scheduler-fires-a-due-schedule-only-when-enabled  with the scheduler enabled a schedule that falls due while the daemon is up is fired: a schedule_fired event names it and a manager of its agent is started, flagged as scheduled and linked to that event, and when that manager recycles itself the successor keeps the scheduled flag  (9 checks, 27459ms)
+PASS  db-seeded-home-agents-are-found-by-an-id-marker-so-a-rename-never-seeds-a-second-copy  the setup home's Workspace Auditor and Companion agents are seeded once and pinned in the database by id: another boot adds nothing, a renamed agent is not seeded again and stays the pinned one, a pre-marker install with two same-named agents pins the first and seeds no third and a later boot adopts nothing, and when the pinned agent is deleted a human's same-named agent is never adopted: a new one is seeded under a free name and the human's agent is left alone  (12 checks, 4269ms)
+PARTIAL  db-a-manager-start-that-throws-leaves-an-exited-row-with-the-failed-start-error  starting a manager whose engine cannot be launched answers 500 and leaves exactly one exited row for the agent with the failed-start error, and the next start once the engine launches succeeds  (1 checks, 1 SKIPPED, 827ms)
+        ~ SKIPPED a synchronous engine-start failure -- on POSIX a missing engine binary fails in the forked child (node-pty unix/pty.cc execvp), so the spawn does not throw synchronously and reconcileFailedSpawn is not reached
+PASS  merge-solo-confirm-refuses-work-committed-after-the-review-until-it-is-re-reviewed  a worker commit made after the manager's worker_merge review makes the confirm refuse with a re-review message before the gate runs and land nothing, a repeat confirm is refused again, and a fresh review lets the same confirm land both commits  (7 checks, 27156ms)
+PASS  skills-a-session-gets-its-own-copy-of-each-skill-so-removing-the-working-directory-copies-leaves-the-store-whole  the skill a plain session finds in its working directory is a real directory with a real SKILL.md (not a symlink or junction), and removing the directory's .claude/skills leaves the store copy in place and unchanged  (2 checks, 2380ms)
+PASS  taskless-guard-list-is-validated-for-the-human-and-refused-to-a-manager  the human config route accepts a well-formed guard list and the empty list and refuses each malformed shape with a 400 naming the rule while keeping the stored list, and a manager's project_update refuses the key and leaves the config unchanged  (8 checks, 6632ms)
+PASS  merge-union-gate-lands-only-the-branchs-own-change-when-the-union-with-main-is-green  a branch whose union with main's forward progress passes the gate lands, the landing commit holds only the branch's file, main's own advance is present, the worktree is removed and the card is done  (4 checks, 26022ms)
+        > callSettled b1-fsgit-r29-batch-retry.mjs:42<-runner.mjs:292 merge_batch: answered 2718ms
+PASS  merge-batch-refuses-and-gates-each-branch-alone-when-its-single-file-retry-fails-too  a batch gate that fails on one named test file whose retry fails too lands nothing as a batch, records the retry as failed with the first failure kept, and gates each branch alone  (5 checks, 44832ms)
+PASS  boot-first-sight-defer-streak-restarts-after-a-settled-read-and-a-settled-no-default-read-seeds  after two deferred boots a boot whose default branch resolves to another branch declines and resets the streak, so two more deferred boots file nothing and the third files exactly one; a boot with no origin/HEAD then seeds the watermark and clears the streak  (6 checks, 7255ms)
+        > callSettled b1-fsgit-r41-locked-residue.mjs:14<-b1-fsgit-r41-locked-residue.mjs:37 worker_merge_confirm: answered 1118ms
+        > callSettled b1-fsgit-r41-locked-residue.mjs:14<-b1-fsgit-r41-locked-residue.mjs:45 worker_merge_confirm: answered 1103ms
+        > callSettled b1-fsgit-r41-locked-residue.mjs:14<-b1-fsgit-r41-locked-residue.mjs:57 worker_merge_confirm: answered 957ms
+PASS  forced-confirm-clears-the-admin-record-of-a-locked-dirty-worktree-and-a-plain-dirty-one-and-sweeps-an-unregistered-directory  worker_merge_confirm with forceRemoveWorktree removes a locked dirty worktree with its admin record so the path can be added again, removes a plain dirty one, and removes a directory git does not know  (16 checks, 61667ms)
+PASS  merge-quarantine-boot-arms-a-torn-latch-of-a-folder-that-is-still-a-repository-at-its-own-key-without-marking-its-origin-unknown  a torn latch file, as a final, a temp file or a safety temp file, filed under the key of a folder that is still a repository is armed at boot as a placeholder for that folder alone, with a reason that does not claim a legacy match, the repository enclosing it is not quarantined, and a clear of it by its id succeeds  (10 checks, 1868ms)
+PASS  mcp-large-size-with-a-started-first-turn-reads-no-pending-field-and-no-stop-warning-and-the-size-outlives-the-stop  while a large kickoff's composer is marked and the engine has printed after the daemon's Enter, worker_list and worker_status read no pending field and worker_stop carries no warning, and after the held Stop the size is still large  (9 checks, 35765ms)
+PASS  mcp-skill-write-refuses-permission-widening-content-on-lead-and-setup  skill_write and skill_edit on the Platform Lead and skill_write on the Setup Assistant refuse allowed-tools, hooks, inline shell and fenced shell content (and their spelling variants) naming the vector and writing nothing, while a clean skill is written and confirm is still required  (18 checks, 9784ms)
+PASS  mcp-the-lead-resolves-an-eight-character-session-prefix-for-message-reap-and-stop-and-names-an-ambiguous-one  session_message, session_reap and session_stop on the Lead each act on the session an eight-character prefix names, refuse a prefix two sessions share with an error naming both in id order, refuse a prefix shorter than eight characters with the too-short error, and answer session not found for an unknown id  (8 checks, 28168ms)
+PASS  mcp-merge-review-flags-files-added-under-a-deny-glob-without-blocking  worker_merge's review warns, naming the file, when a branch adds a file under the project's deny glob (also a non-ASCII name), records it on the merge request event, and stays silent for a non-matching add, a modified file, a rename into the folder and a folder that only shares a prefix  (27 checks, 113803ms)
+PASS  mcp-worker-list-counts-the-other-sessions-sharing-a-worktree-path-and-reads-zero-when-nothing-does  after a worker is stopped and the same card is spawned again onto the same worktree path, worker_list and worker_status read worktreePathAliases 1 on the new worker (a plain re-spawn is not a recycle: gen 0 and no recycledFrom), a worker alone on its path reads a measured 0, and the stopped worker's own row reads 1 too  (9 checks, 7250ms)
+PASS  worker-park-stops-the-process-keeps-the-session-unretired-with-its-wake-and-a-second-park-is-idempotent-while-stop-retires  a manager's worker_park of an idle worker answers parked with the wake it filed, the worker's process exits, the worker_list row reads parked with that wake time, no worker_retired event is filed, the session is not archived and its wake is kept; a second park answers alreadyParked with the same wake and files nothing, while worker_stop of another worker retires it, cancels its wake and archives it  (9 checks, 45648ms)
+PASS  platform-git-branch-name-shape-and-pathspec-refusals  git_checkout and git_create_branch refuse unsafe names, pathspec lookalikes never touch a dirty tracked file or detach HEAD, and the branch set never grows from a refusal  (24 checks, 5525ms)
+PASS  pty-kickoff-memory-cited-note-the-plain-rotation-drops-is-packed-first  when the budget fits four of five equal pinned notes and the kickoff cites the one the plain order drops, that note is delivered, the note that would have been last takes its place in the drop line, and nothing warns that a cited note was lost; the same corpus without the citation drops the cited note  (9 checks, 26658ms)
+PASS  pty-stopping-a-busy-session-clears-its-queue-and-nothing-queued-is-ever-delivered  stopping a busy session that has a message waiting in its queue empties that queue at once, the waiting message never reaches the engine, and a message typed while the stop is under way is not delivered either  (10 checks, 15335ms)
+PASS  pty-manager-recycled-while-its-context-nudge-and-emergency-redirect-are-still-queued-hands-its-successor-neither-and-still-hands-it-the-queued-report  a busy manager measured at 92% mid-turn holds the ordinary context nudge, the emergency redirect and a worker report queued; after recycle_me its successor is never given the nudge or the redirect, is given the report once, and the retired manager's terminal never received either text  (8 checks, 48989ms)
+PASS  rest-sessionenv-claude-config-dir-and-dotted-keys-are-refused  a sessionEnv key named CLAUDE_CONFIG_DIR or containing a dot, or an own __proto__ key, fails the whole config PATCH with a 400 naming the key and the reason, and nothing of that write is stored  (20 checks, 2527ms)
+PASS  rest-a-session-whose-log-cannot-be-opened-keeps-running-and-the-daemon-survives  when the daemon's logs directory is replaced by a file, a session started afterwards is still accepted and reaches ready, the daemon stays up and answers, it reports that it disabled that session's log, and a session started with the logs directory back gets its log file  (6 checks, 9461ms)
+PASS  rest-setup-home-has-no-resolved-lead-on-a-dev-install  on a LOOM_DEV install the setup home still seeds its operator agent but GET /api/setup/home reads resolvedLead {agentId: null, role: null}, with no fallback to the dev Lead  (2 checks, 836ms)
+PASS  rest-card-policy-read-routes-render-the-view-and-fail-closed  the drawer read answers the same rows as the status badge counts, an empty policy list answers no tasks, a bad task or project is a 404, and an unreadable stored list makes every card show one blocking row  (13 checks, 1748ms)
+PASS  companion-read-levers-are-scoped-to-granted-projects  sessions_status, decisions_list, decision_get, board_list, board_get and vault_lookup read only the granted projects, track what the owner was already told, and refuse an ungranted project, a notice and secret-shaped notes  (33 checks, 15883ms)
+[diag] contract-tools-list-auditor: kept <home>/work/loom/loom/out-kept-failures-linux-chunk-33-of-40/contract-tools-list-auditor-1797597123391.log
+FAIL  contract-tools-list-auditor  an auditor's loom-tasks and loom-audit tools/list are pinned in full  (7 checks, 6604ms)
+        x golden tasks -- contract-tools-list-plain.tasks.json
+golden 748 lines, actual 748 lines; first difference at line 41
+      {
+        "name": "memory_history",
+  - ... no prior text to record). Each row is {id,projectId,key,version,oldText,newText,updatedAt} — `version` is the note's `ProjectMemoryEntry.version` that this transition PRODUCED, so...
+  - ...
+  - ...
+  - ...
+  - ...
+  - ...
+  - ...
+  - ...
+  - ...
+  - ...
+  - ...
+  - ...
+  - ... 25 more golden line(s)
+  + ... no prior text to record). Each row is {id,projectId,key,version,oldText,newText,updatedAt,writer} — `writer` is {sessionId,role,agentName} of the session that produced that versio...
+  + ...
+  + ...
+  + ...
+  + ...
+  + ...
+  + ...
+  + ...
+  + ...
+  + ...
+  + ...
+  + ...
+  + ... 25 more actual line(s)
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+PASS  requests-question-resolve-uses-the-owners-words  question_resolve records the owner's own latest message as the answer, refuses without one, and never for an option that was not offered; clear-ssh-approval refuses a non-ssh request  (8 checks, 11236ms)
+PASS  orch-agent-and-profile-admin  a manager lists, reads, edits, profiles and deletes agents in its own project, and refuses the unsafe cases  (18 checks, 6768ms)
+PASS  platform-schedules-and-requests  schedule_update validates and applies edits, and the Lead's question tools ask, amend, resolve with the owner's words, cancel and pull  (25 checks, 9859ms)
+PASS  session-spawn-recipe  the engine is spawned interactively with the load-bearing flag set (never headless)  (9 checks, 6367ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+33/34 scenarios green, 378 checks, 1 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+CHUNK 33/40 EXIT=1
+EXIT=1

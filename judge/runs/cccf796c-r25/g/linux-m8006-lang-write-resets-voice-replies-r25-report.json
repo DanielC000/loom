@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m8006-lang-write-resets-voice-replies-r25",
+  "firstPass": "killed",
+  "scenario": "db-companion-lang-and-voice-commands-write-the-per-route-preference-row-keep-each-others-field-and-answer-a-usage-line-when-malformed",
+  "check": "(2) a later /lang is answered and replaces both languages, keeps voice replies on and leaves one row (TS L106 to L109 and L129) -- expected [[\"✅ Language set to en.\",\"🪪 Channel: in-app\\nChat: a1e10aeb-fa95-4886-825d-ffb23375c127\"],[{\"channel\":\"in-app\",\"chatId\":\"a1e10aeb-fa95-4886-825d-ffb23375c127\",\"senderId\":null,\"sttLang\":\"en\"",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(2) a later /lang is answered and replaces both languages, keeps voice replies on and leaves one row (TS L106 to L109 and L129) -- expected [[\"✅ Language set to en.\",\"🪪 Channel: in-app\\nChat: 3654f67c-07aa-45f7-a38e-9444584e2b19\"],[{\"channel\":\"in-app\",\"chatId\":\"3654f67c-07aa-45f7-a38e-9444584e2b19\",\"senderId\":null,\"sttLang\":\"en\"",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(2) a later /lang is answered and replaces both languages, keeps voice replies on and leaves one row (TS L106 to L109 and L129) -- expected [[\"✅ Language set to en.\",\"🪪 Channel: in-app\\nChat: 8e3cc211-d8de-4893-a2ba-b2a443235795\"],[{\"channel\":\"in-app\",\"chatId\":\"8e3cc211-d8de-4893-a2ba-b2a443235795\",\"senderId\":null,\"sttLang\":\"en\"",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "0f2ead519050533fe8aefb1c6cb961559e91f570",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-17T16:49:22.007Z"
+ }
+]

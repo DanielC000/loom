@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=10588104KB min=2621440KB waited=0s at 2026-12-17T22:36:54.187Z
+OK   m8469-a-note-the-kickoff-cites-is-never-moved-to-the-front-of-the-rotation  exit=1  killed (rule-3 confirmed) by pty-kickoff-memory-cited-note-the-plain-rotation-drops-is-packed-first: x with the citation the cited note comes first and the plain order's fourth note is the one dropped -- expected [["rsva4","rsva0","rsva1","rsva2"],["r  136s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

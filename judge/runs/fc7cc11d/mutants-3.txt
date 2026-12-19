@@ -1,0 +1,60 @@
+RAM-GATE FreePhysicalMemory=4766436KB min=524288KB waited=0s at 2026-12-08T21:49:21.408Z
+judgebox run, commit b90382cf7d4b9da2ade66da1b3bd45d435a1cb22 tree 52e31befc1e84d9b113cf52c2d874ab852558ad4 (card fc7cc11d, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/fc7cc11d/mutants.json m6607
+MEM MemAvailable: 11474136 kB
+== control (unmutated): loom-store lib a_failed_append_leaves_the_row_unmarked  ran=1 failed=0
+== m6607 the-undeliverable-stamp-and-its-event-commit-in-two-transactions  file=crates/loom-store/src/credential_sources.rs  filter=a_failed_append_leaves_the_row_unmarked
+-      in_tx(conn, |tx| {
+        let marked = tx.execute(
+            "UPDATE delivered_credentials SET undeliverable_notified_at = ? WHERE id = ? AND undeliverable_notified_at IS NULL",
+            rusqlite::params![iso_now(), id],
+        )? > 0;
+        if marked {
+            append(
+                tx,
+                &NewEvent {
+                    manager_session_id: "",
+                    kind: "credential_undeliverable",
+                    detail: json!({
+                        "deliveredCredentialId": id,
+                        "projectId": project_id,
+                        "credentialEnvVar": credential_env_var,
+                        "reason": "reserved-name",
+                    }),
+                    ..NewEvent::default()
+                },
+            )?;
+        }
+        Ok(marked)
+    })
+
++      let marked = in_tx(conn, |tx| {
+        Ok(tx.execute(
+            "UPDATE delivered_credentials SET undeliverable_notified_at = ? WHERE id = ? AND undeliverable_notified_at IS NULL",
+            rusqlite::params![iso_now(), id],
+        )? > 0)
+    })?;
+    if marked {
+        in_tx(conn, |tx| {
+            append(
+                tx,
+                &NewEvent {
+                    manager_session_id: "",
+                    kind: "credential_undeliverable",
+                    detail: json!({"deliveredCredentialId": id, "projectId": project_id, "credentialEnvVar": credential_env_var, "reason": "reserved-name"}),
+                    ..NewEvent::default()
+                },
+            )?;
+            Ok(())
+        })?;
+    }
+    Ok(marked)
+
+m6607 KILLED ran=1 failed=1
+test credential_sources::tests::a_failed_append_leaves_the_row_unmarked_and_a_later_call_retries_both_halves ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 910 filtered out; finished in 0.05s
+thread 'credential_sources::tests::a_failed_append_leaves_the_row_unmarked_and_a_later_call_retries_both_halves' (988063) panicked at crates/loom-store/src/credential_sources/tests.rs:81:5:
+  left: Some("2026-12-08T21:50:25.962Z")
+ right: None
+EXIT-mutants=0
+EXIT=0

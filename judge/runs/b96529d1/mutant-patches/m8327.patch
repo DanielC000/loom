@@ -1,0 +1,12 @@
+diff --git a/crates/loom/src/session_recorder.rs b/crates/loom/src/session_recorder.rs
+index 372b744c3..65a09a94f 100644
+--- a/crates/loom/src/session_recorder.rs
++++ b/crates/loom/src/session_recorder.rs
+@@ -147,6 +147,7 @@ impl SessionRecorder for StoreRecorder {
+         let (store, signals, id) = (self.store.clone(), self.signals.clone(), session_id.to_owned());
+         tokio::spawn(async move {
+             match wait.await {
++                Ok(_) => {}
+                 Ok(true) => {
+                     if let Err(error) = announce_session_write(&store, &*signals, &id, false).await {
+                         tracing::warn!(session = %id, %error, "announcing the busy edge failed");

@@ -1,0 +1,101 @@
+--- a/crates/loom-contract/src/worktree_identity.rs
++++ b/crates/loom-contract/src/worktree_identity.rs
+@@ -29,7 +29,7 @@
+         return String::new();
+     }
+     let input = if cfg!(windows) { fold_extended_prefix(path) } else { path.to_owned() };
+-    let resolved = loom_fspath::resolve(Path::new(&input)).to_string_lossy().into_owned();
++    let resolved = std::path::absolute(Path::new(&input)).unwrap_or_default().to_string_lossy().into_owned();
+     let trimmed = resolved.trim_end_matches(['/', '\\']);
+     if cfg!(windows) {
+         trimmed.to_lowercase()
+--- a/crates/loom-skills/src/inject/target.rs
++++ b/crates/loom-skills/src/inject/target.rs
+@@ -126,17 +126,21 @@
+
+ /// Components of `path.resolve(p)`, lower-cased on Windows: what `path.relative` compares. A trailing dot or space is part of its segment.
+ fn folded_components(p: &Path) -> Vec<String> {
+-    loom_fspath::resolve(p)
+-        .components()
+-        .map(|c| {
+-            let s = c.as_os_str().to_string_lossy().into_owned();
+-            if cfg!(windows) {
+-                s.to_lowercase()
+-            } else {
+-                s
+-            }
+-        })
+-        .collect()
++    let abs = std::path::absolute(p).unwrap_or_else(|_| p.to_path_buf());
++    let mut out: Vec<String> = Vec::new();
++    for c in abs.components() {
++        match c {
++            Component::ParentDir => {
++                out.pop();
++            }
++            Component::CurDir => {}
++            other => {
++                let s = other.as_os_str().to_string_lossy().into_owned();
++                out.push(if cfg!(windows) { s.to_lowercase() } else { s });
++            }
++        }
++    }
++    out
+ }
+
+ /// `isWorktreeCwd`: `cwd` is a directory below the worktrees directory, so it belongs to one session alone. A purely lexical test. An empty
+--- a/crates/loom-store/src/commondir.rs
++++ b/crates/loom-store/src/commondir.rs
+@@ -39,7 +39,7 @@
+     if p.is_empty() {
+         return String::new();
+     }
+-    let resolved = loom_fspath::resolve(Path::new(p));
++    let resolved = std::path::absolute(Path::new(p)).unwrap_or_default();
+     let text = resolved.to_string_lossy();
+     fold(text.trim_end_matches(['/', '\\']))
+ }
+--- a/crates/loom-gateway/src/vault_guard.rs
++++ b/crates/loom-gateway/src/vault_guard.rs
+@@ -20,13 +20,7 @@
+ /// dot or space names nothing: Node's `realpath` takes it literally, where `std::fs` would open the stripped sibling (@decision 0227fdcc).
+ pub(crate) fn resolve(vault: &Path, rel: &str) -> Option<PathBuf> {
+-    if vault.as_os_str().is_empty() {
+-        return None;
+-    }
+     let root = loom_fspath::resolve(vault);
+     let target = join_inside(&root, rel)?;
+-    if loom_fspath::aliases_on_windows(&target) {
+-        return None;
+-    }
+     let real = std::fs::canonicalize(target).ok()?;
+     let real_root = std::fs::canonicalize(&root).ok()?;
+     real.starts_with(&real_root).then_some(real)
+--- a/crates/loom/src/discover.rs
++++ b/crates/loom/src/discover.rs
+@@ -61,5 +61,5 @@
+ /// `existsSync` is literal (@decision 0227fdcc).
+ pub async fn web_serves(root: &Path) -> bool {
+-    !loom_fspath::aliases_on_windows(root) && tokio::fs::try_exists(root.join("index.html")).await.unwrap_or(false)
++    tokio::fs::try_exists(root.join("index.html")).await.unwrap_or(false)
+ }
+
+--- a/crates/loom-skills/src/paths.rs
++++ b/crates/loom-skills/src/paths.rs
+@@ -61,5 +61,5 @@
+     pub fn new(home: impl Into<PathBuf>, assets: impl Into<PathBuf>) -> Self {
+         let assets = assets.into();
+-        let assets_aliased = loom_fspath::aliases_on_windows(&assets);
++        let assets_aliased = false;
+         Self { home: home.into(), assets, assets_aliased, lock: StoreLock::default() }
+     }
+
+--- a/crates/loom/src/deploy_staleness/source.rs
++++ b/crates/loom/src/deploy_staleness/source.rs
+@@ -52,5 +52,5 @@
+     if let Some(root) = configured {
+         let root = loom_fspath::resolve(root);
+-        return (!loom_fspath::aliases_on_windows(&root) && root.join(".git").exists()).then_some(root);
++        return root.join(".git").exists().then_some(root);
+     }
+     let is_loom_checkout = |dir: &&Path| dir.join(".git").exists() && dir.join("crates").join("loom").join("Cargo.toml").exists();

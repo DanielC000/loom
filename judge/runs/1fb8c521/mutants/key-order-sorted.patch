@@ -1,0 +1,11 @@
+--- a/crates/loom-store/src/question_attachments.rs
++++ b/crates/loom-store/src/question_attachments.rs
+@@ -84,6 +84,7 @@ pub(crate) fn mark_opened(
+         fields.insert("openedAt".to_owned(), Value::String(opened_at.to_owned()));
+         let Ok(stamped) = serde_json::from_value::<StoredAttachment>(item.clone()) else { return Ok(None) };
+-        tx.execute("UPDATE questions SET attachments_json = ? WHERE id = ?", params![serde_json::to_string(&items)?, question_id])?;
++        let sorted = items.iter().map(|v| Ok(serde_json::to_value(serde_json::from_value::<std::collections::BTreeMap<String, Value>>(v.clone())?)?)).collect::<Result<Vec<Value>, StoreError>>()?;
++        tx.execute("UPDATE questions SET attachments_json = ? WHERE id = ?", params![serde_json::to_string(&sorted)?, question_id])?;
+         Ok(Some(stamped))
+     })
+ }

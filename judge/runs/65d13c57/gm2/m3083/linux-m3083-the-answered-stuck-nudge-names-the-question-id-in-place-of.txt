@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=15020724KB min=2621440KB waited=0s at 2026-12-19T04:10:22.035Z
+OK   m3083-the-answered-stuck-nudge-names-the-question-id-in-place-of-its-title  exit=1  killed (rule-3 confirmed) by pty-answered-question-its-manager-has-not-pulled-for-fifteen-minutes-draws-one-re-nudge-each-and-none-for-a-young-pending-consumed-or-notice-question-a-snoozed-paused-or-done-manager: x the first manager is told its two stuck questions, each once and by title, whole -- expected ["[loom:answered-stuck] Your decision \"Roll back first  243s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

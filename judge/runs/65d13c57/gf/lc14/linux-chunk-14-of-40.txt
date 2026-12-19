@@ -1,0 +1,94 @@
+RAM-GATE MemAvailable=15075168KB min=2621440KB waited=0s at 2026-12-18T12:55:55.123Z
+judge: target=unset elements=2 daemon=/opt/hostedtoolcache/node/22.23.5/x64/bin/node <home>/work/loom/loom/packages/daemon/dist/index.js
+chunk 14/40: 35 of 1386 scenarios
+merge-gate-status-and-gate-next
+db-legacy-schedules-created-by-reads-null-not-human
+db-a-solo-merge-confirm-whose-worker-moved-to-an-unrelated-manager-mid-gate-keeps-the-confirming-manager
+db-task-claim-resume-of-a-stopped-worker-is-refused-while-a-merge-for-its-task-is-in-flight-and-allowed-after-it-settles
+db-context-watcher-nudge-state-persists-across-a-restart-paces-the-renudge-by-the-cadence-and-escalates-once-at-the-cap
+db-boot-fans-the-grants-of-a-profile-out-to-its-agents-once-keeping-only-what-each-project-reaches
+db-a-a-landed-worker-confirmed-again-files-no-second-merge-done
+merge-quarantine-boot-holds-every-registered-folder-that-claims-a-torn-latch-at-an-unregistered-repository-s-key-and-not-just-the-first
+merge-quarantine-clear-records-a-cleared-token-durably-unless-a-temp-file-in-a-strict-name-still-holds-it
+merge-quarantine-clear-by-path-of-one-of-two-missing-folders-sharing-a-torn-safety-tmp-latch-reports-only-the-cleared-folder-as-lifted
+merge-confirm-of-an-already-merged-worker-whose-worktree-directory-lingers-reports-merged-without-a-second-gate-or-commit
+vault-routes-refuse-an-overwrite-of-a-hard-linked-file-but-delete-unlinks-a-hard-link-or-a-link-without-following-it
+merge-batch-strips-worker-session-trailers-keeps-authorship-and-leaves-out-an-empty-message-tip
+merge-quarantine-boot-unites-latches-of-two-subfolder-projects-of-one-repository-keeping-the-earlier-raise
+merge-quarantine-boot-diverts-a-corrupt-safety-copy-at-an-unregistered-repository-s-key-to-each-of-its-two-missing-registered-folders-and-writes-nothing
+idle-notice-of-a-usage-capped-worker-that-never-reported-reaches-its-manager-at-the-turn-end-the-cap-ended
+mcp-tasks-deferral-fields-are-guarded
+mcp-deferral-behind-several-blockers-needs-all-of-them
+mcp-platform-escalate-follow-up-resolves-an-id-prefix-of-a-thread-with-many-rows-and-still-refuses-two-cards-sharing-one
+mcp-worker-reads-an-outstanding-unconfirmed-delivery-as-a-growing-number-beside-a-clean-composer-and-null-once-confirmed
+worker-stop-of-a-parked-worker-ends-the-park-and-after-worker-resume-a-later-park-really-parks
+pty-session-message-to-a-live-session-that-has-a-successor-is-dropped-naming-it-and-nothing-is-delivered-redirected-or-boarded-for-the-lead-and-the-companion
+pty-restart-resume-is-one-coherent-turn-per-nudged-session-and-silent-for-the-rest
+pty-context-watcher-global-ratio-override-wins-over-every-projects-own-ratio-in-both-directions
+requests-typed-ask-and-pull-contract
+rest-archived-session-keeps-its-archived-at-when-a-fork-of-it-moves-its-last-activity
+rest-request-attachments-are-listed-without-their-store-names
+rest-session-rate-limit-clear-drops-the-park-and-the-latch-and-is-safe-on-any-session
+rest-repos-registry-refuses-a-rebind-onto-an-entry-path-a-differently-spelled-alias-and-a-registry-edit-beside-a-live-worktree-and-grandfathers-only-the-stored-legacy-keys
+contract-responses-orchestration-project
+e2e-gateway-remote-vault-and-attachments
+mcp-manager-surface
+worker-worktree-is-provisioned-per-worktree-without-secrets
+rest-orchestration-status
+tasks-vault-write-grant
+
+(node:3519) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  merge-gate-status-and-gate-next  the merge-gate status reports cadence and counters, gate-next marks the next landing as gated, and unknown projects or repos are 404  (9 checks, 803ms)
+PASS  db-legacy-schedules-created-by-reads-null-not-human  a schedules table without created_by opens in place: the old schedule keeps its name, cron, kind and enabled flag, its author reads null and is never invented, and a schedule created afterwards records its author  (7 checks, 2376ms)
+PASS  db-a-solo-merge-confirm-whose-worker-moved-to-an-unrelated-manager-mid-gate-keeps-the-confirming-manager  a solo worker_merge_confirm whose worker is reparented to an unrelated manager while the gate runs still lands the branch, and the merge_done event keeps the confirming manager and never adopts the unrelated one  (4 checks, 35542ms)
+PASS  db-task-claim-resume-of-a-stopped-worker-is-refused-while-a-merge-for-its-task-is-in-flight-and-allowed-after-it-settles  a worker stopped after it reported done cannot be resumed while the merge gate of its task is running (409 naming the merge op and saying to resume after it settles, never to re-spawn), and the same resume is allowed once that merge has settled  (10 checks, 37277ms)
+PASS  db-context-watcher-nudge-state-persists-across-a-restart-paces-the-renudge-by-the-cadence-and-escalates-once-at-the-cap  a manager over the context ratio is nudged once and its state is stored, a restart keeps it and draws no early nudge, a nudge older than the cadence is repeated, a manager at the unanswered cap is escalated once instead of nudged, the project's own cadence and cap apply, and an escalated manager stays silent  (36 checks, 76747ms)
+PASS  db-boot-fans-the-grants-of-a-profile-out-to-its-agents-once-keeping-only-what-each-project-reaches  a database that still holds credential grants on its profiles and none on its agents is migrated at boot so each agent holds its profile's connections and capabilities united with its own, minus connections scoped to another project and with a capability's cross-project binding stripped but its slug kept, the summary records the moved, dropped, stripped and dangling grants and the orphan profile, a null-role profile's fanned-out grants are recorded as exempt, and a second boot changes nothing  (23 checks, 2270ms)
+        > callSettled b1-db-r8-merge.mjs:26<-runner.mjs:292 worker_merge_confirm: answered 377ms
+PASS  db-a-a-landed-worker-confirmed-again-files-no-second-merge-done  a worker landed by worker_merge_confirm has exactly one merge_done event, and confirming it again, plainly after a daemon restart and then with forceRemoveWorktree, answers already merged and files no second one  (6 checks, 27554ms)
+PASS  merge-quarantine-boot-holds-every-registered-folder-that-claims-a-torn-latch-at-an-unregistered-repository-s-key-and-not-just-the-first  a torn final latch at the key of an unregistered repository Y is held for BOTH registered folders inside Y that are missing at the first boot, and for both after they are mounted as repositories of their own; an unrelated repository is never held  (8 checks, 3024ms)
+PASS  merge-quarantine-clear-records-a-cleared-token-durably-unless-a-temp-file-in-a-strict-name-still-holds-it  a clear by path of a repository that does not exist records the cleared token in the daemon's cleared-tokens file when the temp file left beside it has a name of no latch writer (`.tmp-foo`, or two temp suffixes joined), and does not record it when the same temp file has a writer-shaped name  (13 checks, 1456ms)
+PASS  merge-quarantine-clear-by-path-of-one-of-two-missing-folders-sharing-a-torn-safety-tmp-latch-reports-only-the-cleared-folder-as-lifted  a clear by path of one of two missing folders sharing a torn safety-tmp latch file lists only that folder as lifted, never the one that still holds the file  (1 checks, 1494ms)
+PASS  merge-confirm-of-an-already-merged-worker-whose-worktree-directory-lingers-reports-merged-without-a-second-gate-or-commit  after a worker's merge completed, a re-confirm while an (empty) worktree directory is back on disk reports merged true without running the gate again and without a new commit on main  (3 checks, 25919ms)
+PASS  vault-routes-refuse-an-overwrite-of-a-hard-linked-file-but-delete-unlinks-a-hard-link-or-a-link-without-following-it  the vault write route refuses to overwrite a file that shares its inode with a file outside the vault and leaves both untouched while an ordinary overwrite works, the delete route removes a hard-linked vault path and only the vault's own entry, removes an in-vault alias link and a dangling link by unlinking them while the real file stays, a write through that alias is still refused, and a write under a parent that is a dangling directory link creates nothing outside  (16 checks, 418ms)
+        > callSettled b1-fsgit-r4-batch.mjs:13<-b1-fsgit-r4-batch.mjs:96 merge_batch: answered 4373ms
+PASS  merge-batch-strips-worker-session-trailers-keeps-authorship-and-leaves-out-an-empty-message-tip  merge_batch lands each of a branch's own commits with the worker's author and date, strips a worker's Claude-Session trailer from every landed commit and counts them per branch while keeping its own branch trailer on the tip, lands a tip whose message is a lone form-feed with its quoted stale branch trailer stripped, and leaves out a tip whose message is empty, naming the cleanup defect  (13 checks, 81722ms)
+PASS  merge-quarantine-boot-unites-latches-of-two-subfolder-projects-of-one-repository-keeping-the-earlier-raise  two valid latches filed for two subfolder-bound projects of one repository are read at boot as one quarantine of that repository carrying the earlier latch's branch, reason and time, never the later one's  (2 checks, 1477ms)
+PASS  merge-quarantine-boot-diverts-a-corrupt-safety-copy-at-an-unregistered-repository-s-key-to-each-of-its-two-missing-registered-folders-and-writes-nothing  a corrupt safety copy named at the key of a real repository Y that is not registered, whose two registered folders a and b are both missing, is attributed at boot to each of them as a placeholder that is not armed under any walked-up key, and nothing else is written to the directory  (3 checks, 1481ms)
+PASS  idle-notice-of-a-usage-capped-worker-that-never-reported-reaches-its-manager-at-the-turn-end-the-cap-ended  a worker that never reported and whose engine hit its usage cap is parked until the cap resets: its manager, asleep, is told once, when the turn the cap ended finished (the park lands after the turn ends); the whole run is under the daemon-wide usage latch the hook arms, which keeps the periodic watcher from walking any worker, so it says nothing of the watcher  (4 checks, 26063ms)
+PASS  mcp-tasks-deferral-fields-are-guarded  deferredUntilEvent accepts the two kinds, trims its key, refuses an unknown kind or blank key as a whole patch, clears on null and never touches the deferral; a placeholder deferredReason cannot replace a long one without allowTruncate, while flag flips, nulls, short and half-size rewrites still land  (25 checks, 6776ms)
+PASS  mcp-deferral-behind-several-blockers-needs-all-of-them  a card deferred behind a list of blockers stays deferred until every one has landed, a dangling or zero-commit-closed blocker marks it stuck even with a healthy sibling, two open blockers are not stuck, a one-element or duplicated list collapses to a single id, an empty list is refused, and an unrelated update keeps the list  (13 checks, 6979ms)
+PASS  mcp-platform-escalate-follow-up-resolves-an-id-prefix-of-a-thread-with-many-rows-and-still-refuses-two-cards-sharing-one  platform_escalate followUpOn takes the 8-character prefix of a card that already has several escalation rows without calling it ambiguous, appends onto that card, and still refuses a prefix shared by two different escalation cards naming both  (10 checks, 6099ms)
+PASS  mcp-worker-reads-an-outstanding-unconfirmed-delivery-as-a-growing-number-beside-a-clean-composer-and-null-once-confirmed  after a message to an idle worker whose engine holds back the confirmation of its prompt, worker_list, worker_status and the worker's own my_context read unconfirmedDeliveryMs as a number that grows between two reads while composerDirtyLen and composerDirtyLenBelieved read 0, and all three read null once the engine confirms the prompt, after reading null before the message  (10 checks, 19697ms)
+PASS  worker-stop-of-a-parked-worker-ends-the-park-and-after-worker-resume-a-later-park-really-parks  worker_stop of a parked worker retires it, ends the park and cancels its wake, worker_resume brings it back live and not parked, and a later worker_park parks it again with a new wake and a second worker_parked event  (4 checks, 24941ms)
+PASS  pty-session-message-to-a-live-session-that-has-a-successor-is-dropped-naming-it-and-nothing-is-delivered-redirected-or-boarded-for-the-lead-and-the-companion  session_message to a session still live but already recycled answers dropped with replacedBy, files one audit event naming the successor, and delivers, redirects and boards nothing, from the Lead and from the companion; a dead successor's own address boards  (13 checks, 40555ms)
+PASS  pty-restart-resume-is-one-coherent-turn-per-nudged-session-and-silent-for-the-rest  a daemon restart that resumes a requester manager, its worker, a plain session and a bystander manager of another project with nothing to do gives the requester and the worker exactly one turn each, the daemon-restarted note carrying the file-read reset and the requester's code-is-live wording or the worker's continue wording and no bare-continue disclaimer, and gives the plain session and the bystander no turn  (7 checks, 32660ms)
+PASS  pty-context-watcher-global-ratio-override-wins-over-every-projects-own-ratio-in-both-directions  with the daemon's global recycle ratio forced to 0.7, a manager at 60% in a project whose own ratio is 0.2 is not nudged, and a manager at 75% in a project whose own ratio is 0.88 is nudged  (9 checks, 21111ms)
+PASS  requests-typed-ask-and-pull-contract  an ask defaults to a decision, an input ask drops options, a permission ask stores its payload and needs an action, a pull reports lapsed expiries and fulfilment states, and a credential pull is an ack naming its env var  (29 checks, 6838ms)
+PASS  rest-archived-session-keeps-its-archived-at-when-a-fork-of-it-moves-its-last-activity  an archived setup-role session whose pinned skills are dropped by a fork of it has its last activity moved by that fork while the archived list and the by-id read keep reporting the archive instant they reported before, so archivedAt is not the last activity  (13 checks, 5299ms)
+PASS  rest-request-attachments-are-listed-without-their-store-names  an inbox request with attachments reads back, on the list and on the single read, only the public attachment fields: neither the file's original absolute path nor its stored file name appears as a key or a value anywhere in the response  (7 checks, 6544ms)
+PASS  rest-session-rate-limit-clear-drops-the-park-and-the-latch-and-is-safe-on-any-session  POST /api/sessions/:id/rate-limit/clear on a parked live manager answers 200 with its park and give-up deadline and last error cleared and drops the global latch, on an unparked session is a harmless 200 and on an unknown id a 404, and POST /api/usage/clear-hold with nothing left parked answers cleared with zero resumed and removes the latch  (9 checks, 9524ms)
+PARTIAL  rest-repos-registry-refuses-a-rebind-onto-an-entry-path-a-differently-spelled-alias-and-a-registry-edit-beside-a-live-worktree-and-grandfathers-only-the-stored-legacy-keys  a repoPath or vaultPath rebind that omits repos is checked against the stored registry and refused with the conflict named, leaving both unchanged, while a distinct repo rebinds with the registry untouched; a forward-slash, case-flipped or trailing-separator spelling of the primary repo as an entry is an alias, two spellings of one directory are a duplicate and a distinct forward-slash repo is accepted and stored in its canonical form; a registry edit or removal is a 400 naming the live worktree session until it exits; a stored legacy stale-shaped key and a stored case-only-distinct pair survive a rebind and an echo, and a new key of either shape is still refused, whatever its position in the payload  (22 checks, 1 SKIPPED, 5818ms)
+        ~ SKIPPED (C2) the case-flipped spelling -- a POSIX path in another case is a different directory, so it is not an alias there
+[diag] contract-responses-orchestration-project: kept <home>/work/loom/loom/out-kept-failures-linux-chunk-14-of-40/contract-responses-orchestration-project-1797599079526.log
+FAIL  contract-responses-orchestration-project  the manager's agent, board column, schedule, request, escalation, event and gate-read tools answer with their full pinned response shapes  (15 checks, 5318ms)
+        x golden events-search -- contract-responses-orchestration-project.events-search.json
+golden 7 lines, actual 7 lines; first difference at line 4
+      "isError": false,
+      "data": {
+  - ...ssage, deploy, discovery_block_injection, end_me_complete, end_me_refused, engine_session_rotated, escalation_triaged, event_trigger_fired, event_trigger_throttled, fleet_resume_en...
+  + ...ssage, deploy, discovery_block_injection, end_me_complete, end_me_refused, engine_session_id_collision, engine_session_id_refused, engine_session_rotated, escalation_triaged, event...
+      }
+    }
+PASS  e2e-gateway-remote-vault-and-attachments  vault raw files and request attachments are refused without a gateway token and served with exact bytes and hardening headers with one; HEAD sizes without a body  (23 checks, 6072ms)
+PASS  mcp-manager-surface  a manager session mounts the orchestration router with its documented tool set  (5 checks, 10814ms)
+PASS  worker-worktree-is-provisioned-per-worktree-without-secrets  a fresh worker worktree installs the project's dependencies in itself through the lockfile's package manager and never receives a gitignored secret file  (16 checks, 13101ms)
+PASS  rest-orchestration-status  orchestration status and gate queue report an idle fresh daemon  (3 checks, 731ms)
+PASS  tasks-vault-write-grant  vault_write appears only under a profile that grants it, writes and commits a note inside the project's vault, and refuses escapes, backslashes, directories and a project with no vault  (15 checks, 15534ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+34/35 scenarios green, 406 checks, 1 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+CHUNK 14/40 EXIT=1
+EXIT=1

@@ -1,0 +1,51 @@
+RAM-GATE FreePhysicalMemory=4644280KB min=524288KB waited=0s at 2026-12-13T12:38:20.108Z
+judgebox run, commit 77b5ba9e891c97056739625775c94f4e0b2e978e tree 8ce44bebdeb4dbd58750f9531493e14f33d15efe (card b9aa738d, leg mutants3, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: pnpm install --frozen-lockfile && timeout 5400 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/b9aa738d/mutants-3.json m7398 m7399 m7406
+MEM MemAvailable: 9772880 kB
+Scope: all 4 workspace projects
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +433
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 433, reused 433, downloaded 0, added 433, done
+
+devDependencies:
++ @modelcontextprotocol/conformance 0.1.16
++ @types/node 22.19.19
++ turbo 2.9.14
++ typescript 5.9.3
+
+╭ Warning ─────────────────────────────────────────────────────────────────────╮│                                                                              ││   Ignored build scripts: cpu-features, ssh2.                                 ││   Run "pnpm approve-builds" to pick which dependencies should be allowed     ││   to run scripts.                                                            ││                                                                              │╰──────────────────────────────────────────────────────────────────────────────╯
+
+Done in 1.6s using pnpm v10.6.4
+== control (unmutated): loom session_recorder production_recorder_chain  ran=1 failed=0
+== m7398 L1: the store recorder files a failed exit as TWO separate writes, the failure last (the wrong implementation the trait default used to supply)  file=crates/loom/src/session_recorder.rs  filter=production_recorder_chain
+-  self.write_exit(session_id, Some(failure_write(exit.code, info)))
++  { let row = self.write_exit(session_id, None); let (store, id, last_error) = (self.store.clone(), session_id.to_owned(), failure_write(exit.code, info).last_error); Box::pin(async move { row.await?; store.session_set_last_error(id, Some(last_error)).await.map_err(|e| RecordError(e.to_string()))?; Ok(()) }) }
+m7398 KILLED ran=1 failed=1
+test a_manager_with_a_live_child_whose_spawn_failed_ends_with_the_whole_banner_through_the_production_recorder_chain ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 16 filtered out; finished in 0.34s
+thread 'a_manager_with_a_live_child_whose_spawn_failed_ends_with_the_whole_banner_through_the_production_recorder_chain' (2056675) panicked at crates/loom/tests/session_recorder.rs:503:5:
+  left: Some("session spawn failed before it could start: the pty exited (code 1) before reporting a process id (0ms after spawn, 8053 MB free host memory)")
+ right: Some("[loom:orphaned-fleet] This manager exited while 1 worker(s)/child session(s) were still live — they are now parentless. Resume this session (it will re-adopt them), or start a manager for this project and have the Platform Lead (session_adopt_orphaned_workers) or the owner (POST /api/s
+== m7399 L1: the run-end recorder does not forward a failed exit (it hands the inner recorder a plain exit)  file=crates/loom/src/spawn/run_end.rs  filter=production_recorder_chain
+-  self.end_run_then(session_id, move |inner, id| inner.record_exit_failed(id, exit, info))
++  self.end_run_then(session_id, move |inner, id| { let _ = info; inner.record_exit(id, exit) })
+m7399 KILLED ran=1 failed=1
+test a_manager_with_a_live_child_whose_spawn_failed_ends_with_the_whole_banner_through_the_production_recorder_chain ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 16 filtered out; finished in 1.49s
+thread 'a_manager_with_a_live_child_whose_spawn_failed_ends_with_the_whole_banner_through_the_production_recorder_chain' (2057778) panicked at crates/loom/tests/session_recorder.rs:512:5:
+  left: ["manager_exited_with_live_workers"]
+ right: ["spawn_failed_no_pid", "manager_exited_with_live_workers"]
+== control (unmutated): loom boot_order the_recorder_signals_reach  ran=1 failed=0
+== m7406 L9: an exited, unarchived worker (the archive failed) is published to the hub as a remove  file=crates/loom-gateway/src/session_feed.rs  filter=the_recorder_signals_reach
+-  Ok(Some(Ok(session))) => Some(json!({ "t": "session:upsert", "session": session })),
++  Ok(Some(Ok(session))) if session["role"] == "worker" && session["processState"] == "exited" => Some(json!({ "t": "session:remove", "id": id })), Ok(Some(Ok(session))) => Some(json!({ "t": "session:upsert", "session": session })),
+m7406 KILLED ran=1 failed=1
+test the_recorder_signals_reach_a_socket_on_the_gateway_states_own_hub_and_the_teardown_closes_the_store ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 58 filtered out; finished in 1.05s
+thread 'the_recorder_signals_reach_a_socket_on_the_gateway_states_own_hub_and_the_teardown_closes_the_store' (2062733) panicked at crates/loom/tests/boot_order.rs:1958:5:
+  left: (String("session:remove"), Null, Null, Null)
+ right: (String("session:upsert"), String("stuck"), String("exited"), Null)
+EXIT-mutants3=0
+EXIT=0

@@ -1,0 +1,17 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-ddeb4b1156b18455a92911af8738236412e87d7b-7e62c448/packages/daemon/.judge-mutant-m6772-control-identity-fsgit-r32-changed-scenarios/index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+        > callSettled b1-fsgit-r29-batch-assembly.mjs:43<-runner.mjs:281 merge_batch: answered 3670ms
+PASS  merge-batch-drops-a-multi-commit-branch-whole-when-one-of-its-commits-is-already-in-the-batch-tree  a branch whose second commit repeats a file another branch already landed is dropped whole at assembly with an empty-commit reason, and its first commit does not reach the batch  (5 checks, 71150ms)
+        > callSettled b1-fsgit-r30-batch-retry.mjs:86<-runner.mjs:281 merge_batch: answered 3699ms
+PASS  merge-batch-retry-keeps-its-gate-slot-so-a-merge-queued-from-another-project-waits-behind-it  with one gate slot, a merge from a second project that queues while the batch's first gate run holds the slot is not admitted into the gap before the batch's retry: the retry runs first and the batch lands  (8 checks, 69074ms)
+PASS  boot-sweep-holds-its-watermark-base-scan-while-a-branches-read-of-the-checked-out-base-is-answered  while the boot sweep's scan of the stored watermark base (main) is held inside git, the branches read of the same repository answers from the checked-out stray branch, and reports the worker branch merged  (8 checks, 44698ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+3/3 scenarios green, 21 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:2831419) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=0

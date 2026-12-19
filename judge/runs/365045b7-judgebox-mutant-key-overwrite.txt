@@ -1,0 +1,6 @@
+# card 365045b7 mutant for an existing key file (exclusive link plus early return), commit 1480e112e5d98efcf428534ff58cabed9d3a8de3
+# box MemAvailable:   10599968 kB
+RED       envelope-an-existing-key-is-overwritten  <- credential_env::tests::a_failed_audit_write_still_drops_the_row_and_still_delivers_siblings, credential_env::tests::an_undecryptable_blob_drops_only_its_own_row, credential_env::tests::a_reserved_name_is_dropped_and_marked_once_without_blocking_its_siblings (+8)
+restored tree: cargo test exit=0
+mutants run: 43, not red: 0
+EXIT=0

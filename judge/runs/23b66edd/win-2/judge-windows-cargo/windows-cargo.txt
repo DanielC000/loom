@@ -1,0 +1,197 @@
+RAM-GATE FreePhysicalMemory=13783612KB min=2621440KB waited=3s at 2026-12-08T10:15:59.145Z
+    Updating crates.io index
+ Downloading crates ...
+  Downloaded cfg-if v1.0.5
+  Downloaded base64 v0.23.1
+  Downloaded cpufeatures v0.3.1
+  Downloaded itoa v1.0.19
+  Downloaded tracing-attributes v0.1.31
+  Downloaded form_urlencoded v1.2.2
+  Downloaded digest v0.11.3
+  Downloaded const-oid v0.10.3
+  Downloaded equivalent v1.0.3
+  Downloaded idna_adapter v1.2.2
+  Downloaded block-buffer v0.12.1
+  Downloaded crypto-common v0.2.2
+  Downloaded stable_deref_trait v1.2.1
+  Downloaded utf8_iter v1.1.0
+  Downloaded tokio-macros v2.7.2
+  Downloaded percent-encoding v2.3.2
+  Downloaded windows-link v0.2.1
+  Downloaded yoke-derive v0.8.4
+  Downloaded zerofrom v0.1.8
+  Downloaded zerofrom-derive v0.1.8
+  Downloaded potential_utf v0.1.6
+  Downloaded foldhash v0.2.0
+  Downloaded tinystr v0.8.5
+  Downloaded synstructure v0.14.0
+  Downloaded pin-project-lite v0.2.17
+  Downloaded quote v1.0.47
+  Downloaded thiserror-impl v2.0.21
+  Downloaded displaydoc v0.2.7
+  Downloaded sha2 v0.11.1
+  Downloaded thiserror v2.0.21
+  Downloaded utf_types v1.0.0
+  Downloaded unicode-ident v1.0.27
+  Downloaded writeable v0.6.4
+  Downloaded zmij v1.0.23
+  Downloaded litemap v0.8.3
+  Downloaded smallvec v1.16.5
+  Downloaded yoke v0.8.4
+  Downloaded once_cell v1.21.4
+  Downloaded zerovec-derive v0.11.7
+  Downloaded socket2 v0.6.5
+  Downloaded icu_provider v2.4.0
+  Downloaded serde_core v1.0.229
+  Downloaded serde_derive v1.0.229
+  Downloaded hybrid-array v0.4.15
+  Downloaded proc-macro2 v1.0.107
+  Downloaded tracing-core v0.1.36
+  Downloaded icu_normalizer_data v2.4.0
+  Downloaded url v2.5.8
+  Downloaded serde v1.0.229
+  Downloaded zerotrie v0.2.5
+  Downloaded icu_locale_core v2.4.0
+  Downloaded hashbrown v0.17.1
+  Downloaded icu_collections v2.4.0
+  Downloaded memchr v2.8.3
+  Downloaded mio v1.2.5
+  Downloaded indexmap v2.14.2
+  Downloaded typenum v1.20.1
+  Downloaded zerovec v0.11.9
+  Downloaded icu_properties v2.4.0
+  Downloaded idna v1.1.0
+  Downloaded icu_properties_data v2.4.0
+  Downloaded serde_json v1.0.154
+  Downloaded syn v2.0.119
+  Downloaded syn v3.0.10
+  Downloaded tracing v0.1.44
+  Downloaded icu_normalizer v2.4.0
+  Downloaded tokio v1.54.1
+  Downloaded windows-sys v0.61.2
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling stable_deref_trait v1.2.1
+   Compiling writeable v0.6.4
+   Compiling utf_types v1.0.0
+   Compiling litemap v0.8.3
+   Compiling utf8_iter v1.1.0
+   Compiling icu_properties_data v2.4.0
+   Compiling icu_normalizer_data v2.4.0
+   Compiling smallvec v1.16.5
+   Compiling serde_core v1.0.229
+   Compiling zmij v1.0.23
+   Compiling once_cell v1.21.4
+   Compiling hashbrown v0.17.1
+   Compiling equivalent v1.0.3
+   Compiling percent-encoding v2.3.2
+   Compiling syn v3.0.10
+   Compiling syn v2.0.119
+   Compiling serde_json v1.0.154
+   Compiling pin-project-lite v0.2.17
+   Compiling serde v1.0.229
+   Compiling indexmap v2.14.2
+   Compiling form_urlencoded v1.2.2
+   Compiling tracing-core v0.1.36
+   Compiling itoa v1.0.19
+   Compiling memchr v2.8.3
+   Compiling foldhash v0.2.0
+   Compiling windows-link v0.2.1
+   Compiling typenum v1.20.1
+   Compiling windows-sys v0.61.2
+   Compiling synstructure v0.14.0
+   Compiling hybrid-array v0.4.15
+   Compiling tracing-attributes v0.1.31
+   Compiling zerofrom-derive v0.1.8
+   Compiling yoke-derive v0.8.4
+   Compiling zerovec-derive v0.11.7
+   Compiling displaydoc v0.2.7
+   Compiling zerofrom v0.1.8
+   Compiling serde_derive v1.0.229
+   Compiling tracing v0.1.44
+   Compiling thiserror v2.0.21
+   Compiling yoke v0.8.4
+   Compiling thiserror-impl v2.0.21
+   Compiling zerovec v0.11.9
+   Compiling zerotrie v0.2.5
+   Compiling tinystr v0.8.5
+   Compiling potential_utf v0.1.6
+   Compiling icu_locale_core v2.4.0
+   Compiling icu_collections v2.4.0
+   Compiling tokio-macros v2.7.2
+   Compiling socket2 v0.6.5
+   Compiling icu_provider v2.4.0
+   Compiling mio v1.2.5
+   Compiling icu_properties v2.4.0
+   Compiling icu_normalizer v2.4.0
+   Compiling crypto-common v0.2.2
+   Compiling block-buffer v0.12.1
+   Compiling const-oid v0.10.3
+   Compiling tokio v1.54.1
+   Compiling idna_adapter v1.2.2
+   Compiling idna v1.1.0
+   Compiling digest v0.11.3
+   Compiling url v2.5.8
+   Compiling cfg-if v1.0.5
+   Compiling cpufeatures v0.3.1
+   Compiling sha2 v0.11.1
+   Compiling loom-contract v0.0.0 (D:\a\loom\loom\crates\loom-contract)
+   Compiling base64 v0.23.1
+   Compiling loom-pty v0.0.0 (D:\a\loom\loom\crates\loom-pty)
+   Compiling loom-skills v0.0.0 (D:\a\loom\loom\crates\loom-skills)
+   Compiling loom-engine v0.0.0 (D:\a\loom\loom\crates\loom-engine)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 33.18s
+     Running unittests src\lib.rs (target\debug\deps\loom_engine-3895dadd7b2b4792.exe)
+
+running 12 tests
+test disallow::tests::a_plain_session_and_a_role_outside_the_table_get_nothing ... ok
+test disallow::tests::every_role_gets_exactly_its_sets_in_the_fixed_order ... ok
+test disallow::tests::each_input_appends_only_its_own_set_after_the_roles_in_the_fixed_order ... ok
+test disallow::tests::a_tool_named_twice_is_listed_once ... ok
+test disallow::tests::the_assistant_only_playwright_pair_needs_both_the_role_and_a_mounted_playwright ... ok
+test disallow::tests::the_capability_sets_are_the_ts_lists ... ok
+test disallow::tests::the_four_sets_are_the_ts_lists_in_order ... ok
+test disallow::tests::the_human_prompt_set_is_never_removed_from_a_manager_or_the_platform_lead ... ok
+test disallow::tests::the_scheduling_set_is_never_removed_from_run_platform_or_a_plain_session ... ok
+test disallow::tests::the_task_tracking_set_reaches_only_manager_platform_and_auditor ... ok
+test disallow::tests::the_worker_only_set_reaches_no_other_role ... ok
+test disallow::tests::with_no_input_set_the_spawn_list_is_exactly_the_roles ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 366 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs (target\debug\deps\loom_skills-1dd68bbae7455485.exe)
+
+running 16 tests
+test permission_widening::tests::a_read_is_incomplete_only_when_a_block_opened_and_never_closed ... ok
+test permission_widening::tests::a_nested_key_or_a_key_discussed_in_the_body_is_not_a_top_level_one ... ok
+test permission_widening::tests::an_empty_block_is_a_block_with_no_keys_and_a_later_close_wins_over_an_immediate_one ... ok
+test permission_widening::tests::a_flow_mapping_names_every_key_but_a_comma_in_a_plain_value_does_not ... ok
+test permission_widening::tests::a_plain_skill_is_clean_and_its_field_is_absent_not_empty ... ok
+test permission_widening::tests::each_frontmatter_vector_is_named_in_a_stable_order ... ok
+test permission_widening::tests::either_readings_close_counts_and_a_bom_is_split_off_first ... ok
+test permission_widening::tests::each_of_the_five_fence_evasions_of_99f2ae1a_is_flagged_and_the_plain_form_is_not ... ok
+test permission_widening::tests::every_vector_but_the_two_shell_forms_is_scanned_including_one_not_yet_invented ... ok
+test permission_widening::tests::one_leading_bom_is_honoured_and_a_second_is_not ... ok
+test permission_widening::tests::every_measured_loader_shape_still_fails_closed_with_the_reference_vectors ... ok
+test permission_widening::tests::syntax_the_allowlist_does_not_recognise_is_flagged ... ok
+test permission_widening::tests::the_body_forms_are_found_anywhere_and_the_lookbehind_spares_prose_about_backticks ... ok
+test permission_widening::tests::the_fence_the_real_loader_reads_differently_is_flagged ... ok
+test permission_widening::tests::the_open_fence_line_itself_cut_by_the_cap_is_incomplete_even_with_no_newline_yet ... ok
+test permission_widening::tests::no_bundled_skill_md_or_reference_file_of_this_repo_widens_permissions ... ok
+
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 256 filtered out; finished in 0.01s
+
+   Doc-tests loom_engine
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests loom_skills
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+EXIT=0

@@ -1,0 +1,71 @@
+RAM-GATE FreePhysicalMemory=4108168KB min=2621440KB waited=11s at 2026-12-04T05:02:35.448Z
+requested mutants: m247-quarantine-family-control m229-quarantined-refusal-is-cached m10-hook-token-is-mcp-token m11-done-allowed-with-queued-direction m12-redirect-keeps-queue m13-harness-key-agent-settable
+jobs: m00-control-identity m247-quarantine-family-control m229-quarantined-refusal-is-cached m10-hook-token-is-mcp-token m11-done-allowed-with-queued-direction m12-redirect-keeps-queue m13-harness-key-agent-settable
+control filter: merge-quarantine-,merge-quarantine-raise-refuse-and-clear,hook-token-bound,worker-done-refused,worker-redirect-flushes,config-tiers
+control scenarios: 65 of 1113 in the whole judge
+  merge-quarantine-internal-routes
+  merge-quarantine-boot-keeps-a-torn-latch-at-an-unregistered-repository-s-key-held-for-the-missing-folder-inside-it-through-two-more-boots-after-the-folder-became-a-repository
+  merge-quarantine-boot-keeps-a-torn-temp-latch-at-an-unregistered-repository-s-key-held-for-the-missing-folder-inside-it-and-leaves-the-file-as-written
+  merge-quarantine-boot-keeps-a-torn-latch-at-an-unregistered-repository-s-key-held-for-a-folder-two-levels-below-it-once-its-parent-is-a-repository-of-its-own
+  merge-quarantine-boot-holds-every-registered-folder-that-claims-a-torn-latch-at-an-unregistered-repository-s-key-and-not-just-the-first
+  merge-quarantine-boot-unions-a-registered-repository-latch-and-an-unresolvable-path-latch-that-both-claim-the-key-of-a-third-registered-repository-when-the-registered-one-is-read-first
+  merge-quarantine-boot-unions-a-registered-repository-latch-and-an-unresolvable-path-latch-that-both-claim-the-key-of-a-third-registered-repository-when-the-unresolvable-one-is-read-first
+  merge-quarantine-clear-sweeps-a-temp-file-that-only-repeats-the-cleared-tokens-and-keeps-one-with-no-repository-and-one-of-a-folder-that-shares-the-key
+  merge-quarantine-clear-sweeps-a-temp-file-that-only-repeats-the-cleared-tokens-when-no-folder-shares-the-key
+  merge-quarantine-boot-keeps-a-missing-repository-s-latch-and-a-registered-repository-s-torn-latch-as-written-when-the-first-claims-the-key-of-the-second
+  merge-quarantine-boot-migrates-a-latch-filed-under-a-stale-subfolder-key-so-a-clear-removes-it-for-good
+  merge-quarantine-boot-leaves-a-latch-of-a-repository-top-level-project-where-it-is
+  merge-quarantine-boot-keeps-an-unreadable-latch-under-a-subfolder-hash-with-its-own-project-and-not-the-others
+  merge-quarantine-boot-unites-latches-of-two-subfolder-projects-of-one-repository-keeping-the-earlier-raise
+  merge-quarantine-boot-keeps-a-latch-of-a-repository-that-is-absent-untouched-and-still-listed-once-it-is-back
+  merge-quarantine-boot-clear-while-the-repository-is-absent-lifts-the-real-latch-file-for-good
+  merge-quarantine-boot-keeps-the-latch-of-a-plain-folder-untouched-when-a-missing-sibling-repository-of-the-same-enclosing-repository-has-a-torn-latch
+  merge-quarantine-clear-of-a-missing-repository-s-torn-latch-lifts-it-and-its-file-for-good-by-path-or-by-id
+  merge-quarantine-boot-attributes-a-torn-latch-at-the-enclosing-repository-s-key-to-the-plain-folder-whichever-order-the-projects-were-registered-in
+  merge-quarantine-boot-keeps-the-other-repository-a-moved-latch-was-armed-at-blocked-whether-its-key-is-in-the-scalar-or-the-list-field
+  merge-quarantine-boot-never-blocks-the-unrelated-ancestor-repository-when-a-moved-latch-names-the-key-of-a-folder-that-has-since-stopped-being-a-repository
+  merge-quarantine-boot-keeps-a-parent-repository-blocked-when-the-subfolder-that-raised-its-latch-gets-a-repository-of-its-own
+  merge-quarantine-boot-refuses-a-clear-by-id-of-a-multi-token-latch-whose-recorded-key-is-another-repository-whether-the-key-is-one-field-or-a-list
+  merge-quarantine-boot-lists-a-missing-repository-once-when-its-latch-and-a-torn-copy-of-the-same-latch-are-both-read
+  merge-quarantine-boot-lists-a-missing-repository-once-when-an-unrelated-torn-latch-is-read-beside-its-latch
+  merge-quarantine-boot-keeps-a-missing-repository-listed-once-when-another-repository-is-moved-onto-the-file-its-latch-is-filed-in
+  merge-quarantine-boot-arms-a-torn-latch-of-a-folder-that-stopped-being-a-repository-at-its-enclosing-repository-and-marks-its-origin-unknown
+  merge-quarantine-boot-arms-a-torn-latch-of-a-folder-that-is-still-a-repository-at-its-own-key-without-marking-its-origin-unknown
+  merge-quarantine-boot-reads-a-torn-temp-latch-of-a-repository-once-and-keeps-an-undeletable-residue-listed-for-the-entry
+  merge-quarantine-boot-keeps-every-token-and-at-most-one-safety-copy-over-six-boots-when-two-missing-folders-share-the-key-of-an-unregistered-repository
+  merge-quarantine-boot-keeps-every-token-and-at-most-one-safety-copy-over-six-boots-when-two-missing-folders-share-the-key-of-a-registered-repository
+  merge-quarantine-boot-keeps-a-contaminated-latch-and-a-genuine-latch-of-two-registered-repositories-apart-when-the-genuine-one-is-read-first
+  merge-quarantine-boot-keeps-a-contaminated-latch-and-a-genuine-latch-of-two-registered-repositories-apart-when-the-contaminated-one-is-read-first
+  merge-quarantine-boot-unions-the-latch-of-a-folder-that-lost-its-repository-into-its-enclosing-repository-latch-so-both-stay-held
+  merge-quarantine-boot-keeps-a-latch-armed-at-the-key-of-a-missing-repository-it-records-after-promoting-a-leftover-temp-file-of-it-over-three-boots
+  merge-quarantine-boot-unions-several-temp-latches-of-one-repository-whatever-order-they-are-read-in-and-ignores-a-temp-name-with-a-non-hex-suffix
+  merge-quarantine-boot-reads-a-foreign-record-in-a-writer-shaped-or-safety-temp-name-and-leaves-one-in-any-other-temp-name-untouched
+  merge-quarantine-boot-unions-two-registered-repositories-and-marks-the-union-unknown-whichever-order-an-unregistered-ghost-claim-is-read-in
+  merge-quarantine-boot-keeps-two-registered-repositories-held-apart-when-the-ghost-claim-never-reaches-the-collision
+  merge-quarantine-boot-moves-a-stale-key-latch-and-drops-its-own-file-name-from-the-files-its-entry-still-needs
+  merge-quarantine-clear-of-a-missing-repository-releases-its-latch-file-although-a-token-in-it-is-uncovered-while-a-real-repository-naming-its-key-stays-held
+  merge-quarantine-boot-converges-a-torn-latch-of-a-repository-once-it-is-mounted-again-and-leaves-the-genuine-latch-of-its-plain-folder-untouched
+  merge-quarantine-boot-leaves-a-torn-temp-latch-of-a-repository-that-stays-missing-and-the-genuine-latch-of-its-plain-folder-as-they-are-over-three-boots
+  merge-quarantine-boot-heals-a-torn-final-latch-named-at-its-own-repository-s-key-in-place-without-leaving-a-second-file
+  merge-quarantine-boot-attributes-a-torn-latch-at-the-key-of-a-repository-that-is-not-registered-to-the-missing-folder-inside-it-and-holds-no-unrelated-repository
+  merge-quarantine-boot-keeps-a-repository-held-and-its-corrupt-safety-copy-on-disk-when-the-latch-file-cannot-be-written
+  merge-quarantine-boot-keeps-a-repository-held-after-clearing-the-unrelated-missing-entry-that-occupies-its-key-and-has-a-corrupt-safety-copy
+  merge-quarantine-boot-diverts-a-corrupt-safety-copy-at-an-unregistered-repository-s-key-to-each-of-its-two-missing-registered-folders-and-writes-nothing
+  merge-quarantine-boot-keeps-the-token-of-a-temp-latch-that-sits-beside-a-clean-final-latch-and-sweeps-one-the-final-already-covers
+  merge-quarantine-raise-refuse-and-clear
+  merge-quarantine-clear-by-id-and-by-path
+  merge-quarantine-latch-survives-a-restart
+  merge-quarantine-auto-clears-when-the-held-process-dies
+  merge-quarantine-present-index-lock
+  merge-quarantine-batch-present-index-lock
+  merge-quarantine-solo-transient
+  merge-quarantine-leaked-index-lock-removed-and-retried
+  merge-quarantine-batch-raise
+  merge-quarantine-batch-candidate-commit-raise
+  merge-quarantine-git-writer-raise
+  merge-quarantine-corrupt-latch-still-refuses-after-a-restart
+  worker-done-refused-while-direction-queued
+  worker-redirect-flushes-queue
+  hook-token-bound-to-session
+  config-tiers-human-elevated-agent
+EXIT=0

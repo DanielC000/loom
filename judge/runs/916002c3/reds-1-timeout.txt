@@ -1,0 +1,30 @@
+RAM-GATE FreePhysicalMemory=3104236KB min=524288KB waited=0s at 2026-12-07T05:13:00.838Z
+judgebox run, commit fa01b2f392a43b511b839a4412361fe2f17c1fda tree 933c70629a12eac4852781a3cbf5bcd7ad977b49 (card 916002c3, leg reds, fresh git archive, --locked except the lock leg, nice 10, TMPDIR outside the checkout)
+COMMAND: nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/916002c3/reds.json 
+MEM MemAvailable: 11381784 kB
+== control (unmutated): loom-gateway lib a_setup_session_with_no_live_process  ran=1 failed=0
+== red1 the-guard-skips-the-liveness-check-setup-mount  file=crates/loom-mcp/src/auth.rs  filter=a_setup_session_with_no_live_process
+-  if !tokens.verify(session_id, token) || !liveness.is_reachable(session_id) {
++  if !tokens.verify(session_id, token) {
+red1 KILLED ran=1 failed=1
+test setup_mount::tests::a_setup_session_with_no_live_process_is_refused_before_the_role_gate_on_every_method ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 594 filtered out; finished in 0.03s
+thread 'setup_mount::tests::a_setup_session_with_no_live_process_is_refused_before_the_role_gate_on_every_method' (317221) panicked at crates/loom-gateway/src/setup_mount/tests.rs:133:13:
+  left: 200
+ right: 401
+== control (unmutated): loom-gateway gateway an_mcp_call_to_a_session_with_no_live_process  ran=1 failed=0
+== red2 the-guard-skips-the-liveness-check-mcp-mount  file=crates/loom-mcp/src/auth.rs  filter=an_mcp_call_to_a_session_with_no_live_process
+-  if !tokens.verify(session_id, token) || !liveness.is_reachable(session_id) {
++  if !tokens.verify(session_id, token) {
+red2 KILLED ran=1 failed=1
+test an_mcp_call_to_a_session_with_no_live_process_is_refused_like_a_bad_token ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 15 filtered out; finished in 0.02s
+thread 'an_mcp_call_to_a_session_with_no_live_process_is_refused_like_a_bad_token' (318541) panicked at crates/loom-gateway/tests/gateway.rs:352:5:
+  left: (200, Null)
+ right: (401, String("unauthorized"))
+== control (unmutated): loom-session lib the_reconcile_tick  ran=1 failed=0
+== red3 the-reconcile-tick-does-nothing  file=crates/loom-session/src/actor.rs  filter=the_reconcile_tick
+-  _ = tick.tick() => self.reconcile(),
++  _ = tick.tick() => {}
+RUN-TIMEOUT after 5400000ms
+EXIT=124

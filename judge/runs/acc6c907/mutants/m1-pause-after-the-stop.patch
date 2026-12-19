@@ -1,0 +1,14 @@
+diff --git a/crates/loom-gateway/src/orchestration_routes.rs b/crates/loom-gateway/src/orchestration_routes.rs
+--- a/crates/loom-gateway/src/orchestration_routes.rs
++++ b/crates/loom-gateway/src/orchestration_routes.rs
+@@ -90,7 +90,8 @@
+     }
+-    state.orchestration.pause.pause(GLOBAL_SCOPE);
+-    match state.sessions.kill_all_workers().await {
++    let answer = state.sessions.kill_all_workers().await;
++    state.orchestration.pause.pause(GLOBAL_SCOPE);
++    match answer {
+         Ok(stopped) => Json(json!({ "stopped": stopped })).into_response(),
+         Err(message) => unhandled(None, &message),
+     }
+ }

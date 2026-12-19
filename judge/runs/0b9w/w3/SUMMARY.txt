@@ -1,0 +1,16 @@
+sourceTree=a5a5c04ed7b1202997db0a6f80026a70a536f47b
+snapshotTree=bb35d0cdddbfc06201a29c58f1bf3cbf4d9eb2bf
+jobsPlanned=4
+mode=mutants
+tag=finds-repin-3
+oses=windows
+mutantsRun=m00-control-identity,m5821-a-shared-file-marks-only-the-first-kept-claimant,m87-claude-code-env-reaches-engine,m94-graceful-stop-never-escalates
+coverage=PARTIAL, the listed mutants only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+windows-m00-control-identity	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=9c5f96ea488e49f5cea0de3acc9bc0135099298d	run=49177620285.1
+windows-m5821-a-shared-file-marks-only-the-first-kept-claimant	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=9c5f96ea488e49f5cea0de3acc9bc0135099298d	run=49177620285.1
+windows-m87-claude-code-env-reaches-engine	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=9c5f96ea488e49f5cea0de3acc9bc0135099298d	run=49177620285.1
+windows-m94-graceful-stop-never-escalates	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=9c5f96ea488e49f5cea0de3acc9bc0135099298d	run=49177620285.1

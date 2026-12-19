@@ -1,0 +1,272 @@
+[
+{
+"id": "a01",
+"name": "add-one-grant-check-skipped",
+"file": "crates/loom-gateway/src/agent_routes.rs",
+"old": "if let Some(error) = agent_credential_grant_write_error(&existing, &after_add, facts) {",
+"new": "if let Some(error) = agent_credential_grant_write_error(&existing, &after_add, facts).filter(|_| false) {",
+"crate": "loom-gateway",
+"filter": "agent_routes::tests"
+},
+{
+"id": "a02",
+"name": "add-one-connection-exists-check-removed",
+"file": "crates/loom-gateway/src/agent_routes.rs",
+"old": "if facts.connection(connection_id).is_none() {",
+"new": "if false {",
+"crate": "loom-gateway",
+"filter": "agent_routes::tests"
+},
+{
+"id": "a03",
+"name": "null-profile-id-treated-as-absent",
+"file": "crates/loom-contract/src/agent_patch.rs",
+"old": "Some(Value::Null) => patch.profile_id = Maybe::Null,",
+"new": "Some(Value::Null) => patch.profile_id = Maybe::Absent,",
+"crate": "loom-contract",
+"filter": "agent"
+},
+{
+"id": "a04",
+"name": "null-io-schema-treated-as-absent",
+"file": "crates/loom-contract/src/agent_patch.rs",
+"old": "if schema.is_null() { Maybe::Null }",
+"new": "if schema.is_null() { Maybe::Absent }",
+"crate": "loom-contract",
+"filter": "agent"
+},
+{
+"id": "a05",
+"name": "rebind-reach-omitted",
+"file": "crates/loom-gateway/src/agent_routes.rs",
+"old": "let (rebind_reach, audit) = rebind_audit(&existing, &patch, facts);",
+"new": "let (rebind_reach, audit): (Option<AgentRebindReach>, Option<EventInput>) = (None, None);",
+"crate": "loom-gateway",
+"filter": "agent_routes::tests"
+},
+{
+"id": "a06",
+"name": "rebind-event-never-filed",
+"file": "crates/loom-gateway/src/agent_routes.rs",
+"old": "UpdatePlan { agent_id: existing.id, patch, audit, mark_bindings }",
+"new": "UpdatePlan { agent_id: existing.id, patch, audit: None, mark_bindings }",
+"crate": "loom-gateway",
+"filter": "agent_routes::tests"
+},
+{
+"id": "a07",
+"name": "codex-rebind-leg-dropped",
+"file": "crates/loom-gateway/src/agent_routes.rs",
+"old": "agent_capabilities_codex_profile_error(&existing.capabilities, facts.profile(profile_id).and_then(|p| p.harness).as_ref())",
+"new": "{ let _ = profile_id; None }",
+"crate": "loom-gateway",
+"filter": "agent_routes::tests"
+},
+{
+"id": "a08",
+"name": "cross-project-check-dropped",
+"file": "crates/loom-contract/src/agent_patch.rs",
+"old": "if scope != agent_project_id {",
+"new": "if false && scope != agent_project_id {",
+"crate": "loom-contract",
+"filter": "agent"
+},
+{
+"id": "a09",
+"name": "slug-twin-check-dropped",
+"file": "crates/loom-contract/src/agent_name.rs",
+"old": "if !slug.is_empty() {",
+"new": "if false {",
+"crate": "loom-contract",
+"filter": "agent"
+},
+{
+"id": "a10",
+"name": "reserved-name-check-dropped",
+"file": "crates/loom-contract/src/agent_name.rs",
+"old": "if reserved.iter().any(|r| r.to_lowercase() == lower) {",
+"new": "if false {",
+"crate": "loom-contract",
+"filter": "agent"
+},
+{
+"id": "a11",
+"name": "delete-live-refusal-removed",
+"file": "crates/loom-store/src/agent_writes.rs",
+"old": "if live > 0 {",
+"new": "if false {",
+"crate": "loom-store",
+"filter": "agent_writes::tests"
+},
+{
+"id": "a12",
+"name": "delete-checks-liveness-in-a-separate-job",
+"file": "crates/loom-gateway/src/agent_routes.rs",
+"old": "let (agent, deleted) = match state.store.agent_delete_if_idle(id.clone()).await {",
+"new": "let _ = state.store.agent_count_live_sessions(id.clone()).await;\n    let (agent, deleted) = match state.store.agent_delete_if_idle(id.clone()).await {",
+"crate": "loom-gateway",
+"filter": "agent_routes::tests"
+},
+{
+"id": "a13",
+"name": "add-one-checks-in-a-separate-job",
+"file": "crates/loom-gateway/src/agent_routes.rs",
+"old": "let granted = match state.store.agent_add_connection_with(",
+"new": "let _ = state.store.connection_get(String::new()).await;\n    let granted = match state.store.agent_add_connection_with(",
+"crate": "loom-gateway",
+"filter": "agent_routes::tests"
+},
+{
+"id": "a14",
+"name": "grant-never-satisfies-pending-bindings",
+"file": "crates/loom-store/src/agent_writes.rs",
+"old": "let inbox_changed = match &plan.mark_bindings {",
+"new": "let inbox_changed = match &plan.mark_bindings.clone().filter(|_| false) {",
+"crate": "loom-store",
+"filter": "agent_writes::tests"
+},
+{
+"id": "a15",
+"name": "fresh-spawn-note-always",
+"file": "crates/loom-gateway/src/agent_routes.rs",
+"old": ".any(|c| !existing.connections.contains(c));",
+"new": ".any(|_| true);",
+"crate": "loom-gateway",
+"filter": "agent_routes::tests"
+},
+{
+"id": "a16",
+"name": "new-agent-position-constant",
+"file": "crates/loom-gateway/src/agent_routes.rs",
+"old": "position: scope.siblings.len() as i64,",
+"new": "position: 0,",
+"crate": "loom-gateway",
+"filter": "agent_routes::tests"
+},
+{
+"id": "a17",
+"name": "add-one-always-says-added",
+"file": "crates/loom-gateway/src/agent_routes.rs",
+"old": "row.insert(\"added\".into(), Value::Bool(granted.added));",
+"new": "row.insert(\"added\".into(), Value::Bool(true));",
+"crate": "loom-gateway",
+"filter": "agent_routes::tests"
+},
+{
+"id": "a18",
+"name": "failed-audit-write-fails-the-edit",
+"file": "crates/loom-store/src/agent_writes.rs",
+"old": "tracing::warn!(error = %e, agent = %plan.agent_id, \"the agent rebind event was not recorded\");",
+"new": "return Err(e);",
+"crate": "loom-store",
+"filter": "agent_writes::tests"
+},
+{
+"id": "a19",
+"name": "facts-fault-swallowed",
+"file": "crates/loom-store/src/agent_writes.rs",
+"old": "self.fault.into_inner().map_or(Ok(()), Err)",
+"new": "Ok(())",
+"crate": "loom-store",
+"filter": "agent_writes::tests"
+},
+{
+"id": "a20",
+"name": "setup-marker-colliding-with-other-home-trusted",
+"file": "crates/loom-store/src/reserved_home.rs",
+"old": "let collides_by_id = other_id.as_deref() == Some(marked_id.as_str());",
+"new": "let collides_by_id = false;",
+"crate": "loom-store",
+"filter": "reserved_home::tests"
+},
+{
+"id": "a21",
+"name": "name-fallback-never-backfills-the-marker",
+"file": "crates/loom-store/src/reserved_home.rs",
+"old": "meta::set(conn, marker, &found.id)?;",
+"new": "let _ = (marker, &found.id);",
+"crate": "loom-store",
+"filter": "reserved_home::tests"
+},
+{
+"id": "a22",
+"name": "empty-name-is-not-name-required",
+"file": "crates/loom-gateway/src/agent_routes.rs",
+"old": ".and_then(Value::as_str).filter(|n| !n.is_empty()) else",
+"new": ".and_then(Value::as_str) else",
+"crate": "loom-gateway",
+"filter": "agent_routes::tests"
+},
+{
+"id": "a23",
+"name": "non-text-prompt-tolerated",
+"file": "crates/loom-gateway/src/agent_routes.rs",
+"old": "Some(_) => Err(Box::new(unhandled(None, \"text.replace is not a function\"))),",
+"new": "Some(_) => Ok(String::new()),",
+"crate": "loom-gateway",
+"filter": "agent_routes::tests"
+},
+{
+"id": "a24",
+"name": "snapshot-removed-through-a-link-out",
+"file": "crates/loom-gateway/src/archive_routes.rs",
+"old": "if exists(root, project_id, session_id) {",
+"new": "if true {",
+"crate": "loom-gateway",
+"filter": "agent_routes::tests"
+},
+{
+"id": "a25",
+"name": "unknown-profile-is-a-400",
+"file": "crates/loom-contract/src/agent_patch.rs",
+"old": "PatchRefusal { not_found: true, error: \"profile not found\".into() }",
+"new": "PatchRefusal { not_found: false, error: \"profile not found\".into() }",
+"crate": "loom-contract",
+"filter": "agent"
+},
+{
+"id": "a26",
+"name": "delete-body-refusal-ignored",
+"file": "crates/loom-gateway/src/agent_routes.rs",
+"old": "if let Err(refusal) = object_body(&headers, body).await {",
+"new": "if let (Err(refusal), true) = (object_body(&headers, body).await, false) {",
+"crate": "loom-gateway",
+"filter": "agent_routes::tests"
+},
+{
+"id": "a27",
+"name": "foreign-key-refusal-unmapped",
+"file": "crates/loom-gateway/src/agent_routes.rs",
+"old": "Err(e) if e.is_foreign_key_violation() =>",
+"new": "Err(e) if e.is_foreign_key_violation() && false =>",
+"crate": "loom-gateway",
+"filter": "agent_routes::tests"
+},
+{
+"id": "a28",
+"name": "io-schema-numbers-not-normalised",
+"file": "crates/loom-contract/src/agent_patch.rs",
+"old": "Maybe::Value(js_json_round_trip(schema))",
+"new": "Maybe::Value(schema.clone())",
+"crate": "loom-contract",
+"filter": "agent"
+},
+{
+"id": "a29",
+"name": "reach-inserted-before-the-fresh-spawn-note",
+"file": "crates/loom-gateway/src/agent_routes.rs",
+"old": "    if notes.fresh_spawn_note {\r\n        row.insert(\"connectionsFreshSpawnNote\".into(), Value::from(FRESH_SPAWN_NOTE));\r\n    }\r\n    if let Some(reach) = notes.rebind_reach {\r\n        row.insert(\"rebindReach\".into(), serde_json::to_value(reach).unwrap_or(Value::Null));\r\n    }\r\n",
+"new": "    if let Some(reach) = notes.rebind_reach {\r\n        row.insert(\"rebindReach\".into(), serde_json::to_value(reach).unwrap_or(Value::Null));\r\n    }\r\n    if notes.fresh_spawn_note {\r\n        row.insert(\"connectionsFreshSpawnNote\".into(), Value::from(FRESH_SPAWN_NOTE));\r\n    }\r\n",
+"crate": "loom-gateway",
+"filter": "agent_routes::tests"
+},
+{
+"id": "a30",
+"name": "rebind-event-filed-after-the-write",
+"file": "crates/loom-store/src/agent_writes.rs",
+"old": "            if let Some(event) = &plan.audit {\r\n                if let Err(e) = events::append(conn, &event.as_new()) {\r\n                    tracing::warn!(error = %e, agent = %plan.agent_id, \"the agent rebind event was not recorded\");\r\n                }\r\n            }\r\n            let name_changed = agents::update(conn, &plan.agent_id, &plan.patch)?;\r\n",
+"new": "            let name_changed = agents::update(conn, &plan.agent_id, &plan.patch)?;\r\n            if let Some(event) = &plan.audit {\r\n                if let Err(e) = events::append(conn, &event.as_new()) {\r\n                    tracing::warn!(error = %e, agent = %plan.agent_id, \"the agent rebind event was not recorded\");\r\n                }\r\n            }\r\n",
+"crate": "loom-gateway",
+"filter": "agent_routes::tests"
+}
+]

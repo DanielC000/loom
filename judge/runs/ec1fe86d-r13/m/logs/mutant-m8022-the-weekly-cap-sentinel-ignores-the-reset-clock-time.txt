@@ -1,0 +1,16 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-1db07a3c0c37df713aae2bb243777ed7ab2656fe-d369eaba/packages/daemon/.judge-mutant-m8022-the-weekly-cap-sentinel-ignores-the-reset-clock-time/index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+FAIL  pty-weekly-limit-prose-without-a-reset-clock-time-is-an-ordinary-reply-and-its-queue-drains  an engine reply that mentions hitting the weekly limit but gives no reset clock time does not park the session: the message queued behind its turn is typed and the session holds no park deadline  (5 checks, 46574ms)
+        x the follow-up reached the engine and left the queue -- expected [true,false] got [false,true]
+        x the session holds no park deadline -- expected false got true
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 5 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:571064) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] pty-weekly-limit-prose-without-a-reset-clock-time-is-an-ordinary-reply-and-its-queue-drains: kept <home>/loom-judge/r-1db07a3c0c37df713aae2bb243777ed7ab2656fe-d369eaba/out-kept-failures-linux-m8022-the-weekly-cap-sentinel-ignores-the-reset-clock-time/pty-weekly-limit-prose-without-a-reset-clock-time-is-an-ordinary-reply-and-its-q-1797499640834.log
+
+EXIT=1

@@ -1,0 +1,135 @@
+RAM-GATE FreePhysicalMemory=27349344KB min=524288KB waited=0s at 2026-12-19T13:40:58.210Z
+judgebox run, commit b42fcd29251a194d0091611ebf36ed91d1984495 tree 5a0086d5826b6da55ad3bf80e4c56c5c62e12d76 (card d2651e9e, leg wake-sched, fresh git archive via box-cargo-leg.sh, --locked, nice 10)
+DISK-FREE-KB 98323524
+MEM MemAvailable: 11278692 kB
+   Compiling loom-fspath v0.0.0 (<home>/loom-judge/d2651e9e-wake-sched-7622/crates/loom-fspath)
+   Compiling loom-pty v0.0.0 (<home>/loom-judge/d2651e9e-wake-sched-7622/crates/loom-pty)
+   Compiling loom-sqlite-handle v0.0.0 (<home>/loom-judge/d2651e9e-wake-sched-7622/crates/loom-sqlite-handle)
+   Compiling loom-authz v0.0.0 (<home>/loom-judge/d2651e9e-wake-sched-7622/crates/loom-authz)
+   Compiling loom v0.0.0 (<home>/loom-judge/d2651e9e-wake-sched-7622/crates/loom)
+   Compiling loom-contract v0.0.0 (<home>/loom-judge/d2651e9e-wake-sched-7622/crates/loom-contract)
+   Compiling loom-session v0.0.0 (<home>/loom-judge/d2651e9e-wake-sched-7622/crates/loom-session)
+   Compiling loom-skills v0.0.0 (<home>/loom-judge/d2651e9e-wake-sched-7622/crates/loom-skills)
+   Compiling loom-setup-host v0.0.0 (<home>/loom-judge/d2651e9e-wake-sched-7622/crates/loom-setup-host)
+   Compiling loom-store v0.0.0 (<home>/loom-judge/d2651e9e-wake-sched-7622/crates/loom-store)
+   Compiling loom-keys v0.0.0 (<home>/loom-judge/d2651e9e-wake-sched-7622/crates/loom-keys)
+   Compiling loom-engine v0.0.0 (<home>/loom-judge/d2651e9e-wake-sched-7622/crates/loom-engine)
+   Compiling loom-mcp v0.0.0 (<home>/loom-judge/d2651e9e-wake-sched-7622/crates/loom-mcp)
+   Compiling loom-gateway v0.0.0 (<home>/loom-judge/d2651e9e-wake-sched-7622/crates/loom-gateway)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 46.47s
+     Running unittests src/lib.rs (<home>/loom-judge/d2651e9e-target/debug/deps/loom-bcff52a59a79df69)
+
+running 107 tests
+test orchestration::tests::the_latch_the_gateway_mutates_is_the_one_every_other_consumer_reads ... ok
+test orchestration::tests::the_lifecycle_and_the_claim_builder_read_the_latch_a_kill_sets ... ok
+test resume::tests::park_wake::a_due_wake_of_a_parked_worker_with_a_free_seat_brings_it_back_and_ends_the_park ... ok
+test orchestration::tests::a_due_wake_resumes_its_session_and_is_delivered_through_the_wiring ... ok
+test resume::tests::park_wake::a_failure_no_later_tick_can_fix_drops_the_wake_and_tells_the_manager ... ok
+test orchestration::tests::a_disabled_runner_starts_nothing_while_the_wake_ticker_still_runs_and_the_status_says_so ... ok
+test orchestration::tests::an_enabled_runner_with_the_gates_starts_fires_a_due_schedule_and_the_status_says_so ... ok
+test orchestration::tests::the_wake_ticker_ends_after_the_schedule_runner ... ok
+test orchestration::tests::a_usage_limit_holds_a_due_wake_and_clearing_it_releases_it ... ok
+test orchestration::tests::the_wake_ticker_waits_for_the_recovery_to_end ... ok
+test orchestration::tests::a_usage_limit_holds_a_due_schedule_and_clearing_it_releases_it ... ok
+test orchestration::tests::a_pause_holds_a_due_schedule_and_the_resume_releases_it ... ok
+test resume::tests::park_wake::a_park_wake_that_lost_the_resume_lock_to_another_start_queues_no_plan_and_is_superseded ... ok
+test resume::tests::park_wake::a_plain_wake_resumes_while_orchestration_is_paused ... ok
+test resume::tests::park_wake::a_start_refused_because_the_daemon_is_stopping_defers_the_wake_on_both_paths ... ok
+test resume::tests::park_wake::a_pause_that_lands_while_a_park_wake_waits_for_the_resume_lock_stops_it_spawning ... ok
+test scheduler::boot_tests::an_unusable_cadence_reads_as_the_default ... ok
+test scheduler::boot_tests::the_caps_are_the_platform_override_before_the_default_and_the_cadence_is_the_watcher_setting ... ok
+test scheduler::boot_tests::the_gate_is_the_env_flag_or_the_resolved_flag_and_the_env_flag_is_only_the_literal_one ... ok
+test resume::tests::park_wake::a_wake_for_a_session_that_cannot_be_resumed_at_all_is_dropped_without_a_manager_note ... ok
+test resume::tests::park_wake::a_wake_decided_after_a_kill_all_that_was_lifted_resumes_a_parked_worker_and_a_plain_one ... ok
+test resume::tests::park_wake::a_pause_holds_the_wake_before_the_cap_is_even_looked_at ... ok
+test resume::tests::park_wake::a_full_cap_defers_the_wake_and_tells_the_manager_once_per_episode ... ok
+test resume::tests::park_wake::a_wake_for_a_session_inside_its_exit_window_defers_on_both_paths ... ok
+test resume::tests::park_wake::a_wake_that_is_not_for_a_parked_worker_reads_no_plan ... ok
+test resume::tests::park_wake::the_current_plan_of_a_timed_wake_is_read_after_the_resume_and_queued_alone ... ok
+test resume::tests::park_wake::the_episode_ends_when_the_worker_resumes_so_a_later_full_cap_tells_the_manager_again ... ok
+test scheduler::owner_gate::tests::a_board_that_cannot_be_read_or_a_missing_project_never_gates ... ok
+test resume::tests::park_wake::the_gateways_pause_latch_holds_a_parked_workers_wake_and_the_resume_releases_it ... ok
+test scheduler::boot_tests::an_enabled_boot_with_no_gates_starts_nothing_and_a_disabled_one_starts_nothing_either ... ok
+test scheduler::owner_gate::tests::a_board_with_no_actionable_card_is_not_gated_without_a_pending_request ... ok
+test scheduler::boot_tests::a_due_schedule_fires_a_live_manager_through_the_start_context_the_resume_service_and_the_host_main_builds ... ok
+test scheduler::stop_tests::a_detached_stop_leaves_the_runner_closed_to_new_windows ... ok
+test scheduler::owner_gate::tests::a_card_list_that_cannot_be_read_never_gates ... ok
+test scheduler::stop_tests::a_further_stop_signal_abandons_a_claimed_start_and_leaves_it_pending ... ok
+test scheduler::owner_gate::tests::a_card_in_the_review_lane_is_always_actionable ... ok
+test scheduler::stop_tests::a_pass_outside_a_window_is_aborted_when_the_bound_lapses_and_the_runner_opens_no_window_after ... ok
+test scheduler::stop_tests::a_signal_before_the_bound_also_abandons_a_claimed_start_and_aborts_nothing ... ok
+test scheduler::owner_gate::tests::a_column_excluded_from_the_idle_watchdog_holds_no_actionable_card ... ok
+test scheduler::stop_tests::a_stop_waiting_on_a_window_aborts_a_pass_that_stalls_in_a_read_once_the_window_closes_without_a_further_request ... ok
+test scheduler::stop_tests::a_stop_with_only_its_first_request_does_not_return_while_a_claimed_start_is_in_flight ... ok
+test scheduler::owner_gate::tests::one_actionable_card_keeps_the_project_open_and_a_stuck_deferral_counts_as_actionable ... ok
+test scheduler::owner_gate::tests::a_pending_request_gates_an_empty_board_and_a_board_of_only_waiting_cards ... ok
+test scheduler::stop_tests::a_window_that_closed_before_the_stop_waited_is_not_missed ... ok
+test scheduler::stop_tests::a_window_that_has_claimed_no_slot_is_never_logged_as_a_claimed_one ... ok
+test scheduler::owner_gate::tests::a_card_with_its_own_pending_request_is_waiting_and_a_legacy_prefix_link_matches_on_a_dash_boundary ... ok
+test scheduler::stop_tests::a_cancelled_pass_reads_no_next_slot_and_claims_nothing ... ok
+test scheduler::stop_tests::a_cancelled_reconcile_reads_no_next_slot_and_moves_nothing ... ok
+test scheduler::stop_tests::a_closed_runner_moves_no_missed_slot_and_files_no_missed_event ... ok
+test scheduler::stop_tests::a_closed_runner_writes_no_deferral_and_no_event ... ok
+test scheduler::stop_tests::a_stop_during_the_next_slot_read_makes_no_usage_read_and_claims_nothing ... ok
+test scheduler::stop_tests::a_closed_runner_writes_no_failure_deferral_and_no_event_for_a_schedule_whose_next_slot_cannot_be_computed ... ok
+test scheduler::stop_tests::a_stop_during_the_next_slot_read_opens_no_failure_window_and_writes_nothing ... ok
+test scheduler::tests::a_due_schedule_starts_its_session_claims_its_slot_and_files_one_fired_event ... ok
+test scheduler::stop_tests::after_a_stop_no_further_slot_is_claimed_and_the_abandoned_start_still_files_its_event_when_it_ends ... ok
+test scheduler::stop_tests::a_first_stop_request_ends_a_pass_whose_start_finishes_after_the_bound_and_it_reads_and_claims_nothing_for_the_next_schedule ... ok
+test scheduler::stop_tests::a_stop_with_the_pass_before_any_claim_aborts_it_and_releases_it_before_the_stop_returns ... ok
+test scheduler::tests::a_capped_manager_never_blocks_an_auditor_behind_it_and_the_auditor_budget_is_its_own ... ok
+test scheduler::stop_tests::a_stop_with_the_pass_inside_a_read_before_its_claim_aborts_it_on_the_first_request_and_claims_nothing ... ok
+test scheduler::tests::a_failed_boot_reconcile_never_arms_the_runner ... ok
+test scheduler::tests::a_manager_schedule_on_a_board_gated_by_the_owner_is_deferred_and_an_auditor_is_not ... ok
+test scheduler::tests::a_next_fire_that_throws_fails_that_schedule_only_and_claims_nothing ... ok
+test scheduler::tests::a_pause_that_begins_during_a_pass_holds_the_schedules_behind_it ... ok
+test scheduler::tests::a_reconcile_that_runs_again_finds_nothing_left_to_miss ... ok
+test scheduler::tests::a_schedule_another_pass_claimed_during_the_staleness_read_is_not_started_again ... ok
+test scheduler::tests::a_start_that_fails_has_already_consumed_its_slot_and_is_recorded_never_retried ... ok
+test scheduler::tests::a_slot_due_exactly_now_fires_and_a_tick_with_nothing_due_reads_nothing ... ok
+test scheduler::tests::a_standing_manager_never_counts_against_the_manager_cap ... ok
+test scheduler::tests::a_schedule_whose_agent_is_gone_is_disabled_silently_and_the_pass_goes_on ... ok
+test scheduler::tests::a_started_session_counts_against_the_cap_even_when_its_fired_event_cannot_be_written ... ok
+test scheduler::tests::a_stop_during_a_pass_starts_no_further_schedule ... ok
+test wake::park::tests::only_a_failure_that_clears_by_waiting_defers_a_park_wake ... ok
+test scheduler::tests::a_stop_that_begins_during_the_usage_read_before_a_claim_claims_nothing ... ok
+test scheduler::tests::a_pause_or_a_usage_limit_holds_every_slot_untouched_until_it_clears ... ok
+test scheduler::tests::each_start_counts_against_the_budget_within_the_tick ... ok
+test scheduler::tests::the_boot_reconcile_skips_a_missed_slot_and_records_it_for_an_enabled_schedule_only ... ok
+test scheduler::tests::the_manager_cap_defers_a_manager_and_records_the_deferral_on_a_transition_only ... ok
+test scheduler::tests::the_next_fire_is_computed_off_the_runtime_thread ... ok
+test scheduler::tests::the_usage_read_is_made_off_the_runtime_thread ... ok
+test scheduler::tests::the_runner_reconciles_first_then_ticks_until_it_is_cancelled ... ok
+test wake::tests::a_forged_frame_in_a_wake_note_is_escaped_and_loom_own_prefix_stays_live ... ok
+test wake::tests::a_frame_free_wake_note_is_delivered_verbatim ... ok
+test scheduler::tests::two_overlapping_ticks_start_a_due_schedule_once ... ok
+test wake::tests::a_deferred_park_wake_goes_back_while_the_worker_is_still_parked ... ok
+test wake::tests::a_deferred_park_wake_is_not_resurrected_when_a_resume_ended_the_park_after_the_claim ... ok
+test wake::tests::a_deferred_wake_is_put_back_whole_and_fires_on_a_later_tick ... ok
+test wake::tests::a_deferred_wake_that_cannot_be_put_back_is_recorded_as_lost ... ok
+test wake::tests::a_due_wake_for_a_live_session_is_claimed_and_delivered_as_its_own_turn ... ok
+test scheduler::tests::a_schedule_disabled_deleted_or_moved_between_the_read_and_the_claim_is_not_started ... ok
+test wake::tests::a_forged_frame_in_a_stored_wake_note_reaches_the_session_escaped ... ok
+test wake::tests::a_wake_note_loses_its_variation_selector_and_control_chars ... ok
+test wake::tests::a_due_wake_waits_while_the_real_usage_record_holds_the_account_and_fires_once_it_is_stale ... ok
+test wake::tests::a_due_wake_for_a_session_whose_exit_is_being_written_waits_and_fires_once_the_exit_is_done ... ok
+test wake::tests::a_park_wake_whose_session_another_path_brought_back_is_spent_and_sends_nothing ... ok
+test wake::tests::a_session_with_no_process_is_resumed_after_the_claim_and_before_its_note ... ok
+test wake::tests::the_pause_latch_answers_the_wake_seam_exactly_as_it_answers_itself ... ok
+test wake::tests::a_stop_after_the_claim_and_before_the_resume_puts_the_wake_back_and_resumes_nothing ... ok
+test wake::tests::a_stop_ends_the_pass_between_wakes_and_leaves_the_rest_unclaimed ... ok
+test wake::tests::a_tick_that_panics_does_not_end_the_scheduler ... ok
+test wake::tests::a_wake_another_path_removed_after_the_read_is_not_acted_on ... ok
+test wake::tests::a_usage_hold_defers_a_wake_that_needs_a_resume_but_not_one_for_a_live_session ... ok
+test wake::tests::a_wake_that_is_not_yet_due_is_left_alone ... ok
+test wake::tests::a_wake_me_on_a_session_another_path_brought_back_still_delivers_its_note ... ok
+test scheduler::tests::the_staleness_is_read_once_per_tick_for_managers_only_and_a_failing_read_never_fails_a_fire ... ok
+test wake::tests::a_wake_with_a_companion_route_is_never_claimed ... ok
+test wake::tests::a_wake_that_cannot_be_delivered_stays_gone_and_says_why ... ok
+test wake::tests::an_unknown_recency_window_skips_the_whole_pass_and_claims_nothing ... ok
+
+test result: ok. 107 passed; 0 failed; 0 ignored; 0 measured; 1249 filtered out; finished in 4.79s
+
+EXIT-wake-sched=0
+EXIT-leg-wake-sched=0
+EXIT=0

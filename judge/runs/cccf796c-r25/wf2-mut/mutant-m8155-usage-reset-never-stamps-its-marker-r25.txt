@@ -1,0 +1,16 @@
+judge: target=unset elements=2 daemon=C:\hostedtoolcache\windows\node\22.24.0\x64\node.exe D:\a\loom\loom\packages\daemon\.judge-mutant-m8155-usage-reset-never-stamps-its-marker-r25\index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+FAIL  db-the-usage-sampler-writes-first-sight-and-incremental-deltas-skips-a-silent-session-samples-the-tail-at-exit-and-rebuilds-after-the-one-shot-reset  with a sixty second sampler, three sessions' appended usage lines become one first sample each, then only the increment, a session with no usage never gets a row, a stopped session's last lines become its tail sample, and a boot with the markers deleted clears a stale sample once and re-seeds one sample per session from the transcripts  (9 checks, 209853ms)
+        x (5) and both markers are stamped again (TS L259, L354) -- expected ["string","string"] got ["object","string"]
+        x (6) a later boot runs neither the reset nor the backfill: the later sample survives, no re-seed (TS L273-L274, L360-L361) -- expected {"bc716ab7-7282-46c6-8ba3-61f82ab31cdc":[1,1350,540,260,130],"d50d633a-6189-4c0d-9d5f-edad61e8e1c6":[1,800,350,0,0],"3df3fa6c-911f-4597-8ad0-f554c86fa061":[1,5,5,0,0]} got {"bc716ab7-7282-46c6-8ba3-61f82ab31cdc":[1,1350,540,260,130],"d50d633a-6189-4c0d-9d5f-edad61e8e1c6":[1,800,350,0,0]}
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 9 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:1188) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] db-the-usage-sampler-writes-first-sight-and-incremental-deltas-skips-a-silent-session-samples-the-tail-at-exit-and-rebuilds-after-the-one-shot-reset: kept D:\a\loom\loom\out-kept-failures-windows-m8155-usage-reset-never-stamps-its-marker-r25\db-the-usage-sampler-writes-first-sight-and-incremental-deltas-skips-a-silent-se-1797550965920.log
+
+EXIT=1

@@ -1,0 +1,32 @@
+RAM-GATE FreePhysicalMemory=5177588KB min=524288KB waited=0s at 2026-12-10T00:23:56.470Z
+judgebox run, commit 41f67be6b99633a6ed2ec9e3e838bcd550924f1c tree 1c7e7020667abb4077da9a420aa9cf94d79d6cc9 (card 25252186, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3400 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/25252186/mutants.json m6648 m6649 m6650
+MEM MemAvailable: 10816800 kB
+== control (unmutated): loom-keys lib decrypting_with_no_key_file_reports_it_missing_and_creates_nothing  ran=1 failed=0
+== m6648 decrypt-creates-the-key-when-it-is-missing  file=crates/loom-keys/src/envelope.rs  filter=decrypting_with_no_key_file_reports_it_missing_and_creates_nothing
+-      read_key_if_present(path)?.ok_or(KeysError::SecretKeyMissing)
++      load_or_create_key(path)
+m6648 KILLED ran=1 failed=1
+test envelope::tests::decrypting_with_no_key_file_reports_it_missing_and_creates_nothing ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 58 filtered out; finished in 0.01s
+thread 'envelope::tests::decrypting_with_no_key_file_reports_it_missing_and_creates_nothing' (710031) panicked at crates/loom-keys/src/envelope.rs:445:13:
+== control (unmutated): loom-keys lib a_missing_secret_key_drops_every_row_as_key_missing  ran=1 failed=0
+== m6649 the-resolver-treats-a-missing-key-as-a-generic-decrypt-failure  file=crates/loom-keys/src/credential_env.rs  filter=a_missing_secret_key_drops_every_row_as_key_missing
+-      if matches!(error, KeysError::SecretKeyMissing) {
++      if matches!(error, KeysError::SecretKeyMissing) && false {
+m6649 KILLED ran=1 failed=1
+test credential_env::tests::a_missing_secret_key_drops_every_row_as_key_missing_creates_no_key_and_redelivers_once_restored ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 58 filtered out; finished in 0.00s
+thread 'credential_env::tests::a_missing_secret_key_drops_every_row_as_key_missing_creates_no_key_and_redelivers_once_restored' (710492) panicked at crates/loom-keys/src/credential_env.rs:406:9:
+  left: [("1", Undecryptable), ("2", Undecryptable), ("3", Undecryptable)]
+ right: [("1", SecretKeyMissing), ("2", Undecryptable), ("3", SecretKeyMissing)]
+== control (unmutated): loom-keys lib a_key_path_that_is_a_directory_is_an_io_error  ran=1 failed=0
+== m6650 any-io-error-reading-the-key-is-reported-as-missing  file=crates/loom-keys/src/envelope.rs  filter=a_key_path_that_is_a_directory_is_an_io_error
+-          Err(e) if e.kind() == io::ErrorKind::NotFound => Ok(None),
++          Err(_) => Ok(None),
+m6650 KILLED ran=1 failed=1
+test envelope::tests::a_key_path_that_is_a_directory_is_an_io_error_on_both_paths_not_missing ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 58 filtered out; finished in 0.00s
+thread 'envelope::tests::a_key_path_that_is_a_directory_is_an_io_error_on_both_paths_not_missing' (710958) panicked at crates/loom-keys/src/envelope.rs:476:9:
+EXIT-mutants=0
+EXIT=0

@@ -1,0 +1,7 @@
+{
+  "mode": "mutants",
+  "oses": ["windows"],
+  "mutants": ["m7610*", "m7611*", "m7612*", "m7613*", "m7614*", "m7615*", "m7616*", "m7617*"],
+  "tag": "r41-mut",
+  "retention_days": 7
+}

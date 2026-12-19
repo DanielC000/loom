@@ -1,0 +1,19 @@
+diff --git a/crates/loom-skills/src/fs_guard.rs b/crates/loom-skills/src/fs_guard.rs
+index e02ca7c0d..2d0898b29 100644
+--- a/crates/loom-skills/src/fs_guard.rs
++++ b/crates/loom-skills/src/fs_guard.rs
+@@ -205,6 +205,14 @@ impl AsRef<Path> for AssetRoot {
+     }
+ }
+ 
++impl sealed::Sealed for Path {}
++
++impl Root for Path {
++    fn path(&self) -> &Path {
++        self
++    }
++}
++
+ impl sealed::Sealed for AssetRoot {}
+ impl sealed::Sealed for UserRoot {}
+ impl sealed::Sealed for HomeRoot {}

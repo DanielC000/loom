@@ -1,0 +1,222 @@
+[
+ {
+  "id": "m2741-profile-adopt-leaves-the-base-behind",
+  "firstPass": "killed",
+  "scenario": "rest-bundled-profile-state-update-diff-merge-preview-adopt-and-reset-follow-a-planted-base-snapshot",
+  "check": "(1) adopt answers the profile with the shipped values and no pending update -- expected [200,\"Worker rig: implements one assigned board task on an isolated worktree branch — small, focused change, bui",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) adopt answers the profile with the shipped values and no pending update -- expected [200,\"Worker rig: implements one assigned board task on an isolated worktree branch — small, focused change, bui",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) adopt answers the profile with the shipped values and no pending update -- expected [200,\"Worker rig: implements one assigned board task on an isolated worktree branch — small, focused change, bui",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "78ac82590646ca23eec92aacf5892d7282829d4c",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-25T11:57:35.107Z"
+ },
+ {
+  "id": "m2742-profile-adopt-conflict-refusal-names-no-field",
+  "firstPass": "killed",
+  "scenario": "rest-bundled-profile-state-update-diff-merge-preview-adopt-and-reset-follow-a-planted-base-snapshot",
+  "check": "(4 mine) adopt with no resolution is refused with the unresolved field and changes nothing -- expected [409,{\"error\":\"merge has conflicts; resolve and resubmit\",\"unresolved\":[\"description\"]},\"MINE-min",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(4 mine) adopt with no resolution is refused with the unresolved field and changes nothing -- expected [409,{\"error\":\"merge has conflicts; resolve and resubmit\",\"unresolved\":[\"description\"]},\"MINE-min",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(4 mine) adopt with no resolution is refused with the unresolved field and changes nothing -- expected [409,{\"error\":\"merge has conflicts; resolve and resubmit\",\"unresolved\":[\"description\"]},\"MINE-min",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "78ac82590646ca23eec92aacf5892d7282829d4c",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-25T11:57:35.107Z"
+ },
+ {
+  "id": "m2743-profile-merge-keeps-an-untouched-field-at-mine",
+  "firstPass": "killed",
+  "scenario": "rest-bundled-profile-state-update-diff-merge-preview-adopt-and-reset-follow-a-planted-base-snapshot",
+  "check": "(1) the merge preview is clean and carries the shipped values -- expected [200,true,[],\"Worker rig: implements one assigned board task on an isolated worktree branch — small, focused change, build/tes",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) the merge preview is clean and carries the shipped values -- expected [200,true,[],\"Worker rig: implements one assigned board task on an isolated worktree branch — small, focused change, build/tes",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) the merge preview is clean and carries the shipped values -- expected [200,true,[],\"Worker rig: implements one assigned board task on an isolated worktree branch — small, focused change, build/tes",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "78ac82590646ca23eec92aacf5892d7282829d4c",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-25T11:57:35.107Z"
+ },
+ {
+  "id": "m2744-profile-update-flag-compares-the-copy-to-shipped",
+  "firstPass": "killed",
+  "scenario": "rest-bundled-profile-state-update-diff-merge-preview-adopt-and-reset-follow-a-planted-base-snapshot",
+  "check": "(1) a copy equal to the shipped fields but behind an older base reads customized with an update available -- expected [true,true,true] got [true,true,false]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) a copy equal to the shipped fields but behind an older base reads customized with an update available -- expected [true,true,true] got [true,true,false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) a copy equal to the shipped fields but behind an older base reads customized with an update available -- expected [true,true,true] got [true,true,false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "78ac82590646ca23eec92aacf5892d7282829d4c",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-25T11:57:35.107Z"
+ },
+ {
+  "id": "m2745-profile-reset-leaves-the-base-behind",
+  "firstPass": "killed",
+  "scenario": "rest-bundled-profile-state-update-diff-merge-preview-adopt-and-reset-follow-a-planted-base-snapshot",
+  "check": "(5) reset answers the shipped fields and a pristine state -- expected [200,\"Worker rig: implements one assigned board task on an isolated worktree branch — small, focused change, build/tests, then rep",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(5) reset answers the shipped fields and a pristine state -- expected [200,\"Worker rig: implements one assigned board task on an isolated worktree branch — small, focused change, build/tests, then rep",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(5) reset answers the shipped fields and a pristine state -- expected [200,\"Worker rig: implements one assigned board task on an isolated worktree branch — small, focused change, build/tests, then rep",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "78ac82590646ca23eec92aacf5892d7282829d4c",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-25T11:57:35.107Z"
+ }
+]

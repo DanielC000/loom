@@ -1,0 +1,178 @@
+[
+ {
+  "id": "m4137-memory-read-lists-eleven-mentions",
+  "firstPass": "killed",
+  "scenario": "mcp-memory-read-lists-what-a-note-shares-with-another-live-note-by-card-decision-and-path",
+  "check": "(9) a note citing twelve shared cards lists the first ten, in text order, and says it was cut: mentions, whole -- expected [[{\"kind\":\"card\",\"id\":\"84855c12\"},{\"kind\":\"card\",\"id\":\"adb767cc\"},{\"kind\":\"card\",\"id\":\"b8c1b4d9\"},{\"kind\":\"card\",\"id\":\"0be700de\"},{\"kind\":\"card\",\"id\":\"ce50b95e\"},{\"kind\":\"card\",\"id\":\"89df311b",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(9) a note citing twelve shared cards lists the first ten, in text order, and says it was cut: mentions, whole -- expected [[{\"kind\":\"card\",\"id\":\"29fc9dcf\"},{\"kind\":\"card\",\"id\":\"c267170a\"},{\"kind\":\"card\",\"id\":\"9d73c9e0\"},{\"kind\":\"card\",\"id\":\"253cad36\"},{\"kind\":\"card\",\"id\":\"28764706\"},{\"kind\":\"card\",\"id\":\"6634d4b2",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(9) a note citing twelve shared cards lists the first ten, in text order, and says it was cut: mentions, whole -- expected [[{\"kind\":\"card\",\"id\":\"07ac6d1b\"},{\"kind\":\"card\",\"id\":\"8fa2150e\"},{\"kind\":\"card\",\"id\":\"fe58ad67\"},{\"kind\":\"card\",\"id\":\"c66f4bd7\"},{\"kind\":\"card\",\"id\":\"7401d70d\"},{\"kind\":\"card\",\"id\":\"eacece19",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-02T15:56:45.395Z"
+ },
+ {
+  "id": "m4138-a-card-only-one-note-cites-is-a-mention",
+  "firstPass": "killed",
+  "scenario": "mcp-memory-read-lists-what-a-note-shares-with-another-live-note-by-card-decision-and-path",
+  "check": "(2) a card that resolves to a real task but that no other note cites is not a mention: mentions, whole -- expected [[],false] got [[{\"kind\":\"card\",\"id\":\"203354b1\"}],false]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(2) a card that resolves to a real task but that no other note cites is not a mention: mentions, whole -- expected [[],false] got [[{\"kind\":\"card\",\"id\":\"bb2c7b4d\"}],false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(2) a card that resolves to a real task but that no other note cites is not a mention: mentions, whole -- expected [[],false] got [[{\"kind\":\"card\",\"id\":\"d017f8a2\"}],false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-02T15:56:45.395Z"
+ },
+ {
+  "id": "m4139-an-expired-note-lists-its-mentions",
+  "firstPass": "killed",
+  "scenario": "mcp-memory-read-lists-what-a-note-shares-with-another-live-note-by-card-decision-and-path",
+  "check": "(6) the expired note itself lists nothing: mentions, whole -- expected [[],false] got [[{\"kind\":\"card\",\"id\":\"f5685f12\"}],false]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(6) the expired note itself lists nothing: mentions, whole -- expected [[],false] got [[{\"kind\":\"card\",\"id\":\"55076500\"}],false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(6) the expired note itself lists nothing: mentions, whole -- expected [[],false] got [[{\"kind\":\"card\",\"id\":\"1af5e144\"}],false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-02T15:56:45.395Z"
+ },
+ {
+  "id": "m4140-an-expired-note-connects-a-live-note",
+  "firstPass": "killed",
+  "scenario": "mcp-memory-read-lists-what-a-note-shares-with-another-live-note-by-card-decision-and-path",
+  "check": "(6) a live note whose only sharer has expired is not connected: mentions, whole -- expected [[],false] got [[{\"kind\":\"card\",\"id\":\"c1353687\"}],false]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(6) a live note whose only sharer has expired is not connected: mentions, whole -- expected [[],false] got [[{\"kind\":\"card\",\"id\":\"b21ce4f5\"}],false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(6) a live note whose only sharer has expired is not connected: mentions, whole -- expected [[],false] got [[{\"kind\":\"card\",\"id\":\"a1a56236\"}],false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-02T15:56:45.395Z"
+ }
+]

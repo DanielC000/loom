@@ -1,0 +1,231 @@
+RAM-GATE FreePhysicalMemory=2354328KB min=524288KB waited=0s at 2026-12-06T07:10:53.542Z
+judgebox run, commit c23f4d97e783aa1eba195ce2ce3a2c15197a3ed9 tree cc624f182f34bf498d38f9710d74a5b69b526750 (card 004abb12, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 10822524 kB
+Diff in <home>/loom-judge/004abb12-fmt-1413/crates/loom/src/boot.rs:162:
+     let store = Store::boot(&env.home).await.context("opening loom.db")?;
+     trace.push(Step::OpenStore);
+ 
+-    let report = store.seed_boot(env.dev, env.home.to_string_lossy().into_owned()).await.context("seeding the bundled profiles and the reserved homes")?;
++    let report = store
++        .seed_boot(env.dev, env.home.to_string_lossy().into_owned())
++        .await
++        .context("seeding the bundled profiles and the reserved homes")?;
+     log_seed(&report);
+     trace.push(Step::SeedAgentsAndProfiles);
+ 
+Diff in <home>/loom-judge/004abb12-fmt-1413/crates/loom/tests/boot_order.rs:154:
+ 
+ /// The real boot, twice on one home, in each `LOOM_DEV` state: the second boot adds nothing.
+ #[tokio::test]
+-async fn the_boot_seeds_the_profiles_and_homes_and_a_second_boot_adds_nothing_in_both_dev_states() -> Result<(), Box<dyn std::error::Error>> {
++async fn the_boot_seeds_the_profiles_and_homes_and_a_second_boot_adds_nothing_in_both_dev_states() -> Result<(), Box<dyn std::error::Error>>
++{
+     for dev in [false, true] {
+         let home = TempHome::new(if dev { "seed-dev" } else { "seed-nodev" });
+         let first = prepare(&home.env_with_dev(dev)?).await?;
+Diff in <home>/loom-judge/004abb12-fmt-1413/crates/loom-contract/src/agent_name/tests.rs:112:
+     assert_eq!(unique_agent_name("  ", &scope(&[], &[]), 2), Err("name must not be empty".into()));
+     let reserved: Vec<String> = (2..2 + AGENT_NAME_SUFFIX_LIMIT).map(|n| format!("Scout {n}")).collect();
+     let all_taken = NewNameScope { siblings: Vec::new(), reserved_names: reserved };
+-    assert_eq!(
+-        unique_agent_name("Scout", &all_taken, 2),
+-        Err("no free name found for \"Scout\" after 100 numbered attempts".into())
+-    );
++    assert_eq!(unique_agent_name("Scout", &all_taken, 2), Err("no free name found for \"Scout\" after 100 numbered attempts".into()));
+     let one_left = NewNameScope { siblings: Vec::new(), reserved_names: all_taken.reserved_names[..99].to_vec() };
+     assert_eq!(unique_agent_name("Scout", &one_left, 2), Ok("Scout 101".into()));
+ }
+Diff in <home>/loom-judge/004abb12-fmt-1413/crates/loom-contract/src/seed_text/tests.rs:32:
+     let titles: Vec<&str> = seed_text().setup.checklist.iter().map(|c| c.title.as_str()).collect();
+     assert_eq!(
+         titles,
+-        [
+-            "Pick what you want to build",
+-            "Create your first project",
+-            "Add your agents",
+-            "Choose your skills",
+-            "Spawn a manager and go"
+-        ]
++        ["Pick what you want to build", "Create your first project", "Add your agents", "Choose your skills", "Spawn a manager and go"]
+     );
+ }
+ 
+Diff in <home>/loom-judge/004abb12-fmt-1413/crates/loom-store/src/lib.rs:98:
+ pub use memory::{ControlCharRejection, MemoryInput, MemoryWrite};
+ pub use merge_gate_state::clear_owed_on_cadence_change;
+ pub use presets::{Adopt, Dismiss, PresetPatch, Suggested};
+-pub use seed::SeedReport;
+ pub use profile_customization::{ProfileAdopt, ProfileView, Written};
+ pub use profiles::ProfilePatch;
+ pub use project_config_safe::SafeRefusal;
+Diff in <home>/loom-judge/004abb12-fmt-1413/crates/loom-store/src/lib.rs:108:
+ pub use queued_messages::Resolution;
+ pub use recycle::{HaltedReparent, PendingLineage};
+ pub use rusqlite::Transaction;
++pub use seed::SeedReport;
+ pub use session_archive::ArchivedPage;
+ pub use session_lifecycle::{CutBaseRestamp, LifecycleWrite, Retirement, RetirementEvent, SessionDeleted};
+ pub use session_limits::LoopBreakerState;
+Diff in <home>/loom-judge/004abb12-fmt-1413/crates/loom-store/src/seed/homes.rs:75:
+             let matches: Vec<Agent> = agents::list(tx, &home.id)?.into_iter().filter(|a| a.name == name).collect();
+             if let Some(first) = matches.first() {
+                 if matches.len() > 1 {
+-                    tracing::warn!("[setup] {} agents named \"{name}\" in the setup home; pinning the first ({}) as the seeded one", matches.len(), first.id);
++                    tracing::warn!(
++                        "[setup] {} agents named \"{name}\" in the setup home; pinning the first ({}) as the seeded one",
++                        matches.len(),
++                        first.id
++                    );
+                 }
+                 meta::set(tx, marker_key, &first.id)?;
+             }
+Diff in <home>/loom-judge/004abb12-fmt-1413/crates/loom-store/src/seed/setup.rs:12:
+ use serde_json::Value;
+ 
+ use super::homes::{
+-    free_agent_name, insert_home, migrate_seeded_marker, new_agent, profile_id_by_name, refresh_pristine, reserved_home, seeded_agent, PristineSpec,
++    free_agent_name, insert_home, migrate_seeded_marker, new_agent, profile_id_by_name, refresh_pristine, reserved_home, seeded_agent,
++    PristineSpec,
+ };
+ use crate::agents::{self, AgentPatch};
+ use crate::reserved_home::{setup_home, PLATFORM_MARKER, SETUP_MARKER, SETUP_NAMES};
+Diff in <home>/loom-judge/004abb12-fmt-1413/crates/loom-store/src/seed/setup.rs:163:
+     let text = &seed_text().setup;
+     let specs = [
+         PristineSpec { agent_name: OPERATOR_NAME, marker_key: None, current: &text.lead.current, prior: &text.lead.prior },
+-        PristineSpec { agent_name: AUDITOR_NAME, marker_key: Some(AUDITOR_AGENT_MARKER), current: &text.auditor.current, prior: &text.auditor.prior },
++        PristineSpec {
++            agent_name: AUDITOR_NAME,
++            marker_key: Some(AUDITOR_AGENT_MARKER),
++            current: &text.auditor.current,
++            prior: &text.auditor.prior,
++        },
+         PristineSpec {
+             agent_name: COMPANION_NAME,
+             marker_key: Some(COMPANION_AGENT_MARKER),
+Diff in <home>/loom-judge/004abb12-fmt-1413/crates/loom-store/src/seed/tests.rs:161:
+     let text = &seed_text().setup.checklist;
+     assert_eq!(rows.len(), 5);
+     for (i, (row, card)) in rows.iter().zip(text).enumerate() {
+-        assert_eq!((row.0.as_str(), row.1.as_str(), row.2, row.3.as_str(), row.4.as_str(), row.5), (card.title.as_str(), "backlog", i as f64, "p2", card.body.as_str(), 1));
++        assert_eq!(
++            (row.0.as_str(), row.1.as_str(), row.2, row.3.as_str(), row.4.as_str(), row.5),
++            (card.title.as_str(), "backlog", i as f64, "p2", card.body.as_str(), 1)
++        );
+     }
+ }
+ 
+Diff in <home>/loom-judge/004abb12-fmt-1413/crates/loom-store/src/seed/tests.rs:175:
+ 
+ #[test]
+ fn the_setup_home_is_not_seeded_again_whatever_became_of_it() {
+-    for change in ["UPDATE projects SET name = 'My Workspace'", "UPDATE projects SET archived_at = '2026-01-01T00:00:00.000Z'", "SELECT 1"] {
++    for change in ["UPDATE projects SET name = 'My Workspace'", "UPDATE projects SET archived_at = '2026-01-01T00:00:00.000Z'", "SELECT 1"]
++    {
+         let conn = mem();
+         setup::seed_setup_home(&conn, false, HOME).unwrap();
+         conn.execute(change, []).unwrap();
+Diff in <home>/loom-judge/004abb12-fmt-1413/crates/loom-store/src/seed/tests.rs:255:
+ #[test]
+ fn the_legacy_home_rename_does_not_touch_an_archived_home() {
+     let conn = mem();
+-    insert_row(&conn, "projects", &[("id", "old"), ("name", "Getting Started"), ("reserved", "1"), ("archived_at", "2026-01-01T00:00:00.000Z")]);
++    insert_row(
++        &conn,
++        "projects",
++        &[("id", "old"), ("name", "Getting Started"), ("reserved", "1"), ("archived_at", "2026-01-01T00:00:00.000Z")],
++    );
+     assert_eq!(setup::rename_legacy_home(&conn).unwrap(), None);
+     assert_eq!(names(&conn, "SELECT name FROM projects"), ["Getting Started"]);
+ }
+Diff in <home>/loom-judge/004abb12-fmt-1413/crates/loom-store/src/seed/tests.rs:310:
+     let none = mem();
+     assert_eq!(setup::seed_auditor_agent(&none).unwrap(), None);
+     let sentinel = format!("{}.nameMigrated", setup::AUDITOR_AGENT_MARKER);
+-    assert_eq!((meta::get(&none, setup::AUDITOR_AGENT_MARKER).unwrap(), meta::get(&none, &sentinel).unwrap()), (None, None), "no home: nothing stamped");
++    assert_eq!(
++        (meta::get(&none, setup::AUDITOR_AGENT_MARKER).unwrap(), meta::get(&none, &sentinel).unwrap()),
++        (None, None),
++        "no home: nothing stamped"
++    );
+ 
+     let (conn, _) = setup_with_profiles(false);
+     setup::seed_auditor_agent(&conn).unwrap();
+Diff in <home>/loom-judge/004abb12-fmt-1413/crates/loom-store/src/seed/tests.rs:339:
+     let first = agent_named(&conn, &home.id, "Workspace Auditor").id;
+     conn.execute("DELETE FROM agents WHERE id = ?", [&first]).unwrap();
+     insert_row(&conn, "agents", &[("id", "human"), ("project_id", &home.id), ("name", "workspace-auditor")]);
+-    assert_eq!(setup::seed_auditor_agent(&conn).unwrap().as_deref(), Some("Workspace Auditor 2"), "a slug twin is taken, so the next number");
++    assert_eq!(
++        setup::seed_auditor_agent(&conn).unwrap().as_deref(),
++        Some("Workspace Auditor 2"),
++        "a slug twin is taken, so the next number"
++    );
+     let second = agent_named(&conn, &home.id, "Workspace Auditor 2").id;
+     assert_ne!(first, second);
+     assert_eq!(meta::get(&conn, setup::AUDITOR_AGENT_MARKER).unwrap().as_deref(), Some(second.as_str()));
+Diff in <home>/loom-judge/004abb12-fmt-1413/crates/loom-store/src/seed/tests.rs:402:
+     let none = mem();
+     assert_eq!(setup::refresh_prompts_pristine(&none).unwrap(), Vec::<String>::new());
+     let (conn, home) = setup_with_profiles(false);
+-    insert_row(&conn, "agents", &[("id", "x"), ("project_id", &home.id), ("name", "Stranger"), ("startup_prompt", &seed_text().setup.lead.prior[0])]);
++    insert_row(
++        &conn,
++        "agents",
++        &[("id", "x"), ("project_id", &home.id), ("name", "Stranger"), ("startup_prompt", &seed_text().setup.lead.prior[0])],
++    );
+     assert_eq!(setup::refresh_prompts_pristine(&conn).unwrap(), Vec::<String>::new());
+-    let spec =
+-        [homes::PristineSpec { agent_name: "Stranger", marker_key: None, current: "new", prior: &seed_text().setup.lead.prior }];
++    let spec = [homes::PristineSpec { agent_name: "Stranger", marker_key: None, current: "new", prior: &seed_text().setup.lead.prior }];
+     assert_eq!(refresh_pristine(&conn, &home, &spec).unwrap(), ["Stranger"]);
+ }
+ 
+Diff in <home>/loom-judge/004abb12-fmt-1413/crates/loom-store/src/seed/tests.rs:438:
+ #[test]
+ fn an_archived_platform_home_with_no_marker_counts_as_seeded() {
+     let conn = mem();
+-    insert_row(&conn, "projects", &[("id", "old"), ("name", "Loom Platform"), ("reserved", "1"), ("archived_at", "2026-01-01T00:00:00.000Z")]);
++    insert_row(
++        &conn,
++        "projects",
++        &[("id", "old"), ("name", "Loom Platform"), ("reserved", "1"), ("archived_at", "2026-01-01T00:00:00.000Z")],
++    );
+     assert_eq!(platform::seed_platform_home(&conn, true, HOME).unwrap(), Vec::<String>::new());
+     assert_eq!(count(&conn, "SELECT COUNT(*) FROM projects"), 1);
+ }
+Diff in <home>/loom-judge/004abb12-fmt-1413/crates/loom-store/src/seed/tests.rs:497:
+     let clean = noted(&conn, "ph");
+     let audit = &seed_text().platform.refresh["Platform Auditor"];
+     insert_row(&conn, "agents", &[("id", "audit"), ("project_id", "ph"), ("name", "Platform Auditor"), ("startup_prompt", &audit.prior)]);
+-    conn.execute_batch("CREATE TRIGGER no_audit BEFORE UPDATE ON agents WHEN NEW.id = 'audit' BEGIN SELECT RAISE(ABORT, 'no'); END;").unwrap();
++    conn.execute_batch("CREATE TRIGGER no_audit BEFORE UPDATE ON agents WHEN NEW.id = 'audit' BEGIN SELECT RAISE(ABORT, 'no'); END;")
++        .unwrap();
+     assert!(platform::migrate_prompts(&conn).is_err());
+     assert_eq!(meta::get(&conn, &seed_text().platform.migration_key).unwrap(), None);
+     assert_ne!(agents::get(&conn, "lead").unwrap().unwrap().startup_prompt, clean);
+Diff in <home>/loom-judge/004abb12-fmt-1413/crates/loom-store/src/seed/tests.rs:509:
+     assert_eq!(platform::refresh_prompts_pristine(&conn).unwrap(), Vec::<String>::new());
+     insert_row(&conn, "projects", &[("id", "ph"), ("name", "Loom Platform"), ("reserved", "1")]);
+     let text = &seed_text().platform;
+-    insert_row(&conn, "agents", &[("id", "lead"), ("project_id", "ph"), ("name", "Platform Lead"), ("startup_prompt", &text.lead.prior[1])]);
++    insert_row(
++        &conn,
++        "agents",
++        &[("id", "lead"), ("project_id", "ph"), ("name", "Platform Lead"), ("startup_prompt", &text.lead.prior[1])],
++    );
+     insert_row(&conn, "agents", &[("id", "audit"), ("project_id", "ph"), ("name", "Platform Auditor"), ("startup_prompt", "mine")]);
+     assert_eq!(platform::refresh_prompts_pristine(&conn).unwrap(), ["Platform Lead"]);
+     assert_eq!(agents::get(&conn, "lead").unwrap().unwrap().startup_prompt, text.lead.current);
+Diff in <home>/loom-judge/004abb12-fmt-1413/crates/loom-store/src/seed.rs:54:
+             let refreshed_setup_prompts = best_effort(&mut warnings, "setup-home prompt refresh", || setup::refresh_prompts_pristine(conn));
+             let platform_home = platform::seed_platform_home(conn, dev, &home)?;
+             let migrated_platform_prompts = best_effort(&mut warnings, "platform-prompt migration", || platform::migrate_prompts(conn));
+-            let refreshed_platform_prompts = best_effort(&mut warnings, "platform prompt refresh", || platform::refresh_prompts_pristine(conn));
++            let refreshed_platform_prompts =
++                best_effort(&mut warnings, "platform prompt refresh", || platform::refresh_prompts_pristine(conn));
+             Ok(SeedReport {
+                 profiles,
+                 profile_bases,
+EXIT-fmt=1
+EXIT=1

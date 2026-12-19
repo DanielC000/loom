@@ -1,0 +1,13 @@
+diff --git a/crates/loom/src/resume.rs b/crates/loom/src/resume.rs
+index 71d6eb114..2973b2b38 100644
+--- a/crates/loom/src/resume.rs
++++ b/crates/loom/src/resume.rs
+@@ -531,6 +531,8 @@ impl ResumeService {
+         if was_parked {
+             self.end_park(session, &manager).await;
+         }
++        let id = session.id.clone();
++        let _ = store.call(move |conn| Ok(conn.execute("UPDATE sessions SET busy = 0 WHERE id = ?", [id.as_str()])?)).await;
+     }
+ 
+     async fn file_skills_dropped(&self, session: &Session, spawn: Option<&ResolvedSpawn>, profile_id: Option<String>) {

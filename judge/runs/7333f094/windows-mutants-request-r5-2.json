@@ -1,0 +1,12 @@
+{
+  "mode": "cargo",
+  "oses": ["windows"],
+  "packages": ["loom-gateway"],
+  "testFilter": ["secret::tests::"],
+  "expectTests": [
+    "secret::tests::the_key_is_opened_without_following_a_link"
+  ],
+  "expectOses": ["windows"],
+  "tag": "7333f094-wmut-r5-2",
+  "retention_days": 7
+}

@@ -1,0 +1,18 @@
+RAM-GATE FreePhysicalMemory=5303744KB min=524288KB waited=0s at 2026-12-06T02:19:19.398Z
+# MemAvailable=11239428kB min=6815744kB
+# source sha (git get-tar-commit-id of the uploaded archive): 0eab42e2e7ab406118d98a99bb9e49290e9b7c29
+# leg: fmt  args: 
+# rustc 1.99.0 (b940084d7 2026-09-28)
++ cargo fmt --all --check
+Diff in <home>/loom-judge/r-2d868448-r5/tree/crates/loom-gateway/src/skills_routes/tests.rs:66:
+         (Verb::Post, "/api/skills/{name}/adopt", Tier::Human),
+         (Verb::Post, "/api/skills/{name}/publish", Tier::Human),
+     ];
+-    let heads: Vec<_> = want.iter().filter(|(v, _, t)| *v == Verb::Get && *t == Tier::Public).map(|(_, p, t)| (Verb::Head, *p, *t)).collect();
++    let heads: Vec<_> =
++        want.iter().filter(|(v, _, t)| *v == Verb::Get && *t == Tier::Public).map(|(_, p, t)| (Verb::Head, *p, *t)).collect();
+     want.extend(heads);
+     want.sort_by_key(|(v, p, _)| (*p, format!("{v:?}")));
+     assert_eq!(rows, want);
+EXIT=1
+EXIT=0

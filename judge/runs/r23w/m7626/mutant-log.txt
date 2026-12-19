@@ -1,0 +1,20 @@
+judge: target=unset elements=2 daemon=C:\hostedtoolcache\windows\node\22.23.5\x64\node.exe D:\a\loom\loom\packages\daemon\.judge-mutant-m7626-companion-home-migration-keeps-the-legacy-key-r23\index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+FAIL  db-the-legacy-global-companion-home-is-backfilled-onto-the-only-companion-and-dropped-when-there-are-none-two-or-an-unreadable-blob-and-the-migration-runs-once  a legacy global home key planted beside no companion, one companion, a corrupt or wrong-shape blob and two companions: the daemon boots every time, the key is removed every time, the home reads back only for the single companion with a valid blob, and a further boot changes nothing  (14 checks, 9960ms)
+        x (b) with no companion_config rows the legacy key is gone after the boot (nothing to attribute it to) -- expected null got "{\"channel\":\"telegram\",\"chatId\":\"orphan-home\"}"
+        x (d) a corrupt legacy blob does not stop the boot, is not backfilled and its key is cleaned up -- expected [200,[200,null],null] got [200,[200,null],"not-json-at-all{{{"]
+        x (d) a wrong-shape blob (valid JSON, no channel or chatId) is not backfilled and its key is cleaned up -- expected [[200,null],null] got [[200,null],"{\"notChannel\":\"x\"}"]
+        x (a) the single companion's home is backfilled from the legacy value and the key is gone -- expected [[200,{"channel":"telegram","chatId":"legacy-home"}],null] got [[200,{"channel":"telegram","chatId":"legacy-home"}],"{\"channel\":\"telegram\",\"chatId\":\"legacy-home\"}"]
+        x (e) a further boot leaves the backfilled home unchanged and does not bring the key back -- expected [[200,{"channel":"telegram","chatId":"legacy-home"}],null] got [[200,{"channel":"telegram","chatId":"legacy-home"}],"{\"channel\":\"telegram\",\"chatId\":\"legacy-home\"}"]
+        x (c) with two companion_config rows neither companion inherits the ambiguous legacy value and the key is gone -- expected [[200,null],[200,null],null] got [[200,null],[200,null],"{\"channel\":\"telegram\",\"chatId\":\"ambiguous-home\"}"]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 14 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:9276) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] db-the-legacy-global-companion-home-is-backfilled-onto-the-only-companion-and-dropped-when-there-are-none-two-or-an-unreadable-blob-and-the-migration-runs-once: kept D:\a\loom\loom\out-kept-failures-windows-m7626-companion-home-migration-keeps-the-legacy-key-r23\db-the-legacy-global-companion-home-is-backfilled-onto-the-only-companion-and-dr-1797468576131.log
+
+EXIT=1

@@ -1,0 +1,36 @@
+PASS  (fixture) an unpinned text=auto file under core.autocrlf=true resolves to policy "crlf"
+PASS  (fixture) the eol=lf-pinned file resolves to policy "lf" regardless of core.autocrlf
+PASS  (fixture) GREEN: clean.json's own CRLF content evaluates ok before any flip
+PASS  (fixture) GREEN: pinned.md's own LF content evaluates ok (the pinned-file case)
+PASS  (fixture) sanity: the simulated flip actually changed the bytes
+PASS  (fixture) RED PROOF: the flipped bytes are caught against the SAME policy the clean bytes passed
+PASS  (fixture) RED PROOF: a flipped file still passes an "lf" policy (proves this is a targeted check, not a blanket fail)
+PASS  (fixture) RED CASE: a never-`git add`ed new file is now VISIBLE to the untracked-file enumerator (this is the exact blindness the card fixes)
+PASS  (fixture) the untracked enumerator does NOT pick up already-tracked files (clean.json/pinned.md stay out of it — no double-scanning)
+PASS  (fixture) `git check-attr` resolves .gitattributes for an untracked path too (no tracked-status requirement)
+PASS  (fixture) RED PROOF: the never-added bare-LF file evaluates as a real violation once scanned (this is the fix, not just visibility)
+PASS  (fixture) DoD-3(b) NEGATIVE CONTROL: the never-added but CORRECT file does NOT spuriously fail
+PASS  (fixture) DoD-3(c): the tracked-file walk stays byte-identical — still finds exactly .gitattributes + clean.json + pinned.md, unaffected by the two new untracked files
+PASS  (fixture) IGNORED-FILE POLARITY: a .gitignore-matched file is NOT swept into the untracked population, even though its own content would otherwise violate the policy
+PASS  (fixture) sanity: excluding the ignored file didn't also hide the two genuinely-untracked files from the same scan
+PASS  (fixture) NESTED-DIR RECURSION: a brand-new, 2-level-deep untracked directory is fully recursed — the .ts sibling is enumerated individually, never collapsed to one directory-level entry
+PASS  (fixture) card d854889d FIX PROOF: the nested .cs file (the real incident's exact file+shape) is enumerated too — with no extension allowlist left to exclude it
+PASS  (fixture) the nested .ts file's own bare-LF bytes evaluate as a real violation against its resolved crlf policy
+PASS  (fixture) the nested .cs file's own bare-LF bytes evaluate as a real violation too, once it reaches evaluate() at all
+PASS  (fixture) DOTFILE PROOF: an extensionless dotfile is enumerated with no extension filter in the way (path.extname(".customrc") === "" — no allowlist entry could ever have matched it)
+PASS  (fixture) the dotfile's own bare-LF bytes evaluate as a real violation once it reaches evaluate() at all
+PASS  (unit) containsNul detects a real embedded NUL byte
+PASS  (unit) containsNul negative control: an ordinary buffer with no NUL returns false
+PASS  sanity: the tracked-file walk found a non-trivial population (found 11451 file(s), no extension filter)
+[working-tree-eol-guard] population: 2 untracked file(s) found alongside 11451 tracked (state the actual population, not just a bare "found 0")
+PASS  sanity: .gitattributes' real eol=lf pin(s) actually resolve to ≥1 tracked file (found 48) — proves check-attr reads .gitattributes rather than defaulting
+PASS  sanity: .gitattributes' real eol=crlf pin (install.ps1) resolves to ≥1 tracked file (found 1)
+[working-tree-eol-guard] binary-by-content tracked file(s) this guard skipped: 18 (docs/images/hero.png, docs/images/screenshot-board.png, docs/images/screenshot-companion.png, docs/images/screenshot-gates.png, docs/images/screenshot-platform.png, docs/images/screenshot-project.png, docs/images/screenshot-skills.png, docs/images/screenshot-terminal.png, docs/images/screenshot-terminals.png, docs/images/social-card.png, judge/fixtures/slice/loom.db, judge/runs/0a592654-r2/README.md, packages/web/design/mockups/01-orchestration.png, packages/web/design/mockups/02-workspace.png, packages/web/design/mockups/03-board.png, packages/web/design/mockups/04-vault.png, packages/web/design/mockups/05-mission-control.png, packages/web/design/mockups/06-review-panel.png)
+PASS  card d854889d: every binary-by-content skip this guard made is confirmed binary by git's own ls-files --eol resolution (found 0 unconfirmed: none)
+PASS  card d854889d: nothing git itself resolves as binary (-text) among tracked files was missed by this guard's own skip (found 0 missed: none)
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/b39d3187-r1/eol-guard-final.txt  expected all-crlf, found CRLF=0 bareLF=23
+  FIX: run this ONE command from the worktree root to rewrite exactly the files listed above to their expected line endings, then re-run the guard:
+       node packages/daemon/test/working-tree-eol-guard.mjs --fix
+FAIL  every tracked text file's WORKING-TREE bytes on disk, AND every untracked-but-present text file's (never added to git — see this file's header for why those are scanned too), match the line-ending policy .gitattributes + core.autocrlf(=true) imply for it (found 1 violation(s) across 11453 file(s) scanned: 11451 tracked + 2 untracked)
+
+❌ 1 FAILURE(S).

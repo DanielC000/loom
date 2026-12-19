@@ -1,0 +1,15 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  report-nudge-held-for-a-busy-manager-is-dropped-for-every-report-of-a-worker-once-its-branch-lands-and-not-for-another-worker  a manager asleep holds a human message and the copies of one worker's progress and done reports and of another worker's done report; landing the first worker with worker_merge_confirm drops both of its copies and marks their stored messages handed off in the order they were queued, while the human message and the other worker's copy stay, as the only two left, and reach the manager when it wakes  (19 checks, 108748ms)
+        x (a) the queue now holds exactly the human message, which carries no report id, and the other worker's copy, in that order -- expected [2,true,true] got [1,false,null]
+        x (b) and the human message
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 19 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:19321) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] report-nudge-held-for-a-busy-manager-is-dropped-for-every-report-of-a-worker-once-its-branch-lands-and-not-for-another-worker: kept /tmp/judge-failures/report-nudge-held-for-a-busy-manager-is-dropped-for-every-report-of-a-worker-onc-1795959779979.log
+
+EXIT=1

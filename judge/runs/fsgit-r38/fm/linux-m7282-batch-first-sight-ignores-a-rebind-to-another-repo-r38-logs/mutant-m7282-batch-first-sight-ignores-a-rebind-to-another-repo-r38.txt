@@ -1,0 +1,20 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-a878beb00273db46828f4d91e6851a3f1143f7c6-a67c5306-lane2/packages/daemon/.judge-mutant-m7282-batch-first-sight-ignores-a-rebind-to-another-repo-r38/index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+        > callSettled b1-fsgit-r38-landing-first-sight-seed-vs-repopath-rebind.mjs:78<-b1-fsgit-r38-landing-first-sight-seed-vs-repopath-rebind.mjs:25 merge_batch: answered 1639ms
+PASS  merge-batch-advances-the-watermark-when-the-callers-repopath-has-a-trailing-separator-and-the-project-stores-the-plain-repo  a batch that began with a trailing-separator repoPath, whose project is PATCHed back to the plain repo while its gate runs, lands both and advances the watermark  (9 checks, 65092ms)
+        > callSettled b1-fsgit-r38-landing-first-sight-seed-vs-repopath-rebind.mjs:78<-b1-fsgit-r38-landing-first-sight-seed-vs-repopath-rebind.mjs:25 merge_batch: answered 1994ms
+PASS  merge-batch-advances-the-watermark-when-the-repopath-is-rebound-to-its-trailing-separator-spelling-while-the-gate-runs  a batch on a seeded project that is PATCHed to the same repo with a trailing separator while its gate runs lands both and advances the watermark to the batch tip  (8 checks, 63476ms)
+        > callSettled b1-fsgit-r38-landing-first-sight-seed-vs-repopath-rebind.mjs:78<-b1-fsgit-r38-landing-first-sight-seed-vs-repopath-rebind.mjs:25 merge_batch: answered 2192ms
+FAIL  merge-batch-first-sight-seeds-nothing-when-the-repopath-is-rebound-to-another-repo-while-the-gate-runs  a first batch whose project is PATCHed to a different repo while its gate runs still lands but seeds no watermark under the key that now names the other repo  (8 checks, 44583ms)
+        x no watermark was seeded -- expected null got {"branch":"master","sha":"934835f542399b5e287ba3611f61c9acc89acc3c"}
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+2/3 scenarios green (stopped at first red: --bail), 25 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:855618) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] merge-batch-first-sight-seeds-nothing-when-the-repopath-is-rebound-to-another-repo-while-the-gate-runs: kept <home>/loom-judge/r-a878beb00273db46828f4d91e6851a3f1143f7c6-a67c5306/out-kept-failures/merge-batch-first-sight-seeds-nothing-when-the-repopath-is-rebound-to-another-re-1797146987357.log
+
+EXIT=1

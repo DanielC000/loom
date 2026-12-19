@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m1850-delivered-notes-are-not-recorded-as-retrieved",
+  "firstPass": "killed",
+  "scenario": "pty-kickoff-memory-pinned-notes-come-newest-first-and-rotate-until-every-note-was-delivered",
+  "check": "every note was delivered at least once over the six kickoffs -- expected [\"rot-a\",\"rot-b\",\"rot-c\",\"rot-d\",\"rot-e\",\"rot-f\"] got [\"rot-d\",\"rot-e\",\"rot-f\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "every note was delivered at least once over the six kickoffs -- expected [\"rot-a\",\"rot-b\",\"rot-c\",\"rot-d\",\"rot-e\",\"rot-f\"] got [\"rot-d\",\"rot-e\",\"rot-f\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "every note was delivered at least once over the six kickoffs -- expected [\"rot-a\",\"rot-b\",\"rot-c\",\"rot-d\",\"rot-e\",\"rot-f\"] got [\"rot-d\",\"rot-e\",\"rot-f\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "70bbecb2d20fb5e5bbdf2739995ca316d8baba41",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-18T12:51:51.273Z"
+ }
+]

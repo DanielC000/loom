@@ -1,0 +1,17 @@
+RAM-GATE FreePhysicalMemory=3435496KB min=524288KB waited=0s at 2026-12-03T02:29:57.225Z
+BASE_SHA=7312a5ec17e1ba7af51d1ba9d658aa42bb5a7c27
+MUTANT m5: a platform default
+FILE crates/loom-contract/src/config/types.rs
+- startup_mode_cycles: JsNumber = n(2.0)
++ startup_mode_cycles: JsNumber = n(3.0)
+RED LINES (7):
+test error::tests::a_refusal_keeps_its_code_and_differs_from_a_fault_and_from_another_code ... ok
+test the_default_values_equal_the_ts_platform_defaults_and_the_top_level_keys_keep_their_order ... FAILED
+test every_vector_case_resolves_like_the_ts_reference ... FAILED
+thread 'the_default_values_equal_the_ts_platform_defaults_and_the_top_level_keys_keep_their_order' (1058535) panicked at crates/loom-contract/tests/config_vectors.rs:49:5:
+thread 'every_vector_case_resolves_like_the_ts_reference' (1058534) panicked at crates/loom-contract/tests/config_vectors.rs:86:5:
+test result: FAILED. 3 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.17s
+error: test failed, to rerun pass `-p loom-contract --test config_vectors`
+CARGO_EXIT=101
+MUTANT m5 KILLED
+EXIT=0

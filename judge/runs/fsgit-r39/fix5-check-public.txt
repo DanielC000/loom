@@ -1,0 +1,3 @@
+RAM-GATE FreePhysicalMemory=2635628KB min=2621440KB waited=11s at 2026-12-13T15:33:49.679Z
+check-public: --tree checks for JUDGE_SCRUB_BARE_NAMES, which is empty
+EXIT=2

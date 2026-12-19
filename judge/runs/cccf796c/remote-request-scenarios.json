@@ -1,0 +1,17 @@
+{
+  "mode": "scenarios",
+  "oses": ["windows", "linux"],
+  "target": "ts",
+  "scenarios": [
+    "db-a-resumed-session-clears-the-stale-usage-limit-bail-marker-its-predecessor-left",
+    "db-a-merge-through-the-rest-route-leaves-one-settled-pass-row-for-the-workers-merge-key",
+    "db-a-database-with-the-old-topics-table-and-startup-prompt-column-opens-in-place-and-the-bundled-profiles-seed-once",
+    "db-a-worker-spawned-over-skills-with-permission-frontmatter-gets-one-warning-naming-exactly-those-skills-and-fields",
+    "db-the-seeded-platform-prompts-refresh-to-the-current-text-from-every-earlier-shipped-value-and-an-edited-or-foreign-prompt-is-left-alone",
+    "db-platform-prompt-migration-refreshes-an-unedited-prior-prompt-leaves-an-edited-one-and-never-runs-twice",
+    "db-a-two-candidate-batch-writes-one-ledger-row-and-both-candidates-still-read-as-landed-once-their-branches-are-gone",
+    "db-the-legacy-global-companion-home-is-backfilled-onto-the-only-companion-and-dropped-when-there-are-none-two-or-an-unreadable-blob-and-the-migration-runs-once"
+  ],
+  "tag": "r24-scn",
+  "retention_days": 7
+}

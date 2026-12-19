@@ -1,0 +1,18 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-ee4eeae65427272f197c11fb71f2553e1e688de7-8ac07852-lane1/packages/daemon/.judge-mutant-m8158-usage-first-sight-baseline-is-the-cumulative-r25/index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+FAIL  db-the-usage-sampler-writes-first-sight-and-incremental-deltas-skips-a-silent-session-samples-the-tail-at-exit-and-rebuilds-after-the-one-shot-reset  with a sixty second sampler, three sessions' appended usage lines become one first sample each, then only the increment, a session with no usage never gets a row, a stopped session's last lines become its tail sample, and a boot with the markers deleted clears a stale sample once and re-seeds one sample per session from the transcripts  (9 checks, 620170ms)
+        x (1) the first tick writes one sample per session with usage, each the whole cumulative of its transcript (TS L125 to L132) -- expected [[1,1000,400,200,100],[1,700,300,0,0]] got [null,null]
+        x (2) a later tick writes only the increment: two samples summing to the new cumulative, not the cumulative again (TS L136 to L142) -- expected [[2,1300,520,260,130],[2,800,350,0,0]] got [[1,300,120,60,30],[1,100,50,0,0]]
+        x (3) a session with no usage has no sample after several ticks, and an unchanged tick adds no row (TS L144 to L147) -- expected [null,2] got [null,1]
+        x (4) the stopped session's last lines are sampled once at its exit: three samples summing to the cumulative (TS L160 to L166) -- expected [3,1350,540,260,130] got [2,350,140,60,30]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 9 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:1737411) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] db-the-usage-sampler-writes-first-sight-and-incremental-deltas-skips-a-silent-session-samples-the-tail-at-exit-and-rebuilds-after-the-one-shot-reset: kept <home>/loom-judge/r-ee4eeae65427272f197c11fb71f2553e1e688de7-8ac07852/out-kept-failures-linux-m8158-usage-first-sight-baseline-is-the-cumulative-r25/db-the-usage-sampler-writes-first-sight-and-incremental-deltas-skips-a-silent-se-1797523750965.log
+
+EXIT=1

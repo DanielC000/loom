@@ -1,0 +1,16 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  idle-watcher-renudges-a-tasked-child-of-a-manager-that-a-boot-demoted-from-the-retired-operator-role-after-its-idle-window  a child stored with the retired operator role and a task, demoted to no role at the next boot and resumed, is on the live-worker list the periodic watcher walks: with a one-minute window it draws the did-NOT-report notice from the watcher while it sits idle  (11 checks, 129388ms)
+        x the periodic watcher's pass reaches the role-less child: its notice is queued on the sleeping manager
+        x the watcher's pass over the role-less child draws one notice -- expected 1 got 0
+        x it is the whole did-NOT-report copy naming the child's task
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 11 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:194982) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] idle-watcher-renudges-a-tasked-child-of-a-manager-that-a-boot-demoted-from-the-retired-operator-role-after-its-idle-window: kept /tmp/judge-failures/idle-watcher-renudges-a-tasked-child-of-a-manager-that-a-boot-demoted-from-the-r-1795871305676.log
+
+EXIT=1

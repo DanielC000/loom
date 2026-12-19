@@ -1,0 +1,17 @@
+sourceTree=01d68a41d68758cd698f83e7168befbd8719943d
+snapshotTree=add023f0ee04f1ce6ec42970a6efe76de5d098f3
+jobsPlanned=1
+mode=cargo
+tag=ec926dbf-windows
+oses=windows
+packages=loom
+locked=true
+testFilter=real_home::tests::
+expectTests=real_home::tests::physical::windows::windows_does_not_apply_the_posix_ambiguity_rule,real_home::tests::physical::windows::windows_still_refuses_a_dotted_spelling_of_the_real_home_as_the_real_home,real_home::tests::a_dotted_spelling_is_the_same_home,real_home::tests::a_link_to_the_real_home_is_the_real_home,real_home::tests::a_link_to_the_real_home_is_refused_by_identity_when_the_string_compare_misses_it,real_home::tests::case_does_not_hide_the_real_home_on_windows,real_home::tests::a_marker_name_in_any_case_counts_on_windows,real_home::tests::the_whole_message_is_the_ts_template,real_home::tests::an_ambiguous_home_is_refused_with_the_ts_second_message,real_home::tests::a_different_directory_is_not_the_real_home,real_home::tests::a_real_home_that_does_not_exist_yet_is_refused_through_its_existing_ancestor
+expectOses=windows
+coverage=PARTIAL, the listed packages or filter only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+windows-cargo	EXIT=0	tests=35 passed, 0 failed, 0 ignored	fileSymlink=ok	dirSymlink=ok	junction=ok	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=1538f8472670ace3a38cc7b0b49ba61fda40735b	run=49690687813.1

@@ -1,0 +1,12 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  rest-stop-route-retires-only-a-worker  a hard stop of a live worker through POST /api/sessions/:id/stop files a worker_retired event with reason human_stop, while a hard stop of a manager or of a role-less session files none  (6 checks, 13178ms)
+        x one worker_retired event names the worker, with the reason human_stop -- expected [1,"human_stop"] got [0,null]
+        x the daemon's worker_retired events are still exactly the worker's one, none for the manager or the role-less session -- expected [1,1,0] got [0,0,0]
+
+0/1 scenarios green (stopped at first red: --bail), 6 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+
+--- stderr ---
+(node:18856) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

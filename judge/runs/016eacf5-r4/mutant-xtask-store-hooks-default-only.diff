@@ -1,0 +1,13 @@
+diff --git a/xtask/src/authz.rs b/xtask/src/authz.rs
+index 8e3690d73..f734a0a39 100644
+--- a/xtask/src/authz.rs
++++ b/xtask/src/authz.rs
+@@ -48,7 +48,7 @@ fn store_test_hooks(packages: &[Package]) -> Vec<String> {
+     // Every store feature that switches the hooks on: `test-hooks` itself and each feature whose list reaches it.
+     let mut hooks = vec![STORE_TEST_HOOKS.to_owned()];
+     for (name, values) in packages.iter().filter(|p| p.name == STORE).flat_map(|p| &p.features) {
+-        if name != STORE_TEST_HOOKS && values.iter().any(|v| v == STORE_TEST_HOOKS) {
++        if name == "default" && values.iter().any(|v| v == STORE_TEST_HOOKS) {
+             found.push(format!("{STORE}: feature {name} must not enable {STORE_TEST_HOOKS}"));
+             hooks.push(name.clone());
+         }

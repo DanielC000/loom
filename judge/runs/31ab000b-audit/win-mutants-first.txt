@@ -1,0 +1,4 @@
+OK   m3311-question-read-drops-the-human-stamp  exit=1  killed (rule-3 confirmed) by rest-card-policy-approved-request-counts-only-a-human-authorization: x (A2) the Request read stamps the human authorize and the human denial 'human' and leaves the agent-written answer and the unanswered Request null --  83s
+OK   m3312-boot-closes-an-open-request-of-a-card-not-done  exit=1  killed (rule-3 confirmed) by db-a-boot-finishes-a-landed-merge-and-resolves-a-dangling-request-once-and-never-undoes-a-manual-move: x (anchor) the last boot resolved its own request -- expected 1 got 0  672s
+
+2/2 mutants killed (rule-3 confirmed) [2 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)

@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m4934-a-park-with-a-recycle-successor-still-reads-as-parked",
+  "firstPass": "killed",
+  "scenario": "a-recycled-predecessor-resumed-by-a-human-and-then-parked-is-never-read-as-parked-and-its-task-is-released",
+  "check": "the predecessor is never read as parked: archived at its exit and not parked in the fleet view -- expected [false,true] got [true,false]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the predecessor is never read as parked: archived at its exit and not parked in the fleet view -- expected [false,true] got [true,false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the predecessor is never read as parked: archived at its exit and not parked in the fleet view -- expected [false,true] got [true,false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "1ced14dd26dd95bfc46d4bffa095c69e0c02380b",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-05T23:49:08.640Z"
+ }
+]

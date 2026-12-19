@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m2334-daemon-notices-share-one-sender-identity",
+  "firstPass": "killed",
+  "scenario": "pty-two-daemon-notices-of-the-agent-kind-queued-for-a-busy-manager-reach-it-as-two-turns",
+  "check": "each note reached the engine, in two different turns, each holding exactly one rejection note -- expected [true,true,true,1,1] got [true,true,false,2,2]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "each note reached the engine, in two different turns, each holding exactly one rejection note -- expected [true,true,true,1,1] got [true,true,false,2,2]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "each note reached the engine, in two different turns, each holding exactly one rejection note -- expected [true,true,true,1,1] got [true,true,false,2,2]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "8be200d0e6408e755f98eaae17c5324e9d019d5b",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T05:38:22.095Z"
+ }
+]

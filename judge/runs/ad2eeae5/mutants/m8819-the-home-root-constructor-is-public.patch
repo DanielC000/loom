@@ -1,0 +1,13 @@
+diff --git a/crates/loom-skills/src/fs_guard.rs b/crates/loom-skills/src/fs_guard.rs
+index e02ca7c0d..6022d0b3e 100644
+--- a/crates/loom-skills/src/fs_guard.rs
++++ b/crates/loom-skills/src/fs_guard.rs
+@@ -252,7 +252,7 @@ pub struct HomeRoot {
+ }
+ 
+ impl HomeRoot {
+-    pub(crate) fn new(path: PathBuf) -> Self {
++    pub fn new(path: PathBuf) -> Self {
+         Self { path, home: None, stage: HOME_STAGE }
+     }
+ 

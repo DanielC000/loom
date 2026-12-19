@@ -1,0 +1,30 @@
+RAM-GATE FreePhysicalMemory=4877116KB min=524288KB waited=1s at 2026-12-10T13:20:43.769Z
+judgebox run, commit 8ac1471e9c101f1de0bc6d2e790120ede0a62be0 tree af053dcd16ef6936df94bffba999c81e889ebb3a (card 579bb935, leg mutants-f, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/579bb935/mutants-fix.json 
+MEM MemAvailable: 9834756 kB
+== control (unmutated): loom boot_order the_recheck  ran=1 failed=0
+== m6851 the-recheck-ignores-a-park  file=crates/loom/src/recover/recheck.rs  filter=the_recheck
+-      if store.session_is_worker_parked(worker.id.clone()).await? {
++      if false && store.session_is_worker_parked(worker.id.clone()).await? {
+m6851 KILLED ran=1 failed=1
+test recovery::the_recheck_reads_the_task_the_manager_and_the_stop_fresh ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 51 filtered out; finished in 0.54s
+thread 'recovery::the_recheck_reads_the_task_the_manager_and_the_stop_fresh' (4191911) panicked at crates/loom/tests/boot_order.rs:553:9:
+== m6852 the-recheck-ignores-a-recycle-successor  file=crates/loom/src/recover/recheck.rs  filter=the_recheck
+-      if store.session_has_successor(worker.id).await? {
++      if false && store.session_has_successor(worker.id).await? {
+m6852 KILLED ran=1 failed=1
+test recovery::the_recheck_reads_the_task_the_manager_and_the_stop_fresh ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 51 filtered out; finished in 0.28s
+thread 'recovery::the_recheck_reads_the_task_the_manager_and_the_stop_fresh' (4192634) panicked at crates/loom/tests/boot_order.rs:554:9:
+== m6853 a-sticky-merged-sha-bars-a-worker-the-column-says-is-open  file=crates/loom/src/recover/recheck.rs  filter=the_recheck
+-              Some(task) => in_terminal_lane(store, &worker.project_id, &task).await?,
++              Some(task) => task.merged_sha.is_some() || in_terminal_lane(store, &worker.project_id, &task).await?,
+m6853 KILLED ran=1 failed=1
+test recovery::the_recheck_reads_the_task_the_manager_and_the_stop_fresh ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 51 filtered out; finished in 0.34s
+thread 'recovery::the_recheck_reads_the_task_the_manager_and_the_stop_fresh' (4193370) panicked at crates/loom/tests/boot_order.rs:547:9:
+  left: Some("its task is in the terminal lane or gone")
+ right: None
+EXIT-mutants-f=0
+EXIT=0

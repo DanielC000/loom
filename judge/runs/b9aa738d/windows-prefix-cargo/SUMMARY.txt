@@ -1,0 +1,17 @@
+sourceTree=945d8246b79de480eabc677f4ffc3bb2b0d77c8b
+snapshotTree=b2f74cd9bb7bd6e99855c076fbadc556ae960b35
+jobsPlanned=1
+mode=cargo
+tag=cargo
+oses=windows
+packages=loom-store,loom
+locked=true
+testFilter=exit_archive::tests,session_exit::tests,the_recorder_signals_reach_a_socket
+expectTests=exit_archive::tests::a_worker_is_archived_by_its_exit,exit_archive::tests::a_session_with_no_role_is_archived_by_its_exit,exit_archive::tests::a_run_session_is_exited_and_never_archived,exit_archive::tests::a_session_the_store_does_not_hold_archives_nothing,exit_archive::tests::a_manager_or_platform_with_no_live_worker_is_archived,exit_archive::tests::a_manager_whose_workers_are_all_exited_or_archived_is_archived,exit_archive::tests::a_manager_or_platform_with_a_live_worker_stays_on_the_rail_with_an_event_and_a_banner,exit_archive::tests::the_exit_row_the_event_and_the_banner_commit_in_one_transaction,exit_archive::tests::a_parked_worker_stays_on_its_managers_rail_and_an_unparked_one_is_archived,exit_archive::tests::only_a_worker_is_kept_by_a_park,session_exit::tests::the_exit_row_and_the_busy_clear_commit_in_one_transaction,the_recorder_signals_reach_a_socket_on_the_gateway_states_own_hub_and_the_teardown_closes_the_store
+expectOses=windows
+coverage=PARTIAL, the listed packages or filter only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+windows-cargo	EXIT=0	tests=17 passed, 0 failed, 0 ignored	fileSymlink=ok	dirSymlink=ok	junction=ok	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=7814c14a20ca2a39e5ed03f07752afe082bb3861	run=49093342273.1

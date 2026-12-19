@@ -1,0 +1,17 @@
+Round 33 "no route" greps, run with the Grep tool (ripgrep) in this worktree's reference copy, packages/daemon/src. The results are copied here verbatim; they are not re-runnable logs of a script.
+
+1. The first-sight default-branch reader seam (mainline-watch-race-guards: the R1 to R5, cosmetic and notice-reorder cases inject it):
+   pattern: resolveMainlineBranchStateReader     path: packages/daemon/src     (all files)
+   hits:
+     sessions/service.ts:27186:  private resolveMainlineBranchStateReader: typeof resolveMainlineBranchState = resolveMainlineBranchState;
+     sessions/service.ts:27491:    const r = await this.resolveMainlineBranchStateReader(a.repoPath, { timeoutMs: this.mainlineGitMs() });
+   Reading: a private instance field initialised at its declaration and read once; no gateway route, MCP router, constructor option, env knob or background watcher assigns it. Positive control: the same pattern finds both of its two known sites above.
+
+2. The boot reconcile's returned counts (boot-reconcile-keep-work: the agg lines L220-L222 and the second-run counts L226):
+   pattern: worktreesKept|mergesFinished     path: packages/daemon/src     glob: !sessions/service.ts   (every file except the service itself)
+   hits:
+     index.ts:1383 (the condition of the boot log line), index.ts:1388 (the boot log line text)
+   Reading: the counts are returned to index.ts, which prints one log line; no gateway route, MCP tool result or event detail carries them (the gateway and mcp folders have no hit). Positive control: the same pattern finds index.ts, where the counts are known to be consumed. The observables used instead are the retained-worktree list (GET /api/worktrees/retained) for Pass B's keep decision and merge_done for Pass A's finalize.
+
+3. The scan window of the merged-commit lookup (boot-reconcile-batch-lookup case D needs the window filled):
+   reference worktrees.ts:9368 `const MERGED_LOOKUP_SCAN_LIMIT = 5000;`; a module constant, read only inside worktrees.ts and service.ts (a grep of packages/daemon/src for MERGED_LOOKUP_SCAN_LIMIT lists exactly those two files) and absent from packages/shared/src/config.ts (zero hits there; the same grep for a name known to be present there, `maxConcurrentWorkers`, finds it).

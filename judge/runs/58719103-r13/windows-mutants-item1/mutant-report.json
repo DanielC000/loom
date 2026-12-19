@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m3771-a-wake-is-stored-as-a-held-message-the-moment-it-is-set",
+  "firstPass": "killed",
+  "scenario": "db-a-wake-that-fires-while-its-session-is-busy-is-stored-and-delivered-at-the-turn-end",
+  "check": "(setup) the wake is not yet due when the engine shows its sleeping turn, so what is stored afterwards was held by the busy manager -- the wake was already stored before the sleep-start was observed: the host is too slow for the 31 s wake",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(setup) the wake is not yet due when the engine shows its sleeping turn, so what is stored afterwards was held by the busy manager -- the wake was already stored before the sleep-start was observed: the host is too slow for the 31 s wake",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(setup) the wake is not yet due when the engine shows its sleeping turn, so what is stored afterwards was held by the busy manager -- the wake was already stored before the sleep-start was observed: the host is too slow for the 31 s wake",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "444144c387168f1154b18ed8ced533ff8445f23b",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-01T08:45:27.984Z"
+ }
+]

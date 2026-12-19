@@ -1,0 +1,27 @@
+{
+  "mode": "cargo",
+  "oses": ["windows", "linux"],
+  "packages": ["loom-setup-host", "loom"],
+  "testFilter": [
+    "git::run::tests",
+    "git::tests",
+    "canonical_git::tests",
+    "canonical_git::index_lock_tests"
+  ],
+  "expectTests": [
+    "git::run::tests::output_past_a_pipe_buffer_on_both_streams_is_drained_while_the_child_runs",
+    "git::run::tests::a_stream_past_the_cap_fails_the_call_and_one_of_exactly_the_cap_does_not",
+    "git::run::tests::a_drain_thread_that_died_is_its_own_error_not_a_timeout",
+    "git::run::tests::a_child_that_outlives_its_bound_is_killed_and_reported_not_waited_for",
+    "git::run::tests::a_descendant_that_keeps_a_pipe_open_after_the_child_exits_cannot_hold_the_call_past_its_bound",
+    "git::run::tests::any_exit_is_an_ok_that_carries_its_code",
+    "git::run::tests::the_exit_status_decides_success_and_a_whitespace_only_stderr_is_still_a_message",
+    "git::tests::a_listing_past_a_pipe_buffer_comes_back_whole_and_well_inside_the_bound",
+    "git::tests::a_non_zero_exit_is_an_ok_the_caller_reads_and_a_quiet_one_is_simple_gits_success",
+    "canonical_git::index_lock_tests::canonical_diffs_on_a_stat_stale_index_leave_the_index_untouched",
+    "canonical_git::tests::the_canonical_command_carries_every_config_pair_first_and_exactly_the_given_environment",
+    "canonical_git::tests::a_real_canonical_child_inherits_nothing_from_the_daemons_own_environment"
+  ],
+  "tag": "cargo-052e6315",
+  "retention_days": 7
+}

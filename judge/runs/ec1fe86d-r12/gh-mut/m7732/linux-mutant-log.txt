@@ -1,0 +1,15 @@
+judge: target=unset elements=2 daemon=/opt/hostedtoolcache/node/22.23.5/x64/bin/node <home>/work/loom/loom/packages/daemon/.judge-mutant-m7732-new-types-the-persona-before-the-clear/index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+FAIL  pty-companion-new-clears-then-types-the-persona-again-and-starts-an-empty-history  the owner's /new in the in-app chat types the engine /clear and then the persona behind the reinject tag, in that order, leaves only the new-conversation marker in the history and neither stores nor shows the persona  (7 checks, 11942ms)
+        x what was typed for the command is the clear and then the persona behind the reinject tag -- expected true got false
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 7 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:3541) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] pty-companion-new-clears-then-types-the-persona-again-and-starts-an-empty-history: kept <home>/work/loom/loom/out-kept-failures-linux-m7732-new-types-the-persona-before-the-clear/pty-companion-new-clears-then-types-the-persona-again-and-starts-an-empty-histor-1797485499370.log
+
+EXIT=1

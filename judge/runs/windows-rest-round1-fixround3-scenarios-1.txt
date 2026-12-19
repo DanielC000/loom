@@ -1,0 +1,77 @@
+PASS  synthetic: helper, wrapper and label-less sites; comment and helper bodies skipped
+PASS  synthetic: labels are the leading literal
+PASS  note grammar: asserted and not asserted ranges
+PASS  note grammar: a keyword that does not start a clause counts for nothing
+PASS  note grammar: unparseable range text is an error, not dropped
+PASS  a fully pinned row that lists a not-asserted line is a contradiction
+PASS  a pinned in part row may list not-asserted lines
+PASS  real worker-spawn-held-guard: its six sites are extracted
+PASS  real worker-spawn-held-guard: a note with the TS (4) site omitted is flagged at exactly that line (round 1 finding)
+PASS  real worker-spawn-held-guard: the accounted note is clean
+PASS  real worker-spawn-held-guard: a prose-only note is flagged on every site
+PASS  real worker-spawn-agent-name: the foreign-name (4') site left out is flagged (round 1 overclaim)
+PASS  real connections-redact-variants: the probe lines round 2 named are all extracted sites
+PASS  real connections-redact-variants: a note naming only the first sites flags the later probes (round 2 finding)
+PASS  real operational-home-manager-profile-guard: the ancestor (A1) and exact (A1-exact) sites are both extracted
+PASS  real operational-home-manager-profile-guard: leaving the ancestor case out of the note is flagged
+PASS  committed round 1 rows that carry accounting are clean
+PASS  per-family strict-from: mcp and db round 1 are info only, round 2 is strict
+PASS  per-family strict-from: rest round 1 and any unknown family are strict from round 1
+PASS  checkFiles defaults: the committed mcp and db round 1 rows are info only
+PASS  --strict-from override applies to every file
+PASS  over-wide Asserted range: endpoints that are not sites are errors
+PASS  over-wide Not asserted range is an error too
+PASS  a range covers only the sites inside it (L101-L107 leaves L113, L116, L122)
+PASS  a listed line that is not a site is an error
+PASS  a site on both lists is flagged
+PASS  zero-site row fails
+PASS  the failed++ counter shape extracts sites from workspace-trust-dialog-signature.mjs
+PASS  the failed++ counter shape extracts sites from powershell-env.mjs
+PASS  a wrapper with a prefixed label template is a helper: its calls are the sites
+PASS  real ws-fleet-questions-signal: the expectSignal calls are sites (L128-L142 included)
+PASS  a named node:assert import is a helper
+PASS  end to end: a strict row with no anchor exits 1 naming the re-anchor step
+PASS  end to end: --anchor records the sha and the clean row then exits 0
+PASS  end to end: an anchor at another reference sha is STALE and fails a strict row
+PASS  end to end: the same stale row is only information in a non-strict round
+PASS  end to end: an incomplete strict row exits 1 and names its unaccounted sites
+PASS  end to end: --strict-from NaN is a usage error
+PASS  end to end: a b1 tsv that is not a round file is named, not skipped silently
+check-row-notes self-test passed
+row notes: not row-disposition files, not checked: b1-followup.tsv, b1-review.tsv, b1-sample.tsv, b1-tests.tsv
+row notes: 158 pinned rows checked, 100 incomplete (0 in strict rounds)
+(node:12596) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+PASS  rest-git-writes-refuse-the-operational-home-and-leave-it-alone  the human git routes (checkout, branch, commit, push) refuse a project whose repo is Loom's own data directory or lives inside a git repo rooted there, naming the operational home, creating no branch, staging nothing and keeping HEAD, while an ordinary project's writes work  (18 checks, 3131ms)
+PASS  rest-session-input-and-stop-refuse-a-host-shell-and-a-token-cannot-delete-one  POST /api/sessions/:id/input and /stop on a host shell's id answer 409 on the loopback surface and for a remote token and change nothing, a remote token's DELETE /api/terminals/:id is refused 403, and the loopback DELETE ends the shell  (16 checks, 4166ms)
+PASS  rest-profile-roles-workspace-auditor-and-auditor-are-not-mintable  a REST profile with role workspace-auditor or auditor is refused 400 while manager, worker, platform, setup and a null role are accepted, and the Setup Assistant's profile_create refuses workspace-auditor, auditor, platform and setup but allows manager and worker  (16 checks, 6465ms)
+PASS  rest-the-clone-guard-refuses-a-platform-or-auditor-rig-and-no-other-role  the Platform Lead's agent_clone refuses an agent whose rig has the platform role or the auditor role (the seeded Platform-audit rig) naming the role, and clones one whose rig has the workspace-auditor, setup, manager or worker role or none (the elevated-role rigs into the workspace home, where they may live), so the Workspace Auditor rig is not one of the elevated ones  (21 checks, 6859ms)
+PASS  rest-a-profile-spawn-never-confers-the-workspace-auditor-role  the seeded Workspace Auditor profile can be bound to an agent over REST, but the session a default spawn of that agent starts is a plain one: no role, none of the loom-user-audit surface, the same MCP mounts as an unprofiled agent, while a worker-role profile's session keeps its role  (12 checks, 2988ms)
+PASS  rest-the-seeded-profiles-gate-the-platform-auditor-on-dev-mode-only  without LOOM_DEV the profile list holds the Workspace Auditor and the Platform-lead rigs and not the Platform-audit one  (3 checks, 15ms)
+PASS  rest-the-seeded-profiles-include-the-platform-auditor-under-dev-mode  with LOOM_DEV=1 the profile list holds the Workspace Auditor, Platform-lead and Platform-audit rigs  (3 checks, 2018ms)
+PASS  rest-no-gate-by-design-is-human-only  noGateByDesign round-trips on project create, PATCH and setup project-init, a non-boolean PATCH is a 400 that changes nothing, an unrelated PATCH leaves it, and neither operator surface's project_create, project_init or project_update accepts it (nothing created or renamed) or lists it in its schema, nor does a profile  (28 checks, 11856ms)
+PASS  rest-merge-gate-interval-is-human-only-bounded-and-clears-a-gate-owed-on-a-cadence-change  mergeGateInterval accepts 1..1000 integers over the human PATCH and refuses 0, 1001, 1.5, a string and null without changing the stored value, neither operator surface may set it or clear it by unset, prefix or replace, the status reports the resulting cadence, and a human cadence change (but not a no-op or an interval edit while the gate is on) clears a gate-next owed  (45 checks, 11585ms)
+PASS  rest-sessionenv-claude-config-dir-and-dotted-keys-are-refused  a sessionEnv key named CLAUDE_CONFIG_DIR or containing a dot, or an own __proto__ key, fails the whole config PATCH with a 400 naming the key and the reason, and nothing of that write is stored  (18 checks, 1073ms)
+PASS  rest-sessionenv-masked-echo-write-is-refused-and-the-secret-survives  a masked sessionEnv value fed back as a write (merge or replace) is refused naming the key and the stored secret is unchanged, a different-length mask too, while a real rotation, a brand-new all-filler key and a value merely containing filler are accepted  (18 checks, 3339ms)
+PASS  rest-project-write-and-read-responses-mask-session-env  create, rename, config PATCH, archive, restore, the archived list and the setup project-init (vault and git) answer with sessionEnv values as same-length filler, never touch the stored value, add no sessionEnv to a bare project and prune an empty one  (39 checks, 4392ms)
+PASS  rest-sessionenv-is-masked-on-the-platform-and-setup-home-reads  the reserved homes' GET /api/platform/home and /api/setup/home mask a stored sessionEnv at the same length and keep the other config verbatim  (14 checks, 2292ms)
+PASS  rest-sessionenv-rotates-a-dotted-key-stored-before-the-guard-but-takes-no-new-one  a project that already stores a dotted sessionEnv key (planted as an older release could have stored it) can rotate that key's value over the config PATCH and the engine sees the new value, while a new dotted key, alone or beside the rotation, is still refused naming it and nothing of that write is stored; a project that already stores a CLAUDE_CONFIG_DIR key gets no such rotation: rewriting its value is refused and the stored value stays  (12 checks, 9836ms)
+PASS  rest-task-save-is-compare-and-swap-on-a-supplied-version-and-a-position-must-be-finite  a human title/body save holding a stale baseVersion is a 409 conflict carrying the current card and changing nothing, a current one, an omitted one and a field-only move with a bogus one are accepted, and a non-finite or non-numeric position is a 400 that writes nothing from the same patch  (51 checks, 5308ms)
+PASS  rest-task-delete-refuses-a-card-with-a-live-worker  DELETE /api/tasks/:id removes a card and is idempotent on an unknown id, refuses with 400 and removes nothing while a live worker is bound to the card, and deletes it once that worker has stopped  (7 checks, 6801ms)
+PASS  rest-kanban-layout-needs-one-landing-and-one-terminal-column-and-unique-keys  a config PATCH of kanbanColumns that is empty, repeats a key, lacks or doubles the default-landing or terminal role, is roleless, or repeats another role is a 400 that leaves the stored board alone, while a minimal two-column board and an omitted layout are accepted  (34 checks, 5264ms)
+PASS  rest-loopback-listener-refuses-cross-origin-and-rebound-requests  a present non-loopback or null Origin, a non-loopback Host and an absent-Origin Sec-Fetch-Site: cross-site /api request (any method, also through a percent-encoded path) are refused 403 before the handler runs, while loopback origins (also the dev proxy's), an absent Origin, other Sec-Fetch-Site values and a key-bearing client pass  (27 checks, 1709ms)
+PASS  ws-rejected-upgrades-answer-their-http-status-and-do-not-strand-the-daemon  a /ws/term upgrade without the loopback secret is refused 401 and a /ws/fleet upgrade with a cross-origin Origin 403, each with its JSON body, an authorised upgrade opens, and the daemon still shuts down cleanly afterwards  (7 checks, 1594ms)
+PASS  rest-internal-update-is-refused-through-the-trusted-proxy-listener  POST /internal/update reaching the daemon through the trusted-proxy listener, with a gateway token or with the loopback secret, is refused 403 and starts nothing, while the same POST from the loopback surface with the secret is still the from-source 409  (3 checks, 3073ms)
+PASS  ws-fleet-ignores-malformed-and-unknown-frames-and-keeps-serving  /ws/fleet greets with hello v1 and keeps the socket open and pushing after a bare null, number, string, array, an unknown type, and sub/unsub frames with wrong field types  (29 checks, 1688ms)
+PASS  ws-companion-survives-malformed-frames  a /ws/companion socket that sends a bare null, number, string or array keeps its socket, and the next chat frame is still recorded in the companion's log, as is a later one  (7 checks, 1813ms)
+PASS  ws-fleet-refuses-a-connection-past-the-cap  the 65th simultaneous /ws/fleet connection is closed 1013 with 'too many fleet connections' and never receives hello, existing sockets keep working, and a freed slot admits a new one  (6 checks, 5822ms)
+PASS  ws-frame-size-cap-closes-an-oversized-frame-with-1009  a /ws/fleet or /ws/term frame over 8 MiB is closed 1009 and its payload never acted on, a frame just under it is processed and the socket stays open, and the daemon serves a new socket afterwards  (9 checks, 7245ms)
+PASS  ws-term-survives-malformed-and-mistyped-frames  a /ws/term viewer that sends non-object JSON, stdin with a missing, null or non-string data field, or resize frames with bad dimensions keeps its socket and nothing malformed reaches the engine, while the next valid stdin frame does  (17 checks, 8343ms)
+PASS  ws-companion-in-app-chat  an authenticated in-app chat socket records a user message in the companion log, and an unauthenticated upgrade is refused  (3 checks, 524ms)
+PASS  rest-loopback-write-guard  writes need the loopback bearer secret; reads do not  (4 checks, 12ms)
+PASS  rest-task-crud  task create/get/move/validation/delete  (10 checks, 218ms)
+PASS  rest-task-relations  task parent/blockedBy relations are validated and reported  (3 checks, 233ms)
+PASS  ws-fleet-deltas  /ws/fleet says hello then pushes session upserts as sessions start  (3 checks, 614ms)
+
+30/30 scenarios green, 483 checks, 0 skipped

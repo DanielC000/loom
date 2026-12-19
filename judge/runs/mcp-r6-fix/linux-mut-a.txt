@@ -1,0 +1,5 @@
+OK   m2440-close-keeps-the-trust-window-warm-for-a-grant-write  exit=1  killed (rule-3 confirmed) by mcp-companion-grant-changes-bind-the-live-companion-and-a-downgrade-cools-its-trust-window: x (B) the next decision proposes again instead of resolving on the stale window -- expected "proposed" got "resolved"  108s
+OK   m2441-new-conversation-skips-the-trust-window-close-for-proposals  exit=1  killed (rule-3 confirmed) by mcp-companion-new-conversation-drops-every-outstanding-proposal: x (1) the stale board_create code is not honoured: it only proposes anew -- {"status":"created","task":{"id":"6448bd08-5406-43ab-b58d-bf9dbbbd6821","t  146s
+
+2/2 mutants killed (rule-3 confirmed) [2 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

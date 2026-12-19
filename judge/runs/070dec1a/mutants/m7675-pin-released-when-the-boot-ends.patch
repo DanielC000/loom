@@ -1,0 +1,12 @@
+diff --git a/crates/loom/src/boot.rs b/crates/loom/src/boot.rs
+index 546287366..ae99b73e1 100644
+--- a/crates/loom/src/boot.rs
++++ b/crates/loom/src/boot.rs
+@@ -443,7 +443,6 @@ async fn run(
+         Err(StoreError::Refused(refused)) => return Err(refused_error(refused)),
+         Err(error) => return Err(anyhow::Error::new(error).context("opening loom.db")),
+     };
+-    clearance.hand_over();
+     trace.push(Step::OpenStore);
+ 
+     // A host restored from a database backup boots without secret.key; raise the missing-key episode now, not at the first spawn. Best effort: never fails boot.

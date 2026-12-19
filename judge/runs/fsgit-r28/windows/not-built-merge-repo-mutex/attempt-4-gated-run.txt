@@ -1,0 +1,17 @@
+RAM-GATE FreePhysicalMemory=4518728KB min=2621440KB waited=0s at 2026-12-08T13:16:02.542Z
+(node:33304) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+judge: target=unset elements=2 daemon=C:\Program Files\nodejs\node.exe <home>\.loom-worktrees\c36e8691-44d8-44ae-91ed-1bae3c632b33\rust-port\79193176150c\packages\daemon\dist\index.js
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+first {"merged":false,"reason":"squash commit failed: git commit (canonical, squash-merge) exceeded 15000ms (git child killed): Abort signal received","detailText":"squash commit failed: git commit (canonical, squash-merge) exceeded 15000ms (git child killed): Abort signal received; squash was attempted but never committed — canonical repo untouched, worktree retained. Re-task a rebase.","notified":true,"opId":"4d765e7d-dd8a-444a-93d9-999a57890a5d","gateExtended":false,"gateProximity":{"nearBudget":false,"step":"node \"<home>/AppData/Local/Temp/ljl-wQfv3a/gate.cjs\" \"<home>/AppData/Local/Temp/ljl-wQfv3a\" \"<home>/AppData/Local/Temp/ljr-kWcjep/.git/hang-fired\"","fraction":0},"squashRefused":true}
+second {"merged":true,"opId":"b38ff3f3-cc94-40aa-b2b5-31d395114b4e","commitSubject":"feat(judge): worker b","gateRan":true,"gateSteps":[{"step":"node \"<home>/AppData/Local/Temp/ljl-wQfv3a/gate.cjs\" \"<home>/AppData/Local/Temp/ljl-wQfv3a\" \"<home>/AppData/Local/Temp/ljr-kWcjep/.git/hang-fired\"","durationMs":55.56779999999708,"status":0}],"gateExtended":false,"gateProximity":{"nearBudget":false,"step":"node \"<home>/AppData/Local/Temp/ljl-wQfv3a/gate.cjs\" \"<home>/AppData/Local/Temp/ljl-wQfv3a\" \"<home>/AppData/Local/Temp/ljr-kWcjep/.git/hang-fired\"","fraction":0},"gateCap":2,"concurrentGates":1,"concurrentGatesMax":1,"emitCompareNotApplicableKind":"repo-out-of-domain"}
+[diag] two-solo-merges-into-one-repository-each-land-their-own-commit-with-their-own-content: kept <home>\AppData\Local\Temp\judge-failures\two-solo-merges-into-one-repository-each-land-their-own-commit-with-their-own-co-1796735831126.log
+FAIL  two-solo-merges-into-one-repository-each-land-their-own-commit-with-their-own-content  two confirms of two workers of one repository, the first held in its commit hook, each land a commit that carries its own trailer and only its own file  (4 checks, 68355ms)
+        x the second merge did not answer while the first one's commit was held -- expected false got true
+        x both merges report merged -- expected [true,true] got [false,true]
+        x each branch has one trailer commit and it carries only that branch's own file -- expected [1,1,["a.txt"],["b.txt"]] got [0,1,null,["b.txt"]]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green, 4 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+EXIT=1

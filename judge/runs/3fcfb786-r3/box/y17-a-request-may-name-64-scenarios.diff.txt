@@ -1,0 +1,11 @@
+--- a/judge/ci/request.mjs
++++ b/judge/ci/request.mjs
+@@ -17,7 +17,7 @@
+ const MODES = Object.keys(MODE_KEYS);
+ const CARGO_TIMEOUT_MINUTES = 120;
+ const SCENARIOS_TIMEOUT_MINUTES = 180;
+-const MAX_SCENARIOS = 48;
++const MAX_SCENARIOS = 64;
+ const CRATE = /^[a-z][a-z0-9_-]{0,40}$/;
+ const TEST_NAME = /^[\w:]{1,200}$/;
+ const SCENARIO_ID = /^\w[\w.-]{0,119}$/;

@@ -1,0 +1,178 @@
+[
+ {
+  "id": "m2335-answer-note-names-cards-bound-to-any-request",
+  "firstPass": "killed",
+  "scenario": "pty-answering-a-request-tells-the-manager-which-deferred-cards-wait-on-exactly-that-request",
+  "check": "the answer note carries one trigger line for each of the two cards bound to that request, each naming the request and its card -- expected [2,true,true] got [3,true,true]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the answer note carries one trigger line for each of the two cards bound to that request, each naming the request and its card -- expected [2,true,true] got [3,true,true]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the answer note carries one trigger line for each of the two cards bound to that request, each naming the request and its card -- expected [2,true,true] got [3,true,true]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "8be200d0e6408e755f98eaae17c5324e9d019d5b",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T05:38:22.095Z"
+ },
+ {
+  "id": "m2336-answer-note-names-cards-bound-under-another-event-kind",
+  "firstPass": "killed",
+  "scenario": "pty-answering-a-request-tells-the-manager-which-deferred-cards-wait-on-exactly-that-request",
+  "check": "the answer note carries one trigger line for each of the two cards bound to that request, each naming the request and its card -- expected [2,true,true] got [3,true,true]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the answer note carries one trigger line for each of the two cards bound to that request, each naming the request and its card -- expected [2,true,true] got [3,true,true]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the answer note carries one trigger line for each of the two cards bound to that request, each naming the request and its card -- expected [2,true,true] got [3,true,true]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "8be200d0e6408e755f98eaae17c5324e9d019d5b",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T05:38:22.095Z"
+ },
+ {
+  "id": "m2337-answer-note-names-only-the-first-bound-card",
+  "firstPass": "killed",
+  "scenario": "pty-answering-a-request-tells-the-manager-which-deferred-cards-wait-on-exactly-that-request",
+  "check": "the answer note carries one trigger line for each of the two cards bound to that request, each naming the request and its card -- expected [2,true,true] got [1,true,false]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the answer note carries one trigger line for each of the two cards bound to that request, each naming the request and its card -- expected [2,true,true] got [1,true,false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the answer note carries one trigger line for each of the two cards bound to that request, each naming the request and its card -- expected [2,true,true] got [1,true,false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "8be200d0e6408e755f98eaae17c5324e9d019d5b",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T05:38:22.095Z"
+ },
+ {
+  "id": "m2338-answer-note-always-carries-a-trigger-line",
+  "firstPass": "killed",
+  "scenario": "pty-answering-a-request-tells-the-manager-which-deferred-cards-wait-on-exactly-that-request",
+  "check": "the note for a request no card is bound to is delivered with no trigger line at all -- expected [true,0] got [true,1]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the note for a request no card is bound to is delivered with no trigger line at all -- expected [true,0] got [true,1]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the note for a request no card is bound to is delivered with no trigger line at all -- expected [true,0] got [true,1]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "8be200d0e6408e755f98eaae17c5324e9d019d5b",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T05:38:22.095Z"
+ }
+]

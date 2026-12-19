@@ -1,0 +1,222 @@
+[
+ {
+  "id": "m4152-a-no-options-diffbranch-leaves-out-the-patch",
+  "firstPass": "killed",
+  "scenario": "mcp-worker-merge-with-fulldiff-inlines-the-patch-of-a-small-branch",
+  "check": "(4) PLANTED state: the diff route of a worker with no worktree answers the branch diff: totals, stat rows, the whole patch, no uncommitted flag -- expected [200,1,2,0,[[\"small.txt\",2,0]],\"diff --git a/small.txt b/small.txt\\nnew file mode 100644\\nindex 0000000..814f4a4\\n--- /dev/null\\n+++ b/small.txt\\n@@ -0,0 +1,2 @@\\n+one\\n+two\\n\",null] got [200",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(4) PLANTED state: the diff route of a worker with no worktree answers the branch diff: totals, stat rows, the whole patch, no uncommitted flag -- expected [200,1,2,0,[[\"small.txt\",2,0]],\"diff --git a/small.txt b/small.txt\\nnew file mode 100644\\nindex 0000000..814f4a4\\n--- /dev/null\\n+++ b/small.txt\\n@@ -0,0 +1,2 @@\\n+one\\n+two\\n\",null] got [200",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(4) PLANTED state: the diff route of a worker with no worktree answers the branch diff: totals, stat rows, the whole patch, no uncommitted flag -- expected [200,1,2,0,[[\"small.txt\",2,0]],\"diff --git a/small.txt b/small.txt\\nnew file mode 100644\\nindex 0000000..814f4a4\\n--- /dev/null\\n+++ b/small.txt\\n@@ -0,0 +1,2 @@\\n+one\\n+two\\n\",null] got [200",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-02T20:11:06.322Z"
+ },
+ {
+  "id": "m4155-a-hung-numstat-call-degrades-to-an-empty-stat",
+  "firstPass": "killed",
+  "scenario": "mcp-worker-merge-review-is-bounded-when-a-git-call-it-makes-hangs",
+  "check": "(e) a hung numstat call is intercepted exactly once and the review answers the numstat bound error whole, not a stat -- expected [1,\"git diff --numstat -z (diffBranch summary) exceeded 15000ms (hung git child?)\",null] got [1,null,[]]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(e) a hung numstat call is intercepted exactly once and the review answers the numstat bound error whole, not a stat -- expected [1,\"git diff --numstat -z (diffBranch summary) exceeded 15000ms (hung git child?)\",null] got [1,null,[]]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(e) a hung numstat call is intercepted exactly once and the review answers the numstat bound error whole, not a stat -- expected [1,\"git diff --numstat -z (diffBranch summary) exceeded 15000ms (hung git child?)\",null] got [1,null,[]]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-02T20:11:06.322Z"
+ },
+ {
+  "id": "m4161-a-hung-name-status-call-fails-the-review",
+  "firstPass": "killed",
+  "scenario": "mcp-worker-merge-review-is-bounded-when-a-git-call-it-makes-hangs",
+  "check": "(d) one name-status call hangs (the second one runs unhindered) and the review stays whole: the stat row with its counts, no file status -- expected [1,null,1,[[\"one.txt\",1,0,null]]] got [1,\"git diff --name-status -z (diffBranch) exceeded 15000ms (hung git child?)\",null,null]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(d) one name-status call hangs (the second one runs unhindered) and the review stays whole: the stat row with its counts, no file status -- expected [1,null,1,[[\"one.txt\",1,0,null]]] got [1,\"git diff --name-status -z (diffBranch) exceeded 15000ms (hung git child?)\",null,null]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(d) one name-status call hangs (the second one runs unhindered) and the review stays whole: the stat row with its counts, no file status -- expected [1,null,1,[[\"one.txt\",1,0,null]]] got [1,\"git diff --name-status -z (diffBranch) exceeded 15000ms (hung git child?)\",null,null]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-02T20:11:06.322Z"
+ },
+ {
+  "id": "m4162-a-hung-patch-call-degrades-to-an-empty-patch",
+  "firstPass": "killed",
+  "scenario": "mcp-worker-merge-review-is-bounded-when-a-git-call-it-makes-hangs",
+  "check": "(c) a hung patch call is intercepted once and the fullDiff review answers the patch bound error whole, with no stat -- expected [1,\"git diff (diffBranch patch) exceeded 15000ms (hung git child?)\",null,null] got [1,null,[{\"file\":\"one.txt\",\"insertions\":1,\"deletions\":0,\"binary\":false,\"status\":\"A\"}],\"\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(c) a hung patch call is intercepted once and the fullDiff review answers the patch bound error whole, with no stat -- expected [1,\"git diff (diffBranch patch) exceeded 15000ms (hung git child?)\",null,null] got [1,null,[{\"file\":\"one.txt\",\"insertions\":1,\"deletions\":0,\"binary\":false,\"status\":\"A\"}],\"\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(c) a hung patch call is intercepted once and the fullDiff review answers the patch bound error whole, with no stat -- expected [1,\"git diff (diffBranch patch) exceeded 15000ms (hung git child?)\",null,null] got [1,null,[{\"file\":\"one.txt\",\"insertions\":1,\"deletions\":0,\"binary\":false,\"status\":\"A\"}],\"\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-02T20:11:06.322Z"
+ },
+ {
+  "id": "m4164-the-git-bound-floor-is-forty-seconds",
+  "firstPass": "killed",
+  "scenario": "mcp-worker-merge-review-is-bounded-when-a-git-call-it-makes-hangs",
+  "check": "(e) a hung numstat call is intercepted exactly once and the review answers the numstat bound error whole, not a stat -- expected [1,\"git diff --numstat -z (diffBranch summary) exceeded 15000ms (hung git child?)\",null] got [1,\"git diff --numstat -z (diffBranch summary) exceeded 40000ms (hung git child?)\",null]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(e) a hung numstat call is intercepted exactly once and the review answers the numstat bound error whole, not a stat -- expected [1,\"git diff --numstat -z (diffBranch summary) exceeded 15000ms (hung git child?)\",null] got [1,\"git diff --numstat -z (diffBranch summary) exceeded 40000ms (hung git child?)\",null]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(e) a hung numstat call is intercepted exactly once and the review answers the numstat bound error whole, not a stat -- expected [1,\"git diff --numstat -z (diffBranch summary) exceeded 15000ms (hung git child?)\",null] got [1,\"git diff --numstat -z (diffBranch summary) exceeded 40000ms (hung git child?)\",null]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-02T20:11:06.322Z"
+ }
+]

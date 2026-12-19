@@ -1,0 +1,17 @@
+judge: target=unset elements=2 daemon=C:\hostedtoolcache\windows\node\22.23.5\x64\node.exe D:\a\loom\loom\packages\daemon\.judge-mutant-m8213-terminal-stop-runs-after-the-codex-dispatch\index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+FAIL  rest-a-terminal-stop-on-a-codex-agent-session-is-refused-and-a-real-shell-still-stops  DELETE /api/terminals/<id> on a live codex-harness agent session answers ok but leaves the session and its engine alive, while the same route stops a real host shell and the ordinary session stop still stops the codex session  (14 checks, 3127ms)
+        x (1) the codex session never reads exited in the 4 s after the refused stop (a fixed window: a stop that must not happen has no event to wait for)
+        x (1) the codex session is still a live row whose process state is not exited -- {}
+        x (1) its engine process is alive after the refused stop -- 9260
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 14 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:7660) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] rest-a-terminal-stop-on-a-codex-agent-session-is-refused-and-a-real-shell-still-stops: kept D:\a\loom\loom\out-kept-failures-windows-m8213-terminal-stop-runs-after-the-codex-dispatch\rest-a-terminal-stop-on-a-codex-agent-session-is-refused-and-a-real-shell-still--1797517213908.log
+
+EXIT=1

@@ -1,0 +1,26 @@
+RAM-GATE FreePhysicalMemory=3050992KB min=524288KB waited=0s at 2026-12-07T06:38:03.198Z
+judgebox run, commit 79c2a22388f9cd2464335ff97623028fd73f3ba6 tree fa82d3c38ed9ba6da445135b125c3b81e9a362a4 (card b43be087, leg red, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/b43be087/red-proofs.json r10 r14
+MEM MemAvailable: 11401264 kB
+== control (unmutated): loom-engine lib claude_config::tests  ran=28 failed=0
+== r10 a-non-utf8-working-directory-gets-an-empty-key  file=crates/loom-engine/src/fspath.rs  filter=claude_config::tests
+-  path.to_str().map(|text| text.replace('\\', "/"))
++  Some(path.to_string_lossy().replace('\\', "/"))
+r10 KILLED ran=28 failed=1
+test claude_config::tests::a_path_that_is_not_utf8_is_refused_with_nothing_written_never_keyed_lossily ... FAILED
+test result: FAILED. 27 passed; 1 failed; 0 ignored; 0 measured; 196 filtered out; finished in 2.47s
+thread 'claude_config::tests::a_path_that_is_not_utf8_is_refused_with_nothing_written_never_keyed_lossily' (640378) panicked at crates/loom-engine/src/claude_config/tests.rs:99:5:
+  left: Some("/w/caf�")
+ right: None
+== control (unmutated): loom-engine lib iso_date::tests  ran=4 failed=0
+== r14 the-day-carry-is-computed-from-the-wrong-month  file=crates/loom-engine/src/iso_date.rs  filter=iso_date::tests
+-  if month <= 2 { year - 1 } else { year };
++  if month <= 3 { year - 1 } else { year };
+r14 KILLED ran=4 failed=1
+test iso_date::tests::known_instants_parse_to_their_epoch_milliseconds ... FAILED
+test result: FAILED. 3 passed; 1 failed; 0 ignored; 0 measured; 220 filtered out; finished in 0.00s
+thread 'iso_date::tests::known_instants_parse_to_their_epoch_milliseconds' (641020) panicked at crates/loom-engine/src/iso_date.rs:160:13:
+  left: Some(920246400000.0)
+ right: Some(951868800000.0)
+EXIT-red=0
+EXIT=0

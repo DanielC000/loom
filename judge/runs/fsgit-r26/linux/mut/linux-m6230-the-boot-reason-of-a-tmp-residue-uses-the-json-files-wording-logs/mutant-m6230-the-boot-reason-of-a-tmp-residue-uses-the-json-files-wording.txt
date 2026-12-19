@@ -1,0 +1,15 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-0eaf7973226fa578a7311f52358d15c2ec274fb5-73fe8f2d-lane2/packages/daemon/.judge-mutant-m6230-the-boot-reason-of-a-tmp-residue-uses-the-json-files-wording/index.js
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+FAIL  merge-quarantine-boot-reasons-of-two-missing-folders-sharing-json-and-tmp-latch-files-each-carry-their-own-files-wording  at the boot each of two missing folders sharing a torn json file and a torn tmp residue is listed once per file, and the two reasons are the wording of the json file and the wording of the tmp residue, the same for both folders  (2 checks, 3071ms)
+        x (boot) each folder is listed with the wording of the json file and the wording of the residue, each naming its own file -- expected [["boot found a CORRUPT/unparsable quarantine latch (7e4afabf032e83cce531bfda.json) matching this repo's hash, while <home>/loom-judge/r-0eaf7973226fa578a7311f52358d15c2ec274fb5-73fe8f2d/t/ljr-gamj3W/a did not currently resolve — fail-closed rather than risk discarding a real quarantine, but n got [["boot found a CORRUPT/unparsable quarantine latch (7e4afabf032e83cce531bfda.json) matching this repo's hash, while <home>/loom-judge/r-0eaf7973226fa578a7311f52358d15c2ec274fb5-73fe8f2d/t/ljr-gamj3W/a did not currently resolve — fail-closed rather than risk discarding a real quarantine, but n
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 2 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:1935439) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] merge-quarantine-boot-reasons-of-two-missing-folders-sharing-json-and-tmp-latch-files-each-carry-their-own-files-wording: kept <home>/loom-judge/r-0eaf7973226fa578a7311f52358d15c2ec274fb5-73fe8f2d/t/judge-failures/merge-quarantine-boot-reasons-of-two-missing-folders-sharing-json-and-tmp-latch--1796701923813.log
+
+EXIT=1

@@ -1,0 +1,22 @@
+judge: target=unset elements=2 daemon=C:\Program Files\nodejs\node.exe <home>\.loom-worktrees\c36e8691-44d8-44ae-91ed-1bae3c632b33\rust-port\79193176150c\packages\daemon\.judge-mutant-m6517-the-batch-lands-branches-in-the-order-they-were-given\index.js
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+        > callSettled b1-fsgit-r29-batch-assembly.mjs:81<-runner.mjs:280 merge_batch: answered 9003ms
+FAIL  merge-batch-lands-each-branchs-own-commits-contiguously-in-order-of-the-earliest-author-date  three branches handed to merge_batch latest first land in order of each branch's earliest author date, a two-commit branch's commits stay together, and only its last commit carries its branch trailer  (4 checks, 76116ms)
+        x main gained the four commits in author-date order, the two-commit branch's together -- expected ["sortB","sortA-1","sortA-2","sortC"] got ["sortC","sortA-1","sortA-2","sortB"]
+        x each landed commit carries a branch trailer only on that branch's last commit -- expected [[true,false,false],[false,false,false],[false,true,false],[false,false,true]] got [[false,false,true],[false,false,false],[false,true,false],[true,false,false]]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 4 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:7284) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+warning: in the working copy of 'sort-c.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'sort-a1.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'sort-a1.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'sort-a2.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'sort-b.txt', LF will be replaced by CRLF the next time Git touches it
+[diag] merge-batch-lands-each-branchs-own-commits-contiguously-in-order-of-the-earliest-author-date: kept <home>\AppData\Local\Temp\judge-failures\merge-batch-lands-each-branchs-own-commits-contiguously-in-order-of-the-earliest-1796750950266.log
+
+EXIT=1

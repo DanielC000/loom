@@ -1,0 +1,16 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-61415c5539c635a672c006c21008f0259f7a6963-43e0b0d1/packages/daemon/.judge-mutant-m8010-unknown-slash-word-is-swallowed-r25/index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+FAIL  db-companion-lang-and-voice-commands-write-the-per-route-preference-row-keep-each-others-field-and-answer-a-usage-line-when-malformed  the owner's /lang and /voice in the in-app chat answer an acknowledgement and write one preference row that the read route lists, a later command keeps the other field, a malformed command answers its usage line and writes nothing, and an unknown /word is still sent to the companion as a turn  (10 checks, 36148ms)
+        x (4) an unknown /word is not answered as a command (TS L144 and L145) -- expected ["🪪 Channel: in-app\nChat: beae8224-c622-4a72-aa00-c64820e65695"] got ["ignored","🪪 Channel: in-app\nChat: beae8224-c622-4a72-aa00-c64820e65695"]
+        ! Error: timed out waiting for the unknown command recorded as an owner line |     at waitFor (file://<home>/loom-judge/r-61415c5539c635a672c006c21008f0259f7a6963-43e0b0d1/judge/lib/client.mjs:32:9) |     at async Object.run (file://<home>/loom-judge/r-61415c5539c635a672c006c21008f0259f7a6963-43e0b0d1/judge/scenarios/b1-db-r25-companion-voice.mjs:64:23) |     at async runPasses (file://<home>/loom-judge/r-61415c5539c635a672c006c21008f0259f7a6963-43e0b0d1/judge/lib/runner.mjs:292:9)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 10 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:599783) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] db-companion-lang-and-voice-commands-write-the-per-route-preference-row-keep-each-others-field-and-answer-a-usage-line-when-malformed: kept <home>/loom-judge/r-61415c5539c635a672c006c21008f0259f7a6963-43e0b0d1/out-kept-failures-linux-m8010-unknown-slash-word-is-swallowed-r25/db-companion-lang-and-voice-commands-write-the-per-route-preference-row-keep-eac-1797500522931.log
+
+EXIT=1

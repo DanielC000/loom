@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=13627860KB min=2621440KB waited=3s at 2026-12-13T12:53:07.994Z
+OK   m7295-batch-advance-ignores-a-concurrent-writer-during-the-resolver-r39  exit=1  killed (rule-3 confirmed) by merge-batch-keeps-a-concurrent-watermark-when-its-first-sight-resolver-read-is-held-and-the-human-reset-lands-on-another-branch: x the watermark is exactly the concurrent winner's, not the batch's own {branch, tip} -- expected {"branch":"winner","sha":"b22b366081461ed61522768a95  350s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

@@ -1,0 +1,12 @@
+diff --git a/crates/loom-gateway/src/secret.rs b/crates/loom-gateway/src/secret.rs
+index 3dc8ba962..6cb68daf9 100644
+--- a/crates/loom-gateway/src/secret.rs
++++ b/crates/loom-gateway/src/secret.rs
+@@ -172,7 +172,6 @@ fn create_temp(next_temp: &mut dyn FnMut() -> PathBuf) -> io::Result<(fs::File,
+         let temp = next_temp();
+         match new_options().open(&temp) {
+             Ok(file) => return Ok((file, temp)),
+-            Err(e) if e.kind() == io::ErrorKind::AlreadyExists => taken = e,
+             Err(e) => return Err(e),
+         }
+     }

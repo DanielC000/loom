@@ -1,0 +1,3 @@
+final-fmt, final-clippy, final-test and final-xtask: commit 068e802043706b64cbc30d0db209b82e957e9a63.
+scen-rust-tip, scen-rust-parent, scen-mount-tip, scen-mount-parent: the scenario legs ran at 6bd114ea2 (parent 62de69799); no non-test source differs between it and the tip above except crates/loom-store/src/lineage/tests.rs.
+mutants-1: commit of the mutant spec; the three mutated files are identical to the tip's.

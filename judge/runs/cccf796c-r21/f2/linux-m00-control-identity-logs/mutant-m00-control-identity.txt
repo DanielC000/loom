@@ -1,0 +1,14 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-c9bcac4be27f98211827ea76466e840becdfe107-b05dddf6/packages/daemon/.judge-mutant-m00-control-identity/index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+PASS  db-context-emergency-interrupt-fires-once-per-manager-while-it-is-measured-in-every-new-turn-over-the-floor  a manager measured mid-turn over its emergency floor is interrupted once, and a new turn measured again over the floor (with the routine nudge off) draws no second interrupt, the later tick being proven by a witness manager's nudge  (9 checks, 61222ms)
+PASS  db-context-watcher-nudge-state-persists-across-a-restart-paces-the-renudge-by-the-cadence-and-escalates-once-at-the-cap  a manager over the context ratio is nudged once and its state is stored, a restart keeps it and draws no early nudge, a nudge older than the cadence is repeated, a manager at the unanswered cap is escalated once instead of nudged, the project's own cadence and cap apply, and an escalated manager stays silent  (36 checks, 77073ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+2/2 scenarios green, 45 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:3005591) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=0

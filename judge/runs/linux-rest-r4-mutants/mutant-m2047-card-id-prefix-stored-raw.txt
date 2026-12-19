@@ -1,0 +1,14 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  rest-card-policy-config-write-resolves-card-ids-and-refuses-unknown-ones  a policy config write stores a card id prefix as the card's full id, refuses an id that matches no card on the project, collapses repeats, leaves a write that does not touch the list alone, keeps a deleted card's exact stored id but refuses a new unknown one, and a project create refuses a card id  (16 checks, 2513ms)
+        x (R1) an unambiguous prefix is accepted and STORED as the card's full id -- expected [200,["07b2f372-8088-441e-aec9-3041c08e7d6f"]] got [200,["07b2f372-8"]]
+        x (R5) full ids pass and two entries naming one card collapse to one -- expected [200,["07b2f372-8088-441e-aec9-3041c08e7d6f","a46f3102-9993-400f-8a8c-c63e4038db41"]] got [200,["07b2f372-8088-441e-aec9-3041c08e7d6f","07b2f372-8","a46f3102-9993-400f-8a8c-c63e4038db41"]]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 16 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+
+--- stderr ---
+(node:9665) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

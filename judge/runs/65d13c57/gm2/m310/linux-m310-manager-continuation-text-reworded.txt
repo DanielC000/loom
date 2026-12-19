@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=15095880KB min=2621440KB waited=0s at 2026-12-19T04:10:29.915Z
+OK   m310-manager-continuation-text-reworded  exit=1  killed (rule-3 confirmed) by contract-manager-continuation-text: x golden continuation -- contract-manager-continuation-text.continuation.txt  129s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

@@ -1,0 +1,7 @@
+--- a/crates/loom/src/start.rs
++++ b/crates/loom/src/start.rs
+@@ -227,3 +227,3 @@
+                 }
+-                if seeded_hold {
++                if false && seeded_hold {
+                     self.lift_cleared_hold(&handle, &session_id).await;

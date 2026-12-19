@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=10835856KB min=2621440KB waited=0s at 2026-12-17T09:40:32.954Z
+OK   m8005-voice-write-drops-the-stored-language-r25  exit=1  killed (rule-3 confirmed) by db-companion-lang-and-voice-commands-write-the-per-route-preference-row-keep-each-others-field-and-answer-a-usage-line-when-malformed: x (2) /voice on keeps the language the earlier /lang wrote, a partial write (TS L115 and L260) -- expected [{"channel":"in-app","chatId":"d1ef4281-47f  31s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

@@ -1,0 +1,14 @@
+RAM-GATE FreePhysicalMemory=3051260KB min=524288KB waited=0s at 2026-12-11T06:04:27.033Z
+judgebox run, commit 332a96380d12d746e9f73c8cb75573c2b78783e0 tree 0629cc345912b08c8f19a3f2483f237096473c13 (card 3666fd82, leg features, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: nice -n 10 sh judge/runs/3666fd82/features.sh
+MEM MemAvailable: 11411868 kB
+positive control: loom's own direct dependencies on loom-pty / loom-session: 1 / 1
+positive control: loom-pty edges in loom's graph: 1
+positive control: loom-session edges in loom's graph: 1
+positive control: loom-engine edges in loom's graph: 1
+test-support lines in loom's normal and build graph: 0
+dev-edge view (the fake is a dev feature of loom): 2 lines
+negative control: test-support lines with the feature seeded into the normal dependency: 1
+FEATURES-LEG-GREEN
+EXIT-features=0
+EXIT=0

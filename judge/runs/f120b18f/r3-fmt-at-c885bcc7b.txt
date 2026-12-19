@@ -1,0 +1,17 @@
+RAM-GATE FreePhysicalMemory=3109624KB min=524288KB waited=1s at 2026-12-16T13:07:33.184Z
+judgebox run, commit c885bcc7b05cf9987253bdd9ab110a4006f3260e tree ffb1fbe42984e38b2f38ba928230b0df9ec4754a (card f120b18f, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 11172232 kB
+Diff in <home>/loom-judge/f120b18f-fmt-834/crates/loom-gateway/src/archive_routes/tests.rs:266:
+     assert!(!exists(&root, "proj ", "s1"), "parity with Node: a project id ending in a space is found by neither");
+     assert!(std::fs::read_dir(root.join("proj ")).is_err(), "premise: read_dir looks up `<dir>\\*`, so a trailing space is not stripped");
+     assert!(ids(&root, "proj ").is_empty(), "parity with Node: a project id ending in a space lists nothing in either");
+-    assert!(confined_path(&root, "proj ", "s1").is_none(), "consistent refusal: the file path has the space as an intermediate segment, which std opens in neither");
++    assert!(
++        confined_path(&root, "proj ", "s1").is_none(),
++        "consistent refusal: the file path has the space as an intermediate segment, which std opens in neither"
++    );
+ }
+ 
+ #[cfg(unix)]
+EXIT-fmt=1
+EXIT=1

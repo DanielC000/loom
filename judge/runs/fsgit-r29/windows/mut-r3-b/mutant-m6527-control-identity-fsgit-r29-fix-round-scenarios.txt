@@ -1,0 +1,14 @@
+judge: target=unset elements=2 daemon=C:\Program Files\nodejs\node.exe <home>\.loom-worktrees\c36e8691-44d8-44ae-91ed-1bae3c632b33\rust-port\79193176150c\packages\daemon\.judge-mutant-m6527-control-identity-fsgit-r29-fix-round-scenarios\index.js
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+PASS  boot-sweep-finalizes-a-worker-landed-on-the-mainline-branch-and-keeps-one-landed-only-on-the-branch-the-checkout-was-diverted-to  after a restart, a worker whose trailer commit is on the mainline branch is finalized, while one whose trailer commit is only on a stray branch the canonical checkout sits on keeps its worktree and card and has no merge done event  (5 checks, 78077ms)
+PASS  respawn-onto-a-branch-with-unmerged-work-keeps-it-when-a-tag-named-like-the-branch-points-at-main  a worker respawned on a card whose branch holds an unmerged commit keeps that commit and its file in the reused worktree even though a tag named like the branch points at the repository's tip  (4 checks, 10802ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+2/2 scenarios green, 9 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:21188) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=0

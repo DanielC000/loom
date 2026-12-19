@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7296-boot-first-sight-ignores-a-rebind-during-the-resolver-r39",
+  "firstPass": "killed",
+  "scenario": "boot-first-sight-stores-nothing-when-the-repopath-is-rebound-during-its-held-resolver-read",
+  "check": "no watermark under the primary key (it names the other repo now), no mainline event, and no defer streak (a read cut off by the bound writes one) -- expected [null,[],null] got [{\"branch\":\"master\",\"sha\":\"60f8d46aefe024a7345c61c3b46b462239a8a35b\"},[],null]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "no watermark under the primary key (it names the other repo now), no mainline event, and no defer streak (a read cut off by the bound writes one) -- expected [null,[],null] got [{\"branch\":\"master\",\"sha\":\"7d0ff35d64cf67162f78f089f7451f791d3c494e\"},[],null]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "no watermark under the primary key (it names the other repo now), no mainline event, and no defer streak (a read cut off by the bound writes one) -- expected [null,[],null] got [{\"branch\":\"master\",\"sha\":\"a1036f58aa49a11ad6a5022b79deba929bdfd041\"},[],null]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "70a3f6f62bb0134789a81917fa488d928d116445",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-13T11:02:05.169Z"
+ }
+]

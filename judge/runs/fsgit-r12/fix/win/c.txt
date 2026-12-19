@@ -1,0 +1,7 @@
+RAM-GATE FreePhysicalMemory=3024484KB min=2621440KB waited=0s at 2026-12-02T09:21:09.172Z
+OK   m4060-a-resumed-session-s-own-output-is-not-logged  exit=1  killed (rule-3 confirmed) by session-log-is-appended-across-a-resume-with-a-reopen-line-naming-fresh-spawn-or-resume: x (resume) the resumed engine's marker line is in the log after the reopen line -- text after the reopen line "\n--- session log reopened 2026-12-02T0  111s
+OK   m4063-the-session-log-keeps-only-the-first-pty-chunk-after-a-resume  exit=1  killed (rule-3 confirmed) by session-log-is-appended-across-a-resume-with-a-reopen-line-naming-fresh-spawn-or-resume: x (resume) the resumed engine's marker line is in the log after the reopen line -- text after the reopen line "\n--- session log reopened 2026-12-02T0  85s
+OK   m4071-control-identity-fsgit-r12-scenarios  exit=0  (control: must be green)  121s
+
+2/2 mutants killed (rule-3 confirmed) [2 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control green; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

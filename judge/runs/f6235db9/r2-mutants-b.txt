@@ -1,0 +1,68 @@
+RAM-GATE FreePhysicalMemory=5556840KB min=524288KB waited=0s at 2026-12-08T06:20:38.105Z
+judgebox run, commit 6ad5a48954fde8a53fe4ef26268b7cbfc4a11ac6 tree a7b36cc457e8e6c8206987396f96c45ae2442491 (card f6235db9, leg mutants2, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/f6235db9/mutants-r2.json m6319 m6320 m6321 m6322 m6323 m6324
+MEM MemAvailable: 9904176 kB
+== control (unmutated): loom-session lib tests  ran=162 failed=0
+== m6319 the-panic-path-does-not-wait-for-the-actors-own-exit-write  file=crates/loom-session/src/registry.rs  filter=tests
+-              actors_write.wait().await;
++              drop(actors_write);
+m6319 KILLED ran=162 failed=1
+test tests_exit_write::a_panic_after_the_actors_exit_write_started_holds_the_id_until_that_write_has_ended ... FAILED
+test result: FAILED. 161 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+thread 'tests_exit_write::a_panic_after_the_actors_exit_write_started_holds_the_id_until_that_write_has_ended' (2276330) panicked at crates/loom-session/src/actor.rs:239:9:
+thread 'tests_exit_write::a_panic_after_the_actors_exit_write_started_holds_the_id_until_that_write_has_ended' (2276330) panicked at crates/loom-session/src/tests_exit_write.rs:253:5:
+== control (unmutated): loom-session start_with _  ran=13 failed=0
+== m6320 an-abandoned-successful-start-is-dropped-on-the-async-thread  file=crates/loom-session/src/registry.rs  filter=_
+-  runtime.spawn_blocking(move || drop(value));
++  let _ = &runtime;
+                drop(value);
+m6320 KILLED ran=13 failed=1
+test an_abandoned_successful_start_releases_its_child_on_a_blocking_thread ... FAILED
+test result: FAILED. 12 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+thread 'an_abandoned_successful_start_releases_its_child_on_a_blocking_thread' (2277165) panicked at crates/loom-session/tests/start_with.rs:509:5:
+  left: Some(ThreadId(12))
+ right: Some(ThreadId(12))
+== m6321 the-recorder-is-called-outside-the-write-task  file=crates/loom-session/src/api.rs  filter=tests
+-          let write = tokio::spawn(async move {
++          let _early = recorder.record_exit(&id, record);
+        let write = tokio::spawn(async move {
+m6321 KILLED ran=162 failed=17
+test tests::a_panic_in_one_actor_ends_that_session_and_nothing_else ... FAILED
+test tests::a_panicked_session_settles_its_exit_after_its_row_in_both_outcomes ... FAILED
+test tests::a_panicked_session_is_dead_and_gone_before_its_tree_kill_finishes ... FAILED
+thread 'tests::a_panic_in_one_actor_ends_that_session_and_nothing_else' (2277669) panicked at crates/loom-session/src/tests.rs:198:5:
+  left: [("doomed", ExitRecord { reason: ActorPanicked, code: None }), ("doomed", ExitRecord { reason: ActorPanicked, code: None })]
+ right: [("doomed", ExitRecord { reason: ActorPanicked, code: None })]
+thread 'tests::a_panicked_session_settles_its_exit_after_its_row_in_both_outcomes' (2277673) panicked at crates/loom-session/src/tests.rs:65:10:
+== m6322 the-join-error-text-carries-detail  file=crates/loom-session/src/registry.rs  filter=_
+-  #[error("the spawn task failed")]
++  #[error("the spawn task failed: panicked={panicked}")]
+m6322 KILLED ran=13 failed=1
+test every_way_a_start_can_fail_or_be_abandoned_removes_its_files_and_frees_its_id ... FAILED
+test result: FAILED. 12 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+thread 'tokio-rt-worker' (2278246) panicked at crates/loom-session/tests/start_with.rs:440:9:
+thread 'every_way_a_start_can_fail_or_be_abandoned_removes_its_files_and_frees_its_id' (2278245) panicked at crates/loom-session/tests/start_with.rs:446:13:
+  left: "the spawn task failed: panicked=true"
+ right: "the spawn task failed"
+== m6323 the-spawn-failed-warn-line-is-reworded  file=crates/loom-session/src/spawn_failure.rs  filter=tests
+-  exit code={code} with no pid ever reported
++  exit code={code} with no pid reported
+m6323 KILLED ran=162 failed=1
+test spawn_failure::tests::the_description_and_last_error_carry_the_reference_wording ... FAILED
+test result: FAILED. 161 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+thread 'spawn_failure::tests::the_description_and_last_error_carry_the_reference_wording' (2278739) panicked at crates/loom-session/src/spawn_failure.rs:87:9:
+  left: "[pty] spawn failed s1: exit code=1 with no pid reported, 120ms after spawn, 4 MB free host memory"
+ right: "[pty] spawn failed s1: exit code=1 with no pid ever reported, 120ms after spawn, 4 MB free host memory"
+== m6324 an-abandoned-start-leaks-its-child  file=crates/loom-session/src/registry.rs  filter=_
+-  runtime.spawn_blocking(move || drop(value));
++  let _ = &runtime;
+                std::mem::forget(value);
+m6324 KILLED ran=13 failed=2
+test an_abandoned_successful_start_releases_its_child_on_a_blocking_thread ... FAILED
+test every_way_a_start_can_fail_or_be_abandoned_removes_its_files_and_frees_its_id ... FAILED
+test result: FAILED. 11 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 21.16s
+thread 'an_abandoned_successful_start_releases_its_child_on_a_blocking_thread' (2279240) panicked at crates/loom-session/tests/start_with.rs:137:5:
+thread 'tokio-rt-worker' (2279251) panicked at crates/loom-session/tests/start_with.rs:440:9:
+thread 'every_way_a_start_can_fail_or_be_abandoned_removes_its_files_and_frees_its_id' (2279249) panicked at crates/loom-session/tests/start_with.rs:137:5:
+EXIT-mutants2=0
+EXIT=0

@@ -1,0 +1,31 @@
+{
+  "isError": false,
+  "data": {
+    "filesChanged": 1,
+    "insertions": 1,
+    "deletions": 0,
+    "files": [
+      {
+        "file": "f.txt",
+        "insertions": 1,
+        "deletions": 0,
+        "binary": false,
+        "status": "A"
+      }
+    ],
+    "note": "Diffstat only — re-call worker_merge with fullDiff:true for the full unified patch.",
+    "rawTitle": "feat(judge): fleet card",
+    "commitSubject": "feat(judge): fleet card",
+    "coerced": false,
+    "ownTipSubject": "feat(judge): fleet commit",
+    "ownTipSubjectConventional": true,
+    "mergeGate": {
+      "repoKey": "primary",
+      "cadence": "every",
+      "interval": null,
+      "ungatedSinceLastPass": 0,
+      "nextLandingGated": true,
+      "gateOwed": false
+    }
+  }
+}

@@ -1,0 +1,9 @@
+RAM-GATE FreePhysicalMemory=27602276KB min=2621440KB waited=1s at 2026-12-19T10:15:30.736Z
+!!! CONFIRMATION OFF: these are FIRST-PASS kills, NOT rule-3 confirmed; do not report this as a kill tally !!!
+OK   m8536-stale-request-scan-includes-cancelled  exit=1  killed (FIRST-PASS, unconfirmed) by stale-requests-of-a-busy-asker-escalate-as-one-event-each-in-one-pass-once-only-and-a-cancelled-one-never: x (3) the dismissed Request, planted as old as any, drew no event, and is still cancelled -- expected [0,"cancelled"] got [1,"cancelled"]  23s
+OK   m8539-boot-escalation-without-dedupe  exit=1  killed (FIRST-PASS, unconfirmed) by mcp-parked-large-kickoff-is-escalated-at-the-next-boot-and-never-twice: x (4) a further boot appended no second escalation event -- expected 1 got 2  100s
+OK   m8708-control-stale-request-real-cancel  exit=0  (control: must be green)  23s
+
+2/2 mutants killed FIRST-PASS ONLY (NOT confirmed); 0 no-op rewrite(s) 0 green; control green; 0 skipped (platform), 0 skipped (requirement)
+!!! CONFIRMATION OFF: these are FIRST-PASS kills, NOT rule-3 confirmed; do not report this as a kill tally !!!
+EXIT=0

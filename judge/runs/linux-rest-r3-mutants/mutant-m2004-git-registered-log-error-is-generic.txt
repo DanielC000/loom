@@ -1,0 +1,11 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  rest-git-read-routes-name-the-cause-when-the-repository-is-broken  when a project's primary, reference and registered repository directories are no longer git repositories, the primary log, primary branches, reference-repo log and registered-repo log routes each answer a non-200 whose JSON error names the real git failure (it mentions the repository) rather than the generic Internal Server Error  (2 checks, 1170ms)
+        x all four routes fail with a named git cause: not 200, not the boilerplate, not empty or a URL echo, mentioning the repository -- expected [["primary log",true,true,true,true],["primary branches",true,true,true,true],["reference-repo log",true,true,true,true],["registered-repo log",true,true,true,true]] got [["primary log",true,true,true,true],["primary branches",true,true,true,true],["reference-repo log",true,true,true,true],["registered-repo log",true,false,true,false]]
+
+0/1 scenarios green (stopped at first red: --bail), 2 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+
+--- stderr ---
+(node:11956) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

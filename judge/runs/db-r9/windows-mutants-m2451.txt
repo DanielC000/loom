@@ -1,0 +1,3 @@
+OK   m2451-the-lead-operator-is-bound-to-the-setup-assistant-profile  exit=1  killed (rule-3 confirmed) by db-setup-home-seeds-one-reserved-platform-home-with-its-lead-operator-and-checklist-and-a-reboot-adds-nothing: x the home holds one operator agent named Platform, bound to the platform-lead profile with role platform -- expected [1,"Platform-lead","platform"] g  19s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)

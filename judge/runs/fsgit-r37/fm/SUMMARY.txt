@@ -1,0 +1,13 @@
+sourceTree=163301ded52e864715b544ff4935992efd450246
+completeness=UNCHECKED, a --tree run has no request to plan from
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+linux-m00-control-identity	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=49e54504eea7330bbfe999e512ecf3fbcb975902	run=unset.unset
+linux-m7258-first-mcp-call-no-longer-delivers-r37	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=49e54504eea7330bbfe999e512ecf3fbcb975902	run=unset.unset
+linux-m7259-resumed-claim-never-marks-delivered-r37	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=49e54504eea7330bbfe999e512ecf3fbcb975902	run=unset.unset
+linux-m7260-resumed-manager-told-twice-r37	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=49e54504eea7330bbfe999e512ecf3fbcb975902	run=unset.unset
+linux-m7261-defer-event-at-every-streak-from-threshold-r37	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=49e54504eea7330bbfe999e512ecf3fbcb975902	run=unset.unset
+linux-m7262-defer-notice-loses-its-remedy-sentence-r37	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=49e54504eea7330bbfe999e512ecf3fbcb975902	run=unset.unset
+linux-m7263-boot-resume-delivers-before-any-mcp-call-r37	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=49e54504eea7330bbfe999e512ecf3fbcb975902	run=unset.unset
+linux-m7264-defer-notice-gets-the-generic-bypass-tail-r37	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=49e54504eea7330bbfe999e512ecf3fbcb975902	run=unset.unset

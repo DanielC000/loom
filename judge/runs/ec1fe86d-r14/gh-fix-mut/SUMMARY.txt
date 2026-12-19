@@ -1,0 +1,16 @@
+sourceTree=6f09ff7fed104267b64d97635a0b10eb9d39c3f0
+snapshotTree=d4ddb3717697dcbd516503831798843046c2cedd
+jobsPlanned=4
+mode=mutants
+tag=ec1fe86d-r14-fix-mut
+oses=windows,linux
+mutantsRun=m00-control-identity,m8473-every-platform-lead-lineage-claims-the-plain-resume-doc
+coverage=PARTIAL, the listed mutants only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+linux-m00-control-identity	EXIT=0	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=267f195884beb9be60d378622bf1f97b47252f65	run=50198020049.1
+linux-m8473-every-platform-lead-lineage-claims-the-plain-resume-doc	EXIT=0	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=267f195884beb9be60d378622bf1f97b47252f65	run=50198020049.1
+windows-m00-control-identity	EXIT=0	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=267f195884beb9be60d378622bf1f97b47252f65	run=50198020049.1
+windows-m8473-every-platform-lead-lineage-claims-the-plain-resume-doc	EXIT=0	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=267f195884beb9be60d378622bf1f97b47252f65	run=50198020049.1

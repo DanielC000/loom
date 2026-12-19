@@ -1,0 +1,31 @@
+RAM-GATE FreePhysicalMemory=6031544KB min=524288KB waited=0s at 2026-12-13T08:43:44.020Z
+judgebox run, commit cb8bc62bb8ba31f154a109f286d945144811899d tree a859b967e32469c09f35dad6d4eed868e339cccb (card 5a43c478, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: cargo fmt --all -- --check
+MEM MemAvailable: 11089268 kB
+Diff in <home>/loom-judge/5a43c478-fmt-318/crates/loom/tests/build_script.rs:12:
+ 
+ impl Scratch {
+     fn new(name: &str) -> Self {
+-        let dir = PathBuf::from(env!("CARGO_TARGET_TMPDIR")).join(format!("bs-{name}-{}-{}", std::process::id(), uuid::Uuid::new_v4().simple()));
++        let dir =
++            PathBuf::from(env!("CARGO_TARGET_TMPDIR")).join(format!("bs-{name}-{}-{}", std::process::id(), uuid::Uuid::new_v4().simple()));
+         std::fs::create_dir_all(&dir).unwrap();
+         Self(dir)
+     }
+Diff in <home>/loom-judge/5a43c478-fmt-318/crates/loom/tests/build_script.rs:43:
+ fn compile(out: &Path) -> PathBuf {
+     let exe = out.join(if cfg!(windows) { "build_script.exe" } else { "build_script" });
+     let source = Path::new(env!("CARGO_MANIFEST_DIR")).join("build.rs");
+-    let status = Command::new("rustc").args(["--edition", "2021", "--crate-name", "build_script"]).arg(&source).arg("-o").arg(&exe).status().unwrap();
++    let status = Command::new("rustc")
++        .args(["--edition", "2021", "--crate-name", "build_script"])
++        .arg(&source)
++        .arg("-o")
++        .arg(&exe)
++        .status()
++        .unwrap();
+     assert!(status.success(), "build.rs did not compile");
+     exe
+ }
+EXIT-fmt=1
+EXIT=1

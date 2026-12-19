@@ -1,0 +1,34 @@
+RAM-GATE FreePhysicalMemory=1776464KB min=524288KB waited=0s at 2026-12-10T14:28:11.751Z
+judgebox run, commit ded1252f40405f2497a387a5a403019b3d0ec346 tree 174344a228ecf11a0157b6b5e8f371ec42e8584c (card 14015517, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 11494324 kB
+Diff in <home>/loom-judge/14015517-fmt-31790/crates/loom-contract/src/current_plan/neutralise/tests.rs:185:
+         let got = FRAME_CONFUSABLES.iter().filter(|&&(_, t)| t == target).count();
+         assert!(got >= least, "target {target:?} has {got} entries, at least {least} expected");
+     }
+-    assert!(FRAME_CONFUSABLES.iter().all(|&(_, t)| minimums.iter().any(|&(m, _)| m == t)), "an entry for a target outside `[ / l o m : p a s t e d x`");
++    assert!(
++        FRAME_CONFUSABLES.iter().all(|&(_, t)| minimums.iter().any(|&(m, _)| m == t)),
++        "an entry for a target outside `[ / l o m : p a s t e d x`"
++    );
+ }
+ 
+ #[test]
+Diff in <home>/loom-judge/14015517-fmt-31790/crates/loom-contract/src/current_plan/neutralise/tests.rs:206:
+     hit(format!("[Pasted text \u{ff03}1{ph}"));
+     hit(format!("\u{fe47}Pasted text #1{ph}"));
+     hit(format!("[P\u{e4}sted text #1{ph}"));
+-    for blanks in ["[Pasted  text  #1", "[Pasted\ttext\t#1", "[Pasted\u{a0}text\u{3000}#1", "[Pasted\u{2800}text #1", "[ Pasted text #1", "[Pastedtext#1", "[Pasted text #"] {
++    for blanks in [
++        "[Pasted  text  #1",
++        "[Pasted\ttext\t#1",
++        "[Pasted\u{a0}text\u{3000}#1",
++        "[Pasted\u{2800}text #1",
++        "[ Pasted text #1",
++        "[Pastedtext#1",
++        "[Pasted text #",
++    ] {
+         hit(format!("{blanks}{ph}"));
+     }
+     assert_eq!(n(&format!("[\u{200b}Pas\u{ad}ted text \u{2060}#1{ph}")), format!("\\[Pasted text #1{ph}"));
+EXIT-fmt=1
+EXIT=1

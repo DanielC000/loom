@@ -1,0 +1,169 @@
+RAM-GATE FreePhysicalMemory=2938036KB min=524288KB waited=0s at 2026-12-08T21:55:46.822Z
+judgebox run, commit f8e4b15387e1a36a5f38a731bc6448346db45ea3 tree c49e76fdc65043eef26f5d23a216cee7bd4e126a (card a2d7583f, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: cargo fmt --all -- --check
+MEM MemAvailable: 11220560 kB
+Diff in <home>/loom-judge/a2d7583f-fmt-11263/crates/loom/src/spawn/resolve/harness.rs:6:
+ use loom_contract::config::{harness_default_for_role, HarnessConfig};
+ use loom_contract::enums::{Harness, SessionRole};
+ use loom_contract::profile::codex_compat::{
+-    codex_incompatibilities, codex_transcript_role_forced_claude_reason, is_transcript_root_deny_role, CodexCompatInput, CodexIncompatibility,
++    codex_incompatibilities, codex_transcript_role_forced_claude_reason, is_transcript_root_deny_role, CodexCompatInput,
++    CodexIncompatibility,
+ };
+ use loom_contract::profile::resolve::ResolvedProfile;
+ 
+Diff in <home>/loom-judge/a2d7583f-fmt-11263/crates/loom/src/spawn/resolve.rs:20:
+ use crate::spawn::prepare::{DisallowInput, PermissionInput};
+ 
+ pub use authority::{ExistingRow, GrantCheck, HumanAuthority};
+-pub use harness::{CodexProviderDropped, HarnessRoleForced};
+ use harness::{choose_harness, harness_is_set, HarnessFacts};
++pub use harness::{CodexProviderDropped, HarnessRoleForced};
+ use permission::session_permission;
+ 
+ /// The facts only the capability registry knows (P8-9, which has no Rust owner yet): the allow entries of the granted capabilities and the mounted
+Diff in <home>/loom-judge/a2d7583f-fmt-11263/crates/loom/src/spawn/resolve.rs:178:
+         return Err(ResolveError::CodexNotSupported);
+     }
+     let pinned_skills = resolved.skills.as_deref().filter(|skills| !skills.is_empty());
+-    let trusted = session_skills_for_role(role.as_ref().map(SessionRole::as_str), resolved.role.as_ref().map(SessionRole::as_str), pinned_skills);
++    let trusted =
++        session_skills_for_role(role.as_ref().map(SessionRole::as_str), resolved.role.as_ref().map(SessionRole::as_str), pinned_skills);
+     let skills_dropped = role.clone().filter(|_| trusted.dropped).map(|session_role| SkillsDropped {
+         session_role,
+         agent_id: agent.id.clone(),
+Diff in <home>/loom-judge/a2d7583f-fmt-11263/crates/loom/tests/resolve_spawn.rs:51:
+     Ok(store.agent_get(id.to_owned()).await?.ok_or("seeded agent is missing")?)
+ }
+ 
+-async fn resolve(store: &Store, agent: &Agent, explicit: Option<&SessionRole>, force_plain: bool, check: GrantCheck) -> Result<loom::spawn::resolve::ResolvedSpawn, ResolveError> {
++async fn resolve(
++    store: &Store,
++    agent: &Agent,
++    explicit: Option<&SessionRole>,
++    force_plain: bool,
++    check: GrantCheck,
++) -> Result<loom::spawn::resolve::ResolvedSpawn, ResolveError> {
+     resolve_agent_spawn(store, agent, &PermissionPolicy::default(), explicit, force_plain, check).await
+ }
+ 
+Diff in <home>/loom-judge/a2d7583f-fmt-11263/crates/loom/tests/resolve_spawn.rs:93:
+     let minted = resolve(&store, &granted, Some(&worker), false, GrantCheck::Enforce).await?;
+     assert_eq!(minted.role, Some(SessionRole::Worker));
+     store.meta_set("profile_credential_grants_fanout_exempt".to_owned(), "{broken".to_owned()).await?;
+-    assert!(matches!(resolve(&store, &granted, Some(&worker), false, GrantCheck::Enforce).await, Err(ResolveError::GrantCarryover(_))), "a corrupt record is no exemption");
++    assert!(
++        matches!(resolve(&store, &granted, Some(&worker), false, GrantCheck::Enforce).await, Err(ResolveError::GrantCarryover(_))),
++        "a corrupt record is no exemption"
++    );
+     let skipped = resolve(&store, &granted, Some(&worker), false, GrantCheck::ExistingRow(ExistingRow::Resume)).await?;
+     assert_eq!(skipped.role, Some(SessionRole::Worker));
+     store.close().await;
+Diff in <home>/loom-judge/a2d7583f-fmt-11263/crates/loom/tests/resolve_spawn.rs:110:
+         "INSERT INTO platform_config (id, override_json, updated_at) VALUES (1, '{\"harness\":{\"default\":\"codex\"}}', '2026-01-01T00:00:00.000Z');",
+     )
+     .await?;
+-    assert!(matches!(resolve(&store, &bound, None, false, GrantCheck::Enforce).await, Err(ResolveError::CodexNotSupported)), "the platform layer applies");
++    assert!(
++        matches!(resolve(&store, &bound, None, false, GrantCheck::Enforce).await, Err(ResolveError::CodexNotSupported)),
++        "the platform layer applies"
++    );
+     sql(&store, "UPDATE projects SET config_json = '{\"harness\":{\"default\":\"claude\"}}' WHERE id = 'p';").await?;
+-    assert!(resolve(&store, &bound, None, false, GrantCheck::Enforce).await?.harness.is_none(), "the project layer wins over the platform's");
++    assert!(
++        resolve(&store, &bound, None, false, GrantCheck::Enforce).await?.harness.is_none(),
++        "the project layer wins over the platform's"
++    );
+     sql(&store, "UPDATE projects SET config_json = '{}' WHERE id = 'p';").await?;
+     let plain = agent(&store, "plain").await?;
+     assert!(resolve(&store, &plain, None, false, GrantCheck::Enforce).await?.harness.is_none(), "a role-less spawn takes no default");
+Diff in <home>/loom-judge/a2d7583f-fmt-11263/crates/loom-contract/src/config/resolve.rs:4:
+ use serde_json::Value;
+ 
+ use super::env::EnvLayer;
+-use crate::enums::{Harness, HarnessScope};
+ use super::overrides::{PlatformConfigOverride, ProjectConfigOverride};
+ use super::types::{
+     BackupConfig, GateRetryConfig, HarnessConfig, HarnessOverride, MemoryConfig, ObsidianConfig, OrchestrationConfig, PermissionPolicy,
+Diff in <home>/loom-judge/a2d7583f-fmt-11263/crates/loom-contract/src/config/resolve.rs:11:
+     PlatformConfig, PythonConfig, ResolvedConfig, SessionEnv,
+ };
++use crate::enums::{Harness, HarnessScope};
+ use crate::number::JsNumber;
+ 
+ const MEMORY_MAX: (f64, f64, f64, f64) = (25_000.0, 50.0, 1000.0, 720.0);
+Diff in <home>/loom-judge/a2d7583f-fmt-11263/crates/loom-contract/src/config/resolve.rs:216:
+         assert_eq!(harness_default_for_role(&codex_workers, Some("manager")), None, "workers scope covers worker only");
+         assert_eq!(harness_default_for_role(&codex_workers, None), None, "a role-less spawn has no default");
+         assert_eq!(harness_default_for_role(&codex_fleet, Some("worker")), Some(Harness::Codex));
+-        assert_eq!(harness_default_for_role(&codex_fleet, Some("manager")), None, "fleet reaches only the allowlist, which is worker today");
++        assert_eq!(
++            harness_default_for_role(&codex_fleet, Some("manager")),
++            None,
++            "fleet reaches only the allowlist, which is worker today"
++        );
+         assert_eq!(harness_default_for_role(&claude_fleet, Some("worker")), None, "a claude default is no default");
+         assert_eq!(harness_default_for_role(&HarnessConfig::default(), Some("worker")), None);
+         assert_eq!(HARNESS_FLEET_ROLES, ["worker"]);
+Diff in <home>/loom-judge/a2d7583f-fmt-11263/crates/loom-contract/src/profile/resolve/tests.rs:73:
+     assert_eq!(resolved.allow, ["Bash(ls:*)"]);
+     assert_eq!(resolved.skills, Some(vec!["worker".to_owned()]));
+     assert_eq!(resolved.model.as_deref(), Some("opus"));
+-    assert!(resolved.browser_testing && resolved.document_conversion && resolved.vault_write && resolved.restricted_tools && resolved.no_commit);
++    assert!(
++        resolved.browser_testing && resolved.document_conversion && resolved.vault_write && resolved.restricted_tools && resolved.no_commit
++    );
+     assert_eq!(resolved.harness, Some(Harness::Codex));
+     assert!(resolved.codex_provider.is_some());
+     assert_eq!(resolved.startup_prompt, "the agent's prompt", "the prompt is always the agent's");
+Diff in <home>/loom-judge/a2d7583f-fmt-11263/crates/loom-contract/src/profile/resolve.rs:64:
+ }
+ 
+ /// The legacy slots first, then the array verbatim; called once per resolution, so `capabilities` itself is never pre-bridged.
+-pub fn resolve_profile_capabilities(browser_testing: bool, document_conversion: bool, capabilities: &[CapabilityGrant]) -> Vec<CapabilityGrant> {
++pub fn resolve_profile_capabilities(
++    browser_testing: bool,
++    document_conversion: bool,
++    capabilities: &[CapabilityGrant],
++) -> Vec<CapabilityGrant> {
+     let legacy = [(browser_testing, LEGACY_BROWSER_TESTING_SLUG), (document_conversion, LEGACY_DOCUMENT_CONVERSION_SLUG)]
+         .into_iter()
+         .filter_map(|(on, slug)| on.then(|| CapabilityGrant { slug: slug.to_owned(), connection_id: None }));
+Diff in <home>/loom-judge/a2d7583f-fmt-11263/crates/loom-store/src/fanout_exemption.rs:20:
+     }
+     let Some(entry) = record.get("agents").and_then(|agents| agents.get(agent_id)) else { return FanoutExemption::default() };
+     let strings = |key: &str| -> Vec<String> {
+-        entry.get(key).and_then(Value::as_array).map(|items| items.iter().filter_map(|i| i.as_str().map(str::to_owned)).collect()).unwrap_or_default()
++        entry
++            .get(key)
++            .and_then(Value::as_array)
++            .map(|items| items.iter().filter_map(|i| i.as_str().map(str::to_owned)).collect())
++            .unwrap_or_default()
+     };
+     FanoutExemption { connections: strings("connections"), capabilities: strings("capabilities") }
+ }
+Diff in <home>/loom-judge/a2d7583f-fmt-11263/crates/loom-store/src/fanout_exemption.rs:62:
+         let (store, _home) = booted("fanout-exemption").await;
+         assert_eq!(store.fanout_exemption("a".into()).await.unwrap(), FanoutExemption::default());
+         store
+-            .meta_set(CREDENTIAL_GRANT_FANOUT_EXEMPT_KEY.into(), r#"{"v":1,"agents":{"a":{"connections":["c1"],"capabilities":[]}}}"#.into())
++            .meta_set(
++                CREDENTIAL_GRANT_FANOUT_EXEMPT_KEY.into(),
++                r#"{"v":1,"agents":{"a":{"connections":["c1"],"capabilities":[]}}}"#.into(),
++            )
+             .await
+             .unwrap();
+         assert_eq!(store.fanout_exemption("a".into()).await.unwrap(), exempt(&["c1"], &[]));
+Diff in <home>/loom-judge/a2d7583f-fmt-11263/crates/loom-store/src/lib.rs:106:
+ pub use db_thread::DB_FILE;
+ pub use error::StoreError;
+ pub use escalations::{TriageLink, TriagedEscalation};
+-pub use fanout_exemption::FanoutExemption;
+ pub use event_reads::{presence_key, seq_map_key, WorkerEventPresence};
+ pub use events::EventInput;
++pub use fanout_exemption::FanoutExemption;
+ pub use first_run::{FirstRunGate, FIRST_RUN_KEY};
+ pub use home_lock::HomeLock;
+ pub use lockout::LockoutPolicy;
+EXIT-fmt=1
+EXIT=1

@@ -1,0 +1,13 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  rest-card-policy-read-routes-render-the-view-and-fail-closed  the drawer read answers the same rows as the status badge counts, an empty policy list answers no tasks, a bad task or project is a 404, and an unreadable stored list makes every card show one blocking row  (13 checks, 2178ms)
+        x (G4) the drawer's one row is the configuration verdict, unreadable -- expected [["unreadable"],["unreadable"]] got [["met"],["met"]]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 13 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+
+--- stderr ---
+(node:15008) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

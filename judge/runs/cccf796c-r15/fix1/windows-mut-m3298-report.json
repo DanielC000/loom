@@ -1,0 +1,178 @@
+[
+ {
+  "id": "m3298-a-first-landing-on-a-stray-branch-does-not-seed-the-watermark",
+  "firstPass": "killed",
+  "scenario": "db-mainline-first-landing-on-a-stray-branch-seeds-the-watermark-and-files-one-low-event-and-one-nudge-once",
+  "check": "the watermark is seeded from the stray branch at its tip -- expected {\"branch\":\"judge-stray\",\"sha\":\"2a4406d647d597d9410d01ca216f0a92cd5d7f47\"} got null",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the watermark is seeded from the stray branch at its tip -- expected {\"branch\":\"judge-stray\",\"sha\":\"06c8db57f3ae1dbeb2a73df7631ea986c2ad1789\"} got null",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the watermark is seeded from the stray branch at its tip -- expected {\"branch\":\"judge-stray\",\"sha\":\"40e4144f1f4976866ea6fceefc53a97e37b01a60\"} got null",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "47cddcbe11e5ffee5ffc6200f4159fc4213a4082",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T02:18:09.162Z"
+ },
+ {
+  "id": "m3299-the-stray-branch-nudge-names-no-remedy",
+  "firstPass": "killed",
+  "scenario": "db-mainline-first-landing-on-a-stray-branch-seeds-the-watermark-and-files-one-low-event-and-one-nudge-once",
+  "check": "one nudge reached the manager and it names both branches and the remedy -- expected [1,true,true,true] got [1,true,true,false]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "one nudge reached the manager and it names both branches and the remedy -- expected [1,true,true,true] got [1,true,true,false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "one nudge reached the manager and it names both branches and the remedy -- expected [1,true,true,true] got [1,true,true,false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "47cddcbe11e5ffee5ffc6200f4159fc4213a4082",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T02:18:09.162Z"
+ },
+ {
+  "id": "m3300-the-boot-check-stores-the-watermark-only-on-first-sight",
+  "firstPass": "killed",
+  "scenario": "db-mainline-landed-batch-with-a-lost-watermark-advance-reads-as-explained-and-a-bypass-in-the-same-window-alerts",
+  "check": "a landed, trailered range behind the watermark is explained: no alert, the watermark catches up to the tip, and main itself was not moved -- expected [0,\"ee57794a4db644055f2522f5fee9b1a51ce418bf\",\"ee5",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a landed, trailered range behind the watermark is explained: no alert, the watermark catches up to the tip, and main itself was not moved -- expected [0,\"dc8cd9b3f20b61639450c754fc8dd0933a20046f\",\"dc8",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a landed, trailered range behind the watermark is explained: no alert, the watermark catches up to the tip, and main itself was not moved -- expected [0,\"92bdbd09bb170a4f5461e4114021100b309481df\",\"92b",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "47cddcbe11e5ffee5ffc6200f4159fc4213a4082",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T02:18:09.162Z"
+ },
+ {
+  "id": "m3301-a-rebind-event-is-always-high",
+  "firstPass": "killed",
+  "scenario": "db-mainline-rebind-of-the-repo-path-resets-the-baseline-and-files-one-audit-event-and-a-no-op-rebind-does-not",
+  "check": "the rebind deletes the watermark and files one low rebind event naming both paths -- expected [null,1,\"low\",\"rebind\",true,\"primary\",\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-90uxmn/\",\"<home>\\\\AppData\\\\Local\\",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the rebind deletes the watermark and files one low rebind event naming both paths -- expected [null,1,\"low\",\"rebind\",true,\"primary\",\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-djbmkU/\",\"<home>\\\\AppData\\\\Local\\",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the rebind deletes the watermark and files one low rebind event naming both paths -- expected [null,1,\"low\",\"rebind\",true,\"primary\",\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-fjLXzD/\",\"<home>\\\\AppData\\\\Local\\",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "47cddcbe11e5ffee5ffc6200f4159fc4213a4082",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T02:18:09.162Z"
+ }
+]

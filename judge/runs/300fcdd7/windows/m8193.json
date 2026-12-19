@@ -1,0 +1,12 @@
+{
+  "mode": "cargo",
+  "oses": ["windows"],
+  "packages": ["loom"],
+  "testFilter": ["boot::pin_tests::home_guard::"],
+  "expectTests": [
+    "boot::pin_tests::home_guard::a_write_after_the_store_closed_is_refused_as_a_released_pin_and_does_not_mark_the_home_refused"
+  ],
+  "expectOses": ["windows"],
+  "tag": "300fcdd7-m8193",
+  "retention_days": 7
+}

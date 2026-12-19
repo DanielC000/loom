@@ -1,0 +1,10 @@
+{
+  "mode": "cargo",
+  "oses": ["windows"],
+  "packages": ["loom-fspath"],
+  "testFilter": ["a_dotdot_above_a_verbatim_unc_share_stops_at_the_share_root_unlike_node"],
+  "expectTests": ["tests::a_dotdot_above_a_verbatim_unc_share_stops_at_the_share_root_unlike_node"],
+  "expectOses": ["windows"],
+  "tag": "d19b16a8-pin",
+  "retention_days": 7
+}

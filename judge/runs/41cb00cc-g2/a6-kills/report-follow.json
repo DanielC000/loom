@@ -1,0 +1,178 @@
+[
+ {
+  "id": "m4189-a-manager-checkout-does-not-repoint-the-watermark",
+  "firstPass": "killed",
+  "scenario": "mainline-watermark-follows-a-managers-branch-create-and-switch-back-so-landings-onto-each-branch-each-file-a-repoint-record-and-no-high-alert",
+  "check": "the switch filed a second re-point record, from feat-b to the first branch at its tip, besides the create's -- expected [\"feat-b>master>5f68525c26806a481665cd2de71a90cef1c4bc05\",\"master>feat-b>5f68525c26806a481665cd2de71a90cef1c4bc05\"] got [\"master>feat-b>5f68525c26806a481665cd2de71a90cef1c4bc05\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the switch filed a second re-point record, from feat-b to the first branch at its tip, besides the create's -- expected [\"feat-b>master>59255c87d5803c5d9b88c0f47fdafd8f61d45abe\",\"master>feat-b>59255c87d5803c5d9b88c0f47fdafd8f61d45abe\"] got [\"master>feat-b>59255c87d5803c5d9b88c0f47fdafd8f61d45abe\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the switch filed a second re-point record, from feat-b to the first branch at its tip, besides the create's -- expected [\"feat-b>master>7b9187a5abe8d78d3906cd8235b2b0aec830d0a9\",\"master>feat-b>7b9187a5abe8d78d3906cd8235b2b0aec830d0a9\"] got [\"master>feat-b>7b9187a5abe8d78d3906cd8235b2b0aec830d0a9\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-04T11:42:21.375Z"
+ },
+ {
+  "id": "m4190-a-manager-checkout-repoints-to-the-wrong-sha",
+  "firstPass": "killed",
+  "scenario": "mainline-watermark-follows-a-managers-branch-create-and-switch-back-so-landings-onto-each-branch-each-file-a-repoint-record-and-no-high-alert",
+  "check": "the switch filed a second re-point record, from feat-b to the first branch at its tip, besides the create's -- expected [\"feat-b>master>c2f1e7599d94da337f0d27eb8cff73805fbe3c85\",\"master>feat-b>c2f1e7599d94da337f0d27eb8cff73805fbe3c85\"] got [\"feat-b>master>b36598238f7773fb4d39b0a9ffab1eea6ef4cd97\",\"master>feat-",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the switch filed a second re-point record, from feat-b to the first branch at its tip, besides the create's -- expected [\"feat-b>master>e0e8be2d665222934d5d9ad392eb192afd8147a3\",\"master>feat-b>e0e8be2d665222934d5d9ad392eb192afd8147a3\"] got [\"feat-b>master>262903579fd0023843e264c95f58d2c9487428ee\",\"master>feat-",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the switch filed a second re-point record, from feat-b to the first branch at its tip, besides the create's -- expected [\"feat-b>master>652138a04100978f9fa2474f69e8c89d6425c993\",\"master>feat-b>652138a04100978f9fa2474f69e8c89d6425c993\"] got [\"feat-b>master>ac110c40f71d3d1660a993f0e7b146af88b2fc2c\",\"master>feat-",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-04T11:42:21.375Z"
+ },
+ {
+  "id": "m4191-a-manager-branch-create-does-not-repoint-the-watermark",
+  "firstPass": "killed",
+  "scenario": "mainline-watermark-follows-a-managers-branch-create-and-switch-back-so-landings-onto-each-branch-each-file-a-repoint-record-and-no-high-alert",
+  "check": "the create filed one low re-point record, from the first branch to feat-b at its tip -- expected [[\"master\",\"feat-b\",\"4c87d86a652cee8b3f5b789dfc01ceed470f9c7e\"]] got []",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the create filed one low re-point record, from the first branch to feat-b at its tip -- expected [[\"master\",\"feat-b\",\"641c0f1cbbc7a62e22f54a7aa35b6dca12387cc3\"]] got []",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the create filed one low re-point record, from the first branch to feat-b at its tip -- expected [[\"master\",\"feat-b\",\"589a589b698b67ab37c49a8305b3bd9838a199ad\"]] got []",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-04T11:42:21.375Z"
+ },
+ {
+  "id": "m4192-a-manager-branch-create-repoints-to-the-old-branch",
+  "firstPass": "killed",
+  "scenario": "mainline-watermark-follows-a-managers-branch-create-and-switch-back-so-landings-onto-each-branch-each-file-a-repoint-record-and-no-high-alert",
+  "check": "the create filed one low re-point record, from the first branch to feat-b at its tip -- expected [[\"master\",\"feat-b\",\"88e89346e843c5df401fb38ef52df6e4a228714b\"]] got [[\"master\",\"master\",\"88e89346e843c5df401fb38ef52df6e4a228714b\"]]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the create filed one low re-point record, from the first branch to feat-b at its tip -- expected [[\"master\",\"feat-b\",\"f02f91105aa08393564fa6147c07a598694815a7\"]] got [[\"master\",\"master\",\"f02f91105aa08393564fa6147c07a598694815a7\"]]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the create filed one low re-point record, from the first branch to feat-b at its tip -- expected [[\"master\",\"feat-b\",\"706b1adb35618485208f64289fadfaebfc5c14e8\"]] got [[\"master\",\"master\",\"706b1adb35618485208f64289fadfaebfc5c14e8\"]]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-04T11:42:21.375Z"
+ }
+]

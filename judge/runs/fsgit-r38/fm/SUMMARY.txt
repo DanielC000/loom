@@ -1,0 +1,14 @@
+sourceTree=a878beb00273db46828f4d91e6851a3f1143f7c6
+completeness=UNCHECKED, a --tree run has no request to plan from
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+linux-m00-control-identity	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=a8c594eafd774e9f20f9ef52e695f7cd77c3b9ca	run=unset.unset
+linux-m7281-solo-first-sight-ignores-a-rebind-to-another-repo-r38	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=a8c594eafd774e9f20f9ef52e695f7cd77c3b9ca	run=unset.unset
+linux-m7282-batch-first-sight-ignores-a-rebind-to-another-repo-r38	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=a8c594eafd774e9f20f9ef52e695f7cd77c3b9ca	run=unset.unset
+linux-m7283-solo-first-sight-compares-raw-repopath-strings-r38	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=a8c594eafd774e9f20f9ef52e695f7cd77c3b9ca	run=unset.unset
+linux-m7284-batch-first-sight-compares-raw-repopath-strings-r38	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=a8c594eafd774e9f20f9ef52e695f7cd77c3b9ca	run=unset.unset
+linux-m7285-solo-guard-normalises-only-the-projects-path-r38	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=a8c594eafd774e9f20f9ef52e695f7cd77c3b9ca	run=unset.unset
+linux-m7286-batch-guard-normalises-only-the-projects-path-r38	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=a8c594eafd774e9f20f9ef52e695f7cd77c3b9ca	run=unset.unset
+linux-m7287-solo-guard-normalises-only-the-callers-path-r38	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=a8c594eafd774e9f20f9ef52e695f7cd77c3b9ca	run=unset.unset
+linux-m7288-batch-guard-normalises-only-the-callers-path-r38	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=a8c594eafd774e9f20f9ef52e695f7cd77c3b9ca	run=unset.unset

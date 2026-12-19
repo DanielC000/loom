@@ -1,0 +1,44 @@
+RAM-GATE FreePhysicalMemory=4518972KB min=524288KB waited=0s at 2026-12-13T05:05:56.139Z
+judgebox run, commit 90c4b11ad4e02d5eecb437ac6099f412e612384c tree ce28b341099ace13c5e15075483385e7941451df (card bd882a5e, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/bd882a5e/mutants.json m7253 m7254 m7255 m7256
+MEM MemAvailable: 11279232 kB
+== control (unmutated): loom lib a_successor_whose_start_is_in_progress_is_alive  ran=1 failed=0
+== m7253 a successor whose start is in progress is read as dead  file=crates/loom/src/recycle/settle.rs  filter=a_successor_whose_start_is_in_progress_is_alive
+-  None => self.registry.is_live_or_starting(id),
++  None => false,
+m7253 KILLED ran=1 failed=1
+test resume::tests::recycle_settle::halted::a_successor_whose_start_is_in_progress_is_alive_and_is_never_reclaimed ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 775 filtered out; finished in 0.22s
+thread 'resume::tests::recycle_settle::halted::a_successor_whose_start_is_in_progress_is_alive_and_is_never_reclaimed' (394463) panicked at crates/loom/src/resume/tests/recycle_settle/halted.rs:596:67:
+== control (unmutated): loom lib an_already_retired_successor_of_a_dead_predecessor_files_no  ran=1 failed=0
+== m7254 the predecessor-alive branch comes before the settled state  file=crates/loom/src/recycle/settle.rs  filter=an_already_retired_successor_of_a_dead_predecessor_files_no
+-  if settled.is_some() {
++  if false {
+m7254 KILLED ran=1 failed=1
+test resume::tests::recycle_settle::halted::an_already_retired_successor_of_a_dead_predecessor_files_no_successor_died_alert ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 775 filtered out; finished in 0.22s
+thread 'resume::tests::recycle_settle::halted::an_already_retired_successor_of_a_dead_predecessor_files_no_successor_died_alert' (395105) panicked at crates/loom/src/resume/tests/recycle_settle/halted.rs:533:5:
+  left: PredecessorGone
+ right: Settled
+== control (unmutated): loom lib the_settles_close_cancels_a_question_filed_after_a_halted_alert  ran=1 failed=0
+== m7255 the settle's close cancels no question filed after a halted alert  file=crates/loom/src/recycle/settle.rs  filter=the_settles_close_cancels_a_question_filed_after_a_halted_alert
+-  cancel_stale_escalation_questions(self.store, old, fresh, &alerted_at).await;
++  let _ = &alerted_at;
+m7255 KILLED ran=1 failed=1
+test resume::tests::recycle_settle::halted::the_settles_close_cancels_a_question_filed_after_a_halted_alert_and_spares_an_earlier_one ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 775 filtered out; finished in 0.19s
+thread 'resume::tests::recycle_settle::halted::the_settles_close_cancels_a_question_filed_after_a_halted_alert_and_spares_an_earlier_one' (395754) panicked at crates/loom/src/resume/tests/recycle_settle/halted.rs:150:5:
+  left: "pending"
+ right: "cancelled"
+== control (unmutated): loom lib a_forward_settle_queues_behind_an_actor  ran=1 failed=0
+== m7256 a forward settle takes no lock on its lineage  file=crates/loom/src/recycle/guard.rs  filter=a_forward_settle_queues_behind_an_actor
+-  let _lineage = self.lineages.hold(&predecessor.id).await;
++  let _lineage = ();
+m7256 KILLED ran=1 failed=1
+test resume::tests::recycle_settle::halted::a_forward_settle_queues_behind_an_actor_that_is_inside_its_move ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 775 filtered out; finished in 0.23s
+thread 'resume::tests::recycle_settle::halted::a_forward_settle_queues_behind_an_actor_that_is_inside_its_move' (396410) panicked at crates/loom/src/resume/tests/recycle_settle/halted.rs:418:5:
+  left: 1
+ right: 2
+EXIT-mutants=0
+EXIT=0

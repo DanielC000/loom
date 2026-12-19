@@ -1,0 +1,15 @@
+RAM-GATE FreePhysicalMemory=3548924KB min=524288KB waited=1s at 2026-12-03T03:32:02.398Z
+EQUAL   tasks_list ready
+EQUAL   tasks_list limit
+EQUAL   tasks_list limit offset
+EQUAL   tasks_list offset past the end
+EQUAL   tasks_list countsOnly
+EQUAL   tasks_list fields
+EQUAL   tasks_list no match
+reference: 34 raw bodies scanned for non-JS number tokens, 0 with some
+candidate: 34 raw bodies scanned for non-JS number tokens, 0 with some
+raw text compared for 34 responses (keys NOT sorted): 34 equal, 0 differ
+git-backed project: reference merged = {"sha":"c3e0875","date":"2026-12-03T04:32:09+01:00","verification":"trailer-only"}, rows with merged in list = 1; candidate tasks_get isError = true, tasks_list isError = true, text = "not supported by this build yet: a card on a project bound to a repository path that exists (its merged ship state needs a git scan)"
+GIT-BACKED OK (the reference computes merged; the candidate refuses instead of answering null)
+SLICE-EXIT=0
+EXIT=0

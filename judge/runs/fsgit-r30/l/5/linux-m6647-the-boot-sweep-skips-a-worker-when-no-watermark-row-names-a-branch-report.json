@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m6647-the-boot-sweep-skips-a-worker-when-no-watermark-row-names-a-branch",
+  "firstPass": "killed",
+  "scenario": "boot-sweep-finalizes-a-worker-landed-on-main-when-no-watermark-row-exists",
+  "check": "the worker was finalized (the watermark row is PLANTED absent): one merge done event, its card done, its worktree and branch gone -- expected [1,\"done\",false,\"\"] got [0,\"review\",true,\"+ loom/6bbbb19ec1eb\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the worker was finalized (the watermark row is PLANTED absent): one merge done event, its card done, its worktree and branch gone -- expected [1,\"done\",false,\"\"] got [0,\"review\",true,\"+ loom/1a5c38a46bf8\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the worker was finalized (the watermark row is PLANTED absent): one merge done event, its card done, its worktree and branch gone -- expected [1,\"done\",false,\"\"] got [0,\"review\",true,\"+ loom/52bb1082c767\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "96efb6d04cab738a219f612f700dcd3cd6039736",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-09T03:15:07.041Z"
+ }
+]

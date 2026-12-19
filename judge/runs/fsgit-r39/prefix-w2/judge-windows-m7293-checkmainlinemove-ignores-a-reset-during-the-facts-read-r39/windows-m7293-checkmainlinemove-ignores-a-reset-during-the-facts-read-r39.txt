@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=13594360KB min=2621440KB waited=3s at 2026-12-13T10:49:41.123Z
+OK   m7293-checkmainlinemove-ignores-a-reset-during-the-facts-read-r39  exit=1  killed (rule-3 confirmed) by landing-files-nothing-off-the-old-watermark-when-a-human-reset-is-answered-during-its-held-facts-read: x the mainline events after the anchor are exactly the reset's own, whole -- expected [{"projectId":"c0ecfd07-4527-453e-b96e-a93742d67127","repoKey":"  288s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

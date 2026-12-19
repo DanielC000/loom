@@ -1,0 +1,13 @@
+diff --git a/crates/loom-store/src/questions.rs b/crates/loom-store/src/questions.rs
+index 7380bc436..613c10ce1 100644
+--- a/crates/loom-store/src/questions.rs
++++ b/crates/loom-store/src/questions.rs
+@@ -169,7 +169,7 @@ pub(crate) fn pending_permission_by_prefix(conn: &Connection, project_id: &str,
+ pub(crate) fn for_task(conn: &Connection, project_id: &str, task_id: &str) -> Result<Vec<QuestionRow>, StoreError> {
+     rows(
+         conn,
+-        "SELECT * FROM questions WHERE project_id = ? AND (task_id = ? OR (length(task_id) = 8 AND ? LIKE task_id || '-%')) ORDER BY created_at",
++        "SELECT * FROM questions WHERE project_id = ? AND (task_id = ? OR (? LIKE task_id || '-%')) ORDER BY created_at",
+         [project_id, task_id, task_id],
+     )
+ }

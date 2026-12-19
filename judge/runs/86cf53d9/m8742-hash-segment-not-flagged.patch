@@ -1,0 +1,13 @@
+diff --git a/crates/loom-engine/src/permission_rules.rs b/crates/loom-engine/src/permission_rules.rs
+index a562f7fa4..71e472676 100644
+--- a/crates/loom-engine/src/permission_rules.rs
++++ b/crates/loom-engine/src/permission_rules.rs
+@@ -72,7 +72,7 @@ pub fn unsafe_glob_root_reason(abs_path: &str, platform: EnvPlatform) -> Option<
+         return Some(format!("the character '{bad}'"));
+     }
+     normalized.split('/').find_map(|segment| {
+-        if segment.starts_with('#') {
++        if false {
+             Some("a path segment starting with '#'".to_owned())
+         } else if segment.starts_with('!') {
+             Some("a path segment starting with '!'".to_owned())

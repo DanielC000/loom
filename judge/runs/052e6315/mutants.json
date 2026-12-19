@@ -1,0 +1,101 @@
+[
+  {
+    "id": "m6843",
+    "name": "stdout-is-not-drained-while-the-child-runs",
+    "file": "crates/loom-setup-host/src/git/run.rs",
+    "old": "let out = drain(child.0.stdout.take(), cap);",
+    "new": "let out = drain(None::<std::fs::File>, cap);",
+    "crate": "loom-setup-host",
+    "filter": "git::run::tests"
+  },
+  {
+    "id": "m6844",
+    "name": "stderr-is-not-drained-while-the-child-runs",
+    "file": "crates/loom-setup-host/src/git/run.rs",
+    "old": "let err = drain(child.0.stderr.take(), cap);",
+    "new": "let err = drain(None::<std::fs::File>, cap);",
+    "crate": "loom-setup-host",
+    "filter": "git::run::tests"
+  },
+  {
+    "id": "m6845",
+    "name": "the-pipe-reads-are-not-bounded-by-the-remaining-budget",
+    "file": "crates/loom-setup-host/src/git/run.rs",
+    "old": "match pipe.recv_timeout(left) {",
+    "new": "match pipe.recv_timeout(Duration::from_secs(60)) {",
+    "crate": "loom-setup-host",
+    "filter": "git::run::tests"
+  },
+  {
+    "id": "m6846",
+    "name": "a-timed-out-child-is-not-killed",
+    "file": "crates/loom-setup-host/src/git/run.rs",
+    "old": "let _ = self.0.kill();",
+    "new": "let _ = ();",
+    "crate": "loom-setup-host",
+    "filter": "git::run::tests"
+  },
+  {
+    "id": "m6847",
+    "name": "the-exit-code-is-always-zero",
+    "file": "crates/loom-setup-host/src/git/run.rs",
+    "old": "code: status.code(), stdout, stderr",
+    "new": "code: Some(0), stdout, stderr",
+    "crate": "loom-setup-host",
+    "filter": "git::"
+  },
+  {
+    "id": "m6848",
+    "name": "a-quiet-non-zero-exit-is-a-failure",
+    "file": "crates/loom-setup-host/src/git/run.rs",
+    "old": "Some(_) if self.stderr.is_empty() => Ok(self.stdout),",
+    "new": "Some(_) if false => Ok(self.stdout),",
+    "crate": "loom-setup-host",
+    "filter": "git::"
+  },
+  {
+    "id": "m6850",
+    "name": "the-canonical-config-drops-auto-refresh-index-false",
+    "file": "crates/loom/src/canonical_git.rs",
+    "old": "\"core.commitGraph=false\", \"diff.autoRefreshIndex=false\"]",
+    "new": "\"core.commitGraph=false\", \"core.abbrev=auto\"]",
+    "crate": "loom",
+    "filter": "canonical_git"
+  },
+  {
+    "id": "m6878",
+    "name": "the-stream-cap-reads-no-byte-past-it-so-an-overflow-is-never-seen",
+    "file": "crates/loom-setup-host/src/git/run.rs",
+    "old": "pipe.take(cap as u64 + 1)",
+    "new": "pipe.take(cap as u64)",
+    "crate": "loom-setup-host",
+    "filter": "git::run::tests"
+  },
+  {
+    "id": "m6879",
+    "name": "only-a-quiet-exit-1-is-a-success",
+    "file": "crates/loom-setup-host/src/git/run.rs",
+    "old": "Some(_) if self.stderr.is_empty() => Ok(self.stdout),",
+    "new": "Some(1) if self.stderr.is_empty() => Ok(self.stdout),",
+    "crate": "loom-setup-host",
+    "filter": "git::run::tests"
+  },
+  {
+    "id": "m6880",
+    "name": "the-canonical-child-inherits-the-daemons-environment",
+    "file": "crates/loom/src/canonical_git.rs",
+    "old": "command.current_dir(repo).env_clear();",
+    "new": "command.current_dir(repo);",
+    "crate": "loom",
+    "filter": "canonical_git"
+  },
+  {
+    "id": "m6881",
+    "name": "a-dead-drain-thread-reads-as-a-timeout",
+    "file": "crates/loom-setup-host/src/git/run.rs",
+    "old": "Err(RecvTimeoutError::Disconnected) => Err(RunError::DrainFailed),",
+    "new": "Err(RecvTimeoutError::Disconnected) => Err(RunError::Timeout),",
+    "crate": "loom-setup-host",
+    "filter": "git::run::tests"
+  }
+]

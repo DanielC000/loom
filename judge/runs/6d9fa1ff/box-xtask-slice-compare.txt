@@ -1,0 +1,69 @@
+RAM-GATE FreePhysicalMemory=4067076KB min=524288KB waited=0s at 2026-12-06T02:15:19.081Z
+snapshot committed
+## cargo xtask ci
+xtask check: ok
+xtask ci: cargo check -p loom-gateway alone: ok
+xtask ci cargo steps: ok
+    Checking ring v0.17.14
+    Checking rustls-webpki v0.103.17
+    Checking rcgen v0.14.11
+    Checking rustls v0.23.47
+    Checking tokio-rustls v0.26.6
+    Checking loom-gateway v0.0.0 (<home>/loom-judge/r-6d9fa1ff-17797/crates/loom-gateway)
+    Checking loom v0.0.0 (<home>/loom-judge/r-6d9fa1ff-17797/crates/loom)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 6.77s
+xtask ci: ok
+xtask exit=0
+## MemAvailable kB: 10296204
+## pnpm install + build, cargo build -p loom, slice-compare
+╭ Warning ─────────────────────────────────────────────────────────────────────╮│                                                                              ││   Ignored build scripts: cpu-features, ssh2.                                 ││   Run "pnpm approve-builds" to pick which dependencies should be allowed     ││   to run scripts.                                                            ││                                                                              │╰──────────────────────────────────────────────────────────────────────────────╯
+
+Done in 1.2s using pnpm v10.6.4
+Cached:    0 cached, 7 total
+  Time:    53.4s 
+
+   Compiling loom-gateway v0.0.0 (<home>/loom-judge/r-6d9fa1ff-17797/crates/loom-gateway)
+   Compiling loom v0.0.0 (<home>/loom-judge/r-6d9fa1ff-17797/crates/loom)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 30.21s
+EQUAL   PATCH project, malformed JSON
+EQUAL   PATCH unknown project
+EQUAL   GET the project config history (after the writes)
+EQUAL   initialize serverInfo
+EQUAL   MCP envelope (tools/call tasks_get)
+EQUAL   tools/list (tasks_get, tasks_list entries, without `execution`)
+EQUAL   tasks_get epic
+EQUAL   tasks_get held child
+EQUAL   tasks_get done card
+EQUAL   tasks_get blocked card
+EQUAL   tasks_get id prefix
+EQUAL   tasks_get taskId alias
+EQUAL   tasks_get unknown
+EQUAL   tasks_get other project's card
+EQUAL   tasks_get no id
+EQUAL   tasks_get grep and slice
+EQUAL   tasks_get fields
+EQUAL   tasks_get bodyGrep
+EQUAL   tasks_get bodySlice
+EQUAL   tasks_list default
+EQUAL   tasks_list includeBody
+EQUAL   tasks_list excludeDone false
+EQUAL   tasks_list columns
+EQUAL   tasks_list minPriority
+EQUAL   tasks_list idPrefix
+EQUAL   tasks_list titleContains
+EQUAL   tasks_list parentId
+EQUAL   tasks_list parentId no match
+EQUAL   tasks_list ready
+EQUAL   tasks_list limit
+EQUAL   tasks_list limit offset
+EQUAL   tasks_list offset past the end
+EQUAL   tasks_list countsOnly
+EQUAL   tasks_list fields
+EQUAL   tasks_list no match
+reference: 105 raw bodies scanned for non-JS number tokens, 0 with some
+candidate: 105 raw bodies scanned for non-JS number tokens, 0 with some
+raw text compared for 105 responses (keys NOT sorted): 105 equal, 0 differ
+git-backed project: reference merged = {"sha":"936f0b2","date":"2026-12-06T03:17:36+01:00","verification":"trailer-only"}, rows with merged in list = 1; candidate tasks_get isError = true, tasks_list isError = true, text = "not supported by this build yet: a card on a project bound to a repository path that exists (its merged ship state needs a git scan)"
+GIT-BACKED OK (the reference computes merged; the candidate refuses instead of answering null)
+slice exit=0
+EXIT=0

@@ -1,0 +1,16 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  db-halted-recycle-a-resolved-marker-for-an-unrelated-successor-does-not-stand-the-watch-down  a halted manager recycle whose predecessor already carries a resolved-handoff event naming some other successor still has its stopped successor's fleet reclaimed, so the watch matches the successor id and not the mere presence of a resolved marker  (11 checks, 36440ms)
+        x exactly one fleet-recovered event is filed under the predecessor naming the dead successor and the one worker moved back -- expected [1,1,true] got [0,null,null]
+        x the worker is back on the predecessor, which is live and was never stopped and re-booted -- expected ["53d13886-e8e9-46bd-83e9-65faf31c6ce5","live",true] got ["70a49967-cfb2-4b5b-9f69-522257cc36e8","live",true]
+        x the dead successor is archived and unlinked from the predecessor, and the never-transferred wake is still the predecessor's -- expected [200,"70a49967-cfb2-4b5b-9f69-522257cc36e8",null,["9e95f2a8-d10f-4511-839c-6411978cafc9"]] got [404,null,null,["9e95f2a8-d10f-4511-839c-6411978cafc9"]]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 11 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:26267) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] db-halted-recycle-a-resolved-marker-for-an-unrelated-successor-does-not-stand-the-watch-down: kept /tmp/judge-failures/db-halted-recycle-a-resolved-marker-for-an-unrelated-successor-does-not-stand-th-1795891996568.log
+
+EXIT=1

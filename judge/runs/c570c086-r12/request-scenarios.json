@@ -1,0 +1,13 @@
+{
+  "mode": "scenarios",
+  "oses": ["linux", "windows"],
+  "tag": "c570c086-r12-scen",
+  "scenarios": [
+    "mcp-parked-large-kickoff-is-escalated-at-the-next-boot-and-never-twice",
+    "mcp-parked-large-kickoff-is-escalated-once-at-a-restart-intent-boot-and-nudged-only-at-the-next",
+    "mcp-worker-idle-at-turn-zero-draws-no-broken-spawn-notice-inside-the-holdoff-and-one-past-it",
+    "lead-parked-by-idle-report-is-woken",
+    "stale-requests-of-a-busy-asker-escalate-as-one-event-each-in-one-pass-once-only-and-a-cancelled-one-never"
+  ],
+  "target": "ts"
+}

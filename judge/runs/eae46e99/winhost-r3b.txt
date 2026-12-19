@@ -1,0 +1,13 @@
+RAM-GATE FreePhysicalMemory=4314328KB min=2621440KB waited=0s at 2026-12-10T10:12:12.669Z
+   Compiling loom v0.0.0 (<home>\.loom-worktrees\c36e8691-44d8-44ae-91ed-1bae3c632b33\rust-port\a417a08efe19\crates\loom)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 10.58s
+     Running unittests src\lib.rs (target\debug\deps\loom-ebeba4236a317a3e.exe)
+
+running 3 tests
+test current_plan::tests::windows::a_case_variant_of_the_path_reads_the_file_and_a_case_variant_of_dot_git_is_refused ... ok
+test current_plan::tests::windows::a_short_name_for_the_git_directory_is_refused_by_its_real_path ... ok
+test current_plan::tests::windows::a_short_spelling_of_the_repo_root_and_of_a_directory_reads_the_same_plan ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 451 filtered out; finished in 0.10s
+
+EXIT=0

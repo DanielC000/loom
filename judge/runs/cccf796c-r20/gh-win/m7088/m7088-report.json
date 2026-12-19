@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7088-a-named-branch-clears-the-marker-before-its-check",
+  "firstPass": "killed",
+  "scenario": "db-boot-sweep-files-one-finalize-withheld-event-and-nudge-per-break-not-per-worker-or-boot-and-files-again-after-a-repair",
+  "check": "boot 5 over the same deleted-branch break: still two events in all, no nudge, and the marker is the one boot 4 stored -- expected [2,0,{\"cause\":\"ref-unresolvable\",\"branch\":\"ghost-r20\",\"detectedAt\":\"2026-12-12T10:29:30.996Z\",\"nudgedAt\":\"2026-12-12T10:29:32.105Z\"}] got [3,1,{\"cause\":\"ref-unresolvable\",\"branch\":\"ghost-r20\"",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "boot 5 over the same deleted-branch break: still two events in all, no nudge, and the marker is the one boot 4 stored -- expected [2,0,{\"cause\":\"ref-unresolvable\",\"branch\":\"ghost-r20\",\"detectedAt\":\"2026-12-12T10:34:07.833Z\",\"nudgedAt\":\"2026-12-12T10:34:08.763Z\"}] got [3,1,{\"cause\":\"ref-unresolvable\",\"branch\":\"ghost-r20\"",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "boot 5 over the same deleted-branch break: still two events in all, no nudge, and the marker is the one boot 4 stored -- expected [2,0,{\"cause\":\"ref-unresolvable\",\"branch\":\"ghost-r20\",\"detectedAt\":\"2026-12-12T10:38:40.077Z\",\"nudgedAt\":\"2026-12-12T10:38:40.920Z\"}] got [3,1,{\"cause\":\"ref-unresolvable\",\"branch\":\"ghost-r20\"",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "87b23935bd2a469eadcc2e27cf93d8fd189d8971",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-12T10:24:41.362Z"
+ }
+]

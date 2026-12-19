@@ -1,0 +1,20 @@
+# card ef086d57 round 3 mutants on judgebox, commit 50bc92d2017b8e3929b7a1f613ad70a93229ee36 tree efea8b6f62a9635afba5613476d227509b2fff79
+## mutant b1-guard-first: router.route_layer(layer)  =>  router.layer(layer)
+test result: ok. 38 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+## mutant b2-i-no-304: if is_fresh(request, &etag, &last_modified) {  =>  if false && is_fresh(request, &etag, &last_modified) {
+test web::tests::files_and_the_shell_carry_caching_headers_and_a_current_copy_is_a_304 ... FAILED
+test result: FAILED. 37 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+error: test failed, to rerun pass `-p loom-gateway --lib`
+## mutant b2-ii-trailing-slash: } else if request_path.ends_with('/') {  =>  } else if false {
+test web::tests::a_trailing_slash_on_a_file_is_the_shell_and_a_nul_byte_is_a_400 ... FAILED
+test result: FAILED. 37 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+error: test failed, to rerun pass `-p loom-gateway --lib`
+## mutant b2-iii-nul: p.contains('\0')) {  =>  p.contains('\u{1}')) {
+test web::tests::a_trailing_slash_on_a_file_is_the_shell_and_a_nul_byte_is_a_400 ... FAILED
+test result: FAILED. 37 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+error: test failed, to rerun pass `-p loom-gateway --lib`
+## mutant c-allow: .layer(middleware::from_fn(guard::strip_allow_from_not_found))  =>  
+test tier::tests::a_method_a_route_does_not_answer_is_the_apps_json_404_and_is_never_guarded_first ... FAILED
+test result: FAILED. 37 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+error: test failed, to rerun pass `-p loom-gateway --lib`
+DONE

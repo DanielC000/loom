@@ -1,0 +1,11 @@
+--- a/crates/loom/src/env.rs
++++ b/crates/loom/src/env.rs
+@@ -305,7 +305,7 @@
+     fn build(get: Get<'_>, os_home: Option<PathBuf>) -> Result<Self, EnvError> {
+         let user_home = user_home(get, os_home);
+         let home_raw = home(get, user_home.as_deref())?;
+-        let home = loom_engine::resolve(&home_raw);
++        let home = home_raw.clone();
+         let mut knobs = Knobs::read(get);
+         knobs.upgrade_busy_wait_ms = knobs.upgrade_busy_wait_ms.min(UPGRADE_BUSY_WAIT_MAX_MS);
+         let codex_boot_ready_timeout_ms = falsy_or(get, "LOOM_CODEX_BOOT_READY_TIMEOUT_MS", CODEX_BOOT_READY_TIMEOUT_MS);

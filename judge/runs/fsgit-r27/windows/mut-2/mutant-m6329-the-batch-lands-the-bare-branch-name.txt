@@ -1,0 +1,16 @@
+judge: target=unset elements=2 daemon=C:\Program Files\nodejs\node.exe <home>\.loom-worktrees\c36e8691-44d8-44ae-91ed-1bae3c632b33\rust-port\79193176150c\packages\daemon\.judge-mutant-m6329-the-batch-lands-the-bare-branch-name\index.js
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+        > callSettled b1-fsgit-r27-tag-ambiguity.mjs:43<-runner.mjs:280 merge_batch: answered 5381ms
+FAIL  merge-batch-lands-the-workers-commit-when-a-tag-named-like-its-branch-points-at-an-unrelated-commit  a tag with a candidate branch's exact name pointing at an unrelated commit does not change what merge_batch lands: the candidate's own file lands and the tag's file does not  (2 checks, 52838ms)
+        x the batch lands both candidates and main carries the tagged one's file and not the tag's -- expected [true,2,true,true,false] got [true,2,false,true,true]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green, 2 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:27868) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] merge-batch-lands-the-workers-commit-when-a-tag-named-like-its-branch-points-at-an-unrelated-commit: kept <home>\AppData\Local\Temp\judge-failures\merge-batch-lands-the-workers-commit-when-a-tag-named-like-its-branch-points-at--1796715072412.log
+
+EXIT=1

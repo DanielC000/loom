@@ -1,0 +1,21 @@
+RAM-GATE FreePhysicalMemory=3223628KB min=524288KB waited=0s at 2026-12-06T02:35:04.830Z
+judgebox run, commit d6dab7e112d38f41ff54bfa77d0441cc048ca703 tree fa7825e7f561d3ff25411c6e5621590069a2f85c (card d666500e, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 11247304 kB
+== control (unmutated): loom-gateway archive_routes::tests  ran=11 failed=0
+== d16 a-snapshot-id-may-climb-out-of-the-root  file=crates/loom-gateway/src/archive_routes.rs  filter=archive_routes::tests
+-  matches!((parts.next(), parts.next()), (Some(std::path::Component::Normal(part)), None) if part == name) && !name.contains('\0')
++  !name.is_empty()
+d16 KILLED ran=11 failed=2
+test archive_routes::tests::a_snapshot_id_is_one_normal_path_component_and_nothing_else ... FAILED
+test archive_routes::tests::a_session_id_with_a_separator_has_no_snapshot_even_when_its_path_stays_inside_the_root ... FAILED
+test result: FAILED. 9 passed; 2 failed; 0 ignored; 0 measured; 433 filtered out; finished in 0.12s
+thread 'archive_routes::tests::a_snapshot_id_is_one_normal_path_component_and_nothing_else' (3454056) panicked at crates/loom-gateway/src/archive_routes/tests.rs:199:9:
+thread 'archive_routes::tests::a_session_id_with_a_separator_has_no_snapshot_even_when_its_path_stays_inside_the_root' (3454042) panicked at crates/loom-gateway/src/archive_routes/tests.rs:229:5:
+  left: (Some("../escape"), Some(true))
+ right: (Some("../escape"), Some(false))
+== d28 the-old-separator-only-segment-check-returns  file=crates/loom-gateway/src/archive_routes.rs  filter=archive_routes::tests
+-  matches!((parts.next(), parts.next()), (Some(std::path::Component::Normal(part)), None) if part == name) && !name.contains('\0')
++  !name.is_empty() && name != "." && name != ".." && !name.contains(['/', '\\', '\0'])
+d28 SURVIVED ran=11
+EXIT-mutants=0
+EXIT=0

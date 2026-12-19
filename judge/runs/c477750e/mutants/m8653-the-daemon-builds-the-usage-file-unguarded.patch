@@ -1,0 +1,13 @@
+diff --git a/crates/loom/src/boot.rs b/crates/loom/src/boot.rs
+index 6c4d0ab93..eeb793a7a 100644
+--- a/crates/loom/src/boot.rs
++++ b/crates/loom/src/boot.rs
+@@ -532,7 +532,7 @@ async fn run(
+     let home_guard = HomeGuard::new(env, progress);
+     let backup_ticker = backup::start_ticker(env, &config.backup, Arc::new(home_guard.clone()));
+     trace.push(Step::StartDbBackupWatcher);
+-    let usage = Arc::new(ClaudeUsageFile::guarded(&env.home, DEFAULT_RETRY_LIMIT, home_guard.usage_check()));
++    let usage = Arc::new(ClaudeUsageFile::new(&env.home, DEFAULT_RETRY_LIMIT));
+ 
+     match first_run(&store, env).await {
+         Ok(FirstRun::Suppressed) => tracing::info!("[boot] first-run: auto-launch suppressed (LOOM_SUPPRESS_FIRST_RUN_LAUNCH=1)"),

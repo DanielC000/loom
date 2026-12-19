@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m2300-a-gate-notice-cancels-every-wake-of-the-worker",
+  "firstPass": "killed",
+  "scenario": "db-a-a-gate-completion-notice-handed-over-at-once-cancels-the-fallback-wake-set-while-the-gate-ran",
+  "check": "only the wake set before the gate started is left -- expected [\"wake before the gate\"] got []",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "only the wake set before the gate started is left -- expected [\"wake before the gate\"] got []",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "only the wake set before the gate started is left -- expected [\"wake before the gate\"] got []",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "ee3611d263644912e9799a0a36bb614ac5633e46",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-13T21:36:09.231Z"
+ }
+]

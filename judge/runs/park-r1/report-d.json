@@ -1,0 +1,266 @@
+[
+ {
+  "id": "m4870-a-park-of-a-mid-turn-worker-is-not-refused",
+  "firstPass": "killed",
+  "scenario": "worker-park-refusals-leave-the-worker-untouched-for-another-managers-worker-a-busy-worker-a-stopped-worker-and-every-bad-wake-window",
+  "check": "a park of a mid-turn worker is refused busy, whole, and changes nothing -- expected [false,{\"parked\":false,\"refused\":true,\"reason\":\"busy\",\"message\":\"the worker is mid-turn; wait for it to go idle (or worker_redirect it first), or have it call park_me\"},{\"processState\":\"live\"",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a park of a mid-turn worker is refused busy, whole, and changes nothing -- expected [false,{\"parked\":false,\"refused\":true,\"reason\":\"busy\",\"message\":\"the worker is mid-turn; wait for it to go idle (or worker_redirect it first), or have it call park_me\"},{\"processState\":\"live\"",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a park of a mid-turn worker is refused busy, whole, and changes nothing -- expected [false,{\"parked\":false,\"refused\":true,\"reason\":\"busy\",\"message\":\"the worker is mid-turn; wait for it to go idle (or worker_redirect it first), or have it call park_me\"},{\"processState\":\"live\"",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "d4f6211541539839eab8d27198749b41eac5db9b",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-05T00:40:26.262Z"
+ },
+ {
+  "id": "m4871-a-park-of-a-stopped-worker-is-not-refused-as-retired",
+  "firstPass": "killed",
+  "scenario": "worker-park-refusals-leave-the-worker-untouched-for-another-managers-worker-a-busy-worker-a-stopped-worker-and-every-bad-wake-window",
+  "check": "a park of a stopped worker is refused retired, whole, naming worker_resume, and changes nothing -- expected [false,{\"parked\":false,\"refused\":true,\"reason\":\"retired\",\"message\":\"this worker was stopped (retired); worker_resume brings it back, a park does not apply\"},{\"processState\":\"dangling\",\"parked",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a park of a stopped worker is refused retired, whole, naming worker_resume, and changes nothing -- expected [false,{\"parked\":false,\"refused\":true,\"reason\":\"retired\",\"message\":\"this worker was stopped (retired); worker_resume brings it back, a park does not apply\"},{\"processState\":\"dangling\",\"parked",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a park of a stopped worker is refused retired, whole, naming worker_resume, and changes nothing -- expected [false,{\"parked\":false,\"refused\":true,\"reason\":\"retired\",\"message\":\"this worker was stopped (retired); worker_resume brings it back, a park does not apply\"},{\"processState\":\"dangling\",\"parked",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "d4f6211541539839eab8d27198749b41eac5db9b",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-05T00:40:26.262Z"
+ },
+ {
+  "id": "m4872-a-park-during-a-gate-is-not-refused",
+  "firstPass": "killed",
+  "scenario": "worker-park-is-refused-while-the-worker-has-a-gate-self-check-running-and-the-gate-and-both-its-wakes-are-left-alone",
+  "check": "the park is refused gate-in-flight, whole, naming a self-check or a merge -- expected [false,{\"parked\":false,\"refused\":true,\"reason\":\"gate-in-flight\",\"message\":\"a gate run (self-check or merge) is live for this worker; park after it settles\"}] got [false,{\"parked\":true,\"worker",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the park is refused gate-in-flight, whole, naming a self-check or a merge -- expected [false,{\"parked\":false,\"refused\":true,\"reason\":\"gate-in-flight\",\"message\":\"a gate run (self-check or merge) is live for this worker; park after it settles\"}] got [false,{\"parked\":true,\"worker",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the park is refused gate-in-flight, whole, naming a self-check or a merge -- expected [false,{\"parked\":false,\"refused\":true,\"reason\":\"gate-in-flight\",\"message\":\"a gate run (self-check or merge) is live for this worker; park after it settles\"}] got [false,{\"parked\":true,\"worker",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "d4f6211541539839eab8d27198749b41eac5db9b",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-05T00:40:26.262Z"
+ },
+ {
+  "id": "m4873-a-park-wake-under-thirty-seconds-is-accepted",
+  "firstPass": "killed",
+  "scenario": "worker-park-refusals-leave-the-worker-untouched-for-another-managers-worker-a-busy-worker-a-stopped-worker-and-every-bad-wake-window",
+  "check": "(a window under thirty seconds) the park is an error, whole, and changes nothing -- expected [{\"error\":\"a park wake must be at least 30s out\"},{\"processState\":\"live\",\"parked\":false,\"parkedWakeAt\":null,\"wakes\":[],\"events\":[],\"boots\":1,\"archived\":false}] got [{\"parked\":true,\"workerSess",
+  "error": "Error: timed out waiting for the worker busy |     at waitFor (fil<repo>/judge/lib/client.mjs:32:9) |     at async Object.run (fil<repo>/judge/scenarios/b1-park-r1-refusals.mjs:37:5) |     at async ru",
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(a window under thirty seconds) the park is an error, whole, and changes nothing -- expected [{\"error\":\"a park wake must be at least 30s out\"},{\"processState\":\"live\",\"parked\":false,\"parkedWakeAt\":null,\"wakes\":[],\"events\":[],\"boots\":1,\"archived\":false}] got [{\"parked\":true,\"workerSess",
+     "error": "Error: timed out waiting for the worker busy |     at waitFor (fil<repo>/judge/lib/client.mjs:32:9) |     at async Object.run (fil<repo>/judge/scenarios/b1-park-r1-refusals.mjs:37:5) |     at async ru"
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(a window under thirty seconds) the park is an error, whole, and changes nothing -- expected [{\"error\":\"a park wake must be at least 30s out\"},{\"processState\":\"live\",\"parked\":false,\"parkedWakeAt\":null,\"wakes\":[],\"events\":[],\"boots\":1,\"archived\":false}] got [{\"parked\":true,\"workerSess",
+     "error": "Error: timed out waiting for the worker busy |     at waitFor (fil<repo>/judge/lib/client.mjs:32:9) |     at async Object.run (fil<repo>/judge/scenarios/b1-park-r1-refusals.mjs:37:5) |     at async ru"
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "d4f6211541539839eab8d27198749b41eac5db9b",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-05T00:40:26.262Z"
+ },
+ {
+  "id": "m4874-a-park-wake-over-a-day-is-accepted",
+  "firstPass": "killed",
+  "scenario": "worker-park-refusals-leave-the-worker-untouched-for-another-managers-worker-a-busy-worker-a-stopped-worker-and-every-bad-wake-window",
+  "check": "(a window over a day) the park is an error, whole, and changes nothing -- expected [{\"error\":\"a park wake must be within 86400s (~24h)\"},{\"processState\":\"live\",\"parked\":false,\"parkedWakeAt\":null,\"wakes\":[],\"events\":[],\"boots\":1,\"archived\":false}] got [{\"parked\":true,\"worker",
+  "error": "Error: timed out waiting for the worker busy |     at waitFor (fil<repo>/judge/lib/client.mjs:32:9) |     at async Object.run (fil<repo>/judge/scenarios/b1-park-r1-refusals.mjs:37:5) |     at async ru",
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(a window over a day) the park is an error, whole, and changes nothing -- expected [{\"error\":\"a park wake must be within 86400s (~24h)\"},{\"processState\":\"live\",\"parked\":false,\"parkedWakeAt\":null,\"wakes\":[],\"events\":[],\"boots\":1,\"archived\":false}] got [{\"parked\":true,\"worker",
+     "error": "Error: timed out waiting for the worker busy |     at waitFor (fil<repo>/judge/lib/client.mjs:32:9) |     at async Object.run (fil<repo>/judge/scenarios/b1-park-r1-refusals.mjs:37:5) |     at async ru"
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(a window over a day) the park is an error, whole, and changes nothing -- expected [{\"error\":\"a park wake must be within 86400s (~24h)\"},{\"processState\":\"live\",\"parked\":false,\"parkedWakeAt\":null,\"wakes\":[],\"events\":[],\"boots\":1,\"archived\":false}] got [{\"parked\":true,\"worker",
+     "error": "Error: timed out waiting for the worker busy |     at waitFor (fil<repo>/judge/lib/client.mjs:32:9) |     at async Object.run (fil<repo>/judge/scenarios/b1-park-r1-refusals.mjs:37:5) |     at async ru"
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "d4f6211541539839eab8d27198749b41eac5db9b",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-05T00:40:26.262Z"
+ },
+ {
+  "id": "m4875-a-park-with-both-minutes-and-wakeat-is-accepted",
+  "firstPass": "killed",
+  "scenario": "worker-park-refusals-leave-the-worker-untouched-for-another-managers-worker-a-busy-worker-a-stopped-worker-and-every-bad-wake-window",
+  "check": "(both minutes and wakeAt) the park is an error, whole, and changes nothing -- expected [{\"error\":\"provide exactly one of minutes or wakeAt\"},{\"processState\":\"live\",\"parked\":false,\"parkedWakeAt\":null,\"wakes\":[],\"events\":[],\"boots\":1,\"archived\":false}] got [{\"parked\":true,\"worker",
+  "error": "Error: timed out waiting for the worker busy |     at waitFor (fil<repo>/judge/lib/client.mjs:32:9) |     at async Object.run (fil<repo>/judge/scenarios/b1-park-r1-refusals.mjs:37:5) |     at async ru",
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(both minutes and wakeAt) the park is an error, whole, and changes nothing -- expected [{\"error\":\"provide exactly one of minutes or wakeAt\"},{\"processState\":\"live\",\"parked\":false,\"parkedWakeAt\":null,\"wakes\":[],\"events\":[],\"boots\":1,\"archived\":false}] got [{\"parked\":true,\"worker",
+     "error": "Error: timed out waiting for the worker busy |     at waitFor (fil<repo>/judge/lib/client.mjs:32:9) |     at async Object.run (fil<repo>/judge/scenarios/b1-park-r1-refusals.mjs:37:5) |     at async ru"
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(both minutes and wakeAt) the park is an error, whole, and changes nothing -- expected [{\"error\":\"provide exactly one of minutes or wakeAt\"},{\"processState\":\"live\",\"parked\":false,\"parkedWakeAt\":null,\"wakes\":[],\"events\":[],\"boots\":1,\"archived\":false}] got [{\"parked\":true,\"worker",
+     "error": "Error: timed out waiting for the worker busy |     at waitFor (fil<repo>/judge/lib/client.mjs:32:9) |     at async Object.run (fil<repo>/judge/scenarios/b1-park-r1-refusals.mjs:37:5) |     at async ru"
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "d4f6211541539839eab8d27198749b41eac5db9b",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-05T00:40:26.262Z"
+ }
+]

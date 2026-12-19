@@ -1,0 +1,45 @@
+RAM-GATE FreePhysicalMemory=28430380KB min=2621440KB waited=0s at 2026-12-19T17:12:03.624Z
+== node judge/traceability/map-b1.mjs --check
+b1-tests.tsv regenerates unchanged: 1623 B1 tests; scenario 871, covered-by 82, covered-by-crate 2, candidate 0, not yet 633, dropped 35; reviewed 777, round rows 834
+exit=0
+== node judge/traceability/build-matrix.mjs --check
+superseded (information): boot-reconcile-orphan-sweep-watermark-branch-pin.mjs: scenario (b1-fsgit-round31.tsv, round 31) -> scenario (b1-fsgit-round32.tsv, round 32)
+superseded (information): batch-merge-robustness-redundancy.mjs: scenario (b1-fsgit-round30.tsv, round 30) -> scenario (b1-fsgit-round32.tsv, round 32)
+round rows: 834 rows reproduce in b1-tests.tsv
+b1-tests.tsv regenerates unchanged: 1623 B1 tests; scenario 871, covered-by 82, covered-by-crate 2, candidate 0, not yet 633, dropped 35; reviewed 777, round rows 834
+row notes: not row-disposition files, not checked: b1-followup.tsv, b1-review.tsv, b1-sample.tsv, b1-tests.tsv
+row notes: 866 pinned rows checked, 103 incomplete (0 in strict rounds)
+exit=0
+== node judge/tools/check-row-notes.mjs
+row notes: not row-disposition files, not checked: b1-followup.tsv, b1-review.tsv, b1-sample.tsv, b1-tests.tsv
+row notes: 866 pinned rows checked, 103 incomplete (0 in strict rounds)
+exit=0
+== node judge/traceability/scenario-step.mjs --check
+port-steps.json and the per-step counts in port-order.md are current (1395 scenarios)
+exit=0
+== node judge/tools/check-port-steps.mjs
+port-steps.json and the per-step counts in port-order.md are current (1395 scenarios)
+exit=0
+== node judge/ci/modes-selftest.mjs
+PASS workflow: the Judge job step hands the matrix's jobs to the runner as JUDGE_FILTER_JOBS (empty when the request sets none, which run-job reads as 1)
+PASS workflow: the job timeout comes from the matrix with the old 350 as the default
+PASS workflow: the Rust toolchain is pinned once and installed for cargo, Rust-scenarios and Rust-chunk jobs only
+PASS workflow: a cargo job skips the pnpm install and build, every other job runs them
+PASS workflow: a cargo job does not ask setup-node for a pnpm cache it never fills (run 47529483355: the post step failed both cargo jobs)
+modes-selftest: all passed
+exit=0
+== node judge/tools/check-label-length.mjs
+ok: no new check label over 150 characters, no stale allowlist entry
+exit=0
+== node judge/tools/check-mutant-finds.mjs
+3393 mutant(s): every find matches exactly once
+exit=0
+== node judge/tools/scrub-selftest.mjs
+PASS  mutant m5052 (numeric rule dropped): 192.0.2.999 is accepted as a host
+PASS  control (m5054 0x token accepted): the mutant differs from the real module
+PASS  mutant m5054 (0x rule dropped): 0x7f000001 is accepted as a host
+PASS  control (m4969 old word boundaries for an IPv4 address): the mutant differs from the real module
+PASS  mutant m4969 (word boundaries again): an address glued to a word survives scrubbing and is no leak
+scrub selftest ok
+exit=0
+EXIT=0

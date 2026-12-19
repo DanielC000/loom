@@ -1,0 +1,3 @@
+NUL-stripped grep at the tip over the files this branch changes vs 84f615e7b (committed plus untracked), by category: the Windows profile name, the profile path prefix, the box home and user, the owner's email, an email provider word, the LAN ranges 192.168 / 10 / 172.16-31. Output is file:line and category only.
+docs/cutover-notes.md:1598 [box home]
+The one hit predates this branch (a line of an earlier section, not in its diff). No other hit. This file is the only checked-in record and names categories, never the targets.

@@ -1,0 +1,354 @@
+[
+ {
+  "id": "m3821-the-boot-observer-files-its-resolved-event-under-another-kind",
+  "firstPass": "killed",
+  "scenario": "db-recycle-resolved-a-halted-successor-resumed-after-a-crash-with-its-alert-still-open-files-one-resolved-when-it-is-ready-again",
+  "check": "exactly one resolved event is filed under the predecessor naming the successor -- expected [1,{\"successorId\":\"a4b9fc47-a78c-4d0e-81d8-09f4c3f9fe9c\"}] got [0,null]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "exactly one resolved event is filed under the predecessor naming the successor -- expected [1,{\"successorId\":\"b4ac9b90-3a15-49dc-8cca-20a348e78641\"}] got [0,null]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "exactly one resolved event is filed under the predecessor naming the successor -- expected [1,{\"successorId\":\"6dc0a13a-2ea1-4caa-9cfc-3aebfcbb0757\"}] got [0,null]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "f37c9be15685cc4a1ab43f64ed8f6dc8c7103bcb",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-01T10:52:25.904Z"
+ },
+ {
+  "id": "m3822-the-boot-observer-never-sees-an-open-alert",
+  "firstPass": "killed",
+  "scenario": "db-recycle-resolved-a-halted-successor-resumed-after-a-crash-with-its-alert-still-open-files-one-resolved-when-it-is-ready-again",
+  "check": "exactly one resolved event is filed under the predecessor naming the successor -- expected [1,{\"successorId\":\"d3aa7b35-b2de-4116-b21b-92eebeeb734e\"}] got [0,null]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "exactly one resolved event is filed under the predecessor naming the successor -- expected [1,{\"successorId\":\"0c6f458e-39d5-4249-bd5c-c8e252ae1b72\"}] got [0,null]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "exactly one resolved event is filed under the predecessor naming the successor -- expected [1,{\"successorId\":\"c10de0a8-7661-434a-ae83-9672e4d1cea9\"}] got [0,null]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "f37c9be15685cc4a1ab43f64ed8f6dc8c7103bcb",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-01T10:52:25.904Z"
+ },
+ {
+  "id": "m3816-a-settle-files-resolved-without-an-open-alert",
+  "firstPass": "killed",
+  "scenario": "db-recycle-resolved-an-unresolved-alert-naming-an-unrelated-successor-is-not-resolved-by-a-clean-recycle",
+  "check": "no resolved event exists and the decoy alert is untouched -- expected [0,[\"a98a03e0-56e1-4fb1-be4f-cb01733d8bb1-decoy-successor\"],\"a98a03e0-56e1-4fb1-be4f-cb01733d8bb1\"] got [1,[\"a98a03e0-56e1-4fb1-be4f-cb01733d8bb1-decoy-successor\"],\"a98a03e0-56e1-4fb1-be4f-cb",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "no resolved event exists and the decoy alert is untouched -- expected [0,[\"cd769936-ad61-43b7-8460-29e21124fe12-decoy-successor\"],\"cd769936-ad61-43b7-8460-29e21124fe12\"] got [1,[\"cd769936-ad61-43b7-8460-29e21124fe12-decoy-successor\"],\"cd769936-ad61-43b7-8460-29",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "no resolved event exists and the decoy alert is untouched -- expected [0,[\"608d7001-ac41-4c30-9b3d-37ec73e37f7e-decoy-successor\"],\"608d7001-ac41-4c30-9b3d-37ec73e37f7e\"] got [1,[\"608d7001-ac41-4c30-9b3d-37ec73e37f7e-decoy-successor\"],\"608d7001-ac41-4c30-9b3d-37",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "f37c9be15685cc4a1ab43f64ed8f6dc8c7103bcb",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-01T10:52:25.904Z"
+ },
+ {
+  "id": "m3831-a-failed-fire-event-names-the-schedule-as-its-manager-session",
+  "firstPass": "killed",
+  "scenario": "db-scheduler-a-due-schedule-whose-agent-already-has-a-live-manager-is-refused-and-keeps-its-cadence",
+  "check": "exactly one failure event names the blocked schedule, with an empty manager session, its cron and kind -- expected [1,\"\",\"0 0 1 1 *\",\"manager\"] got [1,\"e305afbb-94f2-4362-b92b-c0be9bae63bc\",\"0 0 1 1 *\",\"manager\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "exactly one failure event names the blocked schedule, with an empty manager session, its cron and kind -- expected [1,\"\",\"0 0 1 1 *\",\"manager\"] got [1,\"bafae654-1255-4395-bdf5-e282e73cc47c\",\"0 0 1 1 *\",\"manager\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "exactly one failure event names the blocked schedule, with an empty manager session, its cron and kind -- expected [1,\"\",\"0 0 1 1 *\",\"manager\"] got [1,\"d26ea763-267b-430c-a22b-802e9c2fc925\",\"0 0 1 1 *\",\"manager\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "f37c9be15685cc4a1ab43f64ed8f6dc8c7103bcb",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-01T10:52:25.904Z"
+ },
+ {
+  "id": "m3832-a-failed-fire-event-carries-no-reason",
+  "firstPass": "killed",
+  "scenario": "db-scheduler-a-due-schedule-whose-agent-already-has-a-live-manager-is-refused-and-keeps-its-cadence",
+  "check": "its error names the live manager that held the agent -- {\"scheduleId\":\"a42d2aff-c33d-43b1-991c-d3f6be97f92d\",\"cron\":\"0 0 1 1 *\",\"kind\":\"manager\",\"error\":\"failed\"}",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "its error names the live manager that held the agent -- {\"scheduleId\":\"e6d8e72b-5f49-40d2-b1e7-12031f1af301\",\"cron\":\"0 0 1 1 *\",\"kind\":\"manager\",\"error\":\"failed\"}",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "its error names the live manager that held the agent -- {\"scheduleId\":\"055f4c74-2ff0-49d6-802b-e0e63c357e76\",\"cron\":\"0 0 1 1 *\",\"kind\":\"manager\",\"error\":\"failed\"}",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "f37c9be15685cc4a1ab43f64ed8f6dc8c7103bcb",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-01T10:52:25.904Z"
+ },
+ {
+  "id": "m3833-a-due-schedule-is-not-claimed-before-its-spawn",
+  "firstPass": "killed",
+  "scenario": "db-scheduler-a-due-schedule-whose-agent-already-has-a-live-manager-is-refused-and-keeps-its-cadence",
+  "check": "the blocked schedule stays enabled, claims its slot (the next fire moved past the due time and the claim stamped its last fire) -- expected [true,true,\"string\"] got [true,false,\"object\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the blocked schedule stays enabled, claims its slot (the next fire moved past the due time and the claim stamped its last fire) -- expected [true,true,\"string\"] got [true,false,\"object\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the blocked schedule stays enabled, claims its slot (the next fire moved past the due time and the claim stamped its last fire) -- expected [true,true,\"string\"] got [true,false,\"object\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "f37c9be15685cc4a1ab43f64ed8f6dc8c7103bcb",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-01T10:52:25.904Z"
+ },
+ {
+  "id": "m3834-a-refused-fire-disables-its-schedule",
+  "firstPass": "killed",
+  "scenario": "db-scheduler-a-due-schedule-whose-agent-already-has-a-live-manager-is-refused-and-keeps-its-cadence",
+  "check": "the blocked schedule stays enabled, claims its slot (the next fire moved past the due time and the claim stamped its last fire) -- expected [true,true,\"string\"] got [false,true,\"string\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the blocked schedule stays enabled, claims its slot (the next fire moved past the due time and the claim stamped its last fire) -- expected [true,true,\"string\"] got [false,true,\"string\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the blocked schedule stays enabled, claims its slot (the next fire moved past the due time and the claim stamped its last fire) -- expected [true,true,\"string\"] got [false,true,\"string\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "f37c9be15685cc4a1ab43f64ed8f6dc8c7103bcb",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-01T10:52:25.904Z"
+ },
+ {
+  "id": "m3835-a-failed-fire-event-is-filed-under-another-kind",
+  "firstPass": "killed",
+  "scenario": "db-scheduler-a-due-schedule-whose-agent-already-has-a-live-manager-is-refused-and-keeps-its-cadence",
+  "check": "exactly one failure event names the blocked schedule, with an empty manager session, its cron and kind -- expected [1,\"\",\"0 0 1 1 *\",\"manager\"] got [0,null,null,null]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "exactly one failure event names the blocked schedule, with an empty manager session, its cron and kind -- expected [1,\"\",\"0 0 1 1 *\",\"manager\"] got [0,null,null,null]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "exactly one failure event names the blocked schedule, with an empty manager session, its cron and kind -- expected [1,\"\",\"0 0 1 1 *\",\"manager\"] got [0,null,null,null]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "f37c9be15685cc4a1ab43f64ed8f6dc8c7103bcb",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-01T10:52:25.904Z"
+ }
+]

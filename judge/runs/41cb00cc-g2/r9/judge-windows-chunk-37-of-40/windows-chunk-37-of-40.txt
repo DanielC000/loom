@@ -1,0 +1,70 @@
+RAM-GATE FreePhysicalMemory=13691860KB min=2621440KB waited=3s at 2026-12-04T07:47:35.853Z
+chunk 37/40: 28 of 1118 scenarios
+mcp-tasks-get-refuses-an-ambiguous-id-prefix-naming-both-cards
+db-resume-refuses-a-retired-recycle-successor-to-an-event-trigger-wake-by-the-marker-alone-after-a-view-only-restore
+db-recycle-resolved-a-clean-recycle-after-a-reclaimed-halted-episode-files-no-unresolved-and-no-resolved
+db-sessions-whose-engine-transcript-is-gone-are-marked-dead-at-boot
+db-a-worker-stop-on-a-live-row-with-no-process-reports-not-stopped-and-releases-the-task
+db-setup-home-lead-upgrade-files-a-generic-card-when-no-operator-resolves-and-a-hand-rebind-of-the-renamed-agent-is-found-and-pinned
+resume-doc-boot-snapshot-also-copies-every-platform-lead-resume-doc-in-the-project-vault-and-nothing-that-only-resembles-one
+vault-routes-refuse-a-write-through-a-final-component-link-or-a-linked-parent-that-leaves-the-vault
+merge-batch-retained-branch-reconfirmed-after-main-moved-during-the-gate-keeps-main-s-revert
+git-checkout-refuses-an-upper-case-refs-prefix-before-any-git-call
+idle-notice-for-a-worker-that-never-reported-whose-own-branch-is-in-a-merge-gate-names-the-gate-and-not-the-missing-report
+mcp-a-pending-question-follows-its-managers-recycle-so-the-answer-nudge-reaches-the-successor-and-its-question-pull-consumes-it
+mcp-daemon-env-token-does-not-reach-a-spawned-engine
+mcp-escalation-status-follows-the-platform-card-from-pending-to-triaged-to-resolved-and-closed
+orch-escalation-appends-links-and-never-clobbers
+pty-idle-nudge-digests-the-board-since-the-managers-own-last-read
+pty-batch-landing-past-the-sync-budget-queues-one-batch-done-note-naming-every-branch-and-no-per-branch-already-merged-note
+gate-slots-are-shared-by-self-checks-and-merges-and-a-merge-outranks-a-later-self-check
+ws-fleet-ignores-malformed-and-unknown-frames-and-keeps-serving
+rest-merge-gate-state-is-per-repo-and-a-cadence-change-clears-every-repo
+rest-agent-create-and-rename-leave-a-legacy-same-slug-pair-usable
+rest-git-push-warns-when-the-commit-identity-does-not-suit-the-origin-host-and-never-blocks-the-push
+contract-worker-kickoff-text
+e2e-requests-linked-card-and-filer
+merge-quarantine-solo-transient
+persist-crash-keeps-session-resumable
+agent-connection-grant
+git-writes-branch-checkout-commit-push
+
+(node:6312) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  mcp-tasks-get-refuses-an-ambiguous-id-prefix-naming-both-cards  tasks_get on an 8-character prefix shared by two cards answers an ambiguity error naming both full ids and returns neither card, while a prefix of one card and a full id still resolve  (5 checks, 8614ms)
+PASS  db-resume-refuses-a-retired-recycle-successor-to-an-event-trigger-wake-by-the-marker-alone-after-a-view-only-restore  with the predecessor stopped, a retired recycle successor whose archive stamp a view-only Archive restore cleared is still not resumed by an event trigger wake, which is not redirected either, while an ordinary archived manager is resumed by the same door  (13 checks, 83999ms)
+PASS  db-recycle-resolved-a-clean-recycle-after-a-reclaimed-halted-episode-files-no-unresolved-and-no-resolved  a manager whose halted recycle was reclaimed onto it (a fleet-recovered event, no resolved one) and which then recycles cleanly into a successor that reaches ready is settled with no unresolved alert and no resolved event for the new successor, and the earlier recovered record is untouched  (11 checks, 12682ms)
+PASS  db-sessions-whose-engine-transcript-is-gone-are-marked-dead-at-boot  at boot a stopped session whose engine transcript no longer exists is marked dead while a stopped session whose transcript is there stays resumable  (3 checks, 14889ms)
+PASS  db-a-worker-stop-on-a-live-row-with-no-process-reports-not-stopped-and-releases-the-task  a worker row written live into the running daemon's DB with no process behind it holds its task (worker_spawn on it is refused), worker_stop answers stopped false with a reason instead of a false success, the row becomes exited, and the task spawns again  (5 checks, 10093ms)
+PASS  db-setup-home-lead-upgrade-files-a-generic-card-when-no-operator-resolves-and-a-hand-rebind-of-the-renamed-agent-is-found-and-pinned  when the stored operator was renamed before the upgrade boot, the boot files one generic card that names no agent and pins no lead, a Lead start on the renamed agent is refused, and after the owner rebinds it to the platform-lead profile the home reports it as the lead, a start works and the pin is written  (5 checks, 7525ms)
+PASS  resume-doc-boot-snapshot-also-copies-every-platform-lead-resume-doc-in-the-project-vault-and-nothing-that-only-resembles-one  at boot a vault holding PLATFORM-LEAD-RESUME.md and a per-lineage PLATFORM-LEAD-RESUME-<id>.md gets each copied byte for byte under its own <stem>.archive; a name that only contains the pattern gets none; a configured doc name equal to a Lead doc is copied once  (7 checks, 3861ms)
+PASS  vault-routes-refuse-a-write-through-a-final-component-link-or-a-linked-parent-that-leaves-the-vault  the vault write route refuses with a traversal answer and writes nothing outside the vault when the file's own name is a dangling link, a link to an existing file outside, or when a parent directory is a link to an existing directory outside, the create route refuses the dangling one too, and an ordinary nested write, overwrite and create still land and round-trip  (11 checks, 2512ms)
+        > callSettled b1-fsgit-r5-latelanding.mjs:30<-b1-fsgit-r6-reunion.mjs:49 merge_batch: answered 5540ms
+PASS  merge-batch-retained-branch-reconfirmed-after-main-moved-during-the-gate-keeps-main-s-revert  a retained branch whose first confirm is refused because main moved during its passing gate lands on the next confirm without bringing main's reverted change back  (8 checks, 65869ms)
+PASS  git-checkout-refuses-an-upper-case-refs-prefix-before-any-git-call  project_checkout_branch and the Lead's git_checkout refuse REFS/heads/x and Refs/heads/x with the refs/ prefix reason, leave HEAD where it was, and run no git call that names the branch  (11 checks, 14237ms)
+        > callSettled b1-idle-r6-merge.mjs:21<-runner.mjs:280 worker_merge_confirm: went pending (op 91ea2ff7-ab2a-429c-9cef-6c6d84bac79d) 12122ms
+PASS  idle-notice-for-a-worker-that-never-reported-whose-own-branch-is-in-a-merge-gate-names-the-gate-and-not-the-missing-report  a worker that never called worker_report, whose own branch sits in a running merge gate, draws the fyi notice naming that gate and saying no action is needed and not the did-NOT-report one, while a never-reported worker with no merge in flight draws the did-NOT-report notice  (17 checks, 78757ms)
+PASS  mcp-a-pending-question-follows-its-managers-recycle-so-the-answer-nudge-reaches-the-successor-and-its-question-pull-consumes-it  a question a manager filed and left pending moves onto the successor when the manager recycles, is gone from the predecessor, is answered after the recycle with the nudge reaching the successor and not the retired manager, and the successor's question_pull returns it with the human's answer and consumes it  (7 checks, 31844ms)
+PASS  mcp-daemon-env-token-does-not-reach-a-spawned-engine  a token variable inherited by the daemon's own environment is not passed on to a session's engine  (3 checks, 2359ms)
+PASS  mcp-escalation-status-follows-the-platform-card-from-pending-to-triaged-to-resolved-and-closed  a manager's escalation_status reads its filed escalation as pending in the landing lane, in_progress with the refined title once the Lead moves it, triaged (never resolved) in the terminal column with or without a destination link, resolved only once the destination card's own commit is verified merged, and closed with its filed title once the card is deleted, with the list bounded to open items unless includeResolved is passed  (20 checks, 12287ms)
+PASS  orch-escalation-appends-links-and-never-clobbers  a re-escalation appends dated detail beside the original and a Lead's triage note, a retitled follow-up links both ways when exactly one card is open and lists candidates when several are, and a severity bump appends its payload  (15 checks, 7636ms)
+PASS  pty-idle-nudge-digests-the-board-since-the-managers-own-last-read  the nudge of a manager that never read its board says the delta was not computed, the nudge of one that read it with tasks_list and then had a card created names that card as created since its last read, and after a second read the next nudge says zero changes  (9 checks, 26621ms)
+PASS  pty-batch-landing-past-the-sync-budget-queues-one-batch-done-note-naming-every-branch-and-no-per-branch-already-merged-note  with the manager busy, a merge_batch of three branches whose gate outlasts the synchronous wait answers pending, and when it lands the manager's queue holds exactly one note, the batch-done note, naming each branch, its task and the op id and never calling a branch already merged, with no already-merged note for any branch, and all three files are on main  (8 checks, 88018ms)
+        > callSettled b1-reach.mjs:270<-runner.mjs:280 worker_merge_confirm: went pending (op 22e5ee41-ed94-416d-aab9-3e0d7c74e678) 12090ms
+PASS  gate-slots-are-shared-by-self-checks-and-merges-and-a-merge-outranks-a-later-self-check  with one gate slot a worker's run_gate waits behind the one already running, and a merge confirm that arrives after a queued self-check is admitted before it  (6 checks, 87299ms)
+PASS  ws-fleet-ignores-malformed-and-unknown-frames-and-keeps-serving  /ws/fleet greets with hello v1 and keeps the socket open and pushing after a bare null, number, string, array, an unknown type, and sub/unsub frames with wrong field types  (29 checks, 1472ms)
+PASS  rest-merge-gate-state-is-per-repo-and-a-cadence-change-clears-every-repo  on a project with a second registered repo the merge-gate status names the repo it was asked about and defaults to the primary, gate-next owes only the repo it names, and a human cadence change (not a no-op) clears the owed flag on every repo of the project with a cleared ring row on each  (14 checks, 2564ms)
+PASS  rest-agent-create-and-rename-leave-a-legacy-same-slug-pair-usable  a project that already holds two agents with the same slug can re-save each one by its own name, patch the prompt, and add a third distinct agent, while a NEW collision with the pair is still refused  (8 checks, 3084ms)
+PASS  rest-git-push-warns-when-the-commit-identity-does-not-suit-the-origin-host-and-never-blocks-the-push  the push route publishes to the branch's tracked remote and adds a warning only when a self-hosted origin meets a GitHub noreply identity or a GitHub origin (a subdomain included) meets a real address, parses scp-like, https and ssh origins, and a repo with no origin still pushes with no warning  (21 checks, 8108ms)
+PASS  contract-worker-kickoff-text  the kickoff a spawned worker's engine receives (daemon preamble plus the manager's kickoffPrompt) is pinned in full  (1 checks, 25481ms)
+PASS  e2e-requests-linked-card-and-filer  a request carries its filer and a linked taskId enriched with the card's current title and column; a deleted card leaves a dangling id and null enrichment; an unknown card is refused at the ask  (12 checks, 7834ms)
+PASS  merge-quarantine-solo-transient  a squash commit and then its cleanup reset that hang and are killed (confirmed) end as a transient refusal, not a quarantine: no latch, the squash residue is named, a re-confirm is refused on that residue, and the confirm lands once the canonical tree is clean  (9 checks, 83605ms)
+PASS  persist-crash-keeps-session-resumable  after a crash (kill, no graceful handlers) the session and its engine id survive and a manual resume relaunches the engine  (6 checks, 9647ms)
+PASS  agent-connection-grant  granting a connection to an agent adds it once, reports whether it was new, and refuses a bad body, an unknown agent or an unknown connection  (8 checks, 197ms)
+PASS  git-writes-branch-checkout-commit-push  the human git writes create and switch branches, commit the working tree and push to a remote, and report a refusal as ok:false rather than an HTTP error  (21 checks, 2082ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+28/28 scenarios green, 293 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+CHUNK 37/40 EXIT=0
+EXIT=0

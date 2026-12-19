@@ -1,0 +1,54 @@
+RAM-GATE FreePhysicalMemory=2004408KB min=524288KB waited=0s at 2026-12-08T02:19:02.730Z
+judgebox run, commit ac0b585e7cd840e1214655afe14658cbb6a1f2ff tree a7cc6ec3b65aa91a5a6c6417f3346e7c92c2b8f0 (card fcd0fa07, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: cargo fmt --all -- --check
+MEM MemAvailable: 11130236 kB
+Diff in <home>/loom-judge/fcd0fa07-fmt-62493/crates/loom-session/src/registry.rs:193:
+     fn reserve(&self, session_id: &str) -> Result<Reservation, StartError> {
+         let mut sessions = self.inner.sessions.write().unwrap_or_else(PoisonError::into_inner);
+         match sessions.get(session_id) {
+-            Some(Slot::Live(registered)) if !registered.handle.snapshot().alive => return Err(StartError::ExitPending(session_id.to_owned())),
++            Some(Slot::Live(registered)) if !registered.handle.snapshot().alive => {
++                return Err(StartError::ExitPending(session_id.to_owned()))
++            }
+             Some(_) => return Err(StartError::Duplicate(session_id.to_owned())),
+             None => {}
+         }
+Diff in <home>/loom-judge/fcd0fa07-fmt-62493/crates/loom-session/src/tests.rs:59:
+ /// Waits for a published state. The clock is paused, so the bound is virtual time: a state that never comes fails the test and does not hang it.
+ async fn until(handle: &SessionHandle, reached: impl Fn(&Snapshot) -> bool) {
+     let mut watch = handle.snapshot.clone();
+-    tokio::time::timeout(Duration::from_secs(60), watch.wait_for(reached)).await.expect("the state was never published").expect("the session's snapshot closed before the state was published");
++    tokio::time::timeout(Duration::from_secs(60), watch.wait_for(reached))
++        .await
++        .expect("the state was never published")
++        .expect("the session's snapshot closed before the state was published");
+ }
+ 
+ async fn until_dead(handle: &SessionHandle) {
+Diff in <home>/loom-judge/fcd0fa07-fmt-62493/crates/loom-session/src/tests.rs:655:
+     let (new, _new_fake) = ready(&registry, "s1", SessionConfig::default()).await;
+     assert!(new.deliver_hook(HookKind::Stop).is_some());
+     new.hooks_applied_through(new.hooks_delivered(), Duration::from_secs(60)).await;
+-    assert_eq!(new.snapshot().hooks_applied, 1, "the new session has applied a hook of its own, so a bare count would satisfy the old ticket");
++    assert_eq!(
++        new.snapshot().hooks_applied,
++        1,
++        "the new session has applied a hook of its own, so a bare count would satisfy the old ticket"
++    );
+     assert_eq!(new.hooks_applied_through(ticket, Duration::from_secs(60)).await, HookBarrier::Gone);
+ }
+ 
+Diff in <home>/loom-judge/fcd0fa07-fmt-62493/crates/loom-session/src/tests.rs:674:
+             fake.exit(0);
+         }
+         until(&handle, |s| s.exit_row == ExitRow::Pending).await;
+-        assert!(matches!(registry.adopt("s1", fake_child().0, SessionConfig::default()), Err(StartError::ExitPending(_))), "panics={panics}");
++        assert!(
++            matches!(registry.adopt("s1", fake_child().0, SessionConfig::default()), Err(StartError::ExitPending(_))),
++            "panics={panics}"
++        );
+         assert_eq!(registry.len(), 0, "an ended session is not a running one (panics={panics})");
+         commit.send(Ok(())).unwrap();
+         until_removed(&registry, "s1").await;
+EXIT-fmt=1
+EXIT=1

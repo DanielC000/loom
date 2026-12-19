@@ -1,0 +1,102 @@
+RAM-GATE FreePhysicalMemory=3893808KB min=524288KB waited=0s at 2026-12-13T09:46:21.834Z
+judgebox run, commit 0df651524055104d421c8880289f8257b9638e41 tree 9c1162873293c3a015580de999a696e947f40adc (card 5a43c478, leg mutants-fix1, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/5a43c478/mutants-fix1.json m7351 m7352 m7353 m7354 m7355 m7356 m7357 m7358 m7359 m7360 m7361 m7362
+MEM MemAvailable: 11350624 kB
+== control (unmutated): loom lib a_read_that_never_finishes  ran=1 failed=0
+== m7351 outer-read-bound-dropped  file=crates/loom/src/deploy_staleness/source.rs  filter=a_read_that_never_finishes
+-  tokio::time::timeout(READ_BOUND, compute(&*self.git, root, &facts))
++  async { Ok::<_, tokio::time::error::Elapsed>(compute(&*self.git, root, &facts).await) }
+m7351 KILLED ran=1 failed=1
+test deploy_staleness::tests::a_read_that_never_finishes_is_given_up_on_and_reported_as_a_failed_read ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 766 filtered out; finished in 0.00s
+thread 'deploy_staleness::tests::a_read_that_never_finishes_is_given_up_on_and_reported_as_a_failed_read' (1361607) panicked at crates/loom/src/deploy_staleness/tests.rs:410:5:
+== control (unmutated): loom lib never_put_on_a_command_line  ran=2 failed=0
+== m7352 any-text-is-a-full-sha  file=crates/loom/src/deploy_staleness/compute.rs  filter=never_put_on_a_command_line
+-  (40..=64).contains(&text.len()) && text.bytes().all(|b| matches!(b, b'0'..=b'9' | b'a'..=b'f'))
++  true
+m7352 KILLED ran=2 failed=2
+test deploy_staleness::tests::a_head_that_is_not_a_full_sha_is_never_put_on_a_command_line ... FAILED
+test deploy_staleness::tests::a_baked_sha_that_is_not_a_full_sha_is_never_put_on_a_command_line ... FAILED
+test result: FAILED. 0 passed; 2 failed; 0 ignored; 0 measured; 765 filtered out; finished in 0.00s
+thread 'deploy_staleness::tests::a_head_that_is_not_a_full_sha_is_never_put_on_a_command_line' (1363958) panicked at crates/loom/src/deploy_staleness/tests.rs:78:18:
+thread 'deploy_staleness::tests::a_baked_sha_that_is_not_a_full_sha_is_never_put_on_a_command_line' (1363957) panicked at crates/loom/src/deploy_staleness/tests.rs:78:18:
+== control (unmutated): loom lib head_is_read_once  ran=1 failed=0
+== m7353 content-diff-not-scoped-to-the-daemon-paths  file=crates/loom/src/deploy_staleness/compute.rs  filter=head_is_read_once
+-  git.read(repo, with_paths(args(&["diff", "--name-only", built, head]))).await
++  git.read(repo, args(&["diff", "--name-only", built, head])).await
+m7353 KILLED ran=1 failed=1
+test deploy_staleness::tests::head_is_read_once_without_signature_checks_and_every_later_read_names_its_sha ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 766 filtered out; finished in 0.00s
+thread 'deploy_staleness::tests::head_is_read_once_without_signature_checks_and_every_later_read_names_its_sha' (1365072) panicked at crates/loom/src/deploy_staleness/tests.rs:163:5:
+  left: ["diff", "--name-only", "1111111111111111111111111111111111111111", "2222222222222222222222222222222222222222"]
+ right: ["diff", "--name-only", "1111111111111111111111111111111111111111", "2222222222222222222222222222222222222222", "--", "crates", "Cargo.toml", "Cargo.lock"]
+== control (unmutated): loom lib the_nearest_loom_checkout_wins  ran=1 failed=0
+== m7354 farthest-checkout-wins  file=crates/loom/src/deploy_staleness/source.rs  filter=the_nearest_loom_checkout_wins
+-  .find(is_loom_checkout).map(Path::to_path_buf)
++  .filter(is_loom_checkout).last().map(Path::to_path_buf)
+m7354 KILLED ran=1 failed=1
+test deploy_staleness::tests::the_nearest_loom_checkout_wins_over_an_enclosing_one ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 766 filtered out; finished in 0.00s
+thread 'deploy_staleness::tests::the_nearest_loom_checkout_wins_over_an_enclosing_one' (1365880) panicked at crates/loom/src/deploy_staleness/tests.rs:393:5:
+  left: Some("<home>/loom-judge/5a43c478-tmp/cg-repo-root-nested-1365879-a2a108f090ec4f42854089fbb5bb2c51/repo")
+ right: Some("<home>/loom-judge/5a43c478-tmp/cg-repo-root-nested-1365879-a2a108f090ec4f42854089fbb5bb2c51/repo/sub")
+== control (unmutated): loom lib a_configured_root_wins  ran=1 failed=0
+== m7355 configured-root-ignored  file=crates/loom/src/deploy_staleness/source.rs  filter=a_configured_root_wins
+-  if let Some(root) = configured {
++  if let Some(root) = configured.filter(|_| false) {
+m7355 KILLED ran=1 failed=1
+test deploy_staleness::tests::a_configured_root_wins_over_the_walk_and_must_hold_a_dot_git ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 766 filtered out; finished in 0.00s
+thread 'deploy_staleness::tests::a_configured_root_wins_over_the_walk_and_must_hold_a_dot_git' (1367334) panicked at crates/loom/src/deploy_staleness/tests.rs:421:5:
+  left: Some("<home>/loom-judge/5a43c478-tmp/cg-repo-root-configured-1367332-c3b5a2d1871d42ecacf2ec1be1da9380/repo")
+ right: None
+== control (unmutated): loom lib a_foreign_repository  ran=1 failed=0
+== m7356 foreign-repository-measured  file=crates/loom/src/deploy_staleness/source.rs  filter=a_foreign_repository
+-  dir.join(".git").exists() && dir.join("crates").join("loom").join("Cargo.toml").exists()
++  dir.join(".git").exists()
+m7356 KILLED ran=1 failed=1
+test deploy_staleness::tests::a_foreign_repository_the_executable_sits_in_is_a_packaged_install ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 766 filtered out; finished in 0.00s
+thread 'deploy_staleness::tests::a_foreign_repository_the_executable_sits_in_is_a_packaged_install' (1369035) panicked at crates/loom/src/deploy_staleness/tests.rs:380:5:
+  left: Some("<home>/loom-judge/5a43c478-tmp/cg-repo-root-foreign-1369034-5f2554281e6f4573aef9c4f389f05a67/repo")
+ right: None
+== control (unmutated): loom lib real_git_answers_for_the_repository_asked_about  ran=1 failed=0
+== m7357 ambient-repository-location-not-stripped  file=crates/loom/src/canonical_git/env.rs  filter=real_git_answers_for_the_repository_asked_about
+-  .chain(&REPO_LOCATION)
++  
+m7357 KILLED ran=1 failed=1
+test deploy_staleness::tests::real_git_answers_for_the_repository_asked_about_even_when_the_daemon_environment_names_another ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 766 filtered out; finished in 0.06s
+thread 'deploy_staleness::tests::real_git_answers_for_the_repository_asked_about_even_when_the_daemon_environment_names_another' (1370260) panicked at crates/loom/src/deploy_staleness/tests.rs:71:18:
+== control (unmutated): loom lib deploy_staleness::tests::the_history_read_is_scoped  ran=1 failed=0
+== m7358 later-reads-name-the-moving-head  file=crates/loom/src/deploy_staleness/compute.rs  filter=deploy_staleness::tests::the_history_read_is_scoped
+-  let range = format!("{built}..{mainline_head_sha}");
++  let range = format!("{built}..HEAD");
+m7358 KILLED ran=1 failed=1
+test deploy_staleness::tests::the_history_read_is_scoped_to_the_daemon_paths_and_counts_from_the_built_commit ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 766 filtered out; finished in 0.00s
+thread 'deploy_staleness::tests::the_history_read_is_scoped_to_the_daemon_paths_and_counts_from_the_built_commit' (1371556) panicked at crates/loom/src/deploy_staleness/tests.rs:150:5:
+  left: ["rev-list", "--count", "1111111111111111111111111111111111111111..HEAD", "--", "crates", "Cargo.toml", "Cargo.lock"]
+ right: ["rev-list", "--count", "1111111111111111111111111111111111111111..2222222222222222222222222222222222222222", "--", "crates", "Cargo.toml", "Cargo.lock"]
+== m7359 signature-check-left-on-the-head-read  file=crates/loom/src/deploy_staleness/compute.rs  filter=head_is_read_once
+-  args(&["log", "-1", "--no-show-signature", &format!(
++  args(&["log", "-1", &format!(
+m7359 KILLED ran=1 failed=1
+test deploy_staleness::tests::head_is_read_once_without_signature_checks_and_every_later_read_names_its_sha ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 766 filtered out; finished in 0.00s
+thread 'deploy_staleness::tests::head_is_read_once_without_signature_checks_and_every_later_read_names_its_sha' (1371926) panicked at crates/loom/src/deploy_staleness/tests.rs:161:5:
+  left: ["log", "-1", "--pretty=%H\u{1f}%cI"]
+ right: ["log", "-1", "--no-show-signature"]
+== control (unmutated): loom lib a_commit_after_pack_refs_changes  ran=0 failed=0
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 767 filtered out; finished in 0.00s
+
+   Compiling loom v0.0.0 (<home>/loom-judge/5a43c478-mutants-fix1-10503/crates/loom)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.74s
+     Running unittests src/lib.rs (target/debug/deps/loom-62633bab5fff8bbb)
+
+CONTROL-FAILED
+EXIT-mutants-fix1=4
+EXIT=4

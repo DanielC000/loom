@@ -1,0 +1,30 @@
+{
+  "mode": "cargo",
+  "oses": ["windows", "linux"],
+  "packages": ["loom-session"],
+  "testFilter": [
+    "plan_drain::tests",
+    "plan_insert::tests",
+    "entry::tests"
+  ],
+  "expectTests": [
+    "plan_drain::tests::a_same_sender_run_drains_as_one_turn",
+    "plan_drain::tests::a_warning_from_the_same_sender_does_not_join_an_agent_run",
+    "plan_drain::tests::two_null_senders_never_coalesce",
+    "plan_drain::tests::two_system_nudges_never_coalesce_but_two_real_senders_do",
+    "plan_drain::tests::the_count_bound_stops_a_run",
+    "plan_drain::tests::the_byte_bound_counts_the_separators",
+    "plan_drain::tests::the_byte_bound_is_measured_in_utf16_units",
+    "entry::tests::a_route_key_joins_channel_and_chat_with_a_nul_and_no_route_is_empty",
+    "plan_drain::tests::a_run_never_mixes_kinds",
+    "plan_insert::tests::a_warning_from_the_same_sender_is_not_an_anchor",
+    "plan_drain::tests::an_exhausted_session_drains_one_composer_entry_wherever_it_sits",
+    "plan_drain::tests::each_gate_holds_alone",
+    "plan_insert::tests::a_same_sender_arrival_moves_up_next_to_its_senders_last_entry",
+    "plan_insert::tests::a_quiet_entry_is_leapfrogged_at_most_max_count_times",
+    "plan_insert::tests::a_frozen_entry_still_anchors_its_own_sender",
+    "entry::tests::the_length_is_counted_in_utf16_code_units"
+  ],
+  "tag": "ab999655-cargo",
+  "retention_days": 7
+}

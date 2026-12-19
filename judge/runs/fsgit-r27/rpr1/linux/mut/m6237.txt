@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=10908704KB min=2621440KB waited=0s at 2026-12-08T09:01:59.734Z
+OK   m6237-the-owed-landing-commit-keeps-the-ambient-transport-variables  exit=1  killed (rule-3 confirmed) by merge-main-into-the-worktree-of-a-held-branch-survives-an-ambient-askpass-variable: x the failing gate refuses the confirm of the held branch (reason: build gate failed) and keeps the worktree -- expected [false,"build gate failed",tr  324s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

@@ -1,0 +1,17 @@
+RAM-GATE FreePhysicalMemory=4258464KB min=524288KB waited=0s at 2026-12-16T07:19:45.264Z
+judgebox run, commit d1c331ce0c890a565faf0a0b1ed61124a4989699 (card 4efe2dc4, leg fmt par 5, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 11202148 kB
+Diff in <home>/loom-judge/4efe2dc4-box/crates/loom-store/src/home_lock.rs:102:
+         let home = TempHome::new("never");
+         let _held = HomeLock::acquire(&home.0).await;
+         let error = HomeLock::acquire_once_released(&home.0, std::time::Duration::from_millis(50)).await.err();
+-        assert!(error.is_some_and(|e| e.contains("attempt(s)") && e.contains("already holds this home")), "a held home must fail at the bound");
++        assert!(
++            error.is_some_and(|e| e.contains("attempt(s)") && e.contains("already holds this home")),
++            "a held home must fail at the bound"
++        );
+     }
+ 
+     #[tokio::test]
+EXIT-fmt=1
+EXIT=1

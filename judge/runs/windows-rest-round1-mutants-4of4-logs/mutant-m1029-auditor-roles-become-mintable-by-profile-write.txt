@@ -1,0 +1,12 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  rest-profile-roles-workspace-auditor-and-auditor-are-not-mintable  a REST profile with role workspace-auditor or auditor is refused 400 while manager, worker, platform, setup and a null role are accepted, and the Setup Assistant's profile_create refuses workspace-auditor, auditor, platform and setup but allows manager and worker  (15 checks, 6895ms)
+        x REST refuses role workspace-auditor -- 201 {"id":"b88ce99c-cc01-46bf-84ae-35909b63ef27","name":"role-8596-mwkhpl02-1","role":"workspace-auditor","description":"","allowDelta":[],"skills":null,"model":null,"icon":null,"browserTesting":false,"do
+        x REST refuses role auditor -- 201 {"id":"3c8fb13a-01aa-409c-8095-5e4115cf9ee6","name":"role-8596-mwkhpl0a-2","role":"auditor","description":"","allowDelta":[],"skills":null,"model":null,"icon":null,"browserTesting":false,"documentConv
+
+0/1 scenarios green (stopped at first red: --bail), 15 checks, 0 skipped
+
+--- stderr ---
+(node:8596) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

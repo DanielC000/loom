@@ -1,0 +1,12 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  db-scheduler-fires-a-due-schedule-only-when-enabled  with the scheduler enabled a schedule that falls due while the daemon is up is fired: a schedule_fired event names it and a manager of its agent is started, flagged as scheduled and linked to that event, and when that manager recycles itself the successor keeps the scheduled flag  (9 checks, 30995ms)
+        x (setup) the scheduler-spawned manager is flagged as scheduled -- expected true got false
+        x the successor carries the scheduled flag forward -- expected true got false
+
+0/1 scenarios green (stopped at first red: --bail), 9 checks, 0 skipped
+
+--- stderr ---
+(node:9184) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

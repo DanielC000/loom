@@ -1,0 +1,73 @@
+RAM-GATE FreePhysicalMemory=2575600KB min=524288KB waited=0s at 2026-12-06T12:51:30.845Z
+judgebox run, commit ed511fe6e322d0e56215e69fcb291f1aca40a906 tree c6583fe699bc74d4d48dd186d67329689d8b254c (card eb30b066, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 11377772 kB
+== control (unmutated): loom-gateway lib connection_routes::tests  ran=17 failed=0
+== m5607 the-typed-body-keeps-the-null-of-an-overflow  file=crates/loom-gateway/src/api.rs  filter=connection_routes::tests
+-          infinities.stand_in(value);
++          let _ = value;
+m5607 KILLED ran=17 failed=1
+test connection_routes::tests::a_number_too_large_for_a_double_is_a_number_not_a_null_for_project_id_and_api_key_header ... FAILED
+test result: FAILED. 16 passed; 1 failed; 0 ignored; 0 measured; 565 filtered out; finished in 0.13s
+thread 'connection_routes::tests::a_number_too_large_for_a_double_is_a_number_not_a_null_for_project_id_and_api_key_header' (1989679) panicked at crates/loom-gateway/src/connection_routes/tests.rs:333:9:
+  left: (201, Object {"id": String("831cea3e-6262-441a-b295-46f1d4c00c8e"), "name": String("a"), "host": String("api.example.com"), "authScheme": String("api-key"), "projectId": Null, "createdAt": String("2026-12-06T12:52:33.204Z")})
+ right: (400, Object {"error": String("projectId, when given, must be an existing project's id")})
+== control (unmutated): loom-contract lib number::tests  ran=12 failed=0
+== m5608 a-negative-overflow-stands-in-as-the-largest-positive  file=crates/loom-contract/src/number.rs  filter=number::tests
+-              *at = Value::from(if *sign == Sign::Positive { f64::MAX } else { f64::MIN });
++              *at = Value::from(f64::MAX);
+m5608 KILLED ran=12 failed=1
+test number::tests::a_stand_in_is_the_largest_finite_number_of_the_same_sign_at_each_recorded_path_and_nowhere_else ... FAILED
+test result: FAILED. 11 passed; 1 failed; 0 ignored; 0 measured; 261 filtered out; finished in 0.00s
+thread 'number::tests::a_stand_in_is_the_largest_finite_number_of_the_same_sign_at_each_recorded_path_and_nowhere_else' (1990826) panicked at crates/loom-contract/src/number.rs:413:9:
+  left: Object {"a": Number(1.7976931348623157e+308), "b": Null, "list": Array [Null, Number(1.7976931348623157e+308)]}
+ right: Object {"a": Number(1.7976931348623157e+308), "b": Null, "list": Array [Null, Number(-1.7976931348623157e+308)]}
+== control (unmutated): loom-gateway lib config_routes::tests  ran=24 failed=0
+== m5609 the-platform-patch-validator-ignores-the-record  file=crates/loom-contract/src/config/platform_schema.rs  filter=config_routes::tests
+-      validate_with(&patch_spec(), &empty_if_null_with(raw, infinities), env, infinities)
++      validate_with(&patch_spec(), &empty_if_null_with(raw, infinities), env, &Infinities::default())
+m5609 KILLED ran=24 failed=1
+test config_routes::tests::a_number_too_large_for_a_double_is_refused_by_both_patches_and_never_taken_for_a_null ... FAILED
+test result: FAILED. 23 passed; 1 failed; 0 ignored; 0 measured; 558 filtered out; finished in 0.16s
+thread 'config_routes::tests::a_number_too_large_for_a_double_is_refused_by_both_patches_and_never_taken_for_a_null' (1993686) panicked at crates/loom-gateway/src/config_routes.rs:440:17:
+  left: (200, Null)
+ right: (400, String("invalid platform config: backup.keep: Invalid input: expected number, received number"))
+== m5610 the-project-patch-reads-the-wrapped-config-without-its-record  file=crates/loom-gateway/src/project_patch.rs  filter=config_routes::tests
+-          (member("config").cloned().unwrap_or(Value::Null), infinities.under("config"))
++          (member("config").cloned().unwrap_or(Value::Null), Infinities::default())
+m5610 KILLED ran=24 failed=1
+test config_routes::tests::a_number_too_large_for_a_double_is_refused_by_both_patches_and_never_taken_for_a_null ... FAILED
+test result: FAILED. 23 passed; 1 failed; 0 ignored; 0 measured; 558 filtered out; finished in 0.17s
+thread 'config_routes::tests::a_number_too_large_for_a_double_is_refused_by_both_patches_and_never_taken_for_a_null' (1995149) panicked at crates/loom-gateway/src/config_routes.rs:457:17:
+  left: (400, String("invalid config: pty.cols: Invalid input: expected number, received null"))
+ right: (400, String("invalid config: pty.cols: Invalid input: expected number, received number"))
+== control (unmutated): loom-contract lib schema::tests  ran=12 failed=0
+== m5611 the-schema-never-refuses-an-infinity  file=crates/loom-contract/src/config/schema.rs  filter=schema::tests
+-      if inf.at(path.as_slice()).is_some() && !matches!(spec, Spec::Enum(..) | Spec::Unknown(_)) {
++      if false {
+m5611 KILLED ran=12 failed=1
+test config::schema::tests::a_number_too_large_for_a_double_is_refused_by_every_spec_and_is_never_a_null ... FAILED
+test result: FAILED. 11 passed; 1 failed; 0 ignored; 0 measured; 261 filtered out; finished in 0.00s
+thread 'config::schema::tests::a_number_too_large_for_a_double_is_refused_by_every_spec_and_is_never_a_null' (1995830) panicked at crates/loom-contract/src/config/schema.rs:525:9:
+  left: "n: Invalid input: expected number, received null; s: Invalid input: expected string, received null; b: Invalid input: expected boolean, received null; e: Invalid option: expected one of \"x\"|\"y\"; a.0: Invalid input: expected boolean, received null; o.m: Invalid input: expected number, re
+ right: "n: Invalid input: expected number, received number; s: Invalid input: expected string, received number; b: Invalid input: expected boolean, received number; e: Invalid option: expected one of \"x\"|\"y\"; a.0: Invalid input: expected boolean, received number; o.m: Invalid input: expected nu
+== m5612 a-nullable-member-takes-an-infinity-for-null  file=crates/loom-contract/src/config/schema.rs  filter=schema::tests
+-              Some(Value::Null) if field.nullable && inf.at(path.as_slice()).is_none() => {
++              Some(Value::Null) if field.nullable => {
+m5612 KILLED ran=12 failed=1
+test config::schema::tests::a_number_too_large_for_a_double_is_refused_by_every_spec_and_is_never_a_null ... FAILED
+test result: FAILED. 11 passed; 1 failed; 0 ignored; 0 measured; 261 filtered out; finished in 0.00s
+thread 'config::schema::tests::a_number_too_large_for_a_double_is_refused_by_every_spec_and_is_never_a_null' (1996139) panicked at crates/loom-contract/src/config/schema.rs:525:9:
+  left: "s: Invalid input: expected string, received number; b: Invalid input: expected boolean, received number; e: Invalid option: expected one of \"x\"|\"y\"; a.0: Invalid input: expected boolean, received number; o.m: Invalid input: expected number, received number"
+ right: "n: Invalid input: expected number, received number; s: Invalid input: expected string, received number; b: Invalid input: expected boolean, received number; e: Invalid option: expected one of \"x\"|\"y\"; a.0: Invalid input: expected boolean, received number; o.m: Invalid input: expected nu
+== control (unmutated): loom-gateway lib hook::tests  ran=15 failed=0
+== m5613 the-hook-relay-reads-an-infinity-as-falsy  file=crates/loom-gateway/src/hook.rs  filter=hook::tests
+-      let is_truthy = |key: &str, value: Option<&Value>| infinities.at(&[key]).is_some() || truthy(value);
++      let is_truthy = |_key: &str, value: Option<&Value>| truthy(value);
+m5613 KILLED ran=15 failed=1
+test hook::tests::a_number_too_large_for_a_double_is_truthy_so_a_session_id_of_one_is_forbidden_not_ignored ... FAILED
+test result: FAILED. 14 passed; 1 failed; 0 ignored; 0 measured; 567 filtered out; finished in 0.02s
+thread 'hook::tests::a_number_too_large_for_a_double_is_truthy_so_a_session_id_of_one_is_forbidden_not_ignored' (1997859) panicked at crates/loom-gateway/src/hook.rs:598:13:
+  left: (200, "{\"ok\":true}")
+ right: (403, "forbidden")
+EXIT-mutants=0
+EXIT=0

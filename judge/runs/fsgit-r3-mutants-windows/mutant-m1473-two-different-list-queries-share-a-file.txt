@@ -1,0 +1,12 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  mcp-tasks-list-spills-an-oversized-page-as-ndjson-keyed-by-the-query-and-answers-a-small-page-bare  tasks_list with bodies over sixty cards answers one pointer object with rowsFile, rowsChars, rowCount and a note instead of rows, the file lies under the caller's own scratch directory and holds one parseable row per card with the body, a repeat query reuses the file, a differently filtered oversized query gets its own file and leaves the first untouched, and a small page is still bare newline-delimited rows without a body  (12 checks, 7259ms)
+        x (E) a differently filtered oversized query spills too, to another file -- expected ["string",60,true] got ["string",60,false]
+        x (E) the first query's file is untouched by the second query -- expected [true,false] got [false,true]
+
+0/1 scenarios green (stopped at first red: --bail), 12 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+
+--- stderr ---
+(node:4592) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

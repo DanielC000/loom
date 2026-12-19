@@ -1,0 +1,5 @@
+OK   m2940-worker-list-reads-no-mismatch  exit=1  killed (rule-3 confirmed) by mcp-worker-reads-a-replayed-fused-or-unmatched-prompt-as-one-lastmismatch-that-follows-the-latest-and-a-clean-worker-as-null: x (2) a replayed prompt: worker_list reads the kind -- expected "replay" got undefined  414s
+OK   m2941-a-queued-report-files-the-wake-trigger  exit=1  killed (rule-3 confirmed) by mcp-a-done-report-to-a-live-busy-manager-is-queued-and-files-no-wake-trigger: x (1) no worker_report_undelivered event is filed for a manager whose queue will drain -- expected 0 got 1  174s
+OK   m2942-a-boarded-report-files-no-wake-trigger  exit=1  killed (rule-3 confirmed) by mcp-a-done-report-to-an-exited-manager-is-boarded-moves-the-card-to-review-and-files-a-wake-trigger-under-the-manager: x (3) one worker_report_undelivered event is filed under the manager -- expected 1 got 0  84s
+
+3/3 mutants killed (rule-3 confirmed) [3 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)

@@ -1,0 +1,15 @@
+RAM-GATE FreePhysicalMemory=3041056KB min=524288KB waited=0s at 2026-12-07T06:44:33.119Z
+judgebox run, commit 1274428a39e36ae0884287b087ca5e0ea041ba87 tree 6612a32c6fa87ece7131f8c38891c2cd583b861a (card 916002c3, leg reds, fresh git archive, --locked except the lock leg, nice 10, TMPDIR outside the checkout)
+COMMAND: nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/916002c3/reds.json red4
+MEM MemAvailable: 10782816 kB
+== control (unmutated): loom-session lib a_stop_clears_the_queue_and_holds  ran=1 failed=0
+== red4 a-stop-leaves-a-message-queued  file=crates/loom-session/src/actor.rs  filter=a_stop_clears_the_queue_and_holds
+-  self.phase = Phase::Stopping { turn, holds, how };
++  self.phase = Phase::Stopping { turn, holds, how };
+        self.messages.push(Queued::new("stale", crate::entry::Kind::Agent));
+red4 KILLED ran=1 failed=1
+test actor::tests::a_stop_clears_the_queue_and_holds_every_later_drain ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 105 filtered out; finished in 0.00s
+thread 'actor::tests::a_stop_clears_the_queue_and_holds_every_later_drain' (661397) panicked at crates/loom-session/src/actor.rs:710:9:
+EXIT-reds=0
+EXIT=0

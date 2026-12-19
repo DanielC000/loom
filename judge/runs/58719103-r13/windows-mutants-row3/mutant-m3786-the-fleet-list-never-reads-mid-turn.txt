@@ -1,0 +1,12 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+PASS  mcp-ctx-mid-turn-is-true-only-while-busy-with-a-reading-at-or-after-the-turn-start-on-all-three-reads  worker_list, worker_status and the worker's own my_context read ctxMidTurn true only while the worker is busy and its stored context reading is at or after its last activity, false for an older reading, an unmeasured one and an idle worker  (15 checks, 17566ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+1/1 scenarios green, 15 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:43788) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=0

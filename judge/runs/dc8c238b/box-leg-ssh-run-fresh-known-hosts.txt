@@ -1,0 +1,20 @@
+JUDGE-SOURCE-SHA=1bab063b62d62bed043458908eec5e166fd27873
+EXCERPT of the gated-run log of the judgebox leg (full log 16559 lines, mostly the box's pnpm build output)
+command: gated-run --remote judgebox -- ssh-run --host judgebox --commit <the sha above> --scenarios session-spawn-disallowed-tools-of-every-role, ssh via a stand-in that adds a FRESH known_hosts file of this run (UserKnownHostsFile, GlobalKnownHostsFile=/dev/null, StrictHostKeyChecking=accept-new); JUDGE_SCRUB_EXTRA_HOSTS NOT set (derived by --remote)
+--- first 3 lines
+RAM-GATE FreePhysicalMemory=2836644KB min=524288KB waited=1s at 2026-12-05T10:17:18.416Z
+LANE-HELD lane 5 after 0s
+warning: in the working copy of '.cargo/config.toml', CRLF will be replaced by LF the next time Git touches it
+--- phase markers
+RUN-START exclusive
+RUN-END exclusive exit=0
+RUN-START shared
+RUN-END shared exit=0
+ssh-run: judge exit 0, logs in <dir>, tree 9821e
+EXIT=0
+--- checks computed on the full log
+lines containing the box address: 0
+lines containing the known-hosts warning: 0
+SCRUB-REFUSED lines: 0  SCRUB-WARNING lines: 0
+fresh known_hosts file at start: absent; after the run it holds 1 entry (the host was added silently)
+collect --remote judgebox on the fetched logs: exit 0

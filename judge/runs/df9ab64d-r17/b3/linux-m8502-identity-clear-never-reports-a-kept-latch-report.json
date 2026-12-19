@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m8502-identity-clear-never-reports-a-kept-latch",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-identity-clear-of-a-latch-strands-the-foreign-orphan-holding-its-token-and-says-so-and-clearing-the-orphan-directly-lifts-it",
+  "check": "(1) the clear lifts A and reports the latch kept -- expected [true,true,[\"<home>/loom-judge/r-bfd4244d58e4c9e45dd1e9bc35adcbbe65434205-a1b90cdb/t/ljr-4ZQovq\"],true] got [true,true,[\"<home>/loom-judge/r-bfd4244d58e4c9e45dd1e9bc35adcbbe65434205-a1b90cdb/",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) the clear lifts A and reports the latch kept -- expected [true,true,[\"<home>/loom-judge/r-bfd4244d58e4c9e45dd1e9bc35adcbbe65434205-a1b90cdb/t/ljr-QZRn7j\"],true] got [true,true,[\"<home>/loom-judge/r-bfd4244d58e4c9e45dd1e9bc35adcbbe65434205-a1b90cdb/",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) the clear lifts A and reports the latch kept -- expected [true,true,[\"<home>/loom-judge/r-bfd4244d58e4c9e45dd1e9bc35adcbbe65434205-a1b90cdb/t/ljr-FjpONY\"],true] got [true,true,[\"<home>/loom-judge/r-bfd4244d58e4c9e45dd1e9bc35adcbbe65434205-a1b90cdb/",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "8798dd95718211e7b12578bb9c384f0f0276f1aa",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-18T01:46:07.752Z"
+ }
+]

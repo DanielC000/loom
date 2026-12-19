@@ -1,0 +1,36 @@
+RAM-GATE FreePhysicalMemory=4769188KB min=524288KB waited=0s at 2026-12-07T23:45:21.986Z
+judgebox run, commit f06b358fa9253bf6762e42fc93bfb3937e1a6994 tree 0ade546385dd879931746ce11d695c6cb016d0ca (card dcd9db61, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/dcd9db61/mutants.json m6176 m6177 m6179 m6180
+MEM MemAvailable: 11303444 kB
+== control (unmutated): loom failed_boot_release every_boot  ran=1 failed=0
+== m6176 a-clone-of-the-claim-leaks-into-a-detached-blocking-job  file=crates/loom/src/boot.rs  filter=every_boot
+-  progress.mark_home_locked();
++  progress.mark_home_locked(); { let leaked = lock.clone(); tokio::task::spawn_blocking(move || { std::thread::sleep(std::time::Duration::from_millis(300)); drop(leaked); }); }
+m6176 KILLED ran=1 failed=1
+test every_boot_that_fails_after_the_claim_has_freed_the_home_when_prepare_returns ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.30s
+thread 'every_boot_that_fails_after_the_claim_has_freed_the_home_when_prepare_returns' (1441747) panicked at crates/loom/tests/failed_boot_release.rs:46:9:
+== m6177 a-failed-ensure-dirs-forgets-the-claim  file=crates/loom/src/boot.rs  filter=every_boot
+-      held(&lock, move || make_home(&to_make, &home_dir)).await.context("making the home directories")??;
++      match held(&lock, move || make_home(&to_make, &home_dir)).await.context("making the home directories")? { Ok(()) => {} Err(e) => { std::mem::forget(lock); return Err(e); } }
+m6177 KILLED ran=1 failed=1
+test every_boot_that_fails_after_the_claim_has_freed_the_home_when_prepare_returns ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+thread 'every_boot_that_fails_after_the_claim_has_freed_the_home_when_prepare_returns' (1442126) panicked at crates/loom/tests/failed_boot_release.rs:46:9:
+== m6179 a-job-share-outlives-the-join-in-a-detached-sleeping-thread  file=crates/loom/src/boot.rs  filter=every_boot
+-  let _share = share;
++  let _share = share.clone(); std::thread::spawn(move || { std::thread::sleep(std::time::Duration::from_millis(300)); drop(share); });
+m6179 KILLED ran=1 failed=1
+test every_boot_that_fails_after_the_claim_has_freed_the_home_when_prepare_returns ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+thread 'every_boot_that_fails_after_the_claim_has_freed_the_home_when_prepare_returns' (1442501) panicked at crates/loom/tests/failed_boot_release.rs:46:9:
+== control (unmutated): loom-store lib home_lock::tests::a_child_holding  ran=1 failed=0
+== m6180 seeded-bug-the-child-is-given-no-copy-of-the-description  file=crates/loom-store/src/home_lock.rs  filter=home_lock::tests::a_child_holding
+-  .stdout(child_copy)
++  .stdout(Stdio::null())
+m6180 KILLED ran=1 failed=1
+test home_lock::tests::a_child_holding_the_description_keeps_the_home_claimed_after_the_guard_drops ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 782 filtered out; finished in 0.00s
+thread 'home_lock::tests::a_child_holding_the_description_keeps_the_home_claimed_after_the_guard_drops' (1444153) panicked at crates/loom-store/src/home_lock.rs:98:9:
+EXIT-mutants=0
+EXIT=0

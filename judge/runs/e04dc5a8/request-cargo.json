@@ -1,0 +1,25 @@
+{
+  "mode": "cargo",
+  "oses": ["windows", "linux"],
+  "packages": ["loom-engine"],
+  "expectTests": [
+    "text16::tests::js_whitespace_has_the_bom_and_not_the_next_line_character",
+    "screen::tests::collapse_uses_the_javascript_whitespace_set",
+    "screen::tests::the_recorded_pty_bytes_read_as_the_ts_reads_them",
+    "screen::tests::the_real_claude_2_1_322_repaints_read_as_their_own_mode",
+    "screen::tests::the_since_reader_needs_a_complete_unlabelled_footer_for_default",
+    "signature::tests::the_echo_corpus_shows_what_the_ts_shows",
+    "signature::tests::the_hash_and_length_are_over_utf16_code_units",
+    "signature::tests::the_hash_shows_from_eight_units_not_eight_characters",
+    "signature::tests::the_opt_in_shows_the_json_of_the_text_at_any_length",
+    "signature::tests::only_the_signature_module_formats_raw_excerpt_text",
+    "wrap::tests::the_full_wrap_parses_its_id_and_body",
+    "wrap::tests::the_bare_wrap_is_the_corpus_wrapped_text",
+    "dialog::tests::the_real_workspace_trust_dialog_is_named_by_both_detectors",
+    "mismatch::tests::extra_units_are_classified_by_repeat_first_then_by_class",
+    "classify::tests::explained_echoes_are_suppressed",
+    "classify::tests::a_verbatim_earlier_write_awaits_resolution"
+  ],
+  "tag": "e04dc5a8-cargo",
+  "retention_days": 7
+}

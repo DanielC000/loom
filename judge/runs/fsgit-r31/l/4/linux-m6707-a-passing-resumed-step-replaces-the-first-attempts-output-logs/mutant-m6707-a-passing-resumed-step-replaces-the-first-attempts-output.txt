@@ -1,0 +1,17 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-ac0b959ea221d1e4de475049c299fe3fc9554395-cc086a93-lane2/packages/daemon/.judge-mutant-m6707-a-passing-resumed-step-replaces-the-first-attempts-output/index.js
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+        > callSettled b1-fsgit-r31-batch-retry.mjs:19<-runner.mjs:281 merge_batch: answered 1762ms
+FAIL  merge-batch-words-a-timeout-killed-second-step-then-resumes-the-third-and-lands-both  a three-step gate whose second step is killed on a timeout is retried for that file, then the third step alone is run, and both branches land with the timeout wording of the weaker pass  (3 checks, 44824ms)
+        x the batch landed both branches after the retry, with the timeout wording of the weaker pass for the batch of 2 -- expected [true,2,"flaky-batch-mid-timeout",true,"⚠ WEAKER PASS: the first gate attempt killed 'flaky-batch-mid-timeout' on a timeout, not an assertion failure — passed only after retrying it in isolation once. This is NOT evidence of an order-dependent/cross-test-pollution bug. The cause of the timeout is no got [true,2,"flaky-batch-mid-timeout",true,"⚠ WEAKER PASS: the first gate attempt failed; passed only after retrying 'flaky-batch-mid-timeout' in isolation once. The cause is not established by this signal alone — plausible explanations include a timeout kill, host contention, an order-dependent/cross-t
+        x the settled op passed, carries the three configured steps in order and the same timeout wording -- expected ["pass",["node \"<home>/loom-judge/r-ac0b959ea221d1e4de475049c299fe3fc9554395-cc086a93/t/lj3-1Y9uL9/step.cjs\" \"<home>/loom-judge/r-ac0b959ea221d1e4de475049c299fe3fc9554395-cc086a93/t/lj3-1Y9uL9\" 1","node \"<home>/loom-judge/r-ac0b959ea221d1e4de475049c299fe3fc9554395-cc086a93/t/l got ["pass",["node \"<home>/loom-judge/r-ac0b959ea221d1e4de475049c299fe3fc9554395-cc086a93/t/lj3-1Y9uL9/step.cjs\" \"<home>/loom-judge/r-ac0b959ea221d1e4de475049c299fe3fc9554395-cc086a93/t/lj3-1Y9uL9\" 1","node \"<home>/loom-judge/r-ac0b959ea221d1e4de475049c299fe3fc9554395-cc086a93/t/l
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 3 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:1331896) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] merge-batch-words-a-timeout-killed-second-step-then-resumes-the-third-and-lands-both: kept <home>/loom-judge/r-ac0b959ea221d1e4de475049c299fe3fc9554395-cc086a93/t/judge-failures/merge-batch-words-a-timeout-killed-second-step-then-resumes-the-third-and-lands--1796874254067.log
+
+EXIT=1

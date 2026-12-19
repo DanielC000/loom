@@ -1,0 +1,6 @@
+[
+  {"id":"m7199","name":"the-memory-is-touched-before-the-refusals","file":"crates/loom/src/resume/fresh.rs","old":"let Prepared { agent, project, config, spawn, prompt } = prepared;","new":"let Prepared { agent, project, config, spawn, prompt } = prepared;\n        let _ = self.finish_startup_prompt(self.pending_startup_prompt(&project, &config, &spawn).await).await;","crate":"loom","filter":"resume::tests::kickoff"},
+  {"id":"m7200","name":"a-failed-recall-or-stamp-leaves-the-row-live","file":"crates/loom/src/resume/fresh.rs","old":"let error = ResumeError::Store(error);","new":"let error = ResumeError::Store(error);\n                if true { return Err(error); }","crate":"loom","filter":"resume::tests::kickoff"},
+  {"id":"m7201","name":"a-note-key-is-rendered-raw","file":"crates/loom-contract/src/project_memory/note.rs","old":"neutralise_relayed(key)","new":"key.to_owned()","crate":"loom-contract","filter":"project_memory::tests"},
+  {"id":"m7202","name":"the-notes-that-went-in-are-never-marked-retrieved","file":"crates/loom/src/project_memory.rs","old":"store.memory_touch_retrieved(composed.included_ids).await?;","new":"let _ = composed.included_ids;","crate":"loom","filter":"resume::tests::kickoff"}
+]

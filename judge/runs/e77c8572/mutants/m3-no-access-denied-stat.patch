@@ -1,0 +1,15 @@
+diff --git a/crates/loom-engine/src/trust_lock.rs b/crates/loom-engine/src/trust_lock.rs
+--- a/crates/loom-engine/src/trust_lock.rs
++++ b/crates/loom-engine/src/trust_lock.rs
+@@ -262,11 +262,6 @@ impl<P: LockPlatform> TrustLock<P> {
+                 }
+                 Err(e) => e,
+             };
+-            // Windows refuses a create over a directory with access denied, not "exists": look before spending any of the retry budget.
+-            if transient_attempt == 0 && error.kind() == io::ErrorKind::PermissionDenied && self.is_directory(lock) {
+-                reason = Some(directory_reason(lock, skipped));
+-                break;
+-            }
+             if is_transient_fs_error(&error) && transient_attempt < self.retry_limit {
+                 self.platform.sleep_ms(u64::try_from(retry_backoff(transient_attempt).as_millis()).unwrap_or(50));
+                 transient_attempt += 1;

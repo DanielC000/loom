@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7134-the-withheld-notice-is-claimed-with-no-live-manager",
+  "firstPass": "killed",
+  "scenario": "db-boot-sweep-with-no-live-manager-files-the-withheld-event-over-a-garbage-marker-holds-the-nudge-and-delivers-it-once-on-the-resumed-managers-first-orchestration-call",
+  "check": "the garbage bytes are replaced by a marker that records the detection and no delivery -- expected [\"unreadable\",null,\"string\",null] got [\"unreadable\",null,\"string\",\"2026-12-12T17:21:21.797Z\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the garbage bytes are replaced by a marker that records the detection and no delivery -- expected [\"unreadable\",null,\"string\",null] got [\"unreadable\",null,\"string\",\"2026-12-12T17:23:46.151Z\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the garbage bytes are replaced by a marker that records the detection and no delivery -- expected [\"unreadable\",null,\"string\",null] got [\"unreadable\",null,\"string\",\"2026-12-12T17:26:10.484Z\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "036132dfe417d0a56b6d46e7a554f5b6bcc36c60",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-12T17:19:26.256Z"
+ }
+]

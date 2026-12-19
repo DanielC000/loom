@@ -1,0 +1,61 @@
+chunk 5/20: 27 of 531 scenarios
+gateway-tokens-lifecycle
+audit-suggest-preset-and-end-me
+db-legacy-human-hold-column-migrates-to-held-once
+db-deleting-an-agent-keeps-durable-audit-events-and-drops-bookkeeping
+db-recycling-a-worker-moves-its-scheduled-wakes-to-the-successor
+merge-batch-of-one-already-landed-branch-finishes-through-the-fallback-without-a-new-commit-or-a-gate
+manager-checkout-refuses-a-trusted-branch-whose-tip-moved-by-any-route-and-names-the-mismatch-odd
+mcp-manager-requests-list-filters-hides-consumed-and-never-consumes
+mcp-wake-me-echoes-the-server-clock
+mcp-session-boot-reflects-the-project-permission-mode-and-role-pins
+orch-gate-history-fields-opid-scope-and-surface
+connections-store-no-tool-on-any-surface-and-no-plaintext-at-rest
+cli-parses-its-arguments-and-refuses-bad-ones
+rest-internal-update-is-refused-through-the-trusted-proxy-listener
+rest-remote-tier-wall-classifies-every-route
+companion-board-writes-confirm-and-authored-content
+contract-responses-orchestration-fleet-and-landing
+contract-tools-list-assistant
+e2e-gateway-remote-terminal-is-view-only
+presets-crud-and-validation
+merge-quarantine-clear-by-id-and-by-path
+internal-update-refused-for-a-from-source-daemon
+manager-checkout-refuses-unsafe-branches
+rest-project-create-validation
+session-transcript-and-paging
+session-unknown-ids
+mcp-mounts-follow-session-role
+
+(node:21740) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  gateway-tokens-lifecycle  a gateway token is minted with its plaintext once, listed without a secret, paused, rotated and hard-deleted  (17 checks, 1507ms)
+PASS  audit-suggest-preset-and-end-me  preset_suggestion_suggest files a pending suggestion once and dedupes against suggestions and presets, and end_me stops the auditor's own session  (8 checks, 8965ms)
+PASS  db-legacy-human-hold-column-migrates-to-held-once  a board with a humanHold or roleless blocked column is migrated at the first boot over it: its cards become held by a human in the ready lane, the column leaves the stored layout, an untouched board is not rewritten, and the one-shot marker stops a later boot from moving more  (8 checks, 5737ms)
+PASS  db-deleting-an-agent-keeps-durable-audit-events-and-drops-bookkeeping  deleting an agent removes its sessions' bookkeeping events but keeps the durable-audit ones, which stay findable by project through the project id stamped on them and invisible to another project; deleting a whole project wipes both  (8 checks, 25045ms)
+PASS  db-recycling-a-worker-moves-its-scheduled-wakes-to-the-successor  when a manager recycles a worker, the wakes the worker had scheduled move to the successor with their notes, none is left on the retired session, and the owner can still resume the retired session by hand  (8 checks, 27590ms)
+PASS  merge-batch-of-one-already-landed-branch-finishes-through-the-fallback-without-a-new-commit-or-a-gate  a merge_batch naming one branch whose work main already carries routes it to the per-branch fallback as started, adds no commit and runs no gate, files exactly one merge_done and moves the card to done, and naming it again changes nothing  (7 checks, 30542ms)
+PASS  manager-checkout-refuses-a-trusted-branch-whose-tip-moved-by-any-route-and-names-the-mismatch-odd  (the odd-numbered routes of ten) after a trusted branch's tip is moved outside Loom by delete and recreate, branch -f onto a descendant or an unrelated commit, a forged porcelain-looking update-ref message, a commit made through a parked worktree or a commit carrying a forged Loom trailer, project_checkout_branch refuses the switch and files a HIGH alert whose evidence names untrusted-tip-mismatch, also when canonical was already checked out on the moved branch, while an untouched trusted branch switches  (16 checks, 155728ms)
+PASS  mcp-manager-requests-list-filters-hides-consumed-and-never-consumes  requests_list is scoped to the caller's project with no projectId argument, filters by state and type, hides consumed rows unless asked, narrows to the caller's own agent with mine, and reading never changes a request's state  (20 checks, 17514ms)
+PASS  mcp-wake-me-echoes-the-server-clock  wake_me keeps its wake id and UTC time, adds a local rendering of the wake time and the server's own now stamp (UTC and local) that matches the moment of the call, and rejects a wake in the past with an error that carries the same stamp  (7 checks, 5067ms)
+PASS  mcp-session-boot-reflects-the-project-permission-mode-and-role-pins  a plain session in a project whose human-set mode is plan or default (with no startup mode cycles) boots in that mode, a spawned worker is pinned out of it, and the Setup Assistant (which cannot leave plan mode) carries ExitPlanMode in its disallowed tools while the Lead does not  (13 checks, 13684ms)
+PASS  orch-gate-history-fields-opid-scope-and-surface  gate_history rows carry duration, cap, concurrency, the op id that gate_status resolves and gateRan, are scoped to the caller's own project, and the tool is absent from a worker's surface  (12 checks, 73238ms)
+PASS  connections-store-no-tool-on-any-surface-and-no-plaintext-at-rest  no agent surface (worker, assistant, setup, platform) exposes a connection or host-key tool, and a stored connection secret appears nowhere in the daemon's data directory  (32 checks, 22759ms)
+PASS  cli-parses-its-arguments-and-refuses-bad-ones  loom --help and -h list the commands, --version and -v print the daemon's version, and an unknown command or flag, a port outside 1-65535 or not a number, and an unknown or empty update channel exit 2 with a message naming the problem and nothing on stdout  (33 checks, 1632ms)
+PASS  rest-internal-update-is-refused-through-the-trusted-proxy-listener  POST /internal/update reaching the daemon through the trusted-proxy listener, with a gateway token or with the loopback secret, is refused 403 and starts nothing, while the same POST from the loopback surface with the secret is still the from-source 409  (3 checks, 3036ms)
+PASS  rest-remote-tier-wall-classifies-every-route  through the trusted-proxy listener every route of the reference's route table is Tier 0 (403 forbidden even with a valid token, and with none) unless it is on the Tier-1 allowlist (401 without a token, past the wall with one), the webhook ingress is not reachable there, and an unmatched write or a spoofed X-Forwarded-For does not get past it  (17 checks, 3419ms)
+PASS  companion-board-writes-confirm-and-authored-content  board_create and board_update act only on act-granted projects from the owner's own turn with the owner's own words, confirm once then stay warm, authored_content_grant lets one write author its own text, and board_relocate always confirms  (27 checks, 17171ms)
+PASS  contract-responses-orchestration-fleet-and-landing  worker_spawn, worker_list, worker_status, the merge review, worker_merge_confirm and the worker's own run_gate, gate_status, worker_report and directive_status answer with their full pinned response shapes  (17 checks, 32481ms)
+PASS  contract-tools-list-assistant  a Companion (assistant role) session's mounts, its own loom-tasks list included, are pinned in full  (7 checks, 795ms)
+PASS  e2e-gateway-remote-terminal-is-view-only  a remote /ws/term viewer is told readOnly first, its stdin never reaches the engine while a loopback viewer's does, and host shells are refused outright  (10 checks, 8761ms)
+PASS  presets-crud-and-validation  preset prompts are created, edited and deleted with field validation, and unknown ids are a 404 on edit  (13 checks, 21ms)
+PASS  merge-quarantine-clear-by-id-and-by-path  a latch is cleared by its id or by its recorded repo path (never by a wrong one), each answer names what was lifted, and a later raise on the same repo latches and clears again  (15 checks, 105068ms)
+PASS  internal-update-refused-for-a-from-source-daemon  POST /internal/update refuses with 409 on a daemon that is not a packaged install, and needs the loopback secret  (3 checks, 15ms)
+PASS  manager-checkout-refuses-unsafe-branches  project_checkout_branch refuses option-like, range, ref-path and reflog branch names, absent branches, and creation before a landing has established trust  (9 checks, 6483ms)
+PASS  rest-project-create-validation  project create rejects missing name, non-git and missing repo  (4 checks, 152ms)
+PASS  session-transcript-and-paging  a session's transcript is its turns in order, offset and limit page it with a continuation, bad paging is a 400 and an unknown session has no turns  (7 checks, 5001ms)
+PASS  session-unknown-ids  unknown session ids are refused cleanly across session routes  (3 checks, 15ms)
+PASS  mcp-mounts-follow-session-role  each session can reach exactly the MCP mounts its role was given, and no other router  (34 checks, 17282ms)
+
+27/27 scenarios green, 358 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+CHUNK 5/20 EXIT=0

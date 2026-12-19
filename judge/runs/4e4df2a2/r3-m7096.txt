@@ -1,0 +1,16 @@
+RAM-GATE FreePhysicalMemory=2714424KB min=524288KB waited=0s at 2026-12-12T13:47:26.664Z
+judgebox run, commit 72f5e84fb48bb59ac2ef9c1e7d4d0c87d1ad4525 tree 5db6ce851d4afe76dec054ea03fa40c983d63469 (card 4e4df2a2, leg mutants-r1, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/4e4df2a2/mutants-r1.json m7096
+MEM MemAvailable: 11143316 kB
+== control (unmutated): loom lib hook_consumer  ran=14 failed=0
+== m7096 a-capture-of-an-ended-run-still-writes  file=crates/loom/src/spawn/hook_consumer.rs  filter=hook_consumer
+-  if handle.snapshot().alive {
++  if true {
+m7096 KILLED ran=14 failed=1
+test spawn::hook_consumer::tests::a_capture_held_back_while_its_run_ends_writes_nothing_afterwards ... FAILED
+test result: FAILED. 13 passed; 1 failed; 0 ignored; 0 measured; 636 filtered out; finished in 0.78s
+thread 'spawn::hook_consumer::tests::a_capture_held_back_while_its_run_ends_writes_nothing_afterwards' (2040416) panicked at crates/loom/src/spawn/hook_consumer/tests.rs:344:5:
+  left: Some("eng-1")
+ right: None
+EXIT-mutants-r1=0
+EXIT=0

@@ -1,0 +1,30 @@
+{
+  "mode": "cargo",
+  "oses": ["windows", "linux"],
+  "packages": ["loom-store", "loom-contract"],
+  "testFilter": [
+    "edge_state::tests::",
+    "task_write::tests::",
+    "task_edges::tests::"
+  ],
+  "expectTests": [
+    "edge_state::tests::the_three_parts_commute",
+    "task_write::tests::the_enums_print_the_text_the_columns_store",
+    "task_write::tests::racing_checked_updates_of_one_base_apply_exactly_one_and_the_rest_see_the_winner",
+    "task_write::tests::the_checked_update_split_into_a_read_then_a_write_lets_every_racer_overwrite_the_others",
+    "task_write::tests::scans_racing_a_landing_never_clobber_it",
+    "task_write::tests::a_scan_that_decides_on_one_read_and_writes_in_another_clobbers_a_landing_in_between",
+    "task_write::tests::racing_blocker_fills_stamp_a_card_once_and_exactly_one_racer_wrote_it",
+    "task_write::tests::a_blocker_fill_split_into_a_read_then_a_write_lets_every_racer_believe_it_may_stamp",
+    "task_write::tests::a_relocation_that_fails_at_its_last_step_leaves_nothing_moved",
+    "task_write::tests::a_deletion_that_fails_at_the_row_delete_leaves_children_and_edges_alone",
+    "task_write::tests::a_delete_says_whether_a_request_names_the_card",
+    "task_write::tests::a_scan_never_overwrites_a_real_landing_with_a_different_sha",
+    "task_write::tests::the_store_methods_reach_the_free_functions",
+    "task_edges::tests::racing_patches_on_one_card_end_in_one_serial_result_never_a_mix",
+    "task_edges::tests::a_patch_split_into_a_read_then_a_diff_write_mixes_every_racer_s_edges",
+    "task_edges::tests::a_patch_whose_diff_fails_part_way_leaves_every_edge_as_it_was"
+  ],
+  "tag": "cargo-fdda7d4c-r2",
+  "retention_days": 7
+}

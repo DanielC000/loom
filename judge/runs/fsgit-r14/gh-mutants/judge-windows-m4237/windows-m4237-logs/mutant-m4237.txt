@@ -1,0 +1,15 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  db-backup-a-boot-snapshots-an-existing-database-with-the-data-a-crash-left-in-the-write-ahead-log-and-a-fresh-install-writes-none  a first boot of an empty home writes no snapshot; after a crash the next boot writes a snapshot with every committed row, named without a colon  (8 checks, 5348ms)
+        x (boot) the snapshot opens as a database with the rows the crashed daemon had committed -- expected [2,8] got ["unreadable","unreadable"]
+        x (boot) the three tasks written just before the crash are in it -- expected ["BACKUP-MARK-0","BACKUP-MARK-1","BACKUP-MARK-2"] got []
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 8 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:6388) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] db-backup-a-boot-snapshots-an-existing-database-with-the-data-a-crash-left-in-the-write-ahead-log-and-a-fresh-install-writes-none: kept <home>\AppData\Local\Temp\judge-failures\db-backup-a-boot-snapshots-an-existing-database-with-the-data-a-crash-left-in-th-1796276968906.log
+
+EXIT=1

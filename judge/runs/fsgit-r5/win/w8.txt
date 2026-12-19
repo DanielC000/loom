@@ -1,0 +1,3 @@
+OK   m2163-the-late-range-replays-the-workers-own-merge-commits  exit=1  killed (rule-3 confirmed) by merge-batch-retained-branch-late-revert-still-lands-after-the-worker-merged-main-into-it: x (older) the review's late-range subjects are the landing's: the revert and the new file's commit -- expected ["feat(judge): late-revert","feat(judge  640s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)

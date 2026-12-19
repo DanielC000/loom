@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m8012-duplicate-report-never-updates-its-card-in-place-r25",
+  "firstPass": "killed",
+  "scenario": "db-the-memory-duplicate-ticker-files-one-card-updates-it-in-place-keeps-a-closed-pairs-reviewed-and-resurfaces-an-edited-pair",
+  "check": "(3) a second sweep updates that same card in place: still one card with the same id, now naming both pairs -- expected [[\"55a87827-e1be-4e8c-8fbb-6e9c1e34d326\"],[true,true,true,true]] got [[\"55a87827-e1be-4e8c-8fbb-6e9c1e34d326\",\"2320da79-dd81-4097-a2ce-c01c84dada31\"],[true,true,false,false]]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(3) a second sweep updates that same card in place: still one card with the same id, now naming both pairs -- expected [[\"fbc28045-847d-4341-84f1-527cd3bdc64d\"],[true,true,true,true]] got [[\"fbc28045-847d-4341-84f1-527cd3bdc64d\",\"a2caea8a-ce25-438c-bf1c-0d93feca6cf1\"],[true,true,false,false]]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(3) a second sweep updates that same card in place: still one card with the same id, now naming both pairs -- expected [[\"694c1fe7-148b-48a2-b066-6aacd8f96d27\"],[true,true,true,true]] got [[\"694c1fe7-148b-48a2-b066-6aacd8f96d27\",\"f4e42e07-e533-4b44-94bf-e1512d6399b6\"],[true,true,false,false]]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "0f2ead519050533fe8aefb1c6cb961559e91f570",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-17T16:49:22.007Z"
+ }
+]

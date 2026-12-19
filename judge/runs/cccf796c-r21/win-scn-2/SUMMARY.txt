@@ -1,0 +1,14 @@
+sourceTree=bce9a075748b62362ef153aeec73a9196eedb2a9
+snapshotTree=c0c8f6fb2604614ed3a5e4985d1b6af94d2f9eb5
+jobsPlanned=1
+mode=scenarios
+tag=db-r21-scenarios-2
+oses=windows
+target=ts
+scenarios=db-context-watcher-nudge-state-persists-across-a-restart-paces-the-renudge-by-the-cadence-and-escalates-once-at-the-cap,db-context-emergency-interrupt-fires-once-per-manager-while-it-is-measured-in-every-new-turn-over-the-floor
+coverage=PARTIAL, the listed scenarios only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+windows-scenarios	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=e86dfdfad1a011f1fce986555eb5d61fbd8e4f78	run=49017274512.1

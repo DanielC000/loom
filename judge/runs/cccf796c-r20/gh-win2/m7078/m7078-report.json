@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7078-the-stale-event-drops-the-project-id",
+  "firstPass": "killed",
+  "scenario": "vault-ticker-files-one-stale-lock-event-per-lock-for-an-idle-vault-and-one-cleared-event-when-it-goes-and-never-removes-a-lock-or-flags-a-fresh-one",
+  "check": "(S diag) without A's stale event there is no alert marker either (a filed event that was not read would have left one) -- expected [true] got [false]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(S diag) without A's stale event there is no alert marker either (a filed event that was not read would have left one) -- expected [true] got [false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(S diag) without A's stale event there is no alert marker either (a filed event that was not read would have left one) -- expected [true] got [false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "7e59ffbe8ff60c79a1ff0758ece12059688e06fe",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-12T13:18:58.006Z"
+ }
+]

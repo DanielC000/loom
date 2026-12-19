@@ -1,0 +1,11 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  db-schedule-name-migrates-as-a-derived-default-and-managers-rename-without-blanking  a schedules table that predates the name column opens in place: the old schedule reads a name derived from its cron without one being stored, its index stays and a further boot keeps it; a manager's schedule_create threads a name or derives one, and schedule_update renames, ignores a blank name and leaves the name alone when it is omitted  (10 checks, 11156ms)
+        x a blank rename is ignored -- expected "Lunch check" got "Every day at 12:00 PM"
+
+0/1 scenarios green (stopped at first red: --bail), 10 checks, 0 skipped
+
+--- stderr ---
+(node:17460) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

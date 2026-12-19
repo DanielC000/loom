@@ -1,0 +1,9 @@
+{
+  "mode": "full",
+  "target": "rust",
+  "oses": ["linux", "windows"],
+  "shards": 8,
+  "chunks": [0],
+  "tag": "9951c833-chunk0",
+  "retention_days": 7
+}

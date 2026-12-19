@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=10778708KB min=2621440KB waited=0s at 2026-12-17T12:24:52.076Z
+OK   m8256-window-without-floor-stop-only  exit=1  killed (rule-3 confirmed) by mcp-worker-stop-of-a-large-unconfirmed-kickoff-warns-and-still-stops-and-no-other-stop-warns: x (2) the warning names the window in seconds and says it is advisory -- "this worker's turn-1 kickoff (12572 chars) had not yet confirmed and was sti  270s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

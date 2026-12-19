@@ -1,0 +1,13 @@
+RAM-GATE FreePhysicalMemory=2941552KB min=2621440KB waited=0s at 2026-12-13T13:44:05.775Z
+[diag] rt-red-check: kept <home>\AppData\Local\Temp\rts-CGJVXl\rt-red-check-1797169447606.log
+[diag] rt-thrown: kept <home>\AppData\Local\Temp\rts-CGJVXl\rt-thrown-1797169447624.log
+[diag] rt-no-checks: kept <home>\AppData\Local\Temp\rts-CGJVXl\rt-no-checks-1797169447636.log
+[diag] rt-red-check: kept <home>\AppData\Local\Temp\rts-CGJVXl\rt-red-check-1797169449374.log
+[diag] rt-thrown: kept <home>\AppData\Local\Temp\rts-CGJVXl\rt-thrown-1797169449382.log
+[diag] rt-no-checks: kept <home>\AppData\Local\Temp\rts-CGJVXl\rt-no-checks-1797169449390.log
+[diag] rt-teardown-only: kept <home>\AppData\Local\Temp\rts-CGJVXl\rt-teardown-only-1797169449406.log
+[diag] rt-leak: kept <home>\AppData\Local\Temp\rts-CGJVXl\rt-leak-1797169452957.log
+[diag] rt-leak: kept <home>\AppData\Local\Temp\rts-CGJVXl\rt-leak-1797169454788.log
+[diag] rt-teardown-fails: kept <home>\AppData\Local\Temp\rts-CGJVXl\rt-teardown-fails-1797169462981.log
+runner teardown selftest green
+EXIT=0

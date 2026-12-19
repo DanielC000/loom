@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=13478980KB min=2621440KB waited=3s at 2026-12-16T18:37:33.926Z
+OK   m7606-first-sight-resolver-is-treated-as-failed-without-waiting-on-a-batch-r40  exit=1  killed (rule-3 confirmed) by merge-batch-keeps-a-concurrent-watermark-when-its-first-sight-resolver-read-is-held-and-the-human-reset-lands-on-another-branch: x (setup) no defer streak row exists while the resolver read is held, before the reset or PATCH is sent -- expected null got "1"  348s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

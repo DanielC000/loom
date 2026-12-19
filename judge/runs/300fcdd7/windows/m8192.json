@@ -1,0 +1,12 @@
+{
+  "mode": "cargo",
+  "oses": ["windows"],
+  "packages": ["loom"],
+  "testFilter": ["boot::pin_tests::home_guard::"],
+  "expectTests": [
+    "boot::pin_tests::home_guard::a_store_opened_in_another_home_while_the_link_was_away_is_refused_by_the_shared_guards_opened_check"
+  ],
+  "expectOses": ["windows"],
+  "tag": "300fcdd7-m8192",
+  "retention_days": 7
+}

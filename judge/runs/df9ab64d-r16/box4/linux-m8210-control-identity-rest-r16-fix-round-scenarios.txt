@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=10974044KB min=2621440KB waited=0s at 2026-12-17T12:05:08.795Z
+OK   m8210-control-identity-rest-r16-fix-round-scenarios  exit=0  (control: must be green)  21s
+
+0/0 mutants killed (rule-3 confirmed); 0 no-op rewrite(s) 0 green; control green; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

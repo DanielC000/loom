@@ -1,0 +1,17 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-31f96ba1def79bf5eb602d1252b56398808ea829-1bfaaf76/packages/daemon/.judge-mutant-m00-control-identity/index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+PASS  db-a-report-held-for-a-recycled-manager-follows-it-to-its-successor  a worker's done report held behind a busy manager that then recycles itself is re-stored as a queued message naming the successor with the worker still the sender, the old stored message is marked delivered as superseded, and the successor receives the report exactly once while the predecessor never does after its recycle  (8 checks, 40710ms)
+PASS  db-a-report-held-behind-a-busy-manager-is-stored-and-redriven-after-a-crash  a worker's done report to a manager that is mid-turn is answered queued and stored as a durable agent-kind queued message from the worker carrying the id of its worker_report event, and after the daemon is killed and restarted the manager receives that report once, and the queued message is marked delivered  (9 checks, 21263ms)
+PASS  manager-checkout-refuses-a-branch-name-that-collides-by-case-or-directory  project_checkout_branch refuses to create or switch to a name that differs from an existing branch only by case (packed or loose) and a new name whose directory spelling collides with an existing branch, naming the real branch, without moving HEAD or creating a ref, while the exact spelling and a non-colliding sibling still work  (30 checks, 30117ms)
+        > callSettled b1-fsgit-r40-batch-watermark.mjs:18<-runner.mjs:283 merge_batch: answered 1487ms
+PASS  merge-batch-landing-advances-an-established-mainline-watermark-to-the-batch-head  after a solo landing has established the mainline watermark, a two-worker merge_batch landing moves it to the batch head on the same branch, read as the start of a created branch  (4 checks, 63132ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+4/4 scenarios green, 51 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:3271410) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=0

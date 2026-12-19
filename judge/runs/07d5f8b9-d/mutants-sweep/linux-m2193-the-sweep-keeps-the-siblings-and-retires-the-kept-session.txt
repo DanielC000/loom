@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=10484980KB min=2621440KB waited=0s at 2026-12-04T18:11:28.776Z
+OK   m2193-the-sweep-keeps-the-siblings-and-retires-the-kept-session  exit=1  killed (rule-3 confirmed) by db-a-recycle-retires-a-second-live-session-bound-to-the-same-task: x exactly one live session remains for the task: the successor -- expected ["e9a7e1d9-c701-4ff1-b940-d5b4d3c7f07c"] got ["e9a7e1d9-c701-4ff1-b940-d5b4  299s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

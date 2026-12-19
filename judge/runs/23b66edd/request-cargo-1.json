@@ -1,0 +1,23 @@
+{
+  "mode": "cargo",
+  "oses": ["windows", "linux"],
+  "packages": ["loom-contract"],
+  "testFilter": ["profile::session_grants::tests::", "profile::rebind_guard::tests::", "it_is_"],
+  "expectTests": [
+    "profile::session_grants::tests::a_locked_session_role_drops_a_subset_from_a_profile_of_another_role",
+    "profile::session_grants::tests::a_subset_is_kept_when_the_roles_agree_or_the_session_role_is_not_locked",
+    "profile::session_grants::tests::no_subset_and_an_empty_subset_are_both_nothing_to_drop",
+    "profile::session_grants::tests::the_dropped_reason_names_both_roles_and_a_missing_profile_role_as_null",
+    "profile::session_grants::tests::no_explicit_role_or_no_divergence_carries_nothing",
+    "profile::session_grants::tests::a_diverging_role_refuses_a_profile_grant_naming_it_with_its_own_reason",
+    "profile::session_grants::tests::a_diverging_role_refuses_the_agent_rows_own_grants_before_the_profiles",
+    "profile::session_grants::tests::a_harness_grant_is_exempt_for_a_transcript_root_deny_role_but_not_for_others",
+    "profile::session_grants::tests::a_role_less_profile_minted_as_worker_is_judged_on_the_agent_rows_grants_only",
+    "profile::session_grants::tests::fanned_out_grants_keep_their_exemption_on_the_role_less_worker_leg_only",
+    "profile::rebind_guard::tests::only_the_removal_of_restricted_tools_is_a_widening_rebind",
+    "it_is_off_by_default_and_follows_the_projects_own_override",
+    "it_is_exactly_resolve_configs_answer_for_every_input_so_the_two_paths_cannot_diverge"
+  ],
+  "tag": "cargo-23b66edd-1",
+  "retention_days": 7
+}

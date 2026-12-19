@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m3034-landing-a-worker-no-longer-drops-its-queued-report-copies",
+  "firstPass": "killed",
+  "scenario": "report-nudge-held-for-a-busy-manager-is-dropped-for-every-report-of-a-worker-once-its-branch-lands-and-not-for-another-worker",
+  "check": "(a) both copies of the landed worker left the queue and the other worker's copy stayed -- expected [0,0,1] got [1,1,1]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(a) both copies of the landed worker left the queue and the other worker's copy stayed -- expected [0,0,1] got [1,1,1]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(a) both copies of the landed worker left the queue and the other worker's copy stayed -- expected [0,0,1] got [1,1,1]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "78084cd995f397a2f27474eef3e96ab03c734c58",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T08:09:25.545Z"
+ }
+]

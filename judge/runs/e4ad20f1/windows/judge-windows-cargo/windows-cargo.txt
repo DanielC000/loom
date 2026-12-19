@@ -1,0 +1,170 @@
+RAM-GATE FreePhysicalMemory=13852088KB min=2621440KB waited=3s at 2026-12-08T02:30:18.556Z
+    Updating crates.io index
+ Downloading crates ...
+  Downloaded tracing-attributes v0.1.31
+  Downloaded icu_locale_core v2.4.0
+  Downloaded percent-encoding v2.3.2
+  Downloaded litemap v0.8.3
+  Downloaded form_urlencoded v1.2.2
+  Downloaded itoa v1.0.19
+  Downloaded serde_core v1.0.229
+  Downloaded potential_utf v0.1.6
+  Downloaded icu_provider v2.4.0
+  Downloaded pin-project-lite v0.2.17
+  Downloaded tokio-macros v2.7.2
+  Downloaded equivalent v1.0.3
+  Downloaded icu_normalizer_data v2.4.0
+  Downloaded utf_types v1.0.0
+  Downloaded idna_adapter v1.2.2
+  Downloaded stable_deref_trait v1.2.1
+  Downloaded base64 v0.23.1
+  Downloaded foldhash v0.2.0
+  Downloaded zerofrom v0.1.8
+  Downloaded windows-link v0.2.1
+  Downloaded yoke-derive v0.8.4
+  Downloaded zerofrom-derive v0.1.8
+  Downloaded zmij v1.0.23
+  Downloaded tinystr v0.8.5
+  Downloaded utf8_iter v1.1.0
+  Downloaded writeable v0.6.4
+  Downloaded displaydoc v0.2.7
+  Downloaded synstructure v0.14.0
+  Downloaded thiserror v2.0.21
+  Downloaded thiserror-impl v2.0.21
+  Downloaded zerovec-derive v0.11.7
+  Downloaded once_cell v1.21.4
+  Downloaded quote v1.0.47
+  Downloaded smallvec v1.16.5
+  Downloaded tracing-core v0.1.36
+  Downloaded unicode-ident v1.0.27
+  Downloaded yoke v0.8.4
+  Downloaded proc-macro2 v1.0.107
+  Downloaded serde_derive v1.0.229
+  Downloaded icu_collections v2.4.0
+  Downloaded indexmap v2.14.2
+  Downloaded mio v1.2.5
+  Downloaded serde v1.0.229
+  Downloaded socket2 v0.6.5
+  Downloaded url v2.5.8
+  Downloaded zerotrie v0.2.5
+  Downloaded memchr v2.8.3
+  Downloaded hashbrown v0.17.1
+  Downloaded icu_properties_data v2.4.0
+  Downloaded icu_properties v2.4.0
+  Downloaded idna v1.1.0
+  Downloaded zerovec v0.11.9
+  Downloaded serde_json v1.0.154
+  Downloaded syn v2.0.119
+  Downloaded syn v3.0.10
+  Downloaded icu_normalizer v2.4.0
+  Downloaded tracing v0.1.44
+  Downloaded tokio v1.54.1
+  Downloaded windows-sys v0.61.2
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling stable_deref_trait v1.2.1
+   Compiling utf_types v1.0.0
+   Compiling writeable v0.6.4
+   Compiling litemap v0.8.3
+   Compiling utf8_iter v1.1.0
+   Compiling icu_properties_data v2.4.0
+   Compiling icu_normalizer_data v2.4.0
+   Compiling serde_core v1.0.229
+   Compiling windows-link v0.2.1
+   Compiling smallvec v1.16.5
+   Compiling windows-sys v0.61.2
+   Compiling zmij v1.0.23
+   Compiling once_cell v1.21.4
+   Compiling hashbrown v0.17.1
+   Compiling syn v3.0.10
+   Compiling syn v2.0.119
+   Compiling serde v1.0.229
+   Compiling percent-encoding v2.3.2
+   Compiling serde_json v1.0.154
+   Compiling pin-project-lite v0.2.17
+   Compiling equivalent v1.0.3
+   Compiling thiserror v2.0.21
+   Compiling indexmap v2.14.2
+   Compiling form_urlencoded v1.2.2
+   Compiling socket2 v0.6.5
+   Compiling mio v1.2.5
+   Compiling synstructure v0.14.0
+   Compiling tracing-core v0.1.36
+   Compiling foldhash v0.2.0
+   Compiling memchr v2.8.3
+   Compiling itoa v1.0.19
+   Compiling base64 v0.23.1
+   Compiling tracing-attributes v0.1.31
+   Compiling zerofrom-derive v0.1.8
+   Compiling yoke-derive v0.8.4
+   Compiling zerovec-derive v0.11.7
+   Compiling displaydoc v0.2.7
+   Compiling tokio-macros v2.7.2
+   Compiling zerofrom v0.1.8
+   Compiling yoke v0.8.4
+   Compiling serde_derive v1.0.229
+   Compiling thiserror-impl v2.0.21
+   Compiling zerotrie v0.2.5
+   Compiling zerovec v0.11.9
+   Compiling tokio v1.54.1
+   Compiling tinystr v0.8.5
+   Compiling icu_locale_core v2.4.0
+   Compiling potential_utf v0.1.6
+   Compiling icu_collections v2.4.0
+   Compiling icu_provider v2.4.0
+   Compiling icu_normalizer v2.4.0
+   Compiling icu_properties v2.4.0
+   Compiling tracing v0.1.44
+   Compiling loom-pty v0.0.0 (D:\a\loom\loom\crates\loom-pty)
+   Compiling idna_adapter v1.2.2
+   Compiling idna v1.1.0
+   Compiling url v2.5.8
+   Compiling loom-contract v0.0.0 (D:\a\loom\loom\crates\loom-contract)
+   Compiling loom-engine v0.0.0 (D:\a\loom\loom\crates\loom-engine)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 37.88s
+     Running unittests src\lib.rs (target\debug\deps\loom_engine-9132e6114d5cedd6.exe)
+
+running 32 tests
+test modal::tests::a_closing_left_double_quote_quotes_the_footer ... ok
+test modal::tests::a_closing_right_single_quote_quotes_the_footer ... ok
+test modal::tests::a_closing_left_single_quote_quotes_the_footer ... ok
+test modal::tests::a_footer_chunk_landing_mid_render_of_the_own_prompt_is_ignored_only_while_its_turn_is_open ... ok
+test modal::tests::a_footer_that_continues_the_own_prompt_is_a_fragment_of_it ... ok
+test modal::tests::a_trust_question_ends_at_the_later_of_its_two_wordings ... ok
+test modal::tests::a_quoted_footer_gives_the_specific_classifier_no_footer ... ok
+test modal::tests::an_echo_holding_exactly_the_context_width_is_a_fragment ... ok
+test modal::tests::an_echo_one_unit_short_of_the_context_width_is_not_a_fragment ... ok
+test modal::tests::dismissal_is_a_composer_box_after_the_last_footer ... ok
+test modal::tests::dismissal_reads_the_last_box ... ok
+test modal::tests::fifteen_units_of_context_fail_the_fragment_minimum ... ok
+test modal::tests::bare_question_text_with_the_live_chrome_after_it_is_quoted ... ok
+test modal::tests::a_footer_inside_quotes_or_the_own_prompt_is_not_a_modal ... ok
+test modal::tests::idle_chrome_and_unquoted_prose_never_hide_a_footer ... ok
+test modal::tests::only_a_closing_quote_right_after_the_footer_quotes_it ... ok
+test modal::tests::only_a_full_screen_erase_resets_the_frame ... ok
+test modal::tests::option_rows_count_as_structure_and_a_box_after_the_last_of_it_is_stale ... ok
+test modal::tests::sixteen_units_of_context_pass_the_fragment_minimum ... ok
+test modal::tests::ordinary_output_and_half_footers_are_not_modals ... ok
+test modal::tests::the_echo_is_removed_from_sixteen_code_units ... ok
+test modal::tests::the_fixture_constants_load_from_the_ts_files ... ok
+test modal::tests::the_footer_ends_at_its_later_half ... ok
+test modal::tests::live_modals_are_named ... ok
+test modal::tests::the_footer_takes_the_last_enter_hint_across_wordings ... ok
+test modal::tests::the_last_footer_and_every_hint_wording_count ... ok
+test modal::tests::the_sessions_own_echoed_prompt_is_not_matched ... ok
+test modal::tests::the_synthetic_screens_name_what_hand_derivation_says ... ok
+test modal::tests::the_trust_file_shapes ... ok
+test modal::tests::stale_and_quoted_frames_are_not_modals ... ok
+test modal::tests::the_real_trust_dialog_and_its_quoted_reply ... ok
+test modal::tests::the_tail_is_capped_at_three_thousand_code_units ... ok
+
+test result: ok. 32 passed; 0 failed; 0 ignored; 0 measured; 304 filtered out; finished in 0.01s
+
+   Doc-tests loom_engine
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+EXIT=0

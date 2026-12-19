@@ -1,0 +1,47 @@
+chunk 9/20: 19 of 382 scenarios
+merge-gate-status-and-gate-next
+companion-lead-mode-flag-rules
+db-legacy-pending-gate-ops-table-and-columns
+mcp-vault-path-never-aliases-or-contains-a-code-repo
+mcp-lead-cannot-set-or-clear-the-human-only-harness-default
+batch-merge-lands-oldest-work-first-skips-a-main-forward-merge-drops-a-content-merge-and-forfeits-when-main-moves
+requests-amend-lead-surface-and-foreign-refusal
+tasks-title-type-guard-create-update-override
+contract-solo-landing-commit-message
+contract-tools-list-platform
+e2e-fleet-event-push-and-resync
+requests-decision-ask-answer-pull
+mcp-engine-driven-tool-call
+orch-agent-and-profile-admin
+worker-spawn-report-merge
+platform-schedules-and-requests
+rest-git-readonly
+session-spawn-recipe
+tasks-requests-reads-and-decision-index
+
+(node:33154) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  merge-gate-status-and-gate-next  the merge-gate status reports cadence and counters, gate-next marks the next landing as gated, and unknown projects or repos are 404  (9 checks, 983ms)
+PASS  companion-lead-mode-flag-rules  lead mode toggles on and off, is per companion, validates its body and target, and takes effect on the very next lever call  (13 checks, 9599ms)
+PASS  db-legacy-pending-gate-ops-table-and-columns  a DB with no pending-gate-ops table gets one at boot, a table in its original seven-column shape gains state, project, surfaced and verdict columns with legacy rows read as surfaced and pending, and a row settled before the verdict columns existed keeps its state and reads no verdict  (5 checks, 9599ms)
+PASS  mcp-vault-path-never-aliases-or-contains-a-code-repo  REST project create and every surface that rebinds a vault path (a manager's, the Lead's, the Setup Assistant's and the REST patch) refuse a vault path equal to, inside or above the project's code repo and accept a distinct one, leaving the old path in place  (19 checks, 14638ms)
+PASS  mcp-lead-cannot-set-or-clear-the-human-only-harness-default  the Lead's project_configure refuses to set the top-level harness key and refuses every unset spelling, descendant path and replace that would drop a stored one, leaves a string-prefix sibling alone, and the Setup Assistant's config tools have no unset parameter  (28 checks, 9096ms)
+fatal: unknown rev --write-tree
+PARTIAL  batch-merge-lands-oldest-work-first-skips-a-main-forward-merge-drops-a-content-merge-and-forfeits-when-main-moves  merge_batch lands branches oldest author date first whatever order they are named in, a branch carrying only a main-forward merge lands without it, a branch carrying a merge of other content is dropped, and a batch whose main moved during the gate is forfeited and lands nothing  (1 checks, 1 SKIPPED, 5746ms)
+        ~ SKIPPED the multi-branch merge_batch landing -- this host's git lacks merge-tree --write-tree (needs git >= 2.38)
+PASS  requests-amend-lead-surface-and-foreign-refusal  the Platform Lead amends its own ask and a project manager cannot amend the Lead's  (5 checks, 9996ms)
+PASS  tasks-title-type-guard-create-update-override  a type-shaped title with an unrecognised type is refused on create and update unless allowNonConventionalType, while prose, valid types and field-only patches pass  (10 checks, 4632ms)
+PASS  contract-solo-landing-commit-message  a solo-landed worker branch becomes one squash commit whose full message (card title subject, worker-commit body, reserved trailers) is pinned  (3 checks, 24317ms)
+PASS  contract-tools-list-platform  a platform lead's loom-tasks and loom-platform tools/list are pinned in full  (7 checks, 4597ms)
+PASS  e2e-fleet-event-push-and-resync  /ws/fleet pushes each orchestration event as it is appended, the frame equals the REST row, and a reconnect resyncs missed events from REST  (15 checks, 5040ms)
+PASS  requests-decision-ask-answer-pull  a decision ask is listed, the human's answer is validated against the offered options, and the manager's pull returns it once  (22 checks, 4858ms)
+PASS  mcp-engine-driven-tool-call  a prompt typed into the engine PTY drives a real MCP tool call that lands on the REST board  (3 checks, 4813ms)
+PASS  orch-agent-and-profile-admin  a manager lists, reads, edits, profiles and deletes agents in its own project, and refuses the unsafe cases  (18 checks, 4973ms)
+PASS  worker-spawn-report-merge  a manager spawns a worker on a card; its done report moves the card to review; the confirmed merge lands one conventional commit and retires the worker  (18 checks, 23914ms)
+PASS  platform-schedules-and-requests  schedule_update validates and applies edits, and the Lead's question tools ask, amend, resolve with the owner's words, cancel and pull  (25 checks, 9884ms)
+PASS  rest-git-readonly  git log/branches read-only views reflect the repo  (6 checks, 35ms)
+PASS  session-spawn-recipe  the engine is spawned interactively with the load-bearing flag set (never headless)  (9 checks, 4518ms)
+PASS  tasks-requests-reads-and-decision-index  task_requests_list and task_request_get read a card's Requests without consuming them and scope by task and project, and decisions_for indexes the anchors and records in the project's own repo  (19 checks, 9583ms)
+
+19/19 scenarios green, 235 checks, 1 skipped
+CHUNK 9/20 EXIT=0

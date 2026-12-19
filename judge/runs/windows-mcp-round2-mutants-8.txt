@@ -1,0 +1,4 @@
+OK   m767-dangling-blocker-counts-as-landed  exit=1  killed by mcp-deferral-behind-a-blocker-card-clears-only-when-it-lands: x (6) a dangling blocker leaves the card deferred without an error -- {"id":"4485917f-076b-49b9-ac8c-9b8b5ac61fec","projectId":"b62b36c5-bac3-4297-a86  10s
+OK   m768-deferral-state-never-persisted  exit=1  killed by mcp-deferral-behind-a-blocker-card-clears-only-when-it-lands: x (2) tasks_get reads it cleared once the blocker has landed, in the same response -- [false,"748128e1-f799-405d-84fa-836b9a468a37"]  10s
+OK   m769-auto-clear-keeps-the-blocker-edge  exit=1  killed by mcp-deferral-behind-a-blocker-card-clears-only-when-it-lands: x (2) tasks_get reads it cleared once the blocker has landed, in the same response -- [false,"373ed127-cf9f-4400-8e2c-4122b4d8846f"]  10s
+STALE MUTANT m770-auto-clear-drops-the-hold: pattern not found in mcp/tasks.js

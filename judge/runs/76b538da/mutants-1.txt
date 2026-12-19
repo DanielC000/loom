@@ -1,0 +1,48 @@
+RAM-GATE FreePhysicalMemory=3478472KB min=524288KB waited=1s at 2026-12-06T07:44:02.886Z
+judgebox run, commit 55e8738363ceae1dc955c68f748374f10d43620a tree 52bc7c2969c4ceb86a3c0b782630b3d1737df4a2 (card 76b538da, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 11476060 kB
+== control (unmutated): loom-mcp setup_tools::tests  ran=61 failed=0
+== p01 create-key-check-dropped  file=crates/loom-mcp/src/setup_tools/profile_writers.rs  filter=setup_tools::tests
+-  if let Some(error) = agent_profile_key_error(&raw) {
++  if let Some(error) = agent_profile_key_error(&raw).filter(|_| false) {
+p01 KILLED ran=61 failed=1
+test setup_tools::tests::profiles::profile_create_checks_the_forbidden_keys_before_anything_else ... FAILED
+test result: FAILED. 60 passed; 1 failed; 0 ignored; 0 measured; 39 filtered out; finished in 0.34s
+thread 'setup_tools::tests::profiles::profile_create_checks_the_forbidden_keys_before_anything_else' (1078310) panicked at crates/loom-mcp/src/setup_tools/tests/profiles.rs:24:5:
+  left: "the setup surface cannot create or edit a profile with role \"platform\" — only manager, worker, or no role are allowed (platform/auditor/workspace-auditor is elevated + human-only; assistant/setup are excluded here too, but because their session role — or, for \"setup\", this surface's own
+ right: "vaultWrite may not be set via an agent MCP tool — it grants write access into a human-reviewed vault corpus (human-only, via the Profiles UI / REST)"
+== p02 create-locked-skills-leg-dropped  file=crates/loom-mcp/src/setup_tools/profile_writers.rs  filter=setup_tools::tests
+-  setup_role_error(role).or_else(|| agent_locked_role_skills_error(&raw, role))
++  setup_role_error(role)
+p02 SURVIVED ran=61
+== p03 create-role-leg-dropped  file=crates/loom-mcp/src/setup_tools/profile_writers.rs  filter=setup_tools::tests
+-  setup_role_error(role).or_else(|| agent_locked_role_skills_error(&raw, role))
++  agent_locked_role_skills_error(&raw, role)
+p03 KILLED ran=61 failed=1
+test setup_tools::tests::profile_create_refuses_every_role_but_manager_worker_and_none_and_creates_nothing ... FAILED
+test result: FAILED. 60 passed; 1 failed; 0 ignored; 0 measured; 39 filtered out; finished in 0.34s
+thread 'setup_tools::tests::profile_create_refuses_every_role_but_manager_worker_and_none_and_creates_nothing' (1079231) panicked at crates/loom-mcp/src/setup_tools/tests.rs:351:9:
+== p04 create-reply-names-wrong-id  file=crates/loom-mcp/src/setup_tools/profile_writers.rs  filter=setup_tools::tests
+-  Ok(data(&valid.inserted_json(&id)))
++  Ok(data(&valid.inserted_json("x")))
+p04 SURVIVED ran=61
+== p05 update-locked-current-role-check-dropped  file=crates/loom-mcp/src/setup_tools/profile_writers.rs  filter=setup_tools::tests
+-  if let Some(error) = setup_locked_role_error(role_of(&existing), "a profile") {
++  if let Some(error) = setup_locked_role_error(role_of(&existing), "a profile").filter(|_| false) {
+p05 KILLED ran=61 failed=2
+test setup_tools::tests::profile_update_refuses_a_locked_profile_and_an_unknown_one ... FAILED
+test setup_tools::tests::profiles::profile_update_checks_the_current_role_before_the_patch_and_the_keys_before_validation ... FAILED
+test result: FAILED. 59 passed; 2 failed; 0 ignored; 0 measured; 39 filtered out; finished in 0.33s
+thread 'setup_tools::tests::profile_update_refuses_a_locked_profile_and_an_unknown_one' (1080200) panicked at crates/loom-mcp/src/setup_tools/tests.rs:383:9:
+thread 'setup_tools::tests::profiles::profile_update_checks_the_current_role_before_the_patch_and_the_keys_before_validation' (1080236) panicked at crates/loom-mcp/src/setup_tools/tests/profiles.rs:40:5:
+== p06 update-patch-id-kept  file=crates/loom-mcp/src/setup_tools/profile_writers.rs  filter=setup_tools::tests
+-  patch.shift_remove("id");
++  let _ = &patch;
+p06 KILLED ran=61 failed=1
+test setup_tools::tests::profiles::profile_update_drops_the_id_from_the_patch_and_never_touches_a_human_only_field ... FAILED
+test result: FAILED. 60 passed; 1 failed; 0 ignored; 0 measured; 39 filtered out; finished in 0.34s
+thread 'setup_tools::tests::profiles::profile_update_drops_the_id_from_the_patch_and_never_touches_a_human_only_field' (1080724) panicked at crates/loom-mcp/src/setup_tools/tests/profiles.rs:57:5:
+  left: (None, None, None)
+ right: (Some("rig-vault"), Some("Renamed"), Some(true))
+EXIT-mutants=0
+EXIT=0

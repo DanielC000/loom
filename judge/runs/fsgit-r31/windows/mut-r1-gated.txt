@@ -1,0 +1,10 @@
+RAM-GATE FreePhysicalMemory=4227064KB min=2621440KB waited=0s at 2026-12-10T02:16:23.539Z
+OK   m6700-the-several-file-weaker-pass-loses-its-one-retry-clause  exit=1  killed (rule-3 confirmed) by merge-batch-retries-two-failing-files-together-in-one-retry-and-words-the-pass-for-both: x the answer names both files, that the retry passed, and the two-file weaker-pass wording with the batch clause -- expected ["flaky-two-a,flaky-two-b  305s
+OK   m6701-the-merged-commit-map-cache-ignores-the-base  exit=1  killed (rule-3 confirmed) by boot-sweep-reads-two-bases-for-one-repository-when-two-projects-share-its-path: x the worker of the project with no watermark row was finalized: one merge done event, its card done, its worktree and branch gone -- expected [1,"don  602s
+OK   m6702-a-running-merge-gate-can-be-cancelled-by-the-manager  exit=1  killed (rule-3 confirmed) by merge-batch-refuses-the-managers-cancel-of-its-running-retry-and-still-lands-both: x the manager's cancel of the running retry is refused with the whole running-merge-gate reason, naming the same op -- expected ["not_cancelled","canc  301s
+OK   m6703-the-boot-sweep-skips-a-worker-when-no-watermark-row-names-a-branch-r31  exit=1  killed (rule-3 confirmed) by boot-sweep-finalizes-a-worker-landed-on-the-checked-out-branch-while-the-boot-tripwire-declines-to-seed-the-absent-row: x the worker landed on the checked-out branch was finalized: one merge done event, its card done, its worktree and branch gone -- expected [1,"done",f  724s
+OK   m6704-a-file-killed-on-a-timeout-is-never-recognised-r31  exit=1  killed (rule-3 confirmed) by merge-batch-words-a-timeout-killed-second-step-then-resumes-the-third-and-lands-both: x the batch landed both branches after the retry, with the timeout wording of the weaker pass for the batch of 2 -- expected [true,2,"flaky-batch-mid-  280s
+OK   m6705-control-identity-fsgit-r31-new-scenarios  exit=0  (control: must be green)  352s
+
+5/5 mutants killed (rule-3 confirmed) [5 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control green; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

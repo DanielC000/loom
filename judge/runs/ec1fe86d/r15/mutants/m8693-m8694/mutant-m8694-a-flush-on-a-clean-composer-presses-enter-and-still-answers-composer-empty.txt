@@ -1,0 +1,15 @@
+judge: target=unset elements=2 daemon=C:\Program Files\nodejs\node.exe <home>\.loom-worktrees\c36e8691-44d8-44ae-91ed-1bae3c632b33\rust-port\83bb2162aa1c\packages\daemon\.judge-mutant-m8694-a-flush-on-a-clean-composer-presses-enter-and-still-answers-composer-empty\index.js
+reference TS contract: primary main 011789bcace073c480903e597e6c820d759b50d5 (fix(orchestration): keep the parked notice for a resent wedged message), fork point 934382b4
+FAIL  pty-worker-flush-on-a-clean-composer-answers-composer-empty-and-writes-nothing-to-the-engine  worker_flush on an idle worker with nothing stranded answers ok:false composer-empty and the engine receives no byte before the next message's own paste  (3 checks, 28763ms)
+        x everything the engine received between the flush and the anchor's first byte is empty once paste markers are removed -- expected "" got "\r"
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 3 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries, 29 s wall
+
+--- stderr ---
+(node:3384) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] pty-worker-flush-on-a-clean-composer-answers-composer-empty-and-writes-nothing-to-the-engine: kept <home>\AppData\Local\Temp\judge-failures\pty-worker-flush-on-a-clean-composer-answers-composer-empty-and-writes-nothing-t-1797674101765.log
+
+EXIT=1

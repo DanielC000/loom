@@ -1,0 +1,12 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  rest-transcript-classifies-tool-results-and-keeps-image-only-turns  a transcript route read classifies an engine-submitted tool_result as role tool_result and not user, keeps its body, renders an image-only human turn as an [image] placeholder, marks a tool_result with an image sub-block with [image], and pairs a tool_use with its tool_result through the same short correlation tag  (10 checks, 5595ms)
+        x turn 2, an engine-submitted tool result, is role tool_result -- expected "tool_result" got "user"
+        x turn 4, a tool result whose only content is an image, is role tool_result -- expected "tool_result" got "user"
+
+0/1 scenarios green (stopped at first red: --bail), 10 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+
+--- stderr ---
+(node:3597) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

@@ -1,0 +1,5 @@
+OK   m1233-solo-shallow-check-at-the-top-is-gone  exit=1  killed by merge-confirm-refuses-a-shallow-canonical-repo-before-the-gate-and-lands-on-a-full-clone: x (SOLO) the gate never ran -- expected false got true  69s
+OK   m1234-batch-shallow-check-at-the-top-is-gone  exit=1  killed by merge-batch-refuses-a-shallow-canonical-repo-before-assembly-and-lands-on-a-full-clone: x (BATCH) fallback and landed are both present and empty -- {"ok":false,"opId":"740f681d-a546-4bab-8a18-c0e7e60a40fb","landed":[],"fallback":[{"worker  102s
+OK   m1235-shallow-detection-finds-nothing  exit=1  killed by merge-confirm-refuses-a-shallow-canonical-repo-before-the-gate-and-lands-on-a-full-clone: x (SOLO) the confirm is refused and flagged canonicalRepoShallow -- expected [false,true] got [false,null]  70s
+
+3/3 mutants killed; 0 no-op rewrite(s) 0 green; control NOT green / not run

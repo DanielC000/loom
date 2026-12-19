@@ -1,0 +1,13 @@
+diff --git a/crates/loom/src/rate_limit/watcher.rs b/crates/loom/src/rate_limit/watcher.rs
+index be936bf85..dd08bf786 100644
+--- a/crates/loom/src/rate_limit/watcher.rs
++++ b/crates/loom/src/rate_limit/watcher.rs
+@@ -74,7 +74,7 @@ impl<H: RateLimitHost + 'static> RateLimitWatcher<H> {
+             if self.cancel.is_cancelled() {
+                 return Ok(report);
+             }
+-            if !self.host.is_alive(&session.id) || self.caps.is_in_flight(&session.id) {
++            if !self.host.is_alive(&session.id) {
+                 continue;
+             }
+             if let Err(error) = self.step(&session, now_ms, &mut report).await {

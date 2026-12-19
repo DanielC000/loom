@@ -1,0 +1,16 @@
+RAM-GATE FreePhysicalMemory=1183916KB min=524288KB waited=1s at 2026-12-06T23:12:09.882Z
+judgebox run, commit f48d4f3da1eeb69a06f43f532eff6af784e15afc tree 4ae368cd736a2091911c0f327f501ecc04120d55 (card efa88b56, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: cargo fmt --all -- --check
+MEM MemAvailable: 11278148 kB
+Diff in <home>/loom-judge/efa88b56-fmt-1646/crates/loom-store/src/lib.rs:95:
+ pub use escalations::{TriageLink, TriagedEscalation};
+ pub use event_reads::{presence_key, seq_map_key, WorkerEventPresence};
+ pub use events::EventInput;
+-pub use home_lock::HomeLock;
+ pub use first_run::{FirstRunGate, FIRST_RUN_KEY};
++pub use home_lock::HomeLock;
+ pub use lockout::LockoutPolicy;
+ pub use mainline::{project_has_repo_key, LedgerRow, OwnedLandedCommit, Watermark};
+ pub use mcp_calls::NewMcpCall;
+EXIT-fmt=1
+EXIT=1

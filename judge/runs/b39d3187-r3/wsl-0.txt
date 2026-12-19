@@ -1,0 +1,39 @@
+RAM-GATE MemAvailable=7467216KB min=2621440KB waited=0s at 2026-12-01T23:50:18.052Z
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+(node:1482) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+        > callSettled b1-db-r2-landing.mjs:62<-runner.mjs:280 worker_merge_confirm: answered 809ms
+fatal: unknown rev --write-tree
+PARTIAL  db-landing-writes-one-merge-landing-started-before-merge-done-and-none-when-refused  a solo landing writes exactly one merge_landing_started with no branch field before its one merge_done; a landing the gate refuses writes none; a batch landing writes one per landed worker, marked as a batch, before that worker's own merge_done  (7 checks, 1 SKIPPED, 43771ms)
+        ~ SKIPPED the batch landing's markers -- this host's git lacks merge-tree --write-tree (needs git >= 2.38)
+PASS  merge-solo-confirm-is-not-fooled-by-a-forged-tip-advance-ref-and-never-refuses-an-unreviewed-worker  a worker that writes a refs/loom/tip-advance ref naming its reviewed tip does not launder a later commit, which is still refused, while a worker that was never reviewed lands as before  (3 checks, 44746ms)
+PARTIAL  merge-batch-retains-a-worktree-edited-during-the-gate-and-removes-a-clean-one  a merge_batch whose gate edits two candidates' worktrees without committing lands all three branches, keeps the two edited worktrees and their branches with the edited files listed on the landed rows, keeps the uncommitted files off main, and removes the clean third candidate's worktree and branch  (1 checks, 1 SKIPPED, 6575ms)
+        ~ SKIPPED the merge_batch landing -- this host's git lacks merge-tree --write-tree (needs git >= 2.38)
+PARTIAL  merge-batch-holds-a-branch-that-moved-during-the-gate-until-a-real-confirm-lands-it  a merge_batch candidate whose branch gained a commit while the batch gate ran lands only its gated work, keeps its branch, worktree, card and late commit and is flagged branchAdvancedDuringGate, while an unmoved sibling is finalized; a later batch reports it held without assembling or confirming it, even after it moved again, and only a real worker_merge_confirm lands the late commits  (1 checks, 1 SKIPPED, 6589ms)
+        ~ SKIPPED the merge_batch landing -- this host's git lacks merge-tree --write-tree (needs git >= 2.38)
+PARTIAL  merge-batch-keeps-reporting-a-retained-branch-held-after-its-branch-is-deleted-by-hand  a branch a batch retained is reported held, not started, with a reason naming worker_merge and that its commits were never gated, in a later batch, and still so once its branch ref was deleted by hand, with main unmoved  (1 checks, 1 SKIPPED, 6567ms)
+        ~ SKIPPED the merge_batch landing -- this host's git lacks merge-tree --write-tree (needs git >= 2.38)
+PASS  report-nudge-held-for-a-busy-manager-is-dropped-when-it-reads-that-exact-report-and-not-an-unread-earlier-one  a manager asleep holds the copies of a worker's progress report and its later done report; reading the latest report with worker_report_get drops only that copy, an unrelated queued message survives, reading the earlier report by id drops that copy too, re-reading changes nothing, the dropped copies' stored messages are marked handed off, and a third worker's unread report still reaches the manager  (18 checks, 93193ms)
+PARTIAL  report-nudge-held-for-a-busy-manager-is-dropped-for-each-worker-a-batch-landing-lands-and-not-for-another-worker  a manager asleep holds the done-report copies of two workers landed together by merge_batch and of a third worker left unlanded; once the batch has landed both, their copies are gone and their stored messages marked handed off, while the third worker's copy stays and reaches the manager when it wakes  (1 checks, 1 SKIPPED, 5506ms)
+        ~ SKIPPED the batch landing's report copies -- this host's git lacks merge-tree --write-tree (needs git >= 2.38)
+PASS  merge-gate-interval-counter-resets-after-a-green-periodic-gate  with interval 2 the first two landings are ungated, the third runs the real gate, and the counter then restarts so the fourth is ungated again  (1 checks, 82594ms)
+        > callSettled b1-pty-r3-merge.mjs:111<-runner.mjs:280 worker_merge_confirm: answered 793ms
+        > callSettled b1-pty-r3-merge.mjs:115<-runner.mjs:280 worker_merge_confirm: answered 791ms
+        > callSettled b1-pty-r3-merge.mjs:121<-runner.mjs:280 worker_merge_confirm: answered 803ms
+PASS  pty-merge-rejection-note-is-withheld-for-a-done-card-and-repeated-for-a-rerun-only-when-the-commit-differs  a merge whose gate fails notifies the manager once and reports notified true, a re-run of the same commit records its rejection but sends nothing more and reports notified false, a rejection for a new commit is a new note, and a rejection for a card already in the done lane is recorded but sent to nobody  (13 checks, 46029ms)
+        > callSettled contract-landings.mjs:28<-runner.mjs:280 worker_merge_confirm: answered 1366ms
+PASS  contract-solo-landing-commit-message  a solo-landed worker branch becomes one squash commit whose full message (card title subject, worker-commit body, reserved trailers) is pinned  (3 checks, 25661ms)
+PASS  merge-gate-runs-refuses-red-and-can-be-switched-off  a confirmed merge runs the project's gate command and lands only on green; a red gate leaves main and the worktree untouched; with the human-only merge gate off the landing is recorded as ungated  (6 checks, 63186ms)
+fatal: unknown rev --write-tree
+PARTIAL  orch-merge-batch  merge_batch lands several reviewed worker branches in one pass with one commit each, runs the gate once, and refuses an empty or single-branch batch  (6 checks, 1 SKIPPED, 60877ms)
+        ~ SKIPPED the two-branch merge_batch landing -- this host's git lacks merge-tree --write-tree (needs git >= 2.38)
+        > callSettled seq-gates.mjs:164<-seq-gates.mjs:71 worker_merge_confirm: answered 3586ms
+        > callSettled seq-gates.mjs:164<-seq-gates.mjs:71 worker_merge_confirm: answered 3589ms
+PARTIAL  seq-gate-queue  seeded gate-queue sequences (seeds 20261122,20261123, one fixed round plan per seed, every command kind per seed): the cap, arrival order, a strict cancel of a queued op, the retain-window replay, a merge reusing a worker's own green self-check, and a merge racing a run for the cap  (44 checks, 2 SKIPPED, 150869ms)
+        ~ SKIPPED gates seed 20261122: a merge after another landing is verified -- this host's git is older than 2.41 and has no --attr-source, which the daemon's verification of a union-merged branch needs (finding F7)
+        ~ SKIPPED gates seed 20261123: a merge after another landing is verified -- this host's git is older than 2.41 and has no --attr-source, which the daemon's verification of a union-merged branch needs (finding F7)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+13/13 scenarios green, 105 checks, 8 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+EXIT=0

@@ -1,0 +1,16 @@
+judge: target=unset elements=2 daemon=C:\hostedtoolcache\windows\node\22.24.0\x64\node.exe D:\a\loom\loom\packages\daemon\.judge-mutant-m00-control-identity\index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+PASS  mcp-parked-large-kickoff-is-escalated-at-the-next-boot-instead-of-nudged-and-never-twice  a large kickoff parked inside its window when the daemon stops draws, at the next boot, one kickoff_confirm_escalated event with source boot and one broken-spawn notice to its manager and no continuation nudge to the worker, and a further boot sends nothing more  (9 checks, 96283ms)
+PASS  mcp-parked-large-kickoff-escalates-on-a-timer-when-its-window-ends-and-a-kickoff-confirmed-inside-the-window-never-does  a large kickoff parked inside its window sends the softer notice at the park and the terminal broken-spawn notice with a timer-sourced escalation event when the window ends; a kickoff that confirms after the park but inside the window draws no escalation  (14 checks, 132620ms)
+PASS  mcp-large-held-message-after-a-completed-turn-and-a-resume-reads-no-pending-field-and-no-stop-warning  a resumed worker that completed a turn before its stop, and whose engine holds back a large message, reads no kickoffConfirmPending on worker_list and worker_status while its composer is marked large, and its stop carries no warning  (9 checks, 37871ms)
+PASS  stale-requests-of-a-busy-asker-escalate-as-one-event-each-in-one-pass-once-only-and-a-cancelled-one-never  three Requests planted as pending past the threshold while their asker is mid-turn each draw exactly one request_escalated event, all from one pass, a later marker Request escalates without re-firing them, and a planted cancelled Request of the same age draws none  (6 checks, 21632ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+4/4 scenarios green, 38 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:564) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=0

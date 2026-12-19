@@ -1,0 +1,18 @@
+sourceTree=ffda60f5f865acc040689732e2656a7d2a49f75e
+snapshotTree=3ab45447b6e1be51a035c89a6f6d1aaa1d058b05
+jobsPlanned=2
+mode=cargo
+tag=700606f3-contract-cargo
+oses=windows,linux
+packages=loom-contract
+locked=true
+testFilter=project_memory::
+expectTests=project_memory::tests::every_digest_tier_is_the_reference_byte_for_byte_with_the_closing_fence_added,project_memory::tests::the_floor_rule_and_the_lead_are_the_reference_cuts,project_memory::tests::the_recall_query_and_the_task_section_are_the_reference_words,project_memory::tests::trigger_globs_path_tokens_and_cited_keys_match_as_the_reference_does,project_memory::tests::the_kickoff_partition_and_the_pool_identity_are_the_reference,project_memory::tests::a_forged_frame_in_a_title_body_annotation_or_dropped_title_is_escaped_and_so_is_a_forged_closing_fence,project_memory::tests::the_digests_own_prefix_stays_live,project_memory::tests::a_forged_key_is_escaped_in_the_header_both_pointers_the_dropped_line_and_the_cited_line,project_memory::tests::a_frame_free_note_is_rendered_verbatim,project_memory::tests::control_and_invisible_characters_are_stripped_from_a_note_while_non_ascii_text_survives,project_memory::tests::a_title_that_strips_to_nothing_falls_back_to_the_key,project_memory::tests::the_frame_header_is_the_references,project_memory::text::tests::whitespace_runs_collapse_to_one_space_and_the_ends_are_trimmed,project_memory::text::tests::tokens_are_the_utf8_byte_length_over_four_rounded_up,project_memory::text::tests::locale_compare_orders_case_blind_first_then_lowercase_first
+expectOses=windows,linux
+coverage=PARTIAL, the listed packages or filter only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+linux-cargo	EXIT=0	tests=15 passed, 0 failed, 0 ignored	fileSymlink=ok	dirSymlink=ok	junction=ok	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=c38b974fa56345265a73f313d7fa798ffffeb2b1	run=49026172192.1
+windows-cargo	EXIT=0	tests=15 passed, 0 failed, 0 ignored	fileSymlink=ok	dirSymlink=ok	junction=ok	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=c38b974fa56345265a73f313d7fa798ffffeb2b1	run=49026172192.1

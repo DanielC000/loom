@@ -1,0 +1,248 @@
+RAM-GATE FreePhysicalMemory=3248396KB min=524288KB waited=0s at 2026-12-06T02:04:02.548Z
+judgebox run, commit f495cee77ad8319069fcba7baa17087c1f024c50 tree eadb98f3f8bfb5a44109cd6bc197c82e974817fe (card d666500e, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 11314676 kB
+== control (unmutated): loom-gateway preset_routes::tests  ran=11 failed=0
+== d01 preset-put-without-its-404  file=crates/loom-gateway/src/preset_routes.rs  filter=preset_routes::tests
+-  Ok(None) => return ApiError::not_found("preset prompt not found").into_response(),
++  Ok(None) => {}
+d01 KILLED ran=11 failed=1
+test preset_routes::tests::an_update_answers_404_before_it_reads_the_body_and_then_checks_label_prompt_position_in_order ... FAILED
+test result: FAILED. 10 passed; 1 failed; 0 ignored; 0 measured; 432 filtered out; finished in 0.08s
+thread 'preset_routes::tests::an_update_answers_404_before_it_reads_the_body_and_then_checks_label_prompt_position_in_order' (3276759) panicked at crates/loom-gateway/src/preset_routes/tests.rs:92:5:
+  left: (400, "label must be a string")
+ right: (404, "preset prompt not found")
+== d02 preset-put-accepts-a-non-finite-position  file=crates/loom-gateway/src/preset_routes.rs  filter=preset_routes::tests
+-  position.as_f64().filter(|p| p.is_finite())
++  position.as_f64()
+d02 SURVIVED ran=11
+== d03 preset-put-skips-a-position-that-is-not-a-number  file=crates/loom-gateway/src/preset_routes.rs  filter=preset_routes::tests
+-  None => return Err("position must be a finite number".into()),
++  None => {}
+d03 KILLED ran=11 failed=1
+test preset_routes::tests::an_update_answers_404_before_it_reads_the_body_and_then_checks_label_prompt_position_in_order ... FAILED
+test result: FAILED. 10 passed; 1 failed; 0 ignored; 0 measured; 432 filtered out; finished in 0.08s
+thread 'preset_routes::tests::an_update_answers_404_before_it_reads_the_body_and_then_checks_label_prompt_position_in_order' (3277467) panicked at crates/loom-gateway/src/preset_routes/tests.rs:7:46:
+== d04 preset-create-checks-the-prompt-before-the-label  file=crates/loom-gateway/src/preset_routes.rs  filter=preset_routes::tests
+-  validate_preset_field("label", input.get("label"), PRESET_LABEL_MAX)
+        .or_else(|| validate_preset_field("prompt", input.get("prompt"), PRESET_PROMPT_MAX));
++  validate_preset_field("prompt", input.get("prompt"), PRESET_PROMPT_MAX)
+        .or_else(|| validate_preset_field("label", input.get("label"), PRESET_LABEL_MAX));
+d04 BAD-SPEC old occurs 0 times
+== d05 preset-create-stores-the-label-untrimmed  file=crates/loom-gateway/src/preset_routes.rs  filter=preset_routes::tests
+-  .preset_create(js_trim(&text(&input, "label")).to_owned(), text(&input, "prompt"))
++  .preset_create(text(&input, "label"), text(&input, "prompt"))
+d05 KILLED ran=11 failed=1
+test preset_routes::tests::a_preset_is_created_trimmed_at_the_end_of_the_list_edited_and_deleted ... FAILED
+test result: FAILED. 10 passed; 1 failed; 0 ignored; 0 measured; 432 filtered out; finished in 0.07s
+thread 'preset_routes::tests::a_preset_is_created_trimmed_at_the_end_of_the_list_edited_and_deleted' (3277808) panicked at crates/loom-gateway/src/preset_routes/tests.rs:41:5:
+  left: (String("  Go  "), String("  keep my spaces  "), Number(0))
+ right: (String("Go"), String("  keep my spaces  "), Number(0))
+== d06 preset-create-trims-the-prompt  file=crates/loom-gateway/src/preset_routes.rs  filter=preset_routes::tests
+-  .preset_create(js_trim(&text(&input, "label")).to_owned(), text(&input, "prompt"))
++  .preset_create(js_trim(&text(&input, "label")).to_owned(), js_trim(&text(&input, "prompt")).to_owned())
+d06 KILLED ran=11 failed=1
+test preset_routes::tests::a_preset_is_created_trimmed_at_the_end_of_the_list_edited_and_deleted ... FAILED
+test result: FAILED. 10 passed; 1 failed; 0 ignored; 0 measured; 432 filtered out; finished in 0.07s
+thread 'preset_routes::tests::a_preset_is_created_trimmed_at_the_end_of_the_list_edited_and_deleted' (3278163) panicked at crates/loom-gateway/src/preset_routes/tests.rs:41:5:
+  left: (String("Go"), String("keep my spaces"), Number(0))
+ right: (String("Go"), String("  keep my spaces  "), Number(0))
+== d07 conflict-text-drops-the-is  file=crates/loom-gateway/src/preset_routes.rs  filter=preset_routes::tests
+-  format!("suggestion {id} is already {}", status.as_str())
++  format!("suggestion {id} already {}", status.as_str())
+d07 KILLED ran=11 failed=3
+test preset_routes::tests::adopting_makes_a_preset_and_a_second_adopt_or_a_dismiss_is_a_409_naming_the_status ... FAILED
+test preset_routes::tests::an_unknown_suggestion_is_a_404_and_a_status_outside_the_three_is_named_as_stored ... FAILED
+test preset_routes::tests::dismissing_marks_it_and_a_second_dismiss_or_an_adopt_is_a_409_naming_the_status ... FAILED
+thread 'preset_routes::tests::adopting_makes_a_preset_and_a_second_adopt_or_a_dismiss_is_a_409_naming_the_status' (3278542) panicked at crates/loom-gateway/src/preset_routes/tests.rs:224:9:
+  left: (409, "suggestion ed00f784-a291-4e58-8109-db3fd484ab2c already adopted")
+ right: (409, "suggestion ed00f784-a291-4e58-8109-db3fd484ab2c is already adopted")
+thread 'preset_routes::tests::an_unknown_suggestion_is_a_404_and_a_status_outside_the_three_is_named_as_stored' (3278545) panicked at crates/loom-gateway/src/preset_routes/tests.rs:262:5:
+== d08 a-non-pending-suggestion-is-a-400-not-a-409  file=crates/loom-gateway/src/preset_routes.rs  filter=preset_routes::tests
+-  ErrorKind::Conflict, format!("suggestion
++  ErrorKind::Invalid, format!("suggestion
+d08 KILLED ran=11 failed=3
+test preset_routes::tests::adopting_makes_a_preset_and_a_second_adopt_or_a_dismiss_is_a_409_naming_the_status ... FAILED
+test preset_routes::tests::an_unknown_suggestion_is_a_404_and_a_status_outside_the_three_is_named_as_stored ... FAILED
+test preset_routes::tests::dismissing_marks_it_and_a_second_dismiss_or_an_adopt_is_a_409_naming_the_status ... FAILED
+thread 'preset_routes::tests::adopting_makes_a_preset_and_a_second_adopt_or_a_dismiss_is_a_409_naming_the_status' (3278890) panicked at crates/loom-gateway/src/preset_routes/tests.rs:224:9:
+  left: (400, "suggestion 74b47e21-a264-44a1-b1c8-de355ecfd675 is already adopted")
+ right: (409, "suggestion 74b47e21-a264-44a1-b1c8-de355ecfd675 is already adopted")
+thread 'preset_routes::tests::an_unknown_suggestion_is_a_404_and_a_status_outside_the_three_is_named_as_stored' (3278891) panicked at crates/loom-gateway/src/preset_routes/tests.rs:262:5:
+== d09 suggestion-404-text-is-the-preset-one  file=crates/loom-gateway/src/preset_routes.rs  filter=preset_routes::tests
+-  const SUGGESTION_NOT_FOUND: &str = "preset prompt suggestion not found";
++  const SUGGESTION_NOT_FOUND: &str = "preset prompt not found";
+d09 KILLED ran=11 failed=1
+test preset_routes::tests::an_unknown_suggestion_is_a_404_and_a_status_outside_the_three_is_named_as_stored ... FAILED
+test result: FAILED. 10 passed; 1 failed; 0 ignored; 0 measured; 432 filtered out; finished in 0.07s
+thread 'preset_routes::tests::an_unknown_suggestion_is_a_404_and_a_status_outside_the_three_is_named_as_stored' (3279246) panicked at crates/loom-gateway/src/preset_routes/tests.rs:249:9:
+  left: (404, "preset prompt not found")
+ right: (404, "preset prompt suggestion not found")
+== d10 a-deduped-suggestion-answers-201  file=crates/loom-gateway/src/preset_routes.rs  filter=preset_routes::tests
+-  Ok(Suggested::Deduped { reason }) => Json(json!({ "deduped": true, "reason": reason })).into_response(),
++  Ok(Suggested::Deduped { reason }) => (StatusCode::CREATED, Json(json!({ "deduped": true, "reason": reason }))).into_response(),
+d10 KILLED ran=11 failed=1
+test preset_routes::tests::a_suggestion_is_stored_trimmed_and_a_repeat_of_any_known_text_answers_deduped_with_200 ... FAILED
+test result: FAILED. 10 passed; 1 failed; 0 ignored; 0 measured; 432 filtered out; finished in 0.08s
+thread 'preset_routes::tests::a_suggestion_is_stored_trimmed_and_a_repeat_of_any_known_text_answers_deduped_with_200' (3279597) panicked at crates/loom-gateway/src/preset_routes/tests.rs:184:5:
+  left: (201, Object {"deduped": Bool(true), "reason": String("this prompt has already been suggested")})
+ right: (200, Object {"deduped": Bool(true), "reason": String("this prompt has already been suggested")})
+== d11 suggestion-rationale-is-stored-untrimmed  file=crates/loom-gateway/src/preset_routes.rs  filter=preset_routes::tests
+-  .map(|r| js_trim(r).to_owned())
++  .map(|r| r.to_owned())
+d11 KILLED ran=11 failed=1
+test preset_routes::tests::a_suggestion_is_stored_trimmed_and_a_repeat_of_any_known_text_answers_deduped_with_200 ... FAILED
+test result: FAILED. 10 passed; 1 failed; 0 ignored; 0 measured; 432 filtered out; finished in 0.06s
+thread 'preset_routes::tests::a_suggestion_is_stored_trimmed_and_a_repeat_of_any_known_text_answers_deduped_with_200' (3279959) panicked at crates/loom-gateway/src/preset_routes/tests.rs:173:5:
+  left: (String("Ship it"), String("  you keep typing it  "), String("pending"))
+ right: (String("Ship it"), String("you keep typing it"), String("pending"))
+== d12 preset-put-stores-the-label-untrimmed  file=crates/loom-gateway/src/preset_routes.rs  filter=preset_routes::tests
+-  patch.label = Some(js_trim(&text(input, "label")).to_owned());
++  patch.label = Some(text(input, "label"));
+d12 KILLED ran=11 failed=1
+test preset_routes::tests::a_preset_is_created_trimmed_at_the_end_of_the_list_edited_and_deleted ... FAILED
+test result: FAILED. 10 passed; 1 failed; 0 ignored; 0 measured; 432 filtered out; finished in 0.07s
+thread 'preset_routes::tests::a_preset_is_created_trimmed_at_the_end_of_the_list_edited_and_deleted' (3280300) panicked at crates/loom-gateway/src/preset_routes/tests.rs:47:5:
+  left: (String(" New "), String("  keep my spaces  "), Number(5.5))
+ right: (String("New"), String("  keep my spaces  "), Number(5.5))
+== control (unmutated): loom-gateway archive_routes::tests  ran=10 failed=0
+== d13 a-negative-page-param-is-honoured  file=crates/loom-gateway/src/archive_routes.rs  filter=archive_routes::tests
+-  n.is_finite() && n >= 0.0
++  n.is_finite()
+d13 KILLED ran=10 failed=1
+test archive_routes::tests::limit_and_offset_are_read_like_number_and_the_limit_is_clamped_by_the_store ... FAILED
+test result: FAILED. 9 passed; 1 failed; 0 ignored; 0 measured; 433 filtered out; finished in 0.11s
+thread 'archive_routes::tests::limit_and_offset_are_read_like_number_and_the_limit_is_clamped_by_the_store' (3281023) panicked at crates/loom-gateway/src/archive_routes/tests.rs:145:9:
+  left: Number(1)
+ right: 100
+== d14 any-role-filters-the-cross-project-page  file=crates/loom-gateway/src/archive_routes.rs  filter=archive_routes::tests
+-  [role] if SessionRole::VALUES.contains(&role.as_str()) => Some(role.clone()),
++  [role] if !role.is_empty() => Some(role.clone()),
+d14 KILLED ran=10 failed=1
+test archive_routes::tests::the_cross_project_archive_filters_by_a_known_role_ignores_an_unknown_one_and_searches_project_names ... FAILED
+test result: FAILED. 9 passed; 1 failed; 0 ignored; 0 measured; 433 filtered out; finished in 0.11s
+thread 'archive_routes::tests::the_cross_project_archive_filters_by_a_known_role_ignores_an_unknown_one_and_searches_project_names' (3281387) panicked at crates/loom-gateway/src/archive_routes/tests.rs:189:9:
+  left: 0
+ right: 4
+== d15 the-parent-outranks-the-spawn-event  file=crates/loom-gateway/src/archive_routes.rs  filter=archive_routes::tests
+-  dispatcher.or(item.session.parent_session_id.as_ref())
++  item.session.parent_session_id.as_ref().or(dispatcher)
+d15 KILLED ran=10 failed=1
+test archive_routes::tests::the_dispatcher_is_the_spawn_event_manager_else_the_parent_else_null ... FAILED
+test result: FAILED. 9 passed; 1 failed; 0 ignored; 0 measured; 433 filtered out; finished in 0.13s
+thread 'archive_routes::tests::the_dispatcher_is_the_spawn_event_manager_else_the_parent_else_null' (3281748) panicked at crates/loom-gateway/src/archive_routes/tests.rs:101:5:
+  left: String("moved-to")
+ right: "original"
+== d16 a-snapshot-id-may-climb-out-of-the-root  file=crates/loom-gateway/src/archive_routes.rs  filter=archive_routes::tests
+-  !name.is_empty() && name != "." && name != ".." && !name.contains(['/', '\\', '\0'])
++  !name.is_empty()
+d16 SURVIVED ran=10
+== d17 a-linked-snapshot-directory-is-trusted  file=crates/loom-gateway/src/archive_routes.rs  filter=archive_routes::tests
+-  std::fs::canonicalize(root).is_ok_and(|real_root| real.starts_with(real_root))
++  real.exists()
+d17 KILLED ran=10 failed=1
+test archive_routes::tests::a_snapshot_directory_linked_out_of_the_root_does_not_count_for_the_single_read ... FAILED
+test result: FAILED. 9 passed; 1 failed; 0 ignored; 0 measured; 433 filtered out; finished in 0.11s
+thread 'archive_routes::tests::a_snapshot_directory_linked_out_of_the_root_does_not_count_for_the_single_read' (3282417) panicked at crates/loom-gateway/src/archive_routes/tests.rs:224:5:
+  left: Bool(true)
+ right: false
+== d18 the-search-text-is-never-read  file=crates/loom-gateway/src/archive_routes.rs  filter=archive_routes::tests
+-  query_values(uri, key).pop()
++  None
+d18 KILLED ran=10 failed=2
+test archive_routes::tests::a_search_narrows_the_page_before_it_is_cut_and_a_blank_search_is_none ... FAILED
+test archive_routes::tests::the_cross_project_archive_filters_by_a_known_role_ignores_an_unknown_one_and_searches_project_names ... FAILED
+test result: FAILED. 8 passed; 2 failed; 0 ignored; 0 measured; 433 filtered out; finished in 0.11s
+thread 'archive_routes::tests::a_search_narrows_the_page_before_it_is_cut_and_a_blank_search_is_none' (3282774) panicked at crates/loom-gateway/src/archive_routes/tests.rs:161:5:
+  left: (["a3", "a2", "a1"], Number(3))
+ right: (["a2"], Number(1))
+thread 'archive_routes::tests::the_cross_project_archive_filters_by_a_known_role_ignores_an_unknown_one_and_searches_project_names' (3282805) panicked at crates/loom-gateway/src/archive_routes/tests.rs:191:5:
+== d19 a-repeated-page-param-takes-the-last  file=crates/loom-gateway/src/archive_routes.rs  filter=archive_routes::tests
+-  [value] if !value.is_empty() => {
++  [.., value] if !value.is_empty() => {
+d19 KILLED ran=10 failed=1
+test archive_routes::tests::limit_and_offset_are_read_like_number_and_the_limit_is_clamped_by_the_store ... FAILED
+test result: FAILED. 9 passed; 1 failed; 0 ignored; 0 measured; 433 filtered out; finished in 0.11s
+thread 'archive_routes::tests::limit_and_offset_are_read_like_number_and_the_limit_is_clamped_by_the_store' (3283144) panicked at crates/loom-gateway/src/archive_routes/tests.rs:145:9:
+  left: Number(2)
+ right: 100
+== d20 a-page-row-never-has-a-snapshot  file=crates/loom-gateway/src/archive_routes.rs  filter=archive_routes::tests
+-  snapshots.get(&r.session.project_id).is_some_and(|ids| ids.contains(&r.session.id))
++  false
+d20 KILLED ran=10 failed=2
+test archive_routes::tests::a_project_archive_is_its_archived_sessions_newest_first_with_total_and_limit ... FAILED
+test archive_routes::tests::the_cross_project_archive_filters_by_a_known_role_ignores_an_unknown_one_and_searches_project_names ... FAILED
+test result: FAILED. 8 passed; 2 failed; 0 ignored; 0 measured; 433 filtered out; finished in 0.11s
+thread 'archive_routes::tests::a_project_archive_is_its_archived_sessions_newest_first_with_total_and_limit' (3283476) panicked at crates/loom-gateway/src/archive_routes/tests.rs:124:5:
+  left: [false, false, false]
+ right: [true, false, false]
+thread 'archive_routes::tests::the_cross_project_archive_filters_by_a_known_role_ignores_an_unknown_one_and_searches_project_names' (3283508) panicked at crates/loom-gateway/src/archive_routes/tests.rs:184:5:
+== d21 an-unknown-project-archive-is-an-empty-page  file=crates/loom-gateway/src/archive_routes.rs  filter=archive_routes::tests
+-  Ok(None) => return ApiError::not_found("project not found").into_response(),
++  Ok(None) => {}
+d21 KILLED ran=10 failed=1
+test archive_routes::tests::a_project_archive_is_its_archived_sessions_newest_first_with_total_and_limit ... FAILED
+test result: FAILED. 9 passed; 1 failed; 0 ignored; 0 measured; 433 filtered out; finished in 0.10s
+thread 'archive_routes::tests::a_project_archive_is_its_archived_sessions_newest_first_with_total_and_limit' (3283834) panicked at crates/loom-gateway/src/archive_routes/tests.rs:34:46:
+== d22 an-empty-page-param-is-a-zero  file=crates/loom-gateway/src/archive_routes.rs  filter=archive_routes::tests
+-  [value] if !value.is_empty() => {
++  [value] => {
+d22 KILLED ran=10 failed=1
+test archive_routes::tests::limit_and_offset_are_read_like_number_and_the_limit_is_clamped_by_the_store ... FAILED
+test result: FAILED. 9 passed; 1 failed; 0 ignored; 0 measured; 433 filtered out; finished in 0.11s
+thread 'archive_routes::tests::limit_and_offset_are_read_like_number_and_the_limit_is_clamped_by_the_store' (3284202) panicked at crates/loom-gateway/src/archive_routes/tests.rs:145:9:
+  left: Number(1)
+ right: 100
+== control (unmutated): loom-gateway tier::tests  ran=17 failed=0
+== d23 the-preset-update-is-a-public-route  file=crates/loom-gateway/src/lib.rs  filter=tier::tests
+-  .route(Tier::Human, Verb::Put, "/api/preset-prompts/{id}", preset_routes::update)
++  .route(Tier::Public, Verb::Put, "/api/preset-prompts/{id}", preset_routes::update)
+d23 KILLED ran=17 failed=10
+test remote_tier::tests::the_config_gets_are_public_on_loopback_and_refused_remotely_and_only_two_heads_are_admitted ... FAILED
+test remote_tier::tests::every_registered_row_is_tier_zero_remotely_unless_listed_and_a_head_never_inherits_its_gets_tier ... FAILED
+test remote_tier::tests::every_tier_one_row_is_a_registered_route_or_a_named_unported_one_and_never_both ... FAILED
+thread 'remote_tier::tests::the_config_gets_are_public_on_loopback_and_refused_remotely_and_only_two_heads_are_admitted' (3284876) panicked at crates/loom-gateway/src/tier.rs:162:9:
+thread 'remote_tier::tests::every_registered_row_is_tier_zero_remotely_unless_listed_and_a_head_never_inherits_its_gets_tier' (3284874) panicked at crates/loom-gateway/src/tier.rs:162:9:
+thread 'remote_tier::tests::every_tier_one_row_is_a_registered_route_or_a_named_unported_one_and_never_both' (3284875) panicked at crates/loom-gateway/src/tier.rs:162:9:
+thread 'tier::tests::a_method_a_route_does_not_answer_is_the_apps_json_404_and_is_never_guarded_first' (3284884) panicked at crates/loom-gateway/src/tier.rs:162:9:
+== d24 the-adopt-route-is-a-public-route  file=crates/loom-gateway/src/lib.rs  filter=tier::tests
+-  .route(Tier::Human, Verb::Post, "/api/preset-prompt-suggestions/{id}/adopt", preset_routes::adopt)
++  .route(Tier::Public, Verb::Post, "/api/preset-prompt-suggestions/{id}/adopt", preset_routes::adopt)
+d24 KILLED ran=17 failed=10
+test remote_tier::tests::the_config_gets_are_public_on_loopback_and_refused_remotely_and_only_two_heads_are_admitted ... FAILED
+test remote_tier::tests::every_registered_row_is_tier_zero_remotely_unless_listed_and_a_head_never_inherits_its_gets_tier ... FAILED
+test remote_tier::tests::every_tier_one_row_is_a_registered_route_or_a_named_unported_one_and_never_both ... FAILED
+thread 'remote_tier::tests::the_config_gets_are_public_on_loopback_and_refused_remotely_and_only_two_heads_are_admitted' (3285217) panicked at crates/loom-gateway/src/tier.rs:162:9:
+thread 'remote_tier::tests::every_registered_row_is_tier_zero_remotely_unless_listed_and_a_head_never_inherits_its_gets_tier' (3285215) panicked at crates/loom-gateway/src/tier.rs:162:9:
+thread 'remote_tier::tests::every_tier_one_row_is_a_registered_route_or_a_named_unported_one_and_never_both' (3285216) panicked at crates/loom-gateway/src/tier.rs:162:9:
+thread 'tier::tests::a_method_a_route_does_not_answer_is_the_apps_json_404_and_is_never_guarded_first' (3285225) panicked at crates/loom-gateway/src/tier.rs:162:9:
+== control (unmutated): loom-contract preset::tests  ran=3 failed=0
+== d25 the-preset-bound-counts-bytes  file=crates/loom-contract/src/preset.rs  filter=preset::tests
+-  (js_length(text) > max).then(
++  (text.len() > max).then(
+d25 KILLED ran=3 failed=1
+test preset::tests::the_bound_counts_utf16_code_units_and_the_text_is_not_trimmed_first ... FAILED
+test result: FAILED. 2 passed; 1 failed; 0 ignored; 0 measured; 90 filtered out; finished in 0.00s
+thread 'preset::tests::the_bound_counts_utf16_code_units_and_the_text_is_not_trimmed_first' (3286294) panicked at crates/loom-contract/src/preset.rs:94:9:
+  left: Some("label must be at most 4 characters")
+ right: None
+== d26 blank-means-rust-whitespace  file=crates/loom-contract/src/preset.rs  filter=preset::tests
+-  js_trim(text).is_empty()
++  text.trim().is_empty()
+d26 KILLED ran=3 failed=1
+test preset::tests::a_field_must_be_a_string_that_is_not_blank_and_within_its_bound ... FAILED
+test result: FAILED. 2 passed; 1 failed; 0 ignored; 0 measured; 90 filtered out; finished in 0.00s
+thread 'preset::tests::a_field_must_be_a_string_that_is_not_blank_and_within_its_bound' (3286573) panicked at crates/loom-contract/src/preset.rs:85:13:
+  left: None
+ right: Some("label must not be empty")
+== d27 the-rationale-bound-is-not-checked  file=crates/loom-contract/src/preset.rs  filter=preset::tests
+-  (js_length(text) > PRESET_RATIONALE_MAX).then(
++  (false && js_length(text) > PRESET_RATIONALE_MAX).then(
+d27 KILLED ran=3 failed=1
+test preset::tests::a_suggestion_checks_label_then_prompt_then_the_rationale ... FAILED
+test result: FAILED. 2 passed; 1 failed; 0 ignored; 0 measured; 90 filtered out; finished in 0.00s
+thread 'preset::tests::a_suggestion_checks_label_then_prompt_then_the_rationale' (3286848) panicked at crates/loom-contract/src/preset.rs:110:9:
+  left: None
+ right: Some("rationale must be at most 2000 characters")
+EXIT-mutants=0
+judge/runs/d666500e/leg.sh: line 33: unexpected EOF while looking for matching `"'
+EXIT=2

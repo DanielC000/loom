@@ -1,0 +1,263 @@
+[
+  {
+    "id": "lm01",
+    "name": "any-role-mounts-the-setup-surface",
+    "file": "crates/loom-mcp/src/setup_tools.rs",
+    "old": "caller.role() == Some(&SessionRole::Setup)",
+    "new": "caller.role().is_some() || caller.role().is_none()",
+    "crate": "loom-mcp",
+    "filter": "only_a_setup_session_mounts"
+  },
+  {
+    "id": "lm02",
+    "name": "the-enabled-predicate-is-ignored",
+    "file": "crates/loom-mcp/src/registry.rs",
+    "old": ".filter(move |d| (d.enabled)(ctx))",
+    "new": ".filter(move |_| true)",
+    "crate": "loom-mcp",
+    "filter": "condition"
+  },
+  {
+    "id": "lm03",
+    "name": "a-group-is-seen-by-every-named-role-and-more",
+    "file": "crates/loom-mcp/src/registry.rs",
+    "old": "(Self::Only(roles), Some(role)) => roles.contains(role),",
+    "new": "(Self::Only(roles), Some(role)) => roles.contains(role) || !roles.is_empty(),",
+    "crate": "loom-mcp",
+    "filter": "only_the_roles_of_a_group"
+  },
+  {
+    "id": "lm04",
+    "name": "profile-create-allows-platform",
+    "file": "crates/loom-mcp/src/setup.rs",
+    "old": "const ALLOWED_PROFILE_ROLES: [&str; 2] = [\"manager\", \"worker\"];",
+    "new": "const ALLOWED_PROFILE_ROLES: [&str; 3] = [\"manager\", \"worker\", \"platform\"];",
+    "crate": "loom-mcp",
+    "filter": "setup::tests"
+  },
+  {
+    "id": "lm05",
+    "name": "profile-create-allows-auditor",
+    "file": "crates/loom-mcp/src/setup.rs",
+    "old": "const ALLOWED_PROFILE_ROLES: [&str; 2] = [\"manager\", \"worker\"];",
+    "new": "const ALLOWED_PROFILE_ROLES: [&str; 3] = [\"manager\", \"worker\", \"auditor\"];",
+    "crate": "loom-mcp",
+    "filter": "setup::tests"
+  },
+  {
+    "id": "lm06",
+    "name": "profile-create-allows-workspace-auditor",
+    "file": "crates/loom-mcp/src/setup.rs",
+    "old": "const ALLOWED_PROFILE_ROLES: [&str; 2] = [\"manager\", \"worker\"];",
+    "new": "const ALLOWED_PROFILE_ROLES: [&str; 3] = [\"manager\", \"worker\", \"workspace-auditor\"];",
+    "crate": "loom-mcp",
+    "filter": "setup::tests"
+  },
+  {
+    "id": "lm07",
+    "name": "profile-create-allows-assistant",
+    "file": "crates/loom-mcp/src/setup.rs",
+    "old": "const ALLOWED_PROFILE_ROLES: [&str; 2] = [\"manager\", \"worker\"];",
+    "new": "const ALLOWED_PROFILE_ROLES: [&str; 3] = [\"manager\", \"worker\", \"assistant\"];",
+    "crate": "loom-mcp",
+    "filter": "setup::tests"
+  },
+  {
+    "id": "lm08",
+    "name": "profile-create-allows-setup",
+    "file": "crates/loom-mcp/src/setup.rs",
+    "old": "const ALLOWED_PROFILE_ROLES: [&str; 2] = [\"manager\", \"worker\"];",
+    "new": "const ALLOWED_PROFILE_ROLES: [&str; 3] = [\"manager\", \"worker\", \"setup\"];",
+    "crate": "loom-mcp",
+    "filter": "setup::tests"
+  },
+  {
+    "id": "lm09",
+    "name": "the-reserved-project-predicate-never-refuses",
+    "file": "crates/loom-mcp/src/setup.rs",
+    "old": "project.reserved.then_some(",
+    "new": "(project.reserved && false).then_some(",
+    "crate": "loom-mcp",
+    "filter": "reserved"
+  },
+  {
+    "id": "lm10",
+    "name": "a-project-writer-ignores-the-reserved-refusal",
+    "file": "crates/loom-mcp/src/setup_tools.rs",
+    "old": "setup_may_touch_project_error(&project) {\n            Some(refused) => Err(refusal(refused)),",
+    "new": "setup_may_touch_project_error(&project) {\n            Some(_) => Ok(project),",
+    "crate": "loom-mcp",
+    "filter": "reserved"
+  },
+  {
+    "id": "lm11",
+    "name": "the-locked-role-predicate-is-inverted",
+    "file": "crates/loom-mcp/src/setup.rs",
+    "old": "let role = role.filter(|r| LOCKED_PROFILE_ROLES.contains(r))?;",
+    "new": "let role = role.filter(|r| !LOCKED_PROFILE_ROLES.contains(r))?;",
+    "crate": "loom-mcp",
+    "filter": "locked"
+  },
+  {
+    "id": "lm12",
+    "name": "profile-update-skips-the-locked-role-refusal",
+    "file": "crates/loom-mcp/src/setup_tools.rs",
+    "old": "let locked = setup_locked_role_error(existing.role.as_ref().map(SessionRole::as_str), \"a profile\");",
+    "new": "let locked: Option<String> = None;",
+    "crate": "loom-mcp",
+    "filter": "profile_update_refuses"
+  },
+  {
+    "id": "lm13",
+    "name": "session-spawn-allows-platform",
+    "file": "crates/loom-mcp/src/setup.rs",
+    "old": "if role == \"manager\" || role == \"plain\" {",
+    "new": "if role == \"manager\" || role == \"plain\" || role == \"platform\" {",
+    "crate": "loom-mcp",
+    "filter": "spawn"
+  },
+  {
+    "id": "lm14",
+    "name": "an-agent-write-ignores-its-reserved-home",
+    "file": "crates/loom-mcp/src/setup_tools.rs",
+    "old": "setup_may_touch_agent_error(project.as_ref(),",
+    "new": "setup_may_touch_agent_error(None,",
+    "crate": "loom-mcp",
+    "filter": "an_agent_write_refuses"
+  },
+  {
+    "id": "lm15",
+    "name": "a-setup-tool-is-renamed-in-the-registry-asset",
+    "file": "crates/loom-mcp/assets/tools-setup.json",
+    "old": "\"name\": \"end_me\",",
+    "new": "\"name\": \"end_me_\",",
+    "crate": "loom-mcp",
+    "filter": "exactly_the_reference_inventory"
+  },
+  {
+    "id": "lm16",
+    "name": "daemon-restart-is-registered-under-the-wrong-condition",
+    "file": "crates/loom-mcp/assets/tools-orchestration-manager.json",
+    "old": "\"when\": \"supervised\"",
+    "new": "\"when\": \"peerLinks\"",
+    "crate": "loom-mcp",
+    "filter": "each_conditional_manager_tool"
+  },
+  {
+    "id": "lm17",
+    "name": "the-platform-role-sees-the-manager-tools",
+    "file": "crates/loom-mcp/src/orchestration.rs",
+    "old": "RoleSet::only([SessionRole::Manager])",
+    "new": "RoleSet::only([SessionRole::Manager, SessionRole::Platform])",
+    "crate": "loom-mcp",
+    "filter": "no_other_role_sees"
+  },
+  {
+    "id": "lm18",
+    "name": "a-full-session-row-is-the-whole-struct",
+    "file": "crates/loom-mcp/src/views.rs",
+    "old": "Value::Object(pick(&with_harness(row(session)), &SESSION_FIELDS))",
+    "new": "Value::Object(with_harness(row(session)))",
+    "crate": "loom-mcp",
+    "filter": "codex_provider"
+  },
+  {
+    "id": "lm19",
+    "name": "a-session-summary-is-the-whole-struct",
+    "file": "crates/loom-mcp/src/views.rs",
+    "old": "Value::Object(pick(&row(session), &SESSION_SUMMARY_FIELDS))",
+    "new": "Value::Object(row(session))",
+    "crate": "loom-mcp",
+    "filter": "codex_provider"
+  },
+  {
+    "id": "lm20",
+    "name": "the-session-env-mask-is-skipped-on-a-project-read",
+    "file": "crates/loom-mcp/src/views.rs",
+    "old": "redact_alert_webhook_in_config(&redact_session_env_in_config(&project.config))",
+    "new": "redact_alert_webhook_in_config(&project.config)",
+    "crate": "loom-mcp",
+    "filter": "session_env_masked"
+  },
+  {
+    "id": "lm21",
+    "name": "end-me-accepts-a-target-session",
+    "file": "crates/loom-mcp/src/setup_tools.rs",
+    "old": "struct Empty {}",
+    "new": "struct Empty {\n    #[serde(rename = \"sessionId\")]\n    _target: Option<String>,\n}",
+    "crate": "loom-mcp",
+    "filter": "end_me_takes_no_target"
+  },
+  {
+    "id": "lm22",
+    "name": "project-archive-writes-nothing",
+    "file": "crates/loom-mcp/src/setup_tools.rs",
+    "old": "self.store.project_archive(project.id.clone()).await.map_err(|e| store_error(&e))?;",
+    "new": "let _ = &self.store;",
+    "crate": "loom-mcp",
+    "filter": "project_archive_archives"
+  },
+  {
+    "id": "lm23",
+    "name": "profile-create-skips-the-role-refusal",
+    "file": "crates/loom-mcp/src/setup_tools.rs",
+    "old": "Ok(setup_role_error(role).map_or_else(|| unsupported(\"creating a profile\"), refusal))",
+    "new": "Ok(unsupported(\"creating a profile\"))",
+    "crate": "loom-mcp",
+    "filter": "profile_create_refuses"
+  },
+  {
+    "id": "lm24",
+    "name": "a-one-character-id-prefix-resolves",
+    "file": "crates/loom-mcp/src/views.rs",
+    "old": "if units(reference) >= MIN_ID_PREFIX_LEN {",
+    "new": "if units(reference) >= 1 {",
+    "crate": "loom-mcp",
+    "filter": "ambiguous_prefix"
+  },
+  {
+    "id": "lm25",
+    "name": "a-zero-limit-is-accepted",
+    "file": "crates/loom-mcp/src/setup_tools.rs",
+    "old": "if limit == Some(0) {",
+    "new": "if limit == Some(u64::MAX) {",
+    "crate": "loom-mcp",
+    "filter": "list_all_agents_answers"
+  },
+  {
+    "id": "lm26",
+    "name": "every-setup-lookup-uses-the-picker-list-that-hides-reserved-homes",
+    "file": "crates/loom-mcp/src/setup_tools.rs",
+    "old": "self.store.projects_list_all().await",
+    "new": "self.store.projects_list().await",
+    "crate": "loom-mcp",
+    "filter": "reserved"
+  },
+  {
+    "id": "lm27",
+    "name": "an-assignable-profile-is-never-refused",
+    "file": "crates/loom-mcp/src/setup_tools.rs",
+    "old": "match setup_assignable_profile_error(&profile) {",
+    "new": "match None::<String> {",
+    "crate": "loom-mcp",
+    "filter": "never_assignable"
+  },
+  {
+    "id": "lm28",
+    "name": "agent-create-skips-the-profile-checks",
+    "file": "crates/loom-mcp/src/setup_tools.rs",
+    "old": "if let Some(profile_id) = &a.profile_id {",
+    "new": "if let Some(profile_id) = a.profile_id.as_ref().filter(|_| false) {",
+    "crate": "loom-mcp",
+    "filter": "never_assignable"
+  },
+  {
+    "id": "lm29",
+    "name": "profile-get-drops-the-codex-provider",
+    "file": "crates/loom-mcp/src/views.rs",
+    "old": "\"codexProvider\",",
+    "new": "\"codexProviderX\",",
+    "crate": "loom-mcp",
+    "filter": "projects_the_codex_provider"
+  }
+]

@@ -1,0 +1,98 @@
+RAM-GATE FreePhysicalMemory=3060040KB min=524288KB waited=0s at 2026-12-08T12:14:22.914Z
+judgebox run, commit 14aff9818dd8c7d2aed87cd050b79bd2f04d9810 tree b3bf628a9c5d5d16557ec944fb33089cc44def77 (card fa1ec761, leg mutants-r1, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: for f in crates/loom-engine/src/deny_rules.rs crates/loom-engine/src/env.rs crates/loom-engine/src/fspath.rs crates/loom-engine/src/claude_config.rs crates/loom-engine/src/permission_rules.rs crates/loom/src/spawn_env.rs; do tr -d '\r' < $f > $f.lf && mv $f.lf $f; done; LOOM_TEST_NO_SKIP=1 timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/fa1ec761/mutants-r1.json 
+MEM MemAvailable: 11090268 kB
+== control (unmutated): loom-engine lib deny_rules::tests  ran=22 failed=0
+== m6457 the-relocated-root-is-not-folded  file=crates/loom-engine/src/claude_config.rs  filter=deny_rules::tests
+-  join_normalized(&self.user_settings_dir().to_string_lossy(), "projects", platform)
++  format!("{}/projects", self.user_settings_dir().to_string_lossy())
+m6457 KILLED ran=22 failed=3
+test deny_rules::tests::a_relocated_root_is_folded_the_way_node_path_join_folds_it_on_posix ... FAILED
+test deny_rules::tests::a_relocated_root_is_folded_the_way_node_path_join_folds_it_on_windows ... FAILED
+test deny_rules::tests::another_projects_absolute_rules_use_the_folded_root_too ... FAILED
+thread 'deny_rules::tests::a_relocated_root_is_folded_the_way_node_path_join_folds_it_on_posix' (3443924) panicked at crates/loom-engine/src/deny_rules/tests.rs:223:9:
+  left: ["Read(~/.claude/projects/**)", "Read(//srv/x/../claude/projects/**)"]
+ right: ["Read(~/.claude/projects/**)", "Read(//srv/claude/projects/**)"]
+thread 'deny_rules::tests::a_relocated_root_is_folded_the_way_node_path_join_folds_it_on_windows' (3443925) panicked at crates/loom-engine/src/deny_rules/tests.rs:238:9:
+== control (unmutated): loom lib spawn_env::tests  ran=25 failed=0
+== m6458 a-trailing-dot-id-is-accepted  file=crates/loom/src/spawn_env.rs  filter=spawn_env::tests
+-  && !id.ends_with('.')
++  
+m6458 KILLED ran=25 failed=1
+test spawn_env::tests::a_project_id_that_is_not_a_plain_token_is_refused_and_nothing_is_created ... FAILED
+test result: FAILED. 24 passed; 1 failed; 0 ignored; 0 measured; 59 filtered out; finished in 0.00s
+thread 'spawn_env::tests::a_project_id_that_is_not_a_plain_token_is_refused_and_nothing_is_created' (3453790) panicked at crates/loom/src/spawn_env/tests.rs:404:9:
+== control (unmutated): loom-engine lib permission_rules::tests  ran=7 failed=0
+== m6459 the-union-dedupes-within-its-batch  file=crates/loom-engine/src/permission_rules.rs  filter=permission_rules::tests
+-  deny.extend(missing);
++  for rule in missing { if !deny.contains(&rule) { deny.push(rule); } }
+m6459 KILLED ran=7 failed=1
+test permission_rules::tests::the_union_appends_what_the_list_lacked_before_the_batch_in_order_and_keeps_the_batchs_own_duplicates ... FAILED
+test result: FAILED. 6 passed; 1 failed; 0 ignored; 0 measured; 418 filtered out; finished in 0.00s
+thread 'permission_rules::tests::the_union_appends_what_the_list_lacked_before_the_batch_in_order_and_keeps_the_batchs_own_duplicates' (3454480) panicked at crates/loom-engine/src/permission_rules/tests.rs:53:5:
+  left: ["a", "b", "c", "d"]
+ right: ["a", "b", "c", "d", "c"]
+== m6459 the-union-dedupes-within-its-batch  file=crates/loom-engine/src/permission_rules.rs  filter=deny_rules::tests
+-  deny.extend(missing);
++  for rule in missing { if !deny.contains(&rule) { deny.push(rule); } }
+m6459 KILLED ran=22 failed=1
+test deny_rules::tests::two_projects_whose_repo_paths_encode_alike_yield_the_rule_twice_as_the_reference_does ... FAILED
+test result: FAILED. 21 passed; 1 failed; 0 ignored; 0 measured; 403 filtered out; finished in 0.00s
+thread 'deny_rules::tests::two_projects_whose_repo_paths_encode_alike_yield_the_rule_twice_as_the_reference_does' (3454883) panicked at crates/loom-engine/src/deny_rules/tests.rs:260:5:
+  left: 1
+ right: 2
+== control (unmutated): loom-engine lib env::tests  ran=52 failed=0
+== m6460 a-windows-env-name-match-is-case-sensitive  file=crates/loom-engine/src/env.rs  filter=env::tests
+-  EnvPlatform::Windows => a.to_uppercase() == b.to_uppercase(),
++  EnvPlatform::Windows => a == b,
+m6460 KILLED ran=52 failed=8
+test env::tests::a_name_matches_by_any_case_on_windows_and_exactly_on_posix ... FAILED
+test env::tests::a_session_env_real_home_opt_in_is_dropped_by_name_on_every_case_variant_on_windows_and_exactly_on_posix ... FAILED
+test env::tests::on_windows_a_session_entry_replaces_every_case_variant_of_an_inherited_name ... FAILED
+thread 'env::tests::a_name_matches_by_any_case_on_windows_and_exactly_on_posix' (3455698) panicked at crates/loom-engine/src/env/tests.rs:615:5:
+thread 'env::tests::a_session_env_real_home_opt_in_is_dropped_by_name_on_every_case_variant_on_windows_and_exactly_on_posix' (3455710) panicked at crates/loom-engine/src/env/tests.rs:256:5:
+thread 'env::tests::on_windows_a_session_entry_replaces_every_case_variant_of_an_inherited_name' (3455723) panicked at crates/loom-engine/src/env/tests.rs:231:5:
+thread 'env::tests::on_windows_every_case_variant_is_dropped_and_each_is_named' (3455725) panicked at crates/loom-engine/src/env/tests.rs:509:5:
+== m6461 the-windows-home-comparison-is-case-sensitive  file=crates/loom-engine/src/deny_rules.rs  filter=deny_rules::tests
+-  EnvPlatform::Windows => slashed.to_lowercase(),
++  EnvPlatform::Windows => slashed,
+m6461 KILLED ran=22 failed=2
+test deny_rules::tests::on_windows_the_two_spellings_are_one_when_only_the_case_or_the_slashes_differ ... FAILED
+test deny_rules::tests::on_windows_a_rebound_root_that_differs_from_the_home_only_in_case_or_slashes_adds_nothing ... FAILED
+test result: FAILED. 20 passed; 2 failed; 0 ignored; 0 measured; 403 filtered out; finished in 0.00s
+thread 'deny_rules::tests::on_windows_the_two_spellings_are_one_when_only_the_case_or_the_slashes_differ' (3456185) panicked at crates/loom-engine/src/deny_rules/tests.rs:96:5:
+  left: 4
+ right: 2
+thread 'deny_rules::tests::on_windows_a_rebound_root_that_differs_from_the_home_only_in_case_or_slashes_adds_nothing' (3456184) panicked at crates/loom-engine/src/deny_rules/tests.rs:271:5:
+== control (unmutated): loom-engine lib fspath::tests  ran=9 failed=0
+== m6462 the-verbatim-strip-re-encodes-a-non-unicode-path  file=crates/loom-engine/src/fspath.rs  filter=fspath::tests
+-  .map(|rest| OsString::from_vec(rest.to_vec()))
++  .map(|rest| OsString::from(String::from_utf8_lossy(rest).into_owned()))
+m6462 KILLED ran=9 failed=1
+test fspath::tests::a_path_that_is_not_unicode_keeps_its_bytes_through_the_prefix_strip_and_without_a_prefix ... FAILED
+test result: FAILED. 8 passed; 1 failed; 0 ignored; 0 measured; 416 filtered out; finished in 0.00s
+thread 'fspath::tests::a_path_that_is_not_unicode_keeps_its_bytes_through_the_prefix_strip_and_without_a_prefix' (3457062) panicked at crates/loom-engine/src/fspath.rs:191:9:
+  left: "C:\\caf�"
+ right: "C:\\caf\xE9"
+== m6463 a-relative-join-drops-a-leading-dot-dot  file=crates/loom-engine/src/fspath.rs  filter=fspath::tests
+-  _ => parts.push(".."),
++  _ => {}
+m6463 KILLED ran=9 failed=2
+test fspath::tests::a_posix_join_folds_dots_and_repeated_separators_the_way_node_does_and_never_makes_a_path_absolute ... FAILED
+test fspath::tests::a_windows_join_reads_drives_and_unc_shares_and_treats_both_slashes_as_separators ... FAILED
+test result: FAILED. 7 passed; 2 failed; 0 ignored; 0 measured; 416 filtered out; finished in 0.00s
+thread 'fspath::tests::a_posix_join_folds_dots_and_repeated_separators_the_way_node_does_and_never_makes_a_path_absolute' (3457464) panicked at crates/loom-engine/src/fspath.rs:221:9:
+  left: "up/projects"
+ right: "../up/projects"
+thread 'fspath::tests::a_windows_join_reads_drives_and_unc_shares_and_treats_both_slashes_as_separators' (3457467) panicked at crates/loom-engine/src/fspath.rs:237:9:
+== m6464 a-windows-drive-prefix-is-not-read  file=crates/loom-engine/src/fspath.rs  filter=fspath::tests
+-  if bytes.len() >= 2 && bytes[0].is_ascii_alphabetic() && bytes[1] == b':' {
++  if false {
+m6464 KILLED ran=9 failed=1
+test fspath::tests::a_windows_join_reads_drives_and_unc_shares_and_treats_both_slashes_as_separators ... FAILED
+test result: FAILED. 8 passed; 1 failed; 0 ignored; 0 measured; 416 filtered out; finished in 0.00s
+thread 'fspath::tests::a_windows_join_reads_drives_and_unc_shares_and_treats_both_slashes_as_separators' (3457852) panicked at crates/loom-engine/src/fspath.rs:230:9:
+  left: "b/projects"
+ right: "C:/b/projects"
+EXIT-mutants-r1=0
+EXIT=0

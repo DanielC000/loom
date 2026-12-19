@@ -1,0 +1,11 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  rest-no-gate-by-design-is-human-only  noGateByDesign round-trips on project create, PATCH and setup project-init, a non-boolean PATCH is a 400 that changes nothing, an unrelated PATCH leaves it, and neither operator surface's project_create, project_init or project_update accepts it (nothing created or renamed) or lists it in its schema, nor does a profile  (27 checks, 11969ms)
+        x a non-boolean PATCH is refused with its message -- expected [400,{"error":"noGateByDesign must be a boolean"}] got [200,{"id":"77cf1909-518b-4ece-a01f-855f5f6909e9","name":"ngbd2-9328-mwkhj9yl-2","repoPath":"<home>\\AppData\\Local\\Temp\\ljr-SSwolW","vaultPath":"","config":{},"createdAt":"2026-11-17T09:23:41.366Z","archivedAt":null,"reserved":false,"referenceRepos":[],"noGateByDesign":true,"denyGlobs":
+
+0/1 scenarios green (stopped at first red: --bail), 27 checks, 0 skipped
+
+--- stderr ---
+(node:9328) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

@@ -1,0 +1,18 @@
+judge: target=unset elements=2 daemon=C:\hostedtoolcache\windows\node\22.24.0\x64\node.exe D:\a\loom\loom\packages\daemon\.judge-mutant-m00-control-identity\index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+PASS  merge-quarantine-identity-clear-of-a-latch-strands-the-foreign-orphan-holding-its-token-and-says-so-and-clearing-the-orphan-directly-lifts-it  a clear by path of A lifts A, reports the latch kept and names the foreign orphan O and the clear-by-path route in its reason, leaves O held with both tokens (also after a restart), and a clear by path of O then lifts it  (7 checks, 4928ms)
+PASS  merge-quarantine-clear-of-a-latch-no-orphan-references-reports-no-kept-latch-and-no-reason  a clear by path of a latch whose record references no orphan file lifts it, reports no kept latch, no co-occupant and no reason  (1 checks, 3321ms)
+PASS  merge-quarantine-project-clear-of-a-latch-strands-the-foreign-orphan-holding-its-token-and-says-so  a clear of A through its project (POST /internal/merge-quarantine/clear) lifts A, reports the latch kept and names the foreign orphan O and the clear-by-path route in its reason, and leaves O held with both tokens, also after a restart  (5 checks, 4824ms)
+PASS  merge-quarantine-project-clear-of-a-latch-no-orphan-references-reports-no-kept-latch-and-no-reason  a clear of A through its project of a latch whose record references no orphan file lifts it, reports no kept latch, no co-occupant and no reason  (1 checks, 3292ms)
+PASS  cli-start-detach-keys-the-start-guard-on-the-real-home-through-a-symlinked-ancestor-whether-or-not-the-home-exists  with the guard held for a real directory's .loom, loom start --detach on the same home reached through a symlinked or junctioned ancestor is refused both while the .loom directory does not exist and once it does  (6 checks, 1797ms)
+PASS  cli-start-detach-keys-the-start-guard-on-the-long-spelling-of-an-8dot3-short-home  on Windows with the guard held for a long-named directory, loom start --detach on the same directory spelt by its 8.3 short alias is refused  (4 checks, 225ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+6/6 scenarios green, 24 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:1256) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=0

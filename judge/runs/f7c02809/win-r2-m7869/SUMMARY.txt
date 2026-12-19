@@ -1,0 +1,17 @@
+sourceTree=4018341eb1416da14b16be5508e54f926171c4e4
+snapshotTree=8076df23272517087e95f95a70e29ab8c077fc91
+jobsPlanned=1
+mode=cargo
+tag=f7c02809-r2-m7869
+oses=windows
+packages=loom
+locked=true
+testFilter=boot::pin_tests::
+expectTests=boot::pin_tests::a_loom_db_that_is_a_link_is_refused_with_its_own_reason
+expectOses=windows
+coverage=PARTIAL, the listed packages or filter only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+windows-cargo	EXIT=101	tests=27 passed, 1 failed, 0 ignored	failedTests=boot::pin_tests::a_loom_db_that_is_a_link_is_refused_with_its_own_reason	fileSymlink=ok	dirSymlink=ok	junction=ok	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=b7aad638c04835ad279b3e252408cdef9fb0c54f	run=50014630767.1

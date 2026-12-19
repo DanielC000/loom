@@ -1,0 +1,134 @@
+[
+ {
+  "id": "m3286-a-rebind-never-resets-the-baseline",
+  "firstPass": "killed",
+  "scenario": "db-mainline-rebind-of-the-repo-path-resets-the-baseline-and-files-one-audit-event-and-a-no-op-rebind-does-not",
+  "check": "the rebind deletes the watermark and files one low rebind event naming both paths -- expected [null,1,\"low\",\"rebind\",true,\"primary\",\"/tmp/ljr-ee03Xd/\",\"/tmp/ljr-a3Ovnl\"] got [{\"branch\":\"master\",\"sha\":",
+  "error": "Error: ENOENT: no such file or directory, realpath '<home>/cccf796c-r15fix/t-3/undefined' |     at Function.native (node:fs:2853:18) |     at normPath (fil<repo>/judge/lib/mainline.mjs:22:60) |     at",
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the rebind deletes the watermark and files one low rebind event naming both paths -- expected [null,1,\"low\",\"rebind\",true,\"primary\",\"/tmp/ljr-e4Vzap/\",\"/tmp/ljr-uZPMwU\"] got [{\"branch\":\"master\",\"sha\":",
+     "error": "Error: ENOENT: no such file or directory, realpath '<home>/cccf796c-r15fix/t-3/undefined' |     at Function.native (node:fs:2853:18) |     at normPath (fil<repo>/judge/lib/mainline.mjs:22:60) |     at"
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the rebind deletes the watermark and files one low rebind event naming both paths -- expected [null,1,\"low\",\"rebind\",true,\"primary\",\"/tmp/ljr-WrEamN/\",\"/tmp/ljr-CRdr9u\"] got [{\"branch\":\"master\",\"sha\":",
+     "error": "Error: ENOENT: no such file or directory, realpath '<home>/cccf796c-r15fix/t-3/undefined' |     at Function.native (node:fs:2853:18) |     at normPath (fil<repo>/judge/lib/mainline.mjs:22:60) |     at"
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "a9ff0405cfc73475edf396da591a940d3b718d81",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T15:57:21.217Z"
+ },
+ {
+  "id": "m3287-a-rebind-deletes-another-key-for-the-boot-alert-marker",
+  "firstPass": "killed",
+  "scenario": "db-mainline-rebind-over-a-boot-alert-marker-carries-an-unread-one-in-a-high-event-and-keeps-a-delivered-one-low",
+  "check": "the rebind files one high event carrying the marker's branch, from, to and evidence and saying an unread alert was discarded -- expected [1,\"high\",\"rebind\",true,\"master\",\"aaaaaaaa11111111\",\"bbbbbbbb22",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the rebind files one high event carrying the marker's branch, from, to and evidence and saying an unread alert was discarded -- expected [1,\"high\",\"rebind\",true,\"master\",\"aaaaaaaa11111111\",\"bbbbbbbb22",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the rebind files one high event carrying the marker's branch, from, to and evidence and saying an unread alert was discarded -- expected [1,\"high\",\"rebind\",true,\"master\",\"aaaaaaaa11111111\",\"bbbbbbbb22",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "a9ff0405cfc73475edf396da591a940d3b718d81",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T15:57:21.217Z"
+ },
+ {
+  "id": "m3295-a-stale-watermark-that-no-longer-resolves-is-explained",
+  "firstPass": "killed",
+  "scenario": "db-mainline-rebind-of-the-repo-path-resets-the-baseline-and-files-one-audit-event-and-a-no-op-rebind-does-not",
+  "check": "control: a stale watermark of the old repo read against the new one is a loud high alert with the watermark-missing evidence -- expected [2,\"high\",true] got [1,null,null]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "control: a stale watermark of the old repo read against the new one is a loud high alert with the watermark-missing evidence -- expected [2,\"high\",true] got [1,null,null]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "control: a stale watermark of the old repo read against the new one is a loud high alert with the watermark-missing evidence -- expected [2,\"high\",true] got [1,null,null]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "a9ff0405cfc73475edf396da591a940d3b718d81",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T15:57:21.217Z"
+ }
+]

@@ -1,0 +1,20 @@
+{
+  "mode": "mutants",
+  "oses": ["windows", "linux"],
+  "mutants": [
+    "m8687-the-stale-banner-fires-on-a-board-of-exactly-ten-cards",
+    "m8688-a-conditional-claim-is-read-as-an-assertive-one",
+    "m8689-a-claim-inside-a-code-span-is-read-as-the-briefs-own-claim",
+    "m8690-a-worker-kickoff-is-bannered",
+    "m8691-a-lead-without-loom-dev-is-handed-the-dev-addendum",
+    "m8692-a-lead-under-loom-dev-loses-the-dev-addendum",
+    "m8693-a-flush-on-a-clean-composer-goes-on-to-press-enter",
+    "m8694-a-flush-on-a-clean-composer-presses-enter-and-still-answers-composer-empty",
+    "m8695-a-lone-esc-frees-the-composer-draft",
+    "m8696-an-arrow-key-frees-the-composer-draft",
+    "m8697-a-newline-inside-a-bracketed-paste-frees-the-composer-draft",
+    "m8698-the-settle-notice-goes-to-the-session-that-started-the-op"
+  ],
+  "tag": "ec1fe86d-r15-mut",
+  "retention_days": 7
+}

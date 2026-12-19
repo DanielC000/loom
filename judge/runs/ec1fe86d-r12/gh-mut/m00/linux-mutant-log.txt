@@ -1,0 +1,19 @@
+judge: target=unset elements=2 daemon=/opt/hostedtoolcache/node/22.23.5/x64/bin/node <home>/work/loom/loom/packages/daemon/.judge-mutant-m00-control-identity/index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+PASS  pty-escalation-notice-states-its-filing-instant-and-the-cards-column-read-at-delivery  an escalation delivered to an idle Lead states the instant the card was created, and a notice queued behind a busy Lead whose card was closed meanwhile states the closed column as terminal with a read time after the filing instant  (10 checks, 27162ms)
+PASS  pty-escalation-notice-of-a-card-deleted-while-queued-is-still-delivered-and-says-the-column-is-unknown  an escalation notice queued behind a busy Lead whose card was deleted meanwhile is still delivered, with its title, the unknown-column marker and no read time  (4 checks, 26653ms)
+PASS  pty-manager-idle-nudge-carries-no-linked-fixes-line-for-a-landed-fix-escalation-relocated-onto-its-board  a project manager's idle nudges carry no linked-fixes line though an escalation a Lead linked to a landed fix was relocated onto its board, while the Lead's own nudge in the same state names only the escalation that stayed on the Platform board  (16 checks, 26281ms)
+PASS  pty-usage-cap-park-holds-queued-messages-and-replays-the-killed-turn-before-them  a session parked by a usage cap while inside a turn keeps the two messages queued behind it and one sent while parked out of the engine until the resume, which types the killed turn again first and then the three in order, each once  (15 checks, 50365ms)
+PASS  pty-companion-refresh-types-the-persona-again-with-no-clear-and-leaves-history-and-viewer-untouched  the owner's /refresh in the in-app chat types the companion's persona once more behind the reinject tag and nothing else, acknowledges it, and neither stores nor shows the persona while the earlier history stays as it was  (7 checks, 12423ms)
+PASS  pty-companion-new-clears-then-types-the-persona-again-and-starts-an-empty-history  the owner's /new in the in-app chat types the engine /clear and then the persona behind the reinject tag, in that order, leaves only the new-conversation marker in the history and neither stores nor shows the persona  (7 checks, 11485ms)
+PASS  pty-companion-turn-killed-by-a-usage-cap-is-replayed-with-its-reply-route-and-owner-text  a companion's in-app owner turn that a usage-cap park interrupted is typed again by the watcher's resume and its tool call is proposed again, not refused for a missing route or missing owner text  (7 checks, 11256ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+7/7 scenarios green, 66 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:3843) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=0

@@ -1,0 +1,14 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  rest-board-read-keeps-a-live-card-body-and-drops-a-done-cards-to-a-flag  the board read keeps a live card's full body, drops a done card's body down to a hasBody flag that reads true for text and false for whitespace, and the same read after the card leaves done carries the body again  (6 checks, 1103ms)
+        x (2) a done card's body is not on the row at all -- expected false got true
+        x (3) a done card with a whitespace-only body reads hasBody false and has no body either -- expected [false,false] got [false,true]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 6 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+
+--- stderr ---
+(node:10175) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

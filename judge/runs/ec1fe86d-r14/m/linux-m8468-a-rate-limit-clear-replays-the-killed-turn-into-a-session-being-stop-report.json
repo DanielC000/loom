@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m8468-a-rate-limit-clear-replays-the-killed-turn-into-a-session-being-stopped",
+  "firstPass": "killed",
+  "scenario": "pty-rate-limit-clear-on-a-parked-session-that-is-being-stopped-holds-the-killed-turn-and-types-nothing-while-an-unstopped-one-replays-it",
+  "check": "the killed turn is held in the queue and the park is lifted -- expected [true,false] got [false,false]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the killed turn is held in the queue and the park is lifted -- expected [true,false] got [false,false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the killed turn is held in the queue and the park is lifted -- expected [true,false] got [false,false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "734f76bbf16893116282932225e09262b743009d",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-17T22:32:47.374Z"
+ }
+]

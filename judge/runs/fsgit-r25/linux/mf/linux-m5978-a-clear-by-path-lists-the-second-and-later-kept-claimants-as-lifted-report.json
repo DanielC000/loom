@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m5978-a-clear-by-path-lists-the-second-and-later-kept-claimants-as-lifted",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-clear-by-path-of-the-last-of-3-missing-folders-sharing-torn-json-latch-files-keeps-them-and-all-return-on-a-restart",
+  "check": "(clear last alone) the whole liftedRepoPaths is the cleared folder alone -- expected [\"<home>/loom-judge/r-90bc40fe1af599a8322d8d8e211eeb9d4d985346-3d7faa88/t/ljr-6OSHM9/c\"] got [\"<home>/loom-judge/r-90bc40fe1af599a8322d8d8e211eeb9d4d985346-3d7faa88/t/ljr-6OSHM9/c\",\"<home>/lo",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(clear last alone) the whole liftedRepoPaths is the cleared folder alone -- expected [\"<home>/loom-judge/r-90bc40fe1af599a8322d8d8e211eeb9d4d985346-3d7faa88/t/ljr-Uwfa3w/c\"] got [\"<home>/loom-judge/r-90bc40fe1af599a8322d8d8e211eeb9d4d985346-3d7faa88/t/ljr-Uwfa3w/c\",\"<home>/lo",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(clear last alone) the whole liftedRepoPaths is the cleared folder alone -- expected [\"<home>/loom-judge/r-90bc40fe1af599a8322d8d8e211eeb9d4d985346-3d7faa88/t/ljr-ZyiX67/c\"] got [\"<home>/loom-judge/r-90bc40fe1af599a8322d8d8e211eeb9d4d985346-3d7faa88/t/ljr-ZyiX67/c\",\"<home>/lo",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "14f358099255ec6d676d66d34cc7a18a3613e7b2",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-07T20:16:35.860Z"
+ }
+]

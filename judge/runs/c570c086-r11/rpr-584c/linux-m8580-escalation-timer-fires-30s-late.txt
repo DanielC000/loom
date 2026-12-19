@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=11219216KB min=2621440KB waited=0s at 2026-12-18T07:03:48.217Z
+OK   m8580-escalation-timer-fires-30s-late  exit=1  killed (rule-3 confirmed) by mcp-parked-large-kickoff-escalates-on-a-timer-when-its-window-ends-and-a-kickoff-confirmed-inside-the-window-never-does: x (3) and promptly at the window end -- escAt-liveStart=135753 windowMs=105730  690s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

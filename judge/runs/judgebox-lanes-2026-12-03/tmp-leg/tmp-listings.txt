@@ -1,0 +1,79 @@
+a937bcbb leg at tip be629117f: one --only audit,rest-hard-stop leg, tmp listings before / mid-run / after.
+NOT ISOLATED: other workers' runs were live on the box the whole time (old-script mutant runs, 2 at the end, plus cargo tests whose loom-store/gw/secret dirs are in the after list), so the /tmp list cannot be attributed to this run by absence. What it shows instead: every one of this run's judge processes (8 counted by pgrep on the run dir) had TMPDIR=TMP=TEMP=<run>/t, and <run>/t held the lj-, ljr-, jg-, judge-kill-activity, lj-empty-gitconfig, gated-run- and node-compile-cache entries.
+
+=== before
+stamp 2026-12-03T02:18:05Z
+before: 0 entries newer than the stamp; /tmp entries of the box user: 322
+12
+
+=== mid-run
+MID-RUN 2026-12-03T02:19:49Z
+--- ls <run>/t
+gated-run-BQtckh
+jg-LSF98E
+judge-kill-activity
+lj-83cSnd
+lj-empty-gitconfig
+lj-KoJKTt
+lj-QUeeL2
+ljr-1xTYL8
+ljr-7FtTGV
+ljr-vgTajF
+ljr-wD6h4c
+lj-t9qW2O
+lj-Wzr32e
+node-compile-cache
+--- /tmp entries of the box user newer than the stamp
+/tmp/lj-5vWph7
+/tmp/ljr-owxSU4
+/tmp/ljm-I3GP5f
+/tmp/ljr-AmzOSG
+/tmp/ljm-BpFek9
+/tmp/ljr-bt0Myl
+/tmp/ljr-lMjfGP
+/tmp/judge-kill-activity
+/tmp/ljr-Y9cbW8
+/tmp/ljm-YjwYja
+--- TMPDIR of my judge processes
+      8 TMPDIR=<home>/loom-judge/r-e7721e8e48f05ccfad31ba7d4285106a912764b7-9a01e9ac/t
+
+=== after
+AFTER 2026-12-03T02:22:35Z
+/tmp entries of the box user newer than the stamp: 31
+/tmp/loom-store-1027110-ThreadId(3)
+/tmp/ljm-LDa5FJ
+/tmp/loom-store-git-1027110-ThreadId(7)
+/tmp/loom-gw-1027081-6
+/tmp/loom-store-monorepo-1027110-ThreadId(11)
+/tmp/ljr-XcX3kV
+/tmp/loom-secret-empty-mode-1027069
+/tmp/loom-gw-1027081-10
+/tmp/loom-gw-1027081-0
+/tmp/ljr-pnHFDa
+/tmp/loom-gw-1027081-3
+/tmp/ljr-VvyMyt
+/tmp/loom-secret-empty-1027069
+/tmp/loom-gw-1027081-5
+/tmp/loom-gw-1027081-2
+/tmp/ljm-7nCGDn
+/tmp/loom-secret-reuse-1027069
+/tmp/loom-store-registry-1027110-ThreadId(6)
+/tmp/loom-gw-1027081-1
+/tmp/loom-gw-1027081-8
+/tmp/ljr-wVxdUQ
+/tmp/judge-kill-activity
+/tmp/ljm-zXP1IS
+/tmp/loom-gw-1027081-9
+/tmp/loom-store-1027110-ThreadId(4)
+/tmp/loom-store-1027110-ThreadId(2)
+/tmp/loom-secret-match-1027069
+/tmp/loom-gw-1027081-7
+/tmp/ljr-ZzQYE6
+/tmp/loom-gw-1027081-4
+/tmp/loom-secret-mode-1027069
+my run dir present: 0
+other runs live now:
+bash <home>/loom-judge/r-edbbaeccf03e009901ff597aff490bdc4a612bda-8a426e0e/judge/ci/
+node judge/ci/box-run.mjs --mutants m4225*,m4226*,m4227*,m4228* --out out
+bash <home>/loom-judge/r-8e8151b138ecfd93637a4a949a24debe347ee66e-d8eaa8f6/judge/ci/
+node judge/ci/box-run.mjs --mutants m4229*,m4230*,m4231*,m4232* --out out

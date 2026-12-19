@@ -1,0 +1,23 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-fc2f59ce5988d6215b47a5032357e0540ff07323-24dd4bcb/packages/daemon/.judge-mutant-m1942-exited-worker-is-never-archived-on-exit/index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+FAIL  mcp-worker-list-flags-a-worker-that-exited-without-a-report-and-clears-it-for-an-intended-stop-a-no-op-retire-or-a-moved-card  a worker whose engine exits without ever reporting stays in worker_list with archivedWithoutReport true (and worker_status agrees) while its card is still in progress, moving the card to review clears it, while a worker the manager stopped and a worker that reported noChanges and auto-retired are never flagged and worker_status reads archivedWithoutReport false for them  (18 checks, 91803ms)
+        x (1) worker_list keeps the stranded worker visible with archivedWithoutReport true and its task -- null
+        x (1) worker_status says the same -- expected true got false
+        x (2) before its card moves the second stranded worker is flagged too -- expected true got false
+        x (2) once the card left the active lane the worker is listed only as the dangling placeholder of its branch, unflagged -- null
+        x (2) and its real session row is archived out of the live session list -- expected undefined got {"id":"105e84ac-52d0-4154-9780-2ade4fbe6b07","projectId":"5f9f8aef-2471-4d76-84ca-5b8ed9cfa14f","agentId":"451190ab-7d14-4b5b-a4dd-2d0a364fe297","engineSessionId":"b08a0102-ca9b-4610-88eb-a730092f3ee8","title":null,"reachedReadyAt":"2026-12-13T21:54:27.907Z","cwd":"<home>/loom-judge/r-fc2f59ce
+        x (3) an intended stop is listed as the dangling placeholder of its branch, never flagged as stranded -- null
+        x (3) and its real session row is archived out of the live session list -- expected undefined got {"id":"ed1983af-15b9-4048-91f5-1dc59146ce1e","projectId":"5f9f8aef-2471-4d76-84ca-5b8ed9cfa14f","agentId":"1d739aa4-7eb4-40e4-bc87-3c103322841b","engineSessionId":"86d7012e-464e-4326-a4da-9f5a439100c2","title":null,"reachedReadyAt":"2026-12-13T21:54:28.073Z","cwd":"<home>/loom-judge/r-fc2f59ce
+        x (4) a worker that reported noChanges and auto-retired is listed only as the dangling placeholder of its branch, unflagged -- null
+        x (4) and its real session row is archived out of the live session list -- expected undefined got {"id":"a739088f-1410-4cd9-bf31-2de6d4716f65","projectId":"5f9f8aef-2471-4d76-84ca-5b8ed9cfa14f","agentId":"632cdacb-0aa5-401f-8fe1-d7cded82a790","engineSessionId":"e4072144-67de-4be6-bebc-5ed39c6ead5f","title":null,"reachedReadyAt":"2026-12-13T21:54:28.263Z","cwd":"<home>/loom-judge/r-fc2f59ce
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 18 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:3014033) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] mcp-worker-list-flags-a-worker-that-exited-without-a-report-and-clears-it-for-an-intended-stop-a-no-op-retire-or-a-moved-card: kept <home>/loom-judge/r-fc2f59ce5988d6215b47a5032357e0540ff07323-24dd4bcb/out-kept-failures/mcp-worker-list-flags-a-worker-that-exited-without-a-report-and-clears-it-for-an-1797198947780.log
+
+EXIT=1

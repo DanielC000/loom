@@ -1,0 +1,20 @@
+judge: target=unset elements=2 daemon=/opt/hostedtoolcache/node/22.23.5/x64/bin/node <home>/work/loom/loom/packages/daemon/.judge-mutant-m7436-parked-lead-nudge-skipped/index.js
+reference TS contract: primary main 011789bcace073c480903e597e6c820d759b50d5 (fix(orchestration): keep the parked notice for a resent wedged message), fork point 934382b4
+FAIL  lead-parked-by-idle-report-is-woken  a manager's escalation reaches a Lead that called idle_report('waiting') as delivered-live with one escalation notice naming its task, and the same escalation filed while the Lead is mid-turn is queued and still reaches it once  (14 checks, 80646ms)
+        x the escalation of a parked, idle Lead is delivered live -- expected "delivered-live" got "boarded"
+        x (setup) the parked Lead's notice arrived
+        x once the Lead is calm again it has taken exactly one escalation notice for it -- expected 1 got 0
+        x the escalation of a busy Lead is queued, not delivered live -- expected "queued" got "boarded"
+        x (setup) the held notice still reaches the Lead
+        x once the Lead is calm again it has taken exactly one notice for the held escalation, and still one for the first -- expected [1,1] got [0,0]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 14 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries, 81 s wall
+
+--- stderr ---
+(node:3687) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] lead-parked-by-idle-report-is-woken: kept <home>/work/loom/loom/out-kept-failures-linux-m7436-parked-lead-nudge-skipped/lead-parked-by-idle-report-is-woken-1797682247835.log
+
+EXIT=1

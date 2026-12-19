@@ -1,0 +1,12 @@
+sourceTree=5f43f96db49118c9f082e61812d48fcf3ba7cd3e
+completeness=UNCHECKED, a --tree run has no request to plan from
+cargoChecks=n/a
+daemonChecks=NOT RUN for linux-m6059-control-identity-fsgit-r24-failed-migrate-scenarios: no recorded job and no --request, so the judged daemon was not checked; cite no scenario result from them
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+linux-m00-control-identity	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=e4cef478f695138027dae44b573fb07b495bf0fa	run=unset.unset
+linux-m6051-a-failed-move-of-a-stale-latch-does-not-name-the-stale-file-as-neede	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=e4cef478f695138027dae44b573fb07b495bf0fa	run=unset.unset
+linux-m6052-a-failed-move-of-a-stale-latch-is-treated-as-a-success	EXIT=1	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=e4cef478f695138027dae44b573fb07b495bf0fa	run=unset.unset
+linux-m6053-a-failed-move-of-a-stale-latch-does-not-name-the-stale-file-as-neede	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=e4cef478f695138027dae44b573fb07b495bf0fa	run=unset.unset
+linux-m6059-control-identity-fsgit-r24-failed-migrate-scenarios	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=e4cef478f695138027dae44b573fb07b495bf0fa	run=unset.unset
+linux-m6060-a-kept-file-that-no-claimant-shares-gets-the-shared-file-wording	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=e4cef478f695138027dae44b573fb07b495bf0fa	run=unset.unset
+linux-m6061-control-identity-fsgit-r24-kept-referencer-check	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=e4cef478f695138027dae44b573fb07b495bf0fa	run=unset.unset

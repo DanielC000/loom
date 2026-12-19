@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=4751784KB min=2621440KB waited=0s at 2026-12-10T08:48:46.199Z
+plain git init (no remote): {"state":"no-default","msg":"fatal: ref refs/remotes/origin/HEAD is not a symbolic ref"}
+origin/HEAD holds garbage: {"state":"failed","msg":"fatal: No such ref: refs/remotes/origin/HEAD"}
+origin/HEAD is a real symbolic ref (positive control): {"state":"resolved","out":"refs/remotes/origin/main"}
+EXIT=0

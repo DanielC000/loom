@@ -1,0 +1,14 @@
+RAM-GATE FreePhysicalMemory=3910564KB min=524288KB waited=0s at 2026-12-10T03:38:13.180Z
+judgebox run, commit 294a17bf71f6866664c6fb8001d1c6a464667353 tree ddc20394ad7304df74f913e3c99c3a35fe0ee1cd (card 63f8207b, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout -k 30 7200 nice -n 10 node judge/runs/63f8207b/mutate.mjs judge/runs/63f8207b/mutants-2.json 
+MEM MemAvailable: 11018080 kB
+== control (unmutated): loom a_slow_kill_that_outlives_the_registry  ran=1 failed=0
+== m6716 the-by-id-end-of-a-shutdown-ends-nothing  file=crates/loom/src/spawn/runs.rs  filter=a_slow_kill_that_outlives_the_registry
+-  self.end(None, session_id);
++  let _ = session_id;
+m6716 KILLED ran=1 failed=1
+test spawn::run_end::tests::a_slow_kill_that_outlives_the_registry_still_ends_the_run_and_writes_no_row ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 392 filtered out; finished in 0.00s
+thread 'spawn::run_end::tests::a_slow_kill_that_outlives_the_registry_still_ends_the_run_and_writes_no_row' (1320921) panicked at crates/loom/src/spawn/run_end.rs:136:9:
+EXIT-mutants=0
+EXIT=0

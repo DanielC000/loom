@@ -1,0 +1,4 @@
+OK   m2710-a-worker-that-reported-blocked-is-no-longer-read-as-parked-awaiting-a-reply  exit=1  killed (rule-3 confirmed) by idle-watcher-tells-a-manager-its-worker-that-reported-done-or-blocked-on-a-board-with-no-review-or-parked-lane-is-parked-awaiting-a-reply: x (a) the blocked-reported worker drew the whole parked-after-blocked copy from the watcher -- ["[loom:worker-idle] worker 9409b063-b664-4106-8dbb-8b8  637s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0 secs=637

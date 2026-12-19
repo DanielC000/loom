@@ -1,0 +1,60 @@
+RAM-GATE FreePhysicalMemory=1740600KB min=524288KB waited=0s at 2026-12-13T14:17:33.589Z
+judgebox run, commit c1bbd478af711296c7f83db0353745d538657dcf tree 4b5e5d3deea9ee810a6ed632a68ee2af6c461738 (card b9cb561b, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: cargo fmt --all -- --check
+MEM MemAvailable: 11246812 kB
+Diff in <home>/loom-judge/b9cb561b-fmt-2602/crates/loom/src/recycle/finish/tests.rs:22:
+ fn only_a_real_finish_is_logged_as_finished() {
+     let lines = [Finish::Done, Finish::Settled, Finish::Obsolete, Finish::SuccessorLive, Finish::PredecessorGone].map(end_message);
+     assert_eq!(lines.iter().filter(|line| line.starts_with("was finished")).count(), 1, "{lines:?}");
+-    assert!(lines[3].contains("successor is alive") && !lines[3].contains("was finished"), "a live successor is not a finish: {}", lines[3]);
++    assert!(
++        lines[3].contains("successor is alive") && !lines[3].contains("was finished"),
++        "a live successor is not a finish: {}",
++        lines[3]
++    );
+     assert!(lines[2].contains("obsolete"), "{}", lines[2]);
+ }
+ 
+Diff in <home>/loom-judge/b9cb561b-fmt-2602/crates/loom/src/recycle/owed.rs:35:
+ /// The episode of `fresh` over a predecessor's events, oldest first. A pair a later recycle reopened starts a fresh count: the bound is per episode, so
+ /// the refusals before its latest stranded alert are not counted.
+ pub(super) fn episode(events: &[OrchestrationEvent], fresh: &str) -> Episode {
+-    let alert = events.iter().rposition(|e| e.kind == UNRESOLVED && text(e, "reason") == Some(STRANDED) && text(e, "deadSuccessorId") == Some(fresh));
++    let alert = events
++        .iter()
++        .rposition(|e| e.kind == UNRESOLVED && text(e, "reason") == Some(STRANDED) && text(e, "deadSuccessorId") == Some(fresh));
+     let since = alert.map_or(0, |at| at + 1);
+     let refusals = events[since..].iter().filter(|e| e.kind == OWED_REFUSED && text(e, "owedSuccessorId") == Some(fresh)).count();
+     Episode { refusals, alert_open: open_alert_with_reason(events, fresh, STRANDED).is_some() }
+Diff in <home>/loom-judge/b9cb561b-fmt-2602/crates/loom/src/recycle/owed.rs:88:
+             }
+             Some((_, Episode { alert_open: true, .. })) => None,
+             known => {
+-                let detail = json!({ "deadSuccessorId": fresh, "oldStillLive": true, "reason": STRANDED, "stateReadable": known.is_some() });
++                let detail =
++                    json!({ "deadSuccessorId": fresh, "oldStillLive": true, "reason": STRANDED, "stateReadable": known.is_some() });
+                 match self.store.event_append(event(old_id, UNRESOLVED, detail)).await {
+                     Ok(_) => None,
+                     Err(error) => {
+Diff in <home>/loom-judge/b9cb561b-fmt-2602/crates/loom/src/main.rs:83:
+         Arc::new(ResumeService::new(store.clone(), Arc::clone(&ctx), sources, claims, Arc::new(RealProbe), env.clone(), staleness));
+     let cap_queue = Arc::new(std::sync::Mutex::new(CapQueue::new(Arc::new(loom_session::SystemClock), None)));
+     let boot_seq = store.events_max_seq().await.context("reading the event log's high-water mark")?;
+-    let recycler =
+-        Arc::new(Recycler::new((*control).clone(), store.clone(), Arc::clone(&ctx), cap_queue, &env, stop.draining(), boot_seq));
++    let recycler = Arc::new(Recycler::new((*control).clone(), store.clone(), Arc::clone(&ctx), cap_queue, &env, stop.draining(), boot_seq));
+     let (accepting, ready) = tokio::sync::oneshot::channel();
+     // The pass is started here but waits for `ready`, which the gateway fires with no await before its first accept (listener/mod.rs), so no
+     // resume runs, or waits on a hook, before Serve is answering. It finishes the early recycle reconciles first, then recovers the crashed fleet.
+Diff in <home>/loom-judge/b9cb561b-fmt-2602/crates/loom-store/src/lib.rs:121:
+ pub use first_run::{FirstRunGate, FIRST_RUN_KEY};
+ pub use home_lock::HomeLock;
+ pub use lineage::{
+-    latest_fleet_event, latest_matching_unresolved_settle_event, open_alert_with_reason, open_successor_died_alert, open_unresolved_fleet_alert,
++    latest_fleet_event, latest_matching_unresolved_settle_event, open_alert_with_reason, open_successor_died_alert,
++    open_unresolved_fleet_alert,
+ };
+ pub use lockout::LockoutPolicy;
+ pub use mainline::{project_has_repo_key, LedgerRow, OwnedLandedCommit, Watermark};
+EXIT-fmt=1
+EXIT=1

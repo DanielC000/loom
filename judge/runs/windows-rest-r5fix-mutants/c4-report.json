@@ -1,0 +1,178 @@
+[
+ {
+  "id": "m2057-clear-hold-cascade-skips-a-bailed-only-session",
+  "firstPass": "killed",
+  "scenario": "rest-a-bailed-live-session-is-reachable-from-both-human-clear-routes",
+  "check": "(B) the global clear-hold answers 200 and counts the bailed live session as resumed -- expected [200,true] got [200,false]",
+  "error": "Error: timed out waiting for the held turn is re-submitted by the cascade |     at waitFor (fil<repo>/judge/lib/client.mjs:30:9) |     at async S.own [as run] (fil<repo>/judge/scenarios/b1-rest-r4-rat",
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(B) the global clear-hold answers 200 and counts the bailed live session as resumed -- expected [200,true] got [200,false]",
+     "error": "Error: timed out waiting for the held turn is re-submitted by the cascade |     at waitFor (fil<repo>/judge/lib/client.mjs:30:9) |     at async S.own [as run] (fil<repo>/judge/scenarios/b1-rest-r4-rat"
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(B) the global clear-hold answers 200 and counts the bailed live session as resumed -- expected [200,true] got [200,false]",
+     "error": "Error: timed out waiting for the held turn is re-submitted by the cascade |     at waitFor (fil<repo>/judge/lib/client.mjs:30:9) |     at async S.own [as run] (fil<repo>/judge/scenarios/b1-rest-r4-rat"
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "0e79d6e611f82174d42607443c40594786feb621",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T12:58:02.849Z"
+ },
+ {
+  "id": "m2058-session-clear-keeps-the-bailed-marker",
+  "firstPass": "killed",
+  "scenario": "rest-a-bailed-live-session-is-reachable-from-both-human-clear-routes",
+  "check": "(A) the per-session clear answers 200 with the bailed marker cleared on the response and the row -- expected [200,null,null] got [200,\"2026-11-23T17:11:48.421Z\",\"2026-11-23T17:11:48.421Z\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(A) the per-session clear answers 200 with the bailed marker cleared on the response and the row -- expected [200,null,null] got [200,\"2026-11-23T17:12:27.289Z\",\"2026-11-23T17:12:27.289Z\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(A) the per-session clear answers 200 with the bailed marker cleared on the response and the row -- expected [200,null,null] got [200,\"2026-11-23T17:13:06.073Z\",\"2026-11-23T17:13:06.073Z\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "0e79d6e611f82174d42607443c40594786feb621",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T12:58:02.849Z"
+ },
+ {
+  "id": "m2366-session-clear-resumes-a-second-time-later",
+  "firstPass": "killed",
+  "scenario": "rest-a-bailed-live-session-is-reachable-from-both-human-clear-routes",
+  "check": "(A) the held turn was re-submitted exactly once on the cleared session -- expected 1 got 2",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(A) the held turn was re-submitted exactly once on the cleared session -- expected 1 got 2",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(A) the held turn was re-submitted exactly once on the cleared session -- expected 1 got 2",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "0e79d6e611f82174d42607443c40594786feb621",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T12:58:02.849Z"
+ },
+ {
+  "id": "m2367-clear-hold-cascade-resumes-a-second-time-later",
+  "firstPass": "killed",
+  "scenario": "rest-a-bailed-live-session-is-reachable-from-both-human-clear-routes",
+  "check": "(B) the cascade re-submitted the held turn once -- expected 1 got 2",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(B) the cascade re-submitted the held turn once -- expected 1 got 2",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(B) the cascade re-submitted the held turn once -- expected 1 got 2",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "0e79d6e611f82174d42607443c40594786feb621",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T12:58:02.849Z"
+ }
+]

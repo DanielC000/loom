@@ -1,0 +1,16 @@
+RAM-GATE FreePhysicalMemory=2445852KB min=524288KB waited=1s at 2026-12-10T00:33:21.007Z
+judgebox run, commit 978e338adf7ce55123561357d8dc141c82c2a3a0 tree baedb54a4f02bb36b230065ff6f6252b535618b2 (card 5e4b0230, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout -k 30 7200 nice -n 10 node judge/runs/5e4b0230/mutate.mjs judge/runs/5e4b0230/mutants-r4.json m6694
+MEM MemAvailable: 11587680 kB
+== control (unmutated): loom a_session_alive_at_stop_is_ended_and_its_files_removed_before_the_store_closes  ran=1 failed=0
+== m6694 a-shutdown-end-writes-the-exit-row  file=crates/loom/src/spawn/run_end.rs  filter=a_session_alive_at_stop_is_ended_and_its_files_removed_before_the_store_closes
+-  if shutting_down {
++  if false {
+m6694 KILLED ran=1 failed=1
+test start::tests::a_session_alive_at_stop_is_ended_and_its_files_removed_before_the_store_closes ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 377 filtered out; finished in 0.18s
+thread 'start::tests::a_session_alive_at_stop_is_ended_and_its_files_removed_before_the_store_closes' (765666) panicked at crates/loom/src/start/tests.rs:285:5:
+  left: ("exited", false, "2026-12-10T00:34:55.418Z")
+ right: ("live", true, "2026-01-01T00:00:00.000Z")
+EXIT-mutants=0
+EXIT=0

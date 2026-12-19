@@ -1,0 +1,10 @@
+{
+  "isError": false,
+  "data": {
+    "items": [],
+    "total": 0,
+    "limit": 25,
+    "offset": 0,
+    "nextOffset": null
+  }
+}

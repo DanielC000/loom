@@ -1,0 +1,7 @@
+--- a/crates/loom/src/rate_limit/watcher.rs
++++ b/crates/loom/src/rate_limit/watcher.rs
+@@ -37,3 +37,3 @@
+ fn reached(time: Option<&str>, now_ms: f64) -> bool {
+-    time.and_then(parse_iso_ms).is_some_and(|ms| ms <= now_ms)
++    time.and_then(parse_iso_ms).is_none_or(|ms| ms <= now_ms)
+ }

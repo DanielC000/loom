@@ -1,0 +1,13 @@
+diff --git a/crates/loom/src/session_recorder.rs b/crates/loom/src/session_recorder.rs
+index 372b744c3..c259f07f2 100644
+--- a/crates/loom/src/session_recorder.rs
++++ b/crates/loom/src/session_recorder.rs
+@@ -137,7 +137,7 @@ impl SessionRecorder for StoreRecorder {
+ 
+     /// Queued on the writer before this returns (the order guarantee); only the announcement of a committed write runs in a task of its own.
+     fn record_busy(&self, session_id: &str, busy: bool) {
+-        let wait = match self.store.submit_busy_edge(session_id.to_owned(), busy) {
++        let wait = match self.store.submit_busy_edge(session_id.to_owned(), !busy) {
+             Ok(wait) => wait,
+             Err(error) => {
+                 tracing::warn!(session = session_id, busy, %error, "the busy edge was not queued; the column may be stale");

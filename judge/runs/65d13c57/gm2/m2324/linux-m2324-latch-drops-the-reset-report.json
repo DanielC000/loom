@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m2324-latch-drops-the-reset",
+  "firstPass": "killed",
+  "scenario": "hook-usage-limit-detect-parks-only-a-rate-limit-failure-for-the-default-window-or-the-reset-plus-buffer",
+  "check": "(4) the latch file now records that far reset, exactly, and the latch is armed -- expected [\"2026-12-19T12:11:11.000Z\",true] got [null,true]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(4) the latch file now records that far reset, exactly, and the latch is armed -- expected [\"2026-12-19T12:11:47.000Z\",true] got [null,true]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(4) the latch file now records that far reset, exactly, and the latch is armed -- expected [\"2026-12-19T12:12:23.000Z\",true] got [null,true]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "bb1711994ec15fe2dafec659605b8b0c5249fe38",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-19T04:10:16.755Z"
+ }
+]

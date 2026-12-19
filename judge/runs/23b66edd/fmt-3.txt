@@ -1,0 +1,18 @@
+RAM-GATE FreePhysicalMemory=5118588KB min=524288KB waited=0s at 2026-12-08T10:00:50.440Z
+judgebox run, commit 88fd7e87c5c9afb975af384034f47275ea1d9259 tree 061f3f841b829bc01bfd26d7e4813c372a7225c5 (card 23b66edd, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: cargo fmt --all -- --check
+MEM MemAvailable: 11418036 kB
+Diff in <home>/loom-judge/23b66edd-fmt-58644/crates/loom-contract/src/profile/session_grants/tests.rs:140:
+     for role in ["manager", "setup", "assistant", "auditor", "workspace-auditor", "platform"] {
+         assert_eq!(spawn_as(Some("worker"), Some(role), &codex, &[], &[]), None, "{role}");
+     }
+-    assert!(spawn_as(Some("manager"), Some("worker"), &codex, &[], &[]).is_some_and(|m| m.contains("harness (")), "worker is not a deny role");
++    assert!(
++        spawn_as(Some("manager"), Some("worker"), &codex, &[], &[]).is_some_and(|m| m.contains("harness (")),
++        "worker is not a deny role"
++    );
+     codex.vault_write = true;
+     assert!(spawn_as(Some("worker"), Some("manager"), &codex, &[], &[]).is_some_and(|m| m.contains("vaultWrite") && !m.contains("harness")));
+ }
+EXIT-fmt=1
+EXIT=1

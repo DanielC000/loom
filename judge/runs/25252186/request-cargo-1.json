@@ -1,0 +1,28 @@
+{
+  "mode": "cargo",
+  "oses": ["windows", "linux"],
+  "packages": ["loom-keys", "loom"],
+  "testFilter": [
+    "envelope::tests::",
+    "credential_env::tests::",
+    "spawn::start_env::tests::"
+  ],
+  "expectTests": [
+    "envelope::tests::decrypting_with_no_key_file_reports_it_missing_and_creates_nothing",
+    "envelope::tests::the_key_missing_message_names_no_path",
+    "envelope::tests::encrypt_creates_the_key_once_decrypt_then_works_and_a_second_encrypt_keeps_it",
+    "envelope::tests::a_key_path_that_is_a_directory_is_an_io_error_on_both_paths_not_missing",
+    "envelope::tests::a_key_restored_after_a_missing_one_decrypts_the_original_blob",
+    "envelope::tests::a_wrong_key_does_not_decrypt",
+    "envelope::tests::decrypt_checks_the_blob_before_it_touches_the_key_file_as_the_reference_does",
+    "envelope::tests::a_wrong_length_key_file_is_an_error_not_a_new_key",
+    "credential_env::tests::a_missing_secret_key_drops_every_row_as_key_missing_creates_no_key_and_redelivers_once_restored",
+    "credential_env::tests::a_wrong_key_is_an_auth_failure_not_a_missing_key",
+    "credential_env::tests::an_undecryptable_blob_drops_only_its_own_row",
+    "spawn::start_env::tests::a_start_on_a_host_without_the_secret_key_delivers_nothing_mints_no_key_and_delivers_again_once_it_is_restored",
+    "spawn::start_env::tests::delivered_credentials_arrive_decrypted_with_the_newest_rotation_winning"
+  ],
+  "expectOses": ["windows", "linux"],
+  "tag": "cargo",
+  "retention_days": 7
+}

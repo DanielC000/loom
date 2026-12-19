@@ -1,0 +1,13 @@
+{
+  "mode": "scenarios",
+  "oses": ["windows", "linux"],
+  "target": "ts",
+  "scenarios": [
+    "db-the-usage-sampler-writes-first-sight-and-incremental-deltas-skips-a-silent-session-samples-the-tail-at-exit-and-rebuilds-after-the-one-shot-reset",
+    "db-the-companion-chat-history-is-chronological-isolated-per-session-records-a-reply-with-or-without-a-viewer-and-keeps-the-newest-two-hundred",
+    "db-companion-lang-and-voice-commands-write-the-per-route-preference-row-keep-each-others-field-and-answer-a-usage-line-when-malformed",
+    "db-the-memory-duplicate-ticker-files-one-card-updates-it-in-place-keeps-a-closed-pairs-reviewed-and-resurfaces-an-edited-pair"
+  ],
+  "tag": "r25f-scn",
+  "retention_days": 7
+}

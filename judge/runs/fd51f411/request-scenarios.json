@@ -1,0 +1,12 @@
+{
+  "mode": "scenarios",
+  "oses": ["windows", "linux"],
+  "target": "rust",
+  "scenarios": [
+    "db-backup-a-boot-snapshots-an-existing-database-with-the-data-a-crash-left-in-the-write-ahead-log-and-a-fresh-install-writes-none",
+    "db-backup-b-the-periodic-snapshot-keeps-only-the-newest-by-modified-time-and-never-touches-another-file-and-is-off-when-disabled",
+    "db-backup-c-a-backup-directory-that-cannot-be-made-does-not-stop-the-daemon"
+  ],
+  "tag": "fd51f411-scenarios",
+  "retention_days": 7
+}

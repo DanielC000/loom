@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=10841068KB min=2621440KB waited=0s at 2026-12-18T02:18:19.306Z
+BAD  m8540-boot-escalation-then-continuation-nudge  exit=0  SURVIVED  94s
+
+0/1 mutants killed (rule-3 confirmed); 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=1

@@ -1,0 +1,7 @@
+RAM-GATE FreePhysicalMemory=7280772KB min=2621440KB waited=0s at 2026-12-02T03:03:25.725Z
+OK   m3987-media-sent-to-nobody-is-replayed-on-attach  exit=1  killed (rule-3 confirmed) by ws-companion-send-media-with-no-viewer-attached-reports-sent-pushes-nothing-and-is-not-replayed-or-recorded: x (2) that viewer's only media frame is the second file, never the one sent while nobody was attached -- expected [{"type":"media","chatId":"a71d2f29-  84s
+OK   m3988-media-with-no-viewer-is-a-failed-send  exit=1  killed (rule-3 confirmed) by ws-companion-send-media-with-no-viewer-attached-reports-sent-pushes-nothing-and-is-not-replayed-or-recorded: x (1) a send_media that ran with no viewer attached is reported sent -- expected [{"status":"sent"}] got [{"error":"couldn't deliver the file (send-fa  50s
+OK   m3989-media-with-no-viewer-is-recorded-to-history  exit=1  killed (rule-3 confirmed) by ws-companion-send-media-with-no-viewer-attached-reports-sent-pushes-nothing-and-is-not-replayed-or-recorded: x (3) neither media delivery is recorded: the chat history holds only the owner's three lines -- expected [["user","FAKE:SLEEP 4000"],["user","FAKE:MC  50s
+
+3/3 mutants killed (rule-3 confirmed) [3 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

@@ -1,0 +1,14 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  db-mainline-boot-loom-tip-cap-skip-files-a-low-unverifiable-event-and-still-stores-the-watermark  a human commit on main with no more than the cap of loom branches at the new tip files nothing and moves the watermark, and the same commit with more than the cap of them files one low unverifiable event naming the skip and moves the watermark too  (6 checks, 8493ms)
+        x and the watermark is still stored at the new tip -- expected "c88288a029b3fc707a8e7c3b9823e27fa3aaa4a8" got "15c9c482eaa6a05e7c54451f6db1088463e24110"
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 6 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:10356) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] db-mainline-boot-loom-tip-cap-skip-files-a-low-unverifiable-event-and-still-stores-the-watermark: kept <home>\AppData\Local\Temp\judge-failures\db-mainline-boot-loom-tip-cap-skip-files-a-low-unverifiable-event-and-still-stor-1795925577971.log
+
+EXIT=1

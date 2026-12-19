@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m1505-bare-star-glob-not-auto-prefixed",
+  "firstPass": "killed",
+  "scenario": "mcp-merge-review-pathglob-crosses-directories-for-a-bare-star-and-hints-on-a-miss",
+  "check": "(A) a bare *service.ts matches the one nested file -- []",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(A) a bare *service.ts matches the one nested file -- []",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(A) a bare *service.ts matches the one nested file -- []",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "bb1711994ec15fe2dafec659605b8b0c5249fe38",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-19T04:10:06.788Z"
+ }
+]

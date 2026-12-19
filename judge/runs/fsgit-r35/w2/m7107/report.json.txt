@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7107-claim-never-marks-delivered-r35",
+  "firstPass": "killed",
+  "scenario": "boot-filed-first-sight-defer-notice-is-delivered-to-a-manager-on-its-first-mcp-call-and-only-once",
+  "check": "the marker is claimed by that delivery and otherwise unchanged -- expected [\"string\",[\"first-sight-resolve-deferred\"],\"boot\",\"master\"] got [\"object\",[\"first-sight-resolve-deferred\"],\"boot\",\"master\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the marker is claimed by that delivery and otherwise unchanged -- expected [\"string\",[\"first-sight-resolve-deferred\"],\"boot\",\"master\"] got [\"object\",[\"first-sight-resolve-deferred\"],\"boot\",\"master\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the marker is claimed by that delivery and otherwise unchanged -- expected [\"string\",[\"first-sight-resolve-deferred\"],\"boot\",\"master\"] got [\"object\",[\"first-sight-resolve-deferred\"],\"boot\",\"master\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "dd57139e2ca84e763b17aca3ed1edf198b53f25b",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-12T15:22:43.585Z"
+ }
+]

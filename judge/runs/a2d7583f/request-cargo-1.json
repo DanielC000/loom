@@ -1,0 +1,32 @@
+{
+  "mode": "cargo",
+  "oses": ["windows", "linux"],
+  "packages": ["loom", "loom-contract", "loom-store"],
+  "testFilter": [
+    "spawn::resolve::tests::",
+    "profile::resolve::tests::",
+    "config::resolve::tests::",
+    "fanout_exemption::tests::",
+    "the_bound_profile_confers",
+    "the_fanout_exemption_is_read",
+    "the_default_harness_comes_from"
+  ],
+  "expectTests": [
+    "spawn::resolve::tests::a_diverging_explicit_role_refuses_a_carried_grant_unless_the_check_is_skipped_by_name",
+    "spawn::resolve::tests::an_agent_created_schedule_carries_no_human_authority",
+    "spawn::resolve::tests::a_role_less_agent_with_its_own_grants_cannot_be_minted_as_a_worker_even_when_forced_plain",
+    "spawn::resolve::tests::only_a_worker_or_assistant_boot_cycle_target_is_pinned_to_auto",
+    "spawn::resolve::tests::a_resolved_codex_for_a_transcript_root_role_is_forced_to_claude_and_its_provider_dropped",
+    "spawn::resolve::tests::the_prepare_parts_carry_the_resolution_and_an_empty_capability_seam",
+    "profile::resolve::tests::only_manager_worker_and_assistant_survive_the_profile_role_clamp",
+    "profile::resolve::tests::the_capability_bridge_puts_the_legacy_slots_first_and_keeps_the_array_verbatim",
+    "config::resolve::tests::the_default_harness_for_a_role_follows_the_reference_vectors",
+    "fanout_exemption::tests::the_record_of_the_named_agent_is_read_and_a_missing_or_malformed_one_is_none",
+    "fanout_exemption::tests::the_store_reads_the_migrations_own_key_and_an_unset_key_is_none",
+    "the_bound_profile_confers_its_role_and_a_forced_plain_spawn_never_reads_it",
+    "the_fanout_exemption_is_read_from_the_store_and_only_when_the_check_runs",
+    "the_default_harness_comes_from_the_project_over_the_platform_and_codex_is_refused"
+  ],
+  "tag": "cargo",
+  "retention_days": 7
+}

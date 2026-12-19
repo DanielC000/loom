@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7998-skill-warning-carries-no-task-id-r25",
+  "firstPass": "killed",
+  "scenario": "db-a-worker-spawned-over-skills-with-permission-frontmatter-gets-one-warning-naming-exactly-those-skills-and-fields",
+  "check": "exactly one warning for the worker, filed under its manager and its task, naming its role and the scanned folder (TS PART2-1 to PART2-3) -- expected [1,\"892cea59-a319-4d1d-856e-df10717cd7c1\",\"47931713-d868-443f-a743-29497b1f205b\",\"worker\",\"<cwd>/.claude/skills\"] got [1,\"892cea59-a319-4d1d-856e-df10717cd7c1\",null,\"worker\",\"<cwd>/.claude/sk",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "exactly one warning for the worker, filed under its manager and its task, naming its role and the scanned folder (TS PART2-1 to PART2-3) -- expected [1,\"d996842c-e12a-4807-973c-2a545d021483\",\"052c2d36-893d-4d0c-8299-5a26f53d1bbb\",\"worker\",\"<cwd>/.claude/skills\"] got [1,\"d996842c-e12a-4807-973c-2a545d021483\",null,\"worker\",\"<cwd>/.claude/sk",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "exactly one warning for the worker, filed under its manager and its task, naming its role and the scanned folder (TS PART2-1 to PART2-3) -- expected [1,\"5f507b29-9c0d-4c18-8236-998af1012825\",\"a333c35a-7600-4bad-a53f-bab030f5fb8b\",\"worker\",\"<cwd>/.claude/skills\"] got [1,\"5f507b29-9c0d-4c18-8236-998af1012825\",null,\"worker\",\"<cwd>/.claude/sk",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "735dfc5a4e4b122ae6228952f742346fd6bbbeaa",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-17T09:00:08.219Z"
+ }
+]

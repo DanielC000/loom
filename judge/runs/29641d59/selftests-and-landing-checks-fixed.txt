@@ -1,0 +1,27 @@
+RAM-GATE FreePhysicalMemory=4569540KB min=2621440KB waited=0s at 2026-12-11T16:47:29.829Z
+OK   b1-rounds-selftest.mjs exit=0
+OK   engine-events-selftest.mjs exit=0
+OK   git-env-selftest.mjs exit=0
+OK   git-shim-release-selftest.mjs exit=0
+OK   notes-selftest.mjs exit=0
+OK   fake-claude-stdin-selftest.mjs exit=0
+OK   start-retries-selftest.mjs exit=0
+OK   teardown-retry-selftest.mjs exit=0
+OK   independent-runner-selftest.mjs exit=0
+OK   mutant-verdict-selftest.mjs exit=0
+OK   scrub-selftest.mjs exit=0
+OK   verdict-of-op-selftest.mjs exit=0
+OK   reap-engines-selftest.mjs exit=0
+OK   daemon-port-selftest.mjs exit=0
+OK   runner-teardown-selftest.mjs exit=0
+OK   start-retry-live-selftest.mjs exit=0
+OK   script-flags-selftest.mjs exit=0
+OK   scenario-step-selftest.mjs exit=0
+OK   check-port-steps.mjs exit=0
+OK   check-row-notes-selftest.mjs exit=0
+OK   check-row-notes.mjs exit=0
+OK   check-label-length.mjs exit=0
+OK   judge/ci/modes-selftest.mjs  exit=0
+OK   judge/traceability/build-matrix.mjs --check exit=0
+24 tools, 0 failed
+EXIT=0

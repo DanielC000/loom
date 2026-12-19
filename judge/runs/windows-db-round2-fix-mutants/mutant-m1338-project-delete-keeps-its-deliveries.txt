@@ -1,0 +1,12 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  db-delivered-credentials-outlive-their-asking-session-and-agent-but-not-their-project  a delivered credential keeps delivering, unrevoked and byte-for-byte the same sealed value, after the session or the agent that asked for it is deleted (its Request goes, the delivery stays); deleting the whole project removes it  (13 checks, 25722ms)
+        x deleting the whole project -> HTTP 200 -- got 500: {"statusCode":500,"code":"SQLITE_CONSTRAINT_FOREIGNKEY","error":"Internal Server Error","message":"FOREIGN KEY constraint failed"}
+        x its delivery row went with it -- expected null got "v1:qIxQ04kkevUASx9P:tYB4MAtunsFLgBpnrRxAYw==:NAP8/Zp7Ls0="
+
+0/1 scenarios green (stopped at first red: --bail), 13 checks, 0 skipped
+
+--- stderr ---
+(node:20100) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

@@ -1,0 +1,45 @@
+# no-route greps, round 25 fix round (card cccf796c). Reference copy: packages/daemon/src and packages/shared/src of this worktree (pin in judge/reference.json). Counts are `| wc -l` of the grep output run from packages/. Each zero-hit claim is paired with a POSITIVE CONTROL: the same pattern family in the same file set, where the target is known present.
+# The first version of this file claimed "no route" for usage-sampler and companion-messages. That was wrong: both are reachable (GET /api/usage/sessions/history, server.ts:1307; GET /api/companion/messages/:sessionId, server.ts:2807) and are now MAPPED by scenarios (b1-db-r25-usage-sampler.mjs, b1-db-r25-companion-messages.mjs). What is left unreachable is stated per line below, with its grep.
+
+## merge-gate-red-any-end (TS T1 to T4): what is reachable and what is not
+File set: daemon/src/gateway/**, every router under daemon/src/mcp/**, daemon/src/index.ts, daemon/src/sessions/service.ts, shared/src/config.ts.
+
+grep A (an injected gate runner reaches production): `grep -rn "runGate" daemon/src/gateway daemon/src/mcp daemon/src/index.ts`
+hits: 0
+control, same file set, same family: `grep -rn "gateCommand" daemon/src/gateway daemon/src/mcp daemon/src/index.ts`
+hits: 94
+control, the injected option itself exists where the TS test sets it: `grep -n "runGate" daemon/src/sessions/service.ts` finds service.ts:107 (`runGateSequential` import) and :881 (the batch `runGate` option).
+reading: production never passes `runGate`; the real gate is the project's gateCommand run as a process. So a SCRIPTED gate result is not reachable, but a gate COMMAND that kills itself is.
+
+grep B (the retry chain has env knobs, so T1c is black-box reachable): `grep -rn "LOOM_GATE_RETRY" shared/src/config.ts daemon/src`
+hits: 7, among them shared/src/config.ts:2251 (`LOOM_GATE_RETRY_ENABLED`, read by envGateRetryEnabled) and :2264 (`LOOM_GATE_RETRY_SETTLE_MS`, read by envGateRetrySettleMs), and daemon/src/orchestration/gate-runner.ts:1135 (the same two variables named as still honoured).
+control (the knobs are read by resolveConfig, not dead): `grep -n "envGateRetryEnabled\|envGateRetrySettleMs" shared/src/config.ts` finds the two functions and their call sites in resolveConfig.
+reading: with a self-killing gateCommand (a command that signals itself) the daemon's own transient-red retry runs, and with LOOM_GATE_RETRY_SETTLE_MS set small the chain ends in a second red in seconds. T1c (a retry that also fails, so the settled red is recorded once, main NOT advanced) is therefore reachable black-box. NOT BUILT this round: its observable is the recorded settled red (the gate_history row and the next landing under mergeGateInterval being gated), which needs a project with the interval set, a worker branch and a merge call, a platform of its own. It stays `not yet`, with this reading as its reason; the earlier text ("no route") was wrong for T1c and is withdrawn.
+
+grep C (the throws of the retry link, TS T1, T2, T2b, T3, T3b, T3c): `grep -rn "throw new AdmissionReunionFailedError\|throw new GateWorktreeDirtyError" daemon/src`
+hits: 6 (service.ts:23399, :23403 for the dirty-worktree error; :23594, :23598, :23600, :23602 for the reunion error).
+control, same file set: `grep -rn "class AdmissionReunionFailedError\|class GateWorktreeDirtyError" daemon/src` finds service.ts:2712 and :2700.
+reading: the reunion error fires only when main advanced (a commit landing) between the first attempt and the retry's admission, or the worktree was dirtied or its stamp unreadable at the gate's start. A gate command can in principle make main advance by committing to the canonical repository; the judge has no scenario that does, and the TS cases that throw AFTER a retry that passed (T2, T2b, T3, T3b, T3c) additionally need the retry to pass with steps unresolved, which only the injected runner scripts. These stay `not yet` (injection-only throws), as agreed.
+
+## usage-sampler: mapped, with the lines that stay unreached
+File set: daemon/src/gateway/**, daemon/src/mcp/**, daemon/src/index.ts, daemon/src/sessions/usage-sampler.ts, shared/src/config.ts.
+
+grep D (the period and retention are settable): `grep -rn "usageSampleIntervalMs" shared/src/config.ts daemon/src/index.ts daemon/src/mcp/platform.ts daemon/src/gateway`
+hits: 19, among them shared/src/config.ts:484 (the 60 s to 3 600 s bound), :2010 (default 300000), daemon/src/index.ts:1735 (the sampler's interval), daemon/src/mcp/platform.ts:1218 (the platform MCP config schema, `msBounded(PLATFORM_MS_BOUNDS.usageSampleIntervalMs)`).
+control, same set: `grep -rn "usageSampleRetentionDays" shared/src/config.ts daemon/src/index.ts daemon/src/mcp/platform.ts` finds the sibling setting (15 hits).
+reading: the earlier text called the period "human-only"; that was wrong, the platform MCP config schema also accepts it. It is read once at boot (index.ts:1735), so the scenario PATCHes /api/platform/config and restarts the daemon before any session exists.
+
+grep E (a rotation, TS L149 to L158, needs the same session id to get a new engine id while the daemon runs): `grep -rn "setEngineSessionId(" daemon/src`
+hits: 3: db.ts:8245 (the definition), index.ts:515 (the SessionStart hook handler, `db.setEngineSessionId(sessionId, engineId)`), sessions/service.ts:5881 (a rollback).
+reading: the hook handler is reachable only when a real engine starts a different transcript for a live session (a resume that forks the conversation); the fake engine keeps one engine id per session, so no judge scenario changes it. Not asserted: rotation never negative, and the restart double-count rule (TS PART 3), which needs a session still live across a restart with its transcript intact (the scenario does not hold one; whether the boot resumes a plain session was not checked, so this is a not-built case, not a no-route claim).
+the sampler has no environment knob: `grep -c "process.env" daemon/src/sessions/usage-sampler.ts` = 0. Control: `grep -n "LOOM_MEMORY_DEDUP_WATCH_INTERVAL_MS" daemon/src/index.ts` finds index.ts:1796, the knob of the neighbouring watcher that the dedup scenario sets.
+
+## companion-messages: mapped, with the lines that stay unreached
+File set: daemon/src/gateway/**, daemon/src/mcp/**, daemon/src/companion/**, daemon/src/db.ts.
+
+grep F (what could make the recorder or the insert throw): `grep -rn "process.env" daemon/src/companion/in-app.ts daemon/src/companion/controller.ts daemon/src/companion/factory.ts`
+hits: 0
+control, same directory: `grep -c "process.env" daemon/src/companion/chat-gateway.ts` = 1 and `daemon/src/db.ts` = 3 (the other files of the family do read env, so the grep can find a read).
+grep G (every writer of the table): `grep -rn "insertCompanionMessage(" daemon/src` finds companion/controller.ts:527, companion/factory.ts:207, gateway/server.ts:4305, index.ts:1053 and the definitions: each is a plain call with no seam.
+reading: the cap (200 rows per conversation, db.ts MAX_COMPANION_MESSAGES) is reachable with 205 owner lines and is asserted; order, author, per-session isolation and the outbound record with and without a viewer are read through GET /api/companion/messages/:sessionId and asserted. A throwing recorder (TS L125) and a throwing insert (TS L186) have no seam in this set (zero env reads, no route), so they stay not asserted.
+grep H (TS L174, an unbound chat is not recorded): `grep -n "app.get(\"/ws/companion/:sessionId\"" daemon/src/gateway/server.ts` finds server.ts:8360, and `sed -n 8360,8380p` of it shows the socket attaches for ANY session id from the URL and passes each chat line to handleInAppInbound. So an unbound chat IS reachable (the earlier text, "no route reaches the gateway with an unbound in-app chat", is withdrawn). What is not reachable is its read: GET /api/companion/messages/:sessionId refuses a session that is not a companion, so the absence of a row could only be read from the database file. Control: the same file's `grep -n "handleInAppInbound" daemon/src/gateway/server.ts` finds the call at :8378 that a bound chat uses. L174 stays Not asserted, as not built.

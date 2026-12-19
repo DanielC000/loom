@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=11206796KB min=2621440KB waited=0s at 2026-12-11T04:47:29.077Z
+OK   m6911-a-settled-read-no-longer-resets-the-defer-streak-r34  exit=1  killed (rule-3 confirmed) by boot-first-sight-defer-streak-restarts-after-a-settled-read-and-a-settled-no-default-read-seeds: x the settled decline resets the streak row, files its own declined event, files no deferred event, and seeds nothing -- expected [null,1,0,null] got   611s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

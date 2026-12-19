@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m8535-stale-request-refires-every-pass",
+  "firstPass": "killed",
+  "scenario": "stale-requests-of-a-busy-asker-escalate-as-one-event-each-in-one-pass-once-only-and-a-cancelled-one-never",
+  "check": "(2) after a later pass escalated the marker, each earlier Request still has exactly one event -- expected [1,1,1] got [2,2,2]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(2) after a later pass escalated the marker, each earlier Request still has exactly one event -- expected [1,1,1] got [2,2,2]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(2) after a later pass escalated the marker, each earlier Request still has exactly one event -- expected [1,1,1] got [2,2,2]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "14eb3953888a3c58ce43d43dff89812ee5653817",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-18T02:58:24.088Z"
+ }
+]

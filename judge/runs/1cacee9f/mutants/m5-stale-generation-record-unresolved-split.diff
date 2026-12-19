@@ -1,0 +1,16 @@
+diff --git a/crates/loom-store/src/stale_generation.rs b/crates/loom-store/src/stale_generation.rs
+index 4c27cdce0..ca9e5b59f 100644
+--- a/crates/loom-store/src/stale_generation.rs
++++ b/crates/loom-store/src/stale_generation.rs
+@@ -269,7 +269,10 @@ impl Store {
+         reason: String,
+         kind: StaleKind,
+     ) -> Result<StaleGenerationUnresolved, StoreError> {
+-        self.call(move |conn| record_content(conn, &session_id, &ctx, &reason, kind)).await
++        let rows = self.call(meta_blob::load::<StaleGenerationUnresolved>).await?;
++        let (next, row) = with_content_sighting(rows, &session_id, &ctx, &reason, kind, &iso_now());
++        self.call(move |conn| meta_blob::store(conn, &next)).await?;
++        Ok(row)
+     }
+ 
+     /// One more watermark sighting. Returns the row as stored, its `watermark` set.

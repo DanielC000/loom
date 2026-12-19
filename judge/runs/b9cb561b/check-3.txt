@@ -1,0 +1,47 @@
+RAM-GATE FreePhysicalMemory=7982896KB min=2621440KB waited=0s at 2026-12-13T08:57:46.856Z
+    Checking loom v0.0.0 (<home>\.loom-worktrees\c36e8691-44d8-44ae-91ed-1bae3c632b33\rust-port\056237858f46\crates\loom)
+warning: unused import: `AtomicBool`
+ --> crates\loom\tests\boot_order.rs:9:25
+  |
+9 | use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
+  |                         ^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `loom` (test "boot_order") generated 1 warning (run `cargo fix --test "boot_order" -p loom` to apply 1 suggestion)
+error[E0624]: method `spawn_finisher` is private
+   --> crates\loom\src\resume\tests\recycle_settle\halted\finish.rs:189:15
+    |
+189 |     finishing.spawn_finisher(old.id.clone(), fresh.clone());
+    |               ^^^^^^^^^^^^^^ private method
+    |
+   ::: crates\loom\src\recycle\finish.rs:114:5
+    |
+114 |     pub(super) fn spawn_finisher(&self, predecessor: String, fresh: String) {
+    |     ----------------------------------------------------------------------- private method defined here
+
+error[E0624]: method `spawn_finisher` is private
+   --> crates\loom\src\resume\tests\recycle_settle\halted\finish.rs:190:15
+    |
+190 |     finishing.spawn_finisher(old.id.clone(), fresh.clone());
+    |               ^^^^^^^^^^^^^^ private method
+    |
+   ::: crates\loom\src\recycle\finish.rs:114:5
+    |
+114 |     pub(super) fn spawn_finisher(&self, predecessor: String, fresh: String) {
+    |     ----------------------------------------------------------------------- private method defined here
+
+error[E0624]: method `spawn_finisher` is private
+   --> crates\loom\src\resume\tests\recycle_settle\halted\finish.rs:204:15
+    |
+204 |     finishing.spawn_finisher(old.id.clone(), fresh.clone());
+    |               ^^^^^^^^^^^^^^ private method
+    |
+   ::: crates\loom\src\recycle\finish.rs:114:5
+    |
+114 |     pub(super) fn spawn_finisher(&self, predecessor: String, fresh: String) {
+    |     ----------------------------------------------------------------------- private method defined here
+
+For more information about this error, try `rustc --explain E0624`.
+error: could not compile `loom` (lib test) due to 3 previous errors
+EXIT=101

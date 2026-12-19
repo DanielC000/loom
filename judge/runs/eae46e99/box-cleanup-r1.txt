@@ -1,0 +1,4 @@
+RAM-GATE FreePhysicalMemory=5361048KB min=524288KB waited=0s at 2026-12-10T08:51:38.013Z
+removed-own-folder
+3
+EXIT=0

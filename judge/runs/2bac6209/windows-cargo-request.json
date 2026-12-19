@@ -1,0 +1,29 @@
+{
+  "mode": "cargo",
+  "oses": ["windows"],
+  "packages": ["loom"],
+  "testFilter": [
+    "the_worktrees_and_project_dirs",
+    "a_home_spelled_with_dotdot",
+    "a_boot_on_a_dotdot_home",
+    "the_refusal_reads",
+    "the_edit_deny_names",
+    "the_daemon_home_a_child",
+    "windows_spellings_of_the_home",
+    "real_home::"
+  ],
+  "expectTests": [
+    "env::tests::windows_spellings_of_the_home_fold_lexically",
+    "spawn::prepare::tests::deny::the_edit_deny_names_the_directory_the_data_lives_in_for_a_home_spelled_through_a_link_and_dotdot",
+    "spawn::prepare::tests::env::the_daemon_home_a_child_is_stamped_with_is_the_folded_home_of_a_dotdot_spelling",
+    "a_home_spelled_with_dotdot_is_folded_once_and_the_raw_spelling_is_kept",
+    "the_worktrees_and_project_dirs_change_only_for_a_home_whose_last_segment_is_dotdot",
+    "a_boot_on_a_dotdot_home_makes_the_folded_directory_and_no_stray_one",
+    "the_refusal_reads_and_names_the_raw_spelling",
+    "real_home::tests::a_dotted_spelling_is_the_same_home",
+    "real_home::tests::the_whole_message_is_the_ts_template"
+  ],
+  "expectOses": ["windows"],
+  "tag": "home-normalised-once",
+  "retention_days": 7
+}

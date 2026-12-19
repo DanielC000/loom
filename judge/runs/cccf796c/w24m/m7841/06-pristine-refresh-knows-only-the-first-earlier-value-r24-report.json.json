@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7841-pristine-refresh-knows-only-the-first-earlier-value-r24",
+  "firstPass": "killed",
+  "scenario": "db-the-seeded-platform-prompts-refresh-to-the-current-text-from-every-earlier-shipped-value-and-an-edited-or-foreign-prompt-is-left-alone",
+  "check": "(1) earlier Lead text 1 and earlier Auditor text 1 are both refreshed to the current texts (TS L156) -- expected [true,true] got [false,false]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) earlier Lead text 1 and earlier Auditor text 1 are both refreshed to the current texts (TS L156) -- expected [true,true] got [false,false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) earlier Lead text 1 and earlier Auditor text 1 are both refreshed to the current texts (TS L156) -- expected [true,true] got [false,false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "a56a2cbea23c7e72fe2e547383b209a0c89b8582",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-17T07:17:49.661Z"
+ }
+]

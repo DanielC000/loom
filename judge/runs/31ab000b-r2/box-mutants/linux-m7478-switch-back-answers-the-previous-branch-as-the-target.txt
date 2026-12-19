@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=10653788KB min=2621440KB waited=0s at 2026-12-14T05:32:29.318Z
+OK   m7478-switch-back-answers-the-previous-branch-as-the-target  exit=1  killed (rule-3 confirmed) by manager-checkout-refuses-a-branch-name-that-collides-by-case-or-directory: x setup: the switch back answers master at its checked-out tip, with feat as the previous branch -- expected [false,"master","c4b60cd9418ac8df852e65eb  153s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

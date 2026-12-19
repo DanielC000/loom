@@ -1,0 +1,14 @@
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+FAIL  worker-park-timed-wake-resumes-the-same-engine-session-delivers-its-note-and-clears-the-park  a parked worker's timed wake boots the engine again on the same engine session id, hands it the park wake's note, files worker_unparked, leaves the wake consumed and the worker live, unparked and not archived, with no wake dropped  (1 checks, 57191ms)
+        ! Error: timed out waiting for the parked worker's process gone |     at waitFor (file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/36232cddba33/judge/lib/client.mjs:32:9) |     at async S.own [as run] (file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/36232cddba33/judge/scenarios/b1-park-r2-wake.mjs:22:5) |     at async runScenarios (file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/36232cddba33/judge/lib/runner.mjs:280:9)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 1 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:48492) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] worker-park-timed-wake-resumes-the-same-engine-session-delivers-its-note-and-clears-the-park: kept <home>\AppData\Local\Temp\judge-failures\worker-park-timed-wake-resumes-the-same-engine-session-delivers-its-note-and-cle-1796451120550.log
+
+EXIT=1

@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m6839-a-diverted-batch-verdict-is-served-from-the-cache-r33",
+  "firstPass": "killed",
+  "scenario": "merge-batch-refused-by-a-divert-in-its-gate-starts-no-fallback-files-one-event-and-lands-on-a-second-call-after-the-restore",
+  "check": "the second call, with the same workers, ran the gate again (two runs in all), not a replay of the divert verdict -- expected [false,2] got [false,1]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the second call, with the same workers, ran the gate again (two runs in all), not a replay of the divert verdict -- expected [false,2] got [false,1]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the second call, with the same workers, ran the gate again (two runs in all), not a replay of the divert verdict -- expected [false,2] got [false,1]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "bcf8d0f337ed0ec090163450d56a95f68f34fbb7",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-10T15:49:31.622Z"
+ }
+]

@@ -1,0 +1,17 @@
+sourceTree=c524a82d74de6a73934fa9ab3336223c48799d94
+snapshotTree=8838798890cf63e0dd2d7974e6684ce39eb04977
+jobsPlanned=1
+mode=cargo
+tag=cargo
+oses=windows
+packages=loom
+locked=true
+testFilter=recycle_settle::halted
+expectTests=resume::tests::recycle_settle::halted::hand_back::a_hand_back_whose_completion_marker_cannot_be_filed_is_tried_again_and_files_everything_once,resume::tests::recycle_settle::halted::hand_back::a_reattempt_whose_hand_back_marker_cannot_be_filed_answers_the_store_fault,resume::tests::recycle_settle::halted::hand_back::an_already_retired_successor_of_a_dead_predecessor_with_an_unfinished_hand_back_is_reported,resume::tests::recycle_settle::halted::hand_back::a_reattempt_runs_on_a_tracked_task_that_a_stop_waits_for,resume::tests::recycle_settle::halted::hand_back::a_recycle_runs_on_a_tracked_task_that_a_stop_waits_for,resume::tests::recycle_settle::halted::hand_back::a_successor_brought_back_while_the_watch_waits_for_the_lineage_is_never_reclaimed,resume::tests::recycle_settle::halted::the_watch_waits_for_a_resumable_successor_with_a_trigger_and_alerts_once_that_it_is_waiting,resume::tests::recycle_settle::halted::a_live_watch_files_nothing_more_once_a_reattempt_has_finished_the_hand_back,resume::tests::recycle_settle::halted::a_forward_settle_whose_resolution_cannot_be_recorded_refuses_without_the_store_error,resume::tests::recycle_settle::halted::a_resolution_that_cannot_be_recorded_refuses_and_never_starts_the_settle_that_stops_the_caller,resume::tests::recycle_settle::halted::the_watchs_reclaim_queues_behind_an_actor_that_is_inside_its_move_and_then_hands_the_fleet_back_wholly,resume::tests::recycle_settle::halted::a_hand_back_that_failed_after_the_claim_is_completed_by_the_next_reclaim,resume::tests::recycle_settle::halted::an_already_retired_successor_of_a_dead_predecessor_files_no_successor_died_alert,resume::tests::recycle_settle::halted::a_successor_whose_start_is_in_progress_is_alive_and_is_never_reclaimed,resume::tests::recycle_settle::halted::the_settles_close_cancels_a_question_filed_after_a_halted_alert_and_spares_an_earlier_one,resume::tests::recycle_settle::halted::the_late_ready_cancel_spares_a_question_filed_before_the_alert
+expectOses=windows
+coverage=PARTIAL, the listed packages or filter only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+windows-cargo	EXIT=0	tests=30 passed, 0 failed, 0 ignored	fileSymlink=ok	dirSymlink=ok	junction=ok	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=334977a8cb8d9aef18ceab964208770e44876b32	run=49083432400.1

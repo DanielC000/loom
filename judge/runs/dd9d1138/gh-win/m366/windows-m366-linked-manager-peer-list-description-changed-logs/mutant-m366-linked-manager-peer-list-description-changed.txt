@@ -1,0 +1,21 @@
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+FAIL  contract-tools-list-manager-linked  a manager of a project linked to another project also gets the peer tools; its loom-orchestration tools/list is pinned in full  (9 checks, 11080ms)
+        x golden orchestration -- contract-tools-list-manager-linked.orchestration.json
+golden 1729 lines, actual 1729 lines; first difference at line 541
+      {
+        "name": "peer_list",
+  -     "description": "List the projects the owner has LINKED to yours — the read-only complement to peer_message, letting you DISCOVER a linked ...
+  +     "description": "List the projects the owner has linked to yours — the read-only complement to peer_message, letting you DISCOVER a linked ...
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 9 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:1532) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] contract-tools-list-manager-linked: kept <home>\AppData\Local\Temp\judge-failures\contract-tools-list-manager-linked-1796418652379.log
+
+EXIT=1

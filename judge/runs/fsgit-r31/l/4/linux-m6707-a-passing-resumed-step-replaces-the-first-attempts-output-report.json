@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m6707-a-passing-resumed-step-replaces-the-first-attempts-output",
+  "firstPass": "killed",
+  "scenario": "merge-batch-words-a-timeout-killed-second-step-then-resumes-the-third-and-lands-both",
+  "check": "the batch landed both branches after the retry, with the timeout wording of the weaker pass for the batch of 2 -- expected [true,2,\"flaky-batch-mid-timeout\",true,\"⚠ WEAKER PASS: the first gate attempt killed 'flaky-batch-mid-timeout' on a timeout, not an assertion failure — passed only after retrying it in isolat",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the batch landed both branches after the retry, with the timeout wording of the weaker pass for the batch of 2 -- expected [true,2,\"flaky-batch-mid-timeout\",true,\"⚠ WEAKER PASS: the first gate attempt killed 'flaky-batch-mid-timeout' on a timeout, not an assertion failure — passed only after retrying it in isolat",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the batch landed both branches after the retry, with the timeout wording of the weaker pass for the batch of 2 -- expected [true,2,\"flaky-batch-mid-timeout\",true,\"⚠ WEAKER PASS: the first gate attempt killed 'flaky-batch-mid-timeout' on a timeout, not an assertion failure — passed only after retrying it in isolat",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "12efa3ad34070ebc4984744fee21076905634bc4",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-10T03:43:24.753Z"
+ }
+]

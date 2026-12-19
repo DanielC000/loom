@@ -1,0 +1,12 @@
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+PASS  merge-forged-worker-base-trailer-never-reaches-git-as-an-option  a commit on main whose Loom-Worker-Base trailer is shaped like a git option names a task's branch, and reading that task's merged state writes no file at the option's path and still reads as not merged, while a genuine landing's card carries its commit's sha  (9 checks, 27288ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+1/1 scenarios green, 9 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:988386) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=0

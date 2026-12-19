@@ -1,0 +1,13 @@
+{
+  "mode": "cargo",
+  "oses": ["windows"],
+  "packages": ["loom-mcp"],
+  "testFilter": [
+    "orchestration::tests::the_manager_surface_carries_the_park_tools_and_five_conditional_ones"
+  ],
+  "expectTests": [
+    "orchestration::tests::the_manager_surface_carries_the_park_tools_and_five_conditional_ones"
+  ],
+  "tag": "cargo",
+  "retention_days": 7
+}

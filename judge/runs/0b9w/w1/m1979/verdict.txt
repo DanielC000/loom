@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=13553480KB min=2621440KB waited=4s at 2026-12-13T22:49:31.045Z
+OK   m1979-a-role-less-session-no-longer-has-its-busy-flag-written  exit=1  killed (rule-3 confirmed) by role-less-session-busy-flag-and-last-activity-follow-its-turns: x its row's busy flag is set while the turn runs -- expected true got null  139s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

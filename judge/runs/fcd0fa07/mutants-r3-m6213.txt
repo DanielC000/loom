@@ -1,0 +1,14 @@
+RAM-GATE FreePhysicalMemory=2656316KB min=524288KB waited=0s at 2026-12-08T03:20:31.696Z
+judgebox run, commit d3f1ce9db707e3e3a426208c58c0be5ea792d37e tree e596a6752945cc5192321487d5d4130689862e96 (card fcd0fa07, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 1500 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/fcd0fa07/mutants.json m6213
+MEM MemAvailable: 11202884 kB
+== control (unmutated): loom-session lib tests::  ran=148 failed=0
+== m6213 a-panicked-session-frees-its-id-before-its-row-settles  file=crates/loom-session/src/registry.rs  filter=tests::
+-  let row = settle_row(&*s.recorder, &s.id, panic_record, s.record_timeout).await;
++  if let Some(registry) = s.registry.upgrade() { registry.forget(&s.id, s.token); } let row = settle_row(&*s.recorder, &s.id, panic_record, s.record_timeout).await;
+m6213 KILLED ran=148 failed=1
+test tests::an_id_whose_exit_row_is_pending_refuses_a_restart_as_exit_pending_on_both_paths ... FAILED
+test result: FAILED. 147 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+thread 'tests::an_id_whose_exit_row_is_pending_refuses_a_restart_as_exit_pending_on_both_paths' (1831720) panicked at crates/loom-session/src/tests.rs:684:9:
+EXIT-mutants=0
+EXIT=0

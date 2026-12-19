@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m1982-spa-fallback-off",
+  "firstPass": "killed",
+  "scenario": "rest-web-shell-is-served-with-an-spa-fallback-and-api-misses-stay-json",
+  "check": "an unknown client route answers 200 with the shell -- expected [200,\"<!doctype html><html><head><title>Loom</title></head><body><div id=\\\"root\\\"></div><script type=\\\"module\\\" src=\\\"/assets/index-abc123.js\\\"></script></body></html>\"] got [404,\"{\\\"error\\\":",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "an unknown client route answers 200 with the shell -- expected [200,\"<!doctype html><html><head><title>Loom</title></head><body><div id=\\\"root\\\"></div><script type=\\\"module\\\" src=\\\"/assets/index-abc123.js\\\"></script></body></html>\"] got [404,\"{\\\"error\\\":",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "an unknown client route answers 200 with the shell -- expected [200,\"<!doctype html><html><head><title>Loom</title></head><body><div id=\\\"root\\\"></div><script type=\\\"module\\\" src=\\\"/assets/index-abc123.js\\\"></script></body></html>\"] got [404,\"{\\\"error\\\":",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "bb1711994ec15fe2dafec659605b8b0c5249fe38",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-19T04:10:17.985Z"
+ }
+]

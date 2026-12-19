@@ -1,0 +1,13 @@
+diff --git a/crates/loom-store/src/crash_recovery.rs b/crates/loom-store/src/crash_recovery.rs
+index a0a761408..6529bfaec 100644
+--- a/crates/loom-store/src/crash_recovery.rs
++++ b/crates/loom-store/src/crash_recovery.rs
+@@ -69,7 +69,7 @@ fn trigger_after(conn: &Connection, id: &str, seq: i64) -> Result<bool, StoreErr
+ pub fn open_episode(events: &[OrchestrationEvent]) -> Option<&[OrchestrationEvent]> {
+     let trigger = events.iter().rposition(|e| CRASH_TRIGGERS.contains(&e.kind.as_str()))?;
+     let recovered = events.iter().rposition(|e| e.kind == "session_recovered");
+-    if recovered.is_some_and(|recovered| recovered > trigger) {
++    if events.iter().any(|e| e.kind == "session_recovered" && e.ts > events[trigger].ts) {
+         return None;
+     }
+     Some(&events[recovered.map_or(0, |recovered| recovered + 1)..])

@@ -1,0 +1,6 @@
+--- a/crates/loom/src/rate_limit/bail.rs
++++ b/crates/loom/src/rate_limit/bail.rs
+@@ -24,3 +24,2 @@
+     store.session_clear_loop_breaker_state(session_id.to_owned()).await?;
+-    store.session_set_rate_limit_bailed_at(session_id.to_owned(), Some(iso_now())).await?;
+     let loop_breaker = detail.get("reason").and_then(Value::as_str) == Some("loop_breaker");

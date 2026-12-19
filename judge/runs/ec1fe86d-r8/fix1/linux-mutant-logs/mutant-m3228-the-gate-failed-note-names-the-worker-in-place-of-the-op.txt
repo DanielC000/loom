@@ -1,0 +1,15 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  pty-worker-run-gate-that-outlasts-the-synchronous-wait-draws-one-completion-note-naming-its-op-and-one-that-settles-inside-it-draws-none  a worker's run_gate that outlives the synchronous wait answers pending with an op id and then draws exactly one gate-done note when it passes, one gate-failed note naming a failed build when it exits non-zero, one gate-failed note naming a timeout when the daemon kills it, each carrying that op id, while a gate that passes inside the wait answers its verdict and draws no note  (19 checks, 295826ms)
+        x (fail) the worker got one note, a gate-failed naming the op id and the failed build -- expected [1,true] got [1,false]
+        x (timeout) the worker got one note, a gate-failed naming the op id and the timeout -- expected [1,true,true] got [1,false,false]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 19 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:82396) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] pty-worker-run-gate-that-outlasts-the-synchronous-wait-draws-one-completion-note-naming-its-op-and-one-that-settles-inside-it-draws-none: kept /tmp/judge-failures/pty-worker-run-gate-that-outlasts-the-synchronous-wait-draws-one-completion-note-1795948226705.log
+
+EXIT=1

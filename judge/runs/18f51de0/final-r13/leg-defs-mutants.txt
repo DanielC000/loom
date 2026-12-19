@@ -1,0 +1,22 @@
+RAM-GATE FreePhysicalMemory=3396284KB min=524288KB waited=0s at 2026-12-06T01:58:29.356Z
+# MemAvailable=11135536kB min=6815744kB
+# source sha (git get-tar-commit-id of the uploaded archive): df0dc710a6466b1cdbffd63188e629ae3637b22f
+# leg: defs-mutants  args: 
+# rustc 1.99.0 (b940084d7 2026-09-28)
+DRIFT tools-setup.json: 22 tools registered now, committed file differs from UTF-16 unit 7796 (committed 31361 chars, registered 31361): "escription\": \"Soft-archive a project by id (hidden from the active list; rows + " vs "escription\": \"Soft-archive a project by ID (hidden from the active list; rows + "
+SAME  tools-orchestration-worker.json: 12 tools
+SAME  tools-orchestration-manager.json: 65 tools
+dm01: tools-setup.json 'Soft-archive a project by id' -> 'Soft-archive a project by ID' check-exit=1 KILLED
+SAME  tools-setup.json: 22 tools
+SAME  tools-orchestration-worker.json: 12 tools
+DRIFT tools-orchestration-manager.json: 65 tools registered now, committed file differs from UTF-16 unit 209522 (committed 297918 chars, registered 297919): "st run's own result: READ `hostOutcome` BEFORE `outcome` on such a row, since an" vs "st run's own result: READ `hostOutcome` AFTER `outcome` on such a row, since an "
+dm02: tools-orchestration-manager.json 'READ `hostOutcome` BEFORE' -> 'READ `hostOutcome` AFTER' check-exit=1 KILLED
+SAME  tools-setup.json: 22 tools
+DRIFT tools-orchestration-worker.json: 12 tools registered now, committed file differs from UTF-16 unit 9137 (committed 50396 chars, registered 50395): "alse\n    }\n  },\n  {\n    \"name\": \"park_me\",\n    \"description\": \"Park YOURSELF bet" vs "alse\n    }\n  },\n  {\n    \"name\": \"park_me2\",\n    \"description\": \"Park YOURSELF be"
+SAME  tools-orchestration-manager.json: 65 tools
+dm03: tools-orchestration-worker.json '"name": "park_me"' -> '"name": "park_me2"' check-exit=1 KILLED
+SAME  tools-setup.json: 22 tools
+SAME  tools-orchestration-worker.json: 12 tools
+SAME  tools-orchestration-manager.json: 65 tools
+RESTORED-CHECK-EXIT=0
+EXIT=0

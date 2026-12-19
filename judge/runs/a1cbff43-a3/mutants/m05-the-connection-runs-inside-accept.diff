@@ -1,0 +1,13 @@
+diff --git a/crates/loom-gateway/src/listener/mod.rs b/crates/loom-gateway/src/listener/mod.rs
+index 339e3db78..4c226876c 100644
+--- a/crates/loom-gateway/src/listener/mod.rs
++++ b/crates/loom-gateway/src/listener/mod.rs
+@@ -153,7 +153,7 @@ fn accept_loop(listener: TcpListener, acceptor: Option<TlsAcceptor>, router: Rou
+             };
+             match accepted {
+                 Ok((stream, peer)) => {
+-                    connections.spawn(connection(stream, peer, acceptor.clone(), router.clone(), limits, stop.clone()));
++                    connection(stream, peer, acceptor.clone(), router.clone(), limits, stop.clone()).await;
+                 }
+                 Err(error) => {
+                     tracing::warn!(%error, "[gateway] accepting a connection failed");

@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m4305-gone-branch-ledger-gate-is-skipped",
+  "firstPass": "killed",
+  "scenario": "merge-forged-worker-base-trailer-never-reaches-git-as-an-option",
+  "check": "(4) the control's trailers on a commit made after the genuine landing read as not merged: it is neither pre-ledger nor in a ledger row -- [\"69ee2e9\",\"pathset\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(4) the control's trailers on a commit made after the genuine landing read as not merged: it is neither pre-ledger nor in a ledger row -- [\"f2e3566\",\"pathset\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(4) the control's trailers on a commit made after the genuine landing read as not merged: it is neither pre-ledger nor in a ledger row -- [\"693a1e1\",\"pathset\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "01ebbbcfddf2099df18bfe32297e212fff1be1c3",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-04T17:40:14.753Z"
+ }
+]

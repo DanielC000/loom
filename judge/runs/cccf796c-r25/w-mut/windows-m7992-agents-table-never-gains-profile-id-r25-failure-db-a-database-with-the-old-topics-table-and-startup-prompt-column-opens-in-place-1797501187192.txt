@@ -1,0 +1,80 @@
+scenario db-a-database-with-the-old-topics-table-and-startup-prompt-column-opens-in-place-and-the-bundled-profiles-seed-once
+error Error: daemon exited early ({"code":1,"sig":null}): [boot] sharedVaultRoots NOT seeded: no shared notes-vault root found — the seed is one-shot and will not run again; add one under Settings if you use a shared vault | [vault-versioner] project f2c64fb9-5ce4-4715-987b-1f9401ce9aa3 vault (<home>\AppData\Local\Temp\lj-GyyOh7\h) is an operational/daemon-home dir (loom.db/worktrees/LOOM_HOME) — skipping; not a docs vault. | Loom daemon failed to start: SqliteError: no such column: profile_id |     at Database.prepare (D:\a\loom\loom\node_modules\.pnpm\better-sqlite3@11.10.0\node_modules\better-sqlite3\lib\methods\wrappers.js:5:21)
+daemon pid=2500 exited={"code":1,"sig":null} startedAt=1797501185819
+--- fake engine events (t = epoch ms)
+--- daemon output (epoch ms, stream, text)
+1797501185254 out [boot] seeded global skill(s): codescape, ideate, loom-doc-hygiene, loom-pickup, loom-session-end, loom-shadcn, loom-task-start, orchestrate, platform-audit, platform-lead, research, setup-assistant, web-design, worker, workspace-audit
+1797501185334 err [boot] sharedVaultRoots NOT seeded: no shared notes-vault root found — the seed is one-shot and will not run again; add one under Settings if you use a shared vault
+1797501185336 out [boot] seeded default profile(s): Orchestrator, Planning & Triage, Dev, Bugfix, QA Tester, Web Designer, Code Reviewer, Docs & Vault, Content Strategy, Companion, Setup Assistant, Workspace Auditor, Platform-lead, Platform-audit
+1797501185337 out [boot] seeded profile base snapshot(s): Bugfix, Code Reviewer, Companion, Content Strategy, Dev, Docs & Vault, Orchestrator, Planning & Triage, Platform-audit, Platform-lead, QA Tester, Setup Assistant, Web Designer, Workspace Auditor
+1797501185338 out [boot] seeded capability catalog row(s): github, image-gen, shadcn
+1797501185344 out [boot] seeded setup home: project:Platform, agent:Platform, checklist:5
+1797501185347 out [boot] seeded workspace auditor agent: Workspace Auditor
+1797501185348 out [boot] seeded companion agent: Companion
+1797501185352 out [boot] seeded platform home: project:Loom Platform, agent:Platform Lead, agent:Platform Auditor
+1797501185354 out [boot] gate semaphore cap=1
+1797501185461 out [attachment-gc] boot sweep: scanned 0, reaped 0, refused 0, wedged 0, alreadyGone 0
+1797501185476 out [gateway] serving web viewport from D:\a\loom\loom\packages\web\dist (single-process mode)
+1797501185582 out Loom daemon v0.32.0 listening on http://127.0.0.1:62927
+1797501185582 out [gateway] local access: open http://127.0.0.1:62927/?token=<secret>, where <secret> is the contents of <home>\AppData\Local\Temp\lj-GyyOh7\h\gateway-loopback.key (first visit only — the browser remembers the token after). The secret is intentionally NOT printed here — see the comment above.
+1797501185582 out [gateway] dev workflow (pnpm web on a separate origin): ALSO visit http://127.0.0.1:5317/?token=<secret> once (same <secret> as above) — its localStorage is separate from the daemon's own origin.
+1797501185586 out [reconcile] branch-ref sweep starting for 0 repo(s)
+1797501185588 out [boot] Loom Companion off (set LOOM_COMPANION_BOT_TOKEN + LOOM_COMPANION_CHAT_ID + LOOM_COMPANION_SESSION_ID)
+1797501185588 out [boot] scheduler disabled (enable it under Settings → Global / Daemon, or set LOOM_SCHEDULER_ENABLED=1)
+1797501185604 out [boot] codescape off (no codescape CLI detected — checked "codescape"; not installed on this host)
+1797501185604 out [boot] usage-limit resume watcher on (tick 60000ms)
+1797501185604 out [boot] plan-usage poller on (GET /api/usage/limits)
+1797501185605 out [boot] update-check watcher on (packaged=false, GET /api/update-status)
+1797501185605 out [boot] wake-up ticker on (tick 60000ms)
+1797501185606 out [boot] poll ticker on (tick 60000ms)
+1797501185606 out [boot] event-trigger dispatcher on
+1797501185606 out [boot] input-queue reconcile on (tick 10000ms)
+1797501185606 out [boot] periodic transcript-snapshot on (tick 420000ms)
+1797501185607 out [boot] context-recycle watcher on (per-project ratio, platform default 0.8, tick 60000ms)
+1797501185607 out [boot] mid-turn context sampler on (tick 60000ms)
+1797501185607 out [boot] idle-manager watcher on (tick 60000ms)
+1797501185607 out [boot] busy-worker stuck watchdog on (tick 60000ms)
+1797501185607 out [boot] worktree-vanished watchdog on (tick 60000ms)
+1797501185607 out [boot] resume-doc-size watcher on (tick 60000ms)
+1797501185608 out [boot] session usage sampler on (tick 300000ms, retain 90d)
+1797501185608 out [boot] crash-recovery watchdog on (tick 60000ms)
+1797501185608 out [boot] db-backup ticker on (every 60m, keep 48)
+1797501185609 out [boot] memory-dedup report ticker on
+1797501185666 err [vault-versioner] project f2c64fb9-5ce4-4715-987b-1f9401ce9aa3 vault (<home>\AppData\Local\Temp\lj-GyyOh7\h) is an operational/daemon-home dir (loom.db/worktrees/LOOM_HOME) — skipping; not a docs vault.
+1797501185730 out [shutdown] stop during boot (POST /internal/shutdown)
+1797501187012 out [db-backup] snapshot (boot) -> <home>\AppData\Local\Temp\lj-GyyOh7\h\backups\auto\loom-2026-12-17T09-53-06.986Z.db
+1797501187088 err Loom daemon failed to start: SqliteError: no such column: profile_id
+    at Database.prepare (D:\a\loom\loom\node_modules\.pnpm\better-sqlite3@11.10.0\node_modules\better-sqlite3\lib\methods\wrappers.js:5:21)
+    at file:///D:/a/loom/loom/packages/daemon/.judge-mutant-m7992-agents-table-never-gains-profile-id-r25/db.js:2961:45
+    at sqliteTransaction (D:\a\loom\loom\node_modules\.pnpm\better-sqlite3@11.10.0\node_modules\better-sqlite3\lib\methods\transaction.js:65:24)
+    at Db.backfillProfileCredentialGrantsToAgentsOnce (file:///D:/a/loom/loom/packages/daemon/.judge-mutant-m7992-agents-table-never-gains-profile-id-r25/db.js:3019:11)
+    at new Db (file:///D:/a/loom/loom/packages/daemon/.judge-mutant-m7992-agents-table-never-gains-profile-id-r25/db.js:2673:14)
+    at main (file:///D:/a/loom/loom/packages/daemon/.judge-mutant-m7992-agents-table-never-gains-profile-id-r25/index.js:176:16) {
+  code: 'SQLITE_ERROR'
+}
+--- crash.log of the daemon's home
+{
+  "ts": "2026-12-17T09:53:07.089Z",
+  "kind": "exit",
+  "signal": null,
+  "exitCode": 1,
+  "error": null,
+  "activeFsWatcherCount": 0,
+  "activeResourceCounts": {
+    "PipeWrap": 2
+  },
+  "openFdCount": null,
+  "memory": {
+    "rss": 154492928,
+    "heapTotal": 107061248,
+    "heapUsed": 71685760,
+    "external": 21373045,
+    "arrayBuffers": 612137
+  },
+  "uptimeSeconds": 1.2431177,
+  "pid": 2500,
+  "ppid": 7812,
+  "platform": "win32",
+  "nodeVersion": "v22.24.0"
+}
+

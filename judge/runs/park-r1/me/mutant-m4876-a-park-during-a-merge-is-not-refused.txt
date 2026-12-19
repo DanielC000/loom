@@ -1,0 +1,14 @@
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+FAIL  worker-park-is-refused-while-the-workers-merge-gate-is-running-and-the-merge-is-left-alone  worker_park of an idle worker whose merge confirm is waiting on a running gate is refused gate-in-flight, whole, and leaves the merge running and the worker as it was  (4 checks, 36543ms)
+        x the park is refused gate-in-flight, whole, and changes nothing -- expected [false,{"parked":false,"refused":true,"reason":"gate-in-flight","message":"a gate run (self-check or merge) is live for this worker; park after it settles"},{"processState":"live","parked":false,"parkedWakeAt":null,"wakes":[],"events":[],"boots":1,"archived":false}] got [false,{"parked":false,"refused":true,"reason":"merge-in-flight","message":"a merge for this worker's task is in flight; park after it settles"},{"processState":"live","parked":false,"parkedWakeAt":null,"wakes":[],"events":[],"boots":1,"archived":false}]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 4 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:23112) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] worker-park-is-refused-while-the-workers-merge-gate-is-running-and-the-merge-is-left-alone: kept <home>\AppData\Local\Temp\judge-failures\worker-park-is-refused-while-the-workers-merge-gate-is-running-and-the-merge-is--1796436915056.log
+
+EXIT=1

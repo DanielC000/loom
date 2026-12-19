@@ -1,0 +1,20 @@
+OK   m2930-fake-engine-drops-the-line-feeds-of-a-turn-after-paste-assembly-in-the-drain-scenario  exit=1  killed (rule-3 confirmed) by worker-message-drain-sender-and-bounds: x no [loom:prompt-mismatch] notice is among the turns drained, once the session is idle with an empty queue -- expected [] got ["[loom:prompt-mismatch  187s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0
+OK   m2931-fake-engine-drops-the-line-feeds-of-a-turn-after-paste-assembly-in-the-merge-warning-scenario  exit=1  killed (rule-3 confirmed) by mcp-merge-confirm-warns-about-a-missing-gate-unless-the-project-is-gateless-by-design: x (1) a gateless project lands and warns, naming the project, with nothing else in the warning -- expected [true,"unverified: no gateCommand is config  481s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0
+OK   m2932-composer-clear-erases-one-character-however-many-are-dirty  exit=1  killed (rule-3 confirmed) by pty-manager-over-the-emergency-floor-is-interrupted-once-and-its-emergency-text-drains-ahead-of-the-reports-already-queued: x (witness) both composer clears reach the engine, one erase per dirty character -- expected 1659 got 2  424s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0
+OK   m2651-fake-engine-does-not-erase-on-backspace  exit=1  killed (rule-3 confirmed) by pty-manager-over-the-emergency-floor-is-interrupted-once-and-its-emergency-text-drains-ahead-of-the-reports-already-queued: x (witness) both composer clears reach the engine, one erase per dirty character -- expected 2353 got 1659  425s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0
+OK   m2873-fake-engine-drops-a-held-escape  exit=1  killed (rule-3 confirmed) by pty-fake-engine-reads-an-escape-ending-one-stdin-chunk-and-the-bracket-starting-the-next-as-one-key: x Shift+Tab whose ESC ends one chunk and whose `[Z` starts the next is stripped too, with no literal `[Z` left in the prompt -- expected "efgh" got "e  11s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

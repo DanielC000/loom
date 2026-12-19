@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m8469-a-note-the-kickoff-cites-is-never-moved-to-the-front-of-the-rotation",
+  "firstPass": "killed",
+  "scenario": "pty-kickoff-memory-cited-note-the-plain-rotation-drops-is-packed-first",
+  "check": "with the citation the cited note comes first and the plain order's fourth note is the one dropped -- expected [[\"rsva4\",\"rsva0\",\"rsva1\",\"rsva2\"],[\"rsva3\"]] got [[\"rsva0\",\"rsva1\",\"rsva2\",\"rsva3\"],[\"rsva4\"]]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "with the citation the cited note comes first and the plain order's fourth note is the one dropped -- expected [[\"rsva4\",\"rsva0\",\"rsva1\",\"rsva2\"],[\"rsva3\"]] got [[\"rsva0\",\"rsva1\",\"rsva2\",\"rsva3\"],[\"rsva4\"]]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "with the citation the cited note comes first and the plain order's fourth note is the one dropped -- expected [[\"rsva4\",\"rsva0\",\"rsva1\",\"rsva2\"],[\"rsva3\"]] got [[\"rsva0\",\"rsva1\",\"rsva2\",\"rsva3\"],[\"rsva4\"]]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "80902dc695ee1dd66b51940957349791aa05c1a1",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-17T23:24:40.418Z"
+ }
+]

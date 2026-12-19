@@ -1,0 +1,11 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  skills-a-session-places-every-store-skill-keeps-the-repos-own-and-removes-a-deleted-skill-on-resume  a plain session places each store skill with a readable SKILL.md, leaves the repo's own skill alone, records exactly the placed names under its own id in the manifest, lists each placed skill once in the exclude file and never the repo's own, a second session adds no duplicate line, and after the skill is deleted a resume of the first session removes its copy and keeps the others and the repo's own  (10 checks, 8617ms)
+        x a second session in the same repository adds no duplicate exclude line -- expected 1 got 3
+
+0/1 scenarios green (stopped at first red: --bail), 10 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+
+--- stderr ---
+(node:21744) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

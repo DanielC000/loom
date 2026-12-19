@@ -1,0 +1,14 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  rest-web-bundle-names-the-bundle-index-html-references  GET /api/web-bundle answers 200 with exactly {webBundle} naming the entry script the built index.html references (never the stylesheet, never the first file on disk), agrees with GET /api/deploy-status, follows a rebuild, and reports null for a dist with no index.html and for a dist that is gone  (6 checks, 5068ms)
+        x (1) the route answers 200 with exactly {webBundle: the staged bundle} -- expected [200,{"webBundle":"index-AAAA1111.js"}] got [200,{"webBundle":null}]
+        x (2) /api/deploy-status answers the same bundle -- expected "index-AAAA1111.js" got null
+        x (3) a rebuild moves both answers, nothing is cached -- expected ["index-BBBB2222.js","index-BBBB2222.js"] got [null,null]
+        x (5) the bundle index.html references wins over the first one on disk, on both routes -- expected ["index-ZZZZZZZZ.js","index-ZZZZZZZZ.js"] got [null,null]
+
+0/1 scenarios green (stopped at first red: --bail), 6 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+
+--- stderr ---
+(node:5200) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

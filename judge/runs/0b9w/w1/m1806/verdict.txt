@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=13567200KB min=2621440KB waited=3s at 2026-12-13T22:48:35.274Z
+OK   m1806-spawn-env-forwards-claudecode  exit=1  killed (rule-3 confirmed) by pty-spawn-env-carries-the-safety-recipe-and-a-project-override-wins: x CLAUDECODE and CLAUDE_CODE_ENTRYPOINT are dropped while the two alternate-screen variables the daemon sets itself remain -- expected ["CLAUDE_CODE_A  53s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

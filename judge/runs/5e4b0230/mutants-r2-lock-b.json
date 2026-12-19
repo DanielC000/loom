@@ -1,0 +1,3 @@
+[
+  {"id":"m6677","name":"the-service-takes-no-lock-for-a-resume","file":"crates/loom/src/resume.rs","old":"self.resume_held(session_id, opts).await","new":"{ drop(_held); self.resume_held(session_id, opts).await }","crate":"loom","filter":"two_managers_of_one_agent_resumed_together"}
+]

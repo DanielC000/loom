@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=11079352KB min=2621440KB waited=0s at 2026-12-14T06:47:21.915Z
+OK   m7497-fleet-client-backlog-unbounded  exit=1  killed (rule-3 confirmed) by ws-fleet-closes-a-client-that-stops-reading-and-keeps-serving-the-others: x (1) the client that stopped reading is torn down by the daemon once it reads again, instead of staying open behind the backlog -- still-open  100s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

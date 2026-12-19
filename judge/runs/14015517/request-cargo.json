@@ -1,0 +1,31 @@
+{
+  "mode": "cargo",
+  "oses": ["windows", "linux"],
+  "packages": ["loom-contract"],
+  "testFilter": [
+    "current_plan::neutralise::tests",
+    "current_plan::tests::control_bytes_and_del",
+    "current_plan::tests::a_body_cannot_close"
+  ],
+  "expectTests": [
+    "current_plan::neutralise::tests::every_loom_frame_opener_is_prefixed_wherever_it_sits",
+    "current_plan::neutralise::tests::an_invisible_char_inside_the_opener_is_stripped_and_the_frame_escaped",
+    "current_plan::neutralise::tests::combining_marks_and_blanks_between_the_parts_do_not_hide_a_frame",
+    "current_plan::neutralise::tests::pixel_identical_confusables_composed_forms_and_a_table_source_that_is_a_mark_are_escaped",
+    "current_plan::neutralise::tests::the_backslash_run_before_the_bracket_decides_by_parity",
+    "current_plan::neutralise::tests::a_second_pass_changes_nothing",
+    "current_plan::neutralise::tests::every_ignorable_format_and_del_char_is_stripped_in_a_frame",
+    "current_plan::neutralise::tests::every_confusable_table_source_is_escaped_in_its_target_position",
+    "current_plan::neutralise::tests::the_generated_table_has_the_pinned_size_and_every_target_keeps_its_minimum",
+    "current_plan::neutralise::tests::a_forged_paste_placeholder_is_escaped_like_a_loom_frame",
+    "current_plan::neutralise::tests::text_that_only_resembles_a_paste_placeholder_is_left_alone",
+    "current_plan::neutralise::tests::the_rust_neutraliser_reproduces_the_ts_output_on_the_shared_corpus",
+    "current_plan::neutralise::tests::every_code_point_is_treated_in_every_frame_slot_as_the_ts_function_treats_it",
+    "current_plan::neutralise::tests::a_lookalike_bracket_is_escaped_in_place_never_folded",
+    "current_plan::tests::control_bytes_and_del_are_stripped_but_tab_and_newline_stay",
+    "current_plan::tests::a_body_cannot_close_the_fence_early"
+  ],
+  "expectOses": ["windows", "linux"],
+  "tag": "14015517-cargo",
+  "retention_days": 7
+}

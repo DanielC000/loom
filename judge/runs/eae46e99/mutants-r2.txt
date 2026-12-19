@@ -1,0 +1,78 @@
+RAM-GATE FreePhysicalMemory=4136896KB min=524288KB waited=0s at 2026-12-10T09:39:49.007Z
+judgebox run, commit 489432e210af24f30a03b2e1814e3f800ee3b926 tree 9eb3220cebd25a5893afa394aad0eb9281430128 (card eae46e99, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 10360628 kB
+== control (unmutated): loom lib canonical_git::  ran=18 failed=0
+== m6786 the-shape-check-is-dropped-from-every-canonical-call  file=crates/loom/src/canonical_git.rs  filter=canonical_git::
+-          shape::check(&self.repo, self.pin_toplevel.as_deref())?;
++  
+m6786 KILLED ran=18 failed=4
+test canonical_git::tests::a_file_dot_git_or_a_commondir_redirect_is_refused_through_raw_before_any_git_runs ... FAILED
+test canonical_git::tests::a_pin_whose_live_walk_no_longer_resolves_is_refused ... FAILED
+test canonical_git::tests::a_pinned_subdir_is_read_through_its_pinned_toplevel_and_never_without_a_pin ... FAILED
+thread 'canonical_git::tests::a_file_dot_git_or_a_commondir_redirect_is_refused_through_raw_before_any_git_runs' (2812569) panicked at crates/loom/src/canonical_git/tests.rs:256:9:
+thread 'canonical_git::tests::a_pin_whose_live_walk_no_longer_resolves_is_refused' (2812690) panicked at crates/loom/src/canonical_git/tests.rs:305:5:
+thread 'canonical_git::tests::a_pinned_subdir_is_read_through_its_pinned_toplevel_and_never_without_a_pin' (2812692) panicked at crates/loom/src/canonical_git/tests.rs:277:5:
+thread 'canonical_git::tests::a_git_init_in_a_pinned_subdir_after_the_pin_is_refused' (2812578) panicked at crates/loom/src/canonical_git/tests.rs:296:5:
+== m6787 the-pipe-reads-wait-for-ever-after-the-child-exits  file=crates/loom/src/canonical_git/run.rs  filter=canonical_git::
+-          pipe.recv_timeout(timeout.saturating_sub(started.elapsed()))
++          pipe.recv()
+m6787 KILLED ran=18 failed=1
+test canonical_git::tests::a_descendant_that_keeps_a_pipe_open_after_the_child_exits_cannot_hold_the_call_past_its_bound ... FAILED
+test result: FAILED. 17 passed; 1 failed; 0 ignored; 0 measured; 438 filtered out; finished in 20.00s
+thread 'canonical_git::tests::a_descendant_that_keeps_a_pipe_open_after_the_child_exits_cannot_hold_the_call_past_its_bound' (2814379) panicked at crates/loom/src/canonical_git/tests.rs:349:5:
+== control (unmutated): loom lib pinned  ran=9 failed=0
+== m6788 the-commondir-pin-is-never-consulted-first  file=crates/loom/src/canonical_git/shape.rs  filter=pinned
+-          Some(pinned) => check_pinned(repo, pinned),
++          Some(_) => check_unpinned(repo),
+m6788 KILLED ran=9 failed=3
+test canonical_git::tests::a_pinned_subdir_is_read_through_its_pinned_toplevel_and_never_without_a_pin ... FAILED
+test canonical_git::tests::a_git_init_in_a_pinned_subdir_after_the_pin_is_refused ... FAILED
+test current_plan::tests::a_pinned_subdir_bound_project_reads_its_plan_and_a_git_init_after_the_pin_is_refused ... FAILED
+thread 'canonical_git::tests::a_pinned_subdir_is_read_through_its_pinned_toplevel_and_never_without_a_pin' (2820259) panicked at crates/loom/src/canonical_git/tests.rs:280:61:
+thread 'canonical_git::tests::a_git_init_in_a_pinned_subdir_after_the_pin_is_refused' (2820258) panicked at crates/loom/src/canonical_git/tests.rs:296:5:
+thread 'current_plan::tests::a_pinned_subdir_bound_project_reads_its_plan_and_a_git_init_after_the_pin_is_refused' (2820260) panicked at crates/loom/src/current_plan/tests.rs:107:5:
+== control (unmutated): loom lib current_plan::  ran=21 failed=0
+== m6789 an-abnormal-check-ignore-exit-reads-as-not-ignored  file=crates/loom/src/current_plan.rs  filter=current_plan::
+-              other => Err(GitError::Failed(format!("git check-ignore ended with {other:?}"))),
++              _ => Ok(false),
+m6789 KILLED ran=21 failed=1
+test current_plan::tests::a_repository_git_cannot_read_fails_closed ... FAILED
+test result: FAILED. 20 passed; 1 failed; 0 ignored; 0 measured; 435 filtered out; finished in 0.71s
+thread 'current_plan::tests::a_repository_git_cannot_read_fails_closed' (2821780) panicked at crates/loom/src/current_plan/tests.rs:408:5:
+  left: "[loom:current-plan docs/PLAN.md · mtime 2026-12-10T09:42:12.350Z · HEAD unknown] This is the project's CURRENT plan, read live from the primary checkout. Authority order: hard limits (the project's CLAUDE.md, your brief) > this plan > project memory notes. If a memory note conflicts with th
+ right: "[loom:current-plan docs/PLAN.md unavailable: unreadable]"
+== control (unmutated): loom-contract lib current_plan::  ran=13 failed=0
+== m6790 default-ignorable-and-format-chars-are-no-longer-stripped-from-the-body  file=crates/loom-contract/src/current_plan.rs  filter=current_plan::
+-  filter(|c| !is_invisible(*c) && !is_default_ignorable_or_format(*c))
++  filter(|c| !is_invisible(*c))
+m6790 KILLED ran=13 failed=1
+test current_plan::tests::every_default_ignorable_and_format_char_is_stripped_from_a_body_but_not_a_visible_one ... FAILED
+test result: FAILED. 12 passed; 1 failed; 0 ignored; 0 measured; 355 filtered out; finished in 0.00s
+thread 'current_plan::tests::every_default_ignorable_and_format_char_is_stripped_from_a_body_but_not_a_visible_one' (2825963) panicked at crates/loom-contract/src/current_plan/tests.rs:96:9:
+  left: "[lo\u{ad}om:x]"
+ right: "\\[loom:x]"
+== m6791 a-zero-zero-identity-is-comparable  file=crates/loom/src/current_plan.rs  filter=current_plan::
+-      stat.identity.dev != 0 || stat.identity.ino != 0
++      true
+m6791 KILLED ran=21 failed=1
+test current_plan::tests::a_zero_zero_identity_is_not_comparable ... FAILED
+test result: FAILED. 20 passed; 1 failed; 0 ignored; 0 measured; 435 filtered out; finished in 8.14s
+thread 'current_plan::tests::a_zero_zero_identity_is_not_comparable' (2831330) panicked at crates/loom/src/current_plan/tests.rs:249:5:
+== m6792 the-path-is-not-resolved-again-after-the-open  file=crates/loom/src/current_plan.rs  filter=current_plan::
+-      if !still_inside {
++      if false {
+m6792 KILLED ran=21 failed=1
+test current_plan::tests::a_directory_swapped_for_a_link_after_the_resolve_is_caught_by_the_second_resolve ... FAILED
+test result: FAILED. 20 passed; 1 failed; 0 ignored; 0 measured; 435 filtered out; finished in 1.63s
+thread 'current_plan::tests::a_directory_swapped_for_a_link_after_the_resolve_is_caught_by_the_second_resolve' (2833262) panicked at crates/loom/src/current_plan/tests.rs:224:5:
+  left: Ok("TOKEN=hunter2\n")
+ right: Err(OutsideRepo)
+== m6793 the-plan-is-opened-with-a-blocking-open  file=crates/loom/src/current_plan.rs  filter=current_plan::
+-          options.custom_flags(libc::O_NONBLOCK);
++          options.custom_flags(0);
+m6793 KILLED ran=21 failed=1
+test current_plan::tests::a_fifo_swapped_in_for_the_plan_is_refused_and_never_waited_on ... FAILED
+test result: FAILED. 20 passed; 1 failed; 0 ignored; 0 measured; 435 filtered out; finished in 10.03s
+thread 'current_plan::tests::a_fifo_swapped_in_for_the_plan_is_refused_and_never_waited_on' (2834095) panicked at crates/loom/src/current_plan/tests.rs:241:72:
+EXIT-mutants=0
+EXIT=0

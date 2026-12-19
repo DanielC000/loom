@@ -1,0 +1,2 @@
+Privacy follow-up: scrubbing a bare user name (whole word) in --remote mode was checked against every file under judge/runs/ and NOT adopted.
+Result: 5 files under judge/runs/ would be refused, all for one public test-fixture sentence; a nonsense control name refused none. The scrubber keeps leaving a bare Linux user name unscrubbed by design. Tracked on card 26ff2ea5.

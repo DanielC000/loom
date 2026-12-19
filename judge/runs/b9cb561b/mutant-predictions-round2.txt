@@ -1,0 +1,17 @@
+Fix round 2 mutants, predictions written BEFORE the run (card b9cb561b). Each is predicted KILLED by the named test's own assertion (not by a wait deadline, an unwrap or an expect),
+with an unmutated control that runs the same filter and fails 0.
+
+m7387 K1 archived predecessor obsolete again      -> an_archived_predecessor_is_waited_for_and_finished_once_it_is_resumed: `assert_eq!(finishers_running(), 1)` (the wait ends on the alert OR the finisher's end)
+m7388 K2 scope ignores the retirement instant      -> a_boot_finish_moves_the_exited_workers_too...: the exited worker w2 stays on the retired successor (parent assert after the fault lifts)
+m7389 K3a a live-successor pair blocks a recycle   -> a_live_successor_owed_pair_never_blocks_a_recycle: `assert!(recycled.is_ok())`
+m7390 K3b no bound on the refusals                 -> a_faulting_owed_pair_refuses_three_recycles...: `assert!(fourth.is_ok())` (the fourth recycle is refused)
+m7391 K4 dedupe on the latest event                -> two_owed_pairs_of_a_dead_predecessor_are_alerted_once_each_across_many_polls: `assert_eq!(alerts.len(), 2)` (more alerts after 10 polls)
+m7392 K5 parked counted as exited                  -> a_boot_finish_moves_the_exited_workers_too...: the recovered event's detail compare (parkedWorkers 0, exitedWorkers 2)
+m7393 K6 the (0, _) nudge arm swapped              -> the_completion_nudge_names_the_workers_that_moved_and_only_those: the (0,0,0) Boot assert_eq
+m7394 K3b a refusal is not recorded for its pair   -> a_faulting_owed_pair_refuses_three_recycles...: the second refusal's text says "refusal 1 of 3" (assert on the message)
+m7395 K11 lock-only recycle_manager                -> a_recycle_finishes_what_is_owed_first_and_refuses_while_a_step_still_fails: `assert_eq!(lineage_actors(..), 2)` in queued_behind
+m7396 K7 superseded exclusion dropped from the SQL -> recycle_finish::tests::a_pair_a_later_recycle_superseded_is_not_listed...: the second `assert!(pairs(..).is_empty())`
+m7397 K2 reclaim of a retired pair uses Live       -> a_pair_retired_before_the_boot_is_finished_with_the_boot_scope_by_a_recycle_too: the exitedWorkers/reparentedWorkers assert_eq
+
+Re-runs of older ids whose test or target text changed this round (K8): m7371 (target text re-pointed; the pre-fault wait now ends on the finisher's end too, so the G1 asserts decide it) and
+m7374 (the test's `expect_err` became an `assert!(matches!(..))`).

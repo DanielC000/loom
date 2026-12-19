@@ -1,0 +1,4 @@
+NUL-stripped grep of `git diff <base>..HEAD` plus the commit headers of every commit on this branch (card 1fea9e90).
+Categories only, counts of matching lines in the diff body: windows-user-path 0, unix-home-path 0, ipv4-address 0, private-key-block 0.
+Categories email and owner-name matched only the git author line of each commit header (the standing git identity), never a line of the diff body.
+No Claude-Session trailer on any commit.

@@ -1,0 +1,21 @@
+RAM-GATE FreePhysicalMemory=1881212KB min=524288KB waited=1s at 2026-12-08T23:24:32.052Z
+judgebox run, commit e8bb9f37da9a21cb6c55987232891314557e0dc7 tree 9a6f17851428a2ee29f8aa99d856b7f09be4045f (card 3a64aeeb, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: cargo fmt --all -- --check
+MEM MemAvailable: 9980624 kB
+Diff in <home>/loom-judge/3a64aeeb-fmt-24544/crates/loom/src/spawn/mcp_servers/tests.rs:231:
+ 
+ #[test]
+ fn a_dropped_pass_through_entry_logs_its_name_part_and_never_a_pasted_secret() {
+-    let caps = [stdio(
+-        "gh",
+-        "gh",
+-        json!({ "type": "stdio", "command": "gh" }),
+-        &["LOOM_X=sekret", "CLAUDE_CODE_Y\0sekret2", "HTTPS_PROXY"],
+-    )];
++    let caps =
++        [stdio("gh", "gh", json!({ "type": "stdio", "command": "gh" }), &["LOOM_X=sekret", "CLAUDE_CODE_Y\0sekret2", "HTTPS_PROXY"])];
+     let iso = iso();
+     let mut i = input(None, None, false, &caps);
+     i.env_isolation = Some(&iso);
+EXIT-fmt=1
+EXIT=1

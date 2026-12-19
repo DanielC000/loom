@@ -1,0 +1,11 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  rest-busy-flag-rises-with-the-startup-turn-and-falls-on-its-stop  a session whose start-up prompt holds a turn open reads busy true while the turn runs, still captures its engine session id, and reads busy false after the turn's Stop  (4 checks, 21423ms)
+        x busy is true while the start-up turn runs -- expected true got undefined
+
+0/1 scenarios green (stopped at first red: --bail), 4 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+
+--- stderr ---
+(node:12962) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

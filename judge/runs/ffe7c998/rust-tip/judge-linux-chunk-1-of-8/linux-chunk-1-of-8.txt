@@ -1,0 +1,862 @@
+RAM-GATE MemAvailable=14953432KB min=2621440KB waited=0s at 2026-12-13T10:32:13.233Z
+judge: target=rust elements=1 daemon=<home>/work/loom/loom/target/debug/loom
+chunk 1/8: 164 of 1307 scenarios
+session-engine-runs-in-the-projects-pinned-pty-grid
+capability-catalog-crud
+delivered-credentials-views
+rest-hard-stop-kills-the-engine
+orch-board-column-delete-refuses-to-empty-the-board
+companion-lead-mode-flag-rules
+db-legacy-credential-requests-backfill-deliveries
+db-legacy-card-policy-sticky-matches-and-waivers-carry-over
+db-legacy-questions-columns-migrate-in-place
+db-platform-home-archived-home-without-a-marker-counts-as-seeded-and-no-live-twin-is-minted
+db-spawn-an-event-trigger-spawn-aimed-at-an-agent-with-a-live-manager-is-delivered-to-that-manager-and-mints-no-second-one
+db-recycle-a-wake-step-that-fails-once-is-retried-and-the-recycle-completes-clean
+db-mainline-landed-batch-with-a-lost-watermark-advance-reads-as-explained-and-a-bypass-in-the-same-window-alerts
+db-a-gate-failure-notice-after-a-mid-gate-worker-recycle-lands-on-the-successor-and-reaps-only-its-fallback-wake
+db-mainline-boot-pass-skips-a-repo-with-no-branch-head-without-a-store-or-an-event-and-still-stores-the-keys-after-it
+db-recycle-resolved-a-halted-successor-resumed-after-a-crash-with-its-alert-still-open-files-one-resolved-when-it-is-ready-again
+db-recycle-boot-a-silent-successor-and-a-predecessor-without-a-transcript-leaves-the-fleet-stranded-with-a-visible-banner
+db-task-claim-crash-recovery-skips-a-worker-whose-task-another-recovered-worker-holds-and-counts-it-neither-recovered-nor-failed
+db-question-of-a-gone-session-reads-orphaned-and-goes-with-its-session
+db-scheduler-fires-a-due-schedule-only-when-enabled
+db-a-plain-start-persists-forced-plain-and-resume-and-fork-never-adopt-a-reassigned-profile
+db-finalize-withheld-marker-is-cleared-by-the-watermark-reset-route-a-repo-path-rebind-and-a-project-delete-and-only-for-that-project
+db-project-config-history-names-the-writer-and-only-real-changes
+db-worker-dying-in-progress-is-recorded-and-the-manager-told-but-a-reported-or-stopped-worker-is-not
+db-schedule-update-recomputes-the-next-fire-from-now-only-on-a-cron-change
+db-repin-session-grants-rewrites-the-live-row-only-and-names-what-changed
+db-first-boot-with-the-dev-flag-seeds-the-platform-home-and-auditor-once
+db-a-worker-recycle-that-throws-unlinks-and-archives-its-successor-and-can-be-retried
+db-a-held-warning-message-keeps-its-kind-and-its-give-up-lineage-across-a-manager-recycle
+db-a-a-fork-of-a-manager-in-a-barred-project-is-refused-before-a-row-is-made-and-a-non-manager-fork-is-not
+db-a-a-batch-landing-files-one-merge-done-per-worker-and-confirming-a-landed-one-again-adds-none
+db-setup-home-archived-home-without-a-marker-counts-as-seeded-and-no-live-twin-is-minted
+merge-canonical-edit-on-a-path-main-already-carries-does-not-refuse
+merge-batch-of-one-already-landed-branch-finishes-through-the-fallback-without-a-new-commit-or-a-gate
+merge-solo-landing-commit-message-follows-the-two-project-switches
+merge-quarantine-boot-unions-a-registered-repository-latch-and-an-unresolvable-path-latch-that-both-claim-the-key-of-a-third-registered-repository-when-the-registered-one-is-read-first
+session-log-is-appended-across-a-resume-with-a-reopen-line-naming-fresh-spawn-or-resume
+crash-recovery-says-daemon-restarted-and-never-crash-recovered-when-a-clean-stop-marker-is-present
+skill-boot-retires-only-a-pristine-retired-bundled-name-that-has-no-asset-and-keeps-an-edited-one-a-user-one-and-a-re-shipped-one
+graceful-stop-leaves-the-archive-of-a-parked-worker-that-already-exited-as-its-exit-wrote-it
+manager-checkout-refuses-while-a-worker-branch-is-unmerged-even-when-its-name-is-shadowed
+merge-gate-skips-a-docs-only-diff-even-with-a-dirty-worktree-and-lands-only-the-commits
+vault-routes-refuse-a-write-through-a-link-that-resolves-into-the-vaults-own-git
+merge-quarantine-boot-attributes-a-torn-latch-to-every-missing-folder-sharing-its-key-registered-first-or-second-order-a
+merge-quarantine-clear-by-path-of-one-of-two-missing-folders-sharing-a-torn-json-latch-reports-only-the-cleared-folder-as-lifted
+merge-quarantine-clear-by-path-of-the-last-of-3-missing-folders-sharing-torn-json-and-tmp-latch-files-keeps-them-and-all-return-on-a-restart
+merge-quarantine-clear-by-project-of-the-last-of-2-missing-folders-sharing-torn-json-and-tmp-latch-files-keeps-them-and-all-return-on-a-restart
+merge-solo-squash-with-no-git-identity-lands-under-the-fallback-identity
+merge-solo-landing-takes-a-very-long-card-title-as-the-subject-and-ends-the-message-in-one-line-feed
+merge-batch-lands-the-unblocked-candidates-and-reports-the-policy-blocked-one-not-started-until-its-policy-is-met
+merge-batch-lands-the-workers-commit-when-a-tag-named-like-its-branch-points-at-an-unrelated-commit
+a-workers-worktree-is-cut-in-a-sibling-of-the-daemon-home-never-inside-the-home-s-own-git-repository
+merge-batch-lands-nothing-when-the-step-resumed-after-a-passing-retry-fails
+skills-a-claude-directory-that-resolves-outside-the-repository-receives-nothing
+mcp-task-writes-spill-an-oversized-result-and-its-refusal-snapshots-keyed-by-the-card
+merge-batch-retry-keeps-its-gate-slot-so-a-merge-queued-from-another-project-waits-behind-it
+boot-sweep-holds-its-watermark-base-scan-while-a-branches-read-of-the-checked-out-base-is-answered
+boot-reconcile-classifies-a-stopped-worktree-by-the-shape-of-its-git-status
+merge-batch-advances-the-watermark-when-the-repopath-is-rebound-to-its-trailing-separator-spelling-while-the-gate-runs
+merge-batch-holds-a-branch-that-moved-during-the-gate-until-a-real-confirm-lands-it
+merge-confirm-refuses-a-pass-gated-on-a-worktree-detached-before-the-gate
+merge-confirm-never-finishes-an-already-landed-branch-whose-worktree-holds-an-uncommitted-file
+vault-write-commits-when-the-vault-folder-is-spelled-another-way-and-still-backs-off-for-a-real-subfolder
+merge-batch-retained-branch-reconfirmed-after-main-moved-during-the-gate-keeps-main-s-revert
+merge-quarantine-boot-never-blocks-the-unrelated-ancestor-repository-when-a-moved-latch-names-the-key-of-a-folder-that-has-since-stopped-being-a-repository
+merge-quarantine-boot-reads-a-torn-temp-latch-of-a-repository-once-and-keeps-an-undeletable-residue-listed-for-the-entry
+merge-quarantine-boot-reads-a-foreign-record-in-a-writer-shaped-or-safety-temp-name-and-leaves-one-in-any-other-temp-name-untouched
+merge-quarantine-boot-heals-a-torn-final-latch-named-at-its-own-repository-s-key-in-place-without-leaving-a-second-file
+git-checkout-refuses-an-upper-case-refs-prefix-before-any-git-call
+idle-nudge-wording-reaches-a-busy-manager-for-a-stranded-parked-and-acked-worker
+idle-notice-fires-at-the-end-of-a-workers-very-first-turn
+idle-notice-for-a-taskless-child-of-a-manager-that-a-boot-demoted-from-the-retired-operator-role-says-it-has-no-card
+report-nudge-held-for-a-busy-manager-is-dropped-when-it-reads-that-exact-report-and-not-an-unread-earlier-one
+idle-notice-for-a-worker-that-never-reported-whose-own-branch-is-in-a-merge-gate-names-the-gate-and-not-the-missing-report
+mcp-setup-surface-is-a-strict-subset-of-the-platform-surface
+mcp-tasks-relations-parents-blocks-related-and-discovered-from
+mcp-operator-masked-echo-is-refused-and-configure-responses-never-echo-secrets
+mcp-memory-expires-at-is-validated-patched-annotated-and-never-hides-the-note-from-reads
+mcp-a-pending-question-follows-its-managers-recycle-so-the-answer-nudge-reaches-the-successor-and-its-question-pull-consumes-it
+mcp-ctx-mid-turn-is-true-only-while-busy-with-a-reading-at-or-after-the-turn-start-on-all-three-reads
+mcp-worker-merge-reviews-a-large-branch-as-a-bounded-diffstat-without-a-patch-and-returns-the-full-patch-only-on-request
+mcp-schedule-tools-echo-the-local-fire-time-and-the-server-clock
+mcp-startup-mode-cycles-is-human-only-and-bounded
+mcp-daemon-env-token-does-not-reach-a-spawned-engine
+mcp-tool-argument-aliases-resolve-with-the-canonical-name-winning
+mcp-merge-review-pathglob-crosses-directories-for-a-bare-star-and-hints-on-a-miss
+mcp-lead-list-all-agents-default-read-stops-at-100-rows-with-a-paging-envelope-so-an-unfiltered-lookup-can-miss-an-agent
+mcp-memory-write-flags-a-near-duplicate-of-another-note-only-on-a-new-key
+mcp-escalation-status-follows-the-platform-card-from-pending-to-triaged-to-resolved-and-closed
+mcp-worker-list-flags-a-worker-that-exited-without-a-report-and-clears-it-for-an-intended-stop-a-no-op-retire-or-a-moved-card
+mcp-companion-my-context-reports-its-bindings-voice-mode-and-last-delivery
+mcp-review-spawn-is-taskless-forks-from-the-reviewed-tip-and-may-report-no-changes-only-while-it-authored-nothing
+merge-gate-interval-counter-resets-after-a-green-periodic-gate
+orch-escalation-appends-links-and-never-clobbers
+worker-park-refusals-leave-the-worker-untouched-for-another-managers-worker-a-busy-worker-a-stopped-worker-and-every-bad-wake-window
+worker-park-is-refused-while-manager-direction-is-queued-for-the-worker-and-nothing-changes
+worker-park-holds-no-cap-slot-and-a-due-wake-at-a-full-cap-is-deferred-kept-and-announced-to-the-manager-once-until-a-slot-frees
+worker-park-wake-is-deferred-by-a-latched-global-pause-and-by-the-managers-own-pause-and-released-by-unpausing
+db-rebinding-a-repo-path-purges-only-that-repos-ledger-rows
+pty-allowlist-keeps-the-task-board-baseline-for-a-custom-allow-and-a-fork
+pty-message-delivered-on-its-own-first-write-carries-no-late-delivery-stamp-and-one-held-behind-two-turns-carries-the-time-it-was-sent
+pty-message-queued-behind-a-human-turn-whose-hook-never-confirms-is-delivered-once-the-hold-bound-expires
+pty-idle-report-snoozes-or-suppresses-the-nudges-and-working-resumes-them
+pty-manager-and-worker-turns-name-the-registered-repos-and-the-target-repos-gate
+pty-restart-resume-replays-queued-messages-in-order-skipping-a-malformed-one-and-keeps-a-held-one-held
+pty-worktree-vanished-notices-reach-the-worker-and-its-manager-once-per-damaged-worktree
+pty-same-sender-run-stops-before-the-member-whose-joined-length-would-pass-the-byte-bound
+pty-recycling-a-worker-drops-its-queued-idle-note-and-no-one-elses-while-its-successor-draws-its-own
+pty-worker-context-over-the-warn-floor-tells-its-manager-once-per-worker-session-and-a-recycled-successor-draws-its-own
+pty-fake-engine-reads-an-escape-ending-one-stdin-chunk-and-the-bracket-starting-the-next-as-one-key
+pty-worker-spawn-that-outlasts-the-synchronous-wait-and-succeeds-draws-no-spawn-failed-notice
+orch-gate-history-cancelled-outcome-and-failing-test
+connections-store-no-tool-on-any-surface-and-no-plaintext-at-rest
+orch-worker-message-delivery-itself-arms-busy
+rest-profile-roles-workspace-auditor-and-auditor-are-not-mintable
+cli-stop-presents-the-loopback-secret-and-falls-back-to-a-signal-when-refused
+rest-sessionenv-masked-echo-write-is-refused-and-the-secret-survives
+ws-rejected-upgrades-answer-their-http-status-and-do-not-strand-the-daemon
+rest-companion-bindings-unbind-and-rebind-clear-a-home-naming-the-revoked-chat-and-spare-an-in-app-home
+rest-companion-recycle-answers-the-session-on-an-exhausted-companion-and-refuses-an-unknown-a-non-companion-and-a-healthy-one-without-touching-the-engine
+rest-usage-history-task-partition-puts-each-session-in-exactly-one-of-task-overhead-and-unattributed
+rest-loopback-port-treats-proxy-shaped-requests-as-forwarded
+rest-remote-ws-upgrade-takes-its-token-by-subprotocol-or-query-and-never-echoes-it
+rest-project-config-bounds-every-orchestration-and-memory-number
+rest-setup-home-resolves-the-lead-from-the-seeded-marker-not-the-current-role
+rest-board-done-window-trims-only-the-terminal-lane-and-fails-open
+rest-transcript-classifies-tool-results-and-keeps-image-only-turns
+rest-vault-only-pair-guard-runs-on-every-project-update-surface
+rest-companion-memory-review-lists-reads-and-deletes-only-its-own-entries
+rest-card-policy-config-write-resolves-card-ids-and-refuses-unknown-ones
+ws-fleet-questions-signal-is-one-contentless-frame-per-inbox-change-and-none-for-a-no-op
+rest-usage-sessions-history-aggregates-the-exit-samples-by-project-agent-day-and-session-and-clamps-its-window
+rest-skill-permission-widening-lists-each-hazard-vector-of-a-written-skill-and-omits-the-key-for-a-clean-one
+session-spawn-disallowed-tools-platform-lead
+companion-tools-appear-with-their-grant
+companion-capability-grants
+contract-solo-landing-commit-message
+contract-rest-project-reads
+contract-platform-handoff-text
+contract-tools-list-setup
+e2e-board-position-priority-writes
+e2e-connections-api-key-header-and-host-rules
+e2e-gateway-token-lifecycle-closes-sockets
+e2e-settings-project-config-merge-unset-mask
+requests-permission-and-credential-answers
+presets-crud-and-validation
+mcp-auth-required
+mcp-setup-surface
+merge-quarantine-batch-present-index-lock
+orch-events-search-and-idle-report
+internal-update-refused-for-a-from-source-daemon
+orch-worker-self-check-gate
+worker-done-refused-while-direction-queued
+persist-graceful-shutdown-exit
+platform-lead-own-lifecycle
+rest-project-create-validation
+rest-skills-seeded
+seq-board-state-machine
+session-rate-limit-clear-and-modal-hold
+session-start-ready
+session-unknown-ids
+surfaces-reserved-home-and-elevated-rig-asymmetry
+tasks-ssh-exec-guards
+vault-write-tree-raw-and-guards
+
+(node:6337) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] session-engine-runs-in-the-projects-pinned-pty-grid: kept <home>/work/loom/loom/out-kept-failures/session-engine-runs-in-the-projects-pinned-pty-grid-1797157936281.log
+FAIL  session-engine-runs-in-the-projects-pinned-pty-grid  the engine's own terminal is the project's pinned cols x rows, a plain session and a worker alike, and a project without a pin gets the platform grid  (3 checks, 4516ms)
+        ! Error: worker_spawn failed: null |     at Ctx.worker (file://<home>/work/loom/loom/judge/lib/runner.mjs:224:62) |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5) |     at async Object.run (file://<home>/work/loom/loom/judge/scenarios/a6-session-pty-and-stop.mjs:18:15)
+[diag] capability-catalog-crud: kept <home>/work/loom/loom/out-kept-failures/capability-catalog-crud-1797157938545.log
+FAIL  capability-catalog-crud  an owner capability is created, validated, edited for passEnv only, listed after the builtins and deleted idempotently  (7 checks, 13ms)
+        x a bad slug is refused -> HTTP 400 -- got 404: {"error":"not found"}
+        x with the rule -- expected {"error":"slug must be lowercase kebab-case (a-z0-9-, starting with a letter/digit)"} got {"error":"not found"}
+        x a builtin slug is reserved -- expected {"error":"slug 'playwright' is reserved for a builtin capability"} got {"error":"not found"}
+        x an http transport is refused -> HTTP 400 -- got 404: {"error":"not found"}
+        x create -> HTTP 201 -- got 404: {"error":"not found"}
+        x the summary is not builtin and carries passEnv -- expected ["jcap-6337-mxlpfo8b-1",false,["JUDGE_FOO"]] got [null,null,null]
+        x the same slug again is refused -- expected {"error":"a capability with slug 'jcap-6337-mxlpfo8b-1' already exists"} got {"error":"not found"}
+        ! TypeError: list.slice is not a function |     at Object.run (file://<home>/work/loom/loom/judge/scenarios/admin-routes.mjs:124:42) |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5) |     at async runScenarios (file://<home>/work/loom/loom/judge/lib/runner.mjs:283:9)
+[diag] delivered-credentials-views: kept <home>/work/loom/loom/out-kept-failures/delivered-credentials-views-1797157938586.log
+FAIL  delivered-credentials-views  delivered credentials list empty for a project, an unknown project is 404, and revoking validates the reason and the id  (4 checks, 40ms)
+        x no credentials are delivered yet -- expected [] got {"error":"not found"}
+        x revoking an unknown credential is 404 -- expected {"error":"delivered credential not found"} got {"error":"not found"}
+        x a reason over 500 characters is refused before the lookup -- expected {"error":"reason must be at most 500 characters"} got {"error":"not found"}
+PASS  rest-hard-stop-kills-the-engine  a hard stop of a live session ends its engine process within the bound, so the runner's teardown never has to be the thing that notices a daemon that leaves the engine running  (3 checks, 686ms)
+[diag] orch-board-column-delete-refuses-to-empty-the-board: kept <home>/work/loom/loom/out-kept-failures/orch-board-column-delete-refuses-to-empty-the-board-1797157944666.log
+FAIL  orch-board-column-delete-refuses-to-empty-the-board  board_column_delete on a project's only lane is refused by the at-least-one-column floor, naming that rule, and leaves the lane and its card in place  (1 checks, 5396ms)
+        ! TypeError: Provided value cannot be bound to SQLite parameter 1. |     at file://<home>/work/loom/loom/judge/scenarios/b1-board-survivors.mjs:33:114 |     at downgradeAndBoot (file://<home>/work/loom/loom/judge/lib/legacy-db.mjs:62:47) |     at async Object.run (file://<home>/work/loom/loom/judge/scenarios/b1-board-survivors.mjs:31:5)
+[diag] companion-lead-mode-flag-rules: kept <home>/work/loom/loom/out-kept-failures/companion-lead-mode-flag-rules-1797157945263.log
+FAIL  companion-lead-mode-flag-rules  lead mode toggles on and off, is per companion, validates its body and target, and takes effect on the very next lever call  (0 checks, 2834ms)
+        ! Error: provision failed 404: {"error":"not found"} |     at rig (file://<home>/work/loom/loom/judge/lib/companion.mjs:22:34) |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5) |     at async Object.run (file://<home>/work/loom/loom/judge/scenarios/b1-companion.mjs:52:15)
+[diag] db-legacy-credential-requests-backfill-deliveries: kept <home>/work/loom/loom/out-kept-failures/db-legacy-credential-requests-backfill-deliveries-1797157953634.log
+FAIL  db-legacy-credential-requests-backfill-deliveries  answered and consumed credential Requests with no delivery rows are backfilled into deliveries once at boot (pending, provisioned and cancelled ones are not), keep their sealed bytes and answer time, a further boot adds none, and a table without undeliverable_notified_at or the provisioning columns opens in place  (1 checks, 11252ms)
+        x (control) the route lists deliveries for the project
+        ! TypeError: list.map is not a function |     at Object.run (file://<home>/work/loom/loom/judge/scenarios/b1-db-r1-credentials.mjs:30:83) |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5) |     at async runScenarios (file://<home>/work/loom/loom/judge/lib/runner.mjs:283:9)
+[diag] db-legacy-card-policy-sticky-matches-and-waivers-carry-over: kept <home>/work/loom/loom/out-kept-failures/db-legacy-card-policy-sticky-matches-and-waivers-carry-over-1797157964133.log
+FAIL  db-legacy-card-policy-sticky-matches-and-waivers-carry-over  card-policy matches and waivers recorded in the pre-project-scope tables are carried once into the project-scoped ones: a retitled card keeps its sticky policy and its waiver, a row with no card is not carried, a retitle after the upgrade records its own match, and a further boot keeps everything  (2 checks, 5378ms)
+        x (setup) a chore card has no policy rows before the legacy rows exist -- expected [] got null
+        ! TypeError: Provided value cannot be bound to SQLite parameter 1. |     at file://<home>/work/loom/loom/judge/scenarios/b1-db-r1-misc.mjs:143:9 |     at downgradeAndBoot (file://<home>/work/loom/loom/judge/lib/legacy-db.mjs:62:47) |     at async Object.run (file://<home>/work/loom/loom/judge/scenarios/b1-db-r1-misc.mjs:140:5)
+[diag] db-legacy-questions-columns-migrate-in-place: kept <home>/work/loom/loom/out-kept-failures/db-legacy-questions-columns-migrate-in-place-1797157981108.log
+FAIL  db-legacy-questions-columns-migrate-in-place  a questions table without read_at, acknowledged_until, type, filed_by_session_id or fulfillment_target opens in place: old rows keep their answers, new columns read null or the decision default, and the human writes and pulls work on them  (12 checks, 22094ms)
+        x a never-read row reads readAt null and keeps its snooze, state and body -- expected [null,"2099-01-01T00:00:00.000Z","pending","pure blocker, no options"] got [null,null,null,null]
+        x mark-read reports the id it updated -- expected [200,{"updated":["e9723487-5bca-4a1e-9c23-0fd68ffbd937"]}] got [404,{"error":"not found"}]
+        x the stamp is stored on a fresh read -- undefined
+        x marking it again reports nothing updated -- expected {"updated":[]} got {"error":"not found"}
+        x an unknown id and an empty list update nothing -- expected [{"updated":[]},{"updated":[]}] got [{"error":"not found"},{"error":"not found"}]
+        x a never-snoozed row reads acknowledgedUntil null and keeps escalatedAt, state and body -- expected [null,"2026-01-02T00:00:00.000Z","pending","pure blocker, no options"] got [null,null,null,null]
+        x a snooze answers with the new date and leaves the Request pending and answerable -- expected [200,"2099-06-01T00:00:00.000Z","pending"] got [404,null,null]
+        x and it is stored -- expected ["2099-06-01T00:00:00.000Z","pending"] got [null,null]
+        x null un-snoozes -- expected [null,null] got [null,null]
+        x old rows backfill to the decision type with no task and no credential variable -- expected ["decision","decision",null,null] got [null,null,null,null]
+        ! TypeError: (intermediate value).json.find is not a function |     at Object.run (file://<home>/work/loom/loom/judge/scenarios/b1-db-r1-questions.mjs:62:190) |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5) |     at async runScenarios (file://<home>/work/loom/loom/judge/lib/runner.mjs:283:9)
+PASS  db-platform-home-archived-home-without-a-marker-counts-as-seeded-and-no-live-twin-is-minted  on a dev install a Loom Platform home stored archived and without its id marker is found by name on the next boot: the marker is stamped onto it and no second, live platform home is minted  (2 checks, 10572ms)
+[diag] db-spawn-an-event-trigger-spawn-aimed-at-an-agent-with-a-live-manager-is-delivered-to-that-manager-and-mints-no-second-one: kept <home>/work/loom/loom/out-kept-failures/db-spawn-an-event-trigger-spawn-aimed-at-an-agent-with-a-live-manager-is-deliver-1797157997602.log
+FAIL  db-spawn-an-event-trigger-spawn-aimed-at-an-agent-with-a-live-manager-is-delivered-to-that-manager-and-mints-no-second-one  an event trigger in spawn mode whose agent already has a live manager does not start a second manager: the matched events are sent to the live manager as its next prompt, the trigger is filed as fired under it and a spawn redirect is on record  (0 checks, 5919ms)
+        ! Error: worker_spawn failed: null |     at Ctx.worker (file://<home>/work/loom/loom/judge/lib/runner.mjs:224:62) |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5) |     at async reportFromAWorker (file://<home>/work/loom/loom/judge/scenarios/b1-db-r10-retired.mjs:52:13)
+[diag] db-recycle-a-wake-step-that-fails-once-is-retried-and-the-recycle-completes-clean: kept <home>/work/loom/loom/out-kept-failures/db-recycle-a-wake-step-that-fails-once-is-retried-and-the-recycle-completes-clea-1797158003533.log
+FAIL  db-recycle-a-wake-step-that-fails-once-is-retried-and-the-recycle-completes-clean  a manager recycle whose wake move fails once is retried: it answers the successor with no halt, files a complete event without failed steps and no transfer-failed event, and the worker, wake and question all belong to the successor  (0 checks, 5928ms)
+        ! Error: worker_spawn failed: null |     at Ctx.worker (file://<home>/work/loom/loom/judge/lib/runner.mjs:224:62) |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5) |     at async fleet (file://<home>/work/loom/loom/judge/scenarios/b1-db-r13-transfer.mjs:11:13)
+[diag] db-mainline-landed-batch-with-a-lost-watermark-advance-reads-as-explained-and-a-bypass-in-the-same-window-alerts: kept <home>/work/loom/loom/out-kept-failures/db-mainline-landed-batch-with-a-lost-watermark-advance-reads-as-explained-and-a--1797158054714.log
+FAIL  db-mainline-landed-batch-with-a-lost-watermark-advance-reads-as-explained-and-a-bypass-in-the-same-window-alerts  a batch that landed while the stored watermark stayed at the pre-landing tip is read at the next boot as an explained move: no alert and the watermark catches up, and the same rewind with an untrailered raw write on top alerts with the raw-write evidence  (2 checks, 48339ms)
+        ! Error: timed out waiting for the boot's mainline pass reaching the project's trailing repo key |     at waitFor (file://<home>/work/loom/loom/judge/lib/client.mjs:32:9) |     at async runPass (file://<home>/work/loom/loom/judge/lib/mainline.mjs:89:27) |     at async Object.run (file://<home>/work/loom/loom/judge/scenarios/b1-db-r15-ffunverified.mjs:16:5)
+[diag] db-a-gate-failure-notice-after-a-mid-gate-worker-recycle-lands-on-the-successor-and-reaps-only-its-fallback-wake: kept <home>/work/loom/loom/out-kept-failures/db-a-gate-failure-notice-after-a-mid-gate-worker-recycle-lands-on-the-successor--1797158057789.log
+FAIL  db-a-gate-failure-notice-after-a-mid-gate-worker-recycle-lands-on-the-successor-and-reaps-only-its-fallback-wake  a worker recycled while its own gate runs, where the gate then fails: the failure notice lands on the successor once, no completion notice reaches anyone, the retired worker gets neither, and only the fallback wake is reaped  (1 checks, 5918ms)
+        ! Error: worker_spawn failed: null |     at Ctx.worker (file://<home>/work/loom/loom/judge/lib/runner.mjs:224:62) |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5) |     at async idleWorker (file://<home>/work/loom/loom/judge/lib/idle.mjs:67:64)
+[diag] db-mainline-boot-pass-skips-a-repo-with-no-branch-head-without-a-store-or-an-event-and-still-stores-the-keys-after-it: kept <home>/work/loom/loom/out-kept-failures/db-mainline-boot-pass-skips-a-repo-with-no-branch-head-without-a-store-or-an-eve-1797158108488.log
+FAIL  db-mainline-boot-pass-skips-a-repo-with-no-branch-head-without-a-store-or-an-event-and-still-stores-the-keys-after-it  at boot a repo whose HEAD is detached keeps its watermark and files nothing while the next repo key is still stored, so the trailing-key wait alone proves nothing about the key before it, and the next boot with the branch back moves the watermark to the tip, and so does a check whose ancestry read fails  (2 checks, 50738ms)
+        ! Error: timed out waiting for the boot's mainline pass reaching the project's trailing repo key |     at waitFor (file://<home>/work/loom/loom/judge/lib/client.mjs:32:9) |     at async runPass (file://<home>/work/loom/loom/judge/lib/mainline.mjs:89:27) |     at async oneProject (file://<home>/work/loom/loom/judge/lib/mainline.mjs:119:3)
+[diag] db-recycle-resolved-a-halted-successor-resumed-after-a-crash-with-its-alert-still-open-files-one-resolved-when-it-is-ready-again: kept <home>/work/loom/loom/out-kept-failures/db-recycle-resolved-a-halted-successor-resumed-after-a-crash-with-its-alert-stil-1797158176936.log
+FAIL  db-recycle-resolved-a-halted-successor-resumed-after-a-crash-with-its-alert-still-open-files-one-resolved-when-it-is-ready-again  a halted recycle whose successor was silent past the watch's timeout (one unresolved alert, the halted watch asleep) and then reached ready, with the daemon killed before anything resolved the alert, files exactly one resolved event naming the successor once the restarted daemon has resumed it and it is ready again, and reclaims nothing  (10 checks, 68453ms)
+        x exactly one resolved event is filed under the predecessor naming the successor -- expected [1,{"successorId":"57912bfb-b185-4112-97a3-648ed5c97c48"}] got [0,null]
+PASS  db-recycle-boot-a-silent-successor-and-a-predecessor-without-a-transcript-leaves-the-fleet-stranded-with-a-visible-banner  a crash while a recycle's successor never started, the predecessor's engine transcript having been removed, makes the next boot file one stranded event naming the successor, show the predecessor exited on the live list with the orphaned-fleet banner, clear the settle marker, leave the wake on the successor and the successor linked  (10 checks, 8208ms)
+[diag] db-task-claim-crash-recovery-skips-a-worker-whose-task-another-recovered-worker-holds-and-counts-it-neither-recovered-nor-failed: kept <home>/work/loom/loom/out-kept-failures/db-task-claim-crash-recovery-skips-a-worker-whose-task-another-recovered-worker--1797158191104.log
+FAIL  db-task-claim-crash-recovery-skips-a-worker-whose-task-another-recovered-worker-holds-and-counts-it-neither-recovered-nor-failed  after a hard kill the crash recovery resumes one of two workers of the same task and skips the other, and the manager's crash note counts the pair as one recovered worker and only the worker that truly failed as 'could not be resumed'  (0 checks, 5912ms)
+        ! Error: worker_spawn failed: null |     at Ctx.worker (file://<home>/work/loom/loom/judge/lib/runner.mjs:224:62) |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5) |     at async Object.run (file://<home>/work/loom/loom/judge/scenarios/b1-db-r19-task-claim.mjs:157:18)
+[diag] db-question-of-a-gone-session-reads-orphaned-and-goes-with-its-session: kept <home>/work/loom/loom/out-kept-failures/db-question-of-a-gone-session-reads-orphaned-and-goes-with-its-session-1797158218259.log
+FAIL  db-question-of-a-gone-session-reads-orphaned-and-goes-with-its-session  a pending Request reads sessionOrphaned only when its asker is gone for good (resumability dead), not when it is merely stopped and resumable; deleting the asking session or its whole project removes the Request instead of failing on the foreign key  (0 checks, 27161ms)
+        ! Error: timed out waiting for session a2b246f2-98e7-4a42-a09a-33fd2ebcb732 archived |     at waitFor (file://<home>/work/loom/loom/judge/lib/client.mjs:32:9) |     at async Object.run (file://<home>/work/loom/loom/judge/scenarios/b1-db-r2-cascades.mjs:165:124) |     at async runScenarios (file://<home>/work/loom/loom/judge/lib/runner.mjs:283:9)
+[diag] db-scheduler-fires-a-due-schedule-only-when-enabled: kept <home>/work/loom/loom/out-kept-failures/db-scheduler-fires-a-due-schedule-only-when-enabled-1797158228752.log
+FAIL  db-scheduler-fires-a-due-schedule-only-when-enabled  with the scheduler enabled a schedule that falls due while the daemon is up is fired: a schedule_fired event names it and a manager of its agent is started, flagged as scheduled and linked to that event, and when that manager recycles itself the successor keeps the scheduled flag  (1 checks, 5366ms)
+        x (setup) the schedule is stored -> HTTP 201 -- got 404: {"error":"not found"}
+        ! TypeError: Provided value cannot be bound to SQLite parameter 2. |     at file://<home>/work/loom/loom/judge/scenarios/b1-db-r2-misc.mjs:84:106 |     at downgradeAndBoot (file://<home>/work/loom/loom/judge/lib/legacy-db.mjs:62:47) |     at async S.own [as run] (file://<home>/work/loom/loom/judge/scenarios/b1-db-r2-misc.mjs:84:5)
+[diag] db-a-plain-start-persists-forced-plain-and-resume-and-fork-never-adopt-a-reassigned-profile: kept <home>/work/loom/loom/out-kept-failures/db-a-plain-start-persists-forced-plain-and-resume-and-fork-never-adopt-a-reassig-1797158249577.log
+FAIL  db-a-plain-start-persists-forced-plain-and-resume-and-fork-never-adopt-a-reassigned-profile  a plain start of an agent whose profile has a role records the session as forced plain with no role; after the agent is moved to another profile a resume and a fork of it do not pick up that profile's allowlist, and a stopped role-less session that was not forced plain is not given a reassigned profile's allowlist either; a fork of a row with no stored flag is stamped forced plain  (2 checks, 25947ms)
+        ! Error: timed out waiting for session 6dc64d07-9217-4f5e-a7c8-9231eff56f54 archived |     at waitFor (file://<home>/work/loom/loom/judge/lib/client.mjs:32:9) |     at async stopped (file://<home>/work/loom/loom/judge/scenarios/b1-db-r2-sessions.mjs:8:100) |     at async Object.run (file://<home>/work/loom/loom/judge/scenarios/b1-db-r2-sessions.mjs:31:5)
+[diag] db-finalize-withheld-marker-is-cleared-by-the-watermark-reset-route-a-repo-path-rebind-and-a-project-delete-and-only-for-that-project: kept <home>/work/loom/loom/out-kept-failures/db-finalize-withheld-marker-is-cleared-by-the-watermark-reset-route-a-repo-path--1797158255072.log
+FAIL  db-finalize-withheld-marker-is-cleared-by-the-watermark-reset-route-a-repo-path-rebind-and-a-project-delete-and-only-for-that-project  a project's finalize-withheld marker is gone after the mainline-watermark reset route, after a rebind of its repo path and after the project is deleted, while a bystander project keeps its own  (8 checks, 5490ms)
+        x (setup) the human reset route is called for the reset project -> HTTP 200 -- got 404: {"error":"not found"}
+        x the reset route clears that project's marker and no other -- expected [true,false,true,true] got [true,true,true,true]
+        x a rebind of the repo path clears that project's marker and no other -- expected [true,false,false,true] got [true,true,false,true]
+        x deleting the project clears its marker and leaves the bystander's -- expected [true,false,false,false] got [true,true,false,false]
+[diag] db-project-config-history-names-the-writer-and-only-real-changes: kept <home>/work/loom/loom/out-kept-failures/db-project-config-history-names-the-writer-and-only-real-changes-1797158260208.log
+FAIL  db-project-config-history-names-the-writer-and-only-real-changes  every config writer is recorded as itself (the owner's REST patch, a manager's project_update, the Platform Lead's and the Setup Assistant's project_configure, the Setup Assistant's project_update, and a column re-key through the Lead), a write that changes nothing or is refused records nothing, a multi-key write names its changed keys sorted, the second change to a key records the first as its prior, and the route lists newest first and answers an empty list for a fresh project and 404 for an unknown one  (0 checks, 13ms)
+        ! Error: session start failed 501: {"error":"not supported by this build yet: starting a platform session"} |     at Ctx._startOnce (file://<home>/work/loom/loom/judge/lib/runner.mjs:143:53) |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5) |     at async Ctx.session (file://<home>/work/loom/loom/judge/lib/runner.mjs:113:23)
+[diag] db-worker-dying-in-progress-is-recorded-and-the-manager-told-but-a-reported-or-stopped-worker-is-not: kept <home>/work/loom/loom/out-kept-failures/db-worker-dying-in-progress-is-recorded-and-the-manager-told-but-a-reported-or-s-1797158260806.log
+FAIL  db-worker-dying-in-progress-is-recorded-and-the-manager-told-but-a-reported-or-stopped-worker-is-not  a worker whose engine exits while its task is still in progress gets one worker_exited_without_report event under its manager, naming its task and branch, and its manager is sent an EXITED nudge that points at the transcript and the merge review and is not the idle copy, with the card left in progress, while a worker that reported done before it exited and a worker its manager stopped leave neither an event nor a nudge  (1 checks, 2839ms)
+        ! Error: worker_spawn failed: null |     at Ctx.worker (file://<home>/work/loom/loom/judge/lib/runner.mjs:224:62) |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5) |     at async Object.run (file://<home>/work/loom/loom/judge/scenarios/b1-db-r4-exits.mjs:18:22)
+[diag] db-schedule-update-recomputes-the-next-fire-from-now-only-on-a-cron-change: kept <home>/work/loom/loom/out-kept-failures/db-schedule-update-recomputes-the-next-fire-from-now-only-on-a-cron-change-1797158263649.log
+FAIL  db-schedule-update-recomputes-the-next-fire-from-now-only-on-a-cron-change  a manager's schedule_update with a new cron sets the next fire to the next matching minute after the edit, not after the previously stored time (a schedule stored a long way out is pulled in), a second cron edit anchors to its own moment, and an edit of only enabled, prompt or name leaves the stored next fire alone  (0 checks, 2856ms)
+        ! TypeError: Cannot read properties of null (reading 'nextFireAt') |     at Object.run (file://<home>/work/loom/loom/judge/scenarios/b1-db-r4-schedules.mjs:9:36) |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5) |     at async runScenarios (file://<home>/work/loom/loom/judge/lib/runner.mjs:283:9)
+[diag] db-repin-session-grants-rewrites-the-live-row-only-and-names-what-changed: kept <home>/work/loom/loom/out-kept-failures/db-repin-session-grants-rewrites-the-live-row-only-and-names-what-changed-1797158266528.log
+FAIL  db-repin-session-grants-rewrites-the-live-row-only-and-names-what-changed  re-pinning a live manager's grants writes every changed grant onto its row at once without restarting its engine and answers a diff of exactly the changed fields, a second call with nothing changed answers an empty diff, narrowing the agent and profile again empties the row, a worker's re-pin is filed under its parent manager, and a recycled-away or archived session refuses with a 409 that names its successor  (10 checks, 2869ms)
+        x an owner capability exists to grant -> HTTP 201 -- got 404: {"error":"not found"}
+        x the re-pin -> HTTP 200 -- got 404: {"error":"not found"}
+        x every grant lands on the stored row at once -- expected {"connections":["00b55d4f-9d38-4adb-a8bf-4d05f41791ac"],"capabilities":[{"slug":"jcap-6337-mxlpmov5-4"}],"restrictedTools":true,"noCommit":true,"skills":["orchestrate"],"vaultWrite":true,"browserTesting":true,"documentConversion":true} got {"connections":[],"capabilities":[],"restrictedTools":false,"noCommit":false,"skills":null,"vaultWrite":false,"browserTesting":false,"documentConversion":false}
+        x and the route answers the same row and its id -- expected ["ec7d876b-c5b1-473b-8ef8-8ef201c0258c",{"connections":["00b55d4f-9d38-4adb-a8bf-4d05f41791ac"],"capabilities":[{"slug":"jcap-6337-mxlpmov5-4"}],"restrictedTools":true,"noCommit":true,"skills":["orchestrate"],"vaultWrite":true,"browserTesting":true,"documentConversion":true}] got [null,{"connections":null,"capabilities":null,"restrictedTools":null,"noCommit":null,"skills":null,"vaultWrite":null,"browserTesting":null,"documentConversion":null}]
+        x the diff names exactly the eight changed fields -- expected ["browserTesting","capabilities","connections","documentConversion","noCommit","restrictedTools","skills","vaultWrite"] got []
+        ! TypeError: Cannot read properties of undefined (reading 'connections') |     at Object.run (file://<home>/work/loom/loom/judge/scenarios/b1-db-r5-grants.mjs:36:73) |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5) |     at async runScenarios (file://<home>/work/loom/loom/judge/lib/runner.mjs:283:9)
+PASS  db-first-boot-with-the-dev-flag-seeds-the-platform-home-and-auditor-once  a daemon booted with LOOM_DEV=1 seeds the core profiles, the platform-lead and Platform-audit profiles and a reserved Loom Platform home holding exactly the Platform Lead and Platform Auditor agents, and a second boot adds no profile and keeps the same home and agents  (5 checks, 10563ms)
+PARTIAL  db-a-worker-recycle-that-throws-unlinks-and-archives-its-successor-and-can-be-retried  a worker recycle whose successor cannot start answers an error, leaves the successor exited with the failed-start error, no recycled-from link and archived, files one recycle_failed event naming both sessions, leaves the manager's capacity free, and a second recycle of the same worker once the engine launches succeeds  (1 checks, 1 SKIPPED, 5327ms)
+        ~ SKIPPED a synchronous engine-start failure -- on POSIX a missing engine binary fails in the forked child (node-pty unix/pty.cc execvp), so the spawn does not throw synchronously and reconcileFailedSpawn is not reached
+PASS  db-a-held-warning-message-keeps-its-kind-and-its-give-up-lineage-across-a-manager-recycle  a stored warning-kind message of a manager that recycles before it is delivered is stored again for the successor still of kind warning, with its root message id and its give-up chain depth carried as they were, and the old copy is marked delivered as superseded  (3 checks, 5976ms)
+[diag] db-a-a-fork-of-a-manager-in-a-barred-project-is-refused-before-a-row-is-made-and-a-non-manager-fork-is-not: kept <home>/work/loom/loom/out-kept-failures/db-a-a-fork-of-a-manager-in-a-barred-project-is-refused-before-a-row-is-made-and-1797158291999.log
+FAIL  db-a-a-fork-of-a-manager-in-a-barred-project-is-refused-before-a-row-is-made-and-a-non-manager-fork-is-not  forking a live manager whose project is bound to the workspace home path is refused with a 409 and the bar's text, makes no row, files one manager_session_barred event with source fork and no live worker list, and once the project is unbarred the refusal is the second-live-manager one, while a plain session forked in a barred project is not refused  (6 checks, 6478ms)
+        x the fork is refused as a 409 with the bar's text -- expected [409,true] got [404,false]
+        x one manager_session_barred event with source fork names the project and path and no live workers -- expected [1,"fork","57594543-5b8b-4b20-9cbf-20045c73909b","/tmp/lj-huk30v/h",null] got [0,null,null,null,null]
+        x a plain session forked in the same barred project is not refused -- expected [true,false] got [false,false]
+        x and the forked row is a new session whose role is not manager -- {"error":"not found"}
+        x (control) once unbarred the fork is refused for the live manager itself, not for the bar -- expected [409,false,"fa999515-3b47-4947-a40b-42ac8393a3bd"] got [404,false,null]
+[diag] db-a-a-batch-landing-files-one-merge-done-per-worker-and-confirming-a-landed-one-again-adds-none: kept <home>/work/loom/loom/out-kept-failures/db-a-a-batch-landing-files-one-merge-done-per-worker-and-confirming-a-landed-one-1797158297933.log
+FAIL  db-a-a-batch-landing-files-one-merge-done-per-worker-and-confirming-a-landed-one-again-adds-none  workers landed together by merge_batch each have exactly one merge_done event naming the landed commit, and confirming one of them again answers already merged and adds none  (0 checks, 5930ms)
+        ! Error: worker_spawn failed: null |     at Ctx.worker (file://<home>/work/loom/loom/judge/lib/runner.mjs:224:62) |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5) |     at async doneWorker (file://<home>/work/loom/loom/judge/lib/fsgit.mjs:62:13)
+PASS  db-setup-home-archived-home-without-a-marker-counts-as-seeded-and-no-live-twin-is-minted  a setup home stored archived and without its id marker is found by name on the next boot: the marker is stamped onto it and no second, live home is minted  (1 checks, 10557ms)
+[diag] merge-canonical-edit-on-a-path-main-already-carries-does-not-refuse: kept <home>/work/loom/loom/out-kept-failures/merge-canonical-edit-on-a-path-main-already-carries-does-not-refuse-1797158314223.log
+FAIL  merge-canonical-edit-on-a-path-main-already-carries-does-not-refuse  when main already carries the branch's content at a path that is edited again in the canonical checkout, the confirm finishes without a gate as ALREADY_MERGED and keeps the newer edit, and with a late commit on a new path the real gate runs, the late content lands and the edit is still kept  (0 checks, 2857ms)
+        ! Error: worker_spawn failed: null |     at Ctx.worker (file://<home>/work/loom/loom/judge/lib/runner.mjs:224:62) |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5) |     at async doneWorker (file://<home>/work/loom/loom/judge/lib/fsgit.mjs:62:13)
+[diag] merge-batch-of-one-already-landed-branch-finishes-through-the-fallback-without-a-new-commit-or-a-gate: kept <home>/work/loom/loom/out-kept-failures/merge-batch-of-one-already-landed-branch-finishes-through-the-fallback-without-a-1797158317080.log
+FAIL  merge-batch-of-one-already-landed-branch-finishes-through-the-fallback-without-a-new-commit-or-a-gate  a merge_batch naming one branch whose work main already carries routes it to the per-branch fallback as started, adds no commit and runs no gate, files exactly one merge_done and moves the card to done, and naming it again changes nothing  (0 checks, 2859ms)
+        ! Error: worker_spawn failed: null |     at Ctx.worker (file://<home>/work/loom/loom/judge/lib/runner.mjs:224:62) |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5) |     at async doneWorker (file://<home>/work/loom/loom/judge/lib/fsgit.mjs:62:13)
+[diag] merge-solo-landing-commit-message-follows-the-two-project-switches: kept <home>/work/loom/loom/out-kept-failures/merge-solo-landing-commit-message-follows-the-two-project-switches-1797158319942.log
+FAIL  merge-solo-landing-commit-message-follows-the-two-project-switches  a solo landing writes the four reserved trailers and the worker commit log by default, either one can be switched off on its own through the project's orchestration config, and the task still reads as merged by content with its sha in every combination  (0 checks, 2867ms)
+        ! Error: worker_spawn failed: null |     at Ctx.worker (file://<home>/work/loom/loom/judge/lib/runner.mjs:224:62) |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5) |     at async doneWorker (file://<home>/work/loom/loom/judge/lib/fsgit.mjs:62:13)
+[diag] merge-quarantine-boot-unions-a-registered-repository-latch-and-an-unresolvable-path-latch-that-both-claim-the-key-of-a-third-registered-repository-when-the-registered-one-is-read-first: kept <home>/work/loom/loom/out-kept-failures/merge-quarantine-boot-unions-a-registered-repository-latch-and-an-unresolvable-p-1797158327696.log
+FAIL  merge-quarantine-boot-unions-a-registered-repository-latch-and-an-unresolvable-path-latch-that-both-claim-the-key-of-a-third-registered-repository-when-the-registered-one-is-read-first  the latch of a registered repository x that names the key of another registered repository sub as a secondary, and the latch of a path that never resolves whose recorded key is sub's key too, read second, are joined at boot into one entry holding both tokens, which is of unknown provenance: a clear by id is refused, a clear by x's path lifts it, every latch file of it goes, and a later boot holds nothing  (1 checks, 10621ms)
+        ! TypeError: Cannot read properties of undefined (reading 'find') |     at itemOf (file://<home>/work/loom/loom/judge/lib/quarantine-plant.mjs:21:48) |     at Object.run (file://<home>/work/loom/loom/judge/scenarios/b1-fsgit-r10-case4.mjs:40:16) |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+[diag] session-log-is-appended-across-a-resume-with-a-reopen-line-naming-fresh-spawn-or-resume: kept <home>/work/loom/loom/out-kept-failures/session-log-is-appended-across-a-resume-with-a-reopen-line-naming-fresh-spawn-or-1797158353786.log
+FAIL  session-log-is-appended-across-a-resume-with-a-reopen-line-naming-fresh-spawn-or-resume  a session's log file opens with a reopen line naming a fresh spawn, and after a stop and a resume the earlier text is still there followed by a reopen line naming a resume  (1 checks, 26090ms)
+        ! Error: timed out waiting for /tmp/lj-ZGwI5t/h/logs/ee179f6b-ead2-46c5-a92a-1cdd7076c614.log unchanged between two reads |     at waitFor (file://<home>/work/loom/loom/judge/lib/client.mjs:32:9) |     at async Object.run (file://<home>/work/loom/loom/judge/scenarios/b1-fsgit-r11-session-files.mjs:34:19) |     at async runScenarios (file://<home>/work/loom/loom/judge/lib/runner.mjs:283:9)
+[diag] crash-recovery-says-daemon-restarted-and-never-crash-recovered-when-a-clean-stop-marker-is-present: kept <home>/work/loom/loom/out-kept-failures/crash-recovery-says-daemon-restarted-and-never-crash-recovered-when-a-clean-stop-1797158359702.log
+FAIL  crash-recovery-says-daemon-restarted-and-never-crash-recovered-when-a-clean-stop-marker-is-present  after a hard kill of a daemon with a manager and an in-flight worker, the manager's resume note names a crash; after a hard kill whose home also holds a valid stop marker, it names a restart and no crash  (0 checks, 5911ms)
+        ! Error: worker_spawn failed: null |     at Ctx.worker (file://<home>/work/loom/loom/judge/lib/runner.mjs:224:62) |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5) |     at async Object.run (file://<home>/work/loom/loom/judge/scenarios/b1-fsgit-r12-lead-and-ticks.mjs:100:15)
+PASS  skill-boot-retires-only-a-pristine-retired-bundled-name-that-has-no-asset-and-keeps-an-edited-one-a-user-one-and-a-re-shipped-one  a boot removes the store directory and base snapshot of a retired bundled name that is pristine and not shipped, and keeps one that was edited, one with a user's name and one that is shipped again  (7 checks, 15782ms)
+[diag] graceful-stop-leaves-the-archive-of-a-parked-worker-that-already-exited-as-its-exit-wrote-it: kept <home>/work/loom/loom/out-kept-failures/graceful-stop-leaves-the-archive-of-a-parked-worker-that-already-exited-as-its-e-1797158381397.log
+FAIL  graceful-stop-leaves-the-archive-of-a-parked-worker-that-already-exited-as-its-exit-wrote-it  a worker that was parked (its process exited, its row not archived) keeps the archive its exit wrote when its transcript is appended to and made newer and the daemon is stopped gracefully, while the manager still live at that stop is archived  (0 checks, 5980ms)
+        ! Error: worker_spawn failed: null |     at Ctx.worker (file://<home>/work/loom/loom/judge/lib/runner.mjs:224:62) |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5) |     at async idleWorker (file://<home>/work/loom/loom/judge/lib/idle.mjs:67:64)
+[diag] manager-checkout-refuses-while-a-worker-branch-is-unmerged-even-when-its-name-is-shadowed: kept <home>/work/loom/loom/out-kept-failures/manager-checkout-refuses-while-a-worker-branch-is-unmerged-even-when-its-name-is-1797158387200.log
+FAIL  manager-checkout-refuses-while-a-worker-branch-is-unmerged-even-when-its-name-is-shadowed  project_checkout_branch refuses to switch while a worker's branch is unmerged, naming that worker and pointing at worker_merge_confirm, also when a same-named tag or a refs/remotes/<name>/HEAD ref hides the branch from git's short names, and the same call succeeds once the worker has landed  (0 checks, 2870ms)
+        ! Error: worker_spawn failed: null |     at Ctx.worker (file://<home>/work/loom/loom/judge/lib/runner.mjs:224:62) |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5) |     at async doneWorker (file://<home>/work/loom/loom/judge/lib/fsgit.mjs:62:13)
+[diag] merge-gate-skips-a-docs-only-diff-even-with-a-dirty-worktree-and-lands-only-the-commits: kept <home>/work/loom/loom/out-kept-failures/merge-gate-skips-a-docs-only-diff-even-with-a-dirty-worktree-and-lands-only-the--1797158390077.log
+FAIL  merge-gate-skips-a-docs-only-diff-even-with-a-dirty-worktree-and-lands-only-the-commits  a docs-only branch whose worktree also holds an uncommitted file still skips the gate and is not refused as dirty, and only the committed docs content lands  (0 checks, 2883ms)
+        ! Error: worker_spawn failed: null |     at Ctx.worker (file://<home>/work/loom/loom/judge/lib/runner.mjs:224:62) |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5) |     at async doneWorker (file://<home>/work/loom/loom/judge/lib/fsgit.mjs:62:13)
+[diag] vault-routes-refuse-a-write-through-a-link-that-resolves-into-the-vaults-own-git: kept <home>/work/loom/loom/out-kept-failures/vault-routes-refuse-a-write-through-a-link-that-resolves-into-the-vaults-own-git-1797158392409.log
+FAIL  vault-routes-refuse-a-write-through-a-link-that-resolves-into-the-vaults-own-git  the vault write, create and delete routes refuse a path through an innocuously named junction or symlink that resolves into the vault's own .git with a traversal refusal and nothing written under .git, while a link to an ordinary folder inside the vault still takes a write  (3 checks, 76ms)
+        x all three routes answer 400 path-escapes-the-vault-root for a path through the link -- expected [] got ["PUT: 404 {\"error\":\"not found\"}","POST: 404 {\"error\":\"not found\"}","DELETE: 404 {\"error\":\"not found\"}"]
+        x control: a link to an ordinary folder inside the vault takes a write -- expected [200,true,true] got [404,null,false]
+[diag] merge-quarantine-boot-attributes-a-torn-latch-to-every-missing-folder-sharing-its-key-registered-first-or-second-order-a: kept <home>/work/loom/loom/out-kept-failures/merge-quarantine-boot-attributes-a-torn-latch-to-every-missing-folder-sharing-it-1797158397911.log
+FAIL  merge-quarantine-boot-attributes-a-torn-latch-to-every-missing-folder-sharing-its-key-registered-first-or-second-order-a  a torn latch at the key two missing registered folders walk up to is listed for both, never only the first registered, and the unrelated repository is not quarantined (first folder registered first)  (0 checks, 10616ms)
+        ! TypeError: Cannot read properties of undefined (reading 'filter') |     at cleared (file://<home>/work/loom/loom/judge/lib/quarantine-plant.mjs:48:42) |     at Object.run (file://<home>/work/loom/loom/judge/scenarios/b1-fsgit-r22-two-claimants.mjs:12:152) |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+[diag] merge-quarantine-clear-by-path-of-one-of-two-missing-folders-sharing-a-torn-json-latch-reports-only-the-cleared-folder-as-lifted: kept <home>/work/loom/loom/out-kept-failures/merge-quarantine-clear-by-path-of-one-of-two-missing-folders-sharing-a-torn-json-1797158413735.log
+FAIL  merge-quarantine-clear-by-path-of-one-of-two-missing-folders-sharing-a-torn-json-latch-reports-only-the-cleared-folder-as-lifted  a clear by path of one of two missing folders sharing a torn json latch file lists only that folder as lifted, never the one that still holds the file, and both folders are listed again with the same whole reason after a restart  (1 checks, 15822ms)
+        x (clear w2 alone) the whole liftedRepoPaths is the cleared folder alone (the kept sibling is not reported lifted) -- expected ["/tmp/ljr-JtDkcM/b"] got undefined
+        ! TypeError: Cannot read properties of undefined (reading 'filter') |     at cleared (file://<home>/work/loom/loom/judge/lib/quarantine-plant.mjs:48:42) |     at Object.run (file://<home>/work/loom/loom/judge/scenarios/b1-fsgit-r24-lifted-rearm.mjs:21:93) |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+[diag] merge-quarantine-clear-by-path-of-the-last-of-3-missing-folders-sharing-torn-json-and-tmp-latch-files-keeps-them-and-all-return-on-a-restart: kept <home>/work/loom/loom/out-kept-failures/merge-quarantine-clear-by-path-of-the-last-of-3-missing-folders-sharing-torn-jso-1797158424373.log
+FAIL  merge-quarantine-clear-by-path-of-the-last-of-3-missing-folders-sharing-torn-json-and-tmp-latch-files-keeps-them-and-all-return-on-a-restart  a clear by path of the last of 3 missing folders sharing torn json-and-tmp latch file(s) keeps every file, lists only that folder as lifted and all return after a restart  (0 checks, 10637ms)
+        ! TypeError: Cannot read properties of undefined (reading 'filter') |     at cleared (file://<home>/work/loom/loom/judge/lib/quarantine-plant.mjs:48:42) |     at file://<home>/work/loom/loom/judge/scenarios/b1-fsgit-r25-claimants.mjs:32:176 |     at Array.map (<anonymous>)
+[diag] merge-quarantine-clear-by-project-of-the-last-of-2-missing-folders-sharing-torn-json-and-tmp-latch-files-keeps-them-and-all-return-on-a-restart: kept <home>/work/loom/loom/out-kept-failures/merge-quarantine-clear-by-project-of-the-last-of-2-missing-folders-sharing-torn--1797158435100.log
+FAIL  merge-quarantine-clear-by-project-of-the-last-of-2-missing-folders-sharing-torn-json-and-tmp-latch-files-keeps-them-and-all-return-on-a-restart  a clear by project of the last of 2 missing folders sharing torn json-and-tmp latch file(s) keeps every file, lists only that folder as lifted and all return after a restart  (0 checks, 10728ms)
+        ! TypeError: Cannot read properties of undefined (reading 'filter') |     at cleared (file://<home>/work/loom/loom/judge/lib/quarantine-plant.mjs:48:42) |     at file://<home>/work/loom/loom/judge/scenarios/b1-fsgit-r25-claimants.mjs:32:176 |     at Array.map (<anonymous>)
+[diag] merge-solo-squash-with-no-git-identity-lands-under-the-fallback-identity: kept <home>/work/loom/loom/out-kept-failures/merge-solo-squash-with-no-git-identity-lands-under-the-fallback-identity-1797158441023.log
+FAIL  merge-solo-squash-with-no-git-identity-lands-under-the-fallback-identity  a solo squash on a host with no git identity anywhere lands with Loom's fallback identity as author and committer  (0 checks, 5921ms)
+        ! Error: worker_spawn failed: null |     at Ctx.worker (file://<home>/work/loom/loom/judge/lib/runner.mjs:224:62) |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5) |     at async doneWorker (file://<home>/work/loom/loom/judge/lib/fsgit.mjs:62:13)
+[diag] merge-solo-landing-takes-a-very-long-card-title-as-the-subject-and-ends-the-message-in-one-line-feed: kept <home>/work/loom/loom/out-kept-failures/merge-solo-landing-takes-a-very-long-card-title-as-the-subject-and-ends-the-mess-1797158446758.log
+FAIL  merge-solo-landing-takes-a-very-long-card-title-as-the-subject-and-ends-the-message-in-one-line-feed  a solo landing of a card whose title is 140000 characters lands with that title verbatim as the subject, and the message of a landing ends in exactly one line feed under commit.cleanup verbatim and strip  (0 checks, 2873ms)
+        ! Error: worker_spawn failed: null |     at Ctx.worker (file://<home>/work/loom/loom/judge/lib/runner.mjs:224:62) |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5) |     at async Object.run (file://<home>/work/loom/loom/judge/scenarios/b1-fsgit-r26-landing.mjs:144:15)
+[diag] merge-batch-lands-the-unblocked-candidates-and-reports-the-policy-blocked-one-not-started-until-its-policy-is-met: kept <home>/work/loom/loom/out-kept-failures/merge-batch-lands-the-unblocked-candidates-and-reports-the-policy-blocked-one-no-1797158449645.log
+FAIL  merge-batch-lands-the-unblocked-candidates-and-reports-the-policy-blocked-one-not-started-until-its-policy-is-met  a merge_batch of three candidates with one blocked by a card policy lands the two others, reports the blocked one in fallback as not started with the policy's refusal and no landing of its own, and a later solo confirm after a waiver lands it, the refusal not cached  (1 checks, 2890ms)
+        ! Error: worker_spawn failed: null |     at Ctx.worker (file://<home>/work/loom/loom/judge/lib/runner.mjs:224:62) |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5) |     at async doneWorker (file://<home>/work/loom/loom/judge/lib/fsgit.mjs:62:13)
+[diag] merge-batch-lands-the-workers-commit-when-a-tag-named-like-its-branch-points-at-an-unrelated-commit: kept <home>/work/loom/loom/out-kept-failures/merge-batch-lands-the-workers-commit-when-a-tag-named-like-its-branch-points-at--1797158452528.log
+FAIL  merge-batch-lands-the-workers-commit-when-a-tag-named-like-its-branch-points-at-an-unrelated-commit  a tag with a candidate branch's exact name pointing at an unrelated commit does not change what merge_batch lands: the candidate's own file lands and the tag's file does not  (1 checks, 2881ms)
+        ! Error: worker_spawn failed: null |     at Ctx.worker (file://<home>/work/loom/loom/judge/lib/runner.mjs:224:62) |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5) |     at async doneWorker (file://<home>/work/loom/loom/judge/lib/fsgit.mjs:62:13)
+[diag] a-workers-worktree-is-cut-in-a-sibling-of-the-daemon-home-never-inside-the-home-s-own-git-repository: kept <home>/work/loom/loom/out-kept-failures/a-workers-worktree-is-cut-in-a-sibling-of-the-daemon-home-never-inside-the-home--1797158455608.log
+FAIL  a-workers-worktree-is-cut-in-a-sibling-of-the-daemon-home-never-inside-the-home-s-own-git-repository  with the daemon home itself a git repository, a spawned worker's worktree lies under the home's sibling folder, outside the home, and git resolves no toplevel to the home from that folder  (0 checks, 5939ms)
+        ! Error: worker_spawn failed: null |     at Ctx.worker (file://<home>/work/loom/loom/judge/lib/runner.mjs:224:62) |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5) |     at async S.own [as run] (file://<home>/work/loom/loom/judge/scenarios/b1-fsgit-r28-worktree-lock.mjs:48:15)
+[diag] merge-batch-lands-nothing-when-the-step-resumed-after-a-passing-retry-fails: kept <home>/work/loom/loom/out-kept-failures/merge-batch-lands-nothing-when-the-step-resumed-after-a-passing-retry-fails-1797158461357.log
+FAIL  merge-batch-lands-nothing-when-the-step-resumed-after-a-passing-retry-fails  a three-step gate whose retry passes but whose resumed third step fails refuses the batch with the rescued-then-rejected warning and lands nothing  (0 checks, 2893ms)
+        ! Error: worker_spawn failed: null |     at Ctx.worker (file://<home>/work/loom/loom/judge/lib/runner.mjs:224:62) |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5) |     at async doneWorker (file://<home>/work/loom/loom/judge/lib/fsgit.mjs:62:13)
+PASS  skills-a-claude-directory-that-resolves-outside-the-repository-receives-nothing  a session started in a repository whose .claude is a link to a directory outside it, or whose .claude/skills is, leaves the far side empty, while an ordinary repository gets its skills  (3 checks, 2740ms)
+[diag] mcp-task-writes-spill-an-oversized-result-and-its-refusal-snapshots-keyed-by-the-card: kept <home>/work/loom/loom/out-kept-failures/mcp-task-writes-spill-an-oversized-result-and-its-refusal-snapshots-keyed-by-the-1797158466970.log
+FAIL  mcp-task-writes-spill-an-oversized-result-and-its-refusal-snapshots-keyed-by-the-card  tasks_create, a body write, an appendBody write and a truncation or conflict refusal of tasks_update each hand an oversized body back as a file holding the title, a blank line and the card's persisted body byte for byte (the refusals under current, with the card unchanged), a column-only move answers the trimmed acknowledgement with no body even on an oversized card, a small write stays inline, and the Lead's project_task_update does the same on its single path and its batch path  (0 checks, 2871ms)
+        ! TypeError: Cannot read properties of null (reading 'id') |     at Object.run (file://<home>/work/loom/loom/judge/scenarios/b1-fsgit-r3-spill.mjs:139:116) |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5) |     at async runScenarios (file://<home>/work/loom/loom/judge/lib/runner.mjs:283:9)
+[diag] merge-batch-retry-keeps-its-gate-slot-so-a-merge-queued-from-another-project-waits-behind-it: kept <home>/work/loom/loom/out-kept-failures/merge-batch-retry-keeps-its-gate-slot-so-a-merge-queued-from-another-project-wai-1797158470038.log
+FAIL  merge-batch-retry-keeps-its-gate-slot-so-a-merge-queued-from-another-project-waits-behind-it  with one gate slot, a merge from a second project that queues while the batch's first gate run holds the slot is not admitted into the gap before the batch's retry: the retry runs first and the batch lands  (1 checks, 5923ms)
+        ! Error: worker_spawn failed: null |     at Ctx.worker (file://<home>/work/loom/loom/judge/lib/runner.mjs:224:62) |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5) |     at async doneWorker (file://<home>/work/loom/loom/judge/lib/fsgit.mjs:62:13)
+[diag] boot-sweep-holds-its-watermark-base-scan-while-a-branches-read-of-the-checked-out-base-is-answered: kept <home>/work/loom/loom/out-kept-failures/boot-sweep-holds-its-watermark-base-scan-while-a-branches-read-of-the-checked-ou-1797158475962.log
+FAIL  boot-sweep-holds-its-watermark-base-scan-while-a-branches-read-of-the-checked-out-base-is-answered  while the boot sweep's scan of the stored watermark base (main) is held inside git, the branches read of the same repository answers from the checked-out stray branch, and reports the worker branch merged  (0 checks, 5919ms)
+        ! Error: worker_spawn failed: null |     at Ctx.worker (file://<home>/work/loom/loom/judge/lib/runner.mjs:224:62) |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5) |     at async doneWorker (file://<home>/work/loom/loom/judge/lib/fsgit.mjs:62:13)
+[diag] boot-reconcile-classifies-a-stopped-worktree-by-the-shape-of-its-git-status: kept <home>/work/loom/loom/out-kept-failures/boot-reconcile-classifies-a-stopped-worktree-by-the-shape-of-its-git-status-1797158481898.log
+FAIL  boot-reconcile-classifies-a-stopped-worktree-by-the-shape-of-its-git-status  after a restart, stopped workers with a tracked edit, a mixed tree or a tracked .claude edit keep their worktree; a clean one, a staged skill file or an untracked .claude path do not  (1 checks, 5935ms)
+        ! Error: worker_spawn failed: null |     at Ctx.worker (file://<home>/work/loom/loom/judge/lib/runner.mjs:224:62) |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5) |     at async Object.run (file://<home>/work/loom/loom/judge/scenarios/b1-fsgit-r35-keep-work-status-shapes.mjs:28:36)
+[diag] merge-batch-advances-the-watermark-when-the-repopath-is-rebound-to-its-trailing-separator-spelling-while-the-gate-runs: kept <home>/work/loom/loom/out-kept-failures/merge-batch-advances-the-watermark-when-the-repopath-is-rebound-to-its-trailing--1797158487642.log
+FAIL  merge-batch-advances-the-watermark-when-the-repopath-is-rebound-to-its-trailing-separator-spelling-while-the-gate-runs  a batch on a seeded project that is PATCHed to the same repo with a trailing separator while its gate runs lands both and advances the watermark to the batch tip  (0 checks, 2900ms)
+        ! Error: worker_spawn failed: null |     at Ctx.worker (file://<home>/work/loom/loom/judge/lib/runner.mjs:224:62) |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5) |     at async doneWorker (file://<home>/work/loom/loom/judge/lib/fsgit.mjs:62:13)
+[diag] merge-batch-holds-a-branch-that-moved-during-the-gate-until-a-real-confirm-lands-it: kept <home>/work/loom/loom/out-kept-failures/merge-batch-holds-a-branch-that-moved-during-the-gate-until-a-real-confirm-lands-1797158490549.log
+FAIL  merge-batch-holds-a-branch-that-moved-during-the-gate-until-a-real-confirm-lands-it  a merge_batch candidate whose branch gained a commit while the batch gate ran lands only its gated work, keeps its branch, worktree, card and late commit and is flagged branchAdvancedDuringGate, while an unmoved sibling is finalized; a later batch reports it held without assembling or confirming it, even after it moved again, and only a real worker_merge_confirm lands the late commits  (1 checks, 2917ms)
+        ! Error: worker_spawn failed: null |     at Ctx.worker (file://<home>/work/loom/loom/judge/lib/runner.mjs:224:62) |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5) |     at async doneWorker (file://<home>/work/loom/loom/judge/lib/fsgit.mjs:62:13)
+[diag] merge-confirm-refuses-a-pass-gated-on-a-worktree-detached-before-the-gate: kept <home>/work/loom/loom/out-kept-failures/merge-confirm-refuses-a-pass-gated-on-a-worktree-detached-before-the-gate-1797158493460.log
+FAIL  merge-confirm-refuses-a-pass-gated-on-a-worktree-detached-before-the-gate  a worker whose worktree was detached and committed to before the confirm gets its passing gate refused as gateTipMoved with headOffBranch, naming the worktree's own head apart from the branch tip, with nothing landed, the detached commit kept and the worktree retained, and once the worktree is back on its branch a re-call gates again and lands  (0 checks, 2902ms)
+        ! Error: worker_spawn failed: null |     at Ctx.worker (file://<home>/work/loom/loom/judge/lib/runner.mjs:224:62) |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5) |     at async doneWorker (file://<home>/work/loom/loom/judge/lib/fsgit.mjs:62:13)
+[diag] merge-confirm-never-finishes-an-already-landed-branch-whose-worktree-holds-an-uncommitted-file: kept <home>/work/loom/loom/out-kept-failures/merge-confirm-never-finishes-an-already-landed-branch-whose-worktree-holds-an-un-1797158496360.log
+FAIL  merge-confirm-never-finishes-an-already-landed-branch-whose-worktree-holds-an-uncommitted-file  a branch landed by hand whose worktree holds an uncommitted file is refused rather than finished as already landed, files no merge_done and leaves the file in place  (0 checks, 2906ms)
+        ! Error: worker_spawn failed: null |     at Ctx.worker (file://<home>/work/loom/loom/judge/lib/runner.mjs:224:62) |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5) |     at async doneWorker (file://<home>/work/loom/loom/judge/lib/fsgit.mjs:62:13)
+PARTIAL  vault-write-commits-when-the-vault-folder-is-spelled-another-way-and-still-backs-off-for-a-real-subfolder  a vault write commits its note when the vault folder, itself the root of its repository, is spelled with the extended-length prefix, in a different letter case, or through a junction, and writes without committing when the vault is a plain subfolder of a bigger repository  (1 checks, 1 SKIPPED, 17ms)
+        ~ SKIPPED vault spellings -- extended-length prefixes, junctions and case-insensitive paths exist only on Windows
+[diag] merge-batch-retained-branch-reconfirmed-after-main-moved-during-the-gate-keeps-main-s-revert: kept <home>/work/loom/loom/out-kept-failures/merge-batch-retained-branch-reconfirmed-after-main-moved-during-the-gate-keeps-m-1797158499299.log
+FAIL  merge-batch-retained-branch-reconfirmed-after-main-moved-during-the-gate-keeps-main-s-revert  a retained branch whose first confirm is refused because main moved during its passing gate lands on the next confirm without bringing main's reverted change back  (1 checks, 2919ms)
+        ! Error: worker_spawn failed: null |     at Ctx.worker (file://<home>/work/loom/loom/judge/lib/runner.mjs:224:62) |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5) |     at async doneWorker (file://<home>/work/loom/loom/judge/lib/fsgit.mjs:62:13)
+[diag] merge-quarantine-boot-never-blocks-the-unrelated-ancestor-repository-when-a-moved-latch-names-the-key-of-a-folder-that-has-since-stopped-being-a-repository: kept <home>/work/loom/loom/out-kept-failures/merge-quarantine-boot-never-blocks-the-unrelated-ancestor-repository-when-a-move-1797158507080.log
+FAIL  merge-quarantine-boot-never-blocks-the-unrelated-ancestor-repository-when-a-moved-latch-names-the-key-of-a-folder-that-has-since-stopped-being-a-repository  a latch of a subfolder raised while it shared the key of its enclosing repository T is, after T stops being a repository and the subfolder gets one of its own, kept on the subfolder alone through three boots, and the repository enclosing T, whose own key was never the latch's, is never quarantined by it  (0 checks, 10617ms)
+        ! TypeError: Cannot read properties of undefined (reading 'map') |     at Object.run (file://<home>/work/loom/loom/judge/scenarios/b1-fsgit-r7-quarantine-migrate.mjs:66:100) |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5) |     at async runScenarios (file://<home>/work/loom/loom/judge/lib/runner.mjs:283:9)
+[diag] merge-quarantine-boot-reads-a-torn-temp-latch-of-a-repository-once-and-keeps-an-undeletable-residue-listed-for-the-entry: kept <home>/work/loom/loom/out-kept-failures/merge-quarantine-boot-reads-a-torn-temp-latch-of-a-repository-once-and-keeps-an--1797158517738.log
+FAIL  merge-quarantine-boot-reads-a-torn-temp-latch-of-a-repository-once-and-keeps-an-undeletable-residue-listed-for-the-entry  a torn temp latch file of a repository that is still a repository is deleted at the first boot and leaves one token in the latch it is folded into however often the daemon boots again, and a residue that cannot be deleted (a folder named like the temp file or like the safety temp file) is listed among the entry's orphan latch files and stays on disk, for a repository that is still one and for one that walked up  (0 checks, 10665ms)
+        ! TypeError: Cannot read properties of undefined (reading 'filter') |     at Object.run (file://<home>/work/loom/loom/judge/scenarios/b1-fsgit-r7-quarantine-walkedup.mjs:103:167) |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5) |     at async runScenarios (file://<home>/work/loom/loom/judge/lib/runner.mjs:283:9)
+[diag] merge-quarantine-boot-reads-a-foreign-record-in-a-writer-shaped-or-safety-temp-name-and-leaves-one-in-any-other-temp-name-untouched: kept <home>/work/loom/loom/out-kept-failures/merge-quarantine-boot-reads-a-foreign-record-in-a-writer-shaped-or-safety-temp-n-1797158528424.log
+FAIL  merge-quarantine-boot-reads-a-foreign-record-in-a-writer-shaped-or-safety-temp-name-and-leaves-one-in-any-other-temp-name-untouched  a leftover temp latch at a repository's own hash that holds the record of another, resolvable or missing folder is armed at boot for that folder when its name is `.tmp-<pid>-<hex>` or `.tmp-safety-<pid>-<hex>`, while the same record under `.tmp-foo` is neither armed nor touched  (1 checks, 10692ms)
+        ! TypeError: Cannot read properties of undefined (reading 'find') |     at itemOf (file://<home>/work/loom/loom/judge/lib/quarantine-plant.mjs:21:48) |     at Object.run (file://<home>/work/loom/loom/judge/scenarios/b1-fsgit-r8-quarantine-tmpname.mjs:40:86) |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+[diag] merge-quarantine-boot-heals-a-torn-final-latch-named-at-its-own-repository-s-key-in-place-without-leaving-a-second-file: kept <home>/work/loom/loom/out-kept-failures/merge-quarantine-boot-heals-a-torn-final-latch-named-at-its-own-repository-s-key-1797158539028.log
+FAIL  merge-quarantine-boot-heals-a-torn-final-latch-named-at-its-own-repository-s-key-in-place-without-leaving-a-second-file  a torn final latch file named at the key of a registered repository that is present is rewritten in place at boot into a placeholder latch naming that repository, the repository is held, and after a restart there is still exactly one file for its key  (0 checks, 10590ms)
+        ! TypeError: Cannot read properties of undefined (reading 'find') |     at itemOf (file://<home>/work/loom/loom/judge/lib/quarantine-plant.mjs:21:48) |     at Object.run (file://<home>/work/loom/loom/judge/scenarios/b1-fsgit-r9-quarantine-remount.mjs:70:185) |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+[diag] git-checkout-refuses-an-upper-case-refs-prefix-before-any-git-call: kept <home>/work/loom/loom/out-kept-failures/git-checkout-refuses-an-upper-case-refs-prefix-before-any-git-call-1797158544936.log
+FAIL  git-checkout-refuses-an-upper-case-refs-prefix-before-any-git-call  project_checkout_branch and the Lead's git_checkout refuse REFS/heads/x and Refs/heads/x with the refs/ prefix reason, leave HEAD where it was, and run no git call that names the branch  (0 checks, 5907ms)
+        ! Error: session start failed 501: {"error":"not supported by this build yet: starting a platform session"} |     at Ctx._startOnce (file://<home>/work/loom/loom/judge/lib/runner.mjs:143:53) |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5) |     at async Ctx.session (file://<home>/work/loom/loom/judge/lib/runner.mjs:113:23)
+[diag] idle-nudge-wording-reaches-a-busy-manager-for-a-stranded-parked-and-acked-worker: kept <home>/work/loom/loom/out-kept-failures/idle-nudge-wording-reaches-a-busy-manager-for-a-stranded-parked-and-acked-worker-1797158551037.log
+FAIL  idle-nudge-wording-reaches-a-busy-manager-for-a-stranded-parked-and-acked-worker  a worker whose turn ends with no worker_report draws the did-NOT-report nudge naming the transcript and the merge review, one that reported progress draws the parked-awaiting-your-reply copy, one the manager has answered since its progress report is stalled again and draws the did-NOT-report copy, each exactly once and each delivered to a manager that was busy when the worker went idle  (0 checks, 3259ms)
+        ! Error: worker_spawn failed: null |     at Ctx.worker (file://<home>/work/loom/loom/judge/lib/runner.mjs:224:62) |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5) |     at async idleWorker (file://<home>/work/loom/loom/judge/lib/idle.mjs:67:64)
+[diag] idle-notice-fires-at-the-end-of-a-workers-very-first-turn: kept <home>/work/loom/loom/out-kept-failures/idle-notice-fires-at-the-end-of-a-workers-very-first-turn-1797158599044.log
+FAIL  idle-notice-fires-at-the-end-of-a-workers-very-first-turn  a worker whose kickoff turn is its first and ends with no report draws the did-NOT-report notice at that very edge, and no spawn-broken notice, delivered to a manager that was busy when the worker was spawned  (0 checks, 48028ms)
+        ! Error: timed out waiting for session a7f8c157-be3c-4704-a2d9-3f0afad4c9e5 calm: Cannot read properties of undefined (reading 'length') |     at waitFor (file://<home>/work/loom/loom/judge/lib/client.mjs:32:9) |     at async calm (file://<home>/work/loom/loom/judge/lib/idle.mjs:10:3) |     at async Object.run (file://<home>/work/loom/loom/judge/scenarios/b1-idle-r2-parks.mjs:141:5)
+[diag] idle-notice-for-a-taskless-child-of-a-manager-that-a-boot-demoted-from-the-retired-operator-role-says-it-has-no-card: kept <home>/work/loom/loom/out-kept-failures/idle-notice-for-a-taskless-child-of-a-manager-that-a-boot-demoted-from-the-retir-1797158601965.log
+FAIL  idle-notice-for-a-taskless-child-of-a-manager-that-a-boot-demoted-from-the-retired-operator-role-says-it-has-no-card  a session stored with the retired operator role, a manager parent and no task is demoted to no role at the next boot and keeps its parent, and once resumed its manager is told when its turn ends that it finished a turn with no card to check  (0 checks, 2918ms)
+        ! Error: worker_spawn failed: null |     at Ctx.worker (file://<home>/work/loom/loom/judge/lib/runner.mjs:224:62) |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5) |     at async idleWorker (file://<home>/work/loom/loom/judge/lib/idle.mjs:67:64)
+[diag] report-nudge-held-for-a-busy-manager-is-dropped-when-it-reads-that-exact-report-and-not-an-unread-earlier-one: kept <home>/work/loom/loom/out-kept-failures/report-nudge-held-for-a-busy-manager-is-dropped-when-it-reads-that-exact-report--1797158605056.log
+FAIL  report-nudge-held-for-a-busy-manager-is-dropped-when-it-reads-that-exact-report-and-not-an-unread-earlier-one  a manager asleep holds the copies of a worker's progress report and its later done report; reading the latest report with worker_report_get drops only that copy, an unrelated queued message survives, reading the earlier report by id drops that copy too, re-reading changes nothing, the dropped copies' stored messages are marked handed off, and a third worker's unread report still reaches the manager  (0 checks, 5913ms)
+        ! Error: worker_spawn failed: null |     at Ctx.worker (file://<home>/work/loom/loom/judge/lib/runner.mjs:224:62) |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5) |     at async idleWorker (file://<home>/work/loom/loom/judge/lib/idle.mjs:67:64)
+[diag] idle-notice-for-a-worker-that-never-reported-whose-own-branch-is-in-a-merge-gate-names-the-gate-and-not-the-missing-report: kept <home>/work/loom/loom/out-kept-failures/idle-notice-for-a-worker-that-never-reported-whose-own-branch-is-in-a-merge-gate-1797158610814.log
+FAIL  idle-notice-for-a-worker-that-never-reported-whose-own-branch-is-in-a-merge-gate-names-the-gate-and-not-the-missing-report  a worker that never called worker_report, whose own branch sits in a running merge gate, draws the fyi notice naming that gate and saying no action is needed and not the did-NOT-report one, while a never-reported worker with no merge in flight draws the did-NOT-report notice  (1 checks, 2924ms)
+        ! Error: worker_spawn failed: null |     at Ctx.worker (file://<home>/work/loom/loom/judge/lib/runner.mjs:224:62) |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5) |     at async idleWorker (file://<home>/work/loom/loom/judge/lib/idle.mjs:67:64)
+[diag] mcp-setup-surface-is-a-strict-subset-of-the-platform-surface: kept <home>/work/loom/loom/out-kept-failures/mcp-setup-surface-is-a-strict-subset-of-the-platform-surface-1797158613314.log
+FAIL  mcp-setup-surface-is-a-strict-subset-of-the-platform-surface  every tool on the Setup Assistant's router is also on the Platform Lead's, the Lead has more, and the elevated git, vault and session tools stay off the Setup surface  (0 checks, 5329ms)
+        ! Error: session start failed 501: {"error":"not supported by this build yet: starting a platform session"} |     at Ctx._startOnce (file://<home>/work/loom/loom/judge/lib/runner.mjs:143:53) |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5) |     at async Ctx.session (file://<home>/work/loom/loom/judge/lib/runner.mjs:113:23)
+[diag] mcp-tasks-relations-parents-blocks-related-and-discovered-from: kept <home>/work/loom/loom/out-kept-failures/mcp-tasks-relations-parents-blocks-related-and-discovered-from-1797158619057.log
+FAIL  mcp-tasks-relations-parents-blocks-related-and-discovered-from  tasks_update refuses a parent that is too deep, cyclic, self, in another project or that carries too tall a subtree, and rejects a whole patch with an unresolvable relation; blocks refuse 2- and 3-node cycles and self-blocks, resolve when the blocker is done and re-open when it moves back; related is symmetric and discoveredFrom lists its discoveries  (0 checks, 2913ms)
+        ! TypeError: Cannot read properties of null (reading 'id') |     at Object.run (file://<home>/work/loom/loom/judge/scenarios/b1-mcp-r1-more.mjs:29:63) |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5) |     at async runScenarios (file://<home>/work/loom/loom/judge/lib/runner.mjs:283:9)
+[diag] mcp-operator-masked-echo-is-refused-and-configure-responses-never-echo-secrets: kept <home>/work/loom/loom/out-kept-failures/mcp-operator-masked-echo-is-refused-and-configure-responses-never-echo-secrets-1797158621558.log
+FAIL  mcp-operator-masked-echo-is-refused-and-configure-responses-never-echo-secrets  project_configure answers with sessionEnvKeys lengths (no value-shaped sessionEnv) and a masked webhook, and feeding a masked read back in as a write is refused with the echo wording on merge and replace while the real secret survives  (0 checks, 5677ms)
+        ! Error: session start failed 501: {"error":"not supported by this build yet: starting a platform session"} |     at Ctx._startOnce (file://<home>/work/loom/loom/judge/lib/runner.mjs:143:53) |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5) |     at async Ctx.session (file://<home>/work/loom/loom/judge/lib/runner.mjs:113:23)
+[diag] mcp-memory-expires-at-is-validated-patched-annotated-and-never-hides-the-note-from-reads: kept <home>/work/loom/loom/out-kept-failures/mcp-memory-expires-at-is-validated-patched-annotated-and-never-hides-the-note-fr-1797158627645.log
+FAIL  mcp-memory-expires-at-is-validated-patched-annotated-and-never-hides-the-note-from-reads  memory_write refuses an unparseable or over-long expiresAt storing nothing and accepts a good one, keeps it when omitted on a later write, clears it on an empty string, answers expiryStatus only for a set date with alreadyExpired only for a past one, and memory_read and memory_list return an expired note whole annotated expired true beside expired false for a live one  (0 checks, 2919ms)
+        ! TypeError: Cannot read properties of null (reading 'expiresAt') |     at Object.run (file://<home>/work/loom/loom/judge/scenarios/b1-mcp-r10-memory-expiry.mjs:20:89) |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5) |     at async runScenarios (file://<home>/work/loom/loom/judge/lib/runner.mjs:283:9)
+[diag] mcp-a-pending-question-follows-its-managers-recycle-so-the-answer-nudge-reaches-the-successor-and-its-question-pull-consumes-it: kept <home>/work/loom/loom/out-kept-failures/mcp-a-pending-question-follows-its-managers-recycle-so-the-answer-nudge-reaches--1797158671177.log
+FAIL  mcp-a-pending-question-follows-its-managers-recycle-so-the-answer-nudge-reaches-the-successor-and-its-question-pull-consumes-it  a question a manager filed and left pending moves onto the successor when the manager recycles, is gone from the predecessor, is answered after the recycle with the nudge reaching the successor and not the retired manager, and the successor's question_pull returns it with the human's answer and consumes it  (4 checks, 43545ms)
+        x (setup) the question is asked on the predecessor's session and is pending -- expected ["2d312972-916e-4cd4-9ac6-c1c87852d7e6","pending"] got [null,null]
+        x (1) the question now belongs to the successor and is still pending -- expected ["16731560-4e18-458a-b99a-e92c35e2b9f7","pending"] got [null,null]
+        x (2) the human answers it after the recycle -> HTTP 200 -- got 404: {"error":"not found"}
+        ! Error: timed out waiting for the answer's nudge reaching the successor |     at waitFor (file://<home>/work/loom/loom/judge/lib/client.mjs:32:9) |     at async Object.run (file://<home>/work/loom/loom/judge/scenarios/b1-mcp-r11-question-recycle.mjs:27:5) |     at async runScenarios (file://<home>/work/loom/loom/judge/lib/runner.mjs:283:9)
+[diag] mcp-ctx-mid-turn-is-true-only-while-busy-with-a-reading-at-or-after-the-turn-start-on-all-three-reads: kept <home>/work/loom/loom/out-kept-failures/mcp-ctx-mid-turn-is-true-only-while-busy-with-a-reading-at-or-after-the-turn-sta-1797158674277.log
+FAIL  mcp-ctx-mid-turn-is-true-only-while-busy-with-a-reading-at-or-after-the-turn-start-on-all-three-reads  worker_list, worker_status and the worker's own my_context read ctxMidTurn true only while the worker is busy and its stored context reading is at or after its last activity, false for an older reading, an unmeasured one and an idle worker  (0 checks, 5916ms)
+        ! Error: worker_spawn failed: null |     at Ctx.worker (file://<home>/work/loom/loom/judge/lib/runner.mjs:224:62) |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5) |     at async own.own [as run] (file://<home>/work/loom/loom/judge/scenarios/b1-mcp-r13-ctx-mid-turn.mjs:12:15)
+[diag] mcp-worker-merge-reviews-a-large-branch-as-a-bounded-diffstat-without-a-patch-and-returns-the-full-patch-only-on-request: kept <home>/work/loom/loom/out-kept-failures/mcp-worker-merge-reviews-a-large-branch-as-a-bounded-diffstat-without-a-patch-an-1797158680045.log
+FAIL  mcp-worker-merge-reviews-a-large-branch-as-a-bounded-diffstat-without-a-patch-and-returns-the-full-patch-only-on-request  worker_merge on a twelve-file branch of 400 added lines each answers one row per file with its added and removed counts, the totals and the diffstat-only note and no patch, at under a tenth of the size of the full patch, and with fullDiff the same stat rows plus a patch too large to inline, written to a file that holds the whole diff  (0 checks, 2932ms)
+        ! Error: worker_spawn failed: null |     at Ctx.worker (file://<home>/work/loom/loom/judge/lib/runner.mjs:224:62) |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5) |     at async doneWorker (file://<home>/work/loom/loom/judge/lib/fsgit.mjs:62:13)
+[diag] mcp-schedule-tools-echo-the-local-fire-time-and-the-server-clock: kept <home>/work/loom/loom/out-kept-failures/mcp-schedule-tools-echo-the-local-fire-time-and-the-server-clock-1797158682961.log
+FAIL  mcp-schedule-tools-echo-the-local-fire-time-and-the-server-clock  a manager's schedule_create and schedule_update keep every stored field of the schedule as it is, and add the local rendering of the next fire time and the server's own now stamp (UTC and local), with no local last-fired time while the schedule has never fired  (0 checks, 2918ms)
+        ! TypeError: Cannot read properties of null (reading 'id') |     at Object.run (file://<home>/work/loom/loom/judge/scenarios/b1-mcp-r2-args.mjs:56:74) |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5) |     at async runScenarios (file://<home>/work/loom/loom/judge/lib/runner.mjs:283:9)
+[diag] mcp-startup-mode-cycles-is-human-only-and-bounded: kept <home>/work/loom/loom/out-kept-failures/mcp-startup-mode-cycles-is-human-only-and-bounded-1797158685273.log
+FAIL  mcp-startup-mode-cycles-is-human-only-and-bounded  permission.startupModeCycles is bounded 0..20 on the human route and refused on every agent route (a manager's project_update, the Setup Assistant's configure and update, the Lead's set), and the Lead may not unset it by key, by prefix or by replace  (0 checks, 26ms)
+        ! Error: session start failed 501: {"error":"not supported by this build yet: starting a platform session"} |     at Ctx._startOnce (file://<home>/work/loom/loom/judge/lib/runner.mjs:143:53) |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5) |     at async Ctx.session (file://<home>/work/loom/loom/judge/lib/runner.mjs:113:23)
+PASS  mcp-daemon-env-token-does-not-reach-a-spawned-engine  a token variable inherited by the daemon's own environment is not passed on to a session's engine  (3 checks, 5490ms)
+[diag] mcp-tool-argument-aliases-resolve-with-the-canonical-name-winning: kept <home>/work/loom/loom/out-kept-failures/mcp-tool-argument-aliases-resolve-with-the-canonical-name-winning-1797158691406.log
+FAIL  mcp-tool-argument-aliases-resolve-with-the-canonical-name-winning  worker_spawn, worker_message, worker_redirect, platform_escalate, question_ask, idle_report and tasks_update accept their documented alias name, prefer the canonical name when both are given, and refuse a call with neither (naming both) without acting  (0 checks, 2936ms)
+        ! Error: worker_spawn failed: null |     at Ctx.worker (file://<home>/work/loom/loom/judge/lib/runner.mjs:224:62) |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5) |     at async Object.run (file://<home>/work/loom/loom/judge/scenarios/b1-mcp-r3-aliases.mjs:68:15)
+[diag] mcp-merge-review-pathglob-crosses-directories-for-a-bare-star-and-hints-on-a-miss: kept <home>/work/loom/loom/out-kept-failures/mcp-merge-review-pathglob-crosses-directories-for-a-bare-star-and-hints-on-a-mis-1797158694337.log
+FAIL  mcp-merge-review-pathglob-crosses-directories-for-a-bare-star-and-hints-on-a-miss  worker_merge's review scoped by a bare leading-star pathGlob matches a nested file and its patch, a zero-match glob answers with a hint naming the pattern and every changed file, a slash-containing glob stays literal, a double-star glob matches, and a files miss carries no hint  (0 checks, 2929ms)
+        ! Error: worker_spawn failed: null |     at Ctx.worker (file://<home>/work/loom/loom/judge/lib/runner.mjs:224:62) |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5) |     at async Object.run (file://<home>/work/loom/loom/judge/scenarios/b1-mcp-r3-review.mjs:15:15)
+[diag] mcp-lead-list-all-agents-default-read-stops-at-100-rows-with-a-paging-envelope-so-an-unfiltered-lookup-can-miss-an-agent: kept <home>/work/loom/loom/out-kept-failures/mcp-lead-list-all-agents-default-read-stops-at-100-rows-with-a-paging-envelope-s-1797158697416.log
+FAIL  mcp-lead-list-all-agents-default-read-stops-at-100-rows-with-a-paging-envelope-so-an-unfiltered-lookup-can-miss-an-agent  past 100 agents the Lead's unfiltered default list_all_agents answers the first 100 in an envelope with the true total and a next offset, the newest agent is not on that page but is reached by paging, and a project filter finds it directly  (0 checks, 5900ms)
+        ! Error: session start failed 501: {"error":"not supported by this build yet: starting a platform session"} |     at Ctx._startOnce (file://<home>/work/loom/loom/judge/lib/runner.mjs:143:53) |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5) |     at async Ctx.session (file://<home>/work/loom/loom/judge/lib/runner.mjs:113:23)
+[diag] mcp-memory-write-flags-a-near-duplicate-of-another-note-only-on-a-new-key: kept <home>/work/loom/loom/out-kept-failures/mcp-memory-write-flags-a-near-duplicate-of-another-note-only-on-a-new-key-1797158703208.log
+FAIL  mcp-memory-write-flags-a-near-duplicate-of-another-note-only-on-a-new-key  memory_write of a new key whose text nearly repeats another note answers nearDuplicateStatus naming that note, while an unrelated note, an update to an existing key and short generic notes carry none  (0 checks, 2963ms)
+        ! TypeError: Cannot read properties of null (reading 'nearDuplicateStatus') |     at Object.run (file://<home>/work/loom/loom/judge/scenarios/b1-mcp-r4-memory.mjs:113:108) |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5) |     at async runScenarios (file://<home>/work/loom/loom/judge/lib/runner.mjs:283:9)
+[diag] mcp-escalation-status-follows-the-platform-card-from-pending-to-triaged-to-resolved-and-closed: kept <home>/work/loom/loom/out-kept-failures/mcp-escalation-status-follows-the-platform-card-from-pending-to-triaged-to-resol-1797158706287.log
+FAIL  mcp-escalation-status-follows-the-platform-card-from-pending-to-triaged-to-resolved-and-closed  a manager's escalation_status reads its filed escalation as pending in the landing lane, in_progress with the refined title once the Lead moves it, triaged (never resolved) in the terminal column with or without a destination link, resolved only once the destination card's own commit is verified merged, and closed with its filed title once the card is deleted, with the list bounded to open items unless includeResolved is passed  (0 checks, 5907ms)
+        ! Error: session start failed 501: {"error":"not supported by this build yet: starting a platform session"} |     at Ctx._startOnce (file://<home>/work/loom/loom/judge/lib/runner.mjs:143:53) |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5) |     at async Ctx.session (file://<home>/work/loom/loom/judge/lib/runner.mjs:113:23)
+[diag] mcp-worker-list-flags-a-worker-that-exited-without-a-report-and-clears-it-for-an-intended-stop-a-no-op-retire-or-a-moved-card: kept <home>/work/loom/loom/out-kept-failures/mcp-worker-list-flags-a-worker-that-exited-without-a-report-and-clears-it-for-an-1797158712047.log
+FAIL  mcp-worker-list-flags-a-worker-that-exited-without-a-report-and-clears-it-for-an-intended-stop-a-no-op-retire-or-a-moved-card  a worker whose engine exits without ever reporting stays in worker_list with archivedWithoutReport true (and worker_status agrees) while its card is still in progress, moving the card to review clears it, while a worker the manager stopped and a worker that reported noChanges and auto-retired are never flagged and worker_status reads archivedWithoutReport false for them  (0 checks, 2937ms)
+        ! Error: worker_spawn failed: null |     at Ctx.worker (file://<home>/work/loom/loom/judge/lib/runner.mjs:224:62) |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5) |     at async Object.run (file://<home>/work/loom/loom/judge/scenarios/b1-mcp-r5-worker-signals.mjs:223:20)
+[diag] mcp-companion-my-context-reports-its-bindings-voice-mode-and-last-delivery: kept <home>/work/loom/loom/out-kept-failures/mcp-companion-my-context-reports-its-bindings-voice-mode-and-last-delivery-1797158714361.log
+FAIL  mcp-companion-my-context-reports-its-bindings-voice-mode-and-last-delivery  a companion's my_context carries a companion block naming each bound channel with its effective voice-reply mode (off until the owner turns it on) and its last delivered reply with the stored send time, the last of two replies wins over the earlier one and over an owner line after them, and a manager's my_context has no companion block  (0 checks, 24ms)
+        ! Error: provision failed 404: {"error":"not found"} |     at rig (file://<home>/work/loom/loom/judge/lib/companion.mjs:22:34) |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5) |     at async Object.run (file://<home>/work/loom/loom/judge/scenarios/b1-mcp-r6-companion.mjs:292:15)
+[diag] mcp-review-spawn-is-taskless-forks-from-the-reviewed-tip-and-may-report-no-changes-only-while-it-authored-nothing: kept <home>/work/loom/loom/out-kept-failures/mcp-review-spawn-is-taskless-forks-from-the-reviewed-tip-and-may-report-no-chang-1797158715007.log
+FAIL  mcp-review-spawn-is-taskless-forks-from-the-reviewed-tip-and-may-report-no-changes-only-while-it-authored-nothing  a review spawn of a task or of a worker session is taskless, takes its own branch cut at the reviewed branch's tip with that tip as its base and leaves the reviewed card and its worker alone; a reviewer that authored nothing reports no changes and retires, one that committed is refused with the count of commits ahead of the reviewed tip and told never to merge; a tasked spawn that reviews its own task reuses the author's branch and has no base  (0 checks, 2940ms)
+        ! Error: worker_spawn failed: null |     at Ctx.worker (file://<home>/work/loom/loom/judge/lib/runner.mjs:224:62) |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5) |     at async Object.run (file://<home>/work/loom/loom/judge/scenarios/b1-mcp-r7-review.mjs:12:20)
+[diag] merge-gate-interval-counter-resets-after-a-green-periodic-gate: kept <home>/work/loom/loom/out-kept-failures/merge-gate-interval-counter-resets-after-a-green-periodic-gate-1797158717951.log
+FAIL  merge-gate-interval-counter-resets-after-a-green-periodic-gate  with interval 2 the first two landings are ungated, the third runs the real gate, and the counter then restarts so the fourth is ungated again  (0 checks, 2952ms)
+        ! Error: worker_spawn failed: null |     at Ctx.worker (file://<home>/work/loom/loom/judge/lib/runner.mjs:224:62) |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5) |     at async idleWorker (file://<home>/work/loom/loom/judge/scenarios/b1-merge.mjs:12:57)
+[diag] orch-escalation-appends-links-and-never-clobbers: kept <home>/work/loom/loom/out-kept-failures/orch-escalation-appends-links-and-never-clobbers-1797158720903.log
+FAIL  orch-escalation-appends-links-and-never-clobbers  a re-escalation appends dated detail beside the original and a Lead's triage note, a retitled follow-up links both ways when exactly one card is open and lists candidates when several are, and a severity bump appends its payload  (0 checks, 2943ms)
+        ! TypeError: Cannot read properties of null (reading 'created') |     at Object.run (file://<home>/work/loom/loom/judge/scenarios/b1-orch.mjs:131:71) |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5) |     at async runScenarios (file://<home>/work/loom/loom/judge/lib/runner.mjs:283:9)
+[diag] worker-park-refusals-leave-the-worker-untouched-for-another-managers-worker-a-busy-worker-a-stopped-worker-and-every-bad-wake-window: kept <home>/work/loom/loom/out-kept-failures/worker-park-refusals-leave-the-worker-untouched-for-another-managers-worker-a-bu-1797158724451.log
+FAIL  worker-park-refusals-leave-the-worker-untouched-for-another-managers-worker-a-busy-worker-a-stopped-worker-and-every-bad-wake-window  worker_park refuses a worker of another manager with not your worker, a mid-turn worker with busy, a stopped worker with retired, and every bad wake window with an error, whole and with nothing changed: the worker stays live, files no event and no wake, and the busy worker parks once its turn is over  (0 checks, 3569ms)
+        ! Error: worker_spawn failed: null |     at Ctx.worker (file://<home>/work/loom/loom/judge/lib/runner.mjs:224:62) |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5) |     at async idleWorker (file://<home>/work/loom/loom/judge/lib/idle.mjs:67:64)
+[diag] worker-park-is-refused-while-manager-direction-is-queued-for-the-worker-and-nothing-changes: kept <home>/work/loom/loom/out-kept-failures/worker-park-is-refused-while-manager-direction-is-queued-for-the-worker-and-noth-1797158727565.log
+FAIL  worker-park-is-refused-while-manager-direction-is-queued-for-the-worker-and-nothing-changes  worker_park of an idle worker that holds a queued worker_message (its engine is rate-limited, so the drain holds) is refused queued-direction, whole, naming the drain, and leaves the worker live with its queue, wakes and events as they were  (0 checks, 5910ms)
+        ! Error: worker_spawn failed: null |     at Ctx.worker (file://<home>/work/loom/loom/judge/lib/runner.mjs:224:62) |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5) |     at async idleWorker (file://<home>/work/loom/loom/judge/lib/idle.mjs:67:64)
+[diag] worker-park-holds-no-cap-slot-and-a-due-wake-at-a-full-cap-is-deferred-kept-and-announced-to-the-manager-once-until-a-slot-frees: kept <home>/work/loom/loom/out-kept-failures/worker-park-holds-no-cap-slot-and-a-due-wake-at-a-full-cap-is-deferred-kept-and--1797158733478.log
+FAIL  worker-park-holds-no-cap-slot-and-a-due-wake-at-a-full-cap-is-deferred-kept-and-announced-to-the-manager-once-until-a-slot-frees  with a worker cap of one a parked worker holds no slot so a second worker spawns, worker_unpark of the parked one is refused cap-full with the capacity and changes nothing, its due timed wake is deferred with one worker_park_wake_deferred event and one manager notice however many ticks follow, its wake is kept, and once the other worker is stopped the next tick resumes it on the same engine session  (0 checks, 6185ms)
+        ! Error: worker_spawn failed: null |     at Ctx.worker (file://<home>/work/loom/loom/judge/lib/runner.mjs:224:62) |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5) |     at async idleWorker (file://<home>/work/loom/loom/judge/lib/idle.mjs:67:64)
+[diag] worker-park-wake-is-deferred-by-a-latched-global-pause-and-by-the-managers-own-pause-and-released-by-unpausing: kept <home>/work/loom/loom/out-kept-failures/worker-park-wake-is-deferred-by-a-latched-global-pause-and-by-the-managers-own-p-1797158739663.log
+FAIL  worker-park-wake-is-deferred-by-a-latched-global-pause-and-by-the-managers-own-pause-and-released-by-unpausing  a due park wake under a global pause and then under the parent manager's own pause stays deferred (kept as the same wake, worker parked, exited and not booted, no wake dropped) across a later tick, and unpausing lets the next tick resume the same engine session  (0 checks, 5912ms)
+        ! Error: worker_spawn failed: null |     at Ctx.worker (file://<home>/work/loom/loom/judge/lib/runner.mjs:224:62) |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5) |     at async idleWorker (file://<home>/work/loom/loom/judge/lib/idle.mjs:67:64)
+PASS  db-rebinding-a-repo-path-purges-only-that-repos-ledger-rows  re-patching a project's repo path to the same path keeps its landed-commit ledger rows, rebinding it to a different repo deletes that repo's rows and leaves another repo key's rows and a sibling project's rows in place  (6 checks, 10717ms)
+[diag] pty-allowlist-keeps-the-task-board-baseline-for-a-custom-allow-and-a-fork: kept <home>/work/loom/loom/out-kept-failures/pty-allowlist-keeps-the-task-board-baseline-for-a-custom-allow-and-a-fork-1797158756477.log
+FAIL  pty-allowlist-keeps-the-task-board-baseline-for-a-custom-allow-and-a-fork  a project whose own permission.allow omits the task board gets mcp__loom-tasks exactly once beside its own entry in the settings file of a plain session, a manager and a worker, and the default project's list is the fixed default with the baseline once; a fork of a manager bound to a profile that adds an allow entry carries the baseline once, the profile's entry, the project's entry and the orchestration mount, boots as a fork of the source engine session, and a fork in the default project carries the default list  (4 checks, 3295ms)
+        ! Error: worker_spawn failed: null |     at Ctx.worker (file://<home>/work/loom/loom/judge/lib/runner.mjs:224:62) |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5) |     at async Object.run (file://<home>/work/loom/loom/judge/scenarios/b1-pty-r1-mode.mjs:46:15)
+[diag] pty-message-delivered-on-its-own-first-write-carries-no-late-delivery-stamp-and-one-held-behind-two-turns-carries-the-time-it-was-sent: kept <home>/work/loom/loom/out-kept-failures/pty-message-delivered-on-its-own-first-write-carries-no-late-delivery-stamp-and--1797158759595.log
+FAIL  pty-message-delivered-on-its-own-first-write-carries-no-late-delivery-stamp-and-one-held-behind-two-turns-carries-the-time-it-was-sent  a manager's worker_message to an idle worker is delivered with no mint-time stamp, one held behind only the worker's sleeping turn is delivered as the only turn of its text with none, one held behind the sleeping turn and one more turn of another sender is delivered with exactly one stamp lying between the daemon's last event before the send and the event its own call filed, and a worker_redirect held for an interrupt carries a stamp between the same two bounds  (0 checks, 5916ms)
+        ! Error: worker_spawn failed: null |     at Ctx.worker (file://<home>/work/loom/loom/judge/lib/runner.mjs:224:62) |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5) |     at async S.own [as run] (file://<home>/work/loom/loom/judge/scenarios/b1-pty-r10-stamp.mjs:24:17)
+[diag] pty-message-queued-behind-a-human-turn-whose-hook-never-confirms-is-delivered-once-the-hold-bound-expires: kept <home>/work/loom/loom/out-kept-failures/pty-message-queued-behind-a-human-turn-whose-hook-never-confirms-is-delivered-on-1797158765508.log
+FAIL  pty-message-queued-behind-a-human-turn-whose-hook-never-confirms-is-delivered-once-the-hold-bound-expires  a message queued behind a human's Enter whose UserPromptSubmit hook is withheld for 30 s reaches the engine after the 4 s hold bound expires and before the hook  (0 checks, 5911ms)
+        ! Error: worker_spawn failed: null |     at Ctx.worker (file://<home>/work/loom/loom/judge/lib/runner.mjs:224:62) |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5) |     at async idleWorker (file://<home>/work/loom/loom/judge/scenarios/b1-pty-r13-human-race.mjs:19:13)
+[diag] pty-idle-report-snoozes-or-suppresses-the-nudges-and-working-resumes-them: kept <home>/work/loom/loom/out-kept-failures/pty-idle-report-snoozes-or-suppresses-the-nudges-and-working-resumes-them-1797158817595.log
+FAIL  pty-idle-report-snoozes-or-suppresses-the-nudges-and-working-resumes-them  after its first nudge a manager that reports waiting is skipped as snoozed, one that reports done is skipped as suppressed, and neither is nudged again, while one that reports working is nudged again on a later tick  (3 checks, 52189ms)
+        x (setup) every scope is paused while the three managers are made -> HTTP 200 -- got 404: {"error":"not found"}
+        x (setup) the global pause is lifted -> HTTP 200 -- got 404: {"error":"not found"}
+        x the waiting manager got its first nudge
+        ! TypeError: Cannot read properties of null (reading 'recorded') |     at say (file://<home>/work/loom/loom/judge/scenarios/b1-pty-r2-idle.mjs:78:98) |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5) |     at async Object.run (file://<home>/work/loom/loom/judge/scenarios/b1-pty-r2-idle.mjs:81:5)
+[diag] pty-manager-and-worker-turns-name-the-registered-repos-and-the-target-repos-gate: kept <home>/work/loom/loom/out-kept-failures/pty-manager-and-worker-turns-name-the-registered-repos-and-the-target-repos-gate-1797158823668.log
+FAIL  pty-manager-and-worker-turns-name-the-registered-repos-and-the-target-repos-gate  in a project with a repo registry the manager's first turn lists primary and each registered repo with its gate or the note that it has none, and teaches routing by repoKey and one repo per task, while a worker's first turn names the repo its card targets, says the worktree was cut from it, names that repo's own gate command or says the merge is unverified (or deliberately gateless), lists the other repos as not its own, and keeps the one-task-one-repo rule; a worker on a primary card still gets the block without a redundant primary line, and a project without a registry gets none of it  (5 checks, 5972ms)
+        x (setup) the card is created -> HTTP 201 -- got 404: {"error":"not found"}
+        ! Error: worker_spawn: null |     at spawnOn (file://<home>/work/loom/loom/judge/scenarios/b1-pty-r2-multirepo.mjs:12:43) |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5) |     at async S.own [as run] (file://<home>/work/loom/loom/judge/scenarios/b1-pty-r2-multirepo.mjs:29:18)
+[diag] pty-restart-resume-replays-queued-messages-in-order-skipping-a-malformed-one-and-keeps-a-held-one-held: kept <home>/work/loom/loom/out-kept-failures/pty-restart-resume-replays-queued-messages-in-order-skipping-a-malformed-one-and-1797158875503.log
+FAIL  pty-restart-resume-replays-queued-messages-in-order-skipping-a-malformed-one-and-keeps-a-held-one-held  the messages a restart intent carries as queued for a session are put back in its queue on resume: a malformed element is skipped without stopping the ones around it, the ordinary message is delivered promptly, and a message whose give-up hold deadline the intent carries is not delivered until that deadline has passed, after the ordinary one  (0 checks, 51911ms)
+        ! Error: timed out waiting for the boot's fleet-resumed line |     at waitFor (file://<home>/work/loom/loom/judge/lib/client.mjs:32:9) |     at async restartOver (file://<home>/work/loom/loom/judge/scenarios/b1-pty-r2-restart.mjs:25:3) |     at async S.own [as run] (file://<home>/work/loom/loom/judge/scenarios/b1-pty-r2-restart.mjs:144:5)
+[diag] pty-worktree-vanished-notices-reach-the-worker-and-its-manager-once-per-damaged-worktree: kept <home>/work/loom/loom/out-kept-failures/pty-worktree-vanished-notices-reach-the-worker-and-its-manager-once-per-damaged--1797158881497.log
+FAIL  pty-worktree-vanished-notices-reach-the-worker-and-its-manager-once-per-damaged-worktree  a worker whose worktree lost its git pointer file or whose pointer names a git directory that is gone is told to stop and report blocked, its manager is told to check it and recycle or re-dispatch, one worktree_vanished event with the reason and path is recorded, nothing repeats on later ticks, and a worker whose worktree is intact hears nothing  (0 checks, 6218ms)
+        ! Error: worker_spawn failed: null |     at Ctx.worker (file://<home>/work/loom/loom/judge/lib/runner.mjs:224:62) |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5) |     at async Object.run (file://<home>/work/loom/loom/judge/scenarios/b1-pty-r2-watchers.mjs:21:18)
+[diag] pty-same-sender-run-stops-before-the-member-whose-joined-length-would-pass-the-byte-bound: kept <home>/work/loom/loom/out-kept-failures/pty-same-sender-run-stops-before-the-member-whose-joined-length-would-pass-the-b-1797158887715.log
+FAIL  pty-same-sender-run-stops-before-the-member-whose-joined-length-would-pass-the-byte-bound  with the same-sender coalescing bounds set to 10 messages and 200 characters, five queued messages of 40 characters each from one manager (200 characters before joining, 248 once the separators are counted) reach the worker as one turn of the first four and a second turn of the fifth  (0 checks, 5913ms)
+        ! Error: worker_spawn failed: null |     at Ctx.worker (file://<home>/work/loom/loom/judge/lib/runner.mjs:224:62) |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5) |     at async S.own [as run] (file://<home>/work/loom/loom/judge/scenarios/b1-pty-r3-drain.mjs:64:15)
+[diag] pty-recycling-a-worker-drops-its-queued-idle-note-and-no-one-elses-while-its-successor-draws-its-own: kept <home>/work/loom/loom/out-kept-failures/pty-recycling-a-worker-drops-its-queued-idle-note-and-no-one-elses-while-its-suc-1797158893477.log
+FAIL  pty-recycling-a-worker-drops-its-queued-idle-note-and-no-one-elses-while-its-successor-draws-its-own  with the manager busy, the idle notes of two workers that finished a turn without reporting are queued; recycling one of them drops its note from the queue and leaves the other worker's note queued once, and when the recycled worker's successor then ends a turn without reporting the queue gets one note naming the successor and none naming the retired worker  (0 checks, 2962ms)
+        ! Error: worker_spawn failed: null |     at Ctx.worker (file://<home>/work/loom/loom/judge/lib/runner.mjs:224:62) |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5) |     at async idleWorker (file://<home>/work/loom/loom/judge/lib/idle.mjs:67:64)
+[diag] pty-worker-context-over-the-warn-floor-tells-its-manager-once-per-worker-session-and-a-recycled-successor-draws-its-own: kept <home>/work/loom/loom/out-kept-failures/pty-worker-context-over-the-warn-floor-tells-its-manager-once-per-worker-session-1797158896590.log
+FAIL  pty-worker-context-over-the-warn-floor-tells-its-manager-once-per-worker-session-and-a-recycled-successor-draws-its-own  a worker measured at 65% of its 1M window with the warn floor at its default 60% files one worker_context_high event with the percent and its manager is told the worker, its card prefix, the percent, that auto-compact is off and to recycle or nudge, while a worker at 50%, a worker of a project that set the warn ratio to 0 and a worker that stays over the floor through later ticks are told once at most, and the successor of a recycled worker draws its own notice without a second one for the retired worker  (0 checks, 5918ms)
+        ! Error: worker_spawn failed: null |     at Ctx.worker (file://<home>/work/loom/loom/judge/lib/runner.mjs:224:62) |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5) |     at async readyWorker (file://<home>/work/loom/loom/judge/scenarios/b1-pty-r5-context.mjs:42:13)
+PASS  pty-fake-engine-reads-an-escape-ending-one-stdin-chunk-and-the-bracket-starting-the-next-as-one-key  the fake engine strips Shift+Tab whether its ESC and `[Z` arrive in one stdin chunk or in two, and a lone ESC before ordinary text leaves no trace  (3 checks, 739ms)
+[diag] pty-worker-spawn-that-outlasts-the-synchronous-wait-and-succeeds-draws-no-spawn-failed-notice: kept <home>/work/loom/loom/out-kept-failures/pty-worker-spawn-that-outlasts-the-synchronous-wait-and-succeeds-draws-no-spawn--1797158963355.log
+FAIL  pty-worker-spawn-that-outlasts-the-synchronous-wait-and-succeeds-draws-no-spawn-failed-notice  a worker spawn held past 12 s answers pending with an op id, and when it then starts the manager gets no [loom:spawn-failed] notice  (2 checks, 66066ms)
+        x (ok pending) the slow spawn answers pending with an op id -- null
+        x (ok pending) the op's pending placeholder is in worker_list right after the pending answer, so its later absence is a settle
+        ! Error: timed out waiting for the slow spawn's worker booting |     at waitFor (file://<home>/work/loom/loom/judge/lib/client.mjs:32:9) |     at async Object.run (file://<home>/work/loom/loom/judge/scenarios/b1-pty-r7-spawn.mjs:65:20) |     at async runScenarios (file://<home>/work/loom/loom/judge/lib/runner.mjs:283:9)
+[diag] orch-gate-history-cancelled-outcome-and-failing-test: kept <home>/work/loom/loom/out-kept-failures/orch-gate-history-cancelled-outcome-and-failing-test-1797158969174.log
+FAIL  orch-gate-history-cancelled-outcome-and-failing-test  a cancelled worker gate reads outcome cancelled and never reject, and a rejected row recovers the failing test name from the gate output  (0 checks, 2966ms)
+        ! Error: worker_spawn failed: null |     at Ctx.worker (file://<home>/work/loom/loom/judge/lib/runner.mjs:224:62) |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5) |     at async readyWorker (file://<home>/work/loom/loom/judge/scenarios/b1-reach.mjs:14:13)
+[diag] connections-store-no-tool-on-any-surface-and-no-plaintext-at-rest: kept <home>/work/loom/loom/out-kept-failures/connections-store-no-tool-on-any-surface-and-no-plaintext-at-rest-1797158972298.log
+FAIL  connections-store-no-tool-on-any-surface-and-no-plaintext-at-rest  no agent surface (worker, assistant, setup, platform) exposes a connection or host-key tool, and a stored connection secret appears nowhere in the daemon's data directory  (1 checks, 5927ms)
+        ! Error: worker_spawn failed: null |     at Ctx.worker (file://<home>/work/loom/loom/judge/lib/runner.mjs:224:62) |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5) |     at async Object.run (file://<home>/work/loom/loom/judge/scenarios/b1-reach.mjs:240:15)
+[diag] orch-worker-message-delivery-itself-arms-busy: kept <home>/work/loom/loom/out-kept-failures/orch-worker-message-delivery-itself-arms-busy-1797158978088.log
+FAIL  orch-worker-message-delivery-itself-arms-busy  a worker_message that starts a long turn makes the very next worker_message queue at position 1, with no separate REST turn in between  (0 checks, 2988ms)
+        ! Error: worker_spawn failed: null |     at Ctx.worker (file://<home>/work/loom/loom/judge/lib/runner.mjs:224:62) |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5) |     at async Object.run (file://<home>/work/loom/loom/judge/scenarios/b1-reach.mjs:471:15)
+[diag] rest-profile-roles-workspace-auditor-and-auditor-are-not-mintable: kept <home>/work/loom/loom/out-kept-failures/rest-profile-roles-workspace-auditor-and-auditor-are-not-mintable-1797158980639.log
+FAIL  rest-profile-roles-workspace-auditor-and-auditor-are-not-mintable  a REST profile with role workspace-auditor or auditor is refused 400 while manager, worker, platform, setup and a null role are accepted, and the Setup Assistant's profile_create refuses workspace-auditor, auditor, platform and setup but allows manager and worker  (7 checks, 5349ms)
+        ! Error: session start failed 501: {"error":"not supported by this build yet: starting a setup session"} |     at Ctx._startOnce (file://<home>/work/loom/loom/judge/lib/runner.mjs:143:53) |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5) |     at async Ctx.session (file://<home>/work/loom/loom/judge/lib/runner.mjs:113:23)
+PASS  cli-stop-presents-the-loopback-secret-and-falls-back-to-a-signal-when-refused  loom stop sends the loopback secret as a bearer credential on POST /internal/shutdown, reports a graceful stop and removes its PID file when the daemon accepts it, and when the daemon refuses it with 401 says so and still ends the recorded process  (9 checks, 502ms)
+PASS  rest-sessionenv-masked-echo-write-is-refused-and-the-secret-survives  a masked sessionEnv value fed back as a write (merge or replace) is refused naming the key and the stored secret is unchanged, a different-length mask too, while a real rotation, a brand-new all-filler key and a value merely containing filler are accepted  (18 checks, 3673ms)
+[diag] ws-rejected-upgrades-answer-their-http-status-and-do-not-strand-the-daemon: kept <home>/work/loom/loom/out-kept-failures/ws-rejected-upgrades-answer-their-http-status-and-do-not-strand-the-daemon-1797158990152.log
+FAIL  ws-rejected-upgrades-answer-their-http-status-and-do-not-strand-the-daemon  a /ws/term upgrade without the loopback secret is refused 401 and a /ws/fleet upgrade with a cross-origin Origin 403, each with its JSON body, an authorised upgrade opens, and the daemon still shuts down cleanly afterwards  (4 checks, 5336ms)
+        x and is answered 401 with the unchanged body -- expected [401,{"error":"unauthorized — see `loom open` for how to obtain the local access credential"}] got [404,{"error":"not found"}]
+        x a wrong secret is refused the same way -- expected [false,401,{"error":"unauthorized — see `loom open` for how to obtain the local access credential"}] got [false,404,{"error":"not found"}]
+        ! Error: ws /ws/term/judge-session refused: HTTP 404 {"error":"not found"} |     at settleRefusal (file://<home>/work/loom/loom/judge/lib/feed.mjs:134:16) |     at Socket.<anonymous> (file://<home>/work/loom/loom/judge/lib/feed.mjs:153:37) |     at Socket.emit (node:events:519:28)
+[diag] rest-companion-bindings-unbind-and-rebind-clear-a-home-naming-the-revoked-chat-and-spare-an-in-app-home: kept <home>/work/loom/loom/out-kept-failures/rest-companion-bindings-unbind-and-rebind-clear-a-home-naming-the-revoked-chat-a-1797158995485.log
+FAIL  rest-companion-bindings-unbind-and-rebind-clear-a-home-naming-the-revoked-chat-and-spare-an-in-app-home  a telegram home needs a live binding to be set; re-binding the channel to another chat or unbinding it clears the home that named the old chat, unbinding a never-bound channel or all channels leaves an in-app home, and the in-app binding survives a per-channel unbind  (0 checks, 5329ms)
+        ! TypeError: Cannot read properties of undefined (reading 'slice') |     at Object.run (file://<home>/work/loom/loom/judge/scenarios/b1-rest-r10-companion.mjs:46:23) |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5) |     at async runScenarios (file://<home>/work/loom/loom/judge/lib/runner.mjs:283:9)
+[diag] rest-companion-recycle-answers-the-session-on-an-exhausted-companion-and-refuses-an-unknown-a-non-companion-and-a-healthy-one-without-touching-the-engine: kept <home>/work/loom/loom/out-kept-failures/rest-companion-recycle-answers-the-session-on-an-exhausted-companion-and-refuses-1797159000816.log
+FAIL  rest-companion-recycle-answers-the-session-on-an-exhausted-companion-and-refuses-an-unknown-a-non-companion-and-a-healthy-one-without-touching-the-engine  the recycle route answers 404 for an unknown session and 400 for a plain one and 409 with the not-exhausted text for a healthy companion, each starting no engine, and for a companion the context watcher marked exhausted from its transcript answers 200 with the session, starts one fresh engine whose first prompt leads with the recycle preamble and clears the mark, after which a second recycle is the 409 again and the fresh engine is left running  (0 checks, 5330ms)
+        ! Error: provision failed 404: {"error":"not found"} |     at rig (file://<home>/work/loom/loom/judge/lib/companion.mjs:22:34) |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5) |     at async S.own [as run] (file://<home>/work/loom/loom/judge/scenarios/b1-rest-r11-companion-recycle.mjs:13:15)
+[diag] rest-usage-history-task-partition-puts-each-session-in-exactly-one-of-task-overhead-and-unattributed: kept <home>/work/loom/loom/out-kept-failures/rest-usage-history-task-partition-puts-each-session-in-exactly-one-of-task-overh-1797159006739.log
+FAIL  rest-usage-history-task-partition-puts-each-session-in-exactly-one-of-task-overhead-and-unattributed  after a manager, two tasked workers, a review worker of one of those tasks and a plain session append usage to their transcripts and exit, GET /api/usage/sessions/history with taskBreakdown for the project ranks the tasks by cost with their title and column, sums the review worker into the task it reviewed, puts the manager's usage under orchestrationOverhead and the plain session's under unattributed, the three together equal the totals, and each session reports its role  (0 checks, 6273ms)
+        ! Error: worker_spawn failed: null |     at Ctx.worker (file://<home>/work/loom/loom/judge/lib/runner.mjs:224:62) |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5) |     at async Object.run (file://<home>/work/loom/loom/judge/scenarios/b1-rest-r13-usage-tasks.mjs:22:16)
+PASS  rest-loopback-port-treats-proxy-shaped-requests-as-forwarded  a request on the daemon's own loopback port that carries X-Forwarded-For (or any other proxy-shaped header) is refused 403 proxy-shaped-header while no proxy mode is configured, and once a trusted-proxy listener exists it is the forwarded class there (401 token required on a Tier-1 read, 403 forbidden for the shell and Tier-0 routes), while a trusted entry Host on that port is refused host-header-not-allowed and a plain loopback request is unchanged  (10 checks, 10568ms)
+[diag] rest-remote-ws-upgrade-takes-its-token-by-subprotocol-or-query-and-never-echoes-it: kept <home>/work/loom/loom/out-kept-failures/rest-remote-ws-upgrade-takes-its-token-by-subprotocol-or-query-and-never-echoes--1797159028227.log
+FAIL  rest-remote-ws-upgrade-takes-its-token-by-subprotocol-or-query-and-never-echoes-it  a remote WebSocket upgrade authenticates by the two-entry subprotocol offer in either order or by a ?token= query, a bearer entry without the generic marker or a wrong token or none is refused 401 with the token-required body, an accepted upgrade negotiates only the generic marker and never the token, and the 401 body is the same for a wrong token as for none and echoes nothing  (19 checks, 10573ms)
+        x /ws/companion/undefined: no token is refused 401 with the token-required body -- expected [false,401,{"error":"unauthorized","code":"gateway-token-required","hint":"This remote request needs a gateway token: send it as `Authorization: Bearer <token>`."}] got [false,403,{"error":"forbidden"}]
+        x /ws/companion/undefined: a wrong token in a conforming offer is refused the same way -- expected [false,401,{"error":"unauthorized","code":"gateway-token-required","hint":"This remote request needs a gateway token: send it as `Authorization: Bearer <token>`."}] got [false,403,{"error":"forbidden"}]
+        x /ws/companion/undefined: a valid token in a bearer entry WITHOUT the generic marker is refused outright -- expected [false,401,{"error":"unauthorized","code":"gateway-token-required","hint":"This remote request needs a gateway token: send it as `Authorization: Bearer <token>`."}] got [false,403,{"error":"forbidden"}]
+        x /ws/companion/undefined: a wrong ?token= query is refused -- expected [false,401,{"error":"unauthorized","code":"gateway-token-required","hint":"This remote request needs a gateway token: send it as `Authorization: Bearer <token>`."}] got [false,403,{"error":"forbidden"}]
+        x /ws/term/some-session: no token is refused 401 with the token-required body -- expected [false,401,{"error":"unauthorized","code":"gateway-token-required","hint":"This remote request needs a gateway token: send it as `Authorization: Bearer <token>`."}] got [false,403,{"error":"forbidden"}]
+        x /ws/term/some-session: a wrong token in a conforming offer is refused the same way -- expected [false,401,{"error":"unauthorized","code":"gateway-token-required","hint":"This remote request needs a gateway token: send it as `Authorization: Bearer <token>`."}] got [false,403,{"error":"forbidden"}]
+        x /ws/term/some-session: a valid token in a bearer entry WITHOUT the generic marker is refused outright -- expected [false,401,{"error":"unauthorized","code":"gateway-token-required","hint":"This remote request needs a gateway token: send it as `Authorization: Bearer <token>`."}] got [false,403,{"error":"forbidden"}]
+        x /ws/term/some-session: a wrong ?token= query is refused -- expected [false,401,{"error":"unauthorized","code":"gateway-token-required","hint":"This remote request needs a gateway token: send it as `Authorization: Bearer <token>`."}] got [false,403,{"error":"forbidden"}]
+        x /ws/companion: a valid [generic, bearer] offer opens -- expected [true,"loom.v1"] got [false,null]
+        x /ws/companion: a valid ?token= query fallback opens -- expected true got false
+PASS  rest-project-config-bounds-every-orchestration-and-memory-number  a human PATCH /api/projects/:id/config accepts and refuses each bounded number at its edges: the context ratios 0..1, the concurrency caps 1..100 whole, the minute and counter fields whole and non-negative, the gate and alert timeouts between their floors and ceilings, the memory budget and report interval whole numbers up to their ceilings, a gate command that splits into at least one step, an unknown key or a platform block never  (4 checks, 200ms)
+PASS  rest-setup-home-resolves-the-lead-from-the-seeded-marker-not-the-current-role  GET /api/setup/home names the seeded operator agent as resolvedLead with role platform on a fresh install, still names that same agent with role setup once its profile is switched to the Setup Assistant profile, and reads {agentId: null, role: null} on a dev install  (4 checks, 5337ms)
+[diag] rest-board-done-window-trims-only-the-terminal-lane-and-fails-open: kept <home>/work/loom/loom/out-kept-failures/rest-board-done-window-trims-only-the-terminal-lane-and-fails-open-1797159038944.log
+FAIL  rest-board-done-window-trims-only-the-terminal-lane-and-fails-open  GET /api/projects/:id/board with ?doneLimit=N ships the N most recently done cards of the terminal-role lane (whatever its key) newest first with the lane's true doneTotal and the limit echoed, leaves every other lane whole, a limit past the lane returns it all and 0 is a real empty window, a fraction floors, a malformed limit answers the exact bytes of the no-parameter board, which carries no window keys, and a parent's child counts ignore the window  (0 checks, 71ms)
+        ! Error: task create 404: {"error":"not found"} |     at mk (file://<home>/work/loom/loom/judge/scenarios/b1-rest-r3-projects.mjs:41:208) |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5) |     at async Object.run (file://<home>/work/loom/loom/judge/scenarios/b1-rest-r3-projects.mjs:42:20)
+[diag] rest-transcript-classifies-tool-results-and-keeps-image-only-turns: kept <home>/work/loom/loom/out-kept-failures/rest-transcript-classifies-tool-results-and-keeps-image-only-turns-1797159039595.log
+FAIL  rest-transcript-classifies-tool-results-and-keeps-image-only-turns  a transcript route read classifies an engine-submitted tool_result as role tool_result and not user, keeps its body, renders an image-only human turn as an [image] placeholder, marks a tool_result with an image sub-block with [image], and pairs a tool_use with its tool_result through the same short correlation tag  (0 checks, 2972ms)
+        ! TypeError: all.slice is not a function |     at addTurns (file://<home>/work/loom/loom/judge/scenarios/b1-rest-r3-transcript.mjs:16:31) |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5) |     at async Object.run (file://<home>/work/loom/loom/judge/scenarios/b1-rest-r3-transcript.mjs:26:30)
+[diag] rest-vault-only-pair-guard-runs-on-every-project-update-surface: kept <home>/work/loom/loom/out-kept-failures/rest-vault-only-pair-guard-runs-on-every-project-update-surface-1797159041953.log
+FAIL  rest-vault-only-pair-guard-runs-on-every-project-update-surface  a vaultPath-only move that would unpair a vault-only project is refused with the fact and path unchanged on the REST patch, the Platform Lead's, the Setup Assistant's and a manager's project_update, a repoPath-only rebind clears the fact on REST and on the Lead, a relocation of both paths keeps it on both, and a vaultPath-only move on a project that is not vault-only still succeeds  (0 checks, 34ms)
+        ! Error: session start failed 501: {"error":"not supported by this build yet: starting a platform session"} |     at Ctx._startOnce (file://<home>/work/loom/loom/judge/lib/runner.mjs:143:53) |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5) |     at async Ctx.session (file://<home>/work/loom/loom/judge/lib/runner.mjs:113:23)
+[diag] rest-companion-memory-review-lists-reads-and-deletes-only-its-own-entries: kept <home>/work/loom/loom/out-kept-failures/rest-companion-memory-review-lists-reads-and-deletes-only-its-own-entries-1797159042179.log
+FAIL  rest-companion-memory-review-lists-reads-and-deletes-only-its-own-entries  the companion memory routes list an entry as name, description and pinned, return its full text, delete it and answer the updated list, keep every companion's store isolated, and answer 404 for an unknown session or name and 400 for a session that is not a companion  (0 checks, 5650ms)
+        ! Error: provision 404: {"error":"not found"} |     at provision (file://<home>/work/loom/loom/judge/scenarios/b1-rest-r4-companion.mjs:8:144) |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5) |     at async twoCompanionsAndAWorker (file://<home>/work/loom/loom/judge/scenarios/b1-rest-r4-companion.mjs:10:13)
+[diag] rest-card-policy-config-write-resolves-card-ids-and-refuses-unknown-ones: kept <home>/work/loom/loom/out-kept-failures/rest-card-policy-config-write-resolves-card-ids-and-refuses-unknown-ones-1797159047884.log
+FAIL  rest-card-policy-config-write-resolves-card-ids-and-refuses-unknown-ones  a policy config write stores a card id prefix as the card's full id, refuses an id that matches no card on the project, collapses repeats, leaves a write that does not touch the list alone, keeps a deleted card's exact stored id but refuses a new unknown one, and a project create refuses a card id  (0 checks, 5386ms)
+        ! TypeError: Cannot read properties of undefined (reading 'slice') |     at Object.run (file://<home>/work/loom/loom/judge/scenarios/b1-rest-r4-policy.mjs:153:60) |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5) |     at async runScenarios (file://<home>/work/loom/loom/judge/lib/runner.mjs:283:9)
+[diag] ws-fleet-questions-signal-is-one-contentless-frame-per-inbox-change-and-none-for-a-no-op: kept <home>/work/loom/loom/out-kept-failures/ws-fleet-questions-signal-is-one-contentless-frame-per-inbox-change-and-none-for-1797159068902.log
+FAIL  ws-fleet-questions-signal-is-one-contentless-frame-per-inbox-change-and-none-for-a-no-op  on /ws/fleet a new Request, a mark-read, an acknowledge, an answer and a dismiss each push exactly one frame that is only {t:questions}, and a repeated mark-read, an unknown acknowledge and dismiss and an empty notice dismiss push none  (0 checks, 21017ms)
+        ! Error: timed out waiting for the sentinel event; got [] |     at Feed.next (file://<home>/work/loom/loom/judge/lib/feed.mjs:46:15) |     at async around (file://<home>/work/loom/loom/judge/scenarios/b1-rest-r5-fleet.mjs:21:24) |     at async Object.run (file://<home>/work/loom/loom/judge/scenarios/b1-rest-r5-fleet.mjs:29:19)
+[diag] rest-usage-sessions-history-aggregates-the-exit-samples-by-project-agent-day-and-session-and-clamps-its-window: kept <home>/work/loom/loom/out-kept-failures/rest-usage-sessions-history-aggregates-the-exit-samples-by-project-agent-day-and-1797159106017.log
+FAIL  rest-usage-sessions-history-aggregates-the-exit-samples-by-project-agent-day-and-session-and-clamps-its-window  after three sessions of two projects append usage lines to their own engine transcripts and exit, GET /api/usage/sessions/history reports each breakdown with its exact token sums, cost and cache hit ratio, counts a repeated message id once, ranks by cost, narrows to a project, answers an empty window with zeroed totals and a null ratio, and adds the task partition only for a project that exists  (3 checks, 37457ms)
+        ! Error: timed out waiting for the three exit samples |     at waitFor (file://<home>/work/loom/loom/judge/lib/client.mjs:32:9) |     at async Object.run (file://<home>/work/loom/loom/judge/scenarios/b1-rest-r6-usage.mjs:33:17) |     at async runScenarios (file://<home>/work/loom/loom/judge/lib/runner.mjs:283:9)
+PASS  rest-skill-permission-widening-lists-each-hazard-vector-of-a-written-skill-and-omits-the-key-for-a-clean-one  a skill written over REST carries a permissionWidening array on the list and single reads naming each hazard its content holds, in the detector's order, for every shape of the detector table (an allowed-tools or hooks key, quoted, flow and explicit keys, a misshapen fence, inline and fenced shell, a leading byte-order mark), the key is absent rather than an empty array for a clean skill and for each near miss, the field follows an edit in both directions, and no bundled skill is flagged for its fence  (140 checks, 5799ms)
+[diag] session-spawn-disallowed-tools-platform-lead: kept <home>/work/loom/loom/out-kept-failures/session-spawn-disallowed-tools-platform-lead-1797159117493.log
+FAIL  session-spawn-disallowed-tools-platform-lead  the Platform Lead spawns with the task-tracking tools disallowed and nothing else, before --strict-mcp-config  (0 checks, 5460ms)
+        ! Error: session start failed 501: {"error":"not supported by this build yet: starting a platform session"} |     at Ctx._startOnce (file://<home>/work/loom/loom/judge/lib/runner.mjs:143:53) |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5) |     at async Ctx.session (file://<home>/work/loom/loom/judge/lib/runner.mjs:113:23)
+[diag] companion-tools-appear-with-their-grant: kept <home>/work/loom/loom/out-kept-failures/companion-tools-appear-with-their-grant-1797159122763.log
+FAIL  companion-tools-appear-with-their-grant  a companion's MCP surface is its base tools until a capability is granted, each capability adds exactly its own tools, read mode withholds the act tools, and revoking a grant removes them again  (0 checks, 36ms)
+        ! Error: provision failed 404: {"error":"not found"} |     at rig (file://<home>/work/loom/loom/judge/lib/companion.mjs:22:34) |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5) |     at async Object.run (file://<home>/work/loom/loom/judge/scenarios/companion-tools.mjs:35:15)
+[diag] companion-capability-grants: kept <home>/work/loom/loom/out-kept-failures/companion-capability-grants-1797159122796.log
+FAIL  companion-capability-grants  grants are per capability and project, validate the capability, mode and project, warn when co-granted risky levers, update only what exists, and delete by capability  (0 checks, 31ms)
+        ! Error: provision failed 404: {"error":"not found"} |     at provision (file://<home>/work/loom/loom/judge/scenarios/companion.mjs:12:31) |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5) |     at async Object.run (file://<home>/work/loom/loom/judge/scenarios/companion.mjs:102:18)
+[diag] contract-solo-landing-commit-message: kept <home>/work/loom/loom/out-kept-failures/contract-solo-landing-commit-message-1797159123496.log
+FAIL  contract-solo-landing-commit-message  a solo-landed worker branch becomes one squash commit whose full message (card title subject, worker-commit body, reserved trailers) is pinned  (0 checks, 3033ms)
+        ! Error: worker_spawn failed: null |     at Ctx.worker (file://<home>/work/loom/loom/judge/lib/runner.mjs:224:62) |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5) |     at async doneWorker (file://<home>/work/loom/loom/judge/scenarios/contract-landings.mjs:11:13)
+[diag] contract-rest-project-reads: kept <home>/work/loom/loom/out-kept-failures/contract-rest-project-reads-1797159126501.log
+FAIL  contract-rest-project-reads  one project's REST reads (board, tasks, a task, agents, memory, config history, merge gate, git log, an agent's sessions, a session transcript) answer with their full pinned shapes  (10 checks, 2995ms)
+        x golden board -- contract-rest-project-reads.board.json
+golden 79 lines, actual 44 lines; first difference at line 41
+          }
+        ],
+  -     "tasks": [
+  -       {
+  -         "id": "<id:1>",
+  -         "projectId": "<id:2>",
+  -         "title": "feat(judge): rest card",
+  -         "body": "rest body",
+  -         "columnKey": "backlog",
+  -         "position": "<epoch>",
+  -         "priority": "p1",
+  -         "held": false,
+  -         "deferred": false,
+  -         "deferredUntilTaskId": null,
+  - ... 24 more golden line(s)
+  +     "tasks": []
+      }
+    }
+        x golden tasks -- contract-rest-project-reads.tasks.json
+golden 35 lines, actual 7 lines; first difference at line 2
+    {
+  -   "status": 200,
+  -   "body": [
+  -     {
+  -       "id": "<id:1>",
+  -       "projectId": "<id:2>",
+  -       "title": "feat(judge): rest card",
+  -       "body": "rest body",
+  -       "columnKey": "backlog",
+  -       "position": "<epoch>",
+  -       "priority": "p1",
+  -       "held": false,
+  -       "deferred": false,
+  - ... 20 more golden line(s)
+  +   "status": 404,
+  +   "body": {
+  +     "error": "not found"
+  +   }
+    }
+    
+        x golden task -- contract-rest-project-reads.task.json
+golden 46 lines, actual 7 lines; first difference at line 2
+    {
+  -   "status": 200,
+  -   "body": {
+  -     "id": "<id:1>",
+  -     "projectId": "<id:2>",
+  -     "title": "feat(judge): rest card",
+  -     "body": "rest body",
+  -     "columnKey": "backlog",
+  -     "position": "<epoch>",
+  -     "priority": "p1",
+  -     "held": false,
+  -     "deferred": false,
+  -     "deferredUntilTaskId": null,
+  - ... 30 more golden line(s)
+  +   "status": 404,
+  +   "body": {
+  +     "error": "not found"
+      }
+    }
+        x golden memory -- contract-rest-project-reads.memory.json
+golden 5 lines, actual 7 lines; first difference at line 2
+    {
+  -   "status": 200,
+  -   "body": []
+  +   "status": 404,
+  +   "body": {
+  +     "error": "not found"
+  +   }
+    }
+    
+        x golden merge-gate-status -- contract-rest-project-reads.merge-gate-status.json
+golden 15 lines, actual 7 lines; first difference at line 2
+    {
+  -   "status": 200,
+  -   "body": {
+  -     "repoKey": "primary",
+  -     "cadence": "every",
+  -     "interval": null,
+  -     "ungatedSinceLastPass": 0,
+  -     "nextLandingGated": true,
+  -     "gateOwed": false,
+  -     "lastPassAt": null,
+  -     "lastFailure": null,
+  -     "recent": []
+  +   "status": 404,
+  +   "body": {
+  +     "error": "not found"
+      }
+    }
+        x golden git-log -- contract-rest-project-reads.git-log.json
+golden 10 lines, actual 7 lines; first difference at line 2
+    {
+  -   "status": 200,
+  -   "body": [
+  -     {
+  -       "hash": "<sha>",
+  -       "message": "init"
+  -     }
+  -   ]
+  +   "status": 404,
+  +   "body": {
+  +     "error": "not found"
+  +   }
+    }
+    
+        x golden agent-sessions -- contract-rest-project-reads.agent-sessions.json
+golden 44 lines, actual 7 lines; first difference at line 2
+    {
+  -   "status": 200,
+  -   "body": [
+  -     {
+  -       "id": "<id:1>",
+  -       "projectId": "<id:2>",
+  -       "agentId": "<id:3>",
+  -       "title": null,
+  -       "cwd": "<repo>",
+  -       "processState": "live",
+  -       "resumability": "resumable",
+  -       "createdAt": "<ts>",
+  -       "lastError": null,
+  - ... 29 more golden line(s)
+  +   "status": 404,
+  +   "body": {
+  +     "error": "not found"
+  +   }
+    }
+    
+        x golden session-transcript -- contract-rest-project-reads.session-transcript.json
+golden 16 lines, actual 7 lines; first difference at line 2
+    {
+  -   "status": 200,
+  -   "body": [
+  -     {
+  -       "role": "user",
+  -       "text": "judge fake session start",
+  -       "ts": "<ts>"
+  -     },
+  -     {
+  -       "role": "assistant",
+  -       "text": "ready",
+  -       "ts": "<ts>"
+  -     }
+  - ... 1 more golden line(s)
+  +   "status": 404,
+  +   "body": {
+  +     "error": "not found"
+  +   }
+    }
+    
+[diag] contract-platform-handoff-text: kept <home>/work/loom/loom/out-kept-failures/contract-platform-handoff-text-1797159129064.log
+FAIL  contract-platform-handoff-text  the continuation a recycled platform lead's successor receives is pinned in full  (0 checks, 5340ms)
+        ! Error: session start failed 501: {"error":"not supported by this build yet: starting a platform session"} |     at Ctx._startOnce (file://<home>/work/loom/loom/judge/lib/runner.mjs:143:53) |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5) |     at async Ctx.session (file://<home>/work/loom/loom/judge/lib/runner.mjs:113:23)
+[diag] contract-tools-list-setup: kept <home>/work/loom/loom/out-kept-failures/contract-tools-list-setup-1797159134212.log
+FAIL  contract-tools-list-setup  a setup operator's loom-tasks and loom-setup tools/list are pinned in full  (0 checks, 36ms)
+        ! Error: session start failed 501: {"error":"not supported by this build yet: starting a setup session"} |     at Ctx._startOnce (file://<home>/work/loom/loom/judge/lib/runner.mjs:143:53) |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5) |     at async Ctx.session (file://<home>/work/loom/loom/judge/lib/runner.mjs:113:23)
+[diag] e2e-board-position-priority-writes: kept <home>/work/loom/loom/out-kept-failures/e2e-board-position-priority-writes-1797159134277.log
+FAIL  e2e-board-position-priority-writes  POST /api/tasks/:id persists position and priority, refuses a non-finite position or unknown priority, and leaves neighbours alone  (0 checks, 69ms)
+        ! Error: task create 404: {"error":"not found"} |     at mk (file://<home>/work/loom/loom/judge/scenarios/e2e-board.mjs:6:31) |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5) |     at async Object.run (file://<home>/work/loom/loom/judge/scenarios/e2e-board.mjs:16:15)
+PASS  e2e-connections-api-key-header-and-host-rules  apiKeyHeader is stored, validated and cleared on an api-key connection only; a URL-shaped host is refused naming the scheme; plain http is an explicit opt-in  (22 checks, 70ms)
+[diag] e2e-gateway-token-lifecycle-closes-sockets: kept <home>/work/loom/loom/out-kept-failures/e2e-gateway-token-lifecycle-closes-sockets-1797159140430.log
+FAIL  e2e-gateway-token-lifecycle-closes-sockets  revoke, pause, rotate and delete each close a token's live sockets with 1008 and a named reason; a name edit closes nothing; the dead credential is refused afterwards  (0 checks, 11190ms)
+        ! Error: ws /ws/term/71540bba-31ce-4813-b2d2-918e1e40a4f2 refused: HTTP 403 {"error":"forbidden"} |     at settleRefusal (file://<home>/work/loom/loom/judge/lib/feed.mjs:134:16) |     at Socket.<anonymous> (file://<home>/work/loom/loom/judge/lib/feed.mjs:153:37) |     at Socket.emit (node:events:519:28)
+PASS  e2e-settings-project-config-merge-unset-mask  project config PATCH: deep merge by default, unset/replace grammar, blank clears, sessionEnv masked on read with untouched secrets kept, collisions refused  (40 checks, 198ms)
+[diag] requests-permission-and-credential-answers: kept <home>/work/loom/loom/out-kept-failures/requests-permission-and-credential-answers-1797159146446.log
+FAIL  requests-permission-and-credential-answers  a permission answer is validated and records scope and expiry, and a credential answer is acknowledged without ever echoing the secret  (12 checks, 3038ms)
+        x an unknown decision -> HTTP 400 -- got 404: {"error":"not found"}
+        x lists the allowed decisions -- expected {"error":"decision must be one of: authorize, deny"} got {"error":"not found"}
+        x an unknown scope -> HTTP 400 -- got 404: {"error":"not found"}
+        x an unparseable expiry -> HTTP 400 -- got 404: {"error":"not found"}
+        x authorize standing -> HTTP 200 -- got 404: {"error":"not found"}
+        x the human's decided grant is stored -- expected ["authorize","standing","2026-12-14T10:52:26.427Z"] got [null,null,null]
+        x deny -> HTTP 200 -- got 404: {"error":"not found"}
+        x a denial grants nothing: no scope, no expiry -- expected [null,null] got [null,null]
+        x a credential answer needs a secret -> HTTP 400 -- got 404: {"error":"not found"}
+        x credential answer -> HTTP 200 -- got 404: {"error":"not found"}
+        ! TypeError: Cannot read properties of null (reading 'questions') |     at Object.run (file://<home>/work/loom/loom/judge/scenarios/inbox.mjs:93:68) |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5) |     at async runScenarios (file://<home>/work/loom/loom/judge/lib/runner.mjs:283:9)
+PASS  presets-crud-and-validation  preset prompts are created, edited and deleted with field validation, and unknown ids are a 404 on edit  (13 checks, 47ms)
+PASS  mcp-auth-required  an MCP mount refuses missing, wrong and cross-session tokens  (5 checks, 3952ms)
+[diag] mcp-setup-surface: kept <home>/work/loom/loom/out-kept-failures/mcp-setup-surface-1797159152818.log
+FAIL  mcp-setup-surface  a setup session mounts loom-setup with its documented tool set  (0 checks, 39ms)
+        ! Error: session start failed 501: {"error":"not supported by this build yet: starting a setup session"} |     at Ctx._startOnce (file://<home>/work/loom/loom/judge/lib/runner.mjs:143:53) |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5) |     at async Ctx.session (file://<home>/work/loom/loom/judge/lib/runner.mjs:113:23)
+[diag] merge-quarantine-batch-present-index-lock: kept <home>/work/loom/loom/out-kept-failures/merge-quarantine-batch-present-index-lock-1797159153510.log
+FAIL  merge-quarantine-batch-present-index-lock  a real .git/index.lock in the canonical repo refuses a batch before anything is assembled, raises no latch, and the same batch lands both branches once the lock is gone  (0 checks, 3027ms)
+        ! Error: worker_spawn failed: null |     at Ctx.worker (file://<home>/work/loom/loom/judge/lib/runner.mjs:224:62) |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5) |     at async ready (file://<home>/work/loom/loom/judge/scenarios/merge-quarantine.mjs:46:13)
+[diag] orch-events-search-and-idle-report: kept <home>/work/loom/loom/out-kept-failures/orch-events-search-and-idle-report-1797159156520.log
+FAIL  orch-events-search-and-idle-report  events_search filters by kind and session, validates kinds, and idle_report records a snooze  (0 checks, 3003ms)
+        ! TypeError: Cannot read properties of null (reading 'events') |     at Object.run (file://<home>/work/loom/loom/judge/scenarios/orch-admin-tools.mjs:39:81) |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5) |     at async runScenarios (file://<home>/work/loom/loom/judge/lib/runner.mjs:283:9)
+[diag] internal-update-refused-for-a-from-source-daemon: kept <home>/work/loom/loom/out-kept-failures/internal-update-refused-for-a-from-source-daemon-1797159158891.log
+FAIL  internal-update-refused-for-a-from-source-daemon  POST /internal/update refuses with 409 on a daemon that is not a packaged install, and needs the loopback secret  (3 checks, 42ms)
+        x no credential is refused -> HTTP 401 -- got 404: {"error":"not found"}
+        x an authenticated update on a from-source daemon -> HTTP 409 -- got 404: {"error":"not found"}
+        x the refusal says only a packaged Loom can self-update -- {"error":"not found"}
+[diag] orch-worker-self-check-gate: kept <home>/work/loom/loom/out-kept-failures/orch-worker-self-check-gate-1797159159571.log
+FAIL  orch-worker-self-check-gate  run_gate runs the project's gate command in the worker's worktree and records it; without a gate command it says nothing ran; gate_status, gate_history, gate_queue and gate_cancel read it back  (0 checks, 3011ms)
+        ! Error: worker_spawn failed: null |     at Ctx.worker (file://<home>/work/loom/loom/judge/lib/runner.mjs:224:62) |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5) |     at async idleWorker (file://<home>/work/loom/loom/judge/scenarios/orch-worker-tools.mjs:14:57)
+[diag] worker-done-refused-while-direction-queued: kept <home>/work/loom/loom/out-kept-failures/worker-done-refused-while-direction-queued-1797159162591.log
+FAIL  worker-done-refused-while-direction-queued  a worker cannot report done while manager direction is unconsumed; the queue is visible over REST and drains once the turn ends  (0 checks, 3015ms)
+        ! Error: worker_spawn failed: null |     at Ctx.worker (file://<home>/work/loom/loom/judge/lib/runner.mjs:224:62) |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5) |     at async Object.run (file://<home>/work/loom/loom/judge/scenarios/orchestration.mjs:93:15)
+PASS  persist-graceful-shutdown-exit  POST /internal/shutdown stops the process cleanly with exit code 0  (4 checks, 5333ms)
+[diag] platform-lead-own-lifecycle: kept <home>/work/loom/loom/out-kept-failures/platform-lead-own-lifecycle-1797159170482.log
+FAIL  platform-lead-own-lifecycle  idle_report snoozes, resume_doc_check contains its paths, recycle_me hands the seat to a successor and end_me stops the Lead  (0 checks, 5334ms)
+        ! Error: session start failed 501: {"error":"not supported by this build yet: starting a platform session"} |     at Ctx._startOnce (file://<home>/work/loom/loom/judge/lib/runner.mjs:143:53) |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5) |     at async Ctx.session (file://<home>/work/loom/loom/judge/lib/runner.mjs:113:23)
+PASS  rest-project-create-validation  project create rejects missing name, non-git and missing repo  (4 checks, 69ms)
+PASS  rest-skills-seeded  bundled skills are seeded and readable by name  (7 checks, 58ms)
+[diag] seq-board-state-machine: kept <home>/work/loom/loom/out-kept-failures/seq-board-state-machine-1797159178842.log
+FAIL  seq-board-state-machine  seeded random board sequences (seeds 101,102,103,104, 40 commands each, every command kind per seed): every accepted and refused write matches the model, versions only move on title/body writes, and the dependency graph stays acyclic  (16 checks, 3143ms)
+        x board seed 101: a create answers with an id (held 0/2 steps) -- first violated at step 1 (create: feat(judge): t1 blockedBy[] via rest): {"error":"not found"} | trace: create: feat(judge): t1 blockedBy[] via rest ; create: feat(judge): t2 blockedBy[] via rest | replay: JUDGE_SEQ_SEEDS=101 node judge/run.mjs --filter seq-board-state-machine --jobs 1
+        x board seed 102: a create answers with an id (held 0/2 steps) -- first violated at step 1 (create: feat(judge): t1 blockedBy[] via rest): {"error":"not found"} | trace: create: feat(judge): t1 blockedBy[] via rest ; create: feat(judge): t2 blockedBy[] via rest | replay: JUDGE_SEQ_SEEDS=102 node judge/run.mjs --filter seq-board-state-machine --jobs 1
+        x board seed 103: a create answers with an id (held 0/2 steps) -- first violated at step 1 (create: feat(judge): t1 blockedBy[] via rest): {"error":"not found"} | trace: create: feat(judge): t1 blockedBy[] via rest ; create: feat(judge): t2 blockedBy[] via rest | replay: JUDGE_SEQ_SEEDS=103 node judge/run.mjs --filter seq-board-state-machine --jobs 1
+        x board seed 104: a create answers with an id (held 0/2 steps) -- first violated at step 1 (create: feat(judge): t1 blockedBy[] via rest): {"error":"not found"} | trace: create: feat(judge): t1 blockedBy[] via rest ; create: feat(judge): t2 blockedBy[] via mcp | replay: JUDGE_SEQ_SEEDS=104 node judge/run.mjs --filter seq-board-state-machine --jobs 1
+[diag] session-rate-limit-clear-and-modal-hold: kept <home>/work/loom/loom/out-kept-failures/session-rate-limit-clear-and-modal-hold-1797159179535.log
+FAIL  session-rate-limit-clear-and-modal-hold  clearing a rate limit answers the session row, releasing a modal hold needs a held session, and both refuse an unknown session  (6 checks, 3023ms)
+        x rate-limit clear on a session that is not limited -> HTTP 200 -- got 404: {"error":"not found"}
+        x answers the session row, still live -- expected ["9c8eadb9-03d6-452f-b639-7d515623721a","live"] got [null,null]
+        x modal-hold release on a session that is not held -> HTTP 409 -- got 404: {"error":"not found"}
+        x says so -- expected {"error":"this session is not held on an on-screen prompt"} got {"error":"not found"}
+PASS  session-start-ready  a session boots the external engine, captures its engine id via the hook and reaches ready  (6 checks, 3023ms)
+[diag] session-unknown-ids: kept <home>/work/loom/loom/out-kept-failures/session-unknown-ids-1797159184947.log
+FAIL  session-unknown-ids  unknown session ids are refused cleanly across session routes  (3 checks, 44ms)
+        x input to an unknown session is answered 200 but reported undelivered and dropped -- expected [200,{"delivered":false,"reason":"session-dead","queued":false,"deliveryState":"dropped"}] got [404,{"error":"not found"}]
+[diag] surfaces-reserved-home-and-elevated-rig-asymmetry: kept <home>/work/loom/loom/out-kept-failures/surfaces-reserved-home-and-elevated-rig-asymmetry-1797159185174.log
+FAIL  surfaces-reserved-home-and-elevated-rig-asymmetry  the Platform Lead and the Setup Assistant share writers but not guards: each surface's refusal of the reserved home, elevated rigs and forbidden spawns is asserted on its own  (0 checks, 5608ms)
+        ! Error: session start failed 501: {"error":"not supported by this build yet: starting a platform session"} |     at Ctx._startOnce (file://<home>/work/loom/loom/judge/lib/runner.mjs:143:53) |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5) |     at async Ctx.session (file://<home>/work/loom/loom/judge/lib/runner.mjs:113:23)
+[diag] tasks-ssh-exec-guards: kept <home>/work/loom/loom/out-kept-failures/tasks-ssh-exec-guards-1797159191881.log
+FAIL  tasks-ssh-exec-guards  ssh_exec appears only once an SSH connection is granted, refuses shell syntax, non-read verbs and an ungranted connection before anything is sent, holds a risky command for owner approval, and reports an unreachable host  (5 checks, 4365ms)
+        x a read-only and a read-write connection exist -- expected [201,201,true,false] got [404,404,null,null]
+        x a human grants the read-only connection -> HTTP 200 -- got 400: {"error":"connections must be a string[]"}
+        x the granted session lists ssh_exec
+        x shell syntax is refused -- expected {"ok":false,"error":"command refused (shell-metacharacters)","reason":"shell-metacharacters"} got null
+        ! TypeError: Cannot read properties of null (reading 'reason') |     at Object.run (file://<home>/work/loom/loom/judge/scenarios/tasks-tools.mjs:323:113) |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5) |     at async runScenarios (file://<home>/work/loom/loom/judge/lib/runner.mjs:283:9)
+[diag] vault-write-tree-raw-and-guards: kept <home>/work/loom/loom/out-kept-failures/vault-write-tree-raw-and-guards-1797159195126.log
+FAIL  vault-write-tree-raw-and-guards  vault files are created, overwritten, read, served raw under a sandbox policy and deleted, each write commits to the vault's git, and escapes and gaps are refused  (26 checks, 211ms)
+        x a write to a project with no vault -> HTTP 400 -- got 404: {"error":"not found"}
+        x PUT needs a path and string content -- expected [400,{"error":"path and content required"}] got [404,{"error":"not found"}]
+        x POST needs a path -- expected {"error":"path required"} got {"error":"not found"}
+        x create in a new directory -> HTTP 200 -- got 404: {"error":"not found"}
+        x it answers ok, the path, and that the vault committed it -- expected {"ok":true,"path":"d/a.md","committed":true} got {"error":"not found"}
+        x creating it again conflicts -- expected {"error":"file already exists"} got {"error":"not found"}
+        x overwrite -> HTTP 200 -- got 404: {"error":"not found"}
+        x the file reads back what was written -- expected {"path":"d/a.md","content":"v2"} got {"error":"file not found"}
+        x a write to a directory path is refused -- expected {"error":"path is a directory"} got {"error":"not found"}
+        x a traversal is refused on write -- expected {"error":"path escapes the vault root"} got {"error":"not found"}
+        x the tree shows the directory and the new files -- expected ["dir:d","file:README.md","file:d/a.md"] got ["file:README.md"]
+        x a markdown file is served as text under a sandbox policy -- expected [200,"v2","text/plain; charset=utf-8","sandbox; default-src 'none'","nosniff"] got [404,"{\"error\":\"file not found\"}","application/json; charset=utf-8",null,null]
+        x HEAD answers headers without a body -- expected [200,"","2"] got [404,"","26"]
+        x delete needs a path -- expected {"error":"path required"} got {"error":"not found"}
+        x delete -- expected {"ok":true,"path":"d/a.md","committed":true} got {"error":"not found"}
+        x deleting it again is a 404 -- expected {"error":"file not found"} got {"error":"not found"}
+        x every successful write is one commit in the vault, newest first -- expected ["loom: delete d/a.md (via UI)","loom: write d/a.md (via UI)","loom: create d/a.md (via UI)","init"] got ["init"]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+27/164 scenarios green, 554 checks, 2 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+CHUNK 1/8 EXIT=1
+EXIT=1

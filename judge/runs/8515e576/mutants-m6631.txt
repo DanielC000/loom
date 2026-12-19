@@ -1,0 +1,16 @@
+RAM-GATE FreePhysicalMemory=2287392KB min=524288KB waited=1s at 2026-12-08T23:28:03.770Z
+judgebox run, commit 3c6106022fe60a05244357acae60e3efd6d75b14 tree 22d49bf7a88459c729f3700bde6cf0cea5e7e6f2 (card 8515e576, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/8515e576/mutants.json m6631
+MEM MemAvailable: 10865872 kB
+== control (unmutated): loom-gateway lib a_burst_on_two_ids  ran=1 failed=0
+== m6631 a-repeated-dirty-id-is-queued-again  file=crates/loom-gateway/src/session_feed.rs  filter=a_burst_on_two_ids
+-  if pending.seen.insert(id.to_owned()) {
++  if { pending.seen.insert(id.to_owned()); true } {
+m6631 KILLED ran=1 failed=1
+test session_feed::tests::a_burst_on_two_ids_is_one_store_job_and_one_frame_each_in_first_marked_order ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 594 filtered out; finished in 0.05s
+thread 'session_feed::tests::a_burst_on_two_ids_is_one_store_job_and_one_frame_each_in_first_marked_order' (1443285) panicked at crates/loom-gateway/src/session_feed/tests.rs:102:5:
+  left: (("session:upsert", "s1"), ("session:upsert", "s1"))
+ right: (("session:upsert", "s1"), ("session:upsert", "s2"))
+EXIT-mutants=0
+EXIT=0

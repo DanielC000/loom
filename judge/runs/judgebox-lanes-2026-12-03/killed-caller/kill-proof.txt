@@ -1,0 +1,4 @@
+kill test, tip be629117f: ssh-run (exact local pid 64553) killed mid-judge, 15 s after RUN-START shared
+before kill: run dirs=1 processes naming the tree=9
+killed 64553
+t+2s (plus ssh round trip) run_dirs processes: 0 0

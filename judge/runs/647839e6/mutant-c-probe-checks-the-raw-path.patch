@@ -1,0 +1,29 @@
+--- a/crates/loom-setup-host/src/project_validate/probe.rs
++++ b/crates/loom-setup-host/src/project_validate/probe.rs
+@@ -36,7 +36,7 @@
+ pub struct RealProbe;
+
+ fn existing_dir(path: &str) -> bool {
+-    !path.is_empty() && !super::paths::aliases_on_windows(path) && Path::new(path).metadata().is_ok_and(|m| m.is_dir())
++    !path.is_empty() && !super::paths::has_win32_unsafe_trailing_segment(path) && Path::new(path).metadata().is_ok_and(|m| m.is_dir())
+ }
+
+ /// Runs git in `dir` through the one bounded runner and returns its stdout when it exits successfully inside the bound.
+@@ -71,7 +71,7 @@
+ fn walk_up_to_git(start: &str) -> Result<String, String> {
+     let resolved = super::paths::resolve(start);
+     let missing = || refuse(format!("\"{start}\" does not resolve to a real, existing directory"));
+-    if super::paths::aliases_on_windows(start) {
++    if super::paths::has_win32_unsafe_trailing_segment(start) {
+         return Err(missing());
+     }
+     let real = std::fs::canonicalize(&resolved).map(|p| strip_verbatim(p.to_string_lossy().into_owned())).map_err(|_| missing())?;
+@@ -126,7 +126,7 @@
+     }
+
+     fn realpath(&self, path: &str) -> Option<String> {
+-        if super::paths::aliases_on_windows(path) {
++        if super::paths::has_win32_unsafe_trailing_segment(path) {
+             return None;
+         }
+         std::fs::canonicalize(path).ok().map(|p| strip_verbatim(p.to_string_lossy().into_owned()))

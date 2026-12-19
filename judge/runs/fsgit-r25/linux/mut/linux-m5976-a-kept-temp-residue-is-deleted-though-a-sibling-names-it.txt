@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=11025616KB min=2621440KB waited=0s at 2026-12-07T19:21:35.834Z
+OK   m5976-a-kept-temp-residue-is-deleted-though-a-sibling-names-it  exit=1  killed (rule-3 confirmed) by merge-quarantine-clear-by-path-of-the-last-of-3-missing-folders-sharing-torn-tmp-latch-files-keeps-them-and-all-return-on-a-restart: x (clear last alone) the answer says the shared file is kept and names every other folder as still referencing it -- expected [true,true,["<home>/loom  20s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

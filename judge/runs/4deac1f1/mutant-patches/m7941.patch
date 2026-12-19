@@ -1,0 +1,18 @@
+diff --git a/crates/loom/src/spawn/hook_consumer.rs b/crates/loom/src/spawn/hook_consumer.rs
+--- a/crates/loom/src/spawn/hook_consumer.rs
++++ b/crates/loom/src/spawn/hook_consumer.rs
+@@ -286,6 +286,2 @@
+         });
+-        let cap = match (kind, &self.caps, detection) {
+-            (HookKind::StopFailure { rate_limited: true }, Some(caps), Some(found)) => Some((caps, caps.begin(&event.session_id), found)),
+-            _ => None,
+-        };
+         let (delivered, unhealthy) = match self.registry.deliver_hook(&event.session_id, kind) {
+@@ -304,3 +300,7 @@
+             HookDelivery::Refused(HookRefusal::Gone) => return,
+         };
++        let cap = match (kind, &self.caps, detection) {
++            (HookKind::StopFailure { rate_limited: true }, Some(caps), Some(found)) => Some((caps, caps.begin(&event.session_id), found)),
++            _ => None,
++        };
+         if unhealthy {

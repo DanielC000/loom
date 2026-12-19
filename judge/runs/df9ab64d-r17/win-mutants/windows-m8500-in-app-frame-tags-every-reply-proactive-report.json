@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m8500-in-app-frame-tags-every-reply-proactive",
+  "firstPass": "killed",
+  "scenario": "ws-companion-reply-in-a-daemon-started-heartbeat-turn-is-tagged-proactive-in-the-frame-and-the-history-and-an-owner-turn-reply-is-not",
+  "check": "(b) the frame of a reply to the owner's own line has no proactive key at all -- expected false got true",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(b) the frame of a reply to the owner's own line has no proactive key at all -- expected false got true",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(b) the frame of a reply to the owner's own line has no proactive key at all -- expected false got true",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "b6fff4eb739d4b0fbd7446a728f96132ff696659",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-18T00:45:19.125Z"
+ }
+]

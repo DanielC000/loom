@@ -1,0 +1,258 @@
+RAM-GATE FreePhysicalMemory=3238452KB min=524288KB waited=0s at 2026-12-06T08:50:26.890Z
+# MemAvailable=11620436kB min=6815744kB
+# source sha (git get-tar-commit-id of the uploaded archive): 461936972ef98e3f3caf68ef7a81cca0de0e6471
+# leg: mutants  args: 
+# rustc 1.99.0 (b940084d7 2026-09-28)
+TREE BEFORE
+tree-hash-1 (sha1 of git ls-files -s): b9cee4519a164a0a420b0e21cfa6ae729e9d86ad
+tree-hash-2 (sha256 of sorted per-file sha256 of crates/**/*.rs): e1aed962be3524dfbac35ebb594852624bef442cb6ac0e0dc5c7a7efa9d4f324
+== control (unmutated): loom-skills inject::released::  ran=17 failed=0
+== m5420 the-diff-read-follows-any-link  file=crates/loom-skills/src/fs_guard.rs  filter=inject::released::
+-          if is_link_path_under(LinkRule::NameSurrogate, &path) {
++          if false && is_link_path_under(LinkRule::NameSurrogate, &path) {
+m5420 KILLED ran=17 failed=2
+test inject::released::tests::a_directory_link_inside_the_copy_is_never_followed_by_a_diff_read ... FAILED
+test inject::released::tests::a_file_symlink_in_the_copy_is_never_followed_by_a_diff_read ... FAILED
+test result: FAILED. 15 passed; 2 failed; 0 ignored; 0 measured; 224 filtered out; finished in 0.02s
+thread 'inject::released::tests::a_directory_link_inside_the_copy_is_never_followed_by_a_diff_read' (1329930) panicked at crates/loom-skills/src/inject/released/tests.rs:112:5:
+  left: (Some("ref"), Some("ref"))
+ right: (None, Some("ref"))
+thread 'inject::released::tests::a_file_symlink_in_the_copy_is_never_followed_by_a_diff_read' (1329932) panicked at crates/loom-skills/src/inject/released/tests.rs:95:5:
+  left: (Some("---\nname: a\ndescription: a skill\n---\n\nv1\n"), Some("---\nname: a\ndescription: a skill\n---\n\nv1\n"))
+ right: (None, Some("---\nname: a\ndescription: a skill\n---\n\nv1\n"))
+== m5421 the-summary-differs-read-follows-a-link  file=crates/loom-skills/src/inject/released.rs  filter=inject::released::
+-  let differs = read_text_unlinked(&dest, &path) != in_store;
++  let differs = read_text(&path.split('/').fold(dest.clone(), |p, c| p.join(c))) != in_store;
+m5421 KILLED ran=17 failed=2
+test inject::released::tests::a_directory_link_inside_the_copy_is_never_followed_by_a_diff_read ... FAILED
+test inject::released::tests::a_file_symlink_in_the_copy_is_never_followed_by_a_diff_read ... FAILED
+test result: FAILED. 15 passed; 2 failed; 0 ignored; 0 measured; 224 filtered out; finished in 0.02s
+thread 'inject::released::tests::a_directory_link_inside_the_copy_is_never_followed_by_a_diff_read' (1330252) panicked at crates/loom-skills/src/inject/released/tests.rs:114:5:
+thread 'inject::released::tests::a_file_symlink_in_the_copy_is_never_followed_by_a_diff_read' (1330254) panicked at crates/loom-skills/src/inject/released/tests.rs:97:5:
+  left: [("SKILL.md", false), ("references/r.md", false)]
+ right: [("SKILL.md", true), ("references/r.md", false)]
+== m5422 the-file-diff-on-disk-side-follows-a-link  file=crates/loom-skills/src/inject/released.rs  filter=inject::released::
+-  on_disk: read_text_unlinked(&dest, rel)
++  on_disk: read_text(&rel.split('/').fold(dest.clone(), |p, c| p.join(c)))
+m5422 KILLED ran=17 failed=2
+test inject::released::tests::a_directory_link_inside_the_copy_is_never_followed_by_a_diff_read ... FAILED
+test inject::released::tests::a_file_symlink_in_the_copy_is_never_followed_by_a_diff_read ... FAILED
+test result: FAILED. 15 passed; 2 failed; 0 ignored; 0 measured; 224 filtered out; finished in 0.02s
+thread 'inject::released::tests::a_directory_link_inside_the_copy_is_never_followed_by_a_diff_read' (1330574) panicked at crates/loom-skills/src/inject/released/tests.rs:112:5:
+  left: (Some("ref"), Some("ref"))
+ right: (None, Some("ref"))
+thread 'inject::released::tests::a_file_symlink_in_the_copy_is_never_followed_by_a_diff_read' (1330576) panicked at crates/loom-skills/src/inject/released/tests.rs:95:5:
+  left: (Some("---\nname: a\ndescription: a skill\n---\n\nv1\n"), Some("---\nname: a\ndescription: a skill\n---\n\nv1\n"))
+ right: (None, Some("---\nname: a\ndescription: a skill\n---\n\nv1\n"))
+== m5423 only-the-leaf-is-checked-for-a-link  file=crates/loom-skills/src/fs_guard.rs  filter=inject::released::
+-      for part in rel.split('/') {
+        path.push(part);
+        if is_link_path_under(LinkRule::NameSurrogate, &path) {
++      let last = rel.rsplit('/').next().unwrap_or("");
+    for part in rel.split('/') {
+        path.push(part);
+        if part == last && is_link_path_under(LinkRule::NameSurrogate, &path) {
+m5423 KILLED ran=17 failed=1
+test inject::released::tests::a_directory_link_inside_the_copy_is_never_followed_by_a_diff_read ... FAILED
+test result: FAILED. 16 passed; 1 failed; 0 ignored; 0 measured; 224 filtered out; finished in 0.02s
+thread 'inject::released::tests::a_directory_link_inside_the_copy_is_never_followed_by_a_diff_read' (1330896) panicked at crates/loom-skills/src/inject/released/tests.rs:112:5:
+  left: (Some("ref"), Some("ref"))
+ right: (None, Some("ref"))
+== control (unmutated): loom-gateway released_skills_routes::  ran=19 failed=0
+== m5424 a-bad-readopt-body-is-read-as-empty  file=crates/loom-gateway/src/released_skills_routes.rs  filter=released_skills_routes::
+-          Err(refusal) => return Ok(*refusal),
++          Err(_) => serde_json::Map::new(),
+m5424 KILLED ran=19 failed=1
+test released_skills_routes::tests::a_malformed_or_mistyped_readopt_body_is_refused_first_even_for_an_unknown_project ... FAILED
+test result: FAILED. 18 passed; 1 failed; 0 ignored; 0 measured; 555 filtered out; finished in 0.16s
+thread 'released_skills_routes::tests::a_malformed_or_mistyped_readopt_body_is_refused_first_even_for_an_unknown_project' (1333046) panicked at crates/loom-gateway/src/lib.rs:330:17:
+  left: (404, Object {"error": String("project not found")})
+ right: (400, Object {"statusCode": Number(400), "code": String("FST_ERR_CTP_INVALID_JSON_BODY"), "error": String("Bad Request"), "message": String("Body is not valid JSON but content-type is set to 'application/json'")})
+== m5425 an-unverifiable-tracked-state-is-a-500-not-a-409  file=crates/loom-gateway/src/released_skills_routes.rs  filter=released_skills_routes::
+-              ReAdoptCode::FingerprintMismatch | ReAdoptCode::Tracked | ReAdoptCode::TrackUnknown => {
+                ApiError::new(ErrorKind::Conflict, refusal.message)
+            }
+            ReAdoptCode::CopyFailed => ApiError::fault_shown(refusal.message),
++              ReAdoptCode::FingerprintMismatch | ReAdoptCode::Tracked => {
+                ApiError::new(ErrorKind::Conflict, refusal.message)
+            }
+            ReAdoptCode::CopyFailed | ReAdoptCode::TrackUnknown => ApiError::fault_shown(refusal.message),
+m5425 KILLED ran=19 failed=1
+test released_skills_routes::tests::a_copy_inside_a_repository_reads_unknown_under_the_fail_closed_check_and_its_readopt_is_a_409_that_says_so ... FAILED
+test result: FAILED. 18 passed; 1 failed; 0 ignored; 0 measured; 555 filtered out; finished in 0.17s
+thread 'released_skills_routes::tests::a_copy_inside_a_repository_reads_unknown_under_the_fail_closed_check_and_its_readopt_is_a_409_that_says_so' (1333417) panicked at crates/loom-gateway/src/released_skills_routes/tests.rs:357:5:
+  left: (500, Object {"error": String("'a' at this project: could not verify whether the copy is git-tracked — re-open the diff and try again once that can be checked")})
+ right: (409, Object {"error": String("'a' at this project: could not verify whether the copy is git-tracked — re-open the diff and try again once that can be checked")})
+== m5426 an-empty-fingerprint-is-accepted  file=crates/loom-gateway/src/released_skills_routes.rs  filter=released_skills_routes::
+-  Some(Value::String(f)) if !f.is_empty() => f.clone(),
++  Some(Value::String(f)) => f.clone(),
+m5426 KILLED ran=19 failed=1
+test released_skills_routes::tests::a_readopt_needs_a_non_empty_string_fingerprint_and_reads_any_other_body_as_none ... FAILED
+test result: FAILED. 18 passed; 1 failed; 0 ignored; 0 measured; 555 filtered out; finished in 0.16s
+thread 'released_skills_routes::tests::a_readopt_needs_a_non_empty_string_fingerprint_and_reads_any_other_body_as_none' (1333855) panicked at crates/loom-gateway/src/released_skills_routes/tests.rs:241:9:
+  left: (409, Object {"error": String("the on-disk copy has changed since you reviewed it — re-open the diff and try again")})
+ right: (400, Object {"error": String("fingerprint required (re-open the diff to get one)")})
+== m5427 the-obsidian-flag-is-always-off  file=crates/loom-gateway/src/released_skills_routes.rs  filter=released_skills_routes::
+-  .obsidian.auto_start;
++  .obsidian.auto_start && false;
+m5427 KILLED ran=19 failed=1
+test released_skills_routes::tests::the_projects_obsidian_setting_decides_whether_the_readopt_appends_the_preflight_fragment ... FAILED
+test result: FAILED. 18 passed; 1 failed; 0 ignored; 0 measured; 555 filtered out; finished in 0.14s
+thread 'released_skills_routes::tests::the_projects_obsidian_setting_decides_whether_the_readopt_appends_the_preflight_fragment' (1334283) panicked at crates/loom-gateway/src/released_skills_routes/tests.rs:402:9:
+  left: false
+ right: true
+== m5428 the-project-config-is-not-resolved  file=crates/loom-gateway/src/released_skills_routes.rs  filter=released_skills_routes::
+-  resolve_config(Some(&typed), None, &state.config.layer)
++  resolve_config(None, None, &state.config.layer)
+m5428 KILLED ran=19 failed=1
+test released_skills_routes::tests::the_projects_obsidian_setting_decides_whether_the_readopt_appends_the_preflight_fragment ... FAILED
+test result: FAILED. 18 passed; 1 failed; 0 ignored; 0 measured; 555 filtered out; finished in 0.12s
+thread 'released_skills_routes::tests::the_projects_obsidian_setting_decides_whether_the_readopt_appends_the_preflight_fragment' (1334675) panicked at crates/loom-gateway/src/released_skills_routes/tests.rs:402:9:
+  left: false
+ right: true
+== m5429 an-empty-path-is-a-file-diff  file=crates/loom-gateway/src/released_skills_routes.rs  filter=released_skills_routes::
+-          if !rel.is_empty() {
++          if true {
+m5429 KILLED ran=19 failed=1
+test released_skills_routes::tests::an_empty_or_repeated_path_is_the_summary_not_a_file_diff ... FAILED
+test result: FAILED. 18 passed; 1 failed; 0 ignored; 0 measured; 555 filtered out; finished in 0.17s
+thread 'released_skills_routes::tests::an_empty_or_repeated_path_is_the_summary_not_a_file_diff' (1335058) panicked at crates/loom-gateway/src/released_skills_routes/tests.rs:322:9:
+  left: 404
+ right: 200
+== m5430 a-repeated-path-is-a-file-diff  file=crates/loom-gateway/src/released_skills_routes.rs  filter=released_skills_routes::
+-  if let (Some(rel), None) = (paths.next(), paths.next()) {
++  if let (Some(rel), _) = (paths.next(), paths.next()) {
+m5430 KILLED ran=19 failed=1
+test released_skills_routes::tests::an_empty_or_repeated_path_is_the_summary_not_a_file_diff ... FAILED
+test result: FAILED. 18 passed; 1 failed; 0 ignored; 0 measured; 555 filtered out; finished in 0.16s
+thread 'released_skills_routes::tests::an_empty_or_repeated_path_is_the_summary_not_a_file_diff' (1335461) panicked at crates/loom-gateway/src/released_skills_routes/tests.rs:323:9:
+== control (unmutated): loom-gateway tier  ran=27 failed=0
+== m5431 the-readopt-is-a-public-route  file=crates/loom-gateway/src/lib.rs  filter=tier
+-  .route(Tier::Human, Verb::Post, "/api/projects/{id}/skills/{name}/readopt", released_skills_routes::readopt)
++  .route(Tier::Public, Verb::Post, "/api/projects/{id}/skills/{name}/readopt", released_skills_routes::readopt)
+m5431 KILLED ran=27 failed=19
+test released_skills_routes::tests::the_tiers_are_the_references_two_public_reads_and_a_human_readopt_and_none_is_reachable_remotely ... FAILED
+test remote_guard::tests::a_route_not_on_the_remote_tier_list_is_refused_before_any_token_is_read_whatever_its_loopback_tier ... FAILED
+test remote_guard::tests::a_forwarded_request_refused_at_tier_zero_gets_the_proxy_header_body ... FAILED
+test remote_guard::tests::a_head_never_inherits_its_gets_remote_tier ... FAILED
+test remote_guard::tests::a_tier_one_write_passes_a_remote_caller_with_a_token_and_needs_the_loopback_secret_otherwise ... FAILED
+test remote_guard::tests::a_tier_one_route_needs_a_valid_gateway_token_and_every_failure_is_the_same_401 ... FAILED
+test remote_guard::tests::with_the_trust_tier_wall_off_every_remote_class_request_is_refused_even_through_a_wall_and_with_a_valid_token ... FAILED
+test remote_guard::tests::the_proxy_listener_checks_its_own_host_and_origin_and_refuses_funnel_and_tier_zero ... FAILED
+test remote_tier::tests::every_registered_row_is_tier_zero_remotely_unless_listed_and_a_head_never_inherits_its_gets_tier ... FAILED
+test remote_tier::tests::the_config_gets_are_public_on_loopback_and_refused_remotely_and_only_two_heads_are_admitted ... FAILED
+test skills_routes::tests::the_twelve_routes_have_the_reference_tiers_five_public_reads_and_seven_human_writes ... FAILED
+test remote_tier::tests::every_tier_one_row_is_a_registered_route_or_a_named_unported_one_and_never_both ... FAILED
+test tier::tests::a_method_a_route_does_not_answer_is_the_apps_json_404_and_is_never_guarded_first ... FAILED
+test tier::tests::an_unlisted_path_under_the_daemons_prefixes_is_a_json_404_with_no_credential ... FAILED
+test tier::tests::every_internal_route_but_the_hook_relay_is_human_tier_and_no_row_repeats ... FAILED
+test tier::tests::every_non_get_api_row_is_human_tier_except_the_references_key_authed_run_writes ... FAILED
+test tier::tests::every_row_answers_what_its_tier_promises_to_a_caller_with_no_credential ... FAILED
+test tier::tests::json_answers_carry_the_charset_the_reference_sends ... FAILED
+test tier::tests::the_table_is_exactly_the_routes_registered_and_the_test_routes_exist_only_when_asked_for ... FAILED
+test result: FAILED. 8 passed; 19 failed; 0 ignored; 0 measured; 547 filtered out; finished in 0.10s
+thread 'released_skills_routes::tests::the_tiers_are_the_references_two_public_reads_and_a_human_readopt_and_none_is_reachable_remotely' (1336178) panicked at crates/loom-gateway/src/tier.rs:162:9:
+thread 'remote_guard::tests::a_route_not_on_the_remote_tier_list_is_refused_before_any_token_is_read_whatever_its_loopback_tier' (1336181) panicked at crates/loom-gateway/src/tier.rs:162:9:
+thread 'remote_guard::tests::a_forwarded_request_refused_at_tier_zero_gets_the_proxy_header_body' (1336179) panicked at crates/loom-gateway/src/tier.rs:162:9:
+thread 'remote_guard::tests::a_head_never_inherits_its_gets_remote_tier' (1336180) panicked at crates/loom-gateway/src/tier.rs:162:9:
+thread 'remote_guard::tests::a_tier_one_write_passes_a_remote_caller_with_a_token_and_needs_the_loopback_secret_otherwise' (1336187) panicked at crates/loom-gateway/src/tier.rs:162:9:
+thread 'remote_guard::tests::a_tier_one_route_needs_a_valid_gateway_token_and_every_failure_is_the_same_401' (1336186) panicked at crates/loom-gateway/src/tier.rs:162:9:
+thread 'remote_guard::tests::with_the_trust_tier_wall_off_every_remote_class_request_is_refused_even_through_a_wall_and_with_a_valid_token' (1336189) panicked at crates/loom-gateway/src/tier.rs:162:9:
+thread 'remote_guard::tests::the_proxy_listener_checks_its_own_host_and_origin_and_refuses_funnel_and_tier_zero' (1336188) panicked at crates/loom-gateway/src/tier.rs:162:9:
+thread 'remote_tier::tests::every_registered_row_is_tier_zero_remotely_unless_listed_and_a_head_never_inherits_its_gets_tier' (1336195) panicked at crates/loom-gateway/src/tier.rs:162:9:
+thread 'remote_tier::tests::the_config_gets_are_public_on_loopback_and_refused_remotely_and_only_two_heads_are_admitted' (1336197) panicked at crates/loom-gateway/src/tier.rs:162:9:
+thread 'skills_routes::tests::the_twelve_routes_have_the_reference_tiers_five_public_reads_and_seven_human_writes' (1336199) panicked at crates/loom-gateway/src/tier.rs:162:9:
+thread 'remote_tier::tests::every_tier_one_row_is_a_registered_route_or_a_named_unported_one_and_never_both' (1336196) panicked at crates/loom-gateway/src/tier.rs:162:9:
+thread 'tier::tests::a_method_a_route_does_not_answer_is_the_apps_json_404_and_is_never_guarded_first' (1336206) panicked at crates/loom-gateway/src/tier.rs:162:9:
+thread 'tier::tests::an_unlisted_path_under_the_daemons_prefixes_is_a_json_404_with_no_credential' (1336212) panicked at crates/loom-gateway/src/tier.rs:162:9:
+thread 'tier::tests::every_internal_route_but_the_hook_relay_is_human_tier_and_no_row_repeats' (1336213) panicked at crates/loom-gateway/src/tier.rs:162:9:
+thread 'tier::tests::every_non_get_api_row_is_human_tier_except_the_references_key_authed_run_writes' (1336215) panicked at crates/loom-gateway/src/tier.rs:162:9:
+thread 'tier::tests::every_row_answers_what_its_tier_promises_to_a_caller_with_no_credential' (1336216) panicked at crates/loom-gateway/src/tier.rs:162:9:
+thread 'tier::tests::json_answers_carry_the_charset_the_reference_sends' (1336220) panicked at crates/loom-gateway/src/tier.rs:162:9:
+thread 'tier::tests::the_table_is_exactly_the_routes_registered_and_the_test_routes_exist_only_when_asked_for' (1336224) panicked at crates/loom-gateway/src/tier.rs:162:9:
+== m5432 first-seen-is-a-bare-float  file=crates/loom-gateway/src/released_skills_routes.rs  filter=released_skills_routes::
+-  "firstSeenAt": JsNumber(r.first_seen_at)
++  "firstSeenAt": r.first_seen_at
+m5432 KILLED ran=19 failed=1
+test released_skills_routes::tests::the_list_and_the_diff_carry_the_reference_keys_in_the_reference_order ... FAILED
+test result: FAILED. 18 passed; 1 failed; 0 ignored; 0 measured; 555 filtered out; finished in 0.17s
+thread 'released_skills_routes::tests::the_list_and_the_diff_carry_the_reference_keys_in_the_reference_order' (1336607) panicked at crates/loom-gateway/src/released_skills_routes/tests.rs:283:5:
+== control (unmutated): loom-skills inject::env::  ran=8 failed=0
+== m5433 the-obsidian-fragment-is-looked-up-in-the-wrong-directory  file=crates/loom-skills/src/inject/env.rs  filter=inject::env::
+-  .join("skill-fragments")
++  .join("skill-fragment")
+m5433 KILLED ran=8 failed=1
+test inject::env::tests::the_production_wiring_finds_the_obsidian_fragment_beside_the_bundled_skills_and_scratches_under_the_home ... FAILED
+test result: FAILED. 7 passed; 1 failed; 0 ignored; 0 measured; 233 filtered out; finished in 0.00s
+thread 'inject::env::tests::the_production_wiring_finds_the_obsidian_fragment_beside_the_bundled_skills_and_scratches_under_the_home' (1337223) panicked at crates/loom-skills/src/inject/env/tests.rs:10:5:
+  left: "pkg/assets/skill-fragment/obsidian-preflight.md"
+ right: "pkg/assets/skill-fragments/obsidian-preflight.md"
+== m5434 the-released-diff-is-a-human-route  file=crates/loom-gateway/src/lib.rs  filter=tier
+-  .route(Tier::Public, Verb::Get, "/api/projects/{id}/skills/{name}/released-diff", released_skills_routes::diff)
++  .route(Tier::Human, Verb::Get, "/api/projects/{id}/skills/{name}/released-diff", released_skills_routes::diff)
+m5434 KILLED ran=27 failed=2
+test released_skills_routes::tests::the_tiers_are_the_references_two_public_reads_and_a_human_readopt_and_none_is_reachable_remotely ... FAILED
+test tier::tests::the_table_is_exactly_the_routes_registered_and_the_test_routes_exist_only_when_asked_for ... FAILED
+test result: FAILED. 25 passed; 2 failed; 0 ignored; 0 measured; 547 filtered out; finished in 0.11s
+thread 'released_skills_routes::tests::the_tiers_are_the_references_two_public_reads_and_a_human_readopt_and_none_is_reachable_remotely' (1337770) panicked at crates/loom-gateway/src/released_skills_routes/tests.rs:156:5:
+  left: [(Get, "/api/projects/{id}/skills/released", Public), (Head, "/api/projects/{id}/skills/released", Public), (Post, "/api/projects/{id}/skills/{name}/readopt", Human), (Get, "/api/projects/{id}/skills/{name}/released-diff", Human), (Head, "/api/projects/{id}/skills/{name}/released-diff", Huma
+ right: [(Get, "/api/projects/{id}/skills/released", Public), (Head, "/api/projects/{id}/skills/released", Public), (Post, "/api/projects/{id}/skills/{name}/readopt", Human), (Get, "/api/projects/{id}/skills/{name}/released-diff", Public), (Head, "/api/projects/{id}/skills/{name}/released-diff", Pub
+thread 'tier::tests::the_table_is_exactly_the_routes_registered_and_the_test_routes_exist_only_when_asked_for' (1337818) panicked at crates/loom-gateway/src/tier.rs:377:13:
+  left: [(Get, "/api/version", Public, false), (Head, "/api/version", Public, false), (Get, "/api/deploy-status", Public, false), (Head, "/api/deploy-status", Public, false), (Get, "/api/web-bundle", Public, false), (Head, "/api/web-bundle", Public, false), (Get, "/api/sessions", Public, false), (He
+ right: [(Get, "/api/version", Public, false), (Head, "/api/version", Public, false), (Get, "/api/deploy-status", Public, false), (Head, "/api/deploy-status", Public, false), (Get, "/api/web-bundle", Public, false), (Head, "/api/web-bundle", Public, false), (Get, "/api/sessions", Public, false), (He
+== m5435 an-unknown-tracked-state-reads-untracked  file=crates/loom-gateway/src/released_skills_routes.rs  filter=released_skills_routes::
+-  Tracked::Unknown => "unknown",
++  Tracked::Unknown => "untracked",
+m5435 KILLED ran=19 failed=1
+test released_skills_routes::tests::a_copy_inside_a_repository_reads_unknown_under_the_fail_closed_check_and_its_readopt_is_a_409_that_says_so ... FAILED
+test result: FAILED. 18 passed; 1 failed; 0 ignored; 0 measured; 555 filtered out; finished in 0.16s
+thread 'released_skills_routes::tests::a_copy_inside_a_repository_reads_unknown_under_the_fail_closed_check_and_its_readopt_is_a_409_that_says_so' (1338132) panicked at crates/loom-gateway/src/released_skills_routes/tests.rs:352:5:
+  left: String("untracked")
+ right: "unknown"
+== m5436 a-readopt-of-an-unreleased-skill-is-a-409  file=crates/loom-gateway/src/released_skills_routes.rs  filter=released_skills_routes::
+-  ReAdoptCode::NotReleased => ApiError::not_found(&refusal.message),
++  ReAdoptCode::NotReleased => ApiError::new(ErrorKind::Conflict, refusal.message),
+m5436 KILLED ran=19 failed=2
+test released_skills_routes::tests::a_project_with_nothing_released_lists_none_and_a_diff_or_readopt_for_a_skill_that_is_not_released_is_a_404 ... FAILED
+test released_skills_routes::tests::a_readopt_refuses_a_wrong_fingerprint_with_the_disk_untouched_then_restores_the_store_copy_and_unlists_it ... FAILED
+test result: FAILED. 17 passed; 2 failed; 0 ignored; 0 measured; 555 filtered out; finished in 0.16s
+thread 'released_skills_routes::tests::a_project_with_nothing_released_lists_none_and_a_diff_or_readopt_for_a_skill_that_is_not_released_is_a_404' (1338567) panicked at crates/loom-gateway/src/released_skills_routes/tests.rs:261:5:
+  left: (409, Object {"error": String("'worker' is not currently released from Loom management at this project")})
+ right: (404, Object {"error": String("'worker' is not currently released from Loom management at this project")})
+thread 'released_skills_routes::tests::a_readopt_refuses_a_wrong_fingerprint_with_the_disk_untouched_then_restores_the_store_copy_and_unlists_it' (1338571) panicked at crates/loom-gateway/src/released_skills_routes/tests.rs:341:5:
+  left: (409, Object {"error": String("'a' is not currently released from Loom management at this project")})
+ right: (404, Object {"error": String("'a' is not currently released from Loom management at this project")})
+== m5437 a-vault-only-project-reads-as-having-a-doctrine-dir  file=crates/loom-gateway/src/released_skills_routes.rs  filter=released_skills_routes::
+-  const NO_DIR: &str = "this project has no shared doctrine dir";
++  const NO_DIR: &str = "this project has no doctrine dir";
+m5437 KILLED ran=19 failed=1
+test released_skills_routes::tests::a_vault_only_project_lists_nothing_and_answers_the_no_doctrine_dir_refusal_after_the_name_check ... FAILED
+test result: FAILED. 18 passed; 1 failed; 0 ignored; 0 measured; 555 filtered out; finished in 0.16s
+thread 'released_skills_routes::tests::a_vault_only_project_lists_nothing_and_answers_the_no_doctrine_dir_refusal_after_the_name_check' (1338978) panicked at crates/loom-gateway/src/released_skills_routes/tests.rs:212:5:
+  left: (404, Object {"error": String("this project has no doctrine dir")})
+ right: (404, Object {"error": String("this project has no shared doctrine dir")})
+== m5438 the-name-is-checked-after-the-directory  file=crates/loom-gateway/src/released_skills_routes.rs  filter=released_skills_routes::
+-      let project = project_of(&state, id).await?;
+    valid_name(&name)?;
+    if project.repo_path.is_empty() {
+        return Err(ApiError::not_found(NO_DIR));
+    }
+    let (injector, cwd) = (state.skills.injector.clone(), PathBuf::from(project.repo_path));
+    let mut paths
++      let project = project_of(&state, id).await?;
+    if project.repo_path.is_empty() {
+        return Err(ApiError::not_found(NO_DIR));
+    }
+    valid_name(&name)?;
+    let (injector, cwd) = (state.skills.injector.clone(), PathBuf::from(project.repo_path));
+    let mut paths
+m5438 KILLED ran=19 failed=1
+test released_skills_routes::tests::a_vault_only_project_lists_nothing_and_answers_the_no_doctrine_dir_refusal_after_the_name_check ... FAILED
+test result: FAILED. 18 passed; 1 failed; 0 ignored; 0 measured; 555 filtered out; finished in 0.16s
+thread 'released_skills_routes::tests::a_vault_only_project_lists_nothing_and_answers_the_no_doctrine_dir_refusal_after_the_name_check' (1339373) panicked at crates/loom-gateway/src/released_skills_routes/tests.rs:216:5:
+  left: (404, Object {"error": String("this project has no shared doctrine dir")})
+ right: (400, Object {"error": String("invalid skill name")})
+TREE AFTER
+tree-hash-1 (sha1 of git ls-files -s): b9cee4519a164a0a420b0e21cfa6ae729e9d86ad
+tree-hash-2 (sha256 of sorted per-file sha256 of crates/**/*.rs): e1aed962be3524dfbac35ebb594852624bef442cb6ac0e0dc5c7a7efa9d4f324
+EXIT=0

@@ -1,0 +1,14 @@
+RAM-GATE FreePhysicalMemory=2862604KB min=2621440KB waited=11s at 2026-12-10T13:35:52.789Z
+FAIL  real tree: round files load without error mainline-watch-race-guards.mjs: b1-db-round8.tsv and b1-fsgit-round33.tsv (different families) disagree
+FAIL  real tree: every round row is already in b1-tests.tsv boot-reconcile-keep-work.mjs
+PASS  real tree: round rows are numerous enough to be the real corpus
+FAIL  a tampered round note is reported as drift on exactly that test ["task-version-migration.mjs","boot-reconcile-keep-work.mjs"]
+FAIL  the later round of the same family wins, with its own row content {"status":"scenario","scenarios":["mcp-operator-project-reads-mask-session-env-and-alert-webhook","mcp-operator-masked-echo-is-refused-and-configure-responses-never-echo-secrets"],"note":"pinned in part (card 58719103 round 1, see b1-mcp-round1.tsv): list_all_projects, project_get and project_update on the Lead and the Setup Assistant mask sessionEnv as same-length bullets, keep sibling config verbatim and a","disposition":"pinned in part","file":"b1-mcp-round7.tsv","round":7,"family":"mcp"}
+PASS  the superseded earlier row is listed with old and new status and round
+PASS  a test whose rows disagree across two families is an error
+PASS  a later round number in another family does not override: it is still an error
+PASS  a b1-review row for a test a round owns is reported as shadowed
+FAIL  real tree: no b1-review row is shadowed by a round b1-review.tsv row boot-reconcile-keep-work.mjs is shadowed by b1-fsgit-round33.tsv: delete it
+PASS  a later round of one family that differs only in disposition supersedes the earlier row
+b1-rounds-selftest.mjs failed (exit 1): no scenario was run
+EXIT=1

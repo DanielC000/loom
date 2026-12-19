@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m4239-the-periodic-snapshot-ignores-an-interval-of-zero",
+  "firstPass": "killed",
+  "scenario": "db-backup-b-the-periodic-snapshot-keeps-only-the-newest-by-modified-time-and-never-touches-another-file-and-is-off-when-disabled",
+  "check": "(interval 0) no periodic snapshot followed the boot one -- expected [\"loom-2026-12-03T05-49-10.729Z.db\"] got [\"loom-2026-12-03T05-49-12.186Z.db\",\"loom-2026-12-03T05-49-12.590Z.db\",\"loom-2026-12-03T05-49-12.992Z.db\",\"loom-2026-12-03T05-49-13.396Z.db\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(interval 0) no periodic snapshot followed the boot one -- expected [\"loom-2026-12-03T05-49-22.141Z.db\"] got [\"loom-2026-12-03T05-49-23.611Z.db\",\"loom-2026-12-03T05-49-24.012Z.db\",\"loom-2026-12-03T05-49-24.412Z.db\",\"loom-2026-12-03T05-49-24.813Z.db\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(interval 0) no periodic snapshot followed the boot one -- expected [\"loom-2026-12-03T05-49-33.935Z.db\"] got [\"loom-2026-12-03T05-49-35.392Z.db\",\"loom-2026-12-03T05-49-35.803Z.db\",\"loom-2026-12-03T05-49-36.204Z.db\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "2bc41944950d877c047ee6a4f2e4f3b02902c229",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-03T05:48:39.329Z"
+ }
+]

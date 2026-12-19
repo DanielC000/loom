@@ -1,0 +1,13 @@
+diff --git a/crates/loom-gateway/src/token_sockets.rs b/crates/loom-gateway/src/token_sockets.rs
+index 6696bf1eb..10dc39118 100644
+--- a/crates/loom-gateway/src/token_sockets.rs
++++ b/crates/loom-gateway/src/token_sockets.rs
+@@ -130,7 +130,7 @@ impl TokenSockets {
+     /// Tells every socket of `token_id` to close with this change, and forgets them all at once. Returns how many were told.
+     pub fn close_all(&self, token_id: &str, change: TokenChange) -> usize {
+         let Some(sockets) = self.registry().by_token.remove(token_id) else { return 0 };
+-        sockets.into_values().filter_map(|close| close.send(change).ok()).count()
++        sockets.into_values().take(1).filter_map(|close| close.send(change).ok()).count()
+     }
+ 
+     #[cfg(test)]

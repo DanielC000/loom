@@ -1,0 +1,6 @@
+[
+  {"id":"m6641","name":"the-probe-timeout-drops-the-tree-kill","file":"crates/loom/src/spawn/claude_version.rs","old":"if let (Some(taskkill), Some(pid)) = (taskkill, child.id()) {","new":"if let (Some(taskkill), Some(pid)) = (taskkill.filter(|_| false), child.id()) {","crate":"loom","filter":"a_timed_out_cmd_probe_takes_down_the_process_it_started"},
+  {"id":"m6642","name":"the-windows-candidate-is-built-with-path-join-again","file":"crates/loom/src/spawn/claude_bin.rs","old":"PathBuf::from(format!(\"{dir}{separator}{file}\"))","new":"Path::new(&dir).join(file)","crate":"loom","filter":"windows_candidates_are_joined_as_path_win32_join_does"},
+  {"id":"m6643","name":"the-windows-path-separator-is-a-colon","file":"crates/loom/src/spawn/claude_bin.rs","old":"let separator = if windows { ';' } else { ':' };","new":"let separator = ':';","crate":"loom","filter":"windows_path_entries_split_at_semicolons_in_order"},
+  {"id":"m6644","name":"the-output-cap-no-longer-ends-the-probe-early","file":"crates/loom/src/spawn/claude_version.rs","old":"if out.len() as u64 > MAX_STDOUT_BYTES {","new":"if false {","crate":"loom","filter":"a_probe_that_floods_stdout_is_cut_at_once"}
+]

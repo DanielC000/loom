@@ -1,0 +1,12 @@
+--- a/crates/loom/src/rate_limit/watcher.rs
++++ b/crates/loom/src/rate_limit/watcher.rs
+@@ -165,9 +165,6 @@
+         let reads = self.episode_reads(id).await?;
+         let window = self.recovery_window(id, now_ms, deadline, reads.grace_ms).await?;
+         let lifted = self.replay(id, role, now_ms, reads, window).await?;
+-        if !lifted {
+-            self.succeed(id).await?;
+-        }
+         Ok(lifted)
+     }
+ 

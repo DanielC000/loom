@@ -1,0 +1,134 @@
+[
+ {
+  "id": "m2284-a-recycled-session-with-a-successor-is-reconciled-as-a-dead-successor",
+  "firstPass": "killed",
+  "scenario": "db-a-a-manager-recycled-twice-before-its-successor-started-keeps-the-link-of-the-middle-manager",
+  "check": "the middle manager is still recycled from the first and the last from the middle -- expected [\"fadc8774-c915-4c55-8f87-9dfeff078d24\",\"b856ad74-0654-49dd-8824-682593295798\"] got [null,\"b856ad74-0654-49",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the middle manager is still recycled from the first and the last from the middle -- expected [\"d5ff1835-bbcd-47e9-b7db-e89fba9c4fbf\",\"eefc99c0-edf6-4ae8-9f71-0e58c68775dd\"] got [null,\"eefc99c0-edf6-4a",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the middle manager is still recycled from the first and the last from the middle -- expected [\"7f34dfdc-e3c2-4379-a69e-a002a43787d8\",\"8bcc483f-142d-4904-a169-5b0fcdc43961\"] got [null,\"8bcc483f-142d-49",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "1928ccc2758ebaf86d9c2b3fc35bd60665746ad6",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T22:35:05.910Z"
+ },
+ {
+  "id": "m2316-the-unmerged-work-of-a-stopped-worker-is-not-listed-as-dangling",
+  "firstPass": "killed",
+  "scenario": "db-a-a-worker-recycle-successor-that-dies-before-session-start-is-unlinked-and-reported-to-its-manager",
+  "check": "worker_list shows the predecessor's unmerged work as dangling and the successor that never started as none -- expected [true,false] got [false,false]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "worker_list shows the predecessor's unmerged work as dangling and the successor that never started as none -- expected [true,false] got [false,false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "worker_list shows the predecessor's unmerged work as dangling and the successor that never started as none -- expected [true,false] got [false,false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "1928ccc2758ebaf86d9c2b3fc35bd60665746ad6",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T22:35:05.910Z"
+ },
+ {
+  "id": "m2317-a-gate-notice-handed-over-at-once-leaves-the-fallback-wake-pending",
+  "firstPass": "killed",
+  "scenario": "db-a-a-gate-completion-notice-handed-over-at-once-cancels-the-fallback-wake-set-while-the-gate-ran",
+  "check": "only the wake set before the gate started is left -- expected [\"wake before the gate\"] got [\"fallback wake for the gate\",\"wake before the gate\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "only the wake set before the gate started is left -- expected [\"wake before the gate\"] got [\"fallback wake for the gate\",\"wake before the gate\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "only the wake set before the gate started is left -- expected [\"wake before the gate\"] got [\"fallback wake for the gate\",\"wake before the gate\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "1928ccc2758ebaf86d9c2b3fc35bd60665746ad6",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T22:35:05.910Z"
+ }
+]

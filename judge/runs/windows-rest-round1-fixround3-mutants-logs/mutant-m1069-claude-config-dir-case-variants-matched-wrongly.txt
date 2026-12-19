@@ -1,0 +1,12 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  rest-sessionenv-claude-config-dir-and-dotted-keys-are-refused  a sessionEnv key named CLAUDE_CONFIG_DIR or containing a dot, or an own __proto__ key, fails the whole config PATCH with a 400 naming the key and the reason, and nothing of that write is stored  (18 checks, 2684ms)
+        x a mixed-case spelling is refused too -> HTTP 400 -- got 200: {"id":"962e77d1-63a0-4e8c-a357-58f9d028cb9e","name":"p-16672-mwl55553-1","repoPath":"<home>\\AppData\\Local\\Temp\\ljr-bSWaqo","vaultPath":"","config":{"sessionEnv":{"JUDGE_PROBE_KEEP":"••••••••••","Claude_Config_Dir":"••"}},"createdAt":"2026-11-17T20:24:32.623Z","archivedAt":null,"reserve
+        x and the stored key set is still exactly the one plain key -- expected ["JUDGE_PROBE_KEEP"] got ["Claude_Config_Dir","JUDGE_PROBE_KEEP"]
+
+0/1 scenarios green (stopped at first red: --bail), 18 checks, 0 skipped
+
+--- stderr ---
+(node:16672) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

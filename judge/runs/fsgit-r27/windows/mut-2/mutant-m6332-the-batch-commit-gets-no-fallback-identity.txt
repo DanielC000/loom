@@ -1,0 +1,22 @@
+judge: target=unset elements=2 daemon=C:\Program Files\nodejs\node.exe <home>\.loom-worktrees\c36e8691-44d8-44ae-91ed-1bae3c632b33\rust-port\79193176150c\packages\daemon\.judge-mutant-m6332-the-batch-commit-gets-no-fallback-identity\index.js
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+        > callSettled b1-fsgit-r27-batch-identity.mjs:19<-runner.mjs:280 merge_batch: went pending (op 808daca7-efd1-4cf2-8f24-49b9642a736c) 12419ms
+FAIL  merge-batch-with-no-git-identity-commits-under-the-fallback-identity-and-keeps-the-workers-author  a merge_batch on a host with no git identity lands the candidate's commit with the worker's own author and Loom's fallback identity as committer  (1 checks, 59365ms)
+        ! Error: merge_batch op 808daca7-efd1-4cf2-8f24-49b9642a736c settled skipped (batchLanded false, batchBranchCount 0 of 2): not a batch whose every candidate was assembled and landed, so its result is never replayed; read it with batchVerdictOfOp |     at batchResultOfLanded (file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/79193176150c/judge/lib/verdict-of-op.mjs:72:114) |     at process.processTicksAndRejections (node:internal/process/task_queues:105:5) |     at async S.own [as run] (file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/79193176150c/judge/scenarios/b1-fsgit-r27-batch-identity.mjs:19:14)
+        > callSettled b1-fsgit-r27-batch-identity.mjs:19<-runner.mjs:280 merge_batch: answered 6300ms
+PASS  merge-batch-keeps-a-repository-identity-as-the-committer  a merge_batch in a repository that has its own identity lands the commit with that identity as committer, never the fallback  (3 checks, 51720ms)
+        > callSettled b1-fsgit-r27-batch-identity.mjs:19<-runner.mjs:280 merge_batch: answered 6371ms
+PASS  merge-batch-keeps-a-configured-name-with-an-email-from-the-environment-as-the-committer  a merge_batch with the name in the repository config and the email only in the EMAIL variable lands the commit with that name and that address as committer  (3 checks, 50858ms)
+        > callSettled b1-fsgit-r27-batch-identity.mjs:19<-runner.mjs:280 merge_batch: answered 6259ms
+PASS  merge-batch-keeps-an-identity-given-only-by-the-git-variables-as-the-committer  a merge_batch with the identity only in the GIT_AUTHOR_* and GIT_COMMITTER_* variables lands the commit with the committer from them  (3 checks, 50610ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+3/4 scenarios green, 10 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:4664) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] merge-batch-with-no-git-identity-commits-under-the-fallback-identity-and-keeps-the-workers-author: kept <home>\AppData\Local\Temp\judge-failures\merge-batch-with-no-git-identity-commits-under-the-fallback-identity-and-keeps-t-1796715825328.log
+
+EXIT=1

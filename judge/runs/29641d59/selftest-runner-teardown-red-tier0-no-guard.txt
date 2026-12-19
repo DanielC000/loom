@@ -1,0 +1,11 @@
+RAM-GATE FreePhysicalMemory=6919308KB min=2621440KB waited=0s at 2026-12-11T17:40:52.824Z
+file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/d3452556c34b/judge/lib/teardown.mjs:124
+export const companionIds = async (api) => ((await api.get("/api/companion/config")).json ?? []).map((x) => x.sessionId);
+                                                                                                 ^
+
+TypeError: ((intermediate value).json ?? []).map is not a function
+    at companionIds (file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/d3452556c34b/judge/lib/teardown.mjs:124:98)
+    at async file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/d3452556c34b/judge/tools/runner-teardown-selftest.mjs:49:20
+
+Node.js v22.16.0
+EXIT=1

@@ -1,0 +1,12 @@
+--- a/crates/loom/src/rate_limit/clear.rs
++++ b/crates/loom/src/rate_limit/clear.rs
+@@ -75,9 +75,6 @@
+     /// that nothing else would wake. A session that was not held records no resume (@decision 9a9e6249).
+     async fn resume(&self, id: &str, role: Option<&str>) -> Result<bool, StoreError> {
+         if !self.host.resume_after_rate_limit(id).await {
+-            if role == Some("manager") && self.host.is_alive(id) {
+-                self.host.drain_cap_queue(id);
+-            }
+             return Ok(false);
+         }
+         self.store.session_record_rate_limit_resume(id.to_owned(), iso_now()).await?;

@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m4042-a-snoozed-manager-is-told-its-answered-question-eight-seconds-late",
+  "firstPass": "killed",
+  "scenario": "pty-answered-question-its-manager-has-not-pulled-for-fifteen-minutes-draws-one-re-nudge-each-and-none-for-a-young-pending-consumed-or-notice-question-a-snoozed-paused-or-done-manager",
+  "check": "(control) the snoozed manager, judged by every tick since, is still told nothing -- expected 0 got 1",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(control) the snoozed manager, judged by every tick since, is still told nothing -- expected 0 got 1",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(control) the snoozed manager, judged by every tick since, is still told nothing -- expected 0 got 1",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "0f0a0fb869a275a433be28cd57561d01dfe01d7c",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T05:30:28.779Z"
+ }
+]

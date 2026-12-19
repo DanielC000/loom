@@ -1,0 +1,49 @@
+RAM-GATE FreePhysicalMemory=4881340KB min=524288KB waited=0s at 2026-12-16T16:16:37.452Z
+# MemAvailable=11003420kB min=6815744kB
+# source sha (git get-tar-commit-id of the uploaded archive): 3ed9cb9dd2e707260585c35fa6618d7a64c49f0c
+# leg: mutant  args: 
+# rustc 1.99.0 (b940084d7 2026-09-28)
+TREE BEFORE
+tree-hash-1 (sha1 of git ls-files -s): 3a889348623134dbcc09960256ae0ae4bf2df24c
+tree-hash-2 (sha256 of sorted per-file sha256 of crates/**/*.rs): 24bcc4f2ce087e6aa0a88e86cb4f352c091dfb103c132f55a437c8de58bdd78b
++ git apply --check <home>/loom-judge/r-43808cfa-r2/e4-no-size-bound.patch
++ git apply <home>/loom-judge/r-43808cfa-r2/e4-no-size-bound.patch
+ crates/loom-engine/src/claude_usage.rs | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
++ nice -n 10 cargo test -j 4 --locked -p loom-engine --no-fail-fast -- --test-threads=4 claude_usage
+   Compiling loom-engine v0.0.0 (<home>/loom-judge/r-43808cfa-r2/tree/crates/loom-engine)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.51s
+     Running unittests src/lib.rs (target/debug/deps/loom_engine-24533fc4ecdb39b9)
+
+running 30 tests
+test claude_usage::tests::a_held_record_is_limited_armed_and_has_no_retry_after ... ok
+test claude_usage::tests::a_corrupt_or_non_object_record_is_not_limited_but_is_armed_so_it_can_be_cleared ... ok
+test claude_usage::tests::a_directory_at_the_path_is_held ... ok
+test claude_usage::tests::a_limited_record_is_armed ... ok
+test claude_usage::tests::a_missing_record_is_not_limited_armed_or_retrying ... ok
+test claude_usage::tests::a_missing_record_reads_as_missing ... ok
+test claude_usage::tests::a_passed_reset_has_no_retry_after_and_is_clear_even_for_a_fresh_hit ... ok
+test claude_usage::tests::a_path_that_cannot_be_inspected_is_held_not_missing ... ok
+test claude_usage::tests::a_fifo_at_the_path_is_held_and_the_read_returns ... ok
+test claude_usage::tests::a_record_creates_the_missing_tmp_directory_and_leaves_no_temp_file_behind ... ok
+memory allocation of 9223372036854775761 bytes failed
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+error: test failed, to rerun pass `-p loom-engine --lib`
+
+Caused by:
+  process didn't exit successfully: `<home>/loom-judge/r-43808cfa-r2/tree/target/debug/deps/loom_engine-24533fc4ecdb39b9 --test-threads=4 claude_usage` (signal: 6, SIGABRT: process abort signal)
+   Doc-tests loom_engine
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: 1 target failed:
+    `-p loom-engine --lib`
+EXIT=101
++ git checkout -- .
+TREE AFTER
+tree-hash-1 (sha1 of git ls-files -s): 3a889348623134dbcc09960256ae0ae4bf2df24c
+tree-hash-2 (sha256 of sorted per-file sha256 of crates/**/*.rs): 24bcc4f2ce087e6aa0a88e86cb4f352c091dfb103c132f55a437c8de58bdd78b
+GIT-DIFF-LINES=0
+EXIT=0

@@ -1,0 +1,5 @@
+m6698: neither the shared flag nor a gone registry counts as a shutdown (spec mutants-r6.json)
+file: crates/loom-session/src/registry.rs, in `WeakRegistry::is_shutting_down`
+-        self.closed.load(Ordering::SeqCst) || self.inner.strong_count() == 0
++        false
+red log: mut-r6.txt (KILLED by both `a_slow_kill` tests (an exit writes its row; a run's files stay). The two halves were not mutated separately)

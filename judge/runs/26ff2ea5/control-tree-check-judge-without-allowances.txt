@@ -1,0 +1,6 @@
+RAM-GATE FreePhysicalMemory=4664008KB min=2621440KB waited=1s at 2026-12-05T12:43:44.101Z
+judge/runs/df9ab64d-r11/win-mut/mutant-m3402-new-deletes-the-archived-rows.txt: names a JUDGE_SCRUB_BARE_NAMES user
+judge/runs/df9ab64d-r11/win-mut-final/mutant-m3402-new-deletes-the-archived-rows.txt: names a JUDGE_SCRUB_BARE_NAMES user
+judge/runs/df9ab64d-r11f/win-mut/mutant-m3402-new-deletes-the-archived-rows.txt: names a JUDGE_SCRUB_BARE_NAMES user
+problems=3
+EXIT=1

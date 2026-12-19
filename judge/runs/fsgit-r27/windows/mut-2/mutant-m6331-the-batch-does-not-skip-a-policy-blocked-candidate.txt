@@ -1,0 +1,20 @@
+judge: target=unset elements=2 daemon=C:\Program Files\nodejs\node.exe <home>\.loom-worktrees\c36e8691-44d8-44ae-91ed-1bae3c632b33\rust-port\79193176150c\packages\daemon\.judge-mutant-m6331-the-batch-does-not-skip-a-policy-blocked-candidate\index.js
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+        > callSettled b1-fsgit-r27-batch-policy.mjs:28<-runner.mjs:280 merge_batch: answered 8692ms
+FAIL  merge-batch-lands-the-unblocked-candidates-and-reports-the-policy-blocked-one-not-started-until-its-policy-is-met  a merge_batch of three candidates with one blocked by a card policy lands the two others, reports the blocked one in fallback as not started with the policy's refusal and no landing of its own, and a later solo confirm after a waiver lands it, the refusal not cached  (7 checks, 76305ms)
+        x the unblocked candidates landed and the blocked one did not -- expected [["loom/599dbf7b00b5","loom/69fa00537ac9"],false,true,true] got [["loom/599dbf7b00b5","loom/69fa00537ac9","loom/e2690ed98892"],true,true,true]
+        > callSettled b1-fsgit-r27-batch-policy.mjs:43<-runner.mjs:280 merge_batch: answered 6022ms
+FAIL  merge-batch-of-a-blocked-and-a-good-candidate-lands-only-the-good-one-and-reports-the-blocked-one-not-started  a merge_batch of two candidates with one blocked by a card policy lands the good one and reports the blocked one in fallback as not started with the policy's refusal, nothing of it landed  (4 checks, 51716ms)
+        x the good candidate landed and the blocked one did not -- expected [true,false] got [true,true]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/2 scenarios green, 11 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:27756) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] merge-batch-lands-the-unblocked-candidates-and-reports-the-policy-blocked-one-not-started-until-its-policy-is-met: kept <home>\AppData\Local\Temp\judge-failures\merge-batch-lands-the-unblocked-candidates-and-reports-the-policy-blocked-one-no-1796715402148.log
+[diag] merge-batch-of-a-blocked-and-a-good-candidate-lands-only-the-good-one-and-reports-the-blocked-one-not-started: kept <home>\AppData\Local\Temp\judge-failures\merge-batch-of-a-blocked-and-a-good-candidate-lands-only-the-good-one-and-report-1796715453890.log
+
+EXIT=1

@@ -1,0 +1,132 @@
+RAM-GATE FreePhysicalMemory=3405708KB min=524288KB waited=0s at 2026-12-10T15:01:32.192Z
+judgebox run, commit e7f3ce3a9d3908b8f9494fc9cbd89bca442b87c4 tree ab7183899b845d46cb620c779e5b438eb9485e67 (card e004f55a, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/e004f55a/mutants.json m6854 m6855 m6856 m6861 m6863 m6864 m6865 m6866 m6867 m6868 m6869 m6870 m6871
+MEM MemAvailable: 10911944 kB
+== control (unmutated): loom recycle_late a_row_whose_finish_fails  ran=1 failed=0
+== m6854 settle-retirement-is-not-recorded-first  file=crates/loom/src/recover/late/settle.rs  filter=a_row_whose_finish_fails
+-  fin.retired.insert(fresh_id.to_owned());
++  let _ = fresh_id;
+m6854 KILLED ran=1 failed=1
+test a_row_whose_finish_fails_keeps_its_marker_but_its_successor_is_already_retired ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 19 filtered out; finished in 0.30s
+thread 'a_row_whose_finish_fails_keeps_its_marker_but_its_successor_is_already_retired' (389950) panicked at crates/loom/tests/recycle_late.rs:321:5:
+  left: {}
+ right: {"F"}
+== control (unmutated): loom recycle_late a_recovered_lineage_is_archived  ran=1 failed=0
+== m6855 settle-marker-is-never-cleared-after-recovery  file=crates/loom/src/recover/late/settle.rs  filter=a_recovered_lineage_is_archived
+-  cx.store.recycle_clear_settle_pending(predecessor_id.to_owned()).await?;
++  ();
+m6855 KILLED ran=1 failed=1
+test a_recovered_lineage_is_archived_resumed_announced_and_only_then_its_marker_clears ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 19 filtered out; finished in 0.30s
+thread 'a_recovered_lineage_is_archived_resumed_announced_and_only_then_its_marker_clears' (391207) panicked at crates/loom/tests/recycle_late.rs:259:5:
+  left: Some("F")
+ right: None
+== control (unmutated): loom recycle_late a_recovered_lineage  ran=2 failed=0
+== m6856 settle-recovered-never-retires-or-archives-the-successor  file=crates/loom/src/recover/late/settle.rs  filter=a_recovered_lineage
+-  retire_and_archive(cx, moved, fin).await?;
++  ();
+m6856 KILLED ran=2 failed=2
+test a_recovered_lineage_is_archived_resumed_announced_and_only_then_its_marker_clears ... FAILED
+test a_recovered_lineage_whose_predecessor_will_not_resume_is_stranded_visibly_and_the_successor_stays_retired ... FAILED
+test result: FAILED. 0 passed; 2 failed; 0 ignored; 0 measured; 18 filtered out; finished in 0.37s
+thread 'a_recovered_lineage_is_archived_resumed_announced_and_only_then_its_marker_clears' (392474) panicked at crates/loom/tests/recycle_late.rs:253:5:
+  left: {}
+ right: {"F"}
+thread 'a_recovered_lineage_whose_predecessor_will_not_resume_is_stranded_visibly_and_the_successor_stays_retired' (392475) panicked at crates/loom/tests/recycle_late.rs:299:5:
+== m6861 dead-successor-unlinks-another-predecessors-link  file=crates/loom/src/recover/late/shared.rs  filter=a_recovered_lineage
+-  if fresh.recycled_from.as_deref() == Some(predecessor_id) {
++  if fresh.recycled_from.as_deref() != Some(predecessor_id) {
+m6861 KILLED ran=2 failed=1
+test a_recovered_lineage_is_archived_resumed_announced_and_only_then_its_marker_clears ... FAILED
+test result: FAILED. 1 passed; 1 failed; 0 ignored; 0 measured; 18 filtered out; finished in 0.41s
+thread 'a_recovered_lineage_is_archived_resumed_announced_and_only_then_its_marker_clears' (393105) panicked at crates/loom/tests/recycle_late.rs:261:5:
+  left: Some("P")
+ right: None
+== control (unmutated): loom recycle_late only_the_exact_halted_banner  ran=1 failed=0
+== m6863 halted-clears-any-orphaned-fleet-banner  file=crates/loom/src/recover/late/halted.rs  filter=only_the_exact_halted_banner
+-  text.contains(&ours)
++  text.contains("[loom:orphaned-fleet]")
+m6863 KILLED ran=1 failed=1
+test only_the_exact_halted_banner_is_cleared_never_another_orphaned_fleet_banner ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 19 filtered out; finished in 0.32s
+thread 'only_the_exact_halted_banner_is_cleared_never_another_orphaned_fleet_banner' (394365) panicked at crates/loom/tests/recycle_late.rs:545:5:
+  left: None
+ right: Some("[loom:orphaned-fleet] a different banner")
+== control (unmutated): loom recycle_late consolidat  ran=3 failed=0
+== m6864 halted-worker-detail-cap-is-21  file=crates/loom/src/recover/late/halted.rs  filter=consolidat
+-  const CONSOLIDATED_WORKER_DETAIL_MAX: usize = 20;
++  const CONSOLIDATED_WORKER_DETAIL_MAX: usize = 21;
+m6864 KILLED ran=3 failed=1
+test the_consolidated_worker_list_is_capped_and_says_so ... FAILED
+test result: FAILED. 2 passed; 1 failed; 0 ignored; 0 measured; 17 filtered out; finished in 0.43s
+thread 'the_consolidated_worker_list_is_capped_and_says_so' (395705) panicked at crates/loom/tests/recycle_late.rs:644:5:
+  left: (Some(21), Bool(false), Number(21))
+ right: (Some(20), Bool(true), Number(21))
+== control (unmutated): loom recycle_late a_both_dead_lineage  ran=1 failed=0
+== m6865 halted-consolidated-set-is-never-filled  file=crates/loom/src/recover/late/halted.rs  filter=a_both_dead_lineage
+-  fin.consolidated.insert(predecessor_id.to_owned());
++  let _ = ();
+m6865 KILLED ran=1 failed=1
+test a_both_dead_lineage_is_consolidated_as_bookkeeping_and_the_predecessor_joins_the_consolidated_set ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 19 filtered out; finished in 0.31s
+thread 'a_both_dead_lineage_is_consolidated_as_bookkeeping_and_the_predecessor_joins_the_consolidated_set' (396966) panicked at crates/loom/tests/recycle_late.rs:606:5:
+  left: ({}, {"F"})
+ right: ({"P"}, {"F"})
+== m6866 halted-lists-the-non-worker-children  file=crates/loom/src/recover/late/halted.rs  filter=a_both_dead_lineage
+-  c.role.as_deref() == Some("worker")
++  c.role.as_deref() != Some("worker")
+m6866 KILLED ran=1 failed=1
+test a_both_dead_lineage_is_consolidated_as_bookkeeping_and_the_predecessor_joins_the_consolidated_set ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 19 filtered out; finished in 0.31s
+thread 'a_both_dead_lineage_is_consolidated_as_bookkeeping_and_the_predecessor_joins_the_consolidated_set' (397595) panicked at crates/loom/tests/recycle_late.rs:625:5:
+  left: (String("X1"), Null)
+ right: (String("W1"), String("t1"))
+== control (unmutated): loom recycle_late a_consolidation_rerun  ran=1 failed=0
+== m6867 halted-consolidation-rerun-files-again  file=crates/loom/src/recover/late/halted.rs  filter=a_consolidation_rerun
+-  if already {
++  if false && already {
+m6867 KILLED ran=1 failed=1
+test a_consolidation_rerun_files_no_second_event ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 19 filtered out; finished in 0.41s
+thread 'a_consolidation_rerun_files_no_second_event' (398858) panicked at crates/loom/tests/recycle_late.rs:666:5:
+  left: 2
+ right: 1
+== control (unmutated): loom recycle_late a_rerun_after_the_completion  ran=1 failed=0
+== m6868 halted-recovered-rerun-nudges-again  file=crates/loom/src/recover/late/halted.rs  filter=a_rerun_after_the_completion
+-  if completed(&events, "recycle_fleet_recovered", fresh_id) {
++  if false && completed(&events, "recycle_fleet_recovered", fresh_id) {
+m6868 KILLED ran=1 failed=1
+test a_rerun_after_the_completion_was_filed_only_clears_the_marker_and_nudges_nobody ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 19 filtered out; finished in 0.30s
+thread 'a_rerun_after_the_completion_was_filed_only_clears_the_marker_and_nudges_nobody' (400126) panicked at crates/loom/tests/recycle_late.rs:585:5:
+== control (unmutated): loom recycle_late a_stranded_lineage_says  ran=1 failed=0
+== m6869 stranded-reason-ignores-the-ready-unlinked-case  file=crates/loom/src/recover/late/settle.rs  filter=a_stranded_lineage_says
+-  if stranded.successor_reached_ready_but_unlinked {
++  if false && stranded.successor_reached_ready_but_unlinked {
+m6869 KILLED ran=1 failed=1
+test a_stranded_lineage_says_which_way_it_got_there ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 19 filtered out; finished in 0.38s
+thread 'a_stranded_lineage_says_which_way_it_got_there' (401441) panicked at crates/loom/tests/recycle_late.rs:486:5:
+== control (unmutated): loom recycle_late will_not_resume  ran=2 failed=0
+== m6870 stranded-predecessor-stays-archived  file=crates/loom/src/recover/late/settle.rs  filter=will_not_resume
+-  store.session_restore(predecessor_id.to_owned()).await?;
++  ();
+m6870 KILLED ran=2 failed=1
+test a_recovered_lineage_whose_predecessor_will_not_resume_is_stranded_visibly_and_the_successor_stays_retired ... FAILED
+test result: FAILED. 1 passed; 1 failed; 0 ignored; 0 measured; 18 filtered out; finished in 0.47s
+thread 'a_recovered_lineage_whose_predecessor_will_not_resume_is_stranded_visibly_and_the_successor_stays_retired' (402703) panicked at crates/loom/tests/recycle_late.rs:301:5:
+  left: Some("2026-01-01T00:00:00.000Z")
+ right: None
+== control (unmutated): loom recycle_late a_deferred_successor_that_will_not_resume  ran=1 failed=0
+== m6871 deferred-handback-skips-the-question-reparent  file=crates/loom/src/recover/late/settle.rs  filter=a_deferred_successor_that_will_not_resume
+-  store.recycle_reparent_questions(from.clone(), to.clone()).await?;
++  ();
+m6871 KILLED ran=1 failed=1
+test a_deferred_successor_that_will_not_resume_hands_everything_back_to_the_predecessor ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 19 filtered out; finished in 0.36s
+thread 'a_deferred_successor_that_will_not_resume_hands_everything_back_to_the_predecessor' (403968) panicked at crates/loom/tests/recycle_late.rs:425:9:
+  left: Some("F")
+ right: Some("P")
+EXIT-mutants=0
+EXIT=0

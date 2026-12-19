@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m6572-the-boot-sweep-scans-the-checked-out-branch-at-every-site-alone",
+  "firstPass": "killed",
+  "scenario": "boot-sweep-finalizes-a-worker-landed-on-the-mainline-branch-and-keeps-one-landed-only-on-the-branch-the-checkout-was-diverted-to",
+  "check": "the stray-landed worker was not: no merge done event, its card not done, its worktree and branch kept -- expected [0,false,true,true] got [1,true,false,false]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the stray-landed worker was not: no merge done event, its card not done, its worktree and branch kept -- expected [0,false,true,true] got [1,true,false,false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the stray-landed worker was not: no merge done event, its card not done, its worktree and branch kept -- expected [0,false,true,true] got [1,true,false,false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "96efb6d04cab738a219f612f700dcd3cd6039736",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-09T03:15:21.581Z"
+ }
+]

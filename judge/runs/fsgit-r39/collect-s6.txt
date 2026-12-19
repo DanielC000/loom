@@ -1,0 +1,3 @@
+collected 3 files into <home>\.loom\tmp\scratch\243d946c-bab8-4fba-93e5-837c9bdef87a/col-s6
+linux-scenarios	EXIT=1	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=fbfadaf6e42f38bf9734105983fae9faf0528cbe	run=unset.unset
+EXIT=0

@@ -1,0 +1,17 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-130a1c0ee7c0983556529b5da2cf55554cc0af65-c129866a-lane1/packages/daemon/.judge-mutant-m7113-untracked-claude-counts-as-work-r35/index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+FAIL  boot-reconcile-classifies-a-stopped-worktree-by-the-shape-of-its-git-status  after a restart, stopped workers with a tracked edit, a mixed tree or a tracked .claude edit keep their worktree; a clean one, a staged skill file or an untracked .claude path do not  (9 checks, 176001ms)
+        x the boot's worktree pass finished: the four clean workers' worktrees and then their merged branches are gone -- expected true got false
+        x the clean worker, the staged skill file worker and the two untracked .claude path workers lose their directory and their branch -- expected [[false,false,false,false],[true,true,true,true]] got [[false,false,true,true],[true,true,false,false]]
+        x the retained list names exactly the three kept workers -- expected ["558030cb-f081-48a2-aeb7-50d8c8401768","76473746-7bcb-4848-824d-eaa735747b78","9e0de17c-a725-4e3b-aa28-bb8bf50381cd"] got ["558030cb-f081-48a2-aeb7-50d8c8401768","6ed4f901-0350-46e5-bd91-ec64a13c2f9a","76473746-7bcb-4848-824d-eaa735747b78","9e0de17c-a725-4e3b-aa28-bb8bf50381cd","dc6afc64-f668-42a2-b830-88b760852225"]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 9 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:4095483) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] boot-reconcile-classifies-a-stopped-worktree-by-the-shape-of-its-git-status: kept <home>/loom-judge/r-130a1c0ee7c0983556529b5da2cf55554cc0af65-c129866a/out-kept-failures/boot-reconcile-classifies-a-stopped-worktree-by-the-shape-of-its-git-status-1797124039322.log
+
+EXIT=1

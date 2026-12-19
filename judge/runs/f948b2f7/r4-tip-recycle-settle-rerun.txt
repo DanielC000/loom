@@ -1,0 +1,64 @@
+RAM-GATE FreePhysicalMemory=4606492KB min=524288KB waited=1s at 2026-12-15T12:18:10.934Z
+# card f948b2f7 leg=cmd commit=abb6feed9f2cf09886640bae21b58018575509ee tree=6723e0dc257841f6c07694efc77af254196f57e6
+MemAvailable=10463832 kB (needs >= 6815744)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.83s
+     Running unittests src/lib.rs (<home>/loom-judge/f948b2f7-target/debug/deps/loom-62633bab5fff8bbb)
+
+running 27 tests
+test resume::tests::recycle_settle::halted::finish::a_boot_finish_moves_the_exited_workers_too_and_its_nudge_says_how_many_came_back_live_and_exited has been running for over 60 seconds
+test resume::tests::recycle_settle::halted::finish::a_boot_finish_started_before_the_recovery_pass_resumed_the_predecessor_files_no_died_alert has been running for over 60 seconds
+test resume::tests::recycle_settle::halted::finish::a_claim_that_stopped_before_its_recovery_is_finished_at_the_next_boot_exactly_once has been running for over 60 seconds
+test resume::tests::recycle_settle::halted::finish::a_dead_predecessor_is_never_resurrected_and_the_pair_is_alerted_once_across_triggers has been running for over 60 seconds
+test resume::tests::recycle_settle::halted::finish::a_faulting_owed_pair_refuses_three_recycles_and_the_fourth_proceeds_with_an_alert has been running for over 60 seconds
+test resume::tests::recycle_settle::halted::finish::a_finish_queues_behind_an_actor_that_is_inside_its_move has been running for over 60 seconds
+test resume::tests::recycle_settle::halted::finish::a_finisher_waits_for_a_dead_predecessor_and_finishes_once_it_is_live_again has been running for over 60 seconds
+test resume::tests::recycle_settle::halted::finish::a_lineage_already_recovered_is_untouched_by_every_trigger has been running for over 60 seconds
+test resume::tests::recycle_settle::halted::finish::a_live_finish_leaves_an_exited_worker_on_the_retired_successor has been running for over 60 seconds
+test resume::tests::recycle_settle::halted::finish::a_live_settle_whose_hand_back_fails_after_the_claim_is_finished_by_a_finisher has been running for over 60 seconds
+test resume::tests::recycle_settle::halted::finish::a_live_successor_is_never_retired_by_a_finish has been running for over 60 seconds
+test resume::tests::recycle_settle::halted::finish::a_live_successor_owed_pair_never_blocks_a_recycle has been running for over 60 seconds
+test resume::tests::recycle_settle::halted::finish::a_live_settle_whose_hand_back_fails_after_the_claim_is_finished_by_a_finisher ... ok
+test resume::tests::recycle_settle::halted::finish::a_live_successor_owed_pair_never_blocks_a_recycle ... ok
+test resume::tests::recycle_settle::halted::finish::a_live_successor_is_never_retired_by_a_finish ... ok
+test resume::tests::recycle_settle::halted::finish::a_dead_predecessor_is_never_resurrected_and_the_pair_is_alerted_once_across_triggers ... ok
+test resume::tests::recycle_settle::halted::finish::a_finish_queues_behind_an_actor_that_is_inside_its_move ... ok
+test resume::tests::recycle_settle::halted::finish::a_lineage_already_recovered_is_untouched_by_every_trigger ... ok
+test resume::tests::recycle_settle::halted::finish::a_claim_that_stopped_before_its_recovery_is_finished_at_the_next_boot_exactly_once ... ok
+test resume::tests::recycle_settle::halted::finish::a_live_finish_leaves_an_exited_worker_on_the_retired_successor ... ok
+test resume::tests::recycle_settle::halted::finish::a_boot_finish_moves_the_exited_workers_too_and_its_nudge_says_how_many_came_back_live_and_exited ... ok
+test resume::tests::recycle_settle::halted::finish::a_finisher_waits_for_a_dead_predecessor_and_finishes_once_it_is_live_again ... ok
+test resume::tests::recycle_settle::halted::finish::a_boot_finish_started_before_the_recovery_pass_resumed_the_predecessor_files_no_died_alert ... FAILED
+test resume::tests::recycle_settle::halted::finish::a_faulting_owed_pair_refuses_three_recycles_and_the_fourth_proceeds_with_an_alert ... ok
+test resume::tests::recycle_settle::halted::finish::the_boot_finish_waits_for_the_recovery_pass_to_end ... ok
+test resume::tests::recycle_settle::halted::finish::a_reattempt_finishes_every_owed_pair_of_its_predecessor ... ok
+test resume::tests::recycle_settle::halted::finish::a_planted_pair_whose_predecessor_was_superseded_is_closed_by_the_state_alone ... ok
+test resume::tests::recycle_settle::halted::finish::a_reattempt_finishes_its_own_retired_but_unrecovered_successor_and_answers_a_reclaim ... ok
+test resume::tests::recycle_settle::halted::finish::a_second_trigger_for_the_same_pair_starts_no_second_finisher ... ok
+test resume::tests::recycle_settle::halted::finish::a_reattempt_that_finishes_one_pair_and_faults_on_another_names_both ... ok
+test resume::tests::recycle_settle::halted::finish::a_reattempt_that_faults_after_its_claim_is_finished_by_the_background_finisher_once_the_fault_lifts ... ok
+test resume::tests::recycle_settle::halted::finish::the_boot_finish_lists_nothing_until_the_recovery_pass_ended ... ok
+test resume::tests::recycle_settle::halted::finish::a_stop_ends_the_background_finisher_and_leaves_the_hand_back_for_the_next_boot ... ok
+test resume::tests::recycle_settle::halted::finish::a_pair_retired_before_the_boot_is_finished_with_the_boot_scope_by_a_recycle_too ... ok
+test resume::tests::recycle_settle::halted::finish::an_archived_predecessor_is_waited_for_and_finished_once_it_is_resumed ... ok
+test resume::tests::recycle_settle::halted::finish::a_recycle_finishes_what_is_owed_first_and_refuses_while_a_step_still_fails ... ok
+test resume::tests::recycle_settle::halted::finish::the_died_alert_is_deduped_by_its_own_reason_and_filed_once_by_concurrent_paths ... ok
+test resume::tests::recycle_settle::halted::finish::the_settle_marker_and_the_retired_key_are_never_apart_across_a_failed_retirement ... ok
+test resume::tests::recycle_settle::halted::finish::two_owed_pairs_of_a_dead_predecessor_are_alerted_once_each_across_many_polls ... ok
+
+failures:
+
+---- resume::tests::recycle_settle::halted::finish::a_boot_finish_started_before_the_recovery_pass_resumed_the_predecessor_files_no_died_alert stdout ----
+
+thread 'resume::tests::recycle_settle::halted::finish::a_boot_finish_started_before_the_recovery_pass_resumed_the_predecessor_files_no_died_alert' (956936) panicked at crates/loom/src/resume/tests/recycle_settle.rs:63:9:
+timed out waiting for the finishers to end
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    resume::tests::recycle_settle::halted::finish::a_boot_finish_started_before_the_recovery_pass_resumed_the_predecessor_files_no_died_alert
+
+test result: FAILED. 26 passed; 1 failed; 0 ignored; 0 measured; 910 filtered out; finished in 156.75s
+
+error: test failed, to rerun pass `-p loom --lib`
+LEG-EXIT=101
+EXIT=101

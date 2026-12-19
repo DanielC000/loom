@@ -1,0 +1,17 @@
+sourceTree=326acd9a3c699fbb9a6dd74ac476e99e6ab72c10
+snapshotTree=60a46066addfb7c56624a8f5450cee3591721276
+jobsPlanned=1
+mode=cargo
+tag=alias-mutants-2-r2-0227fdcc
+oses=windows
+packages=loom-contract,loom-fspath,loom-setup-host,loom-skills,loom-store,loom-gateway
+locked=true
+testFilter=worktree_identity,a_resolved_segment_,inject::target::tests,commondir::tests,vault_guard::tests
+expectTests=worktree_identity::tests::an_empty_path_keeps_the_empty_key_and_never_equals_the_working_directorys,inject::target::tests::an_empty_worktrees_directory_or_cwd_is_never_a_worktree_cwd_on_any_platform,commondir::tests::an_empty_path_keeps_the_empty_key_and_never_shares_one_with_the_working_directory,vault_guard::tests::a_vault_root_or_a_segment_ending_in_a_dot_or_space_names_nothing_though_win32_would_open_the_stripped_one,tests::a_resolved_segment_after_the_prefix_ending_in_a_dot_or_space_aliases_except_under_a_device_prefix,project_validate::paths::tests::windows::a_resolved_segment_ending_in_a_dot_or_space_is_an_alias_but_a_dotdot_that_folds_away_is_not
+expectOses=windows
+coverage=PARTIAL, the listed packages or filter only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+windows-cargo	EXIT=101	tests=51 passed, 6 failed, 0 ignored	failedTests=worktree_identity::tests::an_empty_path_keeps_the_empty_key_and_never_equals_the_working_directorys,tests::a_resolved_segment_after_the_prefix_ending_in_a_dot_or_space_aliases_except_under_a_device_prefix,vault_guard::tests::a_vault_root_or_a_segment_ending_in_a_dot_or_space_names_nothing_though_win32_would_open_the_stripped_one,project_validate::paths::tests::windows::a_resolved_segment_ending_in_a_dot_or_space_is_an_alias_but_a_dotdot_that_folds_away_is_not,inject::target::tests::an_empty_worktrees_directory_or_cwd_is_never_a_worktree_cwd_on_any_platform,commondir::tests::an_empty_path_keeps_the_empty_key_and_never_shares_one_with_the_working_directory	fileSymlink=ok	dirSymlink=ok	junction=ok	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=11bb3679a393f82aecea8036e0b3a06bd8514880	run=49728297695.1

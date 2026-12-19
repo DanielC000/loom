@@ -1,0 +1,13 @@
+diff --git a/crates/loom-skills/src/inject/place.rs b/crates/loom-skills/src/inject/place.rs
+index ef7844ede..836ea045c 100644
+--- a/crates/loom-skills/src/inject/place.rs
++++ b/crates/loom-skills/src/inject/place.rs
+@@ -160,7 +160,7 @@ impl Probe {
+         create_dir(root, &[PROBE_AREA]).ok()?;
+         for _ in 0..PROBE_ATTEMPTS {
+             let name = format!("loom-skill-wouldplace-{}", suffix());
+-            match create_new_dir(root, &[PROBE_AREA, &name]) {
++            match create_dir(root, &[PROBE_AREA, &name]) {
+                 Ok(()) => {
+                     let probe = Self { dir: root.join(PROBE_AREA).join(&name), root: root.clone(), name };
+                     return fs::symlink_metadata(&probe.dir).is_ok_and(|m| m.is_dir() && !crate::fs_guard::is_link(&m)).then_some(probe);

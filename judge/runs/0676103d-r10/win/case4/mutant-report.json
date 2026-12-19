@@ -1,0 +1,114 @@
+[
+ {
+  "id": "m3350-a-union-of-two-latches-is-never-marked-of-unknown-provenance-when-a-third-repository-owns-the-key",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-boot-unions-a-registered-repository-latch-and-an-unresolvable-path-latch-that-both-claim-the-key-of-a-third-registered-repository",
+  "check": "(clear by id) is refused as of incomplete provenance, naming sub's key, and x stays held -- expected [400,\"latch id 'a9f4258ed548306b990e8175' is ambiguous: it is currently armed by '<home>\\\\AppData\\\\",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(clear by id) is refused as of incomplete provenance, naming sub's key, and x stays held -- expected [400,\"latch id 'dcac04a4bcc790519878aa7e' is ambiguous: it is currently armed by '<home>\\\\AppData\\\\",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(clear by id) is refused as of incomplete provenance, naming sub's key, and x stays held -- expected [400,\"latch id '1a3f282ae873fcd5c1bc8dde' is ambiguous: it is currently armed by '<home>\\\\AppData\\\\",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "ca1049941a77046e3c9f3c0da997455185de1f77",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T12:54:21.877Z"
+ },
+ {
+  "id": "m3351-a-union-is-not-marked-unknown-when-the-latch-standing-at-the-key-holds-it-by-a-secondary-claim",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-boot-unions-a-registered-repository-latch-and-an-unresolvable-path-latch-that-both-claim-the-key-of-a-third-registered-repository",
+  "check": "(clear by id) is refused as of incomplete provenance, naming sub's key, and x stays held -- expected [400,\"latch id '04506a2b73c96178a5a374a1' is ambiguous: it is currently armed by '<home>\\\\AppData\\\\",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(clear by id) is refused as of incomplete provenance, naming sub's key, and x stays held -- expected [400,\"latch id '45df2e9247730becba8496dc' is ambiguous: it is currently armed by '<home>\\\\AppData\\\\",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(clear by id) is refused as of incomplete provenance, naming sub's key, and x stays held -- expected [400,\"latch id '441a48d0b397c3ab6f8187e2' is ambiguous: it is currently armed by '<home>\\\\AppData\\\\",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "ca1049941a77046e3c9f3c0da997455185de1f77",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T12:54:21.877Z"
+ },
+ {
+  "id": "m3352-a-union-is-not-marked-unknown-when-the-incoming-latch-claims-the-key-of-a-third-repository",
+  "firstPass": "survived",
+  "scenario": null,
+  "check": null,
+  "error": null,
+  "confirmation": null,
+  "judgeSha": "ca1049941a77046e3c9f3c0da997455185de1f77",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T12:54:21.877Z"
+ },
+ {
+  "id": "m3353-a-latch-that-holds-a-key-by-a-stale-claim-is-no-longer-evicted-by-the-genuine-one-and-the-two-are-not-unioned",
+  "firstPass": "survived",
+  "scenario": null,
+  "check": null,
+  "error": null,
+  "confirmation": null,
+  "judgeSha": "ca1049941a77046e3c9f3c0da997455185de1f77",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T12:54:21.877Z"
+ }
+]

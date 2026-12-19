@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m8056-remote-listener-speaks-plain-http",
+  "firstPass": "killed",
+  "scenario": "rest-remote-listener-is-a-separate-tls-server-whose-every-request-is-remote-class",
+  "check": "(A) the remote listener serves a TLS GET carrying the gateway token -- expected 200 got 0",
+  "error": "TypeError: Cannot read properties of undefined (reading 'slice') |     at Object.run (fil<repo>/judge/scenarios/b1-rest-r16-remote-listener.mjs:33:117) |     at process.processTicksAndRejections (node",
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(A) the remote listener serves a TLS GET carrying the gateway token -- expected 200 got 0",
+     "error": "TypeError: Cannot read properties of undefined (reading 'slice') |     at Object.run (fil<repo>/judge/scenarios/b1-rest-r16-remote-listener.mjs:33:117) |     at process.processTicksAndRejections (node"
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(A) the remote listener serves a TLS GET carrying the gateway token -- expected 200 got 0",
+     "error": "TypeError: Cannot read properties of undefined (reading 'slice') |     at Object.run (fil<repo>/judge/scenarios/b1-rest-r16-remote-listener.mjs:33:117) |     at process.processTicksAndRejections (node"
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "44a36acf8a48651c7c8ceb02cc370485767faf93",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-17T10:00:07.364Z"
+ }
+]

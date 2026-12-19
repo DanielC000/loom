@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m6703-the-boot-sweep-skips-a-worker-when-no-watermark-row-names-a-branch-r31",
+  "firstPass": "killed",
+  "scenario": "boot-sweep-finalizes-a-worker-landed-on-the-checked-out-branch-while-the-boot-tripwire-declines-to-seed-the-absent-row",
+  "check": "the worker landed on the checked-out branch was finalized: one merge done event, its card done, its worktree and branch gone -- expected [1,\"done\",false,\"\"] got [0,\"review\",true,\"+ loom/f96b814ab2b6\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the worker landed on the checked-out branch was finalized: one merge done event, its card done, its worktree and branch gone -- expected [1,\"done\",false,\"\"] got [0,\"review\",true,\"+ loom/c030f9c0f7e2\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the worker landed on the checked-out branch was finalized: one merge done event, its card done, its worktree and branch gone -- expected [1,\"done\",false,\"\"] got [0,\"review\",true,\"+ loom/5a0eccde1750\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "80dccf9a17d9b9c66a66c9eb0452c0026790ba3b",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-10T03:05:19.230Z"
+ }
+]

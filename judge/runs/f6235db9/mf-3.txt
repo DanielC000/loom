@@ -1,0 +1,83 @@
+RAM-GATE FreePhysicalMemory=4085532KB min=524288KB waited=2s at 2026-12-08T04:52:04.007Z
+judgebox run, commit 3fed316496b8d52db507235d54e6a6973d86e0aa tree b1b40d52d78738b056472c65422395d10f5fbad0 (card f6235db9, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/f6235db9/mutants.json m6291 m6292 m6293 m6294 m6295 m6296 m6298 m6299 m6300
+MEM MemAvailable: 10719036 kB
+== control (unmutated): loom-session lib tests  ran=160 failed=0
+== m6291 the-panic-path-frees-the-id-before-the-write-ended  file=crates/loom-session/src/registry.rs  filter=tests
+-          write.ended().await;
++  
+m6291 KILLED ran=160 failed=1
+test tests_exit_write::an_id_stays_held_after_the_bound_until_the_slow_write_has_ended ... FAILED
+test result: FAILED. 159 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+thread 'tests_exit_write::an_id_stays_held_after_the_bound_until_the_slow_write_has_ended' (2132323) panicked at crates/loom-session/src/tests_exit_write.rs:106:9:
+== control (unmutated): loom-session start_with _  ran=8 failed=0
+== m6292 the-cap-counts-every-manager-in-the-project  file=crates/loom-session/src/registry.rs  filter=_
+-  held.manager_id.as_deref() == Some(manager))).count()
++  held.manager_id.is_some())).count()
+m6292 KILLED ran=8 failed=1
+test the_cap_and_the_task_claim_are_scoped_as_the_reference_scopes_them ... FAILED
+test result: FAILED. 7 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+thread 'the_cap_and_the_task_claim_are_scoped_as_the_reference_scopes_them' (2133103) panicked at crates/loom-session/tests/start_with.rs:250:5:
+== m6293 the-connect-timeout-window-starts-one-late  file=crates/loom-session/src/spawn_failure.rs  filter=tests
+-  pub const CONPTY_TIMEOUT_HINT_MIN_MS: u64 = 4500;
++  pub const CONPTY_TIMEOUT_HINT_MIN_MS: u64 = 4501;
+m6293 KILLED ran=160 failed=1
+test spawn_failure::tests::the_connect_timeout_hint_has_exact_edges_and_is_windows_only ... FAILED
+test result: FAILED. 159 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+thread 'spawn_failure::tests::the_connect_timeout_hint_has_exact_edges_and_is_windows_only' (2133515) panicked at crates/loom-session/src/spawn_failure.rs:63:13:
+  left: false
+ right: true
+== m6294 free-memory-is-truncated-not-rounded  file=crates/loom-session/src/spawn_failure.rs  filter=tests
+-  bytes.saturating_add(512 * 1024) / (1024 * 1024)
++  bytes / (1024 * 1024)
+m6294 KILLED ran=160 failed=1
+test spawn_failure::tests::the_description_and_last_error_carry_the_reference_wording ... FAILED
+test result: FAILED. 159 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+thread 'spawn_failure::tests::the_description_and_last_error_carry_the_reference_wording' (2134011) panicked at crates/loom-session/src/spawn_failure.rs:70:9:
+  left: "120ms after spawn, 3 MB free host memory"
+ right: "120ms after spawn, 4 MB free host memory"
+== m6295 a-requested-stop-is-a-spawn-failure  file=crates/loom-session/src/actor.rs  filter=tests
+-  info.is_some() && !matches!(self.phase, Phase::Stopping { .. }) &&
++  info.is_some() &&
+m6295 KILLED ran=160 failed=1
+test tests_exit_write::an_exit_with_a_pid_or_after_a_stop_is_no_spawn_failure ... FAILED
+test result: FAILED. 159 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+thread 'tests_exit_write::an_exit_with_a_pid_or_after_a_stop_is_no_spawn_failure' (2134574) panicked at crates/loom-session/src/tests_exit_write.rs:190:9:
+  left: ["exit-row-ended", "spawn-failure s1 Some(137) 0ms None hint=false"]
+ right: ["exit-row-ended"]
+== m6296 an-exit-with-a-pid-is-a-spawn-failure  file=crates/loom-session/src/actor.rs  filter=tests
+-  self.tree.as_ref().is_some_and(|t| t.root_pid() == NO_PID)
++  self.tree.as_ref().is_some_and(|_| true)
+m6296 KILLED ran=160 failed=2
+test tests_exit_write::an_exit_with_a_pid_or_after_a_stop_is_no_spawn_failure ... FAILED
+test tests_exit_write::an_id_stays_held_after_the_bound_until_the_slow_write_has_ended ... FAILED
+test result: FAILED. 158 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+thread 'tests_exit_write::an_exit_with_a_pid_or_after_a_stop_is_no_spawn_failure' (2135079) panicked at crates/loom-session/src/tests_exit_write.rs:190:9:
+  left: ["exit-row-ended", "spawn-failure s1 Some(0) 0ms None hint=false"]
+ right: ["exit-row-ended"]
+thread 'tests_exit_write::an_id_stays_held_after_the_bound_until_the_slow_write_has_ended' (2135081) panicked at crates/loom-session/src/tests_exit_write.rs:112:9:
+== m6298 the-409-mapping-ignores-the-task-claim-prefix  file=crates/loom-session/src/claim.rs  filter=tests
+-          || message.starts_with(TASK_CLAIM_RESUME_REFUSAL_PREFIX)
++          || false
+m6298 KILLED ran=160 failed=2
+test claim::tests::a_resume_refused_for_a_live_holder_says_what_both_judge_scenarios_assert ... FAILED
+test claim::tests::the_409_mapping_and_the_boot_skip_read_the_prefix_and_nothing_looser ... FAILED
+test result: FAILED. 158 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+thread 'claim::tests::a_resume_refused_for_a_live_holder_says_what_both_judge_scenarios_assert' (2135449) panicked at crates/loom-session/src/claim.rs:204:9:
+thread 'claim::tests::the_409_mapping_and_the_boot_skip_read_the_prefix_and_nothing_looser' (2135452) panicked at crates/loom-session/src/claim.rs:263:9:
+== m6299 a-full-cap-is-transient  file=crates/loom-session/src/claim.rs  filter=tests
+-  Self { kind: ClaimRefusal::CapFull { cap }, mode, holder: None, task_id: None, transient: false }
++  Self { kind: ClaimRefusal::CapFull { cap }, mode, holder: None, task_id: None, transient: true }
+m6299 KILLED ran=160 failed=1
+test claim::tests::only_a_claim_that_clears_on_its_own_is_transient ... FAILED
+test result: FAILED. 159 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+thread 'claim::tests::only_a_claim_that_clears_on_its_own_is_transient' (2135983) panicked at crates/loom-session/src/claim.rs:256:9:
+== m6300 a-parked-holder-is-transient  file=crates/loom-session/src/claim.rs  filter=tests
+-  Self { kind: ClaimRefusal::Parked, mode, holder: Some(holder), task_id, transient: false }
++  Self { kind: ClaimRefusal::Parked, mode, holder: Some(holder), task_id, transient: true }
+m6300 KILLED ran=160 failed=1
+test claim::tests::only_a_claim_that_clears_on_its_own_is_transient ... FAILED
+test result: FAILED. 159 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+thread 'claim::tests::only_a_claim_that_clears_on_its_own_is_transient' (2136531) panicked at crates/loom-session/src/claim.rs:255:9:
+EXIT-mutants=0
+EXIT=0

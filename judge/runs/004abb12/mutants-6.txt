@@ -1,0 +1,140 @@
+RAM-GATE FreePhysicalMemory=3974988KB min=524288KB waited=0s at 2026-12-06T08:05:34.541Z
+judgebox run, commit b659bfc81ca677ad23f3c2cce853f47f61be613a tree d50b81b2d8a1e7cd463763f4b6cef121d2bf5655 (card 004abb12, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 11318912 kB
+== control (unmutated): loom-store seed::tests  ran=47 failed=0
+== s21 a-seeded-standing-agent-is-never-marked  file=crates/loom-store/src/seed/setup.rs  filter=seed::tests
+-  meta::set(tx, marker, &agent.id)?;
++  let _ = &agent.id;
+s21 KILLED ran=47 failed=6
+test seed::tests::a_deleted_standing_agent_is_seeded_again_under_a_free_name_and_re_marked ... FAILED
+test seed::tests::a_renamed_standing_agent_is_found_by_its_marker_so_no_second_copy_is_seeded ... FAILED
+test seed::tests::a_pristine_operator_and_standing_agents_move_to_the_current_prompt_and_a_customized_one_stays ... FAILED
+thread 'seed::tests::a_deleted_standing_agent_is_seeded_again_under_a_free_name_and_re_marked' (1227285) panicked at crates/loom-store/src/seed/tests.rs:370:5:
+  left: None
+ right: Some("8fb28a97-7ff9-4c9a-bc45-b5c69c35fb5d")
+thread 'seed::tests::a_renamed_standing_agent_is_found_by_its_marker_so_no_second_copy_is_seeded' (1227300) panicked at crates/loom-store/src/seed/tests.rs:350:5:
+== s22 a-taken-name-is-not-numbered  file=crates/loom-store/src/seed/homes.rs  filter=seed::tests
+-  .or_else(|_| unique_agent_name(name, &scope, 2))
++  .or_else(|_| Ok::<String, String>(name.to_owned()))
+s22 KILLED ran=47 failed=2
+test seed::tests::a_deleted_standing_agent_is_seeded_again_under_a_free_name_and_re_marked ... FAILED
+test seed::tests::an_install_from_before_the_marker_pins_its_same_named_agent_once_and_never_adopts_a_later_one ... FAILED
+test result: FAILED. 45 passed; 2 failed; 0 ignored; 0 measured; 618 filtered out; finished in 2.20s
+thread 'seed::tests::a_deleted_standing_agent_is_seeded_again_under_a_free_name_and_re_marked' (1227656) panicked at crates/loom-store/src/seed/tests.rs:363:5:
+  left: Some("Workspace Auditor")
+ right: Some("Workspace Auditor 2")
+thread 'seed::tests::an_install_from_before_the_marker_pins_its_same_named_agent_once_and_never_adopts_a_later_one' (1227686) panicked at crates/loom-store/src/seed/tests.rs:384:5:
+== s23 a-standing-agent-takes-position-zero  file=crates/loom-store/src/seed/setup.rs  filter=seed::tests
+-  let position = agents::list(tx, &home.id)?.len() as i64;
++  let position = 0_i64;
+s23 KILLED ran=47 failed=1
+test seed::tests::the_auditor_and_companion_seed_after_the_operator_bound_to_their_profiles_and_marked ... FAILED
+test result: FAILED. 46 passed; 1 failed; 0 ignored; 0 measured; 618 filtered out; finished in 2.20s
+thread 'seed::tests::the_auditor_and_companion_seed_after_the_operator_bound_to_their_profiles_and_marked' (1228070) panicked at crates/loom-store/src/seed/tests.rs:316:5:
+  left: (0, 0)
+ right: (1, 2)
+== s24 the-refresh-rewrites-a-customized-prompt  file=crates/loom-store/src/seed/homes.rs  filter=seed::tests
+-  if agent.startup_prompt == spec.current || !spec.prior.contains(&agent.startup_prompt) {
++  if agent.startup_prompt == spec.current {
+s24 KILLED ran=47 failed=3
+test seed::tests::a_dev_operator_on_the_assistant_prompt_is_not_refreshed_to_the_lead_text ... FAILED
+test seed::tests::a_pristine_operator_and_standing_agents_move_to_the_current_prompt_and_a_customized_one_stays ... FAILED
+test seed::tests::the_platform_pristine_refresh_moves_a_prior_text_and_leaves_the_rest ... FAILED
+thread 'seed::tests::a_dev_operator_on_the_assistant_prompt_is_not_refreshed_to_the_lead_text' (1228416) panicked at crates/loom-store/src/seed/tests.rs:421:5:
+  left: ["Platform"]
+ right: []
+thread 'seed::tests::a_pristine_operator_and_standing_agents_move_to_the_current_prompt_and_a_customized_one_stays' (1228428) panicked at crates/loom-store/src/seed/tests.rs:410:5:
+== s25 the-refresh-finds-a-marked-agent-by-name  file=crates/loom-store/src/seed/homes.rs  filter=seed::tests
+-  Some(key) => meta::get(conn, key)?.as_deref() == Some(agent.id.as_str()),
++  Some(_) => spec.agent_name == agent.name,
+s25 KILLED ran=47 failed=1
+test seed::tests::a_pristine_operator_and_standing_agents_move_to_the_current_prompt_and_a_customized_one_stays ... FAILED
+test result: FAILED. 46 passed; 1 failed; 0 ignored; 0 measured; 618 filtered out; finished in 2.24s
+thread 'seed::tests::a_pristine_operator_and_standing_agents_move_to_the_current_prompt_and_a_customized_one_stays' (1228807) panicked at crates/loom-store/src/seed/tests.rs:410:5:
+  left: ["Platform"]
+ right: ["Platform", "Renamed"]
+== s26 the-platform-home-ignores-the-dev-gate  file=crates/loom-store/src/seed/platform.rs  filter=seed::tests
+-  if !dev || platform_home(conn)?.is_some() {
++  if platform_home(conn)?.is_some() {
+s26 KILLED ran=47 failed=2
+test seed::tests::a_non_dev_boot_seeds_no_platform_home_and_a_dev_boot_seeds_it_once_with_both_agents ... FAILED
+test seed::tests::two_boots_in_each_dev_state_seed_the_same_rows_and_the_second_writes_nothing ... FAILED
+test result: FAILED. 45 passed; 2 failed; 0 ignored; 0 measured; 618 filtered out; finished in 1.99s
+thread 'seed::tests::a_non_dev_boot_seeds_no_platform_home_and_a_dev_boot_seeds_it_once_with_both_agents' (1229197) panicked at crates/loom-store/src/seed/tests.rs:446:5:
+  left: ["project:Loom Platform", "agent:Platform Lead", "agent:Platform Auditor"]
+ right: []
+thread 'seed::tests::two_boots_in_each_dev_state_seed_the_same_rows_and_the_second_writes_nothing' (1229239) panicked at crates/loom-store/src/seed/tests.rs:716:9:
+== s27 the-platform-home-is-seeded-twice  file=crates/loom-store/src/seed/platform.rs  filter=seed::tests
+-  if !dev || platform_home(conn)?.is_some() {
++  if !dev {
+s27 KILLED ran=47 failed=3
+test seed::tests::a_non_dev_boot_seeds_no_platform_home_and_a_dev_boot_seeds_it_once_with_both_agents ... FAILED
+test seed::tests::an_archived_platform_home_with_no_marker_counts_as_seeded ... FAILED
+test seed::tests::two_boots_in_each_dev_state_seed_the_same_rows_and_the_second_writes_nothing ... FAILED
+thread 'seed::tests::a_non_dev_boot_seeds_no_platform_home_and_a_dev_boot_seeds_it_once_with_both_agents' (1229575) panicked at crates/loom-store/src/seed/tests.rs:462:5:
+  left: ["project:Loom Platform", "agent:Platform Lead", "agent:Platform Auditor"]
+ right: []
+thread 'seed::tests::an_archived_platform_home_with_no_marker_counts_as_seeded' (1229584) panicked at crates/loom-store/src/seed/tests.rs:474:5:
+== s28 the-platform-migration-is-never-stamped  file=crates/loom-store/src/seed/platform.rs  filter=seed::tests
+-  meta::set(tx, &text.migration_key, &iso_now())?;
++  let _ = &text.migration_key;
+s28 KILLED ran=47 failed=1
+test seed::tests::the_platform_prompt_migration_rewrites_a_noted_prompt_once_and_stamps_last ... FAILED
+test result: FAILED. 46 passed; 1 failed; 0 ignored; 0 measured; 618 filtered out; finished in 2.21s
+thread 'seed::tests::the_platform_prompt_migration_rewrites_a_noted_prompt_once_and_stamps_last' (1229982) panicked at crates/loom-store/src/seed/tests.rs:505:5:
+== s29 the-platform-migration-stamps-with-no-home  file=crates/loom-store/src/seed/platform.rs  filter=seed::tests
+-  let Some(home) = platform_home(conn)? else { return Ok(0) };
++  let Some(home) = platform_home(conn)? else { meta::set(conn, &text.migration_key, "x")?; return Ok(0) };
+s29 KILLED ran=47 failed=1
+test seed::tests::the_platform_prompt_migration_rewrites_a_noted_prompt_once_and_stamps_last ... FAILED
+test result: FAILED. 46 passed; 1 failed; 0 ignored; 0 measured; 618 filtered out; finished in 2.22s
+thread 'seed::tests::the_platform_prompt_migration_rewrites_a_noted_prompt_once_and_stamps_last' (1230372) panicked at crates/loom-store/src/seed/tests.rs:499:5:
+  left: Some("x")
+ right: None
+== s30 the-platform-migration-rewrites-an-edited-prompt  file=crates/loom-store/src/seed/platform.rs  filter=seed::tests
+-  if agent.startup_prompt != refresh.prior {
++  if false {
+s30 KILLED ran=47 failed=1
+test seed::tests::the_platform_prompt_migration_never_touches_an_edited_or_renamed_agent ... FAILED
+test result: FAILED. 46 passed; 1 failed; 0 ignored; 0 measured; 618 filtered out; finished in 2.24s
+thread 'seed::tests::the_platform_prompt_migration_never_touches_an_edited_or_renamed_agent' (1230743) panicked at crates/loom-store/src/seed/tests.rs:520:5:
+  left: 1
+ right: 0
+== s31 the-platform-migration-runs-again-once-stamped  file=crates/loom-store/src/seed/platform.rs  filter=seed::tests
+-  if meta::get(conn, &text.migration_key)?.is_some() {
++  if false {
+s31 KILLED ran=47 failed=1
+test seed::tests::the_platform_prompt_migration_rewrites_a_noted_prompt_once_and_stamps_last ... FAILED
+test result: FAILED. 46 passed; 1 failed; 0 ignored; 0 measured; 618 filtered out; finished in 2.20s
+thread 'seed::tests::the_platform_prompt_migration_rewrites_a_noted_prompt_once_and_stamps_last' (1231123) panicked at crates/loom-store/src/seed/tests.rs:509:5:
+  left: 1
+ right: 0
+== s32 a-guarded-step-fails-the-boot  file=crates/loom-store/src/seed.rs  filter=seed::tests
+-  let renamed_setup_home = best_effort(&mut warnings, "setup-home rename", || setup::rename_legacy_home(conn));
++  let renamed_setup_home = setup::rename_legacy_home(conn)?;
+s32 KILLED ran=47 failed=1
+test seed::tests::a_seed_step_the_reference_guards_warns_and_the_boot_goes_on ... FAILED
+test result: FAILED. 46 passed; 1 failed; 0 ignored; 0 measured; 618 filtered out; finished in 2.16s
+thread 'seed::tests::a_seed_step_the_reference_guards_warns_and_the_boot_goes_on' (1231481) panicked at crates/loom-store/src/seed/tests.rs:733:72:
+== s33 the-boot-skips-the-auditor  file=crates/loom-store/src/seed.rs  filter=seed::tests
+-  let auditor_agent = setup::seed_auditor_agent(conn)?;
++  let auditor_agent: Option<String> = None;
+s33 KILLED ran=47 failed=2
+test seed::tests::a_seed_step_the_reference_guards_warns_and_the_boot_goes_on ... FAILED
+test seed::tests::two_boots_in_each_dev_state_seed_the_same_rows_and_the_second_writes_nothing ... FAILED
+test result: FAILED. 45 passed; 2 failed; 0 ignored; 0 measured; 618 filtered out; finished in 1.99s
+thread 'seed::tests::a_seed_step_the_reference_guards_warns_and_the_boot_goes_on' (1231867) panicked at crates/loom-store/src/seed/tests.rs:737:5:
+thread 'seed::tests::two_boots_in_each_dev_state_seed_the_same_rows_and_the_second_writes_nothing' (1231904) panicked at crates/loom-store/src/seed/tests.rs:716:9:
+  left: (1, 2, 5)
+ right: (1, 3, 5)
+== s34 the-boot-skips-the-base-snapshots  file=crates/loom-store/src/seed.rs  filter=seed::tests
+-  let profile_bases = profiles::seed_profile_base_snapshots(conn)?;
++  let profile_bases: Vec<String> = Vec::new();
+s34 KILLED ran=47 failed=1
+test seed::tests::two_boots_in_each_dev_state_seed_the_same_rows_and_the_second_writes_nothing ... FAILED
+test result: FAILED. 46 passed; 1 failed; 0 ignored; 0 measured; 618 filtered out; finished in 2.04s
+thread 'seed::tests::two_boots_in_each_dev_state_seed_the_same_rows_and_the_second_writes_nothing' (1232282) panicked at crates/loom-store/src/seed/tests.rs:703:9:
+  left: (13, 0)
+ right: (0, 13)
+EXIT-mutants=0
+EXIT=0

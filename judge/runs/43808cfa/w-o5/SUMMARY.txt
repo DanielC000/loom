@@ -1,0 +1,17 @@
+sourceTree=b7fd2842ead7d4e12b624b61619a8ded0182d2d9
+snapshotTree=65c2dd8d60f22b65efb9a3e3aec06488bce953b5
+jobsPlanned=1
+mode=cargo
+tag=43808cfa-mutant-o5
+oses=windows
+packages=loom-engine
+locked=true
+testFilter=claude_usage::tests::a_symlink_at_the_path_is_held_on_windows_even_when_it_points_at_a_regular_file,claude_usage::tests::a_dangling_symlink_is_held_on_windows_and_a_record_over_a_symlink_is_refused_and_its_target_untouched,claude_usage::tests::a_hit_beyond_the_time_range_is_refused_and_the_record_is_left_as_it_was
+expectTests=claude_usage::tests::a_symlink_at_the_path_is_held_on_windows_even_when_it_points_at_a_regular_file,claude_usage::tests::a_dangling_symlink_is_held_on_windows_and_a_record_over_a_symlink_is_refused_and_its_target_untouched,claude_usage::tests::a_hit_beyond_the_time_range_is_refused_and_the_record_is_left_as_it_was
+expectOses=windows
+coverage=PARTIAL, the listed packages or filter only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+windows-cargo	EXIT=101	tests=1 passed, 2 failed, 0 ignored	failedTests=claude_usage::tests::a_dangling_symlink_is_held_on_windows_and_a_record_over_a_symlink_is_refused_and_its_target_untouched,claude_usage::tests::a_symlink_at_the_path_is_held_on_windows_even_when_it_points_at_a_regular_file	fileSymlink=ok	dirSymlink=ok	junction=ok	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=1c70aae853b13c0ab9782db86d9182cb22b20d84	run=49888625390.1

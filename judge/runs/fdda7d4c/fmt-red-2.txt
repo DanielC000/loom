@@ -1,0 +1,70 @@
+RAM-GATE FreePhysicalMemory=2122384KB min=524288KB waited=0s at 2026-12-08T09:30:49.525Z
+judgebox run, commit aa332104fd0c05b9043165c07c3b2e9dce8bf750 tree 4aa7c2a926393878d8d0fe267b76d49a67020f89 (card fdda7d4c, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: cargo fmt --all -- --check
+MEM MemAvailable: 11407312 kB
+Diff in <home>/loom-judge/fdda7d4c-fmt-55329/crates/loom-store/src/task_write/tests.rs:3:
+ 
+ use super::*;
+ use crate::testing::{
+-    booted, card_column, count, insert_agent_row, insert_project, insert_row, insert_session_row, mem, released_together, seed_card, seed_session,
++    booted, card_column, count, insert_agent_row, insert_project, insert_row, insert_session_row, mem, released_together, seed_card,
++    seed_session,
+ };
+ 
+ const SEEDED_AT: &str = "2026-01-01T00:00:00.000Z";
+Diff in <home>/loom-judge/fdda7d4c-fmt-55329/crates/loom-store/src/task_write/tests.rs:632:
+ }
+ 
+ fn scan(sha: &str) -> MergedScan {
+-    MergedScan { sha: sha.into(), repo_key: Some("r".into()), date: "2026-02-02T00:00:00.000Z".into(), verification: Some("content".into()) }
++    MergedScan {
++        sha: sha.into(),
++        repo_key: Some("r".into()),
++        date: "2026-02-02T00:00:00.000Z".into(),
++        verification: Some("content".into()),
++    }
+ }
+ 
+ fn stamp_of(conn: &Connection) -> (Option<String>, Option<String>, Option<String>) {
+Diff in <home>/loom-judge/fdda7d4c-fmt-55329/crates/loom-store/src/task_write/tests.rs:650:
+     assert_eq!(apply_stamp_scan(&conn, "c1", &StampScan::Found(scan("s"))).unwrap(), StampOutcome::Written);
+     assert_eq!(stamp_of(&conn), some("s", Some("content"), Some("backfill")));
+     assert_eq!(apply_stamp_scan(&conn, "c1", &StampScan::Found(scan("s"))).unwrap(), StampOutcome::Unchanged);
+-    assert_eq!(apply_stamp_scan(&conn, "c1", &StampScan::Found(scan("t"))).unwrap(), StampOutcome::Written, "a backfill stamp is re-derived");
++    assert_eq!(
++        apply_stamp_scan(&conn, "c1", &StampScan::Found(scan("t"))).unwrap(),
++        StampOutcome::Written,
++        "a backfill stamp is re-derived"
++    );
+     assert_eq!(stamp_of(&conn), some("t", Some("content"), Some("backfill")));
+     assert_eq!(apply_stamp_scan(&conn, "missing", &StampScan::DefinitiveNegative).unwrap(), StampOutcome::NoTask);
+ }
+Diff in <home>/loom-judge/fdda7d4c-fmt-55329/crates/loom-store/src/task_write.rs:14:
+ use loom_contract::number::JsNumber;
+ use loom_contract::task::Task;
+ use loom_contract::task_write::{
+-    BackfilledStamp, CheckedUpdate, DeferredItemStatus, ItemChange, MergedScan, StampOutcome, StampRewrite, StampScan, StampSource, TaskPatch,
++    BackfilledStamp, CheckedUpdate, DeferredItemStatus, ItemChange, MergedScan, StampOutcome, StampRewrite, StampScan, StampSource,
++    TaskPatch,
+ };
+ use rusqlite::{Connection, OptionalExtension};
+ use serde_json::{json, Value};
+Diff in <home>/loom-judge/fdda7d4c-fmt-55329/crates/loom-store/src/task_write.rs:268:
+             }))
+         }
+         StampScan::DefinitiveNegative if !no_sha && marker == Some("backfill") => Some(StampRewrite::Dropped),
+-        StampScan::DefinitiveNegative if !no_sha && marker == Some("backfill-verification") => {
+-            fresh.merged_sha.clone().map(|merged_sha| StampRewrite::TierDropped {
+-                merged_sha,
+-                merged_repo_key: fresh.merged_repo_key.clone(),
+-                merged_date: fresh.merged_date.clone(),
+-            })
+-        }
++        StampScan::DefinitiveNegative if !no_sha && marker == Some("backfill-verification") => fresh.merged_sha.clone().map(|merged_sha| {
++            StampRewrite::TierDropped { merged_sha, merged_repo_key: fresh.merged_repo_key.clone(), merged_date: fresh.merged_date.clone() }
++        }),
+         _ => None,
+     };
+     match rewrite {
+EXIT-fmt=1
+EXIT=1

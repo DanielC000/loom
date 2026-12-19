@@ -1,0 +1,20 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-90bc40fe1af599a8322d8d8e211eeb9d4d985346-3d7faa88/packages/daemon/.judge-mutant-m5976-a-kept-temp-residue-is-deleted-though-a-sibling-names-it/index.js
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+PASS  merge-quarantine-clear-by-path-of-the-last-of-3-missing-folders-sharing-torn-json-latch-files-keeps-them-and-all-return-on-a-restart  a clear by path of the last of 3 missing folders sharing torn json latch file(s) keeps every file, lists only that folder as lifted and all return after a restart  (8 checks, 3355ms)
+FAIL  merge-quarantine-clear-by-path-of-the-last-of-3-missing-folders-sharing-torn-tmp-latch-files-keeps-them-and-all-return-on-a-restart  a clear by path of the last of 3 missing folders sharing torn tmp latch file(s) keeps every file, lists only that folder as lifted and all return after a restart  (8 checks, 3351ms)
+        x (clear last alone) the answer says the shared file is kept and names every other folder as still referencing it -- expected [true,true,["<home>/loom-judge/r-90bc40fe1af599a8322d8d8e211eeb9d4d985346-3d7faa88/t/ljr-VZ951x/a","<home>/loom-judge/r-90bc40fe1af599a8322d8d8e211eeb9d4d985346-3d7faa88/t/ljr-VZ951x/b"]] got [true,null,null]
+        x (clear last alone) the whole reason says the cleared folder shares the file and MAY RE-DIVERT, naming every other folder -- expected "this identity's own quarantine record is lifted, but it shares a corrupt/unreadable latch file that is still needed by 2 other pending claimant(s) (<home>/loom-judge/r-90bc40fe1af599a8322d8d8e211eeb9d4d985346-3d7faa88/t/ljr-VZ951x/a, <home>/loom-judge/r-90bc40fe1af599a8322d8d8e211eeb9d4 got undefined
+        x (clear last alone) every file survives unchanged, every other folder is still listed and the cleared one is not -- expected [["{"],["0dbed679ac42fa43b5e9d74d.json.tmp-4242-ab12"],[[true,true]],[[true,true]],[]] got [[null],[],[[true,true]],[[true,true]],[]]
+        x (after a restart) every folder is listed again, once per torn file: one clear of one claimant does not outlive a restart -- expected [[[true,true]],[[true,true]],[[true,true]]] got [[],[],[]]
+        x (after a restart) the files are unchanged and are the only files in the latch directory -- expected [["{"],["0dbed679ac42fa43b5e9d74d.json.tmp-4242-ab12"]] got [[null],[]]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+1/2 scenarios green (stopped at first red: --bail), 16 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:1260825) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] merge-quarantine-clear-by-path-of-the-last-of-3-missing-folders-sharing-torn-tmp-latch-files-keeps-them-and-all-return-on-a-restart: kept <home>/loom-judge/r-90bc40fe1af599a8322d8d8e211eeb9d4d985346-3d7faa88/t/judge-failures/merge-quarantine-clear-by-path-of-the-last-of-3-missing-folders-sharing-torn-tmp-1796674682263.log
+
+EXIT=1

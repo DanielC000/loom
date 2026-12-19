@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m3534-batch-settle-note-swaps-the-candidates-reasons",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-batch-candidate-commit-raise",
+  "check": "the candidates are listed in the order the batch was given them: the first, whose commit was killed, names that commit, and the second carries the abort reason and is not started -- expected [2,\"cf882ccc\",true,\"9b4017d4\",true] got [2,\"cf882ccc\",false,\"9b4017d4\",false]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the candidates are listed in the order the batch was given them: the first, whose commit was killed, names that commit, and the second carries the abort reason and is not started -- expected [2,\"85eaf031\",true,\"94fb2d56\",true] got [2,\"85eaf031\",false,\"94fb2d56\",false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the candidates are listed in the order the batch was given them: the first, whose commit was killed, names that commit, and the second carries the abort reason and is not started -- expected [2,\"e719a8d0\",true,\"b223b330\",true] got [2,\"e719a8d0\",false,\"b223b330\",false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "6442b2dbf1572ea0992b7d5bb5107cb5f3c5d43c",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-04T17:50:29.745Z"
+ }
+]

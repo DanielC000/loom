@@ -1,0 +1,56 @@
+RAM-GATE FreePhysicalMemory=4615420KB min=524288KB waited=0s at 2026-12-06T04:32:24.644Z
+judgebox run, commit a4e70dec1d505a64dccacac7fdf75dc8cee4cc13 tree 5646048e4a8c277ccdda6a2d4946d7517374cfe4 (card 77a5b637, leg mutants2, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 11445620 kB
+== control (unmutated): loom-gateway profile_routes::tests  ran=18 failed=0
+== c03 delete-agents-read-fault-does-not-abort-the-delete  file=crates/loom-store/src/profiles.rs  filter=profile_routes::tests
+-  agents::list_all(tx)?
++  agents::list_all(tx).unwrap_or_default()
+c03 KILLED ran=18 failed=1
+test profile_routes::tests::a_fault_reading_the_agents_aborts_the_delete_before_the_row_is_gone ... FAILED
+test result: FAILED. 17 passed; 1 failed; 0 ignored; 0 measured; 457 filtered out; finished in 0.14s
+thread 'profile_routes::tests::a_fault_reading_the_agents_aborts_the_delete_before_the_row_is_gone' (4072375) panicked at crates/loom-gateway/src/profile_routes/tests.rs:463:5:
+  left: 200
+ right: 500
+== c04 put-omits-the-reach-on-a-widening-save  file=crates/loom-gateway/src/profile_routes.rs  filter=profile_routes::tests
+-  &GrantFields::from(&valid), &bound_now);
++  &GrantFields::from(&valid), &[]);
+c04 KILLED ran=18 failed=2
+test profile_routes::tests::a_widening_edit_reports_who_it_reaches_and_files_one_event_after_the_save ... FAILED
+test profile_routes::tests::an_agent_bound_during_the_save_is_in_the_reach_because_the_agents_are_read_after_the_write ... FAILED
+test result: FAILED. 16 passed; 2 failed; 0 ignored; 0 measured; 457 filtered out; finished in 0.15s
+thread 'profile_routes::tests::a_widening_edit_reports_who_it_reaches_and_files_one_event_after_the_save' (4073219) panicked at crates/loom-gateway/src/profile_routes/tests.rs:336:5:
+  left: (Array [String("vaultWrite")], Number(0))
+ right: (Array [String("vaultWrite")], Number(2))
+thread 'profile_routes::tests::an_agent_bound_during_the_save_is_in_the_reach_because_the_agents_are_read_after_the_write' (4073224) panicked at crates/loom-gateway/src/profile_routes/tests.rs:369:5:
+== c24 put-reach-uses-the-pre-write-agents  file=crates/loom-gateway/src/profile_routes.rs  filter=profile_routes::tests
+-  &GrantFields::from(&valid), &bound_now);
++  &GrantFields::from(&valid), &agents);
+c24 KILLED ran=18 failed=1
+test profile_routes::tests::an_agent_bound_during_the_save_is_in_the_reach_because_the_agents_are_read_after_the_write ... FAILED
+test result: FAILED. 17 passed; 1 failed; 0 ignored; 0 measured; 457 filtered out; finished in 0.16s
+thread 'profile_routes::tests::an_agent_bound_during_the_save_is_in_the_reach_because_the_agents_are_read_after_the_write' (4073607) panicked at crates/loom-gateway/src/profile_routes/tests.rs:369:5:
+  left: (Number(0), Null)
+ right: (Number(1), String("agent-21"))
+== control (unmutated): loom-mcp setup::  ran=7 failed=0
+== c25 setup-assignable-profile-allows-human-only-fields  file=crates/loom-mcp/src/setup.rs  filter=setup::
+-  agent_assignable_profile_error(profile, AssignOpts::default())
++  agent_assignable_profile_error(profile, AssignOpts { human_authorized: true, ..AssignOpts::default() })
+c25 SURVIVED ran=7
+== c26 setup-locks-no-role  file=crates/loom-mcp/src/setup.rs  filter=setup::
+-  role.filter(|r| is_locked_profile_role(r))?
++  role.filter(|r| is_locked_profile_role(r) && false)?
+c26 KILLED ran=7 failed=2
+test setup::tests::a_locked_role_is_refused_and_the_subject_and_role_are_named ... FAILED
+test setup::tests::an_agent_is_untouchable_when_its_project_is_reserved_or_its_rig_is_locked ... FAILED
+test result: FAILED. 5 passed; 2 failed; 0 ignored; 0 measured; 55 filtered out; finished in 0.00s
+thread 'setup::tests::a_locked_role_is_refused_and_the_subject_and_role_are_named' (4075613) panicked at crates/loom-mcp/src/setup.rs:101:13:
+thread 'setup::tests::an_agent_is_untouchable_when_its_project_is_reserved_or_its_rig_is_locked' (4075617) panicked at crates/loom-mcp/src/setup.rs:137:9:
+== c27 a-string-body-spreads-by-char-not-utf16-unit  file=crates/loom-gateway/src/profile_routes.rs  filter=profile_routes::tests
+-  .encode_utf16()
++  .chars().map(|c| c as u16)
+c27 KILLED ran=18 failed=1
+test profile_routes::tests::a_string_body_spreads_by_utf16_unit_so_one_astral_character_names_two_keys ... FAILED
+test result: FAILED. 17 passed; 1 failed; 0 ignored; 0 measured; 457 filtered out; finished in 0.17s
+thread 'profile_routes::tests::a_string_body_spreads_by_utf16_unit_so_one_astral_character_names_two_keys' (4076844) panicked at crates/loom-gateway/src/profile_routes/tests.rs:236:5:
+EXIT-mutants2=0
+EXIT=0

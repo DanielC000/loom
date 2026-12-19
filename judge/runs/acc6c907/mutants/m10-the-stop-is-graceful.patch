@@ -1,0 +1,8 @@
+diff --git a/crates/loom/src/session_stop.rs b/crates/loom/src/session_stop.rs
+--- a/crates/loom/src/session_stop.rs
++++ b/crates/loom/src/session_stop.rs
+@@ -81,3 +81,3 @@
+     fn stop(&self, session_id: &str) {
+-        request_stop(self.start, session_id, KillMode::Hard);
++        request_stop(self.start, session_id, KillMode::Graceful);
+     }

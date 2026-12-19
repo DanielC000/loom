@@ -1,0 +1,3 @@
+RAM-GATE FreePhysicalMemory=4680372KB min=524288KB waited=1s at 2026-12-05T12:39:25.727Z
+collect: linux-scenarios.txt: names a JUDGE_SCRUB_BARE_NAMES user
+EXIT=1

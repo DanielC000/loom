@@ -1,0 +1,11 @@
+waiting RAM free=2594172
+RAM-OK FreePhysicalMemory=3343980
+(node:2580) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+PASS  db-mainline-ledger-worker-branch-column-is-added-once-to-a-table-that-has-the-worker-tip-and-a-landing-then-fills-it-branch-keyed  a ledger table that has the worker tip column but not the worker branch column opens in place: the branch column is added once, every old row keeps its commit ids and worker tip with a null branch, a further boot changes nothing, and a real landing afterwards writes its worker's branch beside its tip while the old rows stay as they were  (6 checks, 36096ms)
+PASS  db-mainline-ledger-worker-branch-column-and-index-arrive-with-the-migration  a ledger table from before the worker-branch column opens in place: the column and its index (project, repo, worker branch, then worker tip, in that order) are added, the old row keeps its commit ids with the new columns null, and a further boot adds neither twice  (5 checks, 5019ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+2/2 scenarios green, 11 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries

@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=6190012KB min=2621440KB waited=0s at 2026-12-11T17:38:29.919Z
+boot 0: start 1597ms, stop+cleanup 142ms
+boot 1: start 1459ms, stop+cleanup 129ms
+boot 2: start 1457ms, stop+cleanup 132ms
+EXIT=0

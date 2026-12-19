@@ -1,0 +1,16 @@
+RAM-GATE FreePhysicalMemory=1077024KB min=524288KB waited=0s at 2026-12-05T22:50:23.187Z
+tip=29646980048b6485a2227c306f856e9127a66f79 (git archive HEAD, LF); commands: cargo fmt --check; nice cargo clippy --workspace --all-targets -j 4 -- -D warnings
+cargo 1.99.0 (5f94df478 2026-08-27)
+FMT-EXIT=0
+    Checking loom-contract v0.0.0 (<home>/loom-judge/r-c605b94c-c1/src/crates/loom-contract)
+    Checking loom-authz v0.0.0 (<home>/loom-judge/r-c605b94c-c1/src/crates/loom-authz)
+    Checking loom-pty v0.0.0 (<home>/loom-judge/r-c605b94c-c1/src/crates/loom-pty)
+    Checking xtask v0.0.0 (<home>/loom-judge/r-c605b94c-c1/src/xtask)
+    Checking loom-store v0.0.0 (<home>/loom-judge/r-c605b94c-c1/src/crates/loom-store)
+    Checking loom-keys v0.0.0 (<home>/loom-judge/r-c605b94c-c1/src/crates/loom-keys)
+    Checking loom-mcp v0.0.0 (<home>/loom-judge/r-c605b94c-c1/src/crates/loom-mcp)
+    Checking loom-gateway v0.0.0 (<home>/loom-judge/r-c605b94c-c1/src/crates/loom-gateway)
+    Checking loom v0.0.0 (<home>/loom-judge/r-c605b94c-c1/src/crates/loom)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 2.45s
+CLIPPY-EXIT=0
+EXIT=0

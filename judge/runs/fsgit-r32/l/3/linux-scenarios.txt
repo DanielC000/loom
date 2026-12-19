@@ -1,0 +1,14 @@
+RAM-GATE MemAvailable=11098676KB min=2621440KB waited=0s at 2026-12-10T09:51:34.950Z
+PASS  real tree: round files load without error
+FAIL  real tree: every round row is already in b1-tests.tsv batch-merge-robustness-redundancy.mjs, batch-merge-gate-retry.mjs, boot-reconcile-orphan-sweep-watermark-branch-pin.mjs
+PASS  real tree: round rows are numerous enough to be the real corpus
+FAIL  a tampered round note is reported as drift on exactly that test ["task-version-migration.mjs","batch-merge-robustness-redundancy.mjs","batch-merge-gate-retry.mjs","boot-reconcile-orphan-sweep-watermark-branch-pin.mjs"]
+PASS  the later round of the same family wins, with its own row content
+PASS  the superseded earlier row is listed with old and new status and round
+PASS  a test whose rows disagree across two families is an error
+PASS  a later round number in another family does not override: it is still an error
+PASS  a b1-review row for a test a round owns is reported as shadowed
+PASS  real tree: no b1-review row is shadowed by a round
+PASS  a later round of one family that differs only in disposition supersedes the earlier row
+b1-rounds-selftest.mjs failed (exit 1): no scenario was run
+EXIT=1

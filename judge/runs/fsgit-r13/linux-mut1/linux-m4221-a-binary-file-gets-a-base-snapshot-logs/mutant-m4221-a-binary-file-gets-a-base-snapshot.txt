@@ -1,0 +1,14 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  skill-boot-advances-a-pristine-reference-file-with-a-backup-and-never-an-edited-binary-orphaned-or-line-ending-only-one  a boot takes the shipped text over a reference file nobody edited and keeps the old one as a one-time backup; edited, binary, store-only and CRLF-only files are left as they were, a second boot changes nothing  (10 checks, 2841ms)
+        x (binary) a binary file is byte for byte as it was, with no base snapshot and no backup -- expected [0,false,false] got [0,true,false]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 10 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:774653) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] skill-boot-advances-a-pristine-reference-file-with-a-backup-and-never-an-edited-binary-orphaned-or-line-ending-only-one: kept /tmp/judge-failures/skill-boot-advances-a-pristine-reference-file-with-a-backup-and-never-an-edited--1796261139826.log
+
+EXIT=1

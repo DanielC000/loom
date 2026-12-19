@@ -1,0 +1,17 @@
+RAM-GATE FreePhysicalMemory=2658372KB min=524288KB waited=1s at 2026-12-15T22:46:08.516Z
+judgebox run, commit 786c7488461f51cce9f9fa5543b1ee36997c69f8 tree 33cbef0503345a8304081fa30cddf74b179949e5 (card 7dcabe6d, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 11101988 kB
+Diff in <home>/loom-judge/7dcabe6d-fmt-1229/crates/loom/src/env.rs:826:
+             Env::from_lookup(&|name| map.get(name).map(|v| (*v).to_owned())).map(|e| e.project_work_root)
+         };
+         assert_eq!(work_root(given), Ok(PathBuf::from(given)));
+-        assert_eq!(
+-            work_root(r"C:\w\x.\y"),
+-            Err(EnvError::TrailingDotOrSpace { var: "LOOM_PROJECT_WORK_ROOT", segment: "x.".to_owned() })
+-        );
++        assert_eq!(work_root(r"C:\w\x.\y"), Err(EnvError::TrailingDotOrSpace { var: "LOOM_PROJECT_WORK_ROOT", segment: "x.".to_owned() }));
+     }
+ 
+     /// With `LOOM_HOME` unset the home comes from the user home directory, so that is the source the refusal names (USERPROFILE when the variable
+EXIT-fmt=1
+EXIT=1

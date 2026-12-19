@@ -1,0 +1,15 @@
+diff --git a/crates/loom/src/shutdown_marker.rs b/crates/loom/src/shutdown_marker.rs
+index 3d538b39f..d7ea15945 100644
+--- a/crates/loom/src/shutdown_marker.rs
++++ b/crates/loom/src/shutdown_marker.rs
+@@ -153,6 +153,10 @@ fn take(path: &Path, ticket: u64) -> Option<Marker> {
+ 
+ fn submit(home: &Path, marker: &Marker, guard: Guard) -> JoinHandle<()> {
+     let (home, ticket, text, detail) = (home.to_owned(), next_ticket(), marker.to_text(), marker.detail.clone());
++    let guard: Guard = match refusal(&guard) {
++        Some(why) => Arc::new(move || Err(why.clone())),
++        None => allow_all(),
++    };
+     tokio::task::spawn_blocking(move || store(&home, ticket, &text, &detail, &guard))
+ }
+ 

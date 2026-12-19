@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=10678536KB min=2621440KB waited=0s at 2026-12-16T23:41:20.739Z
+OK   m7628-companion-home-backfill-changes-the-chat-id-r23  exit=1  killed (rule-3 confirmed) by db-the-legacy-global-companion-home-is-backfilled-onto-the-only-companion-and-dropped-when-there-are-none-two-or-an-unreadable-blob-and-the-migration-runs-once: x (a) the single companion's home is backfilled from the legacy value and the key is gone -- expected [[200,{"channel":"telegram","chatId":"legacy-hom  35s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

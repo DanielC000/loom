@@ -1,0 +1,13 @@
+sourceTree=f0fa3b862f894307dcc3a3d94f5ee926984a6b54
+completeness=UNCHECKED, a --tree run has no request to plan from
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+linux-m00-control-identity	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=d5ae948418ff7eabc6b593693507ee39e62fc2b0	run=unset.unset
+linux-m8105-pending-field-always-null	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=d5ae948418ff7eabc6b593693507ee39e62fc2b0	run=unset.unset
+linux-m8106-pending-field-for-ordinary-kickoffs	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=d5ae948418ff7eabc6b593693507ee39e62fc2b0	run=unset.unset
+linux-m8107-window-without-floor	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=d5ae948418ff7eabc6b593693507ee39e62fc2b0	run=unset.unset
+linux-m8108-window-outlives-the-first-turn	EXIT=1	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=d5ae948418ff7eabc6b593693507ee39e62fc2b0	run=unset.unset
+linux-m8109-stop-never-warns	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=d5ae948418ff7eabc6b593693507ee39e62fc2b0	run=unset.unset
+linux-m8110-stop-warns-for-ordinary-kickoffs	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=d5ae948418ff7eabc6b593693507ee39e62fc2b0	run=unset.unset
+linux-m8111-stop-warning-names-zero-chars	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=d5ae948418ff7eabc6b593693507ee39e62fc2b0	run=unset.unset

@@ -1,0 +1,13 @@
+diff --git a/crates/loom-gateway/src/secret.rs b/crates/loom-gateway/src/secret.rs
+index 4580cb928..007324c21 100644
+--- a/crates/loom-gateway/src/secret.rs
++++ b/crates/loom-gateway/src/secret.rs
+@@ -79,7 +79,7 @@ fn open_checked(path: &Path, checked: &fs::Metadata) -> io::Result<fs::File> {
+         return Err(io::Error::other("the loopback key path is a link"));
+     }
+     let opened = file.metadata()?;
+-    if !opened.is_file() || !same_file(checked, &opened) {
++    if !same_file(checked, &opened) {
+         return Err(io::Error::other("the loopback key path changed while it was read"));
+     }
+     Ok(file)

@@ -1,0 +1,15 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+PASS  rest-archived-sessions-span-projects-newest-archived-first-with-names-pages-by-limit-and-offset-filters-by-role-and-resolves-by-id  the archived list holds only stopped sessions of every project newest-archived first with project and agent names, pages with limit and offset and a clamped zero limit, falls back on an unparsable limit, filters by role and ignores an unknown role, the per-project archive is scoped and the by-id read resolves an archived session and refuses a live or unknown one  (20 checks, 29035ms)
+PASS  rest-companion-home-writers-refuse-an-in-app-home-naming-another-session-and-keep-the-stored-home  PUT /api/companion/home and the config routes' home field refuse an in-app chat owned by another session with the same 400 text and leave the stored home as it was, while the session's own chat, an unbound telegram chat and a non-numeric telegram id keep their own messages  (13 checks, 2176ms)
+PASS  rest-git-push-warns-when-the-commit-identity-does-not-suit-the-origin-host-and-never-blocks-the-push  the push route publishes to the branch's tracked remote and adds a warning only when a self-hosted origin meets a GitHub noreply identity or a GitHub origin (a subdomain included) meets a real address, parses scp-like, https and ssh origins, and a repo with no origin still pushes with no warning  (21 checks, 8874ms)
+PASS  rest-setup-sessions-refuse-a-fork-or-resume-beside-another-live-setup-session-and-allow-both-when-none-is-live  forking the live setup session or an exited one beside a live sibling and resuming an exited one beside a live sibling are 409s with the singleton message that change nothing, while a fork or resume with no live setup session succeeds and a non-setup fork is untouched by the rule  (21 checks, 33530ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+4/4 scenarios green, 75 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:8) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=0

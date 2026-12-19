@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=9701892KB min=2621440KB waited=0s at 2026-12-12T08:25:43.760Z
+BAD  m7077-the-alert-removes-the-lock  exit=1  NOT KILLED (crash/error only): ! Error: ENOENT: no such file or directory, lstat '<home>/loom-judge/r-8ca87e8796f34a31314e29bd3ca87c0df9f385fa-4b9defcf/t/ljr-TXPElS/.git/index.lock'  3s
+
+0/1 mutants killed (rule-3 confirmed); 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=1

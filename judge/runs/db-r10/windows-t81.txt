@@ -1,0 +1,3 @@
+OK   m2581-a-redirected-wake-leaves-its-trigger-pointed-at-the-old-target  exit=1  killed (rule-3 confirmed) by db-resume-a-wake-aimed-at-a-recycled-manager-is-redirected-to-its-newest-live-successor-and-never-resumes-the-stale-row: x it fired into the successor, the trigger is now pointed at the successor and the recycled manager was not resumed -- expected ["8ed77b80-bb66-44f4-a  312s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)

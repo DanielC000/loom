@@ -1,0 +1,24 @@
+{
+  "mode": "cargo",
+  "oses": [
+    "windows"
+  ],
+  "packages": [
+    "loom"
+  ],
+  "testFilter": [
+    "boot::pin_tests::",
+    "shutdown_marker::",
+    "stopping::"
+  ],
+  "expectTests": [
+    "boot::pin_tests::a_store_closed_after_a_swap_leaves_the_protected_wal_alone_with_no_stop_involved",
+    "boot::pin_tests::a_refused_stop_after_the_store_opened_does_not_close_the_store",
+    "boot::pin_tests::a_teardown_stop_after_a_swap_to_another_plain_home_writes_no_marker_and_leaves_that_home_alone"
+  ],
+  "expectOses": [
+    "windows"
+  ],
+  "tag": "070dec1a-m7771",
+  "retention_days": 7
+}

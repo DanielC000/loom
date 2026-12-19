@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=14754988KB min=2621440KB waited=0s at 2026-12-19T13:43:47.864Z
+OK   m8692-a-lead-under-loom-dev-loses-the-dev-addendum  exit=1  killed (rule-3 confirmed) by pty-platform-lead-first-turn-carries-the-dev-addendum-exactly-once-under-loom-dev-at-spawn-and-at-recycle: x the fresh Lead's first turn carries the resume doc block and the addendum the expected number of times -- expected [true,1] got [true,0]  90s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

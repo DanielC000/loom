@@ -1,0 +1,13 @@
+waiting RAM free=2424312
+waiting RAM free=2477432
+waiting RAM free=2521068
+RAM-OK FreePhysicalMemory=2634932
+(node:43572) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+PASS  db-mainline-boot-clean-boot-moves-the-watermark-and-the-next-landing-freezes-trust-once-and-a-move-made-while-down-is-alerted-once-and-re-detected-by-the-next-landing  a human commit made while the daemon is down is silent at boot and moves the watermark, the next landing files one trust-freeze event and one nudge, a move of main made while down files one boot event whose nudge reaches the live manager and leaves the watermark, the next landing re-detects it with one more event and nudge, and a further boot and landing add nothing  (17 checks, 138778ms)
+PASS  db-mainline-boot-first-sight-on-a-stray-branch-with-a-resolvable-default-stays-unseeded-and-files-one-low-event-once  a project whose repo is checked out on a branch other than its resolvable default has no watermark seeded at boot and gets one low first-sight-declined event naming both branches, and a second boot files nothing more  (5 checks, 5890ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+2/2 scenarios green, 22 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries

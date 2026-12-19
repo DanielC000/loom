@@ -1,0 +1,18 @@
+sourceTree=ea96d95371c536c017b94474b59788270ccf93d6
+snapshotTree=49b474000454bb62ce6e61d4a440cee866b564d3
+jobsPlanned=2
+mode=cargo
+tag=8d661ee4-cargo-4
+oses=windows,linux
+packages=loom
+locked=true
+testFilter=whose_record_cannot_be_written_answers_not_dispatched,whose_nudge_could_not_even_be_recorded_keeps_its_marker,a_watcher_read_never_sees_an_intended_stop_exited,an_exit_between_the_draining_cancel_and_end_all
+expectTests=resume::tests::durable_nudge::a_nudge_to_a_session_that_is_not_running_whose_record_cannot_be_written_answers_not_dispatched,a_halted_recovered_lineage_whose_nudge_could_not_even_be_recorded_keeps_its_marker,resume::tests::crash_episode::a_watcher_read_never_sees_an_intended_stop_exited_with_its_episode_still_open,resume::tests::crash_episode::an_exit_between_the_draining_cancel_and_end_all_is_the_daemons_own_and_files_no_death
+expectOses=windows,linux
+coverage=PARTIAL, the listed packages or filter only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+linux-cargo	EXIT=0	tests=4 passed, 0 failed, 0 ignored	fileSymlink=ok	dirSymlink=ok	junction=ok	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=3d475b3a6e6928dd0fcc4d2fa64453ac005038d6	run=49675942014.1
+windows-cargo	EXIT=0	tests=4 passed, 0 failed, 0 ignored	fileSymlink=ok	dirSymlink=ok	junction=ok	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=3d475b3a6e6928dd0fcc4d2fa64453ac005038d6	run=49675942014.1

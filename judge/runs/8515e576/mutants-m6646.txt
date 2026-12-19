@@ -1,0 +1,16 @@
+RAM-GATE FreePhysicalMemory=2161784KB min=524288KB waited=0s at 2026-12-09T00:10:03.640Z
+judgebox run, commit 05dea7fbe489f7d714f35c5701dc1ac5b4e8bc3e tree f28d8f765997cc4f04ebad1a720b4b6c37625934 (card 8515e576, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/8515e576/mutants.json m6646
+MEM MemAvailable: 11242744 kB
+== control (unmutated): loom-gateway lib a_mark_during_a_read_issues_no_second_read  ran=1 failed=0
+== m6646 flushes-are-not-serialized  file=crates/loom-gateway/src/session_feed.rs  filter=a_mark_during_a_read_issues_no_second_read
+-  std::mem::take(&mut pending.order)
++  { pending.armed = false; std::mem::take(&mut pending.order) }
+m6646 KILLED ran=1 failed=1
+test session_feed::tests::a_mark_during_a_read_issues_no_second_read_and_the_last_frame_for_the_id_is_the_fresh_row ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 597 filtered out; finished in 0.03s
+thread 'session_feed::tests::a_mark_during_a_read_issues_no_second_read_and_the_last_frame_for_the_id_is_the_fresh_row' (1643687) panicked at crates/loom-gateway/src/session_feed/tests.rs:208:5:
+  left: 3
+ right: 2
+EXIT-mutants=0
+EXIT=0

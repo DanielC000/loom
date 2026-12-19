@@ -1,0 +1,7 @@
+{
+  "mode": "mutants",
+  "oses": ["windows"],
+  "mutants": ["m1191-hard-stop-kills-only-the-root-pid", "m2101-a-resume-of-a-worker-without-a-project-lifts-the-retirement", "m765-minted-token-not-assigned-to-the-engine-env", "m1190-hard-stop-never-kills-the-engine", "m1455-checkout-dedupe-ignores-the-owners-reset", "m1495-a-card-with-a-live-worker-is-claimed-again-by-an-id-prefix", "m1646-an-exited-manager-is-never-archived", "m1803-spawn-env-session-env-never-wins-over-the-pager", "m1806-spawn-env-forwards-claudecode", "m1884-exited-worker-note-is-sent-twice", "m189-worker-gate-result-drops-duration", "m1942-exited-worker-is-never-archived-on-exit", "m1979-a-role-less-session-no-longer-has-its-busy-flag-written", "m2026-done-card-never-backfills", "m207-connection-secret-stored-in-plaintext"],
+  "tag": "finds-repin-1",
+  "retention_days": 7
+}

@@ -1,0 +1,30 @@
+RAM-GATE FreePhysicalMemory=28001096KB min=524288KB waited=0s at 2026-12-19T09:50:14.472Z
+judgebox run, commit c2f459fea8b11104845ce48db4bbaeb003c23ae9 tree 23793e0c8164eef60d4b2c07d26653dcb63587b8 (card 2ed7a0d0, leg fmt, fresh git archive via box-cargo-leg.sh, --locked, nice 10)
+DISK-FREE-KB 105757436
+MEM MemAvailable: 10926992 kB
+Diff in <home>/loom-judge/2ed7a0d0-fmt-c2f459fea8b1/crates/loom-store/src/crash_recovery/tests.rs:344:
+     assert!(retire_killed(&conn, "w", "human_stop").unwrap());
+     assert_eq!(wake_count(&conn, "w"), 0);
+     let retired = &events_of(&conn, "w").unwrap()[0];
+-    assert_eq!((retired.kind.as_str(), retired.detail.clone()), ("worker_retired", Some(json!({ "reason": "human_stop", "cancelledWakes": 2 }))));
++    assert_eq!(
++        (retired.kind.as_str(), retired.detail.clone()),
++        ("worker_retired", Some(json!({ "reason": "human_stop", "cancelledWakes": 2 })))
++    );
+ }
+ 
+ /// The retirement is fail-closed: a close that cannot be filed rolls the wakes and the retirement back with it.
+Diff in <home>/loom-judge/2ed7a0d0-fmt-c2f459fea8b1/crates/loom-store/src/crash_recovery.rs:93:
+ }
+ 
+ fn resumable<R: AsRef<str>>(session: &Session, roles: &[R]) -> bool {
+-    has_role(session, roles)
+-        && session.engine_session_id.as_deref().is_some_and(|id| !id.is_empty())
+-        && session.resumability != "dead"
++    has_role(session, roles) && session.engine_session_id.as_deref().is_some_and(|id| !id.is_empty()) && session.resumability != "dead"
+ }
+ 
+ /// The one close of an intended stop (TS `recordIntendedStop`), shared by the exit recorder and both durable stop paths. A session of a recoverable role
+EXIT-fmt=1
+EXIT-leg-fmt=1
+EXIT=1

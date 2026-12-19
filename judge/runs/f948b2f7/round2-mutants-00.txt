@@ -1,0 +1,24 @@
+RAM-GATE FreePhysicalMemory=3234716KB min=524288KB waited=0s at 2026-12-15T15:04:33.908Z
+# MemAvailable=9571404kB min=6815744kB
+# source sha (git get-tar-commit-id of the uploaded archive): 25cd2fc3a5f6a86e8935bba2676ebe318c7a2b65
+# leg: mutants  args: 
+# rustc 1.99.0 (b940084d7 2026-09-28)
+TREE BEFORE
+tree-hash-1 (sha1 of git ls-files -s): da5ac46350c315d771260502664a2b3601eb451a
+tree-hash-2 (sha256 of sorted per-file sha256 of crates/**/*.rs): 529d087abeaffa9ca60f2df1aa3365730da0209a8eaf2dd816319eae1742a852
++ node judge/tools/scheduler-mutate.mjs claim-after-start,no-reentrancy-guard,pause-ignored,usage-ignored,stop-not-checked-before-the-claim,gates-not-rechecked-before-the-claim,claim-lost-still-starts,next-fire-on-the-runtime,usage-read-on-the-runtime
+RED       claim-after-start  [predicted-killer-failed] <- scheduler::tests::a_start_that_fails_has_already_consumed_its_slot_and_is_recorded_never_retried
+RED       no-reentrancy-guard  [predicted-killer-failed] <- scheduler::tests::two_overlapping_ticks_start_a_due_schedule_once
+RED       pause-ignored  [predicted-killer-failed] <- scheduler::tests::a_pause_or_a_usage_limit_holds_every_slot_untouched_until_it_clears
+RED       usage-ignored  [predicted-killer-failed] <- scheduler::tests::a_pause_or_a_usage_limit_holds_every_slot_untouched_until_it_clears
+RED       stop-not-checked-before-the-claim  [predicted-killer-failed] <- scheduler::tests::a_stop_during_a_pass_starts_no_further_schedule
+RED       gates-not-rechecked-before-the-claim  [predicted-killer-failed] <- scheduler::tests::a_pause_that_begins_during_a_pass_holds_the_schedules_behind_it
+RED       claim-lost-still-starts  [predicted-killer-failed] <- scheduler::tests::a_schedule_disabled_deleted_or_moved_between_the_read_and_the_claim_is_not_started
+RED       next-fire-on-the-runtime  [predicted-killer-failed] <- scheduler::tests::the_next_fire_is_computed_off_the_runtime_thread
+RED       usage-read-on-the-runtime  [predicted-killer-failed] <- scheduler::tests::the_usage_read_is_made_off_the_runtime_thread
+EXIT=0
+TREE AFTER
+tree-hash-1 (sha1 of git ls-files -s): da5ac46350c315d771260502664a2b3601eb451a
+tree-hash-2 (sha256 of sorted per-file sha256 of crates/**/*.rs): 529d087abeaffa9ca60f2df1aa3365730da0209a8eaf2dd816319eae1742a852
+GIT-DIFF-LINES=0
+EXIT=0

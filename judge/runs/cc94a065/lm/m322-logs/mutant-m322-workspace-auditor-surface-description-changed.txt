@@ -1,0 +1,22 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-388d6927713fc1c96ab8de2d773e2dcb2430c28f-df118928-lane2/packages/daemon/.judge-mutant-m322-workspace-auditor-surface-description-changed/index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+FAIL  contract-tools-list-workspace-auditor  a workspace auditor's mounts are pinned in full  (7 checks, 7653ms)
+        x golden user-audit -- contract-tools-list-workspace-auditor.user-audit.json
+golden 348 lines, actual 348 lines; first difference at line 4
+      {
+        "name": "agent_prompt_read",
+  -     "description": "Read an agent's CURRENT startup prompt (the exact text it is spawned with) so a suggestion is ...
+  +     "description": "Reads nothing. Read an agent's CURRENT startup prompt (the exact text it is spawned with) so a...
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 7 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:1698210) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] contract-tools-list-workspace-auditor: kept <home>/loom-judge/r-388d6927713fc1c96ab8de2d773e2dcb2430c28f-df118928/t/judge-failures/contract-tools-list-workspace-auditor-1796880394216.log
+
+EXIT=1

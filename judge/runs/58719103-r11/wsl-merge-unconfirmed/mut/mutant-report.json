@@ -1,0 +1,266 @@
+[
+ {
+  "id": "m3095-a-held-gate-notice-is-written-into-the-busy-worker-at-once",
+  "firstPass": "killed",
+  "scenario": "db-a-a-gate-completion-notice-held-for-a-busy-worker-also-cancels-the-fallback-wake",
+  "check": "(setup) the notice is held, not yet delivered, while the worker sleeps -- expected [1,false] got [1,true]",
+  "error": null,
+  "confirmation": {
+   "status": "unconfirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the notice's first bytes reach the worker's terminal only after its sleeping turn has ended, none having been written into the turn -- [\"boot\",\"hook-start\",\"hook\",\"stdin-raw\",\"stdin-raw\",\"stdin-raw\",\"",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the notice's first bytes reach the worker's terminal only after its sleeping turn has ended, none having been written into the turn -- [\"boot\",\"hook-start\",\"hook\",\"stdin-raw\",\"stdin-raw\",\"stdin-raw\",\"",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "378fb2fe8e7a19c2c5b796089a5cf7e58037a155",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T01:54:53.088Z"
+ },
+ {
+  "id": "m2317-a-gate-notice-handed-over-at-once-leaves-the-fallback-wake-pending",
+  "firstPass": "killed",
+  "scenario": "db-a-a-gate-completion-notice-handed-over-at-once-cancels-the-fallback-wake-set-while-the-gate-ran",
+  "check": "only the wake set before the gate started is left -- expected [\"wake before the gate\"] got [\"fallback wake for the gate\",\"wake before the gate\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "only the wake set before the gate started is left -- expected [\"wake before the gate\"] got [\"fallback wake for the gate\",\"wake before the gate\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "only the wake set before the gate started is left -- expected [\"wake before the gate\"] got [\"fallback wake for the gate\",\"wake before the gate\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "378fb2fe8e7a19c2c5b796089a5cf7e58037a155",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T01:54:53.088Z"
+ },
+ {
+  "id": "m2298-a-held-gate-notice-leaves-the-fallback-wake-pending",
+  "firstPass": "killed",
+  "scenario": "db-a-a-gate-completion-notice-held-for-a-busy-worker-also-cancels-the-fallback-wake",
+  "check": "only the wake set before the gate started is left -- expected [\"wake before the gate\"] got [\"fallback wake for the gate\",\"wake before the gate\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "only the wake set before the gate started is left -- expected [\"wake before the gate\"] got [\"fallback wake for the gate\",\"wake before the gate\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "only the wake set before the gate started is left -- expected [\"wake before the gate\"] got [\"fallback wake for the gate\",\"wake before the gate\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "378fb2fe8e7a19c2c5b796089a5cf7e58037a155",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T01:54:53.088Z"
+ },
+ {
+  "id": "m2299-a-gate-notice-never-cancels-the-fallback-wake",
+  "firstPass": "killed",
+  "scenario": "db-a-a-gate-completion-notice-handed-over-at-once-cancels-the-fallback-wake-set-while-the-gate-ran",
+  "check": "only the wake set before the gate started is left -- expected [\"wake before the gate\"] got [\"fallback wake for the gate\",\"wake before the gate\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "only the wake set before the gate started is left -- expected [\"wake before the gate\"] got [\"fallback wake for the gate\",\"wake before the gate\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "only the wake set before the gate started is left -- expected [\"wake before the gate\"] got [\"fallback wake for the gate\",\"wake before the gate\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "378fb2fe8e7a19c2c5b796089a5cf7e58037a155",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T01:54:53.088Z"
+ },
+ {
+  "id": "m2300-a-gate-notice-cancels-every-wake-of-the-worker",
+  "firstPass": "killed",
+  "scenario": "db-a-a-gate-completion-notice-handed-over-at-once-cancels-the-fallback-wake-set-while-the-gate-ran",
+  "check": "only the wake set before the gate started is left -- expected [\"wake before the gate\"] got []",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "only the wake set before the gate started is left -- expected [\"wake before the gate\"] got []",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "only the wake set before the gate started is left -- expected [\"wake before the gate\"] got []",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "378fb2fe8e7a19c2c5b796089a5cf7e58037a155",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T01:54:53.088Z"
+ },
+ {
+  "id": "m2301-a-gate-notice-cancels-only-the-wakes-set-before-the-gate",
+  "firstPass": "killed",
+  "scenario": "db-a-a-gate-completion-notice-held-for-a-busy-worker-also-cancels-the-fallback-wake",
+  "check": "only the wake set before the gate started is left -- expected [\"wake before the gate\"] got [\"fallback wake for the gate\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "only the wake set before the gate started is left -- expected [\"wake before the gate\"] got [\"fallback wake for the gate\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "only the wake set before the gate started is left -- expected [\"wake before the gate\"] got [\"fallback wake for the gate\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "378fb2fe8e7a19c2c5b796089a5cf7e58037a155",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T01:54:53.088Z"
+ }
+]

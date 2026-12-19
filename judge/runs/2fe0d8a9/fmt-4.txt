@@ -1,0 +1,54 @@
+RAM-GATE FreePhysicalMemory=3091824KB min=524288KB waited=1s at 2026-12-10T22:06:39.751Z
+judgebox run, commit 3b0c9cbcfd34c3ed7af50de7dbd84404928388aa tree 2686fc11fe4febb280b34cf86ddc788fd1097b50 (card 2fe0d8a9, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: cargo fmt --all -- --check
+MEM MemAvailable: 11316724 kB
+Diff in <home>/loom-judge/2fe0d8a9-fmt-30154/crates/loom/src/recover/nul_scan/prepass/tests.rs:151:
+     fake.release();
+     assert_eq!(ids(&found), ["w0"]);
+     assert_eq!(report, Report { with_worktree: 5, settled: 3, scanned: 1 });
+-    assert_eq!((report.out_of_budget(), report.could_not_run()), (2, 2), "hang was cut off and b never started; none and boom could not run");
++    assert_eq!(
++        (report.out_of_budget(), report.could_not_run()),
++        (2, 2),
++        "hang was cut off and b never started; none and boom could not run"
++    );
+ }
+ 
+ #[tokio::test]
+Diff in <home>/loom-judge/2fe0d8a9-fmt-30154/crates/loom/src/recover/nul_scan/prepass.rs:78:
+     move |id| rows.iter().find(|session| session.id == id).and_then(|session| session.worktree_path.clone())
+ }
+ 
+-async fn lane(
+-    items: Arc<Vec<Candidate>>,
+-    next: Arc<AtomicUsize>,
+-    scanner: Arc<dyn WorktreeScan>,
+-    deadline: Instant,
+-) -> LaneOutcome {
++async fn lane(items: Arc<Vec<Candidate>>, next: Arc<AtomicUsize>, scanner: Arc<dyn WorktreeScan>, deadline: Instant) -> LaneOutcome {
+     let mut out = LaneOutcome::default();
+     loop {
+         let Some((id, worktree)) = items.get(next.fetch_add(1, Ordering::SeqCst)) else { return out };
+Diff in <home>/loom-judge/2fe0d8a9-fmt-30154/crates/loom/src/recover.rs:30:
+     manager_summary, worker_blocked_nudge, worker_continue_nudge, Boot, Tally, WorktreeCheck, RESTART_ORIGIN_UNKNOWN, RESUME_NUDGE_TAIL,
+ };
+ pub use nul_scan::{
+-    candidates as nul_scan_candidates, nul_filled_notice_line, scan_worktree, scan_worktrees, should_scan, worktree_of_rows, GitWorktreeScan,
+-    NulScan, ScanLimits, WorktreeScan, NUL_SCAN_PARALLELISM, NUL_SCAN_TOTAL_BUDGET,
++    candidates as nul_scan_candidates, nul_filled_notice_line, scan_worktree, scan_worktrees, should_scan, worktree_of_rows,
++    GitWorktreeScan, NulScan, ScanLimits, WorktreeScan, NUL_SCAN_PARALLELISM, NUL_SCAN_TOTAL_BUDGET,
+ };
+ pub use orphans::{derive_crash_orphaned_managers, derive_crash_orphaned_workers, CrashOrphanedWorker};
+ pub use settle::{reconcile_recycle_settles_early, SettleEarly, Stranded};
+Diff in <home>/loom-judge/2fe0d8a9-fmt-30154/crates/loom/tests/boot_order.rs:854:
+     #[tokio::test]
+     async fn the_nul_scan_reads_the_worktree_each_derived_workers_row_names_and_a_clean_stop_scans_nothing() -> Res {
+         use loom::recover::{
+-            nul_scan_candidates, scan_worktrees, should_scan, worktree_of_rows, GitWorktreeScan, NUL_SCAN_PARALLELISM, NUL_SCAN_TOTAL_BUDGET,
++            nul_scan_candidates, scan_worktrees, should_scan, worktree_of_rows, GitWorktreeScan, NUL_SCAN_PARALLELISM,
++            NUL_SCAN_TOTAL_BUDGET,
+         };
+ 
+         if std::process::Command::new("git").arg("--version").output().map_or(true, |o| !o.status.success()) {
+EXIT-fmt=1
+EXIT=1

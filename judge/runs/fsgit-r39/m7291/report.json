@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7291-rebind-reset-compares-the-raw-repopath-strings-r39",
+  "firstPass": "killed",
+  "scenario": "landing-advances-the-watermark-after-a-no-op-rebind-to-the-trailing-separator-spelling-and-back-to-the-plain-repo-while-the-gate-runs",
+  "check": "(setup) the PATCH to the trailing-separator spelling is answered, stores it, leaves the watermark at the seed tip and files no mainline alert -- expected [200,\"<home>/loom-judge/r-6f2189ea9ff371f026b5f807d59aeed3ef37b047-3a3e1fb7/t/ljr-5QkzJs/\",{\"branch\":\"master\",\"sha\":\"dee62f97eafb0b1c2cb1f02f521a9ad858450e7f\"},0] got [200,\"<home>/loom-judge/",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(setup) the PATCH to the trailing-separator spelling is answered, stores it, leaves the watermark at the seed tip and files no mainline alert -- expected [200,\"<home>/loom-judge/r-6f2189ea9ff371f026b5f807d59aeed3ef37b047-3a3e1fb7/t/ljr-ABTmiV/\",{\"branch\":\"master\",\"sha\":\"fe3601e6069a5df08260fd7a896df863e8008262\"},0] got [200,\"<home>/loom-judge/",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(setup) the PATCH to the trailing-separator spelling is answered, stores it, leaves the watermark at the seed tip and files no mainline alert -- expected [200,\"<home>/loom-judge/r-6f2189ea9ff371f026b5f807d59aeed3ef37b047-3a3e1fb7/t/ljr-BXFuZD/\",{\"branch\":\"master\",\"sha\":\"003c908412ee57dd365d18e2d86ab6eb5fa2ae47\"},0] got [200,\"<home>/loom-judge/",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "70231022c7ea468712cf3ed343e10b22c55078d6",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-13T09:13:03.898Z"
+ }
+]

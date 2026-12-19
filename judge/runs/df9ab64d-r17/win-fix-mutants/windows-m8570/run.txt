@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=13529400KB min=2621440KB waited=3s at 2026-12-18T02:14:26.144Z
+OK   m8570-project-clear-drops-the-latch-kept-note  exit=1  killed (rule-3 confirmed) by merge-quarantine-project-clear-of-a-latch-strands-the-foreign-orphan-holding-its-token-and-says-so: x (1) the project clear lifts A and reports the latch kept -- expected [true,true,["<home>\\AppData\\Local\\Temp\\ljr-LRcjIo"],true] got [true,true,["  30s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

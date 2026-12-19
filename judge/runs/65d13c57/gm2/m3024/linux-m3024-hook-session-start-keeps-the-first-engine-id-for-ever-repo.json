@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m3024-hook-session-start-keeps-the-first-engine-id-for-ever",
+  "firstPass": "killed",
+  "scenario": "hook-engine-session-rotation-moves-the-tracked-id-files-one-event-per-rotation-and-follows-the-new-transcript",
+  "check": "(3) the tracked id moved and exactly one event names the old and the new id -- expected [\"engine-b-3667-mxtwfrh3-5\",1,{\"previousEngineSessionId\":\"39705ac3-9ab6-48cb-805c-e4c720b425d5\",\"newEngineSessionId\":\"engine-b-3667-mxtwfrh3-5\",\"projectId\":\"7015bae7-aada-4438-8f66-18fee42efe",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(3) the tracked id moved and exactly one event names the old and the new id -- expected [\"engine-b-3754-mxtwgss2-5\",1,{\"previousEngineSessionId\":\"2964691a-961f-4d67-aba9-dafc6f5b546a\",\"newEngineSessionId\":\"engine-b-3754-mxtwgss2-5\",\"projectId\":\"6b8991ad-3d8b-443a-bf43-c89b5e2e78",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(3) the tracked id moved and exactly one event names the old and the new id -- expected [\"engine-b-3843-mxtwhu18-5\",1,{\"previousEngineSessionId\":\"bb02246e-cac4-419e-a9a9-597ab6c3f8b9\",\"newEngineSessionId\":\"engine-b-3843-mxtwhu18-5\",\"projectId\":\"cd67b09c-38b1-4846-b969-2c8bb8c0cc",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "bb1711994ec15fe2dafec659605b8b0c5249fe38",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-19T04:10:09.269Z"
+ }
+]

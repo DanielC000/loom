@@ -1,0 +1,55 @@
+RAM-GATE FreePhysicalMemory=2680516KB min=2621440KB waited=1s at 2026-12-05T10:58:56.786Z
+JUDGE-SOURCE-SHA=6e936d0d6303ca9a10410eed5b303d683679ee19
+PASS  the child's exit code is returned
+PASS  the RAM reading is the log's first line, labelled FreePhysicalMemory on this host
+PASS  a UTF-16LE home-path line is decoded and scrubbed in the log
+PASS  stderr lands in the log and EXIT=<code> is the last line
+PASS  the temp dir is removed after a normal run
+PASS  control: with scrubbing and the leak check swapped out the same run leaks the name
+PASS  a pass-through scrub with the real leak check is refused: SCRUB-REFUSED, no name, run exits 211, the command's own EXIT still logged
+PASS  a bare user name that no path scrub touches is refused too
+PASS  a WSL run scrubs the Windows user's path forms and leaves the Linux user's bare name alone
+PASS  a WSL run that prints the Windows user's bare name is refused
+PASS  a WSL run whose Windows user could not be derived logs a SCRUB-WARNING line right after the RAM-GATE line, naming nobody
+PASS  no warning line when the Windows user is known or the host is not WSL
+PASS  a Windows-side run scrubs a WSL /home/<user> path and leaves the bare name alone
+PASS  a UTF-16LE WSL /home/<user> line is scrubbed too
+PASS  control: with no derived WSL home the same line is written unscrubbed (the scrub is what hides it)
+PASS  a failed WSL derivation logs a name-free SCRUB-WARNING before the output
+PASS  an absent wsl.exe logs no warning
+PASS  a run whose output mentions no /home/ path never asks wsl.exe and logs no warning
+PASS  a command that itself exits 211 is told apart from a refusal by its log (no SCRUB-REFUSED line)
+PASS  memory that never clears exits 3 without running the command
+PASS  a command that outlives --run-s is killed and the run exits 124
+PASS  the output printed before the timeout is in the log, scrubbed
+PASS  the temp dir is removed after a timeout
+PASS  a SIGTERM to the runner kills the command, scrubs and appends what it printed, and exits 128+15
+PASS  the temp dir is removed and the signal handlers are detached after an interrupt
+PASS  handlers are detached after a normal run too
+PASS  exitStatus reports 128+N for a signal kill and keeps a plain code
+SKIP  a signal-killed child (Windows reports no signals); the exitStatus unit above covers the mapping
+PASS  the CLI propagates the command's exit code and scrubs the real home out of a UTF-16LE line
+PASS  the CLI refuses a missing command, an unknown flag, a --flag=value token and a second positional with exit 2
+PASS  parse accepts the documented shape
+PASS  --remote lowers the local RAM gate to the remote floor unless --min-kb is given, and a plain run keeps the default
+PASS  --remote needs a host name
+PASS  remoteScrubEnv switches wsl.exe off and names exactly the host's home as the extra homes
+PASS  gated-run and scrub-log refuse, exit 2, a JUDGE_SCRUB_EXTRA_HOMES that Git Bash rewrote to a drive path or a backslash path, writing no log and not echoing the value
+PASS  a POSIX JUDGE_SCRUB_EXTRA_HOMES is accepted
+PASS  remoteScrubEnv asks over ssh with BatchMode, a connect timeout and an overall timeout
+PASS  remoteScrubEnv refuses a host whose home cannot be read: ssh failed, a timeout (no status), no absolute home
+PASS  the CLI refuses a --remote host it cannot read the home of, with exit 2 and no log written
+PASS  remoteScrubEnv adds the host's address from `ssh -G` to the caller's extra hosts
+PASS  remoteScrubEnv: an alias ssh echoes back (not configured) adds no host and does not refuse
+PASS  remoteScrubEnv: a destination that IS an address or a dotted name is echoed back by ssh -G and still scrubbed (ssh's own error lines name it)
+PASS  remoteScrubEnv: the echoed destination is merged with the caller's list, once
+PASS  remoteScrubEnv refuses a host whose address `ssh -G` cannot name: ssh failed, no hostname line
+PASS  both ssh calls of remoteScrubEnv carry -o LogLevel=ERROR
+PASS  gated-run scrubs an extra host's address out of the child's output
+PASS  gated-run refuses output carrying the known-hosts warning for a configured address: exit 211, neither the address nor the warning in the log
+PASS  gated-run refuses the warning for a host name with no extra hosts configured
+PASS  control: an unrelated line containing 'added' is kept and the run exits 0
+PASS  scrub-log scrubs a clean-able file, replaces a file that still leaks (a path split across two lines) with SCRUB-REFUSED, and exits 1
+PASS  scrub-log with no arguments exits 2
+gated-run selftest ok
+EXIT=0

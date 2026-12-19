@@ -1,0 +1,13 @@
+diff --git a/crates/loom-engine/src/claude_usage.rs b/crates/loom-engine/src/claude_usage.rs
+index 122ec8746..3f36b53ab 100644
+--- a/crates/loom-engine/src/claude_usage.rs
++++ b/crates/loom-engine/src/claude_usage.rs
+@@ -345,7 +345,7 @@ fn stamps(text: &str) -> Option<(Stamp, Stamp)> {
+ fn binding_reset(hit: &Stamp, reset: &Stamp) -> Option<f64> {
+     let Stamp::At(reset) = reset else { return None };
+     match hit {
+-        Stamp::At(hit) if hit > reset => None,
++        Stamp::At(hit) if hit > reset && false => None,
+         _ => Some(*reset),
+     }
+ }

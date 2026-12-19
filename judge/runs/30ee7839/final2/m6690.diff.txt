@@ -1,0 +1,11 @@
+m6690: re-widen the retry eligibility (any stop error or a crashed daemon counts as a slow stop), in the verdict and in its mutant-side twin
+--- a/judge/lib/teardown-retry.mjs
++++ b/judge/lib/teardown-retry.mjs
+@@ -26 +26 @@
+-  const intended = !daemonCrashed && (!stopError || STOP_BOUND.test(stopError)); // a dead daemon or any other stop error (`fetch failed`) is a crash, never a slow stop
++  const intended = true;
+--- a/judge/mutants/verdict.mjs
++++ b/judge/mutants/verdict.mjs
+@@ -12 +12 @@
+-const TEARDOWN_ERROR = /^! (?:teardown: daemon still reports \d+ stopped session|scenario left \d+ fake engine)/;
++const TEARDOWN_ERROR = /^! (?:teardown: |scenario left \d+ fake engine)/;

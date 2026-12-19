@@ -1,0 +1,7 @@
+RAM-GATE FreePhysicalMemory=2491664KB min=524288KB waited=0s at 2026-12-04T12:38:57.768Z
+Pseudo-terminal will not be allocated because stdin is not a terminal.
+Pseudo-terminal will not be allocated because stdin is not a terminal.
+judgebox run, commit de3c33a321acd2d599768d6d2a20b0e0ef6a6dd8 tree 4660f1d57da62bf2197d068cafe8b60e0879fda9 (card eb54ee43, cargo fmt --all -- --check, fresh git archive, nice 10)
+MEM MemAvailable:   11224132 kB
+EXIT-fmt=0
+EXIT=0

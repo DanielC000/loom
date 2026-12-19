@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=14811036KB min=2621440KB waited=0s at 2026-12-19T15:17:18.233Z
+OK   m8771-broken-spawn-notice-age-counts-from-30-s-before-the-pty-start  exit=1  killed (rule-3 confirmed) by mcp-never-started-worker-has-no-delivered-broken-spawn-notice-before-the-holdoff-and-exactly-one-from-the-recheck-timer-after-it: x (4) every never-started notice reports an age of at least the 60 s holdoff and at most the time since the engine boot plus the slack -- ages [90], a  331s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

@@ -1,0 +1,31 @@
+{
+  "mode": "cargo",
+  "oses": ["windows", "linux"],
+  "packages": ["loom"],
+  "testFilter": [
+    "cap_drain::tests::",
+    "recycle",
+    "a_start_of_the_id",
+    "_write_",
+    "signals",
+    "the_exit_row_future",
+    "wires_the_host_memory"
+  ],
+  "expectTests": [
+    "cap_drain::tests::a_suppressed_manager_is_not_drained_until_the_guard_drops",
+    "a_start_of_the_id_is_exit_pending_while_its_exit_write_is_still_queued_and_the_live_row_is_the_last",
+    "a_write_still_queued_past_the_bound_settles_failed_and_still_holds_the_id",
+    "a_write_that_outlives_the_bound_settles_failed_and_still_holds_the_id",
+    "a_failed_exit_write_settles_failed_leaves_the_row_alone_and_frees_the_id",
+    "the_exit_row_future_resolves_only_after_the_db_thread_has_answered",
+    "an_exit_that_moved_the_state_signals_the_inbox_once_and_the_session_after_the_commit",
+    "an_exit_that_moved_nothing_signals_the_session_but_not_the_inbox",
+    "a_failed_write_signals_nothing",
+    "a_spawn_failure_signals_the_session_after_its_commit",
+    "the_daemons_session_config_wires_the_host_memory_probe",
+    "a_recycle_in_flight_is_one_seat_to_a_replay",
+    "no_replay_starts_inside_a_recycles_window"
+  ],
+  "tag": "cargo",
+  "retention_days": 7
+}

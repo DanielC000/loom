@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=14774724KB min=2621440KB waited=0s at 2026-12-19T04:12:40.063Z
+OK   m4061-the-shutdown-marker-is-written-by-the-first-stop-call-only  exit=1  killed (rule-3 confirmed) by shutdown-marker-is-overwritten-by-a-signal-sent-while-an-earlier-stop-is-held-up-by-a-merge-in-flight: x (signal) the marker was replaced by the signal-kind record of the same daemon -- expected ["signal","SIGTERM","SIGTERM",3665] got ["intentional","PO  150s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

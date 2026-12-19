@@ -1,0 +1,14 @@
+# test: -p loom-gateway --lib vault_guard:: (Windows-only verdict; Linux can only compile it)
+diff --git a/a/crates/loom-gateway/src/vault_guard.rs b/b/crates/loom-gateway/src/vault_guard.rs
+index 6190cda..8bc5f66 100644
+--- a/a/crates/loom-gateway/src/vault_guard.rs
++++ b/b/crates/loom-gateway/src/vault_guard.rs
+@@ -22,7 +22,7 @@ pub(crate) fn resolve(vault: &Path, rel: &str) -> Option<PathBuf> {
+     let target = join_inside(&root, rel)?;
+     let real = std::fs::canonicalize(target).ok()?;
+     let real_root = std::fs::canonicalize(&root).ok()?;
+-    real.starts_with(&real_root).then_some(real)
++    Some(real)
+ }
+ 
+ fn join_inside(root: &Path, rel: &str) -> Option<PathBuf> {

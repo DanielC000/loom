@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=10894640KB min=2621440KB waited=0s at 2026-12-05T20:47:10.946Z
+OK   m4931-the-retirement-refusal-of-a-wake-names-another-reason  exit=1  killed (rule-3 confirmed) by worker-wake-filed-inside-a-stop-window-is-refused-at-its-due-time-because-the-worker-is-retired: x the dropped wake names the retirement as its reason (TS worker-park-and-resume.mjs:199-201) -- expected [true] got [false]  506s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

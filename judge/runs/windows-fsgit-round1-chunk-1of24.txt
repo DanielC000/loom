@@ -1,0 +1,53 @@
+chunk 1/24: 17 of 403 scenarios
+board-column-order
+audit-file-finding-on-the-dev-platform-home
+db-legacy-pending-gate-ops-table-and-columns
+merge-confirm-merges-first-call-despite-residue-and-classifies-an-empty-stage
+mcp-operator-masked-echo-is-refused-and-configure-responses-never-echo-secrets
+mcp-lead-project-task-tools-resolve-a-project-id-prefix
+merge-gate-interval-owed-state-last-failure-and-gate-next
+tasks-decisions-for-sha-sigil-stores-symbols-and-size-cap
+contract-responses-setup
+contract-tools-list-assistant
+e2e-profile-document-conversion-and-agent-connection-grant
+mcp-auth-required
+orch-events-search-and-idle-report
+worker-done-refused-while-direction-queued
+rest-project-create-validation
+session-rate-limit-clear-and-modal-hold
+surfaces-reserved-home-and-elevated-rig-asymmetry
+
+(node:20840) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  board-column-order  PUT columns/order reorders the columns by key, refuses a stale or malformed list, and an unknown project is 404  (9 checks, 1748ms)
+PASS  audit-file-finding-on-the-dev-platform-home  audit_file_finding files a severity-tagged card onto the reserved Platform board once per title, refuses nothing it should accept, and an end_me with no scan report files its own low-severity finding  (11 checks, 20318ms)
+PASS  db-legacy-pending-gate-ops-table-and-columns  a DB with no pending-gate-ops table gets one at boot, a table in its original seven-column shape gains state, project, surfaced and verdict columns with legacy rows read as surfaced and pending, and a row settled before the verdict columns existed keeps its state and reads no verdict  (5 checks, 13509ms)
+PASS  merge-confirm-merges-first-call-despite-residue-and-classifies-an-empty-stage  a confirm merges a two-commit branch in one squash commit on its first call despite a stale MERGE_HEAD or unmerged entries without one, finishes a branch whose work main already carries as ALREADY_MERGED without a new commit, and refuses a branch whose only commit is empty as STAGE_EMPTY_RETRY with the worktree kept, as a soft no-diff refusal when its worker never reported and as the orphaned-work hard error when it reported done  (23 checks, 153013ms)
+PASS  mcp-operator-masked-echo-is-refused-and-configure-responses-never-echo-secrets  project_configure answers with sessionEnvKeys lengths (no value-shaped sessionEnv) and a masked webhook, and feeding a masked read back in as a write is refused with the echo wording on merge and replace while the real secret survives  (19 checks, 12105ms)
+PASS  mcp-lead-project-task-tools-resolve-a-project-id-prefix  the Lead's project_task_create, project_task_get and project_task_update accept a unique 8-character project id prefix as well as the full id, and an unknown or non-matching id is 'project not found' without creating or changing anything  (10 checks, 5237ms)
+PASS  merge-gate-interval-owed-state-last-failure-and-gate-next  a red periodic gate refuses the landing without advancing the counter and leaves a gate owed and the failure on the status route, the owed gate runs on the next landing and clears both, and gate-next owes the next landing a gate under a wide interval  (14 checks, 87057ms)
+warning: in the working copy of 'README.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/adr/aadd1122-adr.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/decisions/55554444-mid.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/decisions/99998888-huge.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/decisions/a1721f5c-real.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/decisions/deadc0de-fake.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/investigations/bbcc3344-incident/findings.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/bar.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/huge.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/mid.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/s.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/z.txt', LF will be replaced by CRLF the next time Git touches it
+PASS  tasks-decisions-for-sha-sigil-stores-symbols-and-size-cap  decisions_for verifies sha: anchors against real history, refuses a path escape, reads the adr and investigations stores, resolves a symbol to its file, and names a file too large to scan  (15 checks, 7350ms)
+PASS  contract-responses-setup  the setup operator's list, create, template and skill tools answer with their full pinned response shapes  (8 checks, 7069ms)
+PASS  contract-tools-list-assistant  a Companion (assistant role) session's mounts, its own loom-tasks list included, are pinned in full  (7 checks, 863ms)
+PASS  e2e-profile-document-conversion-and-agent-connection-grant  documentConversion reads back on the profile after a PUT and clears again, and a connection grant is stored on the AGENT row while the bound profile gains nothing  (13 checks, 242ms)
+PASS  mcp-auth-required  an MCP mount refuses missing, wrong and cross-session tokens  (5 checks, 9842ms)
+PASS  orch-events-search-and-idle-report  events_search filters by kind and session, validates kinds, and idle_report records a snooze  (8 checks, 6143ms)
+PASS  worker-done-refused-while-direction-queued  a worker cannot report done while manager direction is unconsumed; the queue is visible over REST and drains once the turn ends  (8 checks, 32077ms)
+PASS  rest-project-create-validation  project create rejects missing name, non-git and missing repo  (4 checks, 176ms)
+PASS  session-rate-limit-clear-and-modal-hold  clearing a rate limit answers the session row, releasing a modal hold needs a held session, and both refuse an unknown session  (6 checks, 5077ms)
+PASS  surfaces-reserved-home-and-elevated-rig-asymmetry  the Platform Lead and the Setup Assistant share writers but not guards: each surface's refusal of the reserved home, elevated rigs and forbidden spawns is asserted on its own  (29 checks, 11735ms)
+
+17/17 scenarios green, 194 checks, 0 skipped
+CHUNK 1/24 EXIT=0

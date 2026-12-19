@@ -1,0 +1,6 @@
+sourceTree=570e4920a5b6a970933a5456e05530cf5f2e0012
+completeness=UNCHECKED, a --tree run has no request to plan from
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+windows-cargo	EXIT=101	tests=0 passed, 1 failed, 0 ignored	failedTests=listener::tests::an_oversize_frame_on_the_loopback_listener_gets_its_1009_and_ends_without_a_reset	fileSymlink=ok	dirSymlink=ok	junction=ok	image=win25-vs2026/20261129.326.1	git version 2.56.1.windows.1	node v22.23.5	pnpm 10.6.4	sourceTip=df0d3deb37c86a8a063fcc7228582b8b082d5aba	run=47579539364.1

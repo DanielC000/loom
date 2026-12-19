@@ -1,0 +1,5 @@
+m6660 VARIANT (a second mutation run under this id, no other id was granted): a join error reports any live slot of the id as this start's run (spec mutants-r2-own-handle.json)
+file: crates/loom/src/start.rs, in `StartCtx::start_claude_session`
+-            Err(error) => match registered.get() {
++            Err(error) => match self.registry.get(&session_id).as_ref() {
+red log: mut-r3-own-handle.txt (KILLED by a_start_task_that_fails_while_another_run_holds_the_id_does_not_report_that_run_as_its_own)

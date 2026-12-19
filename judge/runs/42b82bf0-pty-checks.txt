@@ -1,0 +1,38 @@
+# card 42b82bf0 (P8-4 opener: loom-pty), fix round after review: what ran, where, and what each check proves
+Tip: the commit that contains this file's parent (see git log); Linux and Windows both ran the source tree of that tip.
+rustc and clippy 1.99.0 on both. Windows 11 10.0.26300 (this host), Ubuntu on the judgebox. No macOS. No second Windows machine.
+Windows runs: raw-KB FreePhysicalMemory >= 2621440 before each (3956292 before the last series), cargo -j 2, --test-threads=2, foreground, full `cargo test -p loom-pty` (never `--test <name>`: a stale example binary).
+judgebox: a `git archive` copy of the tip under ~/loom-judge, niced, -j 4, MemAvailable 11.4 GB before; the folder is removed at the end.
+
+## A. standard checks
+judgebox  cargo fmt --all -- --check                          exit=0
+judgebox  cargo clippy --workspace --all-targets -D warnings  exit=0
+judgebox  cargo test --workspace -- --test-threads=2          exit=0 (141 tests ok, 0 failed; loom-pty: 15 unit + 10 containment)
+judgebox  cargo xtask ci -j 4                                 exit=0 ("xtask ci: ok")
+windows   cargo fmt --all -- --check                          exit=0
+windows   cargo clippy -p loom-pty --all-targets -D warnings  exit=0
+windows   cargo xtask check                                   exit=0
+windows   cargo check --workspace --all-targets -j 2          exit=0
+windows   cargo test -p loom-pty (full): 12 unit + 8 containment + 1 console-helper + 4 windows-containment, all ok
+
+## B. what the new checks prove
+a_busy_root_that_exits_only_on_the_retry_pair_is_not_killed (both OS): the root exits 0 only on its THIRD Ctrl-C, so the stop must send the retry pair at 700 ms (default 2000) and not escalate; exit code 0 and exit_ms >= 700 show it was not killed.
+spec::ctrl_c_schedule tests (both OS): the default schedule is 0, 600, 2000, 2600 ms and the kill is at 6000 ms from the start; nothing is sent at or after the kill.
+a_root_that_exits_on_its_own_takes_its_remaining_tree_down (both OS): the root exits 0 on its own after the tree fanned out (grandchildren ignore SIGHUP on POSIX so the kernel's hangup cannot do the work); every member is gone with no stop call.
+the_root_stays_a_zombie_holding_its_pid_until_the_session_is_dropped (Linux): /proc state is Z after the exit notification and the pid is gone after drop.
+a_graceful_stop_that_needs_no_escalation_still_takes_the_grandchildren (Windows): raw-mode child that exits on ETX (claude's shape) and leaves console-less grandchildren; not escalated, exit code 0, reaped >= 1, survivors Some(0).
+Hard-kill and escalation tests assert the root's exit code equals KILLED_EXIT_CODE (TerminateJobObject code on Windows, 137 on POSIX); the root sleeps an hour, so a natural 0 can no longer pass them.
+a_nul_in_the_spec_is_refused_before_anything_starts, spec::validate test, posix::signalable test, procfs::parse_stat tests.
+
+## C. negative controls at the final tip (each: mutate the SOURCE, run the full loom-pty suite, restore with git checkout)
+windows  retry pair removed from the schedule                  FAILED: both schedule unit tests and a_busy_root_that_exits_only_on_the_retry_pair_is_not_killed
+windows  TerminateJobObject made a no-op, run 1 of 2           FAILED: hard kill, io, graceful-escalation, natural-exit, drop, console-helper, job-object, detached, ETX tests
+windows  TerminateJobObject made a no-op, run 2 of 2           the same set FAILED again (the crash test passes by design: it exercises KILL_ON_JOB_CLOSE, not this call)
+windows  natural-exit teardown removed (wait_and_teardown)     FAILED: a_root_that_exits_on_its_own_takes_its_remaining_tree_down
+linux    root reaped by the waiter (no WNOWAIT)                FAILED: the_root_stays_a_zombie_holding_its_pid_until_the_session_is_dropped
+linux    killpg made a no-op                                   FAILED: hard kill, io, escalation, drop tests
+linux    natural-exit teardown removed                         FAILED: a_root_that_exits_on_its_own_takes_its_remaining_tree_down (first attempt PASSED: the kernel's hangup ended the grandchildren; the fixture now ignores SIGHUP)
+Found while building: on this Windows host the forker's Ctrl-C was dropped before any handler ran; SetConsoleCtrlHandler(NULL, FALSE) in the child fixed it (inherited-ignore state is inferred, not shown).
+
+## D. not covered
+Windows 10 builds older than 11, ConPTY via a bundled conpty.dll, macOS (the POSIX waitid code is Linux-only, `si_status()`), a POSIX parent crash (nothing is promised), a `setsid` escapee on POSIX (the start-tick backstop has no test seeded with one), job_pids' ERROR_MORE_DATA growth and its fail-closed error (no test can make the kernel refuse), the pid-reuse race a pidfd would close, unbounded fork rates, `slice-compare` (not run: loom-pty is linked into no other crate yet).

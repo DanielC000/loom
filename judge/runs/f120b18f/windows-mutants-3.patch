@@ -1,0 +1,13 @@
+diff --git a/crates/loom/src/spawn/canonical_root.rs b/crates/loom/src/spawn/canonical_root.rs
+--- a/crates/loom/src/spawn/canonical_root.rs
++++ b/crates/loom/src/spawn/canonical_root.rs
+@@ -89,9 +89,6 @@ pub fn main_checkout_root(dir: &Path) -> Option<PathBuf> {
+ pub fn main_checkout_root(dir: &Path) -> Option<PathBuf> {
+     let top = toplevel(dir);
+     let git = top.join(".git");
+-    if loom_fspath::aliases_on_windows(&git) {
+-        return None;
+-    }
+     if std::fs::metadata(&git).ok()?.is_dir() {
+         return Some(top);
+     }

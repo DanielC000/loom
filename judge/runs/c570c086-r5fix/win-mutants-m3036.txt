@@ -1,0 +1,4 @@
+OK   m3036-the-copies-a-landing-drops-leave-their-stored-messages-unhandled  exit=1  killed (rule-3 confirmed) by report-nudge-held-for-a-busy-manager-is-dropped-for-every-report-of-a-worker-once-its-branch-lands-and-not-for-another-worker: x (a) the landed worker's stored messages are marked handed off once each and the other worker's is not -- expected [1,1,0] got [0,0,0]  567s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0 secs=568 freeBefore=7701236

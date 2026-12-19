@@ -1,0 +1,13 @@
+diff --git a/crates/loom/src/spawn/claim.rs b/crates/loom/src/spawn/claim.rs
+index 567c6ca27..7ab61565f 100644
+--- a/crates/loom/src/spawn/claim.rs
++++ b/crates/loom/src/spawn/claim.rs
+@@ -186,7 +186,7 @@ impl ClaimBuilder {
+                 Some(manager) => pause.is_paused(manager),
+                 None => pause.is_globally_paused(),
+             };
+-            (paused && !admission.pause_exempt).then(|| ClaimRefused::paused(mode, task))
++            (paused && !admission.pause_exempt && false).then(|| ClaimRefused::paused(mode, task))
+         })
+     }
+ 

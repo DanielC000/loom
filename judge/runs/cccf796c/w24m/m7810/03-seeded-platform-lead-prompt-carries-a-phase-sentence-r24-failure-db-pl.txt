@@ -1,0 +1,118 @@
+scenario db-platform-prompt-migration-refreshes-an-unedited-prior-prompt-leaves-an-edited-one-and-never-runs-twice
+error 
+daemon pid=3752 exited=null startedAt=1797491954039
+--- fake engine events (t = epoch ms)
+{"t":1797491953683,"pid":3756,"ev":"version-probe"}
+{"t":1797491953684,"pid":3756,"ev":"engine-exit","code":0}
+{"t":1797491956038,"pid":7524,"ev":"version-probe"}
+{"t":1797491956039,"pid":7524,"ev":"engine-exit","code":0}
+--- daemon output (epoch ms, stream, text)
+1797491948981 out [boot] seeded global skill(s): codescape, ideate, loom-doc-hygiene, loom-pickup, loom-session-end, loom-shadcn, loom-task-start, orchestrate, platform-audit, platform-lead, research, setup-assistant, web-design, worker, workspace-audit
+1797491949061 err [boot] sharedVaultRoots NOT seeded: no shared notes-vault root found — the seed is one-shot and will not run again; add one under Settings if you use a shared vault
+1797491949063 out [boot] seeded default profile(s): Orchestrator, Planning & Triage, Dev, Bugfix, QA Tester, Web Designer, Code Reviewer, Docs & Vault, Content Strategy, Companion, Setup Assistant, Workspace Auditor, Platform-lead, Platform-audit
+1797491949065 out [boot] seeded profile base snapshot(s): Bugfix, Code Reviewer, Companion, Content Strategy, Dev, Docs & Vault, Orchestrator, Planning & Triage, Platform-audit, Platform-lead, QA Tester, Setup Assistant, Web Designer, Workspace Auditor
+1797491949066 out [boot] seeded capability catalog row(s): github, image-gen, shadcn
+1797491949072 out [boot] seeded setup home: project:Platform, agent:Platform, checklist:5
+1797491949075 out [boot] seeded workspace auditor agent: Workspace Auditor
+1797491949076 out [boot] seeded companion agent: Companion
+1797491949079 out [boot] seeded platform home: project:Loom Platform, agent:Platform Lead, agent:Platform Auditor
+1797491949082 out [boot] gate semaphore cap=1
+1797491949215 out [attachment-gc] boot sweep: scanned 0, reaped 0, refused 0, wedged 0, alreadyGone 0
+1797491949238 out [gateway] serving web viewport from D:\a\loom\loom\packages\web\dist (single-process mode)
+1797491949344 out Loom daemon v0.32.0 listening on http://127.0.0.1:62663
+[gateway] local access: open http://127.0.0.1:62663/?token=<secret>, where <secret> is the contents of <home>\AppData\Local\Temp\lj-wb7M2n\h\gateway-loopback.key (first visit only — the browser remembers the token after). The secret is intentionally NOT printed here — see the comment above.
+[gateway] dev workflow (pnpm web on a separate origin): ALSO visit http://127.0.0.1:5317/?token=<secret> once (same <secret> as above) — its localStorage is separate from the daemon's own origin.
+1797491949347 out [reconcile] branch-ref sweep starting for 0 repo(s)
+1797491949350 out [boot] Loom Companion off (set LOOM_COMPANION_BOT_TOKEN + LOOM_COMPANION_CHAT_ID + LOOM_COMPANION_SESSION_ID)
+1797491949350 out [boot] scheduler disabled (enable it under Settings → Global / Daemon, or set LOOM_SCHEDULER_ENABLED=1)
+1797491949366 out [boot] codescape off (no codescape CLI detected — checked "codescape"; not installed on this host)
+1797491949367 out [boot] usage-limit resume watcher on (tick 60000ms)
+1797491949367 out [boot] plan-usage poller on (GET /api/usage/limits)
+1797491949368 out [boot] update-check watcher on (packaged=false, GET /api/update-status)
+1797491949368 out [boot] wake-up ticker on (tick 60000ms)
+1797491949369 out [boot] poll ticker on (tick 60000ms)
+1797491949370 out [boot] event-trigger dispatcher on
+1797491949370 out [boot] input-queue reconcile on (tick 10000ms)
+[boot] periodic transcript-snapshot on (tick 420000ms)
+1797491949370 out [boot] context-recycle watcher on (per-project ratio, platform default 0.8, tick 60000ms)
+1797491949370 out [boot] mid-turn context sampler on (tick 60000ms)
+1797491949370 out [boot] idle-manager watcher on (tick 60000ms)
+1797491949370 out [boot] busy-worker stuck watchdog on (tick 60000ms)
+1797491949370 out [boot] worktree-vanished watchdog on (tick 60000ms)
+1797491949370 out [boot] resume-doc-size watcher on (tick 60000ms)
+1797491949371 out [boot] session usage sampler on (tick 300000ms, retain 90d)
+1797491949371 out [boot] crash-recovery watchdog on (tick 60000ms)
+1797491949371 out [boot] db-backup ticker on (every 60m, keep 48)
+1797491949372 out [boot] memory-dedup report ticker on
+1797491949433 err [vault-versioner] project 68e4a92a-14af-48e6-9a95-deeef685c9a6 vault (<home>\AppData\Local\Temp\lj-wb7M2n\h) is an operational/daemon-home dir (loom.db/worktrees/LOOM_HOME) — skipping; not a docs vault.
+1797491949471 err [vault-versioner] project 4d3c809c-0ec1-42dc-84fc-3ddfc9c42b24 vault (<home>\AppData\Local\Temp\lj-wb7M2n\h) is an operational/daemon-home dir (loom.db/worktrees/LOOM_HOME) — skipping; not a docs vault.
+1797491949471 out [boot] vault auto-committer on (0 unique vault(s))
+1797491949472 out [boot] alert-webhook emitter registered (external delivery on configured projects)
+1797491949475 out [boot] first-run: auto-launch suppressed (LOOM_SUPPRESS_FIRST_RUN_LAUNCH=1)
+1797491949485 out [shutdown] graceful stop (POST /internal/shutdown)
+1797491953556 out [db-backup] snapshot (boot) -> <home>\AppData\Local\Temp\lj-wb7M2n\h\backups\auto\loom-2026-12-17T07-19-12.805Z.db
+1797491953588 out [boot] refreshed 1 platform agent prompt(s) (stripped phase-gated NOTE)
+1797491953589 out [boot] gate semaphore cap=1
+1797491953709 out [attachment-gc] boot sweep: scanned 0, reaped 0, refused 0, wedged 0, alreadyGone 0
+1797491953724 out [gateway] serving web viewport from D:\a\loom\loom\packages\web\dist (single-process mode)
+1797491953842 out Loom daemon v0.32.0 listening on http://127.0.0.1:62670
+1797491953842 out [gateway] local access: open http://127.0.0.1:62670/?token=<secret>, where <secret> is the contents of <home>\AppData\Local\Temp\lj-wb7M2n\h\gateway-loopback.key (first visit only — the browser remembers the token after). The secret is intentionally NOT printed here — see the comment above.
+1797491953843 out [gateway] dev workflow (pnpm web on a separate origin): ALSO visit http://127.0.0.1:5317/?token=<secret> once (same <secret> as above) — its localStorage is separate from the daemon's own origin.
+1797491953846 out [reconcile] branch-ref sweep starting for 0 repo(s)
+1797491953848 out [boot] Loom Companion off (set LOOM_COMPANION_BOT_TOKEN + LOOM_COMPANION_CHAT_ID + LOOM_COMPANION_SESSION_ID)
+1797491953848 out [boot] scheduler disabled (enable it under Settings → Global / Daemon, or set LOOM_SCHEDULER_ENABLED=1)
+1797491953865 out [boot] codescape off (no codescape CLI detected — checked "codescape"; not installed on this host)
+1797491953865 out [boot] usage-limit resume watcher on (tick 60000ms)
+1797491953866 out [boot] plan-usage poller on (GET /api/usage/limits)
+1797491953867 out [boot] update-check watcher on (packaged=false, GET /api/update-status)
+1797491953867 out [boot] wake-up ticker on (tick 60000ms)
+1797491953868 out [boot] poll ticker on (tick 60000ms)
+1797491953869 out [boot] event-trigger dispatcher on
+1797491953869 out [boot] input-queue reconcile on (tick 10000ms)
+1797491953869 out [boot] periodic transcript-snapshot on (tick 420000ms)
+1797491953869 out [boot] context-recycle watcher on (per-project ratio, platform default 0.8, tick 60000ms)
+1797491953869 out [boot] mid-turn context sampler on (tick 60000ms)
+1797491953869 out [boot] idle-manager watcher on (tick 60000ms)
+1797491953869 out [boot] busy-worker stuck watchdog on (tick 60000ms)
+1797491953869 out [boot] worktree-vanished watchdog on (tick 60000ms)
+1797491953870 out [boot] resume-doc-size watcher on (tick 60000ms)
+1797491953870 out [boot] session usage sampler on (tick 300000ms, retain 90d)
+1797491953870 out [boot] crash-recovery watchdog on (tick 60000ms)
+1797491953871 out [boot] db-backup ticker on (every 60m, keep 48)
+1797491953871 out [boot] memory-dedup report ticker on
+1797491953929 err [vault-versioner] project 68e4a92a-14af-48e6-9a95-deeef685c9a6 vault (<home>\AppData\Local\Temp\lj-wb7M2n\h) is an operational/daemon-home dir (loom.db/worktrees/LOOM_HOME) — skipping; not a docs vault.
+1797491953965 err [vault-versioner] project 4d3c809c-0ec1-42dc-84fc-3ddfc9c42b24 vault (<home>\AppData\Local\Temp\lj-wb7M2n\h) is an operational/daemon-home dir (loom.db/worktrees/LOOM_HOME) — skipping; not a docs vault.
+1797491953965 out [boot] vault auto-committer on (0 unique vault(s))
+1797491953966 out [boot] alert-webhook emitter registered (external delivery on configured projects)
+1797491953976 out [shutdown] graceful stop (POST /internal/shutdown)
+1797491955907 out [db-backup] snapshot (boot) -> <home>\AppData\Local\Temp\lj-wb7M2n\h\backups\auto\loom-2026-12-17T07-19-15.338Z.db
+1797491955935 out [boot] gate semaphore cap=1
+1797491956069 out [attachment-gc] boot sweep: scanned 0, reaped 0, refused 0, wedged 0, alreadyGone 0
+1797491956085 out [gateway] serving web viewport from D:\a\loom\loom\packages\web\dist (single-process mode)
+1797491956222 out Loom daemon v0.32.0 listening on http://127.0.0.1:62696
+1797491956222 out [gateway] local access: open http://127.0.0.1:62696/?token=<secret>, where <secret> is the contents of <home>\AppData\Local\Temp\lj-wb7M2n\h\gateway-loopback.key (first visit only — the browser remembers the token after). The secret is intentionally NOT printed here — see the comment above.
+1797491956223 out [gateway] dev workflow (pnpm web on a separate origin): ALSO visit http://127.0.0.1:5317/?token=<secret> once (same <secret> as above) — its localStorage is separate from the daemon's own origin.
+1797491956226 out [reconcile] branch-ref sweep starting for 0 repo(s)
+1797491956228 out [boot] Loom Companion off (set LOOM_COMPANION_BOT_TOKEN + LOOM_COMPANION_CHAT_ID + LOOM_COMPANION_SESSION_ID)
+1797491956229 out [boot] scheduler disabled (enable it under Settings → Global / Daemon, or set LOOM_SCHEDULER_ENABLED=1)
+1797491956250 out [boot] codescape off (no codescape CLI detected — checked "codescape"; not installed on this host)
+1797491956250 out [boot] usage-limit resume watcher on (tick 60000ms)
+1797491956262 out [boot] plan-usage poller on (GET /api/usage/limits)
+1797491956263 out [boot] update-check watcher on (packaged=false, GET /api/update-status)
+1797491956264 out [boot] wake-up ticker on (tick 60000ms)
+1797491956264 out [boot] poll ticker on (tick 60000ms)
+1797491956265 out [boot] event-trigger dispatcher on
+1797491956265 out [boot] input-queue reconcile on (tick 10000ms)
+[boot] periodic transcript-snapshot on (tick 420000ms)
+1797491956265 out [boot] context-recycle watcher on (per-project ratio, platform default 0.8, tick 60000ms)
+1797491956265 out [boot] mid-turn context sampler on (tick 60000ms)
+1797491956265 out [boot] idle-manager watcher on (tick 60000ms)
+1797491956265 out [boot] busy-worker stuck watchdog on (tick 60000ms)
+1797491956266 out [boot] worktree-vanished watchdog on (tick 60000ms)
+1797491956266 out [boot] resume-doc-size watcher on (tick 60000ms)
+1797491956267 out [boot] session usage sampler on (tick 300000ms, retain 90d)
+1797491956267 out [boot] crash-recovery watchdog on (tick 60000ms)
+1797491956267 out [boot] db-backup ticker on (every 60m, keep 48)
+1797491956267 out [boot] memory-dedup report ticker on
+1797491956339 err [vault-versioner] project 68e4a92a-14af-48e6-9a95-deeef685c9a6 vault (<home>\AppData\Local\Temp\lj-wb7M2n\h) is an operational/daemon-home dir (loom.db/worktrees/LOOM_HOME) — skipping; not a docs vault.
+--- no crash.log

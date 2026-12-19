@@ -1,0 +1,18 @@
+old prompts 415 new prompts 412
+ONLY-OLD 1 "[loom:context] Your context is ~92% of your 1000k window — hand off before it fills. Wind down NOW: run /loom-session-end to log progress to the vault, then call recycle_me with a self-contained conti" 3918
+ONLY-OLD 1 "[loom:escalation] escA-43168-mwz37end-1 manager escalated a Loom issue → Platform board task <id> (filed <ts>): gate lane starves under a slow build (severity: low) · column as of <ts>: `backlog`" 195
+ONLY-OLD 1 "[loom:escalation] escB-43168-mwz37i0w-2 manager escalated a Loom issue → Platform board task <id> (filed <ts>): an unrelated issue (severity: low) · column as of <ts>: `backlog`" 177
+ONLY-OLD 1 "[loom:escalation] escA-43168-mwz37end-1 manager escalated a Loom issue → Platform board task <id> (filed <ts>): queue depth spikes under load (severity: low) (+1 other escalation currently open) · col" 225
+ONLY-OLD 1 "[loom:escalation] escB-43168-mwz37i0w-2 manager escalated a Loom issue → Platform board task <id> (filed <ts>): a third distinct issue (severity: low) (+2 other escalations currently open) · column as" 219
+ONLY-OLD 1 "[loom:escalation] escA-43168-mwz37end-1 manager escalated a Loom issue → Platform board task <id> (filed <ts>): a fourth distinct issue (severity: low) (+1 other escalation currently open) · column as" 219
+ONLY-OLD 1 "[loom:escalation] escB-43168-mwz37i0w-2 manager escalated a Loom issue → Platform board task <id> (filed <ts>): a fifth distinct issue (severity: low) · column as of <ts>: `backlog`" 181
+ONLY-OLD 1 "[loom:from-manager]\nb1 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx" 8242
+ONLY-NEW 1 "[loom:context] Your context is ~92% of your 1000k window — hand off before it fills. Wind down NOW: run /loom-session-end to log progress to the vault, then call recycle_me with a self-contained conti" 2202
+ONLY-NEW 1 "[loom:escalation] escA-4595-mwz1b4oi-1 manager escalated a Loom issue → Platform board task <id> (filed <ts>): gate lane starves under a slow build (severity: low) · column as of <ts>: `backlog`" 194
+ONLY-NEW 1 "[loom:escalation] escB-4595-mwz1b82g-2 manager escalated a Loom issue → Platform board task <id> (filed <ts>): an unrelated issue (severity: low) · column as of <ts>: `backlog`" 176
+ONLY-NEW 1 "[loom:escalation] escA-4595-mwz1b4oi-1 manager escalated a Loom issue → Platform board task <id> (filed <ts>): queue depth spikes under load (severity: low) (+1 other escalation currently open) · colu" 224
+ONLY-NEW 1 "[loom:escalation] escB-4595-mwz1b82g-2 manager escalated a Loom issue → Platform board task <id> (filed <ts>): a third distinct issue (severity: low) (+2 other escalations currently open) · column as " 218
+ONLY-NEW 1 "[loom:escalation] escA-4595-mwz1b4oi-1 manager escalated a Loom issue → Platform board task <id> (filed <ts>): a fourth distinct issue (severity: low) (+1 other escalation currently open) · column as " 218
+ONLY-NEW 1 "[loom:escalation] escB-4595-mwz1b82g-2 manager escalated a Loom issue → Platform board task <id> (filed <ts>): a fifth distinct issue (severity: low) · column as of <ts>: `backlog`" 180
+ONLY-NEW 1 "[loom:from-manager]\nb1 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx" 18058
+{ onlyOld: 12, onlyNew: 9 }

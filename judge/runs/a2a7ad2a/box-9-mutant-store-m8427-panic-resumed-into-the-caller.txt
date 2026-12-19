@@ -1,0 +1,60 @@
+RAM-GATE FreePhysicalMemory=1910196KB min=524288KB waited=0s at 2026-12-17T19:17:12.766Z
+judgebox run, commit 39a76de07cf22afe55852bdeab6fb62793c68eee tree 88fc7f10c0bcffe978de998686b2d3f82cf619c1 (card a2a7ad2a, leg mutant-store-m8427-panic-resumed-into-the-caller, fresh git archive via box-cargo-leg.sh, --locked, nice 10)
+DISK-FREE-KB 162769808
+MEM MemAvailable: 11117516 kB
+patching file crates/loom-store/src/home_job.rs
+   Compiling loom-fspath v0.0.0 (<home>/loom-judge/a2a7ad2a-mutant-store-m8427-panic-resumed-into-the-caller-6383/crates/loom-fspath)
+   Compiling loom-sqlite-handle v0.0.0 (<home>/loom-judge/a2a7ad2a-mutant-store-m8427-panic-resumed-into-the-caller-6383/crates/loom-sqlite-handle)
+   Compiling loom-contract v0.0.0 (<home>/loom-judge/a2a7ad2a-mutant-store-m8427-panic-resumed-into-the-caller-6383/crates/loom-contract)
+   Compiling loom-store v0.0.0 (<home>/loom-judge/a2a7ad2a-mutant-store-m8427-panic-resumed-into-the-caller-6383/crates/loom-store)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 23.52s
+     Running unittests src/lib.rs (<home>/loom-judge/a2a7ad2a-mutant-target/debug/deps/loom_store-25acac64cb096a49)
+
+running 26 tests
+test backup::tests::a_fresh_install_has_nothing_to_back_up_and_makes_no_directory ... ok
+test backup::tests::a_keep_of_zero_or_less_retains_everything ... ok
+test backup::tests::a_partial_file_never_counts_toward_keep ... ok
+test backup::tests::equal_modified_times_keep_the_larger_names ... ok
+test backup::tests::only_an_abandoned_partial_is_swept ... ok
+test backup::tests::a_failed_copy_leaves_no_partial_and_no_snapshot ... ok
+test backup::tests::the_auto_directory_sits_under_the_backups_directory_of_the_home ... ok
+test backup::tests::the_file_name_has_no_colon ... ok
+test backup::tests::rotation_keeps_the_newest_by_modified_time_and_touches_nothing_else ... ok
+test backup::tests::the_planted_name_that_sorts_last_but_is_oldest_is_pruned_first ... ok
+test home_job::tests::a_cancelled_task_is_its_own_error_and_never_a_refusal ... ok
+test home_job::tests::a_panicking_job_fails_closed_and_releases_the_claim ... FAILED
+test home_job::tests::a_refused_assertion_returns_the_refusal_and_the_job_never_runs ... ok
+test home_job::tests::an_asserted_job_runs_and_returns_its_value ... ok
+test home_job::tests::the_job_holds_the_home_claim_until_it_returns ... ok
+test backup::tests::a_refused_pre_purge_backup_writes_nothing_and_is_an_error ... ok
+test backup::tests::a_destination_that_cannot_be_made_does_not_fail_and_leaves_the_source_intact ... ok
+test backup::tests::a_refused_backup_copies_nothing_and_rotates_nothing ... ok
+test backup::tests::the_pre_purge_snapshot_prunes_nothing_and_a_missing_database_is_none ... ok
+test backup::tests::a_snapshot_completes_while_a_writer_holds_a_transaction_open ... ok
+test backup::tests::a_crash_image_with_data_only_in_the_log_is_snapshotted_whole ... ok
+test backup::tests::the_async_entry_takes_a_snapshot_and_rotates ... ok
+test backup::tests::a_backup_job_that_does_not_return_is_abandoned_at_the_limit ... ok
+test backup::tests::an_abandoned_snapshot_keeps_the_ticker_busy_until_its_job_returns ... ok
+test backup::tests::an_abandoned_backup_job_keeps_the_home_claimed_until_it_returns ... ok
+test backup::tests::a_snapshot_is_never_visible_under_its_final_name_before_it_is_complete ... ok
+
+failures:
+
+---- home_job::tests::a_panicking_job_fails_closed_and_releases_the_claim stdout ----
+
+thread 'tokio-rt-worker' (2161632) panicked at crates/loom-store/src/home_job.rs:101:79:
+a job that panics
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    home_job::tests::a_panicking_job_fails_closed_and_releases_the_claim
+
+test result: FAILED. 25 passed; 1 failed; 0 ignored; 0 measured; 1203 filtered out; finished in 0.31s
+
+error: test failed, to rerun pass `-p loom-store --lib`
+error: 1 target failed:
+    `-p loom-store --lib`
+EXIT-mutant-store-m8427-panic-resumed-into-the-caller=101
+EXIT-leg-mutant-store-m8427-panic-resumed-into-the-caller=101
+EXIT=101

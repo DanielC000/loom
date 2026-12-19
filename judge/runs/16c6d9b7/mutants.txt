@@ -1,0 +1,51 @@
+RAM-GATE FreePhysicalMemory=4849660KB min=524288KB waited=0s at 2026-12-13T06:12:55.729Z
+judgebox run, commit d5ce5f9ee4a516463da76bc09c91f04ab0419571 tree 438637b0205ae0cd0738fbb4d918ba9bd49ef31c (card 16c6d9b7, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/16c6d9b7/mutants.json m7277 m7278 m7279 m7280
+MEM MemAvailable: 10675624 kB
+== control (unmutated): loom-engine lib git_  ran=4 failed=0
+== m7277 git-optional-locks-var-is-missing  file=crates/loom-engine/src/env.rs  filter=git_
+-      set(&mut env, "GIT_OPTIONAL_LOCKS", "0");
++      set(&mut env, "GIT_OPTIONAL_LOCKS_UNSET", "0");
+m7277 KILLED ran=4 failed=1
+test env::tests::optional_git_locks_are_disabled_and_a_session_env_override_wins ... FAILED
+test result: FAILED. 3 passed; 1 failed; 0 ignored; 0 measured; 454 filtered out; finished in 0.00s
+thread 'env::tests::optional_git_locks_are_disabled_and_a_session_env_override_wins' (534341) panicked at crates/loom-engine/src/env/tests.rs:65:5:
+  left: None
+ right: Some("0")
+== m7278 git-optional-locks-set-after-the-session-env-merge  file=crates/loom-engine/src/env.rs  filter=git_
+-      with_loopback_no_proxy(&mut env);
++      set(&mut env, "GIT_OPTIONAL_LOCKS", "0");
+    with_loopback_no_proxy(&mut env);
+m7278 KILLED ran=4 failed=1
+test env::tests::optional_git_locks_are_disabled_and_a_session_env_override_wins ... FAILED
+test result: FAILED. 3 passed; 1 failed; 0 ignored; 0 measured; 454 filtered out; finished in 0.00s
+thread 'env::tests::optional_git_locks_are_disabled_and_a_session_env_override_wins' (534642) panicked at crates/loom-engine/src/env/tests.rs:67:5:
+  left: Some("0")
+ right: Some("1")
+== m7279 git-config-count-is-injected  file=crates/loom-engine/src/env.rs  filter=git_
+-      set(&mut env, "GIT_OPTIONAL_LOCKS", "0");
++      set(&mut env, "GIT_OPTIONAL_LOCKS", "0");
+    set(&mut env, "GIT_CONFIG_COUNT", "1");
+m7279 KILLED ran=4 failed=1
+test env::tests::loom_adds_no_git_config_variable_of_its_own ... FAILED
+test result: FAILED. 3 passed; 1 failed; 0 ignored; 0 measured; 454 filtered out; finished in 0.00s
+thread 'env::tests::loom_adds_no_git_config_variable_of_its_own' (534955) panicked at crates/loom-engine/src/env/tests.rs:76:13:
+  left: ["GIT_CONFIG_COUNT"]
+ right: []
+== control (unmutated): loom lib spawn_env::tests::  ran=27 failed=0
+== m7280 codex-session-env-loses-git-optional-locks  file=crates/loom/src/spawn_env.rs  filter=spawn_env::tests::
+-      pin_daemon_values(&mut spawn.env, input);
++      pin_daemon_values(&mut spawn.env, input);
+    if input.harness == Harness::Codex {
+        remove_env_name(&mut spawn.env, "GIT_OPTIONAL_LOCKS", input.platform);
+    }
+m7280 KILLED ran=27 failed=2
+test spawn_env::tests::a_project_session_env_override_of_optional_git_locks_wins_for_either_harness ... FAILED
+test spawn_env::tests::every_session_env_for_either_harness_on_either_os_disables_optional_git_locks_and_adds_no_git_config ... FAILED
+test result: FAILED. 25 passed; 2 failed; 0 ignored; 0 measured; 700 filtered out; finished in 0.00s
+thread 'spawn_env::tests::a_project_session_env_override_of_optional_git_locks_wins_for_either_harness' (543826) panicked at crates/loom/src/spawn_env/tests.rs:99:9:
+  left: None
+ right: Some("1")
+thread 'spawn_env::tests::every_session_env_for_either_harness_on_either_os_disables_optional_git_locks_and_adds_no_git_config' (543834) panicked at crates/loom/src/spawn_env/tests.rs:88:13:
+EXIT-mutants=0
+EXIT=0

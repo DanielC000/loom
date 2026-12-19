@@ -1,0 +1,68 @@
+RAM-GATE FreePhysicalMemory=2620328KB min=524288KB waited=0s at 2026-12-13T02:44:50.731Z
+judgebox run, commit f37c086dcfb537814cd251cdaf45c3cde15926bd tree c16739fd7839969ce9dfd67a1f86b6ac55e89fea (card bd882a5e, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: cargo fmt --all -- --check
+MEM MemAvailable: 10979216 kB
+Diff in <home>/loom-judge/bd882a5e-fmt-961/crates/loom/src/resume/tests/recycle_settle/halted.rs:121:
+     until("the late request's cancel", || async { question_state(&rig, "q9").await == "cancelled" }).await;
+     until("the settle's end", || async { settling.settles_running() == 0 }).await;
+     assert!(!events_of(&rig, "recycle_fleet_resolved", &old.id).await.is_empty(), "the alert was resolved");
+-    assert_eq!(question_state(&rig, "q0").await, "pending", "a request filed one millisecond BEFORE the alert is the predecessor's own and stays");
++    assert_eq!(
++        question_state(&rig, "q0").await,
++        "pending",
++        "a request filed one millisecond BEFORE the alert is the predecessor's own and stays"
++    );
+ }
+ 
+ /// The settle a `resolved` reattempt starts uses the general alert match, so a question filed after a HALTED alert is cancelled there (TS settle's ready
+Diff in <home>/loom-judge/bd882a5e-fmt-961/crates/loom/src/resume/tests/recycle_settle/halted.rs:141:
+     let outcome = reattempt.reattempt(&old.id, "note").await.expect("an outcome");
+     assert!(matches!(outcome, Reattempted::Resolved { .. }), "{outcome:?}");
+     until("the settle's end", || async { reattempt.settles_running() == 0 }).await;
+-    assert_eq!(question_state(&rig, "q9").await, "cancelled", "a request filed after the alert told a human to stop the successor that now owns the fleet");
++    assert_eq!(
++        question_state(&rig, "q9").await,
++        "cancelled",
++        "a request filed after the alert told a human to stop the successor that now owns the fleet"
++    );
+     assert_eq!(question_state(&rig, "q0").await, "pending", "the one filed before the alert stays");
+     assert_eq!(events_of(&rig, "recycle_fleet_resolved", &old.id).await, [serde_json::json!({ "successorId": fresh })]);
+ }
+Diff in <home>/loom-judge/bd882a5e-fmt-961/crates/loom/src/resume/tests/recycle_settle/halted.rs:378:
+ /// is started, and it must queue on the lineage before the first lets go.
+ /// `moved` says the second actor ran to its end instead: that fails the assertion at once, never as a wait that ran out.
+ async fn queued_behind(recycler: &Recycler, predecessor: &str, moved: impl Fn() -> bool) {
+-    until("the second actor to queue on the lineage or to run through it", || async { recycler.lineage_actors(predecessor) == 2 || moved() }).await;
++    until("the second actor to queue on the lineage or to run through it", || async {
++        recycler.lineage_actors(predecessor) == 2 || moved()
++    })
++    .await;
+     assert_eq!(recycler.lineage_actors(predecessor), 2, "the second actor queued on the lineage instead of moving the fleet");
+ }
+ 
+Diff in <home>/loom-judge/bd882a5e-fmt-961/crates/loom/src/resume/tests/recycle_settle/halted.rs:398:
+     });
+     queued_behind(&reattempt, &old.id, || second.is_finished()).await;
+     assert!(!second.is_finished(), "the reattempt waits while the first actor holds the lineage");
+-    assert!(events_of(&rig, "recycle_ownership_transfer_resolved", &fresh).await.is_empty(), "nothing is resolved while the first actor moves");
++    assert!(
++        events_of(&rig, "recycle_ownership_transfer_resolved", &fresh).await.is_empty(),
++        "nothing is resolved while the first actor moves"
++    );
+     assert_eq!(get(&rig, "w1").await.parent_session_id.as_deref(), Some(old.id.as_str()), "the fleet has not moved");
+     drop(first);
+     let outcome = second.await.unwrap().expect("an outcome");
+Diff in <home>/loom-judge/bd882a5e-fmt-961/crates/loom/src/resume/tests/recycle_settle/halted.rs:492:
+     let (queue, timings) = settler_parts(&rig);
+     let settler = Settler { store: &rig.store, registry: rig.svc.inner.start.registry(), cap_queue: &queue, timings };
+     assert_eq!(settler.reclaim(&old.id, &fresh).await.unwrap(), Reclaimed::Settled, "the lineage was settled before the predecessor died");
+-    assert!(events_of(&rig, "recycle_fleet_unresolved", &old.id).await.is_empty(), "no `successor-died` alert for a lineage that was already settled");
++    assert!(
++        events_of(&rig, "recycle_fleet_unresolved", &old.id).await.is_empty(),
++        "no `successor-died` alert for a lineage that was already settled"
++    );
+ }
+ 
+ /// A backend that holds a spawn until released, then starts a fake engine: a successor whose start is still in progress.
+EXIT-fmt=1
+EXIT=1

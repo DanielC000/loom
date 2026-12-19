@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=10364360KB min=2621440KB waited=0s at 2026-12-10T10:28:58.484Z
+OK   m6774-the-batch-build-gate-event-duration-is-recomputed-at-settle-r32  exit=1  killed (rule-3 confirmed) by merge-batch-retry-keeps-its-gate-slot-so-a-merge-queued-from-another-project-waits-behind-it: x the row and the settled op carry the first attempt's own time read while the retry was held, and the total span is longer (TS L233-L235) -- expected  345s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

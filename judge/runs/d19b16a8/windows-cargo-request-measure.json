@@ -1,0 +1,10 @@
+{
+  "mode": "cargo",
+  "oses": ["windows"],
+  "packages": ["loom-fspath"],
+  "testFilter": ["measure_d19b16a8_resolve_spellings"],
+  "expectTests": ["tests::measure_d19b16a8_resolve_spellings"],
+  "expectOses": ["windows"],
+  "tag": "d19b16a8-measure",
+  "retention_days": 7
+}

@@ -1,0 +1,19 @@
+RAM-GATE FreePhysicalMemory=1821708KB min=524288KB waited=0s at 2026-12-08T10:20:48.782Z
+judgebox run, commit 654a6651b099ece7b3b05eda4228334577235aee tree 49025ef6771162cee7386f78a928b4a308ab820b (card fdda7d4c, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: cargo fmt --all -- --check
+MEM MemAvailable: 11405304 kB
+Diff in <home>/loom-judge/fdda7d4c-fmt-61499/crates/loom-store/src/task_write/tests.rs:427:
+         .await
+         .unwrap();
+     assert!(store.task_delete("gone".into()).await.is_err());
+-    let (kid_parent, declared) = store
+-        .call(|c| Ok((card(c, "kid").parent_id, count(c, "SELECT count(*) FROM task_relations WHERE declared = 1"))))
+-        .await
+-        .unwrap();
++    let (kid_parent, declared) =
++        store.call(|c| Ok((card(c, "kid").parent_id, count(c, "SELECT count(*) FROM task_relations WHERE declared = 1")))).await.unwrap();
+     assert_eq!((kid_parent.as_deref(), declared), (Some("gone"), 2));
+ }
+ 
+EXIT-fmt=1
+EXIT=1

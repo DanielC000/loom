@@ -1,0 +1,30 @@
+{
+  "mode": "cargo",
+  "oses": ["windows", "linux"],
+  "packages": ["loom-store", "loom-contract"],
+  "testFilter": [
+    "edge_state::tests::",
+    "task_write::tests::",
+    "task_edges::tests::"
+  ],
+  "expectTests": [
+    "edge_state::tests::the_three_parts_commute",
+    "edge_state::tests::dropping_the_declared_bit_keeps_an_edge_the_alias_still_gates",
+    "task_write::tests::the_enums_print_the_text_the_columns_store",
+    "task_write::tests::racing_checked_updates_of_one_base_apply_exactly_one_and_the_rest_see_the_winner",
+    "task_write::tests::the_checked_update_split_into_a_read_then_a_write_lets_every_racer_overwrite_the_others",
+    "task_write::tests::racing_appends_to_one_card_all_land",
+    "task_write::tests::an_append_split_into_a_read_then_a_write_loses_every_item_but_the_last",
+    "task_write::tests::a_relocation_that_fails_at_its_last_step_leaves_nothing_moved",
+    "task_write::tests::a_deletion_that_fails_at_the_row_delete_leaves_children_and_edges_alone",
+    "task_write::tests::a_real_landing_write_after_a_backfill_clears_the_marker",
+    "task_write::tests::a_backfilled_stamp_is_written_with_its_marker_and_touches_neither_the_update_time_nor_the_version",
+    "task_edges::tests::racing_inserts_of_one_relation_write_it_once_and_exactly_one_racer_wrote_it",
+    "task_edges::tests::the_relation_claim_split_into_a_read_then_an_insert_lets_every_racer_believe_it_wrote_it",
+    "task_edges::tests::racing_patches_on_one_card_end_in_one_serial_result_never_a_mix",
+    "task_edges::tests::a_patch_split_into_a_read_then_a_diff_write_mixes_every_racer_s_edges",
+    "task_edges::tests::a_patch_whose_diff_fails_part_way_leaves_every_edge_as_it_was"
+  ],
+  "tag": "cargo",
+  "retention_days": 7
+}

@@ -1,0 +1,149 @@
+RAM-GATE FreePhysicalMemory=3392644KB min=524288KB waited=0s at 2026-12-07T03:52:49.741Z
+judgebox run, commit eb897cfac135fc91e0feabe6502c2ba95ba1e207 tree f5806c4cfa5cd7e7122133f3e233b15ff8133262 (card ab999655, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/ab999655/mutants.json m5902 m5903 m5904 m5905 m5906 m5907 m5908 m5909 m5910 m5911 m5912 m5913 m5914 m5915 m5916
+MEM MemAvailable: 8365276 kB
+== control (unmutated): loom-session lib plan_drain::tests  ran=32 failed=0
+== m5902 a-dead-or-unready-session-drains  file=crates/loom-session/src/plan_drain.rs  filter=plan_drain::tests
+-  if !gates.alive || !gates.ready {
++  if false {
+m5902 KILLED ran=32 failed=1
+test plan_drain::tests::each_gate_holds_alone ... FAILED
+test result: FAILED. 31 passed; 1 failed; 0 ignored; 0 measured; 16 filtered out; finished in 0.00s
+thread 'plan_drain::tests::each_gate_holds_alone' (97383) panicked at crates/loom-session/src/plan_drain.rs:471:13:
+  left: Deliver { indices: [0] }
+ right: Hold(NotReady)
+== m5903 a-busy-session-drains  file=crates/loom-session/src/plan_drain.rs  filter=plan_drain::tests
+-  if gates.busy {
++  if false {
+m5903 KILLED ran=32 failed=2
+test plan_drain::tests::a_gate_holds_even_for_a_composer_entry_when_exhausted ... FAILED
+test plan_drain::tests::each_gate_holds_alone ... FAILED
+test result: FAILED. 30 passed; 2 failed; 0 ignored; 0 measured; 16 filtered out; finished in 0.00s
+thread 'plan_drain::tests::a_gate_holds_even_for_a_composer_entry_when_exhausted' (97540) panicked at crates/loom-session/src/plan_drain.rs:490:9:
+  left: Deliver { indices: [0] }
+ right: Hold(Busy)
+thread 'plan_drain::tests::each_gate_holds_alone' (97556) panicked at crates/loom-session/src/plan_drain.rs:471:13:
+== m5904 a-stopping-session-drains  file=crates/loom-session/src/plan_drain.rs  filter=plan_drain::tests
+-  if gates.stopping {
++  if false {
+m5904 KILLED ran=32 failed=1
+test plan_drain::tests::each_gate_holds_alone ... FAILED
+test result: FAILED. 31 passed; 1 failed; 0 ignored; 0 measured; 16 filtered out; finished in 0.00s
+thread 'plan_drain::tests::each_gate_holds_alone' (97735) panicked at crates/loom-session/src/plan_drain.rs:471:13:
+  left: Deliver { indices: [0] }
+ right: Hold(Stopping)
+== m5905 a-session-on-a-dialog-drains  file=crates/loom-session/src/plan_drain.rs  filter=plan_drain::tests
+-  if gates.blocked_on_boot_dialog {
++  if false {
+m5905 KILLED ran=32 failed=1
+test plan_drain::tests::each_gate_holds_alone ... FAILED
+test result: FAILED. 31 passed; 1 failed; 0 ignored; 0 measured; 16 filtered out; finished in 0.00s
+thread 'plan_drain::tests::each_gate_holds_alone' (97894) panicked at crates/loom-session/src/plan_drain.rs:471:13:
+  left: Deliver { indices: [0] }
+ right: Hold(BootDialog)
+== m5906 a-session-in-its-startup-cycle-drains  file=crates/loom-session/src/plan_drain.rs  filter=plan_drain::tests
+-  if gates.startup_cycle_in_flight {
++  if false {
+m5906 KILLED ran=32 failed=1
+test plan_drain::tests::each_gate_holds_alone ... FAILED
+test result: FAILED. 31 passed; 1 failed; 0 ignored; 0 measured; 16 filtered out; finished in 0.00s
+thread 'plan_drain::tests::each_gate_holds_alone' (98044) panicked at crates/loom-session/src/plan_drain.rs:471:13:
+  left: Deliver { indices: [0] }
+ right: Hold(StartupCycle)
+== m5907 a-rate-limited-session-drains  file=crates/loom-session/src/plan_drain.rs  filter=plan_drain::tests
+-  if gates.rate_limited {
++  if false {
+m5907 KILLED ran=32 failed=1
+test plan_drain::tests::each_gate_holds_alone ... FAILED
+test result: FAILED. 31 passed; 1 failed; 0 ignored; 0 measured; 16 filtered out; finished in 0.00s
+thread 'plan_drain::tests::each_gate_holds_alone' (98187) panicked at crates/loom-session/src/plan_drain.rs:471:13:
+  left: Deliver { indices: [0] }
+ right: Hold(RateLimited)
+== m5908 a-held-drain-delivers  file=crates/loom-session/src/plan_drain.rs  filter=plan_drain::tests
+-  if gates.drain_held {
++  if false {
+m5908 KILLED ran=32 failed=1
+test plan_drain::tests::each_gate_holds_alone ... FAILED
+test result: FAILED. 31 passed; 1 failed; 0 ignored; 0 measured; 16 filtered out; finished in 0.00s
+thread 'plan_drain::tests::each_gate_holds_alone' (98336) panicked at crates/loom-session/src/plan_drain.rs:471:13:
+  left: Deliver { indices: [0] }
+ right: Hold(DrainHeld)
+== m5909 a-dirty-composer-drains  file=crates/loom-session/src/plan_drain.rs  filter=plan_drain::tests
+-  if gates.composer_dirty {
++  if false {
+m5909 KILLED ran=32 failed=1
+test plan_drain::tests::each_gate_holds_alone ... FAILED
+test result: FAILED. 31 passed; 1 failed; 0 ignored; 0 measured; 16 filtered out; finished in 0.00s
+thread 'plan_drain::tests::each_gate_holds_alone' (98471) panicked at crates/loom-session/src/plan_drain.rs:471:13:
+  left: Deliver { indices: [0] }
+ right: Hold(ComposerDirty)
+== control (unmutated): loom-session lib plan_insert::tests  ran=13 failed=0
+== m5910 the-reorder-scans-past-a-held-entry  file=crates/loom-session/src/plan_insert.rs  filter=plan_insert::tests
+-  if candidate.is_give_up_held(now_ms) {
++  if false {
+m5910 KILLED ran=13 failed=1
+test plan_insert::tests::the_scan_stops_at_a_held_entry ... FAILED
+test result: FAILED. 12 passed; 1 failed; 0 ignored; 0 measured; 35 filtered out; finished in 0.00s
+thread 'plan_insert::tests::the_scan_stops_at_a_held_entry' (98919) panicked at crates/loom-session/src/plan_insert.rs:142:9:
+  left: 1
+ right: 2
+== m5911 the-reorder-scans-past-a-requeued-entry  file=crates/loom-session/src/plan_insert.rs  filter=plan_insert::tests
+-  if candidate.give_up_gen.is_some() {
++  if false {
+m5911 KILLED ran=13 failed=1
+test plan_insert::tests::the_scan_stops_at_a_requeued_entry ... FAILED
+test result: FAILED. 12 passed; 1 failed; 0 ignored; 0 measured; 35 filtered out; finished in 0.00s
+thread 'plan_insert::tests::the_scan_stops_at_a_requeued_entry' (99036) panicked at crates/loom-session/src/plan_insert.rs:153:9:
+  left: 1
+ right: 2
+== m5912 the-arrival-lands-on-its-anchor-not-behind-it  file=crates/loom-session/src/plan_insert.rs  filter=plan_insert::tests
+-  insert_at = index + 1;
++  insert_at = index;
+m5912 KILLED ran=13 failed=6
+test plan_insert::tests::a_quiet_entry_is_leapfrogged_at_most_max_count_times ... FAILED
+test plan_insert::tests::a_frozen_entry_still_anchors_its_own_sender ... FAILED
+test plan_insert::tests::a_same_sender_arrival_moves_up_next_to_its_senders_last_entry ... FAILED
+thread 'plan_insert::tests::a_quiet_entry_is_leapfrogged_at_most_max_count_times' (99152) panicked at crates/loom-session/src/plan_insert.rs:165:9:
+  left: [0, 0, 0, 3, 3]
+ right: [0, 0, 0, 0, 3]
+thread 'plan_insert::tests::a_frozen_entry_still_anchors_its_own_sender' (99149) panicked at crates/loom-session/src/plan_insert.rs:177:9:
+== m5913 a-leapfrogged-entry-is-never-frozen  file=crates/loom-session/src/plan_insert.rs  filter=plan_insert::tests
+-  if candidate.leapfrog_count >= cfg.max_count {
++  if false {
+m5913 KILLED ran=13 failed=1
+test plan_insert::tests::a_quiet_entry_is_leapfrogged_at_most_max_count_times ... FAILED
+test result: FAILED. 12 passed; 1 failed; 0 ignored; 0 measured; 35 filtered out; finished in 0.00s
+thread 'plan_insert::tests::a_quiet_entry_is_leapfrogged_at_most_max_count_times' (99284) panicked at crates/loom-session/src/plan_insert.rs:166:9:
+  left: 4
+ right: 5
+== m5914 a-displaced-entry-is-not-counted  file=crates/loom-session/src/plan_insert.rs  filter=plan_insert::tests
+-  InsertPlan { insert_at, bump_displaced: true }
++  InsertPlan { insert_at, bump_displaced: false }
+m5914 KILLED ran=13 failed=3
+test plan_insert::tests::a_frozen_entry_still_anchors_its_own_sender ... FAILED
+test plan_insert::tests::a_quiet_entry_is_leapfrogged_at_most_max_count_times ... FAILED
+test plan_insert::tests::only_the_displaced_entries_count_a_leapfrog ... FAILED
+thread 'plan_insert::tests::a_frozen_entry_still_anchors_its_own_sender' (99398) panicked at crates/loom-session/src/plan_insert.rs:179:9:
+  left: [0, 3, 0, 0]
+ right: [0, 3, 0, 1]
+thread 'plan_insert::tests::a_quiet_entry_is_leapfrogged_at_most_max_count_times' (99401) panicked at crates/loom-session/src/plan_insert.rs:165:9:
+== m5915 a-head-insert-still-reorders  file=crates/loom-session/src/plan_insert.rs  filter=plan_insert::tests
+-  if head_insert {
++  if false {
+m5915 KILLED ran=13 failed=1
+test plan_insert::tests::a_head_insert_goes_first_without_reorder_or_leapfrog ... FAILED
+test result: FAILED. 12 passed; 1 failed; 0 ignored; 0 measured; 35 filtered out; finished in 0.00s
+thread 'plan_insert::tests::a_head_insert_goes_first_without_reorder_or_leapfrog' (99531) panicked at crates/loom-session/src/plan_insert.rs:194:9:
+  left: 1
+ right: 0
+== m5916 a-frozen-entry-stops-anchoring-its-own-sender  file=crates/loom-session/src/plan_insert.rs  filter=plan_insert::tests
+-  if arrival.continues_run_with(candidate) {
++  if arrival.continues_run_with(candidate) && candidate.leapfrog_count < cfg.max_count {
+m5916 KILLED ran=13 failed=1
+test plan_insert::tests::a_frozen_entry_still_anchors_its_own_sender ... FAILED
+test result: FAILED. 12 passed; 1 failed; 0 ignored; 0 measured; 35 filtered out; finished in 0.00s
+thread 'plan_insert::tests::a_frozen_entry_still_anchors_its_own_sender' (99648) panicked at crates/loom-session/src/plan_insert.rs:177:9:
+  left: 3
+ right: 2
+EXIT-mutants=0
+EXIT=0

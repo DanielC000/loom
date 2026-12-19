@@ -1,0 +1,14 @@
+{
+  "mode": "cargo",
+  "oses": ["windows", "linux"],
+  "workspace": true,
+  "expectTests": [
+    "envelope::tests::decrypting_with_no_key_file_reports_it_missing_and_creates_nothing",
+    "envelope::tests::decrypt_checks_the_blob_before_it_touches_the_key_file_as_the_reference_does",
+    "credential_env::tests::a_missing_secret_key_drops_every_row_as_key_missing_creates_no_key_and_redelivers_once_restored",
+    "spawn::start_env::tests::a_start_on_a_host_without_the_secret_key_delivers_nothing_mints_no_key_and_delivers_again_once_it_is_restored"
+  ],
+  "expectOses": ["windows", "linux"],
+  "tag": "cargo",
+  "retention_days": 7
+}

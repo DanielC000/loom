@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7144-an-escalation-leaves-the-nudge-policy-watching",
+  "firstPass": "killed",
+  "scenario": "db-context-watcher-nudge-state-persists-across-a-restart-paces-the-renudge-by-the-cadence-and-escalates-once-at-the-cap",
+  "check": "at the cap the manager is escalated ONCE (reason, three unanswered, its percent), not nudged, and its policy flips to escalated -- expected [1,{\"reason\":\"unanswered_cap\",\"unanswered\":3,\"pct\":85},0,\"escalated\"] got [1,{\"reason\":\"unanswered_cap\",\"unanswered\":3,\"pct\":85},0,\"watching\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "at the cap the manager is escalated ONCE (reason, three unanswered, its percent), not nudged, and its policy flips to escalated -- expected [1,{\"reason\":\"unanswered_cap\",\"unanswered\":3,\"pct\":85},0,\"escalated\"] got [1,{\"reason\":\"unanswered_cap\",\"unanswered\":3,\"pct\":85},0,\"watching\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "at the cap the manager is escalated ONCE (reason, three unanswered, its percent), not nudged, and its policy flips to escalated -- expected [1,{\"reason\":\"unanswered_cap\",\"unanswered\":3,\"pct\":85},0,\"escalated\"] got [1,{\"reason\":\"unanswered_cap\",\"unanswered\":3,\"pct\":85},0,\"watching\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "ebc518a6fa067a1a0c35cbb22307886cb225cf66",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-12T18:10:07.892Z"
+ }
+]

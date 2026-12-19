@@ -1,0 +1,60 @@
+chunk 16/20: 26 of 531 scenarios
+shell-terminals-lifecycle
+connections-create-name-collisions-across-kinds
+db-legacy-tasks-deferred-card-keeps-its-flag-and-gets-no-invented-stamp
+db-project-update-merges-config-instead-of-replacing-it
+merge-canonical-unstaged-edit-on-a-branch-path-refuses-before-the-gate
+merge-forged-worker-base-trailer-never-reaches-git-as-an-option
+vault-routes-refuse-a-write-through-a-link-that-resolves-into-the-vaults-own-git
+mcp-lead-reserved-home-refuses-a-manager-profile-on-every-route
+mcp-scoped-connections-reach-only-their-own-project
+mcp-merge-review-pathglob-crosses-directories-for-a-bare-star-and-hints-on-a-miss
+platform-git-branch-name-shape-and-pathspec-refusals
+requests-typed-ask-and-pull-contract
+rest-sessionenv-masked-echo-write-is-refused-and-the-secret-survives
+rest-credential-answer-provisions-a-connection-and-never-returns-the-secret
+session-spawn-disallowed-tools-platform-lead
+connections-ssh-create-edit-and-guards
+contract-tools-list-manager
+e2e-connections-api-key-header-and-host-rules
+e2e-terminal-follows-respawn
+mcp-tool-errors
+orch-gate-observability-and-intents
+orch-worker-recycle-and-revive
+platform-session-levers
+rest-preset-prompts-crud
+session-mcp-call-audit
+tasks-defer-items-handoff
+
+(node:7116) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  shell-terminals-lifecycle  a plain shell terminal needs a project, is listed alive, and deleting it removes it from the list; the default shell is reported  (9 checks, 1812ms)
+PASS  connections-create-name-collisions-across-kinds  a connection name collides across api-key, ssh and oauth creates and after trimming, nothing is persisted by a refusal, and names are case-sensitive  (21 checks, 92ms)
+PASS  db-legacy-tasks-deferred-card-keeps-its-flag-and-gets-no-invented-stamp  method: hand-written CREATE. A tasks table written by a release before deferral stamps, that has deferred but no deferred_at, deferred_reason, deferred_stuck or version, opens in place: a card that was deferred stays deferred and its stamp and reason read null, never a time or reason made up  (8 checks, 8208ms)
+PASS  db-project-update-merges-config-instead-of-replacing-it  a manager's project_update patch is a deep merge onto the stored config: an unrelated patch keeps sessionEnv, the human-only gate command and its timeout, the sibling orchestration keys and the memory budget while its own key lands; a columns-only patch keeps the rest; an agent-submitted gateCommand is refused and leaves the stored one alone  (8 checks, 6091ms)
+PASS  merge-canonical-unstaged-edit-on-a-branch-path-refuses-before-the-gate  a canonical file edited but not staged on a path the branch also changes refuses the confirm before the gate runs, with the file untouched, the branch kept and a merge_rejected event, and a reason that sends the manager to the Platform Lead rather than to a rebase  (8 checks, 28052ms)
+PASS  merge-forged-worker-base-trailer-never-reaches-git-as-an-option  a commit on main whose Loom-Worker-Base trailer is shaped like a git option names a task's branch, and reading that task's merged state writes no file at the option's path and still reads as not merged, while a genuine landing's card carries its commit's sha  (8 checks, 31197ms)
+PASS  vault-routes-refuse-a-write-through-a-link-that-resolves-into-the-vaults-own-git  the vault write, create and delete routes refuse a path through an innocuously named junction or symlink that resolves into the vault's own .git with a traversal refusal and nothing written under .git, while a link to an ordinary folder inside the vault still takes a write  (3 checks, 742ms)
+PASS  mcp-lead-reserved-home-refuses-a-manager-profile-on-every-route  the Lead cannot put a manager-role agent in the reserved home by create, clone, agent_update, profile_assign, a profile role flip or a template, while worker-role and profile-less agents and ordinary projects still work, and a reserved project keeps its name  (29 checks, 6881ms)
+PASS  mcp-scoped-connections-reach-only-their-own-project  a project-scoped connection can be granted and used only by agents of its own project (by id and by name), a global one by any, a foreign project's agent cannot be granted it, and asking for it by name is refused exactly like a name that never existed  (18 checks, 9944ms)
+PASS  mcp-merge-review-pathglob-crosses-directories-for-a-bare-star-and-hints-on-a-miss  worker_merge's review scoped by a bare leading-star pathGlob matches a nested file and its patch, a zero-match glob answers with a hint naming the pattern and every changed file, a slash-containing glob stays literal, a double-star glob matches, and a files miss carries no hint  (14 checks, 28333ms)
+PASS  platform-git-branch-name-shape-and-pathspec-refusals  git_checkout and git_create_branch refuse unsafe names, pathspec lookalikes never touch a dirty tracked file or detach HEAD, and the branch set never grows from a refusal  (24 checks, 7287ms)
+PASS  requests-typed-ask-and-pull-contract  an ask defaults to a decision, an input ask drops options, a permission ask stores its payload and needs an action, a pull reports lapsed expiries and fulfilment states, and a credential pull is an ack naming its env var  (29 checks, 6106ms)
+PASS  rest-sessionenv-masked-echo-write-is-refused-and-the-secret-survives  a masked sessionEnv value fed back as a write (merge or replace) is refused naming the key and the stored secret is unchanged, a different-length mask too, while a real rotation, a brand-new all-filler key and a value merely containing filler are accepted  (18 checks, 3195ms)
+FAIL  rest-credential-answer-provisions-a-connection-and-never-returns-the-secret  answering a provisioning credential ask creates its Connection first (a refused target or a same-named api-key or oauth connection leaves the request pending and the connections untouched), records the connection and a pending or none binding state, reads answered while pulling back honest acknowledgement texts and the non-secret provisioning fields, and the plaintext is in none of the responses  (0 checks, 23454ms)
+        ! Error: timed out waiting for session e7ca9542-0975-4213-bd15-e0873d9008a3 ready |     at waitFor (file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/798d6b709cc6/judge/lib/client.mjs:30:9) |     at async Ctx.session (file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/798d6b709cc6/judge/lib/runner.mjs:105:17) |     at async Ctx.manager (file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/798d6b709cc6/judge/lib/runner.mjs:152:18)
+PASS  session-spawn-disallowed-tools-platform-lead  the Platform Lead spawns with the task-tracking tools disallowed and nothing else, before --strict-mcp-config  (2 checks, 6219ms)
+PASS  connections-ssh-create-edit-and-guards  an SSH connection needs a parseable key and a pinned fingerprint, edits are validated, and a re-pin refuses a stale or unreadable fingerprint  (32 checks, 88ms)
+PASS  contract-tools-list-manager  a manager session's loom-tasks and loom-orchestration tools/list are pinned in full  (7 checks, 5970ms)
+PASS  e2e-connections-api-key-header-and-host-rules  apiKeyHeader is stored, validated and cleared on an api-key connection only; a URL-shaped host is refused naming the scheme; plain http is an explicit opt-in  (22 checks, 49ms)
+PASS  e2e-terminal-follows-respawn  a viewer attached before a stop/resume receives a reset control frame and the new pty's bytes on the SAME socket  (7 checks, 6529ms)
+PASS  mcp-tool-errors  unknown tools and invalid arguments are reported as errors, not crashes  (4 checks, 5060ms)
+PASS  orch-gate-observability-and-intents  gate_queue, gate_status, gate_history and gate_cancel report an empty gate, and a declared gate intent shows in the queue until it is withdrawn  (15 checks, 6087ms)
+PASS  orch-worker-recycle-and-revive  worker_recycle hands a worker's worktree to a fresh generation, and worker_revive forks a merged worker onto a follow-up card; bad targets are refused  (11 checks, 48782ms)
+PASS  platform-session-levers  the Lead spawns plain and manager sessions, reads their transcript, messages, stops and reaps them, and refuses the roles it may never mint  (27 checks, 9345ms)
+PASS  rest-preset-prompts-crud  preset prompt create/list/delete  (6 checks, 14ms)
+PASS  session-mcp-call-audit  every MCP tool call a session makes is recorded and readable over REST with its router, tool and outcome  (3 checks, 5002ms)
+PASS  tasks-defer-items-handoff  tasks_defer_item records a hand-off that the receiving card sees as incoming until it is acknowledged, declined or reopened  (12 checks, 5159ms)
+
+25/26 scenarios green, 345 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+CHUNK 16/20 EXIT=1

@@ -1,0 +1,190 @@
+[
+ {
+  "id": "m3706-pending-confirm-settle-note-says-the-merge-failed",
+  "firstPass": "killed",
+  "scenario": "db-merged-card-lands-on-the-merge-landing-column-or-falls-back-to-done",
+  "check": "the landing merged and the card sits on the merge-landing lane, not the terminal one -- expected [true,\"merged\"] got [false,\"merged\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the landing merged and the card sits on the merge-landing lane, not the terminal one -- expected [true,\"merged\"] got [false,\"merged\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the landing merged and the card sits on the merge-landing lane, not the terminal one -- expected [true,\"merged\"] got [false,\"merged\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-01T20:40:14.354Z"
+ },
+ {
+  "id": "m3707-pending-confirm-settle-note-reports-a-rejection-as-done",
+  "firstPass": "killed",
+  "scenario": "db-landing-writes-one-merge-landing-started-before-merge-done-and-none-when-refused",
+  "check": "a landing whose gate fails is refused -- expected false got true",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a landing whose gate fails is refused -- expected false got true",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a landing whose gate fails is refused -- expected false got true",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-01T20:40:14.354Z"
+ },
+ {
+  "id": "m3712-merge-route-reports-a-landed-merge-as-not-merged",
+  "firstPass": "killed",
+  "scenario": "db-landing-writes-one-merge-landing-started-before-merge-done-and-none-when-refused",
+  "check": "the solo landing merged and reports that the gate ran -- expected [true,true] got [false,true]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the solo landing merged and reports that the gate ran -- expected [true,true] got [false,true]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the solo landing merged and reports that the gate ran -- expected [true,true] got [false,true]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-01T20:40:14.354Z"
+ },
+ {
+  "id": "m3713-merge-route-drops-whether-the-gate-ran",
+  "firstPass": "killed",
+  "scenario": "db-landing-writes-one-merge-landing-started-before-merge-done-and-none-when-refused",
+  "check": "the solo landing merged and reports that the gate ran -- expected [true,true] got [true,null]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the solo landing merged and reports that the gate ran -- expected [true,true] got [true,null]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the solo landing merged and reports that the gate ran -- expected [true,true] got [true,null]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-01T20:40:14.354Z"
+ },
+ {
+  "id": "m3714-pending-held-confirm-settle-note-says-the-merge-failed",
+  "firstPass": "survived",
+  "scenario": null,
+  "check": null,
+  "error": null,
+  "confirmation": null,
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-01T20:40:14.354Z"
+ }
+]

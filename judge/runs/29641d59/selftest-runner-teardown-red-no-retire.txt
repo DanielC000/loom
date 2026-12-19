@@ -1,0 +1,26 @@
+RAM-GATE FreePhysicalMemory=5085568KB min=2621440KB waited=0s at 2026-12-11T16:46:16.596Z
+[diag] rt-red-check: kept <home>\AppData\Local\Temp\rts-GZoj9w\rt-red-check-1797007578915.log
+[diag] rt-thrown: kept <home>\AppData\Local\Temp\rts-GZoj9w\rt-thrown-1797007578931.log
+[diag] rt-no-checks: kept <home>\AppData\Local\Temp\rts-GZoj9w\rt-no-checks-1797007578940.log
+[diag] rt-red-check: kept <home>\AppData\Local\Temp\rts-GZoj9w\rt-red-check-1797007580954.log
+[diag] rt-thrown: kept <home>\AppData\Local\Temp\rts-GZoj9w\rt-thrown-1797007580962.log
+[diag] rt-no-checks: kept <home>\AppData\Local\Temp\rts-GZoj9w\rt-no-checks-1797007580971.log
+[diag] rt-teardown-only: kept <home>\AppData\Local\Temp\rts-GZoj9w\rt-teardown-only-1797007580990.log
+[diag] rt-leak: kept <home>\AppData\Local\Temp\rts-GZoj9w\rt-leak-1797007585413.log
+[diag] rt-leak: kept <home>\AppData\Local\Temp\rts-GZoj9w\rt-leak-1797007587305.log
+[diag] rt-teardown-fails: kept <home>\AppData\Local\Temp\rts-GZoj9w\rt-teardown-fails-1797007596959.log
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: tier 5: the scenario after a failed teardown gets a fresh shared daemon
+    at file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/d3452556c34b/judge/tools/runner-teardown-selftest.mjs:109:8 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: '<home>\\AppData\\Local\\Temp\\lj-lgTooU',
+  expected: '<home>\\AppData\\Local\\Temp\\lj-lgTooU',
+  operator: 'notStrictEqual'
+}
+
+Node.js v22.16.0
+EXIT=1

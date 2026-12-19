@@ -1,0 +1,13 @@
+diff --git a/crates/loom-gateway/src/secret.rs b/crates/loom-gateway/src/secret.rs
+index 3dc8ba962..9e35041f6 100644
+--- a/crates/loom-gateway/src/secret.rs
++++ b/crates/loom-gateway/src/secret.rs
+@@ -68,8 +68,6 @@ fn same_file(_: &fs::Metadata, _: &fs::Metadata) -> bool {
+ fn open_checked(path: &Path, checked: &fs::Metadata) -> io::Result<fs::File> {
+     let mut options = OpenOptions::new();
+     options.read(true);
+-    #[cfg(unix)]
+-    std::os::unix::fs::OpenOptionsExt::custom_flags(&mut options, libc::O_NOFOLLOW);
+     let file = options.open(path)?;
+     if !same_file(checked, &file.metadata()?) {
+         return Err(io::Error::other("the loopback key path changed while it was read"));

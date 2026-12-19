@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m12-redirect-keeps-queue",
+  "firstPass": "killed",
+  "scenario": "worker-redirect-flushes-queue",
+  "check": "the redirect reports it interrupted and discarded the two queued messages -- expected [true,2,true] got [true,0,true]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the redirect reports it interrupted and discarded the two queued messages -- expected [true,2,true] got [true,0,true]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the redirect reports it interrupted and discarded the two queued messages -- expected [true,2,true] got [true,0,true]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-04T04:43:33.457Z"
+ }
+]

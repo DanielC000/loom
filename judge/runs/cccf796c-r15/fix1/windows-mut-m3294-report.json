@@ -1,0 +1,178 @@
+[
+ {
+  "id": "m3294-a-raw-write-over-trailered-commits-carries-other-evidence",
+  "firstPass": "killed",
+  "scenario": "db-mainline-landed-batch-with-a-lost-watermark-advance-reads-as-explained-and-a-bypass-in-the-same-window-alerts",
+  "check": "control: the same rewind with an untrailered raw write on top is a high alert with the raw-write evidence, naming the bypass as the tip -- expected [1,\"high\",true,\"150ece3abf615bdad9e1243f0a80bd208b3f",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "control: the same rewind with an untrailered raw write on top is a high alert with the raw-write evidence, naming the bypass as the tip -- expected [1,\"high\",true,\"d04e87d32717a63d5e483c95f891396cc31d",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "control: the same rewind with an untrailered raw write on top is a high alert with the raw-write evidence, naming the bypass as the tip -- expected [1,\"high\",true,\"ba571cc6616def564ab56e51947fdcd916f9",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "47cddcbe11e5ffee5ffc6200f4159fc4213a4082",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T02:18:09.162Z"
+ },
+ {
+  "id": "m3295-a-stale-watermark-that-no-longer-resolves-is-explained",
+  "firstPass": "killed",
+  "scenario": "db-mainline-rebind-of-the-repo-path-resets-the-baseline-and-files-one-audit-event-and-a-no-op-rebind-does-not",
+  "check": "control: a stale watermark of the old repo read against the new one is a loud high alert with the watermark-missing evidence -- expected [2,\"high\",true] got [1,null,null]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "control: a stale watermark of the old repo read against the new one is a loud high alert with the watermark-missing evidence -- expected [2,\"high\",true] got [1,null,null]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "control: a stale watermark of the old repo read against the new one is a loud high alert with the watermark-missing evidence -- expected [2,\"high\",true] got [1,null,null]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "47cddcbe11e5ffee5ffc6200f4159fc4213a4082",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T02:18:09.162Z"
+ },
+ {
+  "id": "m3296-a-boot-alert-is-never-filed",
+  "firstPass": "killed",
+  "scenario": "db-mainline-boot-alert-is-filed-once-per-move-across-restarts-and-a-different-move-files-again",
+  "check": "the first boot after the move files one high alert from the watermark to the new tip -- expected [1,\"high\",\"141a138e94225183e18598015c1c717466ac732b\",\"7ef6e174c1a51f39bd04b8a7b5ae1ee0f636d4d0\"] got [0",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the first boot after the move files one high alert from the watermark to the new tip -- expected [1,\"high\",\"ffe8f0c82a4a6f5b0d06f07854b2b4aed113f8f8\",\"8e5abaa22bf507e5c2d9e4ced6f1d2abdc2fe413\"] got [0",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the first boot after the move files one high alert from the watermark to the new tip -- expected [1,\"high\",\"32dace3ce6021cc83f4e05e23d663f8cb66ae00f\",\"b3394a1e2c80833fb3b3858c05a29fdc8efce56f\"] got [0",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "47cddcbe11e5ffee5ffc6200f4159fc4213a4082",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T02:18:09.162Z"
+ },
+ {
+  "id": "m3297-the-stray-branch-first-sight-notice-is-not-filed",
+  "firstPass": "killed",
+  "scenario": "db-mainline-first-landing-on-a-stray-branch-seeds-the-watermark-and-files-one-low-event-and-one-nudge-once",
+  "check": "one low first-sight-seeded-stray event names the stray branch and the expected one -- expected [1,\"low\",[\"first-sight-seeded-stray\"],\"judge-stray\",\"master\"] got [0,null,null,null,null]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "one low first-sight-seeded-stray event names the stray branch and the expected one -- expected [1,\"low\",[\"first-sight-seeded-stray\"],\"judge-stray\",\"master\"] got [0,null,null,null,null]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "one low first-sight-seeded-stray event names the stray branch and the expected one -- expected [1,\"low\",[\"first-sight-seeded-stray\"],\"judge-stray\",\"master\"] got [0,null,null,null,null]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "47cddcbe11e5ffee5ffc6200f4159fc4213a4082",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T02:18:09.162Z"
+ }
+]

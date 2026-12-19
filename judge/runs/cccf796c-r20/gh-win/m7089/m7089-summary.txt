@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=13620904KB min=2621440KB waited=3s at 2026-12-12T10:24:55.431Z
+OK   m7089-the-deleted-branch-nudge-names-no-cause  exit=1  killed (rule-3 confirmed) by db-boot-sweep-files-one-finalize-withheld-event-and-nudge-per-break-not-per-worker-or-boot-and-files-again-after-a-repair: x boot 4: two events in all, ONE new nudge naming the branch and the renamed-or-deleted cause -- expected [2,1,true,true] got [2,1,true,false]  1364s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

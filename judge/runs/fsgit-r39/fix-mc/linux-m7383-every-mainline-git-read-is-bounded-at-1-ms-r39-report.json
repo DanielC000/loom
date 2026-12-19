@@ -1,0 +1,14 @@
+[
+ {
+  "id": "m7383-every-mainline-git-read-is-bounded-at-1-ms-r39",
+  "firstPass": "crash-or-error-only",
+  "scenario": "landing-keeps-a-concurrent-watermark-when-its-first-sight-resolver-read-is-held-and-the-human-reset-lands-on-another-branch",
+  "check": null,
+  "error": "Error: timed out waiting for the stand-in holding the symbolic-ref read |     at waitFor (fil<repo>/judge/lib/client.mjs:32:9) |     at async Object.wait (fil<repo>/judge/scenarios/b1-fsgit-r39-landin",
+  "confirmation": null,
+  "judgeSha": "5534b3dae31a20ad9e999b5b509295ed26589542",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-13T11:36:40.584Z"
+ }
+]

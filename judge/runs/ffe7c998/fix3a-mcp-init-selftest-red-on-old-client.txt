@@ -1,0 +1,17 @@
+RAM-GATE FreePhysicalMemory=3330300KB min=2621440KB waited=1s at 2026-12-13T10:07:21.174Z
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: init against a 404 mount must throw
+    at file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/1da840f5529f/judge/tools/mcp-init-selftest.mjs:29:10
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: null,
+  expected: true,
+  operator: '=='
+}
+
+Node.js v22.16.0
+EXIT=1

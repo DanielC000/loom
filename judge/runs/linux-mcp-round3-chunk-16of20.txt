@@ -1,0 +1,58 @@
+chunk 16/20: 25 of 500 scenarios
+shell-terminals-lifecycle
+connections-create-name-collisions-across-kinds
+db-legacy-tasks-deferred-card-keeps-its-flag-and-gets-no-invented-stamp
+db-project-update-merges-config-instead-of-replacing-it
+merge-batch-assembles-only-reviewed-unmoved-and-never-reviewed-branches
+mcp-manager-requests-list-filters-hides-consumed-and-never-consumes
+mcp-wake-me-echoes-the-server-clock
+mcp-session-boot-reflects-the-project-permission-mode-and-role-pins
+orch-worker-set-mode-validation-and-audit
+worker-run-gate-pins-the-test-concurrency-env
+cli-open-print-url-prints-the-credential-url-only-on-request
+ws-companion-survives-malformed-frames
+rest-platform-config-validates-the-remote-access-block-and-no-project-config-can-set-it
+companion-media-and-git-levers
+contract-rest-global-reads
+e2e-archive-search-filters-server-side
+e2e-profile-grant-reach-and-role
+skills-user-skill-lifecycle
+merge-quarantine-auto-clears-when-the-held-process-dies
+orch-companion-memory
+persist-crash-recovers-in-flight-worker
+rest-agent-crud
+session-rest-merge-lands-worker-branch
+ws-fleet-deltas
+mcp-agent-surfaces-omit-human-only-tools
+
+(node:27916) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  shell-terminals-lifecycle  a plain shell terminal needs a project, is listed alive, and deleting it removes it from the list; the default shell is reported  (9 checks, 999ms)
+PASS  connections-create-name-collisions-across-kinds  a connection name collides across api-key, ssh and oauth creates and after trimming, nothing is persisted by a refusal, and names are case-sensitive  (21 checks, 44ms)
+PASS  db-legacy-tasks-deferred-card-keeps-its-flag-and-gets-no-invented-stamp  method: hand-written CREATE. A tasks table written by a release before deferral stamps, that has deferred but no deferred_at, deferred_reason, deferred_stuck or version, opens in place: a card that was deferred stays deferred and its stamp and reason read null, never a time or reason made up  (8 checks, 6534ms)
+PASS  db-project-update-merges-config-instead-of-replacing-it  a manager's project_update patch is a deep merge onto the stored config: an unrelated patch keeps sessionEnv, the human-only gate command and its timeout, the sibling orchestration keys and the memory budget while its own key lands; a columns-only patch keeps the rest; an agent-submitted gateCommand is refused and leaves the stored one alone  (8 checks, 4771ms)
+PARTIAL  merge-batch-assembles-only-reviewed-unmoved-and-never-reviewed-branches  merge_batch does not assemble a branch that gained a commit after its review, reports it started:false with the re-review message and both tips, never confirms it on its own and keeps its branch, commit and card, while a reviewed unmoved branch and a never reviewed one land  (1 checks, 1 SKIPPED, 4817ms)
+        ~ SKIPPED the merge_batch landing -- this host's git lacks merge-tree --write-tree (needs git >= 2.38)
+PASS  mcp-manager-requests-list-filters-hides-consumed-and-never-consumes  requests_list is scoped to the caller's project with no projectId argument, filters by state and type, hides consumed rows unless asked, narrows to the caller's own agent with mine, and reading never changes a request's state  (20 checks, 14197ms)
+PASS  mcp-wake-me-echoes-the-server-clock  wake_me keeps its wake id and UTC time, adds a local rendering of the wake time and the server's own now stamp (UTC and local) that matches the moment of the call, and rejects a wake in the past with an error that carries the same stamp  (7 checks, 4557ms)
+PASS  mcp-session-boot-reflects-the-project-permission-mode-and-role-pins  a plain session in a project whose human-set mode is plan or default (with no startup mode cycles) boots in that mode, a spawned worker is pinned out of it, and the Setup Assistant (which cannot leave plan mode) carries ExitPlanMode in its disallowed tools while the Lead does not  (13 checks, 10541ms)
+PASS  orch-worker-set-mode-validation-and-audit  worker_set_mode refuses bypassPermissions, unknown modes, plan for a worker and a worker that is not the caller's, and every accepted call files a set_worker_mode event under the manager  (11 checks, 17086ms)
+PASS  worker-run-gate-pins-the-test-concurrency-env  the gate command a worker's run_gate runs sees exactly three test lanes in its environment  (3 checks, 23163ms)
+PASS  cli-open-print-url-prints-the-credential-url-only-on-request  loom open --print-url prints exactly one line, the tokenized URL for the chosen host and port with the token URL-encoded, and warns on stderr that it is a live credential, refuses any host but 127.0.0.1 and localhost with exit 2, exits 1 with nothing on stdout when the credential is missing or unreadable, and loom status never prints the token  (39 checks, 1648ms)
+PASS  ws-companion-survives-malformed-frames  a /ws/companion socket that sends a bare null, number, string or array keeps its socket, and the next chat frame is still recorded in the companion's log, as is a later one  (7 checks, 1111ms)
+PASS  rest-platform-config-validates-the-remote-access-block-and-no-project-config-can-set-it  the platform config accepts a loopback IP, a tailnet host name and an IPv6 literal as the remote bind host and refuses a space, a URL, a leading hyphen and an empty one, accepts a well-formed rate-limit block and refuses its out-of-range and old-shaped forms, each refusal leaving the stored block unchanged, while a project's config refuses remoteAccess, allowedHosts and port outright  (30 checks, 1140ms)
+PASS  companion-media-and-git-levers  send_media delivers only files inside the configured roots, git_commit commits the granted repo with the owner's own message, and git_push confirms first and publishes the branch to its remote  (24 checks, 22570ms)
+PASS  contract-rest-global-reads  the workspace-wide REST reads (projects, profiles, skills, setup, platform, gates, events, schedules, version) answer with their full pinned shapes on a fresh daemon  (19 checks, 1172ms)
+PASS  e2e-archive-search-filters-server-side  GET /api/projects/:id/archive?q= filters by agent name and id case-insensitively, reports the filtered total, treats % and _ literally, and a blank q is no filter  (13 checks, 8751ms)
+PASS  e2e-profile-grant-reach-and-role  widening a profile's grants or role files one profile_grant_reach event naming the added keys, the bound agents and the role change; a non-widening edit files none; role clears back to null  (23 checks, 55ms)
+PASS  skills-user-skill-lifecycle  a user skill is created, read, edited and deleted, names are validated, and the bundled-only operations refuse it  (23 checks, 41ms)
+PASS  merge-quarantine-auto-clears-when-the-held-process-dies  in the process that raised it, a latch lifts itself once the unconfirmed git process is gone, with no human clear, and the merge then goes through  (5 checks, 60958ms)
+PASS  orch-companion-memory  a companion's durable memory writes, overwrites, lists, reads and removes entries in a store no other companion shares  (9 checks, 570ms)
+PASS  persist-crash-recovers-in-flight-worker  after a daemon crash the manager and its in-flight worker are resumed by boot reconcile and the worker is back in worker_list  (5 checks, 25903ms)
+PASS  rest-agent-crud  agent create/rename/duplicate-name/delete  (9 checks, 33ms)
+PASS  session-rest-merge-lands-worker-branch  the human merge route lands a worker's commit on the project repo, and refuses a session that is not a worker or does not exist  (6 checks, 10663ms)
+PASS  ws-fleet-deltas  /ws/fleet says hello then pushes session upserts as sessions start  (3 checks, 453ms)
+PASS  mcp-agent-surfaces-omit-human-only-tools  no agent-tier surface registers trigger/grant/lead-mode/link/configure tools, and workers get no delete tools  (9 checks, 14631ms)
+
+25/25 scenarios green, 325 checks, 1 skipped, 0 engines outlived a stop, 0 engines stuck
+CHUNK 16/20 EXIT=0

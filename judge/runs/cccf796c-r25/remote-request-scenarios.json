@@ -1,0 +1,11 @@
+{
+  "mode": "scenarios",
+  "oses": ["windows", "linux"],
+  "target": "ts",
+  "scenarios": [
+    "db-companion-lang-and-voice-commands-write-the-per-route-preference-row-keep-each-others-field-and-answer-a-usage-line-when-malformed",
+    "db-the-memory-duplicate-ticker-files-one-card-updates-it-in-place-keeps-a-closed-pairs-reviewed-and-resurfaces-an-edited-pair"
+  ],
+  "tag": "r25-scn",
+  "retention_days": 7
+}

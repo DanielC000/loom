@@ -1,0 +1,134 @@
+RAM-GATE FreePhysicalMemory=1722456KB min=524288KB waited=1s at 2026-12-12T16:44:04.693Z
+judgebox run, commit b2c8d4e371f8ec2735ac6be4a124a91c42623aaf tree 3b7a4262177a0358633193bba16d0a8c40447359 (card dc73ad7a, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: cargo fmt --all -- --check
+MEM MemAvailable: 10984624 kB
+Diff in <home>/loom-judge/dc73ad7a-fmt-4352/crates/loom/src/resume.rs:152:
+         env: Env,
+     ) -> Self {
+         let probes = Arc::new(FsProbes::new(start.claude_dirs().projects_root()));
+-        let plans = PlanEnv { base_env: env.inherited.0.clone(), sentinel_dir: env.home.join("tmp").join("git-sentinel"), store: store.clone() };
++        let plans =
++            PlanEnv { base_env: env.inherited.0.clone(), sentinel_dir: env.home.join("tmp").join("git-sentinel"), store: store.clone() };
+         Self { inner: Arc::new(Inner { gate: Default::default(), store, start, sources, claims, probes, path_probe, env, plans }) }
+     }
+ 
+Diff in <home>/loom-judge/dc73ad7a-fmt-4352/crates/loom/src/spawn/kickoff.rs:15:
+     let mut message = Queued::new(text, Kind::Agent);
+     message.logical_id = uuid::Uuid::new_v4().to_string();
+     match handle.enqueue(message, false).await {
+-        Ok(outcome) => tracing::info!(session = %handle.id(), ?outcome, "[pty] the session is ready with no turn started: its startup prompt is queued"),
++        Ok(outcome) => {
++            tracing::info!(session = %handle.id(), ?outcome, "[pty] the session is ready with no turn started: its startup prompt is queued")
++        }
+         Err(error) => tracing::warn!(session = %handle.id(), %error, "[pty] the startup prompt could not be queued"),
+     }
+ }
+Diff in <home>/loom-judge/dc73ad7a-fmt-4352/crates/loom/src/start_prompt/manager/tests.rs:39:
+ fn a_manager_with_no_vault_lists_blank_references_out_and_the_registered_repos_with_their_gates() {
+     let references = [" ".to_owned(), "/ref/one".to_owned()];
+     let repos = [json!({"key": "web", "path": "/r/web", "gateCommand": "pnpm test"}), json!({"key": "docs", "path": "/r/docs"})];
+-    let manager = ManagerLoc { max_concurrent_workers: 2.5, gate_command_timeout_ms: 0.0, project_work_dir: "", ..loc("", &references, &repos) };
++    let manager =
++        ManagerLoc { max_concurrent_workers: 2.5, gate_command_timeout_ms: 0.0, project_work_dir: "", ..loc("", &references, &repos) };
+     let expected = "## Where things live (this project's absolute paths)\n- **Repo root (your cwd):** `/r/repo`\n\n\
+ Read project files by ABSOLUTE path from these roots — never Glob from your home directory for them (a broad Glob hits the search timeout). This project has no vault bound — there is no resume doc; keep any handoff/progress notes on the board task instead.\n\n\
+ **Also referenced (read-only, not your cwd):**\n- `/ref/one`\n\n\
+Diff in <home>/loom-judge/dc73ad7a-fmt-4352/crates/loom/src/start_prompt/manager/tests.rs:62:
+         .to_owned()
+         + ORCHESTRATION
+         + "\n\nx";
+-    assert_eq!(compose_manager_prompt(Some("x"), &ManagerLoc { project_work_dir: "", ..loc("rel/vault", &[], &[]) }, "", MEASURED_AT), expected);
++    assert_eq!(
++        compose_manager_prompt(Some("x"), &ManagerLoc { project_work_dir: "", ..loc("rel/vault", &[], &[]) }, "", MEASURED_AT),
++        expected
++    );
+ }
+ 
+ #[test]
+Diff in <home>/loom-judge/dc73ad7a-fmt-4352/crates/loom/src/start_prompt/manager.rs:58:
+         String::new()
+     };
+     let work_dir = js_trim(loc.project_work_dir);
+-    let work_dir_line =
+-        if work_dir.is_empty() { String::new() } else { format!("- **Project work dir (shared with workers/gates — survives any one session):** `{work_dir}` (also `$LOOM_PROJECT_WORK_DIR`)\n") };
+-    let vault_lines = if usable_vault { format!("- **Project vault dir:** `{}`\n- **Resume doc:** `{resume_doc}`\n\n", loc.vault_path) } else { "\n".to_owned() };
++    let work_dir_line = if work_dir.is_empty() {
++        String::new()
++    } else {
++        format!(
++            "- **Project work dir (shared with workers/gates — survives any one session):** `{work_dir}` (also `$LOOM_PROJECT_WORK_DIR`)\n"
++        )
++    };
++    let vault_lines = if usable_vault {
++        format!("- **Project vault dir:** `{}`\n- **Resume doc:** `{resume_doc}`\n\n", loc.vault_path)
++    } else {
++        "\n".to_owned()
++    };
+     let closing = if usable_vault {
+         " Read your resume doc from the exact absolute path above, verbatim — do not reconstruct it."
+     } else if vault_invalid {
+Diff in <home>/loom-judge/dc73ad7a-fmt-4352/crates/loom/src/start_prompt/manager.rs:73:
+          Read project files by ABSOLUTE path from these roots — never Glob from your home directory for them (a broad Glob hits the search timeout).{closing}",
+         loc.repo_path
+     );
+-    let head = [invalid_note.as_str(), size_note.as_str(), deploy_note, block.as_str()].into_iter().filter(|part| !part.is_empty()).collect::<Vec<_>>().join("\n\n");
++    let head = [invalid_note.as_str(), size_note.as_str(), deploy_note, block.as_str()]
++        .into_iter()
++        .filter(|part| !part.is_empty())
++        .collect::<Vec<_>>()
++        .join("\n\n");
+     let references: Vec<&String> = loc.reference_repos.iter().filter(|repo| !js_trim(repo).is_empty()).collect();
+     let reference_block = if references.is_empty() {
+         String::new()
+Diff in <home>/loom-judge/dc73ad7a-fmt-4352/crates/loom/src/start_prompt/resume_doc/tests.rs:50:
+     std::fs::write(&big, vec![b'x'; 45 * 1024]).expect("write");
+     let path = big.to_string_lossy().into_owned();
+     let note = size_warning(&path, "2026-12-12T00:00:00.000Z");
+-    assert!(note.starts_with(&format!("[loom:resume-doc-size] Your resume doc (`{path}`) was ~45KB as of 2026-12-12T00:00:00.000Z (measured-at \u{2014} NOT")));
++    assert!(note.starts_with(&format!(
++        "[loom:resume-doc-size] Your resume doc (`{path}`) was ~45KB as of 2026-12-12T00:00:00.000Z (measured-at \u{2014} NOT"
++    )));
+     assert!(note.ends_with("a Write to a path that no longer exists needs no prior Read either."));
+     assert_eq!(note.matches("\n\n").count(), 2);
+ }
+Diff in <home>/loom-judge/dc73ad7a-fmt-4352/crates/loom/src/start_prompt/tests.rs:18:
+ }
+ 
+ fn compose(role: Option<&SessionRole>, agent: Option<&str>, plan: Option<&str>, memory: Option<&str>) -> Option<String> {
+-    compose_start_prompt(&StartPrompt { role, agent_prompt: agent, manager: Some(manager_block()), plan_block: plan, memory_digest: memory })
++    compose_start_prompt(&StartPrompt {
++        role,
++        agent_prompt: agent,
++        manager: Some(manager_block()),
++        plan_block: plan,
++        memory_digest: memory,
++    })
+ }
+ 
+ #[test]
+Diff in <home>/loom-judge/dc73ad7a-fmt-4352/crates/loom/src/start_prompt.rs:40:
+ /// The composed prompt, or `None` for a plain agent with no prompt and no block (nothing to deliver).
+ pub fn compose_start_prompt(input: &StartPrompt<'_>) -> Option<String> {
+     let base = match (input.role, &input.manager) {
+-        (Some(SessionRole::Manager), Some(block)) => Some(compose_manager_prompt(input.agent_prompt, &block.loc, block.deploy_note, block.measured_at)),
++        (Some(SessionRole::Manager), Some(block)) => {
++            Some(compose_manager_prompt(input.agent_prompt, &block.loc, block.deploy_note, block.measured_at))
++        }
+         _ => input.agent_prompt.map(str::to_owned),
+     };
+     let takes_plan = matches!(input.role, Some(SessionRole::Manager | SessionRole::Worker));
+Diff in <home>/loom-judge/dc73ad7a-fmt-4352/crates/loom-engine/src/session_name.rs:37:
+     let mut slug = slug.trim_matches('-').to_owned();
+     slug.truncate(max_len);
+     let slug = slug.trim_end_matches('-');
+-    if slug.is_empty() { fallback.to_owned() } else { slug.to_owned() }
++    if slug.is_empty() {
++        fallback.to_owned()
++    } else {
++        slug.to_owned()
++    }
+ }
+ 
+ fn role_tag(role: Option<&SessionRole>) -> &'static str {
+EXIT-fmt=1
+EXIT=1

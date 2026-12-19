@@ -1,0 +1,15 @@
+RAM-GATE FreePhysicalMemory=3977644KB min=524288KB waited=1s at 2026-12-07T07:59:40.597Z
+judgebox run, commit c32da987c1615044966fe9b3a35bafab341edb1a tree b3ec38d7c38f978c87eab9148788bad3909ae35c (card 916002c3, leg mutants, fresh git archive, --locked except the lock leg, nice 10, TMPDIR outside the checkout)
+COMMAND: nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/916002c3/mutants.json m6134
+MEM MemAvailable: 11234916 kB
+== control (unmutated): loom-session lib a_failed_or_abandoned_start  ran=1 failed=0
+== m6134 a-spawn-frees-its-id-before-it-has-finished  file=crates/loom-session/src/registry.rs  filter=a_failed_or_abandoned_start
+-  let child = backend.spawn(spec);
++  reservation.inner.sessions.write().unwrap().remove(&reservation.session_id);
+            let child = backend.spawn(spec);
+m6134 KILLED ran=1 failed=1
+test tests::a_failed_or_abandoned_start_gives_its_id_back ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 121 filtered out; finished in 0.00s
+thread 'tests::a_failed_or_abandoned_start_gives_its_id_back' (818990) panicked at crates/loom-session/src/tests.rs:357:5:
+EXIT-mutants=0
+EXIT=0

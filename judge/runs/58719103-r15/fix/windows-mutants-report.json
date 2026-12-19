@@ -1,0 +1,278 @@
+[
+ {
+  "id": "m4151-the-root-itself-refusal-counts-the-root-as-matched",
+  "firstPass": "killed",
+  "scenario": "mcp-a-request-attachment-named-with-its-path-case-flipped-is-read-as-the-same-root-on-windows",
+  "check": "(2) naming the repository directory itself is refused whole as a root itself -- expected \"attachments[0]: attachment path is a root itself, not a file inside one: <home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-ZG9VST\" got \"attachments[0]: attachment path is a directory, not a file: <home>\\\\Ap",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(2) naming the repository directory itself is refused whole as a root itself -- expected \"attachments[0]: attachment path is a root itself, not a file inside one: <home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-9N2xgH\" got \"attachments[0]: attachment path is a directory, not a file: <home>\\\\Ap",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(2) naming the repository directory itself is refused whole as a root itself -- expected \"attachments[0]: attachment path is a root itself, not a file inside one: <home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-SREITv\" got \"attachments[0]: attachment path is a directory, not a file: <home>\\\\Ap",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "59bf55cf7abf86a8de899e5c4831ce65191360b0",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T13:16:37.058Z"
+ },
+ {
+  "id": "m4152-a-no-options-diffbranch-leaves-out-the-patch",
+  "firstPass": "killed",
+  "scenario": "mcp-worker-merge-with-fulldiff-inlines-the-patch-of-a-small-branch",
+  "check": "(4) the diff route of a worker with no worktree answers the branch diff: totals, stat rows, the whole patch, no uncommitted flag -- expected [200,1,2,0,[[\"small.txt\",2,0]],\"diff --git a/small.txt b/small.txt\\nnew file mode 100644\\nindex 0000000..814f4a4\\n--- /dev/null\\n+++ b/small.txt\\n@@ -0,0 +1,2 @@\\n+one\\n+two\\n\",null] got [200",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(4) the diff route of a worker with no worktree answers the branch diff: totals, stat rows, the whole patch, no uncommitted flag -- expected [200,1,2,0,[[\"small.txt\",2,0]],\"diff --git a/small.txt b/small.txt\\nnew file mode 100644\\nindex 0000000..814f4a4\\n--- /dev/null\\n+++ b/small.txt\\n@@ -0,0 +1,2 @@\\n+one\\n+two\\n\",null] got [200",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(4) the diff route of a worker with no worktree answers the branch diff: totals, stat rows, the whole patch, no uncommitted flag -- expected [200,1,2,0,[[\"small.txt\",2,0]],\"diff --git a/small.txt b/small.txt\\nnew file mode 100644\\nindex 0000000..814f4a4\\n--- /dev/null\\n+++ b/small.txt\\n@@ -0,0 +1,2 @@\\n+one\\n+two\\n\",null] got [200",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "59bf55cf7abf86a8de899e5c4831ce65191360b0",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T13:16:37.058Z"
+ },
+ {
+  "id": "m4153-memory-list-rows-carry-mentions",
+  "firstPass": "killed",
+  "scenario": "mcp-memory-read-lists-what-a-note-shares-with-another-live-note-by-card-decision-and-path",
+  "check": "(10) memory_list answers the notes, and no row carries a mentions field -- expected [true,false] got [true,true]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(10) memory_list answers the notes, and no row carries a mentions field -- expected [true,false] got [true,true]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(10) memory_list answers the notes, and no row carries a mentions field -- expected [true,false] got [true,true]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "59bf55cf7abf86a8de899e5c4831ce65191360b0",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T13:16:37.058Z"
+ },
+ {
+  "id": "m4154-the-uncommitted-worker-diff-has-an-empty-patch",
+  "firstPass": "killed",
+  "scenario": "mcp-worker-merge-reviews-a-large-branch-as-a-bounded-diffstat-without-a-patch-and-returns-the-full-patch-only-on-request",
+  "check": "(5) the diff route of a worker with a live worktree answers the uncommitted diff: totals, the fullDiff file's patch, the flag, no stat rows -- expected [200,12,4800,0,true,null,true] got [200,12,4800,0,false,null,true]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(5) the diff route of a worker with a live worktree answers the uncommitted diff: totals, the fullDiff file's patch, the flag, no stat rows -- expected [200,12,4800,0,true,null,true] got [200,12,4800,0,false,null,true]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(5) the diff route of a worker with a live worktree answers the uncommitted diff: totals, the fullDiff file's patch, the flag, no stat rows -- expected [200,12,4800,0,true,null,true] got [200,12,4800,0,false,null,true]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "59bf55cf7abf86a8de899e5c4831ce65191360b0",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T13:16:37.058Z"
+ },
+ {
+  "id": "m4155-a-hung-numstat-call-degrades-to-an-empty-stat",
+  "firstPass": "killed",
+  "scenario": "mcp-worker-merge-review-is-bounded-when-a-git-call-it-makes-hangs",
+  "check": "(e) a hung numstat call is intercepted once and the review answers an error, not a stat -- expected [true,\"string\",null] got [true,\"undefined\",[]]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(e) a hung numstat call is intercepted once and the review answers an error, not a stat -- expected [true,\"string\",null] got [true,\"undefined\",[]]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(e) a hung numstat call is intercepted once and the review answers an error, not a stat -- expected [true,\"string\",null] got [true,\"undefined\",[]]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "59bf55cf7abf86a8de899e5c4831ce65191360b0",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T13:16:37.058Z"
+ },
+ {
+  "id": "m4161-a-hung-name-status-call-fails-the-review",
+  "firstPass": "crash-or-error-only",
+  "scenario": "mcp-worker-merge-review-is-bounded-when-a-git-call-it-makes-hangs",
+  "check": null,
+  "error": "TypeError: Cannot read properties of undefined (reading 'map') |     at Object.run (fil<repo>/judge/scenarios/b1-mcp-r15-diffstat-hung-git.mjs:33:164) |     at process.processTicksAndRejections (node:",
+  "confirmation": null,
+  "judgeSha": "59bf55cf7abf86a8de899e5c4831ce65191360b0",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T13:16:37.058Z"
+ },
+ {
+  "id": "m4162-a-hung-patch-call-degrades-to-an-empty-patch",
+  "firstPass": "killed",
+  "scenario": "mcp-worker-merge-review-is-bounded-when-a-git-call-it-makes-hangs",
+  "check": "(c) a hung patch call, the numstat having answered, makes the fullDiff review an error with no stat -- expected [true,\"string\",null,null] got [true,\"undefined\",[{\"file\":\"one.txt\",\"insertions\":1,\"deletions\":0,\"binary\":false,\"status\":\"A\"}],\"\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(c) a hung patch call, the numstat having answered, makes the fullDiff review an error with no stat -- expected [true,\"string\",null,null] got [true,\"undefined\",[{\"file\":\"one.txt\",\"insertions\":1,\"deletions\":0,\"binary\":false,\"status\":\"A\"}],\"\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(c) a hung patch call, the numstat having answered, makes the fullDiff review an error with no stat -- expected [true,\"string\",null,null] got [true,\"undefined\",[{\"file\":\"one.txt\",\"insertions\":1,\"deletions\":0,\"binary\":false,\"status\":\"A\"}],\"\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "59bf55cf7abf86a8de899e5c4831ce65191360b0",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T13:16:37.058Z"
+ }
+]

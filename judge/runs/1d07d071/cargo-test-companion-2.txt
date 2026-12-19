@@ -1,0 +1,242 @@
+RAM-GATE FreePhysicalMemory=4444704KB min=524288KB waited=0s at 2026-12-06T03:12:10.685Z
+judgebox run, commit 9b69b25c27d8fd3bae9424f2f1422a134de15546 tree 21e2027a9e05eddd26d31501cfdfd53a3aeea08d (card 1d07d071, leg companion, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 11389896 kB
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling stable_deref_trait v1.2.1
+   Compiling utf_types v1.0.0
+   Compiling litemap v0.8.3
+   Compiling writeable v0.6.4
+   Compiling utf8_iter v1.1.0
+   Compiling icu_normalizer_data v2.4.0
+   Compiling icu_properties_data v2.4.0
+   Compiling serde_core v1.0.229
+   Compiling foldhash v0.2.0
+   Compiling smallvec v1.16.5
+   Compiling hashbrown v0.17.1
+   Compiling zmij v1.0.23
+   Compiling libc v0.2.191
+   Compiling syn v3.0.10
+   Compiling equivalent v1.0.3
+   Compiling percent-encoding v2.3.2
+   Compiling serde v1.0.229
+   Compiling serde_json v1.0.154
+   Compiling itoa v1.0.19
+   Compiling form_urlencoded v1.2.2
+   Compiling indexmap v2.14.2
+   Compiling memchr v2.8.3
+   Compiling shlex v2.0.1
+   Compiling find-msvc-tools v0.1.15
+   Compiling cc v1.11.2
+   Compiling pkg-config v0.3.34
+   Compiling vcpkg v0.2.15
+   Compiling getrandom v0.4.3
+   Compiling errno v0.3.15
+   Compiling syn v2.0.119
+   Compiling cfg-if v1.0.5
+   Compiling unicode-general-category v1.1.0
+   Compiling synstructure v0.14.0
+   Compiling libsqlite3-sys v0.40.0
+   Compiling pin-project-lite v0.2.17
+   Compiling thiserror v2.0.21
+   Compiling once_cell v1.21.4
+   Compiling tracing-core v0.1.36
+   Compiling zerofrom-derive v0.1.8
+   Compiling yoke-derive v0.8.4
+   Compiling zerofrom v0.1.8
+   Compiling zerovec-derive v0.11.7
+   Compiling yoke v0.8.4
+   Compiling displaydoc v0.2.7
+   Compiling zerotrie v0.2.5
+   Compiling zerovec v0.11.9
+   Compiling serde_derive v1.0.229
+   Compiling tinystr v0.8.5
+   Compiling potential_utf v0.1.6
+   Compiling icu_collections v2.4.0
+   Compiling icu_locale_core v2.4.0
+   Compiling tracing-attributes v0.1.31
+   Compiling icu_provider v2.4.0
+   Compiling icu_properties v2.4.0
+   Compiling icu_normalizer v2.4.0
+   Compiling tokio-macros v2.7.2
+   Compiling thiserror-impl v2.0.21
+   Compiling idna_adapter v1.2.2
+   Compiling idna v1.1.0
+   Compiling signal-hook-registry v1.4.8
+   Compiling url v2.5.8
+   Compiling socket2 v0.6.5
+   Compiling mio v1.2.5
+   Compiling loom-contract v0.0.0 (<home>/loom-judge/1d07d071-companion-1784/crates/loom-contract)
+   Compiling hashlink v0.12.2
+   Compiling bitflags v2.13.2
+   Compiling bytes v1.12.1
+   Compiling fallible-streaming-iterator v0.1.9
+   Compiling fallible-iterator v0.3.0
+   Compiling uuid v1.29.2
+   Compiling tokio v1.54.1
+   Compiling rusqlite v0.43.0
+   Compiling tracing v0.1.44
+   Compiling serde_path_to_error v0.1.20
+   Compiling loom-store v0.0.0 (<home>/loom-judge/1d07d071-companion-1784/crates/loom-store)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 27.50s
+     Running unittests src/lib.rs (target/debug/deps/loom_contract-21560fbcd71347a6)
+
+running 5 tests
+test companion::tests::a_config_row_debug_never_shows_the_token_ciphertext ... ok
+test companion::tests::a_group_id_is_never_non_numeric_and_neither_predicate_fires_off_telegram ... ok
+test companion::tests::a_negative_finite_number_is_a_likely_group_with_javascript_number_semantics ... ok
+test companion::tests::only_a_non_finite_number_is_non_numeric_so_blank_hex_and_exponent_forms_are_numeric ... ok
+test companion::tests::the_refusal_message_quotes_the_chat_id_as_json ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 90 filtered out; finished in 0.00s
+
+     Running tests/config_tiers.rs (target/debug/deps/config_tiers-c6bcdbb93290b0f3)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 11 filtered out; finished in 0.00s
+
+     Running tests/config_vectors.rs (target/debug/deps/config_vectors-2474447083359d40)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s
+
+     Running tests/validator_vectors.rs (target/debug/deps/validator_vectors-c94b4c1a4c371087)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/loom_store-5e6a83adb296e1ab)
+
+running 105 tests
+test companion_bindings::tests::a_dm_scope_telegram_chat_id_that_is_not_numeric_is_refused_and_nothing_is_written ... ok
+test companion_bindings::tests::a_new_dm_binding_on_a_negative_telegram_id_is_flagged_by_shape_and_nothing_else_is ... ok
+test companion_bindings::tests::the_global_list_orders_by_creation_time_then_insertion ... ok
+test companion_bindings::tests::an_unbound_route_refusal_is_recorded_as_an_event_under_the_session ... ok
+test companion_bindings::tests::bindings_seeded_is_set_only_by_a_successful_write_and_only_while_unset ... ok
+test companion_bindings::tests::flagging_is_idempotent_and_a_no_op_for_a_binding_that_is_gone ... ok
+test companion_bindings::tests::the_numeric_refusal_never_widens_past_dm_scope_or_past_telegram_and_a_blank_id_is_numeric ... ok
+test companion_bindings::tests::a_home_channel_round_trips_per_session_and_a_corrupt_one_reads_as_none ... ok
+test companion_bindings::tests::a_same_route_rebind_keeps_a_runtime_flag_and_a_change_of_chat_or_scope_recomputes_it ... ok
+test companion_bindings::tests::a_full_unbind_clears_every_channel_and_the_capability_grants_and_touches_no_other_session ... ok
+test companion_bindings::tests::a_rebind_updates_in_place_keeps_the_creation_time_and_a_second_channel_coexists ... ok
+test companion_bindings::tests::racing_binds_of_one_route_from_two_sessions_have_one_owner_and_no_half_written_mark ... ok
+test companion_config::tests::an_update_keeps_the_creation_time_the_counters_and_the_auto_recycle_opt_in_and_rewrites_the_rest ... ok
+test companion_config::tests::the_auto_recycle_opt_in_is_set_only_on_an_existing_config ... ok
+test companion_config::tests::a_reply_resets_the_baseline_and_clears_the_alert_and_an_alert_marks_the_current_streak ... ok
+test companion_config::tests::provisioned_and_name_are_kept_when_omitted_and_replaced_when_given ... ok
+test companion_config::tests::deleting_a_config_cascades_to_routing_authorization_and_home_but_keeps_attempts_and_reminders ... ok
+test companion_config::tests::a_delivered_reply_records_the_sessions_current_turn_and_a_missing_session_records_nothing ... ok
+test companion_config::tests::a_first_insert_derives_bindings_seeded_from_an_existing_binding_and_an_update_keeps_what_is_stored ... ok
+test companion_bindings::tests::unbinding_one_channel_clears_that_channels_bindings_senders_and_codes_only ... ok
+test companion_config::tests::a_first_insert_defaults_the_optional_fields_and_the_returned_row_is_what_is_stored ... ok
+test companion_config::tests::the_list_orders_by_creation_time_then_insertion ... ok
+test companion_bindings::tests::the_store_methods_round_trip ... ok
+test companion_bindings::tests::the_split_insert_then_mark_leaves_the_session_that_lost_the_route_marked_seeded ... ok
+test companion_messages::tests::a_preview_collapses_javascript_whitespace_and_cuts_at_120_utf16_units ... ok
+test companion_grants::tests::a_re_upsert_keeps_the_id_and_creation_time_and_an_omitted_mode_or_config_keeps_what_is_stored ... ok
+test companion_grants::tests::a_full_unbind_and_a_config_delete_clear_the_session_grants_but_a_per_channel_unbind_keeps_them ... ok
+test companion_grants::tests::a_corrupt_or_non_object_config_and_an_unknown_mode_read_as_the_defaults ... ok
+test companion_grants::tests::a_null_project_grant_is_found_updated_and_deleted_by_its_null_key ... ok
+test companion_grants::tests::grants_are_read_per_session_in_creation_order_and_a_session_delete_clears_only_its_own ... ok
+test companion_messages::tests::a_new_conversation_closes_the_open_one_and_opens_the_next ... ok
+test companion_grants::tests::racing_upserts_of_a_null_project_grant_leave_one_row ... ok
+test companion_config::tests::the_store_methods_round_trip ... ok
+test companion_grants::tests::the_split_read_then_insert_writes_a_null_project_grant_per_racer ... ok
+test companion_messages::tests::a_new_conversation_on_a_session_with_none_opens_conversation_one ... ok
+test companion_grants::tests::the_store_methods_round_trip ... ok
+test companion_messages::tests::a_prune_ties_on_time_by_insertion_order ... ok
+test companion_messages::tests::a_turn_keeps_every_field_it_was_recorded_with ... ok
+test companion_messages::tests::a_session_with_closed_conversations_and_none_open_opens_the_next_after_the_highest ... ok
+test companion_messages::tests::clearing_a_channel_removes_only_its_messages_and_keeps_the_conversations ... ok
+test companion_messages::tests::eviction_is_per_session ... ok
+test companion_messages::tests::history_lists_oldest_first_with_insertion_order_breaking_a_tie_and_one_channel_apart_from_the_rest ... ok
+test companion_messages::tests::new_with_nothing_sent_reuses_the_empty_open_conversation_and_never_evicts_history ... ok
+test companion_messages::tests::the_last_delivery_is_the_newest_companion_reply_on_any_channel_and_conversation ... ok
+test companion_messages::tests::the_first_message_opens_conversation_one_and_later_ones_reuse_it ... ok
+test companion_messages::tests::the_conversation_list_is_newest_first_skips_empty_ones_and_previews_the_first_message ... ok
+test companion_messages::tests::the_latest_user_time_reads_only_the_owners_rows_of_that_channel ... ok
+test companion_messages::tests::racing_first_messages_open_one_conversation ... ok
+test companion_messages::tests::the_open_conversation_lists_with_no_end ... ok
+test companion_messages::tests::the_oldest_conversations_are_evicted_once_more_than_twenty_are_held ... ok
+test companion_messages::tests::racing_inserts_keep_the_ring_buffer_at_exactly_200_in_one_conversation ... ok
+test companion_messages::tests::the_ring_buffer_keeps_the_newest_200_of_one_channel_and_conversation ... ok
+test companion_messages::tests::the_split_open_check_then_open_leaves_a_conversation_open_per_racer ... ok
+test companion_pairing::tests::a_code_redeems_up_to_the_millisecond_before_its_expiry_and_not_at_it ... ok
+test companion_pairing::tests::a_dm_bind_on_a_negative_telegram_id_binds_flagged ... ok
+test companion_pairing::tests::a_failure_after_the_grant_was_written_rolls_the_whole_redemption_back ... ok
+test companion_pairing::tests::a_failure_after_the_window_restarts_the_count ... ok
+test companion_messages::tests::the_split_room_check_then_insert_overflows_the_ring_buffer ... ok
+test companion_messages::tests::the_store_methods_round_trip ... ok
+test companion_pairing::tests::a_mint_that_fails_leaves_the_purge_undone ... ok
+test companion_pairing::tests::a_minted_code_keeps_only_the_salt_and_hash_and_reports_its_expiry ... ok
+test companion_pairing::tests::a_valid_dm_bind_binds_the_session_consumes_the_code_and_clears_the_strikes ... ok
+test companion_pairing::tests::a_valid_group_sender_code_allowlists_the_sender_consumes_the_code_and_clears_the_strikes ... ok
+test companion_pairing::tests::a_verifier_that_refuses_rejects_a_code_that_passed_every_other_check_and_counts_a_strike ... ok
+test companion_pairing::tests::five_failures_lock_the_sender_out_for_the_lockout_and_a_locked_sender_is_rejected_before_any_code_is_loaded ... ok
+test companion_pairing::tests::minting_first_purges_the_codes_that_expired_before_now_and_keeps_one_that_expires_at_it ... ok
+test companion_pairing::tests::purging_drops_only_the_codes_that_expired_before_now ... ok
+test companion_pairing::tests::racing_redemptions_of_one_code_have_one_winner_one_binding_and_a_strike_per_loser ... ok
+test companion_pairing::tests::the_split_check_then_grant_binds_the_one_code_once_per_racer ... ok
+test companion_pairing::tests::the_store_methods_round_trip ... ok
+test companion_pairing::tests::the_verifier_is_never_asked_about_a_code_that_failed_an_earlier_check ... ok
+test companion_reminders::tests::a_malformed_stored_route_reads_as_no_route ... ok
+test companion_pairing::tests::the_verifier_runs_once_inside_the_transaction_with_the_stored_salt_and_hash_and_the_presented_secret ... ok
+test companion_reminders::tests::a_reminder_round_trips_with_its_label_and_route ... ok
+test companion_pairing::tests::a_dm_bind_may_repeat_its_chat_and_add_another_channel_but_never_moves_a_bound_one ... ok
+test companion_reminders::tests::a_session_lists_its_reminders_in_creation_order_whatever_their_enabled_state ... ok
+test companion_reminders::tests::clearing_a_route_clears_only_that_reminders_route ... ok
+test companion_reminders::tests::enabling_and_deleting_touch_only_the_named_reminder_and_an_unknown_id_is_a_no_op ... ok
+test companion_reminders::tests::the_enabled_list_is_scoped_to_one_session_when_given_and_spans_all_when_not ... ok
+test companion_reminders::tests::the_store_methods_round_trip ... ok
+test companion_senders::tests::removing_a_sender_is_by_id_and_idempotent ... ok
+test companion_senders::tests::a_re_add_keeps_the_id_and_creation_time_and_replaces_the_label ... ok
+test companion_senders::tests::the_list_orders_by_creation_time_then_insertion ... ok
+test companion_senders::tests::the_allowlist_is_per_session_channel_and_sender ... ok
+test companion_senders::tests::racing_adds_of_one_sender_leave_one_row_with_one_stable_id ... ok
+test companion_voice::tests::a_direct_route_stores_its_absent_sender_as_the_empty_string_apart_from_every_named_sender ... ok
+test lockout::tests::a_failure_after_an_expired_lock_restarts_and_one_during_the_lock_keeps_counting ... ok
+test lockout::tests::a_failure_after_the_window_restarts_at_strike_one ... ok
+test lockout::tests::a_single_strike_policy_locks_on_the_first_failure ... ok
+test lockout::tests::an_absent_state_or_an_unset_lock_is_never_locked_and_a_lock_ends_exactly_at_its_instant ... ok
+test lockout::tests::failures_inside_the_window_accumulate_and_the_window_start_is_kept ... ok
+test lockout::tests::the_first_failure_starts_a_window_at_strike_one_and_does_not_lock ... ok
+test companion_senders::tests::the_split_read_then_upsert_hands_most_racers_an_id_that_was_never_stored ... ok
+test companion_voice::tests::a_first_insert_uses_the_column_defaults_for_what_is_omitted ... ok
+test companion_senders::tests::the_store_methods_round_trip ... ok
+test companion_voice::tests::a_partial_upsert_keeps_every_field_it_does_not_supply_and_null_clears_one ... ok
+test companion_voice::tests::a_session_lists_its_prefs_in_creation_order_and_no_other_sessions ... ok
+test companion_voice::tests::nothing_is_stored_until_a_pref_is_set ... ok
+test companion_voice::tests::a_stored_reply_mode_reads_as_on_off_or_auto_whatever_its_legacy_form ... ok
+test migrate::tests::a_single_companion_inherits_the_legacy_global_home ... ok
+test migrate::tests::a_legacy_companion_bindings_table_is_rebuilt_without_losing_rows ... ok
+test companion_voice::tests::racing_partial_upserts_of_different_fields_all_survive ... ok
+test companion_voice::tests::the_split_read_then_overwrite_keeps_only_the_last_racers_field ... ok
+test companion_voice::tests::the_store_methods_round_trip ... ok
+test companion_pairing::tests::every_rejected_cause_is_the_same_reply_and_only_the_failed_checks_count_a_strike ... ok
+
+test result: ok. 105 passed; 0 failed; 0 ignored; 0 measured; 459 filtered out; finished in 6.98s
+
+     Running tests/two_process.rs (target/debug/deps/two_process-14cd387030ac80b8)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+   Doc-tests loom_contract
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests loom_store
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+EXIT-companion=0
+EXIT=0

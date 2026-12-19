@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=11200688KB min=2621440KB waited=0s at 2026-12-13T11:53:43.312Z
+OK   m7383-every-mainline-git-read-is-bounded-at-1-ms-r39  exit=1  killed (rule-3 confirmed) by boot-first-sight-stores-nothing-when-the-repopath-is-rebound-during-its-held-resolver-read: x (setup) the stand-in held the symbolic-ref read in flight -- expected true got false  102s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

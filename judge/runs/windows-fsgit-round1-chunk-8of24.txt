@@ -1,0 +1,41 @@
+chunk 8/24: 17 of 403 scenarios
+platform-housekeeping-routes
+companion-session-state-an-archived-dead-session-leaves-the-exited-view
+db-legacy-tasks-deferral-columns-keep-their-rows
+mcp-manager-assign-profile-refuses-elevated-and-human-only-profiles
+mcp-wake-me-echoes-the-server-clock
+merge-review-diff-green-cleanup-and-conflict-path
+connections-store-no-tool-on-any-surface-and-no-plaintext-at-rest
+companion-decision-resolve-confirm-flow
+contract-responses-tasks-board
+e2e-board-bulk-hold-priority
+e2e-terminal-follows-respawn
+mcp-platform-surface
+orch-served-status-matches-deploy-status
+persist-restart-keeps-state
+rest-profile-crud
+session-mcp-call-audit
+tasks-authenticated-request
+
+(node:10988) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  platform-housekeeping-routes  clearing the usage hold, the provisioning retries and the worktree reclaimers answer their documented shapes on an empty host  (10 checks, 1527ms)
+PASS  companion-session-state-an-archived-dead-session-leaves-the-exited-view  a stopped worker whose worktree is gone is found dead when a resume is tried, and then drops out of the exited view while a resumable stopped session stays and the all view still lists it as dead  (6 checks, 30114ms)
+PASS  db-legacy-tasks-deferral-columns-keep-their-rows  a tasks table without deferred_items and deferred_until_event opens in place: every populated column survives, the new ones read [] and null, appended hand-offs and a set trigger persist, and a corrupt stored trigger reads as null  (14 checks, 9869ms)
+PASS  mcp-manager-assign-profile-refuses-elevated-and-human-only-profiles  a manager's agent_assign_profile refuses profiles of an elevated role or carrying vaultWrite, documentConversion, a non-claude harness or allowDelta, leaving the agent as it was, while clean, browser-testing, explicit-claude and null assignments work  (18 checks, 7557ms)
+PASS  mcp-wake-me-echoes-the-server-clock  wake_me keeps its wake id and UTC time, adds a local rendering of the wake time and the server's own now stamp (UTC and local) that matches the moment of the call, and rejects a wake in the past with an error that carries the same stamp  (7 checks, 5005ms)
+PASS  merge-review-diff-green-cleanup-and-conflict-path  worker_merge reports the branch's files and diff, a green confirm removes the worktree and moves the card to done, and a conflicting branch is refused with the repo clean, nothing landed and the worktree kept  (12 checks, 54479ms)
+PASS  connections-store-no-tool-on-any-surface-and-no-plaintext-at-rest  no agent surface (worker, assistant, setup, platform) exposes a connection or host-key tool, and a stored connection secret appears nowhere in the daemon's data directory  (32 checks, 22695ms)
+PASS  companion-decision-resolve-confirm-flow  decision_resolve needs the owner's own turn, proposes a confirm code the owner must type back, then resolves the request as the owner's answer, stays warm for ordinary decisions, and refuses an option, a note or a project it was not given  (22 checks, 35658ms)
+PASS  contract-responses-tasks-board  tasks_create, tasks_get, tasks_list and tasks_update answer with their full pinned response shapes  (8 checks, 5146ms)
+PASS  e2e-board-bulk-hold-priority  bulk hold/release and priority writes persist per card, stamp heldBy, and a refused write leaves the rest alone  (17 checks, 249ms)
+PASS  e2e-terminal-follows-respawn  a viewer attached before a stop/resume receives a reset control frame and the new pty's bytes on the SAME socket  (7 checks, 6462ms)
+PASS  mcp-platform-surface  a platform session mounts loom-platform with its documented tool set  (4 checks, 4908ms)
+PASS  orch-served-status-matches-deploy-status  served_status is always registered and returns the same field set as the unprivileged GET /api/deploy-status  (6 checks, 7972ms)
+PASS  persist-restart-keeps-state  projects, agents, tasks and config survive a graceful daemon restart  (4 checks, 3195ms)
+PASS  rest-profile-crud  profile create/get/delete round-trip  (4 checks, 14ms)
+PASS  session-mcp-call-audit  every MCP tool call a session makes is recorded and readable over REST with its router, tool and outcome  (3 checks, 4977ms)
+PASS  tasks-authenticated-request  authenticated_request calls a granted connection with the secret injected server-side, refuses caller auth headers, bad paths, ungranted connections and redirects, and never echoes the secret  (12 checks, 9728ms)
+
+17/17 scenarios green, 186 checks, 0 skipped
+CHUNK 8/24 EXIT=0

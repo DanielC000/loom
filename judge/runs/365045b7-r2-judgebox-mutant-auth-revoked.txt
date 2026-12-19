@@ -1,0 +1,6 @@
+# card 365045b7 round 2 mutant auth-revoked-passes re-aimed at the new match arm, commit cbb4b0276464acb6f8abd410c2c821ee1cf351cf
+# box MemAvailable:    9630548 kB
+RED       auth-revoked-passes  <- auth::tests::a_revoked_or_paused_key_with_the_right_secret_names_its_status, auth::tests::a_gateway_token_follows_the_same_order
+restored tree: cargo test exit=0
+mutants run: 50, not red: 0
+EXIT=0

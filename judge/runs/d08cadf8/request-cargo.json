@@ -1,0 +1,18 @@
+{
+  "mode": "cargo",
+  "oses": ["windows", "linux"],
+  "packages": ["loom-mcp"],
+  "testFilter": [
+    "wake_me::tests::"
+  ],
+  "expectTests": [
+    "wake_me::tests::a_null_for_any_optional_argument_is_invalid_params_like_the_reference_schema_and_schedules_nothing",
+    "wake_me::tests::a_wake_is_stored_with_its_event_and_answered_with_the_instant_and_the_server_clock",
+    "wake_me::tests::a_refusal_carries_the_server_clock_and_writes_nothing",
+    "wake_me::tests::the_eleventh_pending_wake_of_a_session_is_refused_and_leaves_ten",
+    "wake_me::tests::an_unknown_argument_is_a_schema_error_and_nothing_runs",
+    "wake_me::tests::every_iso_form_with_an_explicit_zone_reads_as_node_reads_it"
+  ],
+  "tag": "d08cadf8-cargo",
+  "retention_days": 7
+}

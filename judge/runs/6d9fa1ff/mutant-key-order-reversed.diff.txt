@@ -1,0 +1,11 @@
+--- a/crates/loom-gateway/src/api.rs
++++ b/crates/loom-gateway/src/api.rs
+@@ -228,6 +228,6 @@
+              let mut row = serde_json::to_value(s).map_err(|e| ApiError::new(ErrorKind::Fault, e.to_string()))?;
+-            row["pendingMerge"] = Value::Null;
+-            row["modalHold"] = Value::Null;
+              row["drainBlock"] = Value::Null;
++            row["modalHold"] = Value::Null;
++            row["pendingMerge"] = Value::Null;
+              Ok(row)
+          })

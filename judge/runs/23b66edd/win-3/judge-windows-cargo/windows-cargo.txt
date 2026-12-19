@@ -1,0 +1,169 @@
+RAM-GATE FreePhysicalMemory=13822332KB min=2621440KB waited=3s at 2026-12-08T10:16:32.098Z
+    Updating crates.io index
+ Downloading crates ...
+  Downloaded base64 v0.23.1
+  Downloaded equivalent v1.0.3
+  Downloaded foldhash v0.2.0
+  Downloaded percent-encoding v2.3.2
+  Downloaded displaydoc v0.2.7
+  Downloaded form_urlencoded v1.2.2
+  Downloaded icu_locale_core v2.4.0
+  Downloaded idna v1.1.0
+  Downloaded icu_collections v2.4.0
+  Downloaded tokio-macros v2.7.2
+  Downloaded stable_deref_trait v1.2.1
+  Downloaded windows-link v0.2.1
+  Downloaded yoke-derive v0.8.4
+  Downloaded zerofrom v0.1.8
+  Downloaded zerofrom-derive v0.1.8
+  Downloaded itoa v1.0.19
+  Downloaded potential_utf v0.1.6
+  Downloaded tinystr v0.8.5
+  Downloaded utf8_iter v1.1.0
+  Downloaded idna_adapter v1.2.2
+  Downloaded zerovec-derive v0.11.7
+  Downloaded quote v1.0.47
+  Downloaded thiserror-impl v2.0.21
+  Downloaded writeable v0.6.4
+  Downloaded zmij v1.0.23
+  Downloaded pin-project-lite v0.2.17
+  Downloaded utf_types v1.0.0
+  Downloaded litemap v0.8.3
+  Downloaded once_cell v1.21.4
+  Downloaded serde_derive v1.0.229
+  Downloaded smallvec v1.16.5
+  Downloaded synstructure v0.14.0
+  Downloaded tracing-attributes v0.1.31
+  Downloaded unicode-ident v1.0.27
+  Downloaded proc-macro2 v1.0.107
+  Downloaded thiserror v2.0.21
+  Downloaded yoke v0.8.4
+  Downloaded icu_provider v2.4.0
+  Downloaded socket2 v0.6.5
+  Downloaded serde_core v1.0.229
+  Downloaded tracing-core v0.1.36
+  Downloaded serde v1.0.229
+  Downloaded url v2.5.8
+  Downloaded zerotrie v0.2.5
+  Downloaded icu_normalizer_data v2.4.0
+  Downloaded memchr v2.8.3
+  Downloaded indexmap v2.14.2
+  Downloaded mio v1.2.5
+  Downloaded zerovec v0.11.9
+  Downloaded hashbrown v0.17.1
+  Downloaded icu_properties v2.4.0
+  Downloaded serde_json v1.0.154
+  Downloaded icu_properties_data v2.4.0
+  Downloaded syn v2.0.119
+  Downloaded icu_normalizer v2.4.0
+  Downloaded syn v3.0.10
+  Downloaded tracing v0.1.44
+  Downloaded tokio v1.54.1
+  Downloaded windows-sys v0.61.2
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling stable_deref_trait v1.2.1
+   Compiling windows-link v0.2.1
+   Compiling windows-sys v0.61.2
+   Compiling utf_types v1.0.0
+   Compiling writeable v0.6.4
+   Compiling litemap v0.8.3
+   Compiling utf8_iter v1.1.0
+   Compiling icu_properties_data v2.4.0
+   Compiling once_cell v1.21.4
+   Compiling pin-project-lite v0.2.17
+   Compiling thiserror v2.0.21
+   Compiling icu_normalizer_data v2.4.0
+   Compiling tracing-core v0.1.36
+   Compiling syn v3.0.10
+   Compiling syn v2.0.119
+   Compiling socket2 v0.6.5
+   Compiling mio v1.2.5
+   Compiling smallvec v1.16.5
+   Compiling serde_core v1.0.229
+   Compiling zmij v1.0.23
+   Compiling equivalent v1.0.3
+   Compiling hashbrown v0.17.1
+   Compiling percent-encoding v2.3.2
+   Compiling serde_json v1.0.154
+   Compiling serde v1.0.229
+   Compiling form_urlencoded v1.2.2
+   Compiling indexmap v2.14.2
+   Compiling synstructure v0.14.0
+   Compiling itoa v1.0.19
+   Compiling memchr v2.8.3
+   Compiling foldhash v0.2.0
+   Compiling base64 v0.23.1
+   Compiling tracing-attributes v0.1.31
+   Compiling zerofrom-derive v0.1.8
+   Compiling yoke-derive v0.8.4
+   Compiling zerovec-derive v0.11.7
+   Compiling displaydoc v0.2.7
+   Compiling tokio-macros v2.7.2
+   Compiling zerofrom v0.1.8
+   Compiling yoke v0.8.4
+   Compiling thiserror-impl v2.0.21
+   Compiling tokio v1.54.1
+   Compiling zerotrie v0.2.5
+   Compiling zerovec v0.11.9
+   Compiling tracing v0.1.44
+   Compiling serde_derive v1.0.229
+   Compiling tinystr v0.8.5
+   Compiling icu_locale_core v2.4.0
+   Compiling potential_utf v0.1.6
+   Compiling icu_collections v2.4.0
+   Compiling icu_provider v2.4.0
+   Compiling icu_normalizer v2.4.0
+   Compiling icu_properties v2.4.0
+   Compiling loom-pty v0.0.0 (D:\a\loom\loom\crates\loom-pty)
+   Compiling idna_adapter v1.2.2
+   Compiling loom-session v0.0.0 (D:\a\loom\loom\crates\loom-session)
+   Compiling idna v1.1.0
+   Compiling url v2.5.8
+   Compiling loom-contract v0.0.0 (D:\a\loom\loom\crates\loom-contract)
+   Compiling loom-engine v0.0.0 (D:\a\loom\loom\crates\loom-engine)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 40.09s
+     Running unittests src\lib.rs (target\debug\deps\loom_engine-ba41f0c378e8028c.exe)
+
+running 11 tests
+test env_warnings::tests::nothing_to_report_is_no_line ... ok
+test env_warnings::tests::every_dropped_config_dir_key_gets_its_own_line ... ok
+test env_warnings::tests::a_spawn_with_nothing_scrubbed_does_not_spend_the_latch ... ok
+test env_warnings::tests::the_per_spawn_lines_repeat_on_every_spawn_and_name_the_cwd ... ok
+test env_warnings::tests::the_silent_scrub_lines_are_once_per_process_and_the_two_latches_are_independent ... ok
+test session_name_gate::tests::a_missing_or_unparseable_version_fails_closed ... ok
+test session_name_gate::tests::a_version_at_or_above_the_minimum_passes_on_each_component ... ok
+test session_name_gate::tests::a_version_below_the_minimum_fails_on_each_component ... ok
+test session_name_gate::tests::the_comparison_is_numeric_not_textual ... ok
+test session_name_gate::tests::the_minimum_is_the_ts_constant ... ok
+test session_name_gate::tests::the_name_is_kept_only_for_a_non_empty_name_and_a_confirmed_version ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 367 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs (target\debug\deps\loom_session-0f712d9f1d0ce36c.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 164 filtered out; finished in 0.00s
+
+     Running tests\start_with.rs (target\debug\deps\start_with-d9793229d9f5e693.exe)
+
+running 1 test
+test a_cap_set_on_a_recycle_by_any_route_is_never_judged ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 17 filtered out; finished in 0.00s
+
+   Doc-tests loom_engine
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests loom_session
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+EXIT=0

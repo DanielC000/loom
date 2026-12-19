@@ -1,0 +1,118 @@
+RAM-GATE FreePhysicalMemory=29275780KB min=524288KB waited=0s at 2026-12-19T17:12:50.934Z
+judgebox run, commit f228fa5e558d71cfa6ec3383c23472f62321928c tree a25e65c3c4eb4fd705d319e524bf7dee867daf85 (card ad2eeae5, leg mutants-r2, fresh git archive via box-cargo-leg.sh, --locked, nice 10)
+DISK-FREE-KB 103245596
+MEM MemAvailable: 10696788 kB
+CONTROL-START
+   Compiling loom-fspath v0.0.0 (<home>/loom-judge/ad2eeae5-mutants-r2-4349/crates/loom-fspath)
+   Compiling loom-sqlite-handle v0.0.0 (<home>/loom-judge/ad2eeae5-mutants-r2-4349/crates/loom-sqlite-handle)
+   Compiling loom-contract v0.0.0 (<home>/loom-judge/ad2eeae5-mutants-r2-4349/crates/loom-contract)
+   Compiling loom-store v0.0.0 (<home>/loom-judge/ad2eeae5-mutants-r2-4349/crates/loom-store)
+   Compiling loom-skills v0.0.0 (<home>/loom-judge/ad2eeae5-mutants-r2-4349/crates/loom-skills)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 16.79s
+   Doc-tests loom_skills
+
+running 6 tests
+test crates/loom-skills/src/fs_guard.rs - fs_guard::Root (line 150) - compile fail ... ok
+test crates/loom-skills/src/fs_guard.rs - fs_guard::Root (line 154) - compile fail ... ok
+test crates/loom-skills/src/fs_guard.rs - fs_guard::Root (line 158) - compile fail ... ok
+test crates/loom-skills/src/fs_guard.rs - fs_guard::Root (line 170) - compile ... ok
+test crates/loom-skills/src/fs_guard.rs - fs_guard::Root (line 139) - compile fail ... ok
+test crates/loom-skills/src/fs_guard.rs - fs_guard::Root (line 163) - compile fail ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.25s
+
+CONTROL-END rc=0
+MUTANT-START-m8819
+   Compiling loom-skills v0.0.0 (<home>/loom-judge/ad2eeae5-mutants-r2-4349/crates/loom-skills)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.89s
+   Doc-tests loom_skills
+
+running 6 tests
+test crates/loom-skills/src/fs_guard.rs - fs_guard::Root (line 170) - compile ... ok
+test crates/loom-skills/src/fs_guard.rs - fs_guard::Root (line 158) - compile fail ... ok
+test crates/loom-skills/src/fs_guard.rs - fs_guard::Root (line 139) - compile fail ... ok
+test crates/loom-skills/src/fs_guard.rs - fs_guard::Root (line 154) - compile fail ... ok
+test crates/loom-skills/src/fs_guard.rs - fs_guard::Root (line 150) - compile fail ... ok
+test crates/loom-skills/src/fs_guard.rs - fs_guard::Root (line 163) - compile fail ... FAILED
+
+failures:
+
+---- crates/loom-skills/src/fs_guard.rs - fs_guard::Root (line 163) stdout ----
+Test compiled successfully, but it's marked `compile_fail`.
+
+failures:
+    crates/loom-skills/src/fs_guard.rs - fs_guard::Root (line 163)
+
+test result: FAILED. 5 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.39s
+
+error: doctest failed, to rerun pass `-p loom-skills --doc`
+error: 1 target failed:
+    `-p loom-skills --doc`
+MUTANT-END-m8819 rc=101
+MUTANT-START-m8820
+   Compiling loom-skills v0.0.0 (<home>/loom-judge/ad2eeae5-mutants-r2-4349/crates/loom-skills)
+warning: trait `Sealed` is never used
+   --> crates/loom-skills/src/fs_guard.rs:132:15
+    |
+132 |     pub trait Sealed {}
+    |               ^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `loom-skills` (lib) generated 1 warning
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.76s
+   Doc-tests loom_skills
+
+running 6 tests
+test crates/loom-skills/src/fs_guard.rs - fs_guard::Root (line 170) - compile ... ok
+test crates/loom-skills/src/fs_guard.rs - fs_guard::Root (line 163) - compile fail ... ok
+test crates/loom-skills/src/fs_guard.rs - fs_guard::Root (line 158) - compile fail ... ok
+test crates/loom-skills/src/fs_guard.rs - fs_guard::Root (line 154) - compile fail ... ok
+test crates/loom-skills/src/fs_guard.rs - fs_guard::Root (line 150) - compile fail ... ok
+test crates/loom-skills/src/fs_guard.rs - fs_guard::Root (line 139) - compile fail ... FAILED
+
+failures:
+
+---- crates/loom-skills/src/fs_guard.rs - fs_guard::Root (line 139) stdout ----
+Test compiled successfully, but it's marked `compile_fail`.
+
+failures:
+    crates/loom-skills/src/fs_guard.rs - fs_guard::Root (line 139)
+
+test result: FAILED. 5 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.22s
+
+error: doctest failed, to rerun pass `-p loom-skills --doc`
+error: 1 target failed:
+    `-p loom-skills --doc`
+MUTANT-END-m8820 rc=101
+MUTANT-START-m8821
+   Compiling loom-skills v0.0.0 (<home>/loom-judge/ad2eeae5-mutants-r2-4349/crates/loom-skills)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.88s
+   Doc-tests loom_skills
+
+running 6 tests
+test crates/loom-skills/src/fs_guard.rs - fs_guard::Root (line 170) - compile ... ok
+test crates/loom-skills/src/fs_guard.rs - fs_guard::Root (line 163) - compile fail ... ok
+test crates/loom-skills/src/fs_guard.rs - fs_guard::Root (line 158) - compile fail ... ok
+test crates/loom-skills/src/fs_guard.rs - fs_guard::Root (line 154) - compile fail ... ok
+test crates/loom-skills/src/fs_guard.rs - fs_guard::Root (line 139) - compile fail ... ok
+test crates/loom-skills/src/fs_guard.rs - fs_guard::Root (line 150) - compile fail ... FAILED
+
+failures:
+
+---- crates/loom-skills/src/fs_guard.rs - fs_guard::Root (line 150) stdout ----
+Test compiled successfully, but it's marked `compile_fail`.
+
+failures:
+    crates/loom-skills/src/fs_guard.rs - fs_guard::Root (line 150)
+
+test result: FAILED. 5 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.25s
+
+error: doctest failed, to rerun pass `-p loom-skills --doc`
+error: 1 target failed:
+    `-p loom-skills --doc`
+MUTANT-END-m8821 rc=101
+MUTANTS killed=3 survived=0
+EXIT-mutants-r2=101
+EXIT-leg-mutants-r2=101
+EXIT=101

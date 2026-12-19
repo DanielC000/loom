@@ -1,0 +1,146 @@
+[
+ {
+  "id": "m3350-a-union-of-two-latches-is-never-marked-of-unknown-provenance-when-a-third-repository-owns-the-key",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-boot-unions-a-registered-repository-latch-and-an-unresolvable-path-latch-that-both-claim-the-key-of-a-third-registered-repository-when-the-registered-one-is-read-first",
+  "check": "(clear by id) is refused as of incomplete provenance, naming sub's key, and x stays held -- expected [400,\"latch id '761dfcb4bc9d6b8eab34d193' is ambiguous: it is currently armed by '<home>\\\\AppData\\\\",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(clear by id) is refused as of incomplete provenance, naming sub's key, and x stays held -- expected [400,\"latch id 'a9a40e517decf306c2fa41b2' is ambiguous: it is currently armed by '<home>\\\\AppData\\\\",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(clear by id) is refused as of incomplete provenance, naming sub's key, and x stays held -- expected [400,\"latch id '8906391bfcbe9b1e5e99c835' is ambiguous: it is currently armed by '<home>\\\\AppData\\\\",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "ca1049941a77046e3c9f3c0da997455185de1f77",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T12:54:21.877Z"
+ },
+ {
+  "id": "m3351-a-union-is-not-marked-unknown-when-the-latch-standing-at-the-key-holds-it-by-a-secondary-claim",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-boot-unions-a-registered-repository-latch-and-an-unresolvable-path-latch-that-both-claim-the-key-of-a-third-registered-repository-when-the-registered-one-is-read-first",
+  "check": "(clear by id) is refused as of incomplete provenance, naming sub's key, and x stays held -- expected [400,\"latch id 'dc1a818d925498cd63b37f93' is ambiguous: it is currently armed by '<home>\\\\AppData\\\\",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(clear by id) is refused as of incomplete provenance, naming sub's key, and x stays held -- expected [400,\"latch id '05bc817ae676ad998aa2a20f' is ambiguous: it is currently armed by '<home>\\\\AppData\\\\",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(clear by id) is refused as of incomplete provenance, naming sub's key, and x stays held -- expected [400,\"latch id '8882559a42b0320b2cb45225' is ambiguous: it is currently armed by '<home>\\\\AppData\\\\",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "ca1049941a77046e3c9f3c0da997455185de1f77",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T12:54:21.877Z"
+ },
+ {
+  "id": "m3352-a-union-is-not-marked-unknown-when-the-incoming-latch-claims-the-key-of-a-third-repository",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-boot-unions-a-registered-repository-latch-and-an-unresolvable-path-latch-that-both-claim-the-key-of-a-third-registered-repository-when-the-unresolvable-one-is-read-first",
+  "check": "(clear by id) is refused as of incomplete provenance, naming sub's key, and x stays held -- expected [400,\"latch id 'e331139a2a8358e0c920449f' is ambiguous: it is currently armed by '<home>\\\\AppData\\\\",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(clear by id) is refused as of incomplete provenance, naming sub's key, and x stays held -- expected [400,\"latch id '9d09091b6d05548089ec79f8' is ambiguous: it is currently armed by '<home>\\\\AppData\\\\",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(clear by id) is refused as of incomplete provenance, naming sub's key, and x stays held -- expected [400,\"latch id '89250ee522bc497f537f4746' is ambiguous: it is currently armed by '<home>\\\\AppData\\\\",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "ca1049941a77046e3c9f3c0da997455185de1f77",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T12:54:21.877Z"
+ },
+ {
+  "id": "m3353-a-latch-that-holds-a-key-by-a-stale-claim-is-no-longer-evicted-by-the-genuine-one-and-the-two-are-not-unioned",
+  "firstPass": "survived",
+  "scenario": null,
+  "check": null,
+  "error": null,
+  "confirmation": null,
+  "judgeSha": "ca1049941a77046e3c9f3c0da997455185de1f77",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T12:54:21.877Z"
+ }
+]

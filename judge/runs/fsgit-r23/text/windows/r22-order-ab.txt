@@ -1,0 +1,12 @@
+RAM-GATE FreePhysicalMemory=3472496KB min=2621440KB waited=32s at 2026-12-07T04:56:03.098Z
+(node:33068) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+judge: target=unset elements=2 daemon=C:\Program Files\nodejs\node.exe <home>\.loom-worktrees\c36e8691-44d8-44ae-91ed-1bae3c632b33\rust-port\79193176150c\packages\daemon\dist\index.js
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+PASS  merge-quarantine-boot-attributes-a-torn-latch-to-every-missing-folder-sharing-its-key-registered-first-or-second-order-a  a torn latch at the key two missing registered folders walk up to is listed for both, never only the first registered, and the unrelated repository is not quarantined (first folder registered first)  (3 checks, 4601ms)
+PASS  merge-quarantine-boot-attributes-a-torn-latch-to-every-missing-folder-sharing-its-key-registered-first-or-second-order-b  a torn latch at the key two missing registered folders walk up to is listed for both, never only the first registered, and the unrelated repository is not quarantined (second folder registered first)  (3 checks, 4577ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+2/2 scenarios green, 6 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+EXIT=0

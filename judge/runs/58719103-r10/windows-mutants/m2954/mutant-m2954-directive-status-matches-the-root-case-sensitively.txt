@@ -1,0 +1,14 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  mcp-directive-status-reads-a-workers-own-deliveries-by-root-label-across-turns-and-a-recycle-and-refuses-a-malformed-root  directive_status reads no deliveries beside a numeric currentTurnSeq on a worker never messaged, answers an error for a root that is not eight hex characters and none for a well-formed unknown one, finds a manager's message by its root label in either case and not by a different label naming the manager as sender and the worker as receiver with an earlier turn than the current one after a later message, shows a sibling worker only its own delivery, and shows a recycled successor its predecessor's delivery naming the predecessor as receiver  (20 checks, 22805ms)
+        x (3) the same label in capitals finds the same message -- expected ["b334393c-0d7a-4051-b243-10bcd0a3707f"] got []
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 20 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:26680) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] mcp-directive-status-reads-a-workers-own-deliveries-by-root-label-across-turns-and-a-recycle-and-refuses-a-malformed-root: kept <home>\AppData\Local\Temp\judge-failures\mcp-directive-status-reads-a-workers-own-deliveries-by-root-label-across-turns-a-1795845430807.log
+
+EXIT=1

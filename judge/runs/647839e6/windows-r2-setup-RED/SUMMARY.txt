@@ -1,0 +1,17 @@
+sourceTree=a19c589fee06be85490ae9c125fd75c77ecb883a
+snapshotTree=5759ab8858e7a90278fc5d7daf8a6d54c8b854cd
+jobsPlanned=1
+mode=cargo
+tag=project-path-windows-r2-647839e6
+oses=windows
+packages=loom-setup-host,loom-gateway
+locked=true
+testFilter=project_validate
+expectTests=project_validate::paths::tests::windows::resolve_is_node_win32_path_resolve_as_a_string,project_validate::paths::tests::windows::a_resolved_segment_ending_in_a_dot_or_space_is_an_alias_but_a_dotdot_that_folds_away_is_not,project_validate::probe::tests::a_windows_alias_of_a_real_repo_is_a_missing_path_to_every_probe_walk,project_validate::probe::tests::a_dotted_segment_that_folds_away_does_not_make_a_real_repo_an_alias,project_validate::probe::tests::the_alias_rule_follows_node_per_prefix_kind,project_validate::repos::tests::windows_alias::a_registry_path_that_windows_would_strip_to_a_real_repo_is_not_accepted_or_stored,project_validate::rebind::tests::a_rebind_target_that_windows_would_strip_to_a_real_repo_is_refused
+expectOses=windows
+coverage=PARTIAL, the listed packages or filter only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+windows-cargo	EXIT=101	tests=79 passed, 1 failed, 0 ignored	failedTests=project_validate::probe::tests::the_alias_rule_follows_node_per_prefix_kind	fileSymlink=ok	dirSymlink=ok	junction=ok	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=f98ebc5b8040ae5cbe50a5e77ae44a3d77e04536	run=49678879915.1

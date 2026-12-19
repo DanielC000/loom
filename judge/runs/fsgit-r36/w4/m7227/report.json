@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7227-live-manager-told-twice-r36",
+  "firstPass": "killed",
+  "scenario": "boot-filed-first-sight-defer-notice-reaches-a-manager-that-is-live-at-boot-without-any-mcp-call-and-only-once",
+  "check": "the whole notice text reached the live manager's stdin exactly once, read after a later marker line had itself arrived -- expected [true,true,1] got [true,true,2]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the whole notice text reached the live manager's stdin exactly once, read after a later marker line had itself arrived -- expected [true,true,1] got [true,true,2]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the whole notice text reached the live manager's stdin exactly once, read after a later marker line had itself arrived -- expected [true,true,1] got [true,true,2]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "190162cfa5113ab2d2fcf752acd0b6b5f6e08b33",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-13T02:30:08.210Z"
+ }
+]

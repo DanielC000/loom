@@ -1,0 +1,14 @@
+# test: -p loom-gateway --lib project_dirs::
+diff --git a/a/crates/loom-gateway/src/project_dirs.rs b/b/crates/loom-gateway/src/project_dirs.rs
+index ac739da..bd343ec 100644
+--- a/a/crates/loom-gateway/src/project_dirs.rs
++++ b/b/crates/loom-gateway/src/project_dirs.rs
+@@ -80,7 +80,7 @@ pub(crate) async fn remove_project_dir(root: &Path, project_id: &str) -> Removal
+ 
+ /// The one production remover: `remove_dir_all` on the name as given, so a link at that name is unlinked, never followed.
+ pub(crate) fn remove_directory(dir: &Path) -> io::Result<()> {
+-    std::fs::remove_dir_all(dir)
++    std::fs::remove_dir_all(std::fs::canonicalize(dir)?)
+ }
+ 
+ async fn remove_with(

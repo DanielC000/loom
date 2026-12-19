@@ -1,0 +1,15 @@
+judge: target=unset elements=2 daemon=C:\hostedtoolcache\windows\node\22.24.0\x64\node.exe D:\a\loom\loom\packages\daemon\.judge-mutant-m7998-skill-warning-carries-no-task-id-r25\index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+FAIL  db-a-worker-spawned-over-skills-with-permission-frontmatter-gets-one-warning-naming-exactly-those-skills-and-fields  a worker spawned in a repo with a clean skill and three skills carrying allowed-tools, hooks or both gets one skill_permission_frontmatter_warning event naming the three with exactly their fields and not the clean one, and the repo's manager gets none  (4 checks, 8769ms)
+        x exactly one warning for the worker, filed under its manager and its task, naming its role and the scanned folder (TS PART2-1 to PART2-3) -- expected [1,"3a1f3bdd-9589-41e8-a815-2a83eb280025","439add9f-92d2-4842-85cc-b1a5517b61de","worker","<cwd>/.claude/skills"] got [1,"3a1f3bdd-9589-41e8-a815-2a83eb280025",null,"worker","<cwd>/.claude/skills"]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 4 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:672) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] db-a-worker-spawned-over-skills-with-permission-frontmatter-gets-one-warning-naming-exactly-those-skills-and-fields: kept D:\a\loom\loom\out-kept-failures-windows-m7998-skill-warning-carries-no-task-id-r25\db-a-worker-spawned-over-skills-with-permission-frontmatter-gets-one-warning-nam-1797501193787.log
+
+EXIT=1

@@ -1,0 +1,71 @@
+RAM-GATE FreePhysicalMemory=3009856KB min=524288KB waited=0s at 2026-12-06T10:11:38.306Z
+judgebox run, commit 452d9af8603182c1fd863127f0f09be6525d81d0 tree a67925741833df65f66d0ceba7741dfc941c0c94 (card 4fd576b1, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 11067468 kB
+== control (unmutated): loom-store lib seed::capabilities  ran=13 failed=0
+== m5524 the-legacy-image-gen-match-ignores-its-package-args  file=crates/loom-store/src/seed/capabilities.rs  filter=seed::capabilities
+-  && args_are(recipe, &["-y", &format!("mcp-imagenate@{LEGACY_BUNDLED_MCP_IMAGENATE_VERSION}")])
++  && true
+m5524 KILLED ran=13 failed=1
+test seed::capabilities::tests::the_image_gen_npx_migration_leaves_anything_but_the_exact_legacy_shape_alone ... FAILED
+test result: FAILED. 12 passed; 1 failed; 0 ignored; 0 measured; 670 filtered out; finished in 1.27s
+thread 'seed::capabilities::tests::the_image_gen_npx_migration_leaves_anything_but_the_exact_legacy_shape_alone' (1681700) panicked at crates/loom-store/src/seed/capabilities/tests.rs:165:9:
+== m5525 the-image-gen-allowlist-is-the-server-wildcard  file=crates/loom-store/src/seed/capabilities.rs  filter=seed::capabilities
+-  tool_allowlist_json: r#"["mcp__image-gen__generate_image"]"#.into(),
++  tool_allowlist_json: r#"["mcp__image-gen"]"#.into(),
+m5525 KILLED ran=13 failed=1
+test seed::capabilities::tests::the_bundled_rows_are_the_reference_rows_byte_for_byte ... FAILED
+test result: FAILED. 12 passed; 1 failed; 0 ignored; 0 measured; 670 filtered out; finished in 1.43s
+thread 'seed::capabilities::tests::the_bundled_rows_are_the_reference_rows_byte_for_byte' (1682380) panicked at crates/loom-store/src/seed/capabilities/tests.rs:63:5:
+  left: "[\"mcp__image-gen\"]"
+ right: "[\"mcp__image-gen__generate_image\"]"
+== m5526 the-image-gen-pin-moves  file=crates/loom-store/src/seed/capabilities.rs  filter=seed::capabilities
+-  const MCP_IMAGENATE_VERSION: &str = "0.9.0";
++  const MCP_IMAGENATE_VERSION: &str = "0.9.1";
+m5526 KILLED ran=13 failed=5
+test seed::capabilities::tests::the_bundled_rows_are_the_reference_rows_byte_for_byte ... FAILED
+test seed::capabilities::tests::a_legacy_install_is_migrated_in_one_boot_and_the_next_boot_finds_it_done ... FAILED
+test seed::capabilities::tests::a_stale_pin_is_bumped_by_the_boot ... FAILED
+thread 'seed::capabilities::tests::the_bundled_rows_are_the_reference_rows_byte_for_byte' (1682765) panicked at crates/loom-store/src/seed/capabilities/tests.rs:62:5:
+  left: "{\"kind\":\"npm-pinned\",\"package\":\"mcp-imagenate\",\"version\":\"0.9.1\",\"binRelativeToPackageJson\":\"dist/index.js\",\"outputDirEnvVar\":\"NANO_BANANA_OUTPUT_DIR\"}"
+ right: "{\"kind\":\"npm-pinned\",\"package\":\"mcp-imagenate\",\"version\":\"0.9.0\",\"binRelativeToPackageJson\":\"dist/index.js\",\"outputDirEnvVar\":\"NANO_BANANA_OUTPUT_DIR\"}"
+thread 'seed::capabilities::tests::a_legacy_install_is_migrated_in_one_boot_and_the_next_boot_finds_it_done' (1682747) panicked at crates/loom-store/src/seed/capabilities/tests.rs:249:5:
+== m5527 the-boot-skips-the-pin-bump  file=crates/loom-store/src/seed.rs  filter=seed::capabilities
+-  || capabilities::bump_image_gen_pin(conn));
++  || Ok(false));
+m5527 KILLED ran=13 failed=1
+test seed::capabilities::tests::a_stale_pin_is_bumped_by_the_boot ... FAILED
+test result: FAILED. 12 passed; 1 failed; 0 ignored; 0 measured; 670 filtered out; finished in 1.49s
+thread 'seed::capabilities::tests::a_stale_pin_is_bumped_by_the_boot' (1683408) panicked at crates/loom-store/src/seed/capabilities/tests.rs:265:5:
+  left: (["github", "shadcn"], false, false, false)
+ right: (["github", "shadcn"], false, false, true)
+== m5528 a-failing-catalog-seed-fails-the-boot  file=crates/loom-store/src/seed.rs  filter=seed::capabilities
+-  let capabilities = best_effort(&mut warnings, "capability catalog seed", || capabilities::seed_default_capabilities(conn));
++  let capabilities = capabilities::seed_default_capabilities(conn)?;
+m5528 KILLED ran=13 failed=1
+test seed::capabilities::tests::a_failing_seed_warns_and_the_migrations_and_later_steps_still_run ... FAILED
+test result: FAILED. 12 passed; 1 failed; 0 ignored; 0 measured; 670 filtered out; finished in 1.48s
+thread 'seed::capabilities::tests::a_failing_seed_warns_and_the_migrations_and_later_steps_still_run' (1684093) panicked at crates/loom-store/src/seed/capabilities/tests.rs:300:82:
+== m5529 a-migration-keeps-the-old-kind  file=crates/loom-store/src/seed/capabilities.rs  filter=seed::capabilities
+-  capability_defs::update_provision(conn, &row.id, to_kind, to_provision)?;
++  capability_defs::update_provision(conn, &row.id, from_kind, to_provision)?;
+m5529 KILLED ran=13 failed=3
+test seed::capabilities::tests::a_legacy_install_is_migrated_in_one_boot_and_the_next_boot_finds_it_done ... FAILED
+test seed::capabilities::tests::the_github_row_moves_off_the_archived_npx_package_exactly_once ... FAILED
+test seed::capabilities::tests::the_image_gen_row_moves_off_the_archived_npx_package_onto_the_current_pin ... FAILED
+thread 'seed::capabilities::tests::a_legacy_install_is_migrated_in_one_boot_and_the_next_boot_finds_it_done' (1685027) panicked at crates/loom-store/src/seed/capabilities/tests.rs:249:5:
+  left: ("bundled", "{\"kind\":\"npm-pinned\",\"package\":\"mcp-imagenate\",\"version\":\"0.9.0\",\"binRelativeToPackageJson\":\"dist/index.js\",\"outputDirEnvVar\":\"NANO_BANANA_OUTPUT_DIR\"}")
+ right: ("npm-pinned", "{\"kind\":\"npm-pinned\",\"package\":\"mcp-imagenate\",\"version\":\"0.9.0\",\"binRelativeToPackageJson\":\"dist/index.js\",\"outputDirEnvVar\":\"NANO_BANANA_OUTPUT_DIR\"}")
+thread 'seed::capabilities::tests::the_github_row_moves_off_the_archived_npx_package_exactly_once' (1685035) panicked at crates/loom-store/src/seed/capabilities/tests.rs:111:5:
+== m5530 the-github-pin-moves  file=crates/loom-store/src/seed/capabilities.rs  filter=seed::capabilities
+-  const GITHUB_MCP_SERVER_VERSION: &str = "1.5.0";
++  const GITHUB_MCP_SERVER_VERSION: &str = "1.5.1";
+m5530 KILLED ran=13 failed=2
+test seed::capabilities::tests::the_bundled_rows_are_the_reference_rows_byte_for_byte ... FAILED
+test seed::capabilities::tests::the_github_row_moves_off_the_archived_npx_package_exactly_once ... FAILED
+test result: FAILED. 11 passed; 2 failed; 0 ignored; 0 measured; 670 filtered out; finished in 1.40s
+thread 'seed::capabilities::tests::the_bundled_rows_are_the_reference_rows_byte_for_byte' (1685688) panicked at crates/loom-store/src/seed/capabilities/tests.rs:51:5:
+  left: "{\"kind\":\"github-binary\",\"version\":\"1.5.1\"}"
+ right: "{\"kind\":\"github-binary\",\"version\":\"1.5.0\"}"
+thread 'seed::capabilities::tests::the_github_row_moves_off_the_archived_npx_package_exactly_once' (1685690) panicked at crates/loom-store/src/seed/capabilities/tests.rs:111:5:
+EXIT-mutants=0
+EXIT=0

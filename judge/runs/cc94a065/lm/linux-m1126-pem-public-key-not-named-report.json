@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m1126-pem-public-key-not-named",
+  "firstPass": "killed",
+  "scenario": "rest-ssh-connection-refuses-a-pasted-public-key-with-fixed-text",
+  "check": "public key (SPKI 'BEGIN PUBLIC KEY' PEM): 400 with the fixed refusal text -- expected [400,{\"error\":\"that is a public key; paste the PRIVATE key file\"}] got [400,{\"error\":\"invalid private key: Unsupported key format\"}]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "public key (SPKI 'BEGIN PUBLIC KEY' PEM): 400 with the fixed refusal text -- expected [400,{\"error\":\"that is a public key; paste the PRIVATE key file\"}] got [400,{\"error\":\"invalid private key: Unsupported key format\"}]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "public key (SPKI 'BEGIN PUBLIC KEY' PEM): 400 with the fixed refusal text -- expected [400,{\"error\":\"that is a public key; paste the PRIVATE key file\"}] got [400,{\"error\":\"invalid private key: Unsupported key format\"}]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "629503f07d1fc4ebe7b5ff8f7c53e3c2c4e24db6",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-10T05:24:39.868Z"
+ }
+]

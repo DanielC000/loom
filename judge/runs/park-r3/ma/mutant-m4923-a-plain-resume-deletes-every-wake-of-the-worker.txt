@@ -1,0 +1,14 @@
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+FAIL  worker-park-without-a-window-files-the-bounded-day-wake-the-row-reports-the-parks-own-wake-and-a-human-resume-deletes-only-that-wake  worker_park with no window files a wake just under 24 hours out, worker_list parkedWakeAt is that wake and not the earlier wake_me the worker filed, and the human POST resume of the parked worker unparks it, deletes the park's wake and leaves the wake_me  (6 checks, 30162ms)
+        x the human resume unparked the worker, deleted the park's wake and left the wake_me -- expected [false,"live",["1f8acd1d-b73d-4fc3-9ae3-75df93dda521"]] got [false,"live",[]]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 6 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:22928) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] worker-park-without-a-window-files-the-bounded-day-wake-the-row-reports-the-parks-own-wake-and-a-human-resume-deletes-only-that-wake: kept <home>\AppData\Local\Temp\judge-failures\worker-park-without-a-window-files-the-bounded-day-wake-the-row-reports-the-park-1796462834509.log
+
+EXIT=1

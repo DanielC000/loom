@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m8005-voice-write-drops-the-stored-language-r25",
+  "firstPass": "killed",
+  "scenario": "db-companion-lang-and-voice-commands-write-the-per-route-preference-row-keep-each-others-field-and-answer-a-usage-line-when-malformed",
+  "check": "(2) /voice on keeps the language the earlier /lang wrote, a partial write (TS L115 and L260) -- expected [{\"channel\":\"in-app\",\"chatId\":\"da694e23-5d69-491b-ae6f-17d9ccd24e21\",\"senderId\":null,\"sttLang\":\"pt-BR\",\"ttsLang\":\"pt-BR\",\"ttsVoice\":null,\"voiceReplies\":\"on\"}] got [{\"channel\":\"in-app\",\"chatId",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(2) /voice on keeps the language the earlier /lang wrote, a partial write (TS L115 and L260) -- expected [{\"channel\":\"in-app\",\"chatId\":\"21703f85-d954-4a52-965f-a277ee8c0532\",\"senderId\":null,\"sttLang\":\"pt-BR\",\"ttsLang\":\"pt-BR\",\"ttsVoice\":null,\"voiceReplies\":\"on\"}] got [{\"channel\":\"in-app\",\"chatId",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(2) /voice on keeps the language the earlier /lang wrote, a partial write (TS L115 and L260) -- expected [{\"channel\":\"in-app\",\"chatId\":\"89f4dd09-183d-46c1-90d1-4e266bb7eef0\",\"senderId\":null,\"sttLang\":\"pt-BR\",\"ttsLang\":\"pt-BR\",\"ttsVoice\":null,\"voiceReplies\":\"on\"}] got [{\"channel\":\"in-app\",\"chatId",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "0f2ead519050533fe8aefb1c6cb961559e91f570",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-17T16:47:53.747Z"
+ }
+]

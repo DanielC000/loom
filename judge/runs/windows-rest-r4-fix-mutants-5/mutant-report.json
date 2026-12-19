@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m2056-switch-now-codex-fleet-allowed",
+  "firstPass": "killed",
+  "scenario": "rest-harness-switch-now-nudges-no-worker-and-refuses-an-unknown-project-and-a-codex-fleet-default",
+  "check": "(3) a stored codex default with fleet scope is refused with a 409 that names the unsupported combination -- expected [409,true] got [200,false]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(3) a stored codex default with fleet scope is refused with a 409 that names the unsupported combination -- expected [409,true] got [200,false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(3) a stored codex default with fleet scope is refused with a 409 that names the unsupported combination -- expected [409,true] got [200,false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "0cee7ed8ca25a60f1800ccc232c6e75caf754e8b",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-21T20:02:08.425Z"
+ }
+]

@@ -1,0 +1,24 @@
+RAM-GATE FreePhysicalMemory=3315544KB min=524288KB waited=0s at 2026-12-15T15:07:40.148Z
+# MemAvailable=10677928kB min=6815744kB
+# source sha (git get-tar-commit-id of the uploaded archive): 25cd2fc3a5f6a86e8935bba2676ebe318c7a2b65
+# leg: mutants  args: 
+# rustc 1.99.0 (b940084d7 2026-09-28)
+TREE BEFORE
+tree-hash-1 (sha1 of git ls-files -s): da5ac46350c315d771260502664a2b3601eb451a
+tree-hash-2 (sha256 of sorted per-file sha256 of crates/**/*.rs): 529d087abeaffa9ca60f2df1aa3365730da0209a8eaf2dd816319eae1742a852
++ node judge/tools/scheduler-mutate.mjs unfirable-failure-written-every-tick,failed-reconcile-still-arms-the-runner,fired-event-failure-fails-the-fire,cap-counts-standing-managers,claim-ignores-the-enabled-flag,claim-ignores-the-slot,claim-always-answers-yes,deferral-written-every-tick,deferral-ignores-a-changed-reason
+RED       unfirable-failure-written-every-tick  [predicted-killer-failed] <- scheduler::tests::a_next_fire_that_throws_fails_that_schedule_only_and_claims_nothing
+RED       failed-reconcile-still-arms-the-runner  [predicted-killer-failed] <- scheduler::tests::a_failed_boot_reconcile_never_arms_the_runner
+RED       fired-event-failure-fails-the-fire  [predicted-killer-failed] <- scheduler::tests::a_started_session_counts_against_the_cap_even_when_its_fired_event_cannot_be_written
+RED       cap-counts-standing-managers  [predicted-killer-failed] <- scheduler::tests::a_standing_manager_never_counts_against_the_manager_cap
+RED       claim-ignores-the-enabled-flag  [predicted-killer-failed] <- schedules::tests::a_claim_is_made_once_and_only_on_an_enabled_schedule_still_on_the_slot_that_was_read
+RED       claim-ignores-the-slot  [predicted-killer-failed] <- schedules::tests::a_claim_is_made_once_and_only_on_an_enabled_schedule_still_on_the_slot_that_was_read
+RED       claim-always-answers-yes  [predicted-killer-failed] <- schedules::tests::a_claim_is_made_once_and_only_on_an_enabled_schedule_still_on_the_slot_that_was_read
+RED       deferral-written-every-tick  [predicted-killer-failed] <- scheduler::tests::the_manager_cap_defers_a_manager_and_records_the_deferral_on_a_transition_only
+RED       deferral-ignores-a-changed-reason  [predicted-killer-failed] <- scheduler::tests::the_manager_cap_defers_a_manager_and_records_the_deferral_on_a_transition_only
+EXIT=0
+TREE AFTER
+tree-hash-1 (sha1 of git ls-files -s): da5ac46350c315d771260502664a2b3601eb451a
+tree-hash-2 (sha256 of sorted per-file sha256 of crates/**/*.rs): 529d087abeaffa9ca60f2df1aa3365730da0209a8eaf2dd816319eae1742a852
+GIT-DIFF-LINES=0
+EXIT=0

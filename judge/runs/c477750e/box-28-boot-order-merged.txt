@@ -1,0 +1,90 @@
+RAM-GATE FreePhysicalMemory=27318840KB min=524288KB waited=1s at 2026-12-19T09:40:59.943Z
+judgebox run, commit 0b00f6b3b8a69b8f40a10176ca3b96be0cfd6244 tree 4e7d3f05fa5bd851de3bc0febc61e92124c4a4d6 (card c477750e, leg merged-boot-order, fresh git archive via box-cargo-leg.sh, --locked, nice 10)
+DISK-FREE-KB 108170324
+MEM MemAvailable: 9758880 kB
+   Compiling loom-fspath v0.0.0 (<home>/loom-judge/c477750e-merged-boot-order-39546/crates/loom-fspath)
+   Compiling loom-sqlite-handle v0.0.0 (<home>/loom-judge/c477750e-merged-boot-order-39546/crates/loom-sqlite-handle)
+   Compiling loom-pty v0.0.0 (<home>/loom-judge/c477750e-merged-boot-order-39546/crates/loom-pty)
+   Compiling loom v0.0.0 (<home>/loom-judge/c477750e-merged-boot-order-39546/crates/loom)
+   Compiling loom-contract v0.0.0 (<home>/loom-judge/c477750e-merged-boot-order-39546/crates/loom-contract)
+   Compiling loom-authz v0.0.0 (<home>/loom-judge/c477750e-merged-boot-order-39546/crates/loom-authz)
+   Compiling loom-session v0.0.0 (<home>/loom-judge/c477750e-merged-boot-order-39546/crates/loom-session)
+   Compiling loom-keys v0.0.0 (<home>/loom-judge/c477750e-merged-boot-order-39546/crates/loom-keys)
+   Compiling loom-skills v0.0.0 (<home>/loom-judge/c477750e-merged-boot-order-39546/crates/loom-skills)
+   Compiling loom-setup-host v0.0.0 (<home>/loom-judge/c477750e-merged-boot-order-39546/crates/loom-setup-host)
+   Compiling loom-store v0.0.0 (<home>/loom-judge/c477750e-merged-boot-order-39546/crates/loom-store)
+   Compiling loom-engine v0.0.0 (<home>/loom-judge/c477750e-merged-boot-order-39546/crates/loom-engine)
+   Compiling loom-mcp v0.0.0 (<home>/loom-judge/c477750e-merged-boot-order-39546/crates/loom-mcp)
+   Compiling loom-gateway v0.0.0 (<home>/loom-judge/c477750e-merged-boot-order-39546/crates/loom-gateway)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1m 05s
+     Running tests/boot_order.rs (<home>/loom-judge/c477750e-target/debug/deps/boot_order-485806f5288b91f1)
+
+running 62 tests
+test a_boot_refused_on_a_fresh_home_creates_no_directory ... ok
+test a_boot_dropped_after_the_claim_frees_the_home ... ok
+test a_boot_that_fails_after_the_claim_frees_the_home ... ok
+test a_link_at_the_skills_directory_fails_the_boot_naming_the_path_and_the_reason ... ok
+test a_boot_dropped_while_its_directories_job_runs_keeps_the_home_claimed_until_the_job_returns ... ok
+test a_boot_dropped_while_its_skill_seed_job_runs_keeps_the_home_claimed_until_the_job_returns ... ok
+test a_refusal_by_the_home_is_retried_and_counted ... ok
+test a_cancelled_serving_task_with_no_stop_request_leaves_no_marker ... ok
+test a_reboot_waits_out_a_child_that_holds_the_claim_and_a_bare_boot_is_refused ... ok
+test a_flag_off_first_boot_stamps_nothing_and_asks_for_the_launch ... ok
+test a_boot_refused_by_the_home_lock_writes_nothing_under_the_home ... ok
+test any_other_error_is_returned_at_once_and_a_refusal_that_never_ends_fails_at_the_deadline ... ok
+test a_boot_dropped_while_its_snapshot_job_runs_keeps_the_home_claimed_until_the_job_returns ... ok
+test every_step_is_listed_once ... ok
+test a_boot_dropped_while_its_marker_job_runs_keeps_the_home_claimed_until_the_job_returns ... ok
+test a_first_boot_writes_no_snapshot_and_starts_the_ticker ... ok
+test a_second_boot_on_the_same_home_is_refused_and_writes_no_key ... ok
+test a_stop_by_signal_leaves_a_signal_marker_naming_it ... ok
+test a_fleet_socket_connected_across_the_stop_is_closed_by_it_and_the_store_still_closes ... ok
+test a_permanent_delete_over_a_swapped_home_is_refused_by_the_boots_pin_and_deletes_nothing ... ok
+test a_boot_marks_the_sessions_the_last_run_left_live_exited_and_returns_them ... ok
+test at_every_pause_a_probe_is_refused_exactly_when_the_boot_marks_the_home_locked ... ok
+test recovery::the_backfills_come_first_the_early_reconciles_next_then_the_stale_reconcile_the_derivation_and_the_archive ... ok
+test an_ordinary_project_stops_the_first_run_and_stamps_nothing_even_when_suppressed ... ok
+test recovery::a_codex_worker_with_a_dead_stamp_is_derived_and_keeps_its_stamp ... ok
+test a_stop_through_the_shutdown_route_leaves_an_intentional_marker_with_this_process_and_a_time_from_the_stop ... ok
+test recovery::the_archive_backstop_never_writes_through_a_link_out_of_the_archives ... ok
+test recovery::a_second_boot_derives_nothing_because_nothing_is_left_live ... ok
+test recovery::the_archive_backstop_refreshes_an_older_snapshot_and_leaves_a_newer_one ... ok
+test recovery::the_archive_backstop_snapshots_each_recovered_transcript_a_parked_worker_included_and_a_failed_copy_aborts_nothing ... ok
+test recovery::a_halted_marker_left_by_a_prior_boot_is_continued_and_a_stale_one_is_cleared ... ok
+test the_claude_version_prewarm_follows_the_bind_and_the_first_run_and_precedes_the_serve ... ok
+test the_crash_recovery_runs_after_the_serve_is_accepting_and_not_in_prepare ... ok
+test recovery::each_pending_settle_lands_in_its_own_bucket_and_a_row_that_fails_aborts_nothing ... ok
+test the_home_gitignore_is_written_before_the_key_so_a_failure_to_write_it_leaves_no_key ... ok
+test the_home_is_claimed_before_any_other_boot_write ... ok
+test the_late_recycle_reconciles_run_after_the_serve_and_immediately_before_the_crash_recovery ... ok
+test the_nul_scan_starts_after_the_marker_and_the_derivation_and_before_the_serve_and_is_awaited_by_the_recovery ... ok
+test recovery::the_archive_backstop_spares_a_parked_worker_and_a_run_and_the_backfill_never_touches_a_session_about_to_be_recovered ... ok
+test recovery::the_derivation_keeps_exactly_the_workers_and_managers_a_crash_recovery_may_resume ... ok
+test the_pre_migration_snapshot_runs_before_the_store_opens_and_the_ticker_after_the_key_is_written ... ok
+test recovery::the_early_settle_reconcile_runs_before_the_stale_reconcile_so_the_derivation_sees_the_corrected_lineage ... ok
+test a_suppressed_first_boot_spends_the_attempt_and_a_flag_off_boot_keeps_it ... ok
+test recovery::the_halted_event_pass_sorts_each_lineage_and_leaves_an_ordinary_recycle_alone ... ok
+test the_stale_session_reconcile_runs_after_the_config_and_before_the_marker_and_the_bind ... ok
+test recovery::the_nul_scan_reads_the_worktree_each_derived_workers_row_names_and_a_clean_stop_scans_nothing ... ok
+test the_ported_steps_run_in_the_documented_order ... ok
+test the_stdio_guard_precedes_the_claim_and_the_crash_handlers_follow_it ... ok
+test the_parts_start_build_makes_do_not_keep_the_store_open_once_they_are_dropped ... ok
+test the_daemons_wiring_clears_gate_owed_on_a_cadence_patch ... ok
+test recovery::the_recheck_reads_the_task_the_manager_and_the_stop_fresh ... ok
+test the_recorder_signals_reach_a_socket_on_the_gateway_states_own_hub_and_the_teardown_closes_the_store ... ok
+test the_served_state_broadcasts_a_status_frame_when_the_shared_pause_latch_changes ... ok
+test the_sources_the_real_builder_makes_get_their_version_only_from_the_boot_prewarm ... ok
+test the_state_the_daemon_serves_refuses_a_session_with_a_row_and_no_process ... ok
+test the_state_the_daemon_serves_asserts_the_boots_pin_until_the_store_closes ... ok
+test two_signals_in_a_row_through_the_daemons_stack_leave_the_later_ones_marker ... ok
+test the_ticker_writes_a_snapshot_of_the_live_database ... ok
+test the_boot_snapshot_ignores_the_stored_override_and_only_the_ticker_follows_it ... ok
+test the_ticker_prunes_the_snapshots_to_the_stored_keep_by_modified_time ... ok
+test the_boot_consumes_whatever_marker_the_last_run_left_and_keeps_a_usable_one ... ok
+test the_boot_seeds_the_profiles_and_homes_and_a_second_boot_adds_nothing_in_both_dev_states ... ok
+
+test result: ok. 62 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 38.20s
+
+EXIT-merged-boot-order=0
+EXIT-leg-merged-boot-order=0
+EXIT=0

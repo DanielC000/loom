@@ -1,0 +1,14 @@
+RAM-GATE FreePhysicalMemory=4325064KB min=2621440KB waited=0s at 2026-12-13T12:08:05.318Z
+file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/8272c5d24670/judge/tools/runner-rejection-selftest.mjs:37
+const leaker = S("rr-leaker", "a scenario that leaves a rejected promise behind", [], async (c) => { c.check("planted passing check", true); Promise.reject(new Error("planted stray rejection")); });
+                                                                                                                                                            ^
+
+Error: planted stray rejection
+    at Object.run (file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/8272c5d24670/judge/tools/runner-rejection-selftest.mjs:37:157)
+    at runScenarios (file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/8272c5d24670/judge/lib/runner.mjs:283:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async run (file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/8272c5d24670/judge/tools/runner-rejection-selftest.mjs:26:21)
+    at async file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/8272c5d24670/judge/tools/runner-rejection-selftest.mjs:38:12
+
+Node.js v22.16.0
+EXIT=1

@@ -1,0 +1,32 @@
+RAM-GATE FreePhysicalMemory=2976216KB min=2621440KB waited=1s at 2026-12-10T04:14:43.735Z
+OK   m300-tool-input-schema-property-renamed  exit=1  killed (rule-3 confirmed) by contract-tools-list-plain: x golden tasks -- contract-tools-list-plain.tasks.json  54s
+OK   m301-tool-description-changed  exit=1  killed (rule-3 confirmed) by contract-tools-list-plain: x golden tasks -- contract-tools-list-plain.tasks.json  31s
+OK   m302-orchestration-input-schema-property-renamed  exit=1  killed (rule-3 confirmed) by contract-tools-list-manager: x golden orchestration -- contract-tools-list-manager.orchestration.json  54s
+OK   m303-platform-tool-description-changed  exit=1  killed (rule-3 confirmed) by contract-tools-list-platform: x golden platform -- contract-tools-list-platform.platform.json  54s
+OK   m319-worker-surface-description-changed  exit=1  killed (rule-3 confirmed) by contract-tools-list-worker: x golden orchestration -- contract-tools-list-worker.orchestration.json  57s
+OK   m320-setup-surface-description-changed  exit=1  killed (rule-3 confirmed) by contract-tools-list-setup: x golden setup -- contract-tools-list-setup.setup.json  51s
+OK   m321-auditor-surface-description-changed  exit=1  killed (rule-3 confirmed) by contract-tools-list-auditor: x golden audit -- contract-tools-list-auditor.audit.json  53s
+OK   m322-workspace-auditor-surface-description-changed  exit=1  killed (rule-3 confirmed) by contract-tools-list-workspace-auditor: x golden user-audit -- contract-tools-list-workspace-auditor.user-audit.json  53s
+OK   m323-assistant-surface-description-changed  exit=1  killed (rule-3 confirmed) by contract-tools-list-assistant: x golden orchestration -- contract-tools-list-assistant.orchestration.json  30s
+OK   m324-run-surface-description-changed  exit=1  killed (rule-3 confirmed) by contract-tools-list-run: x golden run -- contract-tools-list-run.run.json  31s
+OK   m325-only-the-managers-tasks-list-differs  exit=1  killed (rule-3 confirmed) by contract-tools-list-manager: x golden tasks -- contract-tools-list-plain.tasks.json  32s
+OK   m327-question-ask-answers-with-another-key  exit=1  killed (rule-3 confirmed) by contract-responses-orchestration-project: x golden question-ask -- contract-responses-orchestration-project.question-ask.json  42s
+OK   m335-idle-report-answers-with-keys-in-another-order  exit=1  killed (rule-3 confirmed) by contract-responses-orchestration-project: x golden idle-report -- contract-responses-orchestration-project.idle-report.json  25s
+OK   m336-idle-report-same-keys-same-order-rewritten  exit=0  (no-op rewrite: must stay green)  9s
+OK   m4805-gate-queue-drops-hosts  exit=1  killed (rule-3 confirmed) by contract-responses-orchestration-project: x golden gate-queue -- contract-responses-orchestration-project.gate-queue.json  25s
+OK   m4806-events-search-valid-kinds-drop-host-gate  exit=1  killed (rule-3 confirmed) by contract-responses-orchestration-project: x golden events-search -- contract-responses-orchestration-project.events-search.json  24s
+OK   m364-manager-daemon-restart-description-changed  exit=1  killed (rule-3 confirmed) by contract-tools-list-manager-supervised: x golden orchestration -- contract-tools-list-manager-supervised.orchestration.json  41s
+OK   m366-linked-manager-peer-list-description-changed  exit=1  killed (rule-3 confirmed) by contract-tools-list-manager-linked: x golden orchestration -- contract-tools-list-manager-linked.orchestration.json  54s
+OK   m365-platform-daemon-restart-description-changed  exit=1  killed (rule-3 confirmed) by contract-tools-list-platform-dev: x golden platform -- contract-tools-list-platform-dev.platform.json  36s
+OK   m1126-pem-public-key-not-named  exit=1  killed (rule-3 confirmed) by rest-ssh-connection-refuses-a-pasted-public-key-with-fixed-text: x public key (SPKI 'BEGIN PUBLIC KEY' PEM): 400 with the fixed refusal text -- expected [400,{"error":"that is a public key; paste the PRIVATE key fil  16s
+OK   m1127-parsed-public-key-not-refused  exit=1  killed (rule-3 confirmed) by rest-ssh-connection-refuses-a-pasted-public-key-with-fixed-text: x public key (ed25519 OpenSSH public key line): 400 with the fixed refusal text -- expected [400,{"error":"that is a public key; paste the PRIVATE key  10s
+OK   m1128-ssh-parse-message-echoed-raw  exit=1  killed (rule-3 confirmed) by rest-ssh-connection-refuses-a-pasted-public-key-with-fixed-text: x cipher-name echo: the exact fixed error text -- expected "invalid private key: could not read this private key" got "invalid private key: Unsupporte  10s
+BAD  m1129-ssh-fault-response-leaks-the-error  exit=0  SURVIVED  3s
+OK   m1130-ssh-undefined-parse-result-throws  exit=1  killed (rule-3 confirmed) by rest-ssh-connection-refuses-a-pasted-public-key-with-fixed-text: x ssh2 keyCount=0 envelope: 400 with a clean non-empty error string -- expected [400,true] got [500,true]  10s
+OK   m4380-lead-host-tools-absent-from-the-non-dev-tool-list  exit=1  killed (rule-3 confirmed) by contract-tools-list-platform: x golden platform -- contract-tools-list-platform.platform.json  30s
+OK   m4381-lead-host-tools-absent-from-the-dev-tool-list  exit=1  killed (rule-3 confirmed) by contract-tools-list-platform-dev: x golden platform -- contract-tools-list-platform-dev.platform.json  23s
+OK   m4310-worker-park-me-and-job-tools-are-not-registered  exit=1  killed (rule-3 confirmed) by contract-tools-list-worker: x golden orchestration -- contract-tools-list-worker.orchestration.json  33s
+OK   m4312-manager-park-unpark-resume-tools-are-not-registered  exit=1  killed (rule-3 confirmed) by contract-tools-list-manager: x golden orchestration -- contract-tools-list-manager.orchestration.json  32s
+
+26/27 mutants killed (rule-3 confirmed) [26 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 1 no-op rewrite(s) 1 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=1

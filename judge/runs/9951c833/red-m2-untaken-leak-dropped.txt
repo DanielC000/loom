@@ -1,0 +1,16 @@
+RAM-GATE FreePhysicalMemory=3087748KB min=2621440KB waited=0s at 2026-12-13T13:37:27.329Z
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: tier 4: an untaken leak moves to the next scenario
+    at file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/8272c5d24670/judge/tools/runner-rejection-selftest.mjs:101:8 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: '[]\n',
+  expected: /planted untaken/,
+  operator: 'match'
+}
+
+Node.js v22.16.0
+EXIT=1

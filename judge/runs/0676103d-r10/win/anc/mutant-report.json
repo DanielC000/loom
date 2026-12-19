@@ -1,0 +1,134 @@
+[
+ {
+  "id": "m3357-a-torn-latch-at-an-unregistered-repository-s-key-is-not-attributed-to-the-folders-inside-it",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-boot-keeps-a-torn-latch-at-an-unregistered-repository-s-key-held-for-the-missing-folder-inside-it-through-two-more-boots-after-the-folder-became-a-repository",
+  "check": "(boot 2, folders mounted) every claiming folder is listed once as a placeholder bound to its project, the unrelated repository is not held, and nothing else is listed -- expected [1,[[true,true]],null",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(boot 2, folders mounted) every claiming folder is listed once as a placeholder bound to its project, the unrelated repository is not held, and nothing else is listed -- expected [1,[[true,true]],null",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(boot 2, folders mounted) every claiming folder is listed once as a placeholder bound to its project, the unrelated repository is not held, and nothing else is listed -- expected [1,[[true,true]],null",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "392608413e43610b5345d1be281c6a3004e02387",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T12:54:21.877Z"
+ },
+ {
+  "id": "m3358-a-torn-temp-latch-at-an-unregistered-repository-s-key-is-not-attributed-to-the-folders-inside-it",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-boot-keeps-a-torn-temp-latch-at-an-unregistered-repository-s-key-held-for-the-missing-folder-inside-it-and-leaves-the-file-as-written",
+  "check": "(boot 2, folders mounted) every claiming folder is listed once as a placeholder bound to its project, the unrelated repository is not held, and nothing else is listed -- expected [1,[[true,true]],null",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(boot 2, folders mounted) every claiming folder is listed once as a placeholder bound to its project, the unrelated repository is not held, and nothing else is listed -- expected [1,[[true,true]],null",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(boot 2, folders mounted) every claiming folder is listed once as a placeholder bound to its project, the unrelated repository is not held, and nothing else is listed -- expected [1,[[true,true]],null",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "392608413e43610b5345d1be281c6a3004e02387",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T12:54:21.877Z"
+ },
+ {
+  "id": "m3359-a-torn-latch-at-an-unregistered-repository-s-key-is-held-for-the-first-claiming-folder-only",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-boot-holds-every-registered-folder-that-claims-a-torn-latch-at-an-unregistered-repository-s-key-and-not-just-the-first",
+  "check": "(boot 2, folders mounted) every claiming folder is listed once as a placeholder bound to its project, the unrelated repository is not held, and nothing else is listed -- expected [2,[[true,true],[true",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(boot 2, folders mounted) every claiming folder is listed once as a placeholder bound to its project, the unrelated repository is not held, and nothing else is listed -- expected [2,[[true,true],[true",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(boot 2, folders mounted) every claiming folder is listed once as a placeholder bound to its project, the unrelated repository is not held, and nothing else is listed -- expected [2,[[true,true],[true",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "392608413e43610b5345d1be281c6a3004e02387",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T12:54:21.877Z"
+ }
+]

@@ -1,0 +1,22 @@
+judge: target=unset elements=2 daemon=/opt/hostedtoolcache/node/22.23.5/x64/bin/node <home>/work/loom/loom/packages/daemon/.judge-mutant-m310-manager-continuation-text-reworded/index.js
+reference TS contract: primary main 011789bcace073c480903e597e6c820d759b50d5 (fix(orchestration): keep the parked notice for a resent wedged message), fork point 934382b4
+FAIL  contract-manager-continuation-text  the continuation a recycled manager's successor receives is pinned in full  (2 checks, 25227ms)
+        x golden continuation -- contract-manager-continuation-text.continuation.txt
+golden 17 lines, actual 17 lines; first difference at line 13
+    A snapshot taken at spawn: don't copy it into a resume doc or reason from Loom's documente...
+    
+  - ...ive workers have been re-parented to you (run worker_list to see them). Predecessor's handoff:
+  + ...ive workers have been re-parented to you (run worker_list to see them). Predecessor's hand-off:
+    
+    CONTINUATION-BODY first line.
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 2 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:3811) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] contract-manager-continuation-text: kept <home>/work/loom/loom/out-kept-failures-linux-m310-manager-continuation-text-reworded/contract-manager-continuation-text-1797653453660.log
+
+EXIT=1

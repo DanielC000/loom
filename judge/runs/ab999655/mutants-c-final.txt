@@ -1,0 +1,44 @@
+RAM-GATE FreePhysicalMemory=3279324KB min=524288KB waited=0s at 2026-12-07T03:55:16.049Z
+judgebox run, commit d5e17aa89ec3227b36f10cb14ab0f52670d8e205 tree 66a327bc9303b263be2bc91f5004f4d113928a13 (card ab999655, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/ab999655/mutants.json m5902 m5955 m5956 m5957
+MEM MemAvailable: 10812728 kB
+== control (unmutated): loom-session lib plan_drain::tests  ran=32 failed=0
+== m5902 a-dead-session-drains  file=crates/loom-session/src/plan_drain.rs  filter=plan_drain::tests
+-  if !gates.alive || !gates.ready {
++  if !gates.ready {
+m5902 KILLED ran=32 failed=1
+test plan_drain::tests::each_gate_holds_alone ... FAILED
+test result: FAILED. 31 passed; 1 failed; 0 ignored; 0 measured; 16 filtered out; finished in 0.00s
+thread 'plan_drain::tests::each_gate_holds_alone' (112829) panicked at crates/loom-session/src/plan_drain.rs:471:13:
+  left: Deliver { indices: [0] }
+ right: Hold(NotReady)
+== m5955 an-empty-queue-is-not-named-empty  file=crates/loom-session/src/plan_drain.rs  filter=plan_drain::tests
+-  if queue_len == 0 {
++  if false {
+m5955 KILLED ran=32 failed=1
+test plan_drain::tests::each_gate_holds_alone ... FAILED
+test result: FAILED. 31 passed; 1 failed; 0 ignored; 0 measured; 16 filtered out; finished in 0.00s
+thread 'plan_drain::tests::each_gate_holds_alone' (112971) panicked at crates/loom-session/src/plan_drain.rs:473:9:
+  left: Hold(AllHeld)
+ right: Hold(Empty)
+== control (unmutated): loom-session lib plan_insert::tests  ran=13 failed=0
+== m5956 a-head-insert-counts-a-leapfrog  file=crates/loom-session/src/plan_insert.rs  filter=plan_insert::tests
+-  InsertPlan { insert_at: 0, bump_displaced: false }
++  InsertPlan { insert_at: 0, bump_displaced: true }
+m5956 KILLED ran=13 failed=1
+test plan_insert::tests::a_head_insert_goes_first_without_reorder_or_leapfrog ... FAILED
+test result: FAILED. 12 passed; 1 failed; 0 ignored; 0 measured; 35 filtered out; finished in 0.00s
+thread 'plan_insert::tests::a_head_insert_goes_first_without_reorder_or_leapfrog' (113204) panicked at crates/loom-session/src/plan_insert.rs:196:9:
+  left: [0, 1, 1]
+ right: [0, 0, 0]
+== m5957 an-unready-session-drains  file=crates/loom-session/src/plan_drain.rs  filter=plan_drain::tests
+-  if !gates.alive || !gates.ready {
++  if !gates.alive {
+m5957 KILLED ran=32 failed=1
+test plan_drain::tests::each_gate_holds_alone ... FAILED
+test result: FAILED. 31 passed; 1 failed; 0 ignored; 0 measured; 16 filtered out; finished in 0.00s
+thread 'plan_drain::tests::each_gate_holds_alone' (113338) panicked at crates/loom-session/src/plan_drain.rs:471:13:
+  left: Deliver { indices: [0] }
+ right: Hold(NotReady)
+EXIT-mutants=0
+EXIT=0

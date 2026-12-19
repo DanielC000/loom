@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m2376-the-taskless-silent-finish-notice-says-the-worker-did-not-report",
+  "firstPass": "killed",
+  "scenario": "idle-notice-for-a-taskless-child-of-a-manager-that-a-boot-demoted-from-the-retired-operator-role-says-it-has-no-card",
+  "check": "the notice is the completed-turn copy that says it has no card to check, and names no task -- [loom:worker-idle] worker b41e522c-5924-4727-807e-8a947d0a0a74 finished a turn and is idle but did NOT cal",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the notice is the completed-turn copy that says it has no card to check, and names no task -- [loom:worker-idle] worker c483c893-124a-405f-9fd1-463e672d4334 finished a turn and is idle but did NOT cal",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the notice is the completed-turn copy that says it has no card to check, and names no task -- [loom:worker-idle] worker 7a857276-f471-46ca-b214-725b8dc4579c finished a turn and is idle but did NOT cal",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "9cbc14935422315eac5f1390445e0bad2351c4d4",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-22T19:29:10.425Z"
+ }
+]

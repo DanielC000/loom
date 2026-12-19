@@ -1,0 +1,15 @@
+RAM-GATE FreePhysicalMemory=2977792KB min=524288KB waited=0s at 2026-12-06T12:55:23.034Z
+judgebox run, commit 76bbe3d508802f8703a7db6f0a7cfddb9b5ddefd tree 5af168a506714dc44d2116163792b4a434323d96 (card eb30b066, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 11457364 kB
+== control (unmutated): loom-contract lib schema::tests  ran=12 failed=0
+== m5619 a-root-infinity-is-an-empty-body  file=crates/loom-contract/src/config/schema.rs  filter=schema::tests
+-      if raw.is_null() && infinities.at::<&str>(&[]).is_none() {
++      if raw.is_null() {
+m5619 KILLED ran=12 failed=1
+test config::schema::tests::a_number_too_large_for_a_double_is_refused_by_every_spec_and_is_never_a_null ... FAILED
+test result: FAILED. 11 passed; 1 failed; 0 ignored; 0 measured; 261 filtered out; finished in 0.00s
+thread 'config::schema::tests::a_number_too_large_for_a_double_is_refused_by_every_spec_and_is_never_a_null' (2008883) panicked at crates/loom-contract/src/config/schema.rs:539:9:
+  left: Object {}
+ right: Null
+EXIT-mutants=0
+EXIT=0

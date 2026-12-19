@@ -1,0 +1,13 @@
+diff --git a/crates/loom-gateway/src/secret.rs b/crates/loom-gateway/src/secret.rs
+index e410a3332..cec2ecdff 100644
+--- a/crates/loom-gateway/src/secret.rs
++++ b/crates/loom-gateway/src/secret.rs
+@@ -85,7 +85,7 @@ fn temp_beside(path: &Path) -> PathBuf {
+ 
+ /// Writes `secret` to `temp` (created exclusively), syncs it and renames it over `path`. The temp is removed when any step fails.
+ fn replace_with(path: &Path, temp: &Path, secret: &str) -> io::Result<()> {
+-    let mut file = new_options().open(temp)?;
++    let mut file = new_options().create_new(false).create(true).truncate(true).open(temp)?;
+     let written = file.write_all(secret.as_bytes()).and_then(|()| file.sync_all());
+     drop(file);
+     let done = written.and_then(|()| fs::rename(temp, path));

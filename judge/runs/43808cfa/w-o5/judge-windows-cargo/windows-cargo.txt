@@ -1,0 +1,179 @@
+RAM-GATE FreePhysicalMemory=13262556KB min=2621440KB waited=3s at 2026-12-16T19:48:28.617Z
+    Updating crates.io index
+ Downloading crates ...
+  Downloaded proc-macro2 v1.0.107
+  Downloaded form_urlencoded v1.2.2
+  Downloaded equivalent v1.0.3
+  Downloaded idna_adapter v1.2.2
+  Downloaded windows-link v0.2.1
+  Downloaded itoa v1.0.19
+  Downloaded tokio-macros v2.7.2
+  Downloaded zerofrom v0.1.8
+  Downloaded zerofrom-derive v0.1.8
+  Downloaded utf8_iter v1.1.0
+  Downloaded stable_deref_trait v1.2.1
+  Downloaded percent-encoding v2.3.2
+  Downloaded yoke-derive v0.8.4
+  Downloaded autocfg v1.5.1
+  Downloaded potential_utf v0.1.6
+  Downloaded tinystr v0.8.5
+  Downloaded foldhash v0.2.0
+  Downloaded quote v1.0.47
+  Downloaded thiserror-impl v2.0.21
+  Downloaded utf_types v1.0.0
+  Downloaded synstructure v0.14.0
+  Downloaded zerovec-derive v0.11.7
+  Downloaded writeable v0.6.4
+  Downloaded pin-project-lite v0.2.17
+  Downloaded displaydoc v0.2.7
+  Downloaded litemap v0.8.3
+  Downloaded tracing-attributes v0.1.31
+  Downloaded smallvec v1.16.5
+  Downloaded zmij v1.0.23
+  Downloaded unicode-general-category v1.1.0
+  Downloaded thiserror v2.0.21
+  Downloaded once_cell v1.21.4
+  Downloaded unicode-ident v1.0.27
+  Downloaded yoke v0.8.4
+  Downloaded icu_provider v2.4.0
+  Downloaded serde_core v1.0.229
+  Downloaded tinyvec v1.13.3
+  Downloaded num-traits v0.2.19
+  Downloaded serde_derive v1.0.229
+  Downloaded icu_locale_core v2.4.0
+  Downloaded tracing-core v0.1.36
+  Downloaded socket2 v0.6.5
+  Downloaded icu_normalizer_data v2.4.0
+  Downloaded base64 v0.23.1
+  Downloaded url v2.5.8
+  Downloaded serde v1.0.229
+  Downloaded icu_collections v2.4.0
+  Downloaded zerotrie v0.2.5
+  Downloaded memchr v2.8.3
+  Downloaded mio v1.2.5
+  Downloaded indexmap v2.14.2
+  Downloaded zerovec v0.11.9
+  Downloaded icu_properties v2.4.0
+  Downloaded unicode-normalization v0.1.24
+  Downloaded idna v1.1.0
+  Downloaded hashbrown v0.17.1
+  Downloaded serde_json v1.0.154
+  Downloaded icu_properties_data v2.4.0
+  Downloaded chrono v0.4.45
+  Downloaded syn v2.0.119
+  Downloaded syn v3.0.10
+  Downloaded tracing v0.1.44
+  Downloaded icu_normalizer v2.4.0
+  Downloaded tokio v1.54.1
+  Downloaded windows-sys v0.61.2
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling stable_deref_trait v1.2.1
+   Compiling litemap v0.8.3
+   Compiling writeable v0.6.4
+   Compiling utf_types v1.0.0
+   Compiling windows-link v0.2.1
+   Compiling icu_normalizer_data v2.4.0
+   Compiling utf8_iter v1.1.0
+   Compiling icu_properties_data v2.4.0
+   Compiling serde_core v1.0.229
+   Compiling autocfg v1.5.1
+   Compiling smallvec v1.16.5
+   Compiling windows-sys v0.61.2
+   Compiling zmij v1.0.23
+   Compiling num-traits v0.2.19
+   Compiling syn v3.0.10
+   Compiling syn v2.0.119
+   Compiling pin-project-lite v0.2.17
+   Compiling serde_json v1.0.154
+   Compiling hashbrown v0.17.1
+   Compiling serde v1.0.229
+   Compiling equivalent v1.0.3
+   Compiling synstructure v0.14.0
+   Compiling thiserror v2.0.21
+   Compiling percent-encoding v2.3.2
+   Compiling once_cell v1.21.4
+   Compiling unicode-general-category v1.1.0
+   Compiling tracing-core v0.1.36
+   Compiling form_urlencoded v1.2.2
+   Compiling indexmap v2.14.2
+   Compiling mio v1.2.5
+   Compiling tracing-attributes v0.1.31
+   Compiling socket2 v0.6.5
+   Compiling zerofrom-derive v0.1.8
+   Compiling yoke-derive v0.8.4
+   Compiling zerovec-derive v0.11.7
+   Compiling displaydoc v0.2.7
+   Compiling serde_derive v1.0.229
+   Compiling tokio-macros v2.7.2
+   Compiling zerofrom v0.1.8
+   Compiling yoke v0.8.4
+   Compiling zerovec v0.11.9
+   Compiling zerotrie v0.2.5
+   Compiling thiserror-impl v2.0.21
+   Compiling tinystr v0.8.5
+   Compiling icu_locale_core v2.4.0
+   Compiling potential_utf v0.1.6
+   Compiling icu_collections v2.4.0
+   Compiling icu_provider v2.4.0
+   Compiling icu_normalizer v2.4.0
+   Compiling icu_properties v2.4.0
+   Compiling foldhash v0.2.0
+   Compiling memchr v2.8.3
+   Compiling itoa v1.0.19
+   Compiling tinyvec v1.13.3
+   Compiling unicode-normalization v0.1.24
+   Compiling idna_adapter v1.2.2
+   Compiling chrono v0.4.45
+   Compiling idna v1.1.0
+   Compiling tokio v1.54.1
+   Compiling url v2.5.8
+   Compiling tracing v0.1.44
+   Compiling loom-fspath v0.0.0 (D:\a\loom\loom\crates\loom-fspath)
+   Compiling base64 v0.23.1
+   Compiling loom-contract v0.0.0 (D:\a\loom\loom\crates\loom-contract)
+   Compiling loom-pty v0.0.0 (D:\a\loom\loom\crates\loom-pty)
+   Compiling loom-engine v0.0.0 (D:\a\loom\loom\crates\loom-engine)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 41.62s
+     Running unittests src\lib.rs (target\debug\deps\loom_engine-bdc49e7aec437144.exe)
+
+running 3 tests
+test claude_usage::tests::a_dangling_symlink_is_held_on_windows_and_a_record_over_a_symlink_is_refused_and_its_target_untouched ... FAILED
+test claude_usage::tests::a_symlink_at_the_path_is_held_on_windows_even_when_it_points_at_a_regular_file ... FAILED
+test claude_usage::tests::a_hit_beyond_the_time_range_is_refused_and_the_record_is_left_as_it_was ... ok
+
+failures:
+
+---- claude_usage::tests::a_dangling_symlink_is_held_on_windows_and_a_record_over_a_symlink_is_refused_and_its_target_untouched stdout ----
+
+thread 'claude_usage::tests::a_dangling_symlink_is_held_on_windows_and_a_record_over_a_symlink_is_refused_and_its_target_untouched' (2072) panicked at crates\loom-engine\src\claude_usage\tests.rs:492:5:
+assertion `left == right` failed: a link to nothing is held, not missing
+  left: Missing
+ right: Held(Symlink)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- claude_usage::tests::a_symlink_at_the_path_is_held_on_windows_even_when_it_points_at_a_regular_file stdout ----
+
+thread 'claude_usage::tests::a_symlink_at_the_path_is_held_on_windows_even_when_it_points_at_a_regular_file' (4148) panicked at crates\loom-engine\src\claude_usage\tests.rs:479:5:
+assertion `left == right` failed
+  left: Text("{\"lastRateLimitAt\":\"2026-12-15T09:00:00.000Z\"}")
+ right: Held(Symlink)
+
+
+failures:
+    claude_usage::tests::a_dangling_symlink_is_held_on_windows_and_a_record_over_a_symlink_is_refused_and_its_target_untouched
+    claude_usage::tests::a_symlink_at_the_path_is_held_on_windows_even_when_it_points_at_a_regular_file
+
+test result: FAILED. 1 passed; 2 failed; 0 ignored; 0 measured; 496 filtered out; finished in 0.01s
+
+error: test failed, to rerun pass `-p loom-engine --lib`
+   Doc-tests loom_engine
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: 1 target failed:
+    `-p loom-engine --lib`
+EXIT=101

@@ -1,0 +1,43 @@
+chunk 13/20: 18 of 356 scenarios
+released-skills-views
+connections-ssh-repin-refusals-and-manual-edit-audit
+db-legacy-sessions-columns-migrate-in-place
+mcp-operator-project-reads-mask-session-env-and-alert-webhook
+platform-cross-project-task-defaults-guards-and-paging
+worker-run-gate-failure-nudge-reaches-the-worker
+companion-provision-config-and-status
+contract-responses-tasks-board
+e2e-board-position-priority-writes
+e2e-profile-harness-persistence
+skills-bundled-edit-and-reset
+merge-quarantine-present-index-lock
+orch-companion-chat-reply-and-notify-lead
+persist-restart-keeps-state
+rest-board-defaults
+session-grant-drift-and-repin
+setup-project-create-init-and-reads
+config-tiers-human-elevated-agent
+
+(node:18428) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  released-skills-views  a project with no released skills lists none, a diff or readopt for a skill that is not released is refused, and an unknown project is 404  (6 checks, 1747ms)
+PASS  connections-ssh-repin-refusals-and-manual-edit-audit  a refused re-pin leaves the pin and the audit log alone, a PUT that moves the pin at an unchanged address is audited as a manual-edit re-pin, and other PUTs file nothing  (17 checks, 87ms)
+PASS  db-legacy-sessions-columns-migrate-in-place  a sessions table without context_exhausted_at, rate_limit_bailed_at, turn_seq, halted_recycle_pending_for and cut_base_sha opens in place: the new columns read null or 0 on the old rows, nothing else on them changes, a worker spawned afterwards records its cut base, and a further boot adds no column twice  (12 checks, 12905ms)
+PASS  mcp-operator-project-reads-mask-session-env-and-alert-webhook  project_get, project_update and list_all_projects on the Platform Lead and the Setup Assistant return sessionEnv as same-length filler and the alert webhook url as a scheme-only placeholder, never touch the stored values, and leave siblings and bare projects alone  (37 checks, 12071ms)
+PASS  platform-cross-project-task-defaults-guards-and-paging  project_task_create lands on the default lane, refuses an unknown project, project_task_get and project_task_update refuse a card of another project, and list_all_tasks pages with a stable envelope  (9 checks, 7099ms)
+PASS  worker-run-gate-failure-nudge-reaches-the-worker  a worker gate that outlasts the sync wait and then fails pushes exactly one failure nudge naming the op id into the worker's own session  (4 checks, 46591ms)
+PASS  companion-provision-config-and-status  provisioning makes a companion with an in-app route, config reads mask the token, edits validate and keep the stored token, status lists it, and deleting the config retires the session  (22 checks, 6438ms)
+PASS  contract-responses-tasks-board  tasks_create, tasks_get, tasks_list and tasks_update answer with their full pinned response shapes  (8 checks, 5294ms)
+PASS  e2e-board-position-priority-writes  POST /api/tasks/:id persists position and priority, refuses a non-finite position or unknown priority, and leaves neighbours alone  (11 checks, 200ms)
+PASS  e2e-profile-harness-persistence  a profile's harness persists, a partial PUT omitting it keeps it with its siblings, codex is refused alongside restrictedTools, and a clear-then-switch lands atomically  (16 checks, 42ms)
+PASS  skills-bundled-edit-and-reset  editing a bundled skill marks it customized, reset restores the shipped text, and its update diff is readable  (9 checks, 2076ms)
+PASS  merge-quarantine-present-index-lock  a real .git/index.lock in the canonical repo refuses the confirm as a lock refusal, not a quarantine, raises no latch, and the same confirm lands once the lock is gone  (6 checks, 32023ms)
+PASS  orch-companion-chat-reply-and-notify-lead  chat_reply reaches a connected in-app chat and says so when nobody is listening; notify_lead files a durable message for the lead  (7 checks, 9736ms)
+PASS  persist-restart-keeps-state  projects, agents, tasks and config survive a graceful daemon restart  (4 checks, 3574ms)
+PASS  rest-board-defaults  a fresh project's board has the default columns and roles  (2 checks, 159ms)
+PASS  session-grant-drift-and-repin  grant drift and re-pin are for manager, worker and lead sessions only: a plain session is a 409, an unknown one a 404, and a manager reports no drift and re-pins  (8 checks, 10677ms)
+PASS  setup-project-create-init-and-reads  project_create and project_init bind a project through the agent validator and refuse bad paths and human-only config; project_get and list_all_projects read it back  (18 checks, 5688ms)
+PASS  config-tiers-human-elevated-agent  human-only config keys are accepted over REST, refused to the elevated platform agent, and unreachable to managers  (6 checks, 12005ms)
+
+18/18 scenarios green, 202 checks, 0 skipped
+CHUNK 13/20 EXIT=0

@@ -1,0 +1,23 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-597e3f5759ad45b0f1e42bda04b99fd22a6fc51a-2fe83b5c-lane1/packages/daemon/.judge-mutant-m6573-control-identity-fsgit-r30-single-scenario-mutants/index.js
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+        > callSettled b1-fsgit-r29-batch-assembly.mjs:42<-runner.mjs:280 merge_batch: answered 4402ms
+PASS  merge-batch-drops-a-multi-commit-branch-whole-when-one-of-its-commits-is-already-in-the-batch-tree  a branch whose second commit repeats a file another branch already landed is dropped whole at assembly with an empty-commit reason, and its first commit does not reach the batch  (4 checks, 68932ms)
+        > callSettled b1-fsgit-r29-batch-assembly.mjs:60<-runner.mjs:280 merge_batch: answered 3973ms
+PASS  merge-batch-drops-a-stale-branch-whose-content-main-already-holds-and-leaves-the-new-branch-untouched  a branch whose content main already holds under other commits, batched after a branch cut once main held it, is dropped at assembly with an empty-commit reason and the new branch's commit keeps its own trailer  (4 checks, 47106ms)
+        > callSettled b1-fsgit-r29-batch-retry.mjs:59<-runner.mjs:280 merge_batch: answered 4176ms
+PASS  merge-batch-never-retries-a-failure-whose-name-cannot-be-a-test-file-and-records-why  a batch gate failing on a name that is a path, not a bare file name, is never retried, and the history row records that the name could not be parsed  (2 checks, 47369ms)
+        > callSettled b1-fsgit-r29-batch-retry.mjs:72<-runner.mjs:280 merge_batch: answered 1756ms
+PASS  merge-batch-resumes-only-the-steps-its-failed-chain-never-ran-after-a-passing-retry-and-lands-both  a three-step gate failing on its second step is retried for that file, then the third step alone is run, and only then are both branches landed  (5 checks, 44102ms)
+        > callSettled b1-fsgit-r29-batch-retry.mjs:132<-runner.mjs:280 merge_batch: answered 4627ms
+PASS  merge-batch-forfeits-a-clean-gate-when-main-advanced-during-it-and-keeps-the-batch-count  a batch whose gate passed at once, with main advanced by someone else during it, lands nothing, and the settled op keeps its branch count and has no retry warning  (5 checks, 46892ms)
+PASS  boot-sweep-finalizes-a-worker-landed-on-the-mainline-branch-and-keeps-one-landed-only-on-the-branch-the-checkout-was-diverted-to  after a restart, a worker whose trailer commit is on the mainline branch is finalized, while one whose trailer commit is only on a stray branch the canonical checkout sits on keeps its worktree and card and has no merge done event  (5 checks, 63226ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+6/6 scenarios green, 25 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:1830609) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=0

@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7999-skill-warning-names-another-scope-r25",
+  "firstPass": "killed",
+  "scenario": "db-a-worker-spawned-over-skills-with-permission-frontmatter-gets-one-warning-naming-exactly-those-skills-and-fields",
+  "check": "exactly one warning for the worker, filed under its manager and its task, naming its role and the scanned folder (TS PART2-1 to PART2-3) -- expected [1,\"f6fe8939-5258-4a35-9f01-83c0c8669d6f\",\"0247f4ca-ab71-4678-9e7b-379507554f56\",\"worker\",\"<cwd>/.claude/skills\"] got [1,\"f6fe8939-5258-4a35-9f01-83c0c8669d6f\",\"0247f4ca-ab71-4678-9e7b-379507",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "exactly one warning for the worker, filed under its manager and its task, naming its role and the scanned folder (TS PART2-1 to PART2-3) -- expected [1,\"33475c82-ed90-4473-b832-0a3862c67174\",\"97ee6689-0fdc-4777-9bd0-c4ec26a93f4a\",\"worker\",\"<cwd>/.claude/skills\"] got [1,\"33475c82-ed90-4473-b832-0a3862c67174\",\"97ee6689-0fdc-4777-9bd0-c4ec26",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "exactly one warning for the worker, filed under its manager and its task, naming its role and the scanned folder (TS PART2-1 to PART2-3) -- expected [1,\"9e7b6f01-7643-48d7-a456-2a1ff60139de\",\"37afea2d-548d-4eb2-8635-0738ce32b63b\",\"worker\",\"<cwd>/.claude/skills\"] got [1,\"9e7b6f01-7643-48d7-a456-2a1ff60139de\",\"37afea2d-548d-4eb2-8635-0738ce",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "735dfc5a4e4b122ae6228952f742346fd6bbbeaa",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-17T09:00:25.364Z"
+ }
+]

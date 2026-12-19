@@ -1,0 +1,10 @@
+Privacy grep of `git diff fa69788f0 HEAD` at the branch tip before this file's last rewrite (the tip is named in the report), NUL-stripped, lowercased before the fixed-string categories. The patterns themselves are not recorded.
+- Windows profile name, whole tree diff: 0 hits.
+- the owner's git email address: 0 hits.
+- Windows profile path shape (a drive, a Users folder and a name): 16 lines, all from the scrubber self-test's own pass lines (`scrubbed: ...` fixtures with a made-up name), none naming a real profile.
+- unix home path shape (a /home or /Users folder and a name): 48 lines, all separator-spelling fixture lines of the scrubber self-tests with a placeholder name.
+- any email-shaped string: 4 lines, one reserved `.invalid` test fixture address inside a synced primary test file.
+- private IPv4 ranges: 1 line, a `10.0.0.x` fixture address inside a synced primary test file (the working notes: fixtures use private addresses).
+- ssh known-hosts warning text: 1 line, this record's own category line above; no log carries it.
+- the judgebox address and its login user: not grepped by name here; every box log in this folder went through `gated-run --remote judgebox`, which scrubs and refuses both.
+Positive control: a word known to be present in the diff gives thousands of hits through the same lowercasing and fixed-string path.

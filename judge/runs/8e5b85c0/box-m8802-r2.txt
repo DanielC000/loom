@@ -1,0 +1,77 @@
+RAM-GATE FreePhysicalMemory=25934340KB min=524288KB waited=0s at 2026-12-19T16:11:31.896Z
+# source sha (git get-tar-commit-id of the uploaded archive): 9dd90133abccef61d14237c7f56d15c55cd489f3
+# leg: mutant-engine  args: m8802-home-line-opt-out-wording-swapped.patch _line_
+DISK-FREE-KB 119839120
+MEM MemAvailable: 11310784 kB
+   Compiling loom-fspath v0.0.0 (<home>/loom-judge/8e5b85c0-r3/tree-mutant/crates/loom-fspath)
+   Compiling loom-pty v0.0.0 (<home>/loom-judge/8e5b85c0-r3/tree-mutant/crates/loom-pty)
+   Compiling loom-contract v0.0.0 (<home>/loom-judge/8e5b85c0-r3/tree-mutant/crates/loom-contract)
+   Compiling loom-engine v0.0.0 (<home>/loom-judge/8e5b85c0-r3/tree-mutant/crates/loom-engine)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.92s
+     Running unittests src/lib.rs (<home>/loom-judge/8e5b85c0-mutant-target/debug/deps/loom_engine-c6df2f5e6aec3901)
+
+running 25 tests
+test cmd_exe_scan::tests::a_quote_a_percent_and_a_line_break_are_refused_anywhere_in_a_value ... ok
+test cmdline::tests::the_rust_line_leaves_a_program_without_a_space_bare_as_the_ts_line_does ... ok
+test cmd_exe_scan::tests::the_scan_reads_the_line_windows_command_line_composes ... ok
+test env_warnings::tests::a_dropped_real_home_opt_in_and_a_dropped_unspawnable_entry_each_get_a_line_naming_only_the_key ... ok
+test exhaustion::tests::a_later_real_assistant_line_means_the_session_went_on ... ok
+test exhaustion::tests::a_line_with_an_unpaired_surrogate_escape_or_an_overflowing_number_is_read_not_dropped ... ok
+test exhaustion::tests::a_synthetic_model_or_the_api_error_flag_alone_makes_a_line_not_real_output ... ok
+test exhaustion::tests::a_truncated_first_line_of_a_byte_bounded_tail_is_skipped ... ok
+test permission_rules::tests::a_drive_pattern_needs_a_letter_then_colon_slash_and_no_line_break_in_the_rest ... ok
+test permission_rules::tests::the_config_dir_line_is_silent_when_unset_empty_or_safe ... ok
+test permission_rules::tests::the_config_dir_line_is_the_references_text_in_both_polarities ... ok
+test permission_rules::tests::the_home_line_is_the_references_text_with_the_opt_out_off ... FAILED
+test permission_rules::tests::the_home_line_judges_the_path_by_the_platforms_rule ... ok
+test permission_rules::tests::the_home_line_names_the_first_unsafe_path_and_is_silent_when_all_are_safe ... FAILED
+test permission_rules::tests::the_home_line_says_sessions_will_spawn_with_the_opt_out_on ... FAILED
+test text16::tests::js_whitespace_has_the_bom_and_not_the_next_line_character ... ok
+test exhaustion::tests::recovery_needs_real_output_after_the_marker_and_a_user_line_never_counts ... ok
+test settings::tests::a_value_that_would_break_a_command_line_fails_the_build_and_nothing_is_written ... ok
+test transcript::tests::a_blank_line_a_non_json_line_a_non_object_line_and_a_half_written_last_line_are_skipped ... ok
+test transcript::tests::a_line_with_an_unpaired_surrogate_escape_or_an_overflowing_number_is_rendered_not_dropped ... ok
+test transcript::tests::a_user_line_mixing_text_and_tool_results_is_a_user_turn_and_an_image_alone_is_a_turn ... ok
+test transcript::tests::crlf_line_endings_and_multibyte_text_read_the_same ... ok
+test transcript::tests::a_tool_result_user_line_is_a_tool_result_turn_with_its_body_and_error_flag ... ok
+test transcript::tests::the_line_timestamp_is_carried_only_when_asked_for_and_readable ... ok
+test cmdline::tests::a_line_of_exactly_the_limit_is_accepted_and_one_unit_more_is_refused ... ok
+
+failures:
+
+---- permission_rules::tests::the_home_line_is_the_references_text_with_the_opt_out_off stdout ----
+
+thread 'permission_rules::tests::the_home_line_is_the_references_text_with_the_opt_out_off' (1274968) panicked at crates/loom-engine/src/permission_rules/tests.rs:121:5:
+assertion `left == right` failed
+  left: Some("[boot] LOOM_HOME \"/a[b]/.loom\" contains the character '['; LOOM_ALLOW_UNSAFE_DENY_ROOTS=1 is set, so sessions will spawn but the LOOM_HOME deny rules may not match (the deny may fail open)")
+ right: Some("[boot] LOOM_HOME \"/a[b]/.loom\" contains the character '['; every agent session spawn will be REFUSED, because its LOOM_HOME deny rules would silently fail to match. Move LOOM_HOME to a path without glob characters, or start the daemon with LOOM_ALLOW_UNSAFE_DENY_ROOTS=1 to spawn anyway (the deny may fail open)")
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- permission_rules::tests::the_home_line_names_the_first_unsafe_path_and_is_silent_when_all_are_safe stdout ----
+
+thread 'permission_rules::tests::the_home_line_names_the_first_unsafe_path_and_is_silent_when_all_are_safe' (1274970) panicked at crates/loom-engine/src/permission_rules/tests.rs:132:5:
+assertion `left == right` failed
+  left: Some("[boot] LOOM_HOME \"/a[b]/.loom\" contains the character '['; LOOM_ALLOW_UNSAFE_DENY_ROOTS=1 is set, so sessions will spawn but the LOOM_HOME deny rules may not match (the deny may fail open)")
+ right: Some("[boot] LOOM_HOME \"/a[b]/.loom\" contains the character '['; every agent session spawn will be REFUSED, because its LOOM_HOME deny rules would silently fail to match. Move LOOM_HOME to a path without glob characters, or start the daemon with LOOM_ALLOW_UNSAFE_DENY_ROOTS=1 to spawn anyway (the deny may fail open)")
+
+---- permission_rules::tests::the_home_line_says_sessions_will_spawn_with_the_opt_out_on stdout ----
+
+thread 'permission_rules::tests::the_home_line_says_sessions_will_spawn_with_the_opt_out_on' (1274971) panicked at crates/loom-engine/src/permission_rules/tests.rs:126:5:
+assertion `left == right` failed
+  left: Some("[boot] LOOM_HOME \"/a[b]/.loom\" contains the character '['; every agent session spawn will be REFUSED, because its LOOM_HOME deny rules would silently fail to match. Move LOOM_HOME to a path without glob characters, or start the daemon with LOOM_ALLOW_UNSAFE_DENY_ROOTS=1 to spawn anyway (the deny may fail open)")
+ right: Some("[boot] LOOM_HOME \"/a[b]/.loom\" contains the character '['; LOOM_ALLOW_UNSAFE_DENY_ROOTS=1 is set, so sessions will spawn but the LOOM_HOME deny rules may not match (the deny may fail open)")
+
+
+failures:
+    permission_rules::tests::the_home_line_is_the_references_text_with_the_opt_out_off
+    permission_rules::tests::the_home_line_names_the_first_unsafe_path_and_is_silent_when_all_are_safe
+    permission_rules::tests::the_home_line_says_sessions_will_spawn_with_the_opt_out_on
+
+test result: FAILED. 22 passed; 3 failed; 0 ignored; 0 measured; 545 filtered out; finished in 0.01s
+
+error: test failed, to rerun pass `-p loom-engine --lib`
+error: 1 target failed:
+    `-p loom-engine --lib`
+EXIT-mutant-m8802-home-line-opt-out-wording-swapped.patch=101
+EXIT=101
+EXIT=0

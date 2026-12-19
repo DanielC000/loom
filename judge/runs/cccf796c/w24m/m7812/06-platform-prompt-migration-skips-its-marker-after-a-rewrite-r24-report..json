@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7812-platform-prompt-migration-skips-its-marker-after-a-rewrite-r24",
+  "firstPass": "killed",
+  "scenario": "db-platform-prompt-migration-refreshes-an-unedited-prior-prompt-leaves-an-edited-one-and-never-runs-twice",
+  "check": "(b) the one-shot marker is stamped after the migration -- null",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(b) the one-shot marker is stamped after the migration -- null",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(b) the one-shot marker is stamped after the migration -- null",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "a56a2cbea23c7e72fe2e547383b209a0c89b8582",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-17T07:18:06.137Z"
+ }
+]

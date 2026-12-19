@@ -1,0 +1,15 @@
+judge: target=unset elements=2 daemon=C:\hostedtoolcache\windows\node\22.24.0\x64\node.exe D:\a\loom\loom\packages\daemon\.judge-mutant-m7625-companion-home-backfills-from-the-first-row-whatever-the-count-r23\index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+FAIL  db-the-legacy-global-companion-home-is-backfilled-onto-the-only-companion-and-dropped-when-there-are-none-two-or-an-unreadable-blob-and-the-migration-runs-once  a legacy global home key planted beside no companion, one companion, a corrupt or wrong-shape blob and two companions: the daemon boots every time, the key is removed every time, the home reads back only for the single companion with a valid blob, and a further boot changes nothing  (14 checks, 12467ms)
+        x (c) with two companion_config rows neither companion inherits the ambiguous legacy value and the key is gone -- expected [[200,null],[200,null],null] got [[200,{"channel":"telegram","chatId":"ambiguous-home"}],[200,null],null]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 14 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:3996) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] db-the-legacy-global-companion-home-is-backfilled-onto-the-only-companion-and-dropped-when-there-are-none-two-or-an-unreadable-blob-and-the-migration-runs-once: kept D:\a\loom\loom\out-kept-failures-windows-m7625-companion-home-backfills-from-the-first-row-whatever-the-count-r23\db-the-legacy-global-companion-home-is-backfilled-onto-the-only-companion-and-dr-1797468597891.log
+
+EXIT=1

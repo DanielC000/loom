@@ -1,0 +1,6 @@
+mem=5405320
+OK   m2616-an-assembled-tip-that-is-not-a-commit-is-read-as-a-rewritten-branch  exit=1  killed (rule-3 confirmed) by merge-batch-retained-branch-with-an-unusable-hold-record-is-refused-naming-what-is-missing: x (unreadable) the review presents no late range and warns that the recorded tip could not be read as a commit -- expected [null,true] got [null,false  533s
+OK   m2618-a-branch-whose-ref-is-gone-is-read-as-a-rewritten-branch  exit=1  killed (rule-3 confirmed) by merge-batch-retained-branch-without-its-branch-ref-or-the-project-gate-is-refused-naming-what-is-missing: x (no-live-tip) the confirm is refused as HELD naming that the branch's current tip could not be read, with main untouched -- expected [false,true,tru  533s
+
+2/2 mutants killed (rule-3 confirmed) [2 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

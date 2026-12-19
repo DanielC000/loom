@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7083-the-withheld-marker-always-reads-as-new",
+  "firstPass": "killed",
+  "scenario": "db-boot-sweep-files-one-finalize-withheld-event-and-nudge-per-break-not-per-worker-or-boot-and-files-again-after-a-repair",
+  "check": "boot 2 over the same break: still ONE event, no second nudge, and the marker is the one boot 1 stored -- expected [1,0,{\"cause\":\"unreadable\",\"detectedAt\":\"2026-12-12T10:28:48.759Z\",\"nudgedAt\":\"2026-12-12T10:28:49.592Z\"}] got [2,0,{\"cause\":\"unreadable\",\"detectedAt\":\"2026-12-12T10:28:48.759Z\",\"nudgedAt\":\"2",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "boot 2 over the same break: still ONE event, no second nudge, and the marker is the one boot 1 stored -- expected [1,0,{\"cause\":\"unreadable\",\"detectedAt\":\"2026-12-12T10:33:22.103Z\",\"nudgedAt\":\"2026-12-12T10:33:23.080Z\"}] got [2,0,{\"cause\":\"unreadable\",\"detectedAt\":\"2026-12-12T10:33:22.103Z\",\"nudgedAt\":\"2",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "boot 2 over the same break: still ONE event, no second nudge, and the marker is the one boot 1 stored -- expected [1,0,{\"cause\":\"unreadable\",\"detectedAt\":\"2026-12-12T10:37:51.775Z\",\"nudgedAt\":\"2026-12-12T10:37:52.725Z\"}] got [2,0,{\"cause\":\"unreadable\",\"detectedAt\":\"2026-12-12T10:37:51.775Z\",\"nudgedAt\":\"2",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "87b23935bd2a469eadcc2e27cf93d8fd189d8971",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-12T10:24:27.364Z"
+ }
+]

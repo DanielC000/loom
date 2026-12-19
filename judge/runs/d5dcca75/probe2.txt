@@ -1,0 +1,12 @@
+RAM-GATE FreePhysicalMemory=3339748KB min=2621440KB waited=0s at 2026-12-10T02:28:36.416Z
+round 1/20 fresh: state max 154 gone max 18 unsettled 0 | resumed: state max 99 gone max 21 unsettled 0 | restart: state max 124 gone max 21 unsettled 0
+round 2/20 fresh: state max 154 gone max 18 unsettled 0 | resumed: state max 101 gone max 21 unsettled 0 | restart: state max 124 gone max 23 unsettled 0
+round 3/20 fresh: state max 154 gone max 19 unsettled 0 | resumed: state max 104 gone max 22 unsettled 0 | restart: state max 126 gone max 23 unsettled 0
+round 4/20 fresh: state max 154 gone max 19 unsettled 0 | resumed: state max 104 gone max 22 unsettled 0 | restart: state max 135 gone max 23 unsettled 0
+round 5/20 fresh: state max 154 gone max 19 unsettled 0 | resumed: state max 114 gone max 24 unsettled 0 | restart: state max 135 gone max 23 unsettled 0
+round 6/20 fresh: state max 154 gone max 19 unsettled 0 | resumed: state max 114 gone max 26 unsettled 0 | restart: state max 135 gone max 24 unsettled 0
+round 7/20 fresh: state max 154 gone max 19 unsettled 0 | resumed: state max 124 gone max 28 unsettled 0 | restart: state max 158 gone max 28 unsettled 0
+round 8/20 fresh: state max 154 gone max 21 unsettled 0 | resumed: state max 136 gone max 31 unsettled 0 | restart: state max 158 gone max 35 unsettled 0
+round 9/20 fresh: state max 163 gone max 21 unsettled 0 | resumed: state max 136 gone max 31 unsettled 0 | restart: state max 158 gone max 35 unsettled 0
+RUN-TIMEOUT after 1500000ms
+EXIT=124

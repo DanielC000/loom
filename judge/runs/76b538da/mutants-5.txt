@@ -1,0 +1,82 @@
+RAM-GATE FreePhysicalMemory=3370636KB min=524288KB waited=0s at 2026-12-06T07:52:09.597Z
+judgebox run, commit 1337ceb3479228e19e81908f0e22b6cf71ca6e47 tree 436c5b071667874d6eef997c072acf7b0961b6d7 (card 76b538da, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 11527856 kB
+== control (unmutated): loom-mcp setup_tools::tests  ran=65 failed=0
+== p02 create-locked-skills-leg-dropped  file=crates/loom-mcp/src/setup_tools/profile_writers.rs  filter=setup_tools::tests
+-  setup_role_error(role).or_else(|| agent_locked_role_skills_error(&raw, role))
++  setup_role_error(role)
+p02 SURVIVED ran=65
+== p04 create-reply-names-wrong-id  file=crates/loom-mcp/src/setup_tools/profile_writers.rs  filter=setup_tools::tests
+-  Ok(data(&valid.inserted_json(&id)))
++  Ok(data(&valid.inserted_json("x")))
+p04 KILLED ran=65 failed=1
+test setup_tools::tests::profiles::profile_create_answers_the_stored_row_under_the_id_it_minted ... FAILED
+test result: FAILED. 64 passed; 1 failed; 0 ignored; 0 measured; 39 filtered out; finished in 0.36s
+thread 'setup_tools::tests::profiles::profile_create_answers_the_stored_row_under_the_id_it_minted' (1142089) panicked at crates/loom-mcp/src/setup_tools/tests/profiles.rs:260:64:
+== p10 update-previous-role-not-passed-to-validator  file=crates/loom-mcp/src/setup_tools/profile_writers.rs  filter=setup_tools::tests
+-  let check = ProfileCheck { previous_role: role_of(&existing), patch: Some(&patch) };
++  let check = ProfileCheck { previous_role: None, patch: Some(&patch) };
+p10 SURVIVED ran=65
+== p11 update-patch-not-passed-to-validator  file=crates/loom-mcp/src/setup_tools/profile_writers.rs  filter=setup_tools::tests
+-  let check = ProfileCheck { previous_role: role_of(&existing), patch: Some(&patch) };
++  let check = ProfileCheck { previous_role: role_of(&existing), patch: None };
+p11 KILLED ran=65 failed=1
+test setup_tools::tests::profiles::a_patch_that_would_make_a_profile_assistant_is_refused_by_the_validator_before_the_setup_role_rule ... FAILED
+test result: FAILED. 64 passed; 1 failed; 0 ignored; 0 measured; 39 filtered out; finished in 0.38s
+thread 'setup_tools::tests::profiles::a_patch_that_would_make_a_profile_assistant_is_refused_by_the_validator_before_the_setup_role_rule' (1143040) panicked at crates/loom-mcp/src/setup_tools/tests/profiles.rs:269:5:
+== p12 update-bound-agents-unfiltered  file=crates/loom-mcp/src/setup_tools/profile_writers.rs  filter=setup_tools::tests
+-  let bound: Vec<Agent> = all.iter().filter(|i| i.agent.profile_id.as_deref() == Some(profile_id)).map(|i| i.agent.clone()).collect();
++  let bound: Vec<Agent> = all.iter().map(|i| i.agent.clone()).collect();
+p12 KILLED ran=65 failed=1
+test setup_tools::tests::profiles::only_agents_bound_to_the_edited_profile_count_against_a_role_change ... FAILED
+test result: FAILED. 64 passed; 1 failed; 0 ignored; 0 measured; 39 filtered out; finished in 0.35s
+thread 'setup_tools::tests::profiles::only_agents_bound_to_the_edited_profile_count_against_a_role_change' (1143555) panicked at crates/loom-mcp/src/setup_tools/tests/profiles.rs:278:5:
+  left: Null
+ right: "manager"
+== p42 rename-scope-forgets-the-agents-own-name  file=crates/loom-mcp/src/setup_tools/profile_writers.rs  filter=setup_tools::tests
+-  RenameScope { agent_id: agent.id.clone(), current_name: agent.name.clone(), scope: facts.new_name_scope(&agent.project_id) }
++  RenameScope { agent_id: String::new(), current_name: agent.name.clone(), scope: facts.new_name_scope(&agent.project_id) }
+p42 KILLED ran=65 failed=1
+test setup_tools::tests::agents::agent_update_may_rename_an_agent_to_a_casing_of_its_own_name ... FAILED
+test result: FAILED. 64 passed; 1 failed; 0 ignored; 0 measured; 39 filtered out; finished in 0.47s
+thread 'setup_tools::tests::agents::agent_update_may_rename_an_agent_to_a_casing_of_its_own_name' (1143930) panicked at crates/loom-mcp/src/setup_tools/tests/agents.rs:233:5:
+  left: Null
+ right: "AGENT ONE"
+== control (unmutated): loom-store agent_writes  ran=20 failed=0
+== s03 store-rebind-audit-fires-on-an-untouched-binding  file=crates/loom-store/src/agent_writes.rs  filter=agent_writes
+-  if patch.profile_id.is_absent() {
++  if false {
+s03 KILLED ran=20 failed=1
+test agent_writes::tests::a_patch_that_leaves_the_binding_alone_audits_nothing_whatever_the_agent_is_bound_to ... FAILED
+test result: FAILED. 19 passed; 1 failed; 0 ignored; 0 measured; 600 filtered out; finished in 1.18s
+thread 'agent_writes::tests::a_patch_that_leaves_the_binding_alone_audits_nothing_whatever_the_agent_is_bound_to' (1145671) panicked at crates/loom-store/src/agent_writes/tests.rs:124:5:
+== control (unmutated): loom-store profiles  ran=12 failed=0
+== s04 store-profile-patch-never-clears-restricted-tools  file=crates/loom-store/src/profiles.rs  filter=profiles
+-  restricted_tools: Some(restricted_tools),
++  restricted_tools: Some(false),
+s04 KILLED ran=12 failed=1
+test profiles::tests::a_valid_profile_patches_every_flag_and_leaves_an_unset_harness_alone ... FAILED
+test result: FAILED. 11 passed; 1 failed; 0 ignored; 0 measured; 608 filtered out; finished in 0.39s
+thread 'profiles::tests::a_valid_profile_patches_every_flag_and_leaves_an_unset_harness_alone' (1146351) panicked at crates/loom-store/src/profiles.rs:378:9:
+  left: (Some(true), Some(true), Some(true), Some(false), Some(true))
+ right: (Some(true), Some(true), Some(true), Some(true), Some(true))
+== s05 store-profile-patch-moves-the-harness-when-none  file=crates/loom-store/src/profiles.rs  filter=profiles
+-  harness: harness.map_or(Maybe::Absent, Maybe::Value),
++  harness: harness.map_or(Maybe::Null, Maybe::Value),
+s05 KILLED ran=12 failed=1
+test profiles::tests::a_valid_profile_patches_every_flag_and_leaves_an_unset_harness_alone ... FAILED
+test result: FAILED. 11 passed; 1 failed; 0 ignored; 0 measured; 608 filtered out; finished in 0.39s
+thread 'profiles::tests::a_valid_profile_patches_every_flag_and_leaves_an_unset_harness_alone' (1146667) panicked at crates/loom-store/src/profiles.rs:382:9:
+  left: (Null, Null, Null)
+ right: (Absent, Null, Null)
+== s06 store-reach-event-kind-wrong  file=crates/loom-store/src/profiles.rs  filter=setup_tools::tests
+-  kind: "profile_grant_reach".into(),
++  kind: "profile_grant_reach_x".into(),
+s06 KILLED ran=65 failed=1
+test setup_tools::tests::profiles::a_role_change_files_a_setup_reach_event_and_the_reply_lists_only_live_projects_with_the_true_count ... FAILED
+test result: FAILED. 64 passed; 1 failed; 0 ignored; 0 measured; 39 filtered out; finished in 0.41s
+thread 'setup_tools::tests::profiles::a_role_change_files_a_setup_reach_event_and_the_reply_lists_only_live_projects_with_the_true_count' (1147372) panicked at crates/loom-mcp/src/setup_tools/tests/profiles.rs:165:5:
+  left: 0
+ right: 1
+EXIT-mutants=0
+EXIT=0

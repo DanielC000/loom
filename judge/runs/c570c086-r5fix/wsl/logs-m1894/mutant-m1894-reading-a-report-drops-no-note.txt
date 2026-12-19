@@ -1,0 +1,16 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  pty-reading-a-report-drops-only-that-reports-queued-note-and-leaves-an-unread-earlier-one  with the manager busy, a worker's progress report and then its done report wait in the manager's queue beside an unrelated message, reading the latest report with worker_report_get drops only the done report's note, the unread progress note and the unrelated message stay, reading the progress report by its event id drops that note too, and reading again changes nothing  (11 checks, 26168ms)
+        x reading it dropped the done report's note only: the unread progress note and the unrelated message are still queued -- expected [0,1,1,2] got [1,1,1,3]
+        x that read dropped the progress note too, and only the unrelated message is left -- expected [0,1,1] got [1,1,3]
+        x and the queue is as it was -- expected 1 got 3
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 11 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:236528) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] pty-reading-a-report-drops-only-that-reports-queued-note-and-leaves-an-unread-earlier-one: kept /tmp/judge-failures/pty-reading-a-report-drops-only-that-reports-queued-note-and-leaves-an-unread-ea-1795872004242.log
+
+EXIT=1

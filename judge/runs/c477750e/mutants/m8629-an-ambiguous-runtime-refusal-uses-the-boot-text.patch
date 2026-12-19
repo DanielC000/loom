@@ -1,0 +1,14 @@
+diff --git a/crates/loom/src/real_home.rs b/crates/loom/src/real_home.rs
+index e67550e66..269e4067f 100644
+--- a/crates/loom/src/real_home.rs
++++ b/crates/loom/src/real_home.rs
+@@ -139,6 +139,9 @@ impl RefusalKind {
+ 
+ /// The refusal of a write the running daemon was about to make: `[run]`, the home, and why, with no advice to restart.
+ fn runtime_message_of(marker: &str, home: &str, kind: RefusalKind) -> String {
++    if matches!(kind, RefusalKind::Ambiguous(_)) {
++        return message_of(marker, home, kind, false);
++    }
+     let why = match (kind.clause(), kind) {
+         (Some(clause), _) => clause,
+         (None, RefusalKind::Ambiguous(reason)) => {

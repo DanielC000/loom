@@ -1,0 +1,134 @@
+[
+ {
+  "id": "m2235-gate-child-gets-no-project-work-dir",
+  "firstPass": "killed",
+  "scenario": "pty-merge-gate-child-gets-its-own-op-id-the-test-lane-pin-the-project-work-dir-and-keeps-git-prompts-off",
+  "check": "the worker's self-check child saw the test-lane pin of three, git prompts off, the worker kind, its own op id and its own project's work directory -- expected [\"3\",\"0\",\"worker\",true,true] got [\"3\",\"0\"",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the worker's self-check child saw the test-lane pin of three, git prompts off, the worker kind, its own op id and its own project's work directory -- expected [\"3\",\"0\",\"worker\",true,true] got [\"3\",\"0\"",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the worker's self-check child saw the test-lane pin of three, git prompts off, the worker kind, its own op id and its own project's work directory -- expected [\"3\",\"0\",\"worker\",true,true] got [\"3\",\"0\"",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "8be200d0e6408e755f98eaae17c5324e9d019d5b",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T05:38:22.095Z"
+ },
+ {
+  "id": "m2236-every-gate-child-gets-the-same-op-id",
+  "firstPass": "killed",
+  "scenario": "pty-merge-gate-child-gets-its-own-op-id-the-test-lane-pin-the-project-work-dir-and-keeps-git-prompts-off",
+  "check": "the worker's self-check child saw the test-lane pin of three, git prompts off, the worker kind, its own op id and its own project's work directory -- expected [\"3\",\"0\",\"worker\",true,true] got [\"3\",\"0\"",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the worker's self-check child saw the test-lane pin of three, git prompts off, the worker kind, its own op id and its own project's work directory -- expected [\"3\",\"0\",\"worker\",true,true] got [\"3\",\"0\"",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the worker's self-check child saw the test-lane pin of three, git prompts off, the worker kind, its own op id and its own project's work directory -- expected [\"3\",\"0\",\"worker\",true,true] got [\"3\",\"0\"",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "8be200d0e6408e755f98eaae17c5324e9d019d5b",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T05:38:22.095Z"
+ },
+ {
+  "id": "m2237-gate-stamp-drops-the-callers-own-env-override",
+  "firstPass": "killed",
+  "scenario": "pty-merge-gate-child-gets-its-own-op-id-the-test-lane-pin-the-project-work-dir-and-keeps-git-prompts-off",
+  "check": "the worker's self-check child saw the test-lane pin of three, git prompts off, the worker kind, its own op id and its own project's work directory -- expected [\"3\",\"0\",\"worker\",true,true] got [null,\"0",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the worker's self-check child saw the test-lane pin of three, git prompts off, the worker kind, its own op id and its own project's work directory -- expected [\"3\",\"0\",\"worker\",true,true] got [null,\"0",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the worker's self-check child saw the test-lane pin of three, git prompts off, the worker kind, its own op id and its own project's work directory -- expected [\"3\",\"0\",\"worker\",true,true] got [null,\"0",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "8be200d0e6408e755f98eaae17c5324e9d019d5b",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T05:38:22.095Z"
+ }
+]

@@ -1,0 +1,24 @@
+RAM-GATE FreePhysicalMemory=7166204KB min=524288KB waited=0s at 2026-12-17T06:27:37.319Z
+judgebox run, commit a40c9211c911d7a96e5f4eb8a347238886424919 tree 04c3ea31f5c87dd13317434e5e5125c4c0878567 (card f7c02809, leg handle, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+/dev/nvme0n1p2  468G  303G  142G  69% /
+DISK-FREE-KB 148606532
+MEM MemAvailable: 10284524 kB
+   Compiling loom-sqlite-handle v0.0.0 (<home>/loom-judge/f7c02809-handle-27032/crates/loom-sqlite-handle)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.57s
+     Running unittests src/lib.rs (<home>/loom-judge/f7c02809-target/debug/deps/loom_sqlite_handle-ae13975cb25ecb9c)
+
+running 3 tests
+test tests::an_in_memory_database_has_no_path ... ok
+test tests::a_file_database_reports_the_file_it_opened ... ok
+test tests::the_path_is_canonical_through_a_link_in_the_directory ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests loom_sqlite_handle
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+EXIT-handle=0
+EXIT=0

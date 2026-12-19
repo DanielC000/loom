@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=10794560KB min=2621440KB waited=0s at 2026-12-13T07:31:38.381Z
+OK   m7283-solo-first-sight-compares-raw-repopath-strings-r38  exit=1  killed (rule-3 confirmed) by landing-advances-the-watermark-when-the-callers-repopath-has-a-trailing-separator-and-the-project-stores-the-plain-repo: x the watermark advanced from the seed tip to the landed tip -- expected [true,true,{"branch":"master","sha":"01324cfb5ce9fe75657f5f6dbca7b1740c377b72  237s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

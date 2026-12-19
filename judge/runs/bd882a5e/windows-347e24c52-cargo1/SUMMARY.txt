@@ -1,0 +1,17 @@
+sourceTree=e05eaa43fc4dbe2174fa16b9956b5c8a31af77aa
+snapshotTree=1bed73a36288a40c51cea4bfc72fdebd74a5f37c
+jobsPlanned=1
+mode=cargo
+tag=cargo
+oses=windows
+packages=loom,loom-mcp,loom-store
+locked=true
+testFilter=recycle::lineage::tests,recycle::watch::tests,recycle::recovery::tests,recycle::text::tests,recycle_guard::tests,recycle_reattempt::tests
+expectTests=recycle::lineage::tests::a_second_actor_of_one_lineage_waits_for_the_first,recycle::lineage::tests::another_lineage_is_never_blocked,recycle::watch::tests::a_reclaim_that_fails_midway_is_tried_again_on_the_next_tick,recycle::watch::tests::only_a_marker_naming_this_successor_ends_the_watch,recycle::watch::tests::a_daemon_stop_ends_a_watching_task,recycle::recovery::tests::a_pause_refuses_unless_the_caller_ignores_it,recycle::text::tests::the_live_refusal_is_the_reference_text_in_full,recycle_guard::tests::the_settled_read_names_the_way_a_lineage_settled_and_writes_nothing,recycle_guard::tests::a_resolved_lineage_is_never_reclaimed,recycle_guard::tests::a_reclaim_cuts_the_link_retires_the_successor_and_files_one_marker,recycle_guard::tests::a_reattempt_and_a_watch_released_together_settle_the_lineage_exactly_one_way,recycle_guard::tests::the_guard_split_from_its_write_lets_both_paths_settle_the_same_lineage,recycle_guard::tests::a_finished_hand_back_is_read_only_for_the_successor_it_names,recycle_reattempt::tests::a_null_note_and_a_call_with_no_arguments_are_bad_requests_never_asked_of_the_recycler,recycle_reattempt::tests::a_resolved_reattempt_answers_the_workers_moved_and_the_successor,recycle_reattempt::tests::only_a_manager_may_reattempt
+expectOses=windows
+coverage=PARTIAL, the listed packages or filter only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+windows-cargo	EXIT=0	tests=46 passed, 0 failed, 0 ignored	fileSymlink=ok	dirSymlink=ok	junction=ok	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=347e24c5231ab55f1e970e8db680cf2e5fdd7dbc	run=49078733641.1

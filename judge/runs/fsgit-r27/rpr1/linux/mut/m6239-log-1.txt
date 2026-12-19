@@ -1,0 +1,18 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-37daa46768a420d1d9e659335d0ca7894252deaa-84df6128-lane1/packages/daemon/.judge-mutant-m6239-control-identity-fsgit-r27-new-scenarios/index.js
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+        > callSettled b1-fsgit-r27-owed.mjs:24<-runner.mjs:280 merge_batch: answered 2716ms
+PASS  merge-main-into-the-worktree-of-a-held-branch-with-no-git-identity-commits-under-the-fallback-identity  the owed-landing commit of a held branch on a host with no git identity is made under Loom's fallback identity as author and committer  (7 checks, 46931ms)
+        > callSettled b1-fsgit-r27-owed.mjs:24<-runner.mjs:280 merge_batch: answered 2072ms
+PASS  merge-main-into-the-worktree-of-a-held-branch-keeps-an-author-from-the-environment-and-gives-the-committer-the-fallback  the owed-landing commit with the author given by GIT_AUTHOR_NAME and GIT_AUTHOR_EMAIL and nothing given for the committer keeps the author and gives only the committer the fallback  (7 checks, 45967ms)
+        > callSettled b1-fsgit-r27-owed.mjs:24<-runner.mjs:280 merge_batch: answered 1315ms
+PASS  merge-main-into-the-worktree-of-a-held-branch-survives-an-ambient-askpass-variable  the owed-landing commit is still made, with the author kept and the committer under the fallback, when the daemon's environment carries a GIT_ASKPASS  (7 checks, 44211ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+3/3 scenarios green, 21 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:2745706) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=0

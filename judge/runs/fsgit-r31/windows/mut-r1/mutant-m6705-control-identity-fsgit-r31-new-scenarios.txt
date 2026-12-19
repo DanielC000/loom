@@ -1,0 +1,20 @@
+judge: target=unset elements=2 daemon=C:\Program Files\nodejs\node.exe <home>\.loom-worktrees\c36e8691-44d8-44ae-91ed-1bae3c632b33\rust-port\79193176150c\packages\daemon\.judge-mutant-m6705-control-identity-fsgit-r31-new-scenarios\index.js
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+        > callSettled b1-fsgit-r30-batch-retry.mjs:31<-runner.mjs:281 merge_batch: answered 7640ms
+PASS  merge-batch-retries-two-failing-files-together-in-one-retry-and-words-the-pass-for-both  a batch gate printing the failure line of two test files is retried for both together in one --only= retry, which passes and lands both branches with the two-file weaker-pass wording  (3 checks, 55935ms)
+        > callSettled b1-fsgit-r31-batch-retry.mjs:19<-runner.mjs:281 merge_batch: answered 7126ms
+PASS  merge-batch-words-a-timeout-killed-second-step-then-resumes-the-third-and-lands-both  a three-step gate whose second step is killed on a timeout is retried for that file, then the third step alone is run, and both branches land with the timeout wording of the weaker pass  (3 checks, 53159ms)
+        > callSettled b1-fsgit-r31-batch-retry.mjs:31<-runner.mjs:281 merge_batch: answered 7599ms
+PASS  merge-batch-refuses-the-managers-cancel-of-its-running-retry-and-still-lands-both  while a batch's retry is running, the manager's gate_cancel of the batch op is refused with the running-merge-gate reason, and the retry then finishes and both branches land  (5 checks, 53501ms)
+PASS  boot-sweep-finalizes-a-worker-landed-on-the-checked-out-branch-while-the-boot-tripwire-declines-to-seed-the-absent-row  after a restart over a removed watermark row, with the checkout on a branch that is not the default branch origin/HEAD names, the boot tripwire declines to seed the row and the sweep still finalizes a worker whose trailer commit is on the checked-out branch, while another project's worker is finalized  (8 checks, 107249ms)
+PASS  boot-sweep-reads-two-bases-for-one-repository-when-two-projects-share-its-path  after a restart, with two projects bound to one repository path, the sweep finalizes the worker of the project with no watermark row (it scans the checked-out stray branch) and keeps the worker of the project whose stored watermark names main, though both trailer commits are on the stray branch only  (6 checks, 81182ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+5/5 scenarios green, 25 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:17336) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=0

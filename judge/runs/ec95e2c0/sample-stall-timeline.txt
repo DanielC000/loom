@@ -1,0 +1,20 @@
+# One stalled session, trimmed from a kept dump (probe-stall-6bb36b80): the shared daemon's pty/reap lines naming the pid the stalled session's pty had, plus its own fake-engine events. Times are epoch ms; ids shortened to 8 hex.
+scenario probe-stall-6bb36b80
+error session 6bb36b80 boot=922 not ready after 20000ms (round 2, k=10)
+1795717002717 out [pty] spawn 22c9decf bin=<home>\AppData\Local\Temp\lj-C970e7\bin\claude.cmd cwd=<home>\AppData\Local\Temp\ljr-8vM95q resume=none args=["--settings","<home>\\AppData
+1795717003718 out [hook] 22c9decf SessionStart session_id=d0a21d9b
+1795717007501 out [resume-mode] 22c9decf cycle→auto: footer-unreadable after 0 press(es) (mode=unknown)
+1795717008026 out [pty-reap] 22c9decf pid=3608 trigger=hard-stop: root-verify scheduled in 1000ms
+1795717008122 out [pty] exit 22c9decf code=-1073741510 intended=true pid=3608
+[resume-mode] 22c9decf kind=fresh mode=unknown matched=- footer=<redacted len=79 hash=26a30722>
+1795717010355 out [pty] spawn 6bb36b80 bin=<home>\AppData\Local\Temp\lj-C970e7\bin\claude.cmd cwd=<home>\AppData\Local\Temp\ljr-8vM95q resume=none args=["--settings","<home>\\AppData
+[hook] 6bb36b80 SessionStart session_id=c90a2daf
+[pty-reap] root=3608: found=0 killed=0 alreadyGone=0
+[pty-reap] 22c9decf pid=3608 trigger=exit-reap: confirmed gone (no survivor)
+1795717014039 out [pty] exit 6bb36b80 code=1 intended=false pid=3608
+1795717014053 out [resume-mode] 6bb36b80 cycle→auto: pty-gone after 0 press(es) (mode=unknown)
+1795717014584 out [pty-reap] 22c9decf pid=3608 trigger=hard-stop: confirmed gone (no survivor)
+1795717015923 out [pty-reap] root=3608: found=1 killed=1 alreadyGone=0
+1795717015954 out [pty-reap] 6bb36b80 pid=3608 trigger=exit-reap: confirmed gone (no survivor)
+{"t":1795717003056,"pid":10652,"ev":"boot","altScreenEnv":["1","1"],"engineSessionId":"d0a21d9b","mcpSessions":["22c9decf"]}
+{"t":1795717010531,"pid":15192,"ev":"boot","altScreenEnv":["1","1"],"engineSessionId":"c90a2daf","mcpSessions":["6bb36b80"]}

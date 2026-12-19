@@ -1,0 +1,90 @@
+[
+ {
+  "id": "m1978-merge-parked-notice-recommends-worker-merge-confirm-in-its-closing-sentence",
+  "firstPass": "killed",
+  "scenario": "idle-notice-for-a-worker-whose-own-branch-is-in-a-merge-gate-names-the-gate-and-needs-no-action",
+  "check": "(a) the whole notice is read to its closing sentence, past the merge-done tag it names -- [loom:worker-idle] worker c9b23078-91b3-4394-80b1-8a97b438184c (task de3f6a3a-6900-41eb-90eb-b5dd92ee4cd0) is ",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(a) the whole notice is read to its closing sentence, past the merge-done tag it names -- [loom:worker-idle] worker e31a73a0-60f7-42c1-a897-bec0a61d238f (task 6b5174ae-2184-4c0f-af6c-d85ae4016479) is ",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(a) the whole notice is read to its closing sentence, past the merge-done tag it names -- [loom:worker-idle] worker c390d831-a30e-46bb-95de-033cabc91fc4 (task d24e7018-ab89-4a84-9bef-6b46170a2379) is ",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "541da0c75785ae39ae31d55a2a6826bc87f9d527",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-22T19:29:10.425Z"
+ },
+ {
+  "id": "m1979-a-role-less-session-no-longer-has-its-busy-flag-written",
+  "firstPass": "killed",
+  "scenario": "role-less-session-busy-flag-and-last-activity-follow-its-turns",
+  "check": "its row's busy flag is set while the turn runs -- expected true got null",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "its row's busy flag is set while the turn runs -- expected true got null",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "its row's busy flag is set while the turn runs -- expected true got null",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "541da0c75785ae39ae31d55a2a6826bc87f9d527",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-22T19:29:10.425Z"
+ }
+]

@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=10983096KB min=2621440KB waited=0s at 2026-12-17T22:32:57.628Z
+OK   m8467-the-merge-purge-never-drops-an-idle-notice-queued-behind-the-busy-manager  exit=1  killed (rule-3 confirmed) by pty-idle-notice-queued-behind-a-busy-manager-is-dropped-when-its-worker-merges-and-a-siblings-stays: x the merged worker's queued idle notice left the manager's queue and the sibling's stayed -- expected [0,true] got [1,true]  543s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

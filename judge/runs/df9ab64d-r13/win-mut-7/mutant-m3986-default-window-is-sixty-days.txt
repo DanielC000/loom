@@ -1,0 +1,15 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  rest-usage-history-buckets-by-day-keeps-a-thirty-day-window-and-the-tick-prunes-past-the-configured-retention  with samples of six past days planted, GET /api/usage/sessions/history buckets them by day in ascending order with same-day samples summed, the default window leaves out samples older than thirty days while a wider since includes them, and after the sampler's first tick with a thirty-day retention and a sixty-second interval configured the samples older than the retention are gone from the wide read and the rest are unchanged  (6 checks, 65301ms)
+        x (1) the default window holds the four samples of the last thirty days, summed -- expected {"samples":4,"inputTokens":650,"outputTokens":65,"costUsd":3.25} got {"samples":5,"inputTokens":1050,"outputTokens":105,"costUsd":5.25}
+        x (2) byDay is one bucket per day, ascending, the two samples of one day summed -- expected [{"day":"2026-11-12","samples":1,"inputTokens":300,"outputTokens":30,"costUsd":1.5},{"day":"2026-11-29","samples":1,"inputTokens":200,"outputTokens":20,"costUsd":1},{"day":"2026-12-01","samples":2,"inputTokens":150,"outputTokens":15,"costUsd":0.75}] got [{"day":"2026-10-23","samples":1,"inputTokens":400,"outputTokens":40,"costUsd":2},{"day":"2026-11-12","samples":1,"inputTokens":300,"outputTokens":30,"costUsd":1.5},{"day":"2026-11-29","samples":1,"inputTokens":200,"outputTokens":20,"costUsd":1},{"day":"2026-12-01","samples":2,"inputTokens":150,"out
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 6 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:12348) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] rest-usage-history-buckets-by-day-keeps-a-thirty-day-window-and-the-tick-prunes-past-the-configured-retention: kept <home>\AppData\Local\Temp\judge-failures\rest-usage-history-buckets-by-day-keeps-a-thirty-day-window-and-the-tick-prunes--1796180060235.log
+
+EXIT=1

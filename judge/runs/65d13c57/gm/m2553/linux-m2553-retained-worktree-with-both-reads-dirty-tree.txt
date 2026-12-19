@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=14946556KB min=2621440KB waited=0s at 2026-12-18T12:34:35.447Z
+OK   m2553-retained-worktree-with-both-reads-dirty-tree  exit=1  killed (rule-3 confirmed) by rest-retained-worktrees-lists-stopped-workers-that-hold-work-with-their-reason-and-excludes-a-clean-one: x (b2) the worker with both is listed as both, one ahead -- expected {"worktreePath":"/tmp/lj-Jx8ZZI/h-worktrees/36326993-f37b-4ff5-ac98-4029e9671c49/  64s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

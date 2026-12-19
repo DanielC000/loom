@@ -1,0 +1,11 @@
+--- a/crates/loom-store/src/question_inbox.rs
++++ b/crates/loom-store/src/question_inbox.rs
+@@ -124,7 +124,7 @@ pub(crate) fn inbox_list(conn: &Connection, include_consumed: bool) -> Result<Vec<QuestionInboxItem>, StoreError> {
+     let where_clause = if include_consumed {
+         "q.state IN ('pending','answered','consumed','cancelled','notice')"
+     } else {
+-        "q.state IN ('pending','answered') OR (q.state = 'notice' AND q.dismissed_at IS NULL)"
++        "q.state IN ('pending','answered','notice')"
+     };
+     query_all(conn, &format!("{INBOX_SELECT} WHERE {where_clause} ORDER BY q.created_at DESC"), [], inbox_item)
+ }

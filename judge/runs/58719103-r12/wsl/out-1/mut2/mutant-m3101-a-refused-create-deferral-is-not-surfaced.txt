@@ -1,0 +1,14 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  mcp-an-empty-task-list-is-an-explicit-envelope-and-a-create-takes-deferral-fields-and-an-append-is-acked-and-a-bad-key-names-its-character  an empty tasks_list answers a non-empty envelope with no rows while a non-empty one stays bare rows, tasks_create takes the deferral fields like tasks_update and refuses a reasonless manual deferral beside a still-created card, an appendBody update answers a short ack unless the full row is asked for, and a bad memory key names the offending character, its position or its length  (14 checks, 7705ms)
+        x (b) a manual deferral with no reason names deferredReason in a deferralError, and the card is still created and not deferred -- expected [true,"b7f986ba-b56c-4122-befe-1419144ceaeb",false] got [false,"b7f986ba-b56c-4122-befe-1419144ceaeb",false]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 14 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:19571) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] mcp-an-empty-task-list-is-an-explicit-envelope-and-a-create-takes-deferral-fields-and-an-append-is-acked-and-a-bad-key-names-its-character: kept /tmp/judge-failures/mcp-an-empty-task-list-is-an-explicit-envelope-and-a-create-takes-deferral-field-1795980840698.log
+
+EXIT=1

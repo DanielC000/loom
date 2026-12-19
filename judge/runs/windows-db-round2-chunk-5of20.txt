@@ -1,0 +1,51 @@
+chunk 5/20: 22 of 445 scenarios
+gateway-tokens-lifecycle
+audit-file-finding-on-the-dev-platform-home
+db-legacy-card-policy-sticky-matches-and-waivers-carry-over
+db-question-of-a-gone-session-reads-orphaned-and-goes-with-its-session
+db-delivered-message-index-is-recreated-at-boot-once
+mcp-operator-project-reads-mask-session-env-and-alert-webhook
+mcp-operational-home-project-refuses-manager-profiles-like-the-reserved-home
+orch-manager-writes-stay-inside-its-own-project
+companion-write-routes-refuse-a-non-assistant-session
+cli-update-refuses-while-a-daemon-with-no-pid-record-will-not-stop
+ws-frame-size-cap-closes-an-oversized-frame-with-1009
+companion-prompt-skills-memory-reminders
+contract-worker-kickoff-full-text
+e2e-board-relation-edits-and-released-edges
+e2e-settings-platform-bounds-and-merge
+mcp-protocol-edges
+merge-quarantine-leaked-index-lock-removed-and-retried
+merge-gate-interval-and-ungated-landing-check
+platform-lead-manages-projects-agents-and-cards
+rest-profiles-seeded
+queue-human-entries-edit-reorder-delete
+setup-templates-and-end-me
+
+(node:16024) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  gateway-tokens-lifecycle  a gateway token is minted with its plaintext once, listed without a secret, paused, rotated and hard-deleted  (17 checks, 1642ms)
+PASS  audit-file-finding-on-the-dev-platform-home  audit_file_finding files a severity-tagged card onto the reserved Platform board once per title, refuses nothing it should accept, and an end_me with no scan report files its own low-severity finding  (11 checks, 20358ms)
+PASS  db-legacy-card-policy-sticky-matches-and-waivers-carry-over  card-policy matches and waivers recorded in the pre-project-scope tables are carried once into the project-scoped ones: a retitled card keeps its sticky policy and its waiver, a row with no card is not carried, a retitle after the upgrade records its own match, and a further boot keeps everything  (9 checks, 5109ms)
+PASS  db-question-of-a-gone-session-reads-orphaned-and-goes-with-its-session  a pending Request reads sessionOrphaned only when its asker is gone for good (resumability dead), not when it is merely stopped and resumable; deleting the asking session or its whole project removes the Request instead of failing on the foreign key  (8 checks, 21397ms)
+PASS  db-delivered-message-index-is-recreated-at-boot-once  the partial index over delivered message ids exists on a fresh DB, comes back at the next boot after it was dropped, and a further boot does not duplicate it  (3 checks, 4758ms)
+PASS  mcp-operator-project-reads-mask-session-env-and-alert-webhook  project_get, project_update and list_all_projects on the Platform Lead and the Setup Assistant return sessionEnv as same-length filler and the alert webhook url as a scheme-only placeholder, never touch the stored values, and leave siblings and bare projects alone  (37 checks, 11983ms)
+PASS  mcp-operational-home-project-refuses-manager-profiles-like-the-reserved-home  a project whose repo path is the operational home refuses a manager-role profile by the Lead's agent_update, profile_assign, a profile role flip and a template, while worker-role profiles and an ordinary project are unaffected and no manager session can start there  (20 checks, 15000ms)
+PASS  orch-manager-writes-stay-inside-its-own-project  a manager's agent, schedule and profile writes refuse a foreign project's agent or schedule, name the blocking foreign or archived reference on profile_delete, and leave the foreign state untouched  (25 checks, 8119ms)
+PASS  companion-write-routes-refuse-a-non-assistant-session  the companion bindings, allowed-senders and pairing writes refuse a worker session with 400 and an unknown session with 404, write nothing, and still accept an assistant session  (10 checks, 7028ms)
+PASS  cli-update-refuses-while-a-daemon-with-no-pid-record-will-not-stop  loom update against a daemon that answers on the port, has no PID record and ignores the shutdown hook exits 1 refusing to update and naming the still-running daemon, never reaches the npm install step and never signals the daemon  (6 checks, 191ms)
+PASS  ws-frame-size-cap-closes-an-oversized-frame-with-1009  a /ws/fleet or /ws/term frame over 8 MiB is closed 1009 and its payload never acted on, a frame just under it is processed and the socket stays open, and the daemon serves a new socket afterwards  (9 checks, 7382ms)
+PASS  companion-prompt-skills-memory-reminders  a companion's prompt is editable with a length cap and the base brief shown, and its skills, memory and reminders list empty with 404 for a name that is not there  (16 checks, 5441ms)
+PASS  contract-worker-kickoff-full-text  the kickoff of a worker whose agent has a startupPrompt, on a project with a reference repo, a registered second repo and a pinned memory note, is pinned in full  (8 checks, 29897ms)
+PASS  e2e-board-relation-edits-and-released-edges  relation sets are whole-set replaces: edges clear on edit, a released edge stays history and is never re-declared  (19 checks, 299ms)
+PASS  e2e-settings-platform-bounds-and-merge  platform config PATCH: bounds in raw ms, whole-ms integers, sibling preservation, group clear, mutes, clamped resolve  (45 checks, 1761ms)
+PASS  mcp-protocol-edges  an MCP mount negotiates the protocol version, answers unknown methods, malformed bodies, missing params, a missing Accept, batches, notifications, GET and DELETE as recorded (deviations from the spec, findings F2 to F5, are pinned here)  (18 checks, 5186ms)
+PASS  merge-quarantine-leaked-index-lock-removed-and-retried  a cleanup reset that hangs, is killed and leaves its index.lock behind has that lock removed and is retried once, so the merge fails as an ordinary squash-commit failure with a clean canonical tree  (7 checks, 73263ms)
+PASS  merge-gate-interval-and-ungated-landing-check  with a merge-gate interval N the first N landings skip the gate and the next runs it; the ungated-landing safety net can refuse an ungated landing without spending its turn  (9 checks, 83568ms)
+PASS  platform-lead-manages-projects-agents-and-cards  the Platform Lead creates and edits projects, agents, cards, profiles and schedules over MCP and REST sees every change  (47 checks, 7092ms)
+PASS  rest-profiles-seeded  bundled profiles are seeded with stable names and roles  (2 checks, 2052ms)
+PASS  queue-human-entries-edit-reorder-delete  the human's queued composer messages can be edited, reordered and deleted while the session is busy, and edits of missing things say so  (19 checks, 45461ms)
+PASS  setup-templates-and-end-me  template_list and template_apply stand up a template in a user project once and refuse the reserved home; end_me stops the calling session  (12 checks, 10839ms)
+
+22/22 scenarios green, 357 checks, 0 skipped
+CHUNK 5/20 EXIT=0

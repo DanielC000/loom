@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m8503-every-clear-reports-a-kept-latch",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-clear-of-a-latch-no-orphan-references-reports-no-kept-latch-and-no-reason",
+  "check": "(1) the clear lifts A and reports no kept latch, no co-occupant and no reason -- expected [true,true,[\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-QqMqEE\"],false,[],null] got [true,true,[\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-QqMqEE\"],true,[],null]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) the clear lifts A and reports no kept latch, no co-occupant and no reason -- expected [true,true,[\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-Vt0jlU\"],false,[],null] got [true,true,[\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-Vt0jlU\"],true,[],null]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) the clear lifts A and reports no kept latch, no co-occupant and no reason -- expected [true,true,[\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-HYkKiH\"],false,[],null] got [true,true,[\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-HYkKiH\"],true,[],null]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "b6fff4eb739d4b0fbd7446a728f96132ff696659",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-18T00:45:33.631Z"
+ }
+]

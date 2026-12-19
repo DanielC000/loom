@@ -1,0 +1,33 @@
+chunk 25/40: 13 of 523 scenarios
+audit-suggest-preset-and-end-me
+db-deleting-an-agent-keeps-durable-audit-events-and-drops-bookkeeping
+merge-confirm-merges-first-call-despite-residue-and-classifies-an-empty-stage
+mcp-connection-plain-http-opt-in-is-for-private-hosts-only
+mcp-lead-agent-update-is-a-patch-that-keeps-the-human-only-endpoint-flags-off-the-surface
+worker-run-gate-failure-nudge-reaches-the-worker
+mcp-authenticated-request-sends-the-secret-in-the-configured-header-on-the-wire
+ws-companion-in-app-chat
+e2e-board-stale-save-and-defer-release
+mcp-auth-required
+orch-worker-self-check-gate
+rest-skills-seeded
+surfaces-reserved-home-and-elevated-rig-asymmetry
+
+(node:3104) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  audit-suggest-preset-and-end-me  preset_suggestion_suggest files a pending suggestion once and dedupes against suggestions and presets, and end_me stops the auditor's own session  (8 checks, 10534ms)
+PASS  db-deleting-an-agent-keeps-durable-audit-events-and-drops-bookkeeping  deleting an agent removes its sessions' bookkeeping events but keeps the durable-audit ones, which stay findable by project through the project id stamped on them and invisible to another project; deleting a whole project wipes both  (8 checks, 25150ms)
+PASS  merge-confirm-merges-first-call-despite-residue-and-classifies-an-empty-stage  a confirm merges a two-commit branch in one squash commit on its first call despite a stale MERGE_HEAD or unmerged entries without one, finishes a branch whose work main already carries as ALREADY_MERGED without a new commit, and refuses a branch whose only commit is empty as STAGE_EMPTY_RETRY with the worktree kept, as a soft no-diff refusal when its worker never reported and as the orphaned-work hard error when it reported done  (23 checks, 154750ms)
+PASS  mcp-connection-plain-http-opt-in-is-for-private-hosts-only  a connection's plain-http opt-in defaults off, is accepted only for a private or loopback host form without a default port or a scheme, rejects a public literal or a non-boolean on create and on edit, and no agent tool surface can manage connections  (17 checks, 17226ms)
+PASS  mcp-lead-agent-update-is-a-patch-that-keeps-the-human-only-endpoint-flags-off-the-surface  the Lead's agent_update applies only the keys it is given, clears the profile on null, refuses an unknown agent, a blank rename and an unknown profile (as the human route does too) without writing, and its input schema lacks endpoint and ioSchema so smuggling them rejects the whole call  (28 checks, 30307ms)
+PASS  worker-run-gate-failure-nudge-reaches-the-worker  a worker gate that outlasts the sync wait and then fails pushes exactly one failure nudge naming the op id into the worker's own session  (4 checks, 46761ms)
+PASS  mcp-authenticated-request-sends-the-secret-in-the-configured-header-on-the-wire  authenticated_request puts an api-key connection's secret in its configured header (and not in X-API-Key), keeps the default X-API-Key for an unset one and Authorization for a bearer one, lets no caller header differing only by case ride beside the credential, keeps the other caller headers and the configured Host, and redacts the secret an upstream echoes back from the body, a header and a redirect location  (12 checks, 6651ms)
+PASS  ws-companion-in-app-chat  an authenticated in-app chat socket records a user message in the companion log, and an unauthenticated upgrade is refused  (3 checks, 602ms)
+PASS  e2e-board-stale-save-and-defer-release  a title/body save with a stale baseVersion is a 409 carrying the current row; hold/defer state persists and releases  (15 checks, 290ms)
+PASS  mcp-auth-required  an MCP mount refuses missing, wrong and cross-session tokens  (5 checks, 9863ms)
+PASS  orch-worker-self-check-gate  run_gate runs the project's gate command in the worker's worktree and records it; without a gate command it says nothing ran; gate_status, gate_history, gate_queue and gate_cancel read it back  (19 checks, 48579ms)
+PASS  rest-skills-seeded  bundled skills are seeded and readable by name  (7 checks, 91ms)
+PASS  surfaces-reserved-home-and-elevated-rig-asymmetry  the Platform Lead and the Setup Assistant share writers but not guards: each surface's refusal of the reserved home, elevated rigs and forbidden spawns is asserted on its own  (29 checks, 11562ms)
+
+13/13 scenarios green, 178 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+CHUNK 25/40 EXIT=0

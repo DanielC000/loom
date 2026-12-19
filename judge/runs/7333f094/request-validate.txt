@@ -1,0 +1,2 @@
+problems: []
+{"include":[{"os":"windows","runner":"windows-2025","kind":"cargo","name":"windows-cargo","timeoutMinutes":120,"packages":["loom-gateway","loom-contract"],"testFilter":["secret::tests::","atomic_write::"]},{"os":"linux","runner":"ubuntu-24.04","kind":"cargo","name":"linux-cargo","timeoutMinutes":120,"packages":["loom-gateway","loom-contract"],"testFilter":["secret::tests::","atomic_write::"]}],"retention_days":7}

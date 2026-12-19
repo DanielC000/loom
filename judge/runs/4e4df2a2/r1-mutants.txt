@@ -1,0 +1,55 @@
+RAM-GATE FreePhysicalMemory=2618844KB min=524288KB waited=0s at 2026-12-12T10:27:25.858Z
+judgebox run, commit aac9a8f419cac93e1942837f8a1421d999f899b1 tree cc7e2d6957bee509b5fab62b3b8751852af4e276 (card 4e4df2a2, leg mutants-r1, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/4e4df2a2/mutants-r1.json m7092 m7093 m7094 m7095 m7096
+MEM MemAvailable: 11187344 kB
+== control (unmutated): loom lib hook_consumer  ran=13 failed=0
+== m7092 a-full-gateway-share-refuses-a-never-dropped-hook-again  file=crates/loom-gateway/src/hook_queue.rs  filter=hook_consumer
+-          let plan = if event.never_dropped() {
++          let plan = if false {
+m7092 KILLED ran=13 failed=1
+test spawn::hook_consumer::tests::a_session_start_is_applied_when_its_gateway_share_is_full_of_never_dropped_hooks ... FAILED
+test result: FAILED. 12 passed; 1 failed; 0 ignored; 0 measured; 636 filtered out; finished in 0.75s
+thread 'spawn::hook_consumer::tests::a_session_start_is_applied_when_its_gateway_share_is_full_of_never_dropped_hooks' (1813690) panicked at crates/loom/src/spawn/hook_consumer/tests.rs:369:5:
+  left: DroppedNew
+ right: Queued
+== m7093 a-session-start-is-skipped-when-its-barrier-times-out  file=crates/loom/src/spawn/hook_consumer.rs  filter=hook_consumer
+-  tracing::warn!(session = %logged_session(id), "SessionStart is not applied yet: its effects keep waiting for the actor");
++  return false;
+m7093 KILLED ran=13 failed=1
+test spawn::hook_consumer::tests::a_session_start_whose_barrier_times_out_waits_again_and_then_takes_effect ... FAILED
+test result: FAILED. 12 passed; 1 failed; 0 ignored; 0 measured; 636 filtered out; finished in 0.77s
+thread 'spawn::hook_consumer::tests::a_session_start_whose_barrier_times_out_waits_again_and_then_takes_effect' (1814387) panicked at crates/loom/src/spawn/hook_consumer/tests.rs:275:5:
+  left: None
+ right: Some("eng-1")
+== control (unmutated): loom-gateway lib hook_queue  ran=23 failed=0
+== m7094 a-never-dropped-hook-past-the-byte-budget-keeps-its-body  file=crates/loom-gateway/src/hook_queue.rs  filter=hook_queue
+-                  event.shrink();
++                  let _ = &event;
+m7094 KILLED ran=23 failed=4
+test hook_queue::tests::a_droppable_hook_that_no_eviction_can_make_room_for_costs_nobody_else_a_hook_and_a_shrunk_one_takes_only_what_it_needs ... FAILED
+test hook_queue::tests::a_shrunk_hook_keeps_only_what_the_consumer_reads_and_is_sized_by_it ... FAILED
+test hook_queue::tests::one_session_flooding_never_dropped_megabyte_bodies_is_all_admitted_within_its_own_byte_budget ... FAILED
+thread 'hook_queue::tests::a_droppable_hook_that_no_eviction_can_make_room_for_costs_nobody_else_a_hook_and_a_shrunk_one_takes_only_what_it_needs' (1816707) panicked at crates/loom-gateway/src/hook_queue.rs:505:9:
+  left: ["a:PreToolUse", "b:PreToolUse", "c:Stop", "d:Stop"]
+ right: ["b:PreToolUse", "c:Stop", "d:Stop"]
+thread 'hook_queue::tests::a_shrunk_hook_keeps_only_what_the_consumer_reads_and_is_sized_by_it' (1816721) panicked at crates/loom-gateway/src/hook_queue.rs:527:9:
+== m7095 an-engine-id-is-recorded-without-being-checked  file=crates/loom/src/spawn/hook_consumer.rs  filter=hook_consumer
+-  if !is_engine_session_id(&engine_id) {
++  if false {
+m7095 KILLED ran=13 failed=1
+test spawn::hook_consumer::tests::an_engine_id_that_is_not_a_plain_token_is_never_recorded_and_the_session_still_becomes_ready ... FAILED
+test result: FAILED. 12 passed; 1 failed; 0 ignored; 0 measured; 636 filtered out; finished in 0.73s
+thread 'spawn::hook_consumer::tests::an_engine_id_that_is_not_a_plain_token_is_never_recorded_and_the_session_still_becomes_ready' (1817380) panicked at crates/loom/src/spawn/hook_consumer/tests.rs:289:9:
+  left: Some("--x")
+ right: None
+== m7096 a-capture-of-an-ended-run-still-writes  file=crates/loom/src/spawn/hook_consumer.rs  filter=hook_consumer
+-  if let Some(engine_id) = engine_id.filter(|_| handle.snapshot().alive) {
++  if let Some(engine_id) = engine_id {
+m7096 KILLED ran=13 failed=1
+test spawn::hook_consumer::tests::a_capture_held_back_while_its_run_ends_writes_nothing_afterwards ... FAILED
+test result: FAILED. 12 passed; 1 failed; 0 ignored; 0 measured; 636 filtered out; finished in 0.85s
+thread 'spawn::hook_consumer::tests::a_capture_held_back_while_its_run_ends_writes_nothing_afterwards' (1817709) panicked at crates/loom/src/spawn/hook_consumer/tests.rs:323:5:
+  left: Some("eng-1")
+ right: None
+EXIT-mutants-r1=0
+EXIT=0

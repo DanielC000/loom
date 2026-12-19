@@ -1,0 +1,8 @@
+!!! CONFIRMATION OFF: these are FIRST-PASS kills, NOT rule-3 confirmed; do not report this as a kill tally !!!
+OK   m2614-the-late-range-replays-the-union-of-main-the-branch-made-earlier  exit=1  killed (FIRST-PASS, unconfirmed) by merge-batch-retained-branch-reconfirmed-after-main-reverted-keeps-main-s-revert: x (review) the late range lists only what will land: the one file the branch's late commit deleted -- expected [1,["extra-a.txt"],1,0] got [2,["extra-  71s
+BAD  m2617-a-retain-event-with-no-tip-is-read-as-an-unreadable-commit  exit=0  SURVIVED  108s
+OK   m2618-a-branch-whose-ref-is-gone-is-read-as-a-rewritten-branch  exit=1  killed (FIRST-PASS, unconfirmed) by merge-batch-retained-branch-without-its-branch-ref-or-the-project-gate-is-refused-naming-what-is-missing: x (no-live-tip) the confirm is refused as HELD naming that the branch's current tip could not be read, with main untouched -- expected [false,true,tru  110s
+OK   m2619-a-late-range-lands-without-a-gate-command  exit=1  killed (FIRST-PASS, unconfirmed) by merge-batch-retained-branch-without-its-branch-ref-or-the-project-gate-is-refused-naming-what-is-missing: x (no-gate) the confirm is refused as HELD because a late range lands only through the gated union, with main untouched and the branch at its tip -- e  109s
+
+3/4 mutants killed FIRST-PASS ONLY (NOT confirmed); 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+!!! CONFIRMATION OFF: these are FIRST-PASS kills, NOT rule-3 confirmed; do not report this as a kill tally !!!

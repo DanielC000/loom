@@ -1,0 +1,102 @@
+RAM-GATE FreePhysicalMemory=6910652KB min=524288KB waited=0s at 2026-12-07T08:04:19.072Z
+judgebox run, commit 73182dc92519a970b9d458e05bb19e40cc5e5ec8 tree 36569cabdf64890631ba41f3330a8b1b370d0202 (card 964ca6a4, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: cargo fmt --all -- --check
+MEM MemAvailable: 11216800 kB
+Diff in <home>/loom-judge/964ca6a4-fmt-20318/crates/loom-engine/src/dialog/tests.rs:97:
+     let reject_then_mcp_then_tail = "rejectall mcpserver tail";
+     assert_eq!(question_end("mcp-server-enable", reject_then_mcp_then_tail), Some("rejectall mcpserver".len()));
+     // the last match of a repeated pattern counts, and either trust wording
+-    assert_eq!(question_end("external-imports", "externalimports xx externalimports tail"), Some("externalimports xx externalimports".len()));
++    assert_eq!(
++        question_end("external-imports", "externalimports xx externalimports tail"),
++        Some("externalimports xx externalimports".len())
++    );
+     assert_eq!(question_end("workspace-trust", TRUST_NEW), Some(TRUST_NEW.len()));
+     assert_eq!(question_end("workspace-trust", "isthisaprojectyoutrust tail"), Some(TRUST_OLD.len()));
+     assert_eq!(question_end("workspace-trust", &format!("{TRUST_NEW} {TRUST_OLD}")), Some(TRUST_NEW.len() + 1 + TRUST_OLD.len()));
+Diff in <home>/loom-judge/964ca6a4-fmt-20318/crates/loom-engine/src/modal/tests.rs:80:
+     rows(
+         "MH",
+         &[
+-            row(MODAL, Some("unknown-modal")),                       // MH 59
+-            row(ansi_split, Some("unknown-modal")),                  // MH 60-61
+-            row(&bordered, Some("unknown-modal")),                   // MH 62
+-            row(&known, Some("workspace-trust")),                    // MH 63-64
+-            row(&first, Some("unknown-modal")),                      // MH 70
++            row(MODAL, Some("unknown-modal")),                                    // MH 59
++            row(ansi_split, Some("unknown-modal")),                               // MH 60-61
++            row(&bordered, Some("unknown-modal")),                                // MH 62
++            row(&known, Some("workspace-trust")),                                 // MH 63-64
++            row(&first, Some("unknown-modal")),                                   // MH 70
+             row(&format!("{first}{}", repaint.repeat(8)), Some("unknown-modal")), // MH 71-72
+-            row(&second, Some("unknown-modal")),                     // MH 73
+-            row(&after_erase, Some("unknown-modal")),                // MH 79
++            row(&second, Some("unknown-modal")),                                  // MH 73
++            row(&after_erase, Some("unknown-modal")),                             // MH 79
+         ],
+     );
+ }
+Diff in <home>/loom-judge/964ca6a4-fmt-20318/crates/loom-engine/src/modal/tests.rs:116:
+     rows(
+         "MH",
+         &[
+-            row(&format!("{MODAL}{boxed}"), None),                                                     // MH 68
+-            row(&format!("● The dialog says:\n{second}\n{boxed}"), None),                              // MH 74-75
+-            row(&format!("● He quoted it:\n{first}{boxed}"), None),                                    // MH 74-75
+-            row(&format!("{MODAL}{}", "x".repeat(MODAL_TAIL_MAX_CHARS + 50)), None),                   // MH 77
+-            row(&format!("{MODAL}\x1b[2J\x1b[H{ORDINARY}"), None),                                     // MH 78
+-            row(&format!("● The dialog says: {FOOTER}{boxed}"), None),                                 // MH 80-81
++            row(&format!("{MODAL}{boxed}"), None),                                   // MH 68
++            row(&format!("● The dialog says:\n{second}\n{boxed}"), None),            // MH 74-75
++            row(&format!("● He quoted it:\n{first}{boxed}"), None),                  // MH 74-75
++            row(&format!("{MODAL}{}", "x".repeat(MODAL_TAIL_MAX_CHARS + 50)), None), // MH 77
++            row(&format!("{MODAL}\x1b[2J\x1b[H{ORDINARY}"), None),                   // MH 78
++            row(&format!("● The dialog says: {FOOTER}{boxed}"), None),               // MH 80-81
+         ],
+     );
+ }
+Diff in <home>/loom-judge/964ca6a4-fmt-20318/crates/loom-engine/src/modal/tests.rs:160:
+ #[test]
+ fn the_trust_file_shapes() {
+     let mock = format!("{TRUST_QUESTION}\r\n❯ No, exit\r\n  Yes, I trust this folder\r\n{FOOTER}\r\n{}❯ ", "─".repeat(40));
+-    let external = format!("Allow external CLAUDE.md file imports?\r\n❯ No, disable external imports\r\n  Yes, allow external imports\r\n{FOOTER}");
++    let external =
++        format!("Allow external CLAUDE.md file imports?\r\n❯ No, disable external imports\r\n  Yes, allow external imports\r\n{FOOTER}");
+     let mcp = "2 new MCP servers found\r\n❯ Enable\r\n  Reject all";
+     rows(
+         "WT",
+Diff in <home>/loom-judge/964ca6a4-fmt-20318/crates/loom-engine/src/modal/tests.rs:222:
+ #[test]
+ fn only_a_full_screen_erase_resets_the_frame() {
+     // hand-derived H7, H8, H17, H18
+-    rows(
+-        "H7-H8",
+-        &[row(&format!("{MODAL}\x1b[3J{ORDINARY}"), None), row(&format!("{MODAL}\x1b[1J{ORDINARY}"), Some("unknown-modal"))],
+-    );
++    rows("H7-H8", &[row(&format!("{MODAL}\x1b[3J{ORDINARY}"), None), row(&format!("{MODAL}\x1b[1J{ORDINARY}"), Some("unknown-modal"))]);
+     assert_eq!(after_last_frame_reset("a\x1b[2Jb\x1b[3Jc"), Some("c"));
+     assert_eq!(after_last_frame_reset("a\x1b[2Jb"), Some("b"));
+     assert_eq!(after_last_frame_reset("a\x1b[Hb\x1b[1Jc\x1b[2;3J"), None);
+Diff in <home>/loom-judge/964ca6a4-fmt-20318/crates/loom-engine/src/modal/tests.rs:237:
+     // hand-derived H14 and H15
+     let filler = "x".repeat(MODAL_TAIL_MAX_CHARS + 50);
+     assert_eq!(MODAL_TAIL_MAX_CHARS, 3000);
+-    rows(
+-        "H14-H15",
+-        &[row(&format!("{TRUST_QUESTION}{filler}"), None), row(&format!("{filler}{TRUST_QUESTION}"), Some("workspace-trust"))],
+-    );
++    rows("H14-H15", &[row(&format!("{TRUST_QUESTION}{filler}"), None), row(&format!("{filler}{TRUST_QUESTION}"), Some("workspace-trust"))]);
+     let bisected = format!("{MODAL}😀{}", "x".repeat(MODAL_TAIL_MAX_CHARS - 1));
+     assert_eq!(detect(&bisected), None, "the cut leaves a lone low surrogate: no panic and no match");
+ }
+Diff in <home>/loom-judge/964ca6a4-fmt-20318/crates/loom-engine/src/modal.rs:107:
+     if !has_rows {
+         return Verdict::Live;
+     }
+-    if LIVE_CHROME.iter().any(|chrome| index_of(&low[q..],&units(chrome)).is_some()) {
++    if LIVE_CHROME.iter().any(|chrome| index_of(&low[q..], &units(chrome)).is_some()) {
+         Verdict::Quoted
+     } else {
+         Verdict::Live
+EXIT-fmt=1
+EXIT=1

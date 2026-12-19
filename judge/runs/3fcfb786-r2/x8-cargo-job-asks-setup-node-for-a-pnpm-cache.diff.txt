@@ -1,0 +1,11 @@
+--- a/.github/workflows/judge-remote.yml
++++ b/.github/workflows/judge-remote.yml
+@@ -63,7 +63,7 @@
+         with:
+           node-version: "22"
+           # a cargo job skips pnpm install, so no store exists and the cache's post step would fail the job
+-          cache: ${{ matrix.kind != 'cargo' && 'pnpm' || '' }}
++          cache: pnpm
+ 
+       - if: matrix.kind == 'cargo' || (matrix.kind == 'scenarios' && matrix.target == 'rust')
+         run: rustup toolchain install "$RUST_TOOLCHAIN" --profile minimal --no-self-update && rustup default "$RUST_TOOLCHAIN"

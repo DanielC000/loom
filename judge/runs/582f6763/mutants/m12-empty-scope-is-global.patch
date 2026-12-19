@@ -1,0 +1,12 @@
+diff --git a/crates/loom-gateway/src/orchestration_routes.rs b/crates/loom-gateway/src/orchestration_routes.rs
+index e1d3e4a2d..66468fca5 100644
+--- a/crates/loom-gateway/src/orchestration_routes.rs
++++ b/crates/loom-gateway/src/orchestration_routes.rs
+@@ -47,6 +47,7 @@ impl OrchestrationContext {
+ fn scope_of(members: &serde_json::Map<String, Value>) -> Result<String, ApiError> {
+     match members.get("scope") {
+         None | Some(Value::Null) => Ok(GLOBAL_SCOPE.to_owned()),
++        Some(Value::String(scope)) if scope.is_empty() => Ok(GLOBAL_SCOPE.to_owned()),
+         Some(Value::String(scope)) => Ok(scope.clone()),
+         Some(_) => Err(ApiError::new(ErrorKind::Invalid, "scope must be a string")),
+     }

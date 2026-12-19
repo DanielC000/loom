@@ -1,0 +1,14 @@
+judge: target=unset elements=2 daemon=C:\Program Files\nodejs\node.exe <home>\.loom-worktrees\c36e8691-44d8-44ae-91ed-1bae3c632b33\rust-port\79193176150c\packages\daemon\.judge-mutant-m6228-the-union-merge-commit-gets-no-fallback-identity\index.js
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+PASS  merge-main-into-the-worktree-with-no-git-identity-commits-under-the-fallback-identity  the union merge commit of main into a worktree on a host with no git identity is made under Loom's fallback identity  (3 checks, 30640ms)
+PASS  merge-main-into-the-worktree-keeps-a-configured-name-with-an-email-from-the-environment  the union merge commit with the name in the repository config and the email only in the EMAIL variable is made under that name and that address  (3 checks, 33046ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+2/2 scenarios green, 6 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:25888) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=0

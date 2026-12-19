@@ -1,0 +1,13 @@
+diff --git a/crates/loom-engine/src/claude_usage.rs b/crates/loom-engine/src/claude_usage.rs
+index 122ec8746..fc6f929e5 100644
+--- a/crates/loom-engine/src/claude_usage.rs
++++ b/crates/loom-engine/src/claude_usage.rs
+@@ -359,7 +359,7 @@ struct HeldUntil {
+ impl HeldUntil {
+     fn holds(&self, now_ms: f64) -> bool {
+         if self.via_reset {
+-            now_ms <= self.at
++            now_ms < self.at
+         } else {
+             now_ms < self.at
+         }

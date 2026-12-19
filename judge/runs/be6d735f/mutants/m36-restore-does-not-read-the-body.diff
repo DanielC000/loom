@@ -1,0 +1,15 @@
+# test: -p loom-gateway --lib project_routes::
+diff --git a/a/crates/loom-gateway/src/project_routes.rs b/b/crates/loom-gateway/src/project_routes.rs
+index e994307..dddbb74 100644
+--- a/a/crates/loom-gateway/src/project_routes.rs
++++ b/b/crates/loom-gateway/src/project_routes.rs
+@@ -103,9 +103,6 @@ pub async fn restore(
+     headers: axum::http::HeaderMap,
+     body: axum::body::Body,
+ ) -> Reply {
+-    if let Err(refusal) = object_body(&headers, body).await {
+-        return Ok(*refusal);
+-    }
+     state
+         .store
+         .project_get(id.clone())

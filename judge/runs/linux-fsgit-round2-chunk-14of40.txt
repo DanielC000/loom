@@ -1,0 +1,33 @@
+chunk 14/40: 13 of 523 scenarios
+project-git-log-routes
+db-legacy-questions-columns-migrate-in-place
+merge-solo-confirm-is-not-fooled-by-a-forged-tip-advance-ref-and-never-refuses-an-unreviewed-worker
+mcp-setup-surface-is-a-strict-subset-of-the-platform-surface
+mcp-lead-project-task-tools-resolve-a-project-id-prefix
+requests-amend-successor-lineage-and-empty-patch
+rest-kanban-layout-needs-one-landing-and-one-terminal-column-and-unique-keys
+companion-tools-appear-with-their-grant
+contract-tools-list-setup
+requests-cancel-amend-and-dismiss
+orch-escalation-and-refusals
+rest-version
+session-hook-token-required
+
+(node:24747) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  project-git-log-routes  the repos and reference-repos log routes answer 404 for an index with no registered repo, and a reference repo's log lists its commits  (7 checks, 1001ms)
+PASS  db-legacy-questions-columns-migrate-in-place  a questions table without read_at, acknowledged_until, type, filed_by_session_id or fulfillment_target opens in place: old rows keep their answers, new columns read null or the decision default, and the human writes and pulls work on them  (22 checks, 11593ms)
+PASS  merge-solo-confirm-is-not-fooled-by-a-forged-tip-advance-ref-and-never-refuses-an-unreviewed-worker  a worker that writes a refs/loom/tip-advance ref naming its reviewed tip does not launder a later commit, which is still refused, while a worker that was never reviewed lands as before  (3 checks, 42547ms)
+PASS  mcp-setup-surface-is-a-strict-subset-of-the-platform-surface  every tool on the Setup Assistant's router is also on the Platform Lead's, the Lead has more, and the elevated git, vault and session tools stay off the Setup surface  (6 checks, 9858ms)
+PASS  mcp-lead-project-task-tools-resolve-a-project-id-prefix  the Lead's project_task_create, project_task_get and project_task_update accept a unique 8-character project id prefix as well as the full id, and an unknown or non-matching id is 'project not found' without creating or changing anything  (10 checks, 4695ms)
+PASS  requests-amend-successor-lineage-and-empty-patch  a second session of the same agent can amend the ask the first filed, and an amend naming no field is refused  (4 checks, 9489ms)
+PASS  rest-kanban-layout-needs-one-landing-and-one-terminal-column-and-unique-keys  a config PATCH of kanbanColumns that is empty, repeats a key, lacks or doubles the default-landing or terminal role, is roleless, or repeats another role is a 400 that leaves the stored board alone, while a minimal two-column board and an omitted layout are accepted  (34 checks, 4631ms)
+PASS  companion-tools-appear-with-their-grant  a companion's MCP surface is its base tools until a capability is granted, each capability adds exactly its own tools, read mode withholds the act tools, and revoking a grant removes them again  (17 checks, 5150ms)
+PASS  contract-tools-list-setup  a setup operator's loom-tasks and loom-setup tools/list are pinned in full  (7 checks, 4559ms)
+PASS  requests-cancel-amend-and-dismiss  a manager amends then cancels its own pending ask, the human dismisses another, and neither can clobber an answer  (16 checks, 4880ms)
+PASS  orch-escalation-and-refusals  platform_escalate files a card on the Platform board and escalation_status tracks it; inbox_pull, resume_doc_check and recycle_reattempt answer or refuse as documented  (9 checks, 4864ms)
+PASS  rest-version  GET /api/version reports a semver string  (3 checks, 5ms)
+PASS  session-hook-token-required  POST /internal/hook refuses a missing or wrong per-session token  (3 checks, 4509ms)
+
+13/13 scenarios green, 141 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+CHUNK 14/40 EXIT=0

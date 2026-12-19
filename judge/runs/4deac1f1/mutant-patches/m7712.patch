@@ -1,0 +1,13 @@
+diff --git a/crates/loom/src/spawn/hook_consumer.rs b/crates/loom/src/spawn/hook_consumer.rs
+index 5ac2d2548..719c07c6f 100644
+--- a/crates/loom/src/spawn/hook_consumer.rs
++++ b/crates/loom/src/spawn/hook_consumer.rs
+@@ -312,7 +312,7 @@ impl HookConsumer for SessionHooks {
+             self.unhealthy(&event.session_id);
+         }
+         if let Some((caps, ticket, found)) = cap {
+-            caps.on_rate_limited(&event.session_id, &found, ticket);
++            drop((caps, ticket, found));
+         }
+         if kind == HookKind::SessionStart {
+             self.start_effects(event, delivered);

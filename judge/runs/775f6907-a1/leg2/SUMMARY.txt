@@ -1,0 +1,14 @@
+sourceTree=6d829d85365a823858d33db68f9064799137154f
+completeness=UNCHECKED, a --tree run has no request to plan from
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+linux-m00-control-identity	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=2a82d6d863a54d6f0d5ee68a812bbdc9387116a5	run=unset.unset
+linux-m1435-checkout-switches-to-a-branch-with-no-trust-record	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=2a82d6d863a54d6f0d5ee68a812bbdc9387116a5	run=unset.unset
+linux-m1436-checkout-ignores-an-unresolved-mainline-alert	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=2a82d6d863a54d6f0d5ee68a812bbdc9387116a5	run=unset.unset
+linux-m2241-watermark-reset-keeps-the-alert-marker	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=2a82d6d863a54d6f0d5ee68a812bbdc9387116a5	run=unset.unset
+linux-m2242-watermark-reset-never-adopts-the-live-head	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=2a82d6d863a54d6f0d5ee68a812bbdc9387116a5	run=unset.unset
+linux-m2243-watermark-reset-raw-excerpt-unbounded	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=2a82d6d863a54d6f0d5ee68a812bbdc9387116a5	run=unset.unset
+linux-m2254-watermark-reset-adopts-a-sha-that-is-not-the-live-head	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=2a82d6d863a54d6f0d5ee68a812bbdc9387116a5	run=unset.unset
+linux-m4775-watermark-reset-accepts-a-displayed-head-that-is-not-the-live-one	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=2a82d6d863a54d6f0d5ee68a812bbdc9387116a5	run=unset.unset
+linux-m4776-watermark-reset-accepts-half-a-displayed-head	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=2a82d6d863a54d6f0d5ee68a812bbdc9387116a5	run=unset.unset
+linux-m4777-watermark-reset-adopt-leaves-the-watermark-purged	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=2a82d6d863a54d6f0d5ee68a812bbdc9387116a5	run=unset.unset
+linux-m4778-watermark-reset-response-omits-the-adopted-head	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=2a82d6d863a54d6f0d5ee68a812bbdc9387116a5	run=unset.unset

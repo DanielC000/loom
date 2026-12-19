@@ -1,0 +1,61 @@
+RAM-GATE FreePhysicalMemory=2018868KB min=524288KB waited=0s at 2026-12-08T11:56:23.697Z
+judgebox run, commit 1342ea13cefb03fb94bded7eca4a31c6bc59ce5b tree d86dbf7aedecae2a0dc8ad4cba10e60bcfb89d7f (card 263146cc, leg mutants3, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/263146cc/mutants-r3.json m6451 m6452 m6453 m6454 m6455 m6456
+MEM MemAvailable: 11327008 kB
+== control (unmutated): loom session_recorder an_exit_that_moved_nothing  ran=1 failed=0
+== m6451 an-exit-that-moved-nothing-signals-the-inbox  file=crates/loom/src/session_recorder.rs  filter=an_exit_that_moved_nothing
+-  if write.inbox_changed {
++  if write.row_found {
+m6451 KILLED ran=1 failed=1
+test an_exit_that_moved_nothing_signals_the_session_but_not_the_inbox ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 13 filtered out; finished in 0.16s
+thread 'an_exit_that_moved_nothing_signals_the_session_but_not_the_inbox' (3377400) panicked at crates/loom/tests/session_recorder.rs:292:5:
+  left: ["inbox:s1", "session:s1", "inbox:s1", "session:s1"]
+ right: ["inbox:s1", "session:s1", "session:s1"]
+== control (unmutated): loom session_recorder an_exit_that_moved_the_state  ran=1 failed=0
+== m6452 an-exit-that-moved-the-state-never-signals-the-inbox  file=crates/loom/src/session_recorder.rs  filter=an_exit_that_moved_the_state
+-  if write.inbox_changed {
++  if write.inbox_changed && write.row_found && !write.row_found {
+m6452 KILLED ran=1 failed=1
+test an_exit_that_moved_the_state_signals_the_inbox_once_and_the_session_after_the_commit ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 13 filtered out; finished in 0.15s
+thread 'an_exit_that_moved_the_state_signals_the_inbox_once_and_the_session_after_the_commit' (3378337) panicked at crates/loom/tests/session_recorder.rs:280:5:
+  left: ["session:s1"]
+ right: ["inbox:s1", "session:s1"]
+== control (unmutated): loom session_recorder a_spawn_failure_signals_the_session  ran=1 failed=0
+== m6453 a-spawn-failure-signals-before-its-commit  file=crates/loom/src/session_recorder.rs  filter=a_spawn_failure_signals_the_session
+-  store.session_record_spawn_failure(id.clone(), failure).await.map_err(|e| RecordError(e.to_string()))?;
++  signals.session_changed(&id);
+            store.session_record_spawn_failure(id.clone(), failure).await.map_err(|e| RecordError(e.to_string()))?;
+m6453 KILLED ran=1 failed=1
+test a_spawn_failure_signals_the_session_after_its_commit ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 13 filtered out; finished in 0.16s
+thread 'a_spawn_failure_signals_the_session_after_its_commit' (3379274) panicked at crates/loom/tests/session_recorder.rs:335:5:
+== control (unmutated): loom session_recorder a_failed_write_signals_nothing  ran=1 failed=0
+== m6454 a-failed-spawn-failure-write-still-signals  file=crates/loom/src/session_recorder.rs  filter=a_failed_write_signals_nothing
+-  store.session_record_spawn_failure(id.clone(), failure).await.map_err(|e| RecordError(e.to_string()))?;
++  let _ = store.session_record_spawn_failure(id.clone(), failure).await;
+m6454 KILLED ran=1 failed=1
+test a_failed_write_signals_nothing ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 13 filtered out; finished in 0.15s
+thread 'a_failed_write_signals_nothing' (3380204) panicked at crates/loom/tests/session_recorder.rs:320:5:
+== control (unmutated): loom session_recorder still_queued  ran=2 failed=0
+== m6455 the-id-is-released-while-its-exit-write-is-still-queued  file=crates/loom-session/src/api.rs  filter=still_queued
+-  if !self.finished {
++  if false {
+m6455 KILLED ran=2 failed=1
+test a_write_still_queued_past_the_bound_settles_failed_and_still_holds_the_id ... FAILED
+test result: FAILED. 1 passed; 1 failed; 0 ignored; 0 measured; 12 filtered out; finished in 0.26s
+thread 'a_write_still_queued_past_the_bound_settles_failed_and_still_holds_the_id' (3381347) panicked at crates/loom/tests/session_recorder.rs:236:5:
+== control (unmutated): loom lib an_empty_review_id  ran=1 failed=0
+== m6456 an-empty-review-worker-id-is-kept  file=crates/loom/src/cap_queue.rs  filter=an_empty_review_id
+-  review_of_worker_session_id: review.worker_session_id.filter(|id| !id.is_empty()),
++  review_of_worker_session_id: review.worker_session_id,
+m6456 KILLED ran=1 failed=1
+test cap_queue::tests::an_empty_review_id_is_no_review_id ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 106 filtered out; finished in 0.00s
+thread 'cap_queue::tests::an_empty_review_id_is_no_review_id' (3382154) panicked at crates/loom/src/cap_queue/tests.rs:64:5:
+  left: (Some(""), None)
+ right: (None, None)
+EXIT-mutants3=0
+EXIT=0

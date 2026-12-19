@@ -1,0 +1,5 @@
+OK   m1409-taskless-guard-ignores-the-old-side-of-a-rename  exit=1  killed by merge-taskless-guarded-paths-refuse-a-taskless-landing-only: x (B5) a rename OUT OF a guarded path is refused and names the old path -- expected [false,true,false] got [true,false,true]  169s
+OK   m1418-taskless-guard-refuses-an-already-landed-worker  exit=1  killed by merge-taskless-guard-judges-the-real-branch-and-its-own-changes: x (F2a) the already-landed worker is not refused on a real re-confirm -- expected [true,null,"ALREADY_MERGED"] got [false,{"policyId":"(taskless-guard  121s
+OK   m1419-taskless-guard-diffs-two-dot-against-main  exit=1  killed by merge-taskless-guard-judges-the-real-branch-and-its-own-changes: x (F3) a branch not yet merged with the newer main is not refused (only the branch's own changes count) -- expected [true,null,true] got [false,{"poli  117s
+
+3/3 mutants killed; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)

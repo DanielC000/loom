@@ -1,0 +1,60 @@
+[package]
+name = "loom"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[lib]
+path = "src/lib.rs"
+
+[[bin]]
+name = "loom"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1"
+loom-contract.workspace = true
+loom-engine.workspace = true
+loom-fspath.workspace = true
+loom-gateway.workspace = true
+# The secret envelope and the delivered-credential resolver a start's env is built from.
+loom-keys.workspace = true
+loom-mcp.workspace = true
+loom-pty.workspace = true
+loom-session.workspace = true
+loom-skills.workspace = true
+loom-setup-host.workspace = true
+loom-store.workspace = true
+serde_json.workspace = true
+# The content hash of a scanned skill, the dedupe key of its permission-widening warning.
+sha2.workspace = true
+# The host's available memory for a spawn-failure report (`os.freemem()`); only the memory probe is needed, so no default features.
+sysinfo = { version = "0.40", default-features = false, features = ["system"] }
+thiserror.workspace = true
+# `fs` for the asset probes; `io-util` and `process` for the one-shot `claude --version` child.
+tokio = { workspace = true, features = ["fs", "io-util", "process"] }
+tracing.workspace = true
+# The cancellation signal a fleet resume watches between attempts (already a workspace dependency).
+tokio-util.workspace = true
+tracing-subscriber = { workspace = true, features = ["env-filter", "fmt"] }
+uuid.workspace = true
+
+[target.'cfg(unix)'.dependencies]
+# The symbolic name of an errno (Node's `err.code`), which the skill scan persists; Windows names come from a table.
+libc = "0.2"
+
+[dev-dependencies]
+# The skip helper the tests share; a dev-dependency turns it on, so a plain build does not carry it.
+loom-contract = { workspace = true, features = ["test-support"] }
+# The in-memory backend a session test runs over; never a normal dependency.
+loom-pty = { workspace = true, features = ["test-support"] }
+loom-store = { workspace = true, features = ["test-hooks"] }
+# The key write's rename seam, which the boot test fails to count the retries.
+loom-gateway = { workspace = true, features = ["test-hooks"] }
+# `TestDb`: an `OpenedDb` for the unit tests of the opened-file compare, without a `rusqlite` dependency here.
+loom-sqlite-handle = { workspace = true, features = ["test-support"] }
+tokio = { workspace = true, features = ["io-util", "test-util"] }
+
+[lints]
+workspace = true

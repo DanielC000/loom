@@ -1,0 +1,49 @@
+RAM-GATE FreePhysicalMemory=3440232KB min=524288KB waited=1s at 2026-12-12T23:18:56.664Z
+judgebox run, commit 0d15b02145cc12855ccd3231aa702605ea68b467 tree 128c7fb1047dd20a1db4f953a2b98709c40f5a8a (card 01f6bce7, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/01f6bce7/mutants.json m7210 m7209 m7211 m7153
+MEM MemAvailable: 11240864 kB
+== control (unmutated): loom-mcp lib question_ask  ran=26 failed=0
+== m7210 the-notice-cap-is-counted-outside-the-insert-job  file=crates/loom-store/src/question_insert.rs  filter=question_ask
+-  if let Some(recent) = cap.map(|cap| cap_reached(conn, cap)).transpose()?.flatten() {
++  if let Some(recent) = None::<i64> {
+m7210 KILLED ran=26 failed=1
+test question_ask::tests::a_notice_that_commits_between_the_early_cap_read_and_the_insert_holds_the_cap ... FAILED
+test result: FAILED. 25 passed; 1 failed; 0 ignored; 0 measured; 205 filtered out; finished in 0.23s
+thread 'question_ask::tests::a_notice_that_commits_between_the_early_cap_read_and_the_insert_holds_the_cap' (3677653) panicked at crates/loom-mcp/src/question_ask/tests.rs:465:5:
+  left: Object {"questionId": String("4f1d15e0-ab3b-4693-b2b1-7eaf4c4ce1ac")}
+ right: Object {"error": String("notice rate limit reached: 6 notice(s) per hour per agent lineage (you've already filed 6 in the last hour) — this is a human-tunable project setting, not something you can raise yourself. Consolidate repeated status updates into fewer, more meaningful notices instea
+== m7209 the-superseded-guard-is-read-outside-the-insert-job  file=crates/loom-store/src/question_insert.rs  filter=question_ask
+-  if carve_out.is_none() && superseded_by_recycle
++  if false && carve_out.is_none() && superseded_by_recycle
+m7209 KILLED ran=26 failed=2
+test question_ask::tests::a_recycle_that_commits_between_the_early_read_and_the_insert_still_refuses_the_ask ... FAILED
+test question_ask::tests::a_successor_that_reaches_ready_between_the_early_read_and_the_insert_closes_the_carve_out ... FAILED
+test result: FAILED. 24 passed; 2 failed; 0 ignored; 0 measured; 205 filtered out; finished in 0.22s
+thread 'question_ask::tests::a_recycle_that_commits_between_the_early_read_and_the_insert_still_refuses_the_ask' (3678319) panicked at crates/loom-mcp/src/question_ask/tests.rs:435:5:
+  left: Null
+ right: "you are being retired (recycled); your successor successor-1 owns the fleet"
+thread 'question_ask::tests::a_successor_that_reaches_ready_between_the_early_read_and_the_insert_closes_the_carve_out' (3678327) panicked at crates/loom-mcp/src/question_ask/tests.rs:446:5:
+== m7211 the-carve-out-window-is-held-to-the-superseded-check-too  file=crates/loom-store/src/question_insert.rs  filter=question_ask
+-  if carve_out.is_none() && superseded_by_recycle
++  if superseded_by_recycle
+m7211 KILLED ran=26 failed=2
+test question_ask::tests::a_predecessor_whose_successor_never_confirmed_start_may_ask_and_is_told_what_to_ask_for ... FAILED
+test question_ask::tests::the_carve_out_closes_for_a_halted_alert_a_ready_successor_and_another_successors_alert ... FAILED
+test result: FAILED. 24 passed; 2 failed; 0 ignored; 0 measured; 205 filtered out; finished in 0.22s
+thread 'question_ask::tests::a_predecessor_whose_successor_never_confirmed_start_may_ask_and_is_told_what_to_ask_for' (3678958) panicked at crates/loom-mcp/src/question_ask/tests.rs:478:5:
+  left: Null
+ right: "your successor successor-1 has not confirmed reaching SessionStart since the settle timeout — call question_ask to ask a human to hard-stop it (POST /api/sessions/successor-1/stop with body {\"mode\":\"hard\"}, or the Sessions UI's stop action), which will trigger the existing automatic fle
+thread 'question_ask::tests::the_carve_out_closes_for_a_halted_alert_a_ready_successor_and_another_successors_alert' (3678996) panicked at crates/loom-mcp/src/question_ask/tests.rs:493:5:
+== m7153 supersede-cancels-the-old-ask-before-the-new-one-is-filed  file=crates/loom-mcp/src/question_ask.rs  filter=question_ask
+-  let carve_out = match store.question_file(question.clone(), cap.clone()).await {
++  if let Some(old) = a.supersedes.as_deref().filter(|s| !s.is_empty()) { let _ = supersede(store, session_id, old, &question).await?; } let carve_out = match store.question_file(question.clone(), cap.clone()).await {
+m7153 KILLED ran=26 failed=2
+test question_ask::tests::a_new_ask_that_cannot_be_filed_leaves_the_ask_it_would_replace_pending ... FAILED
+test question_ask::tests::a_superseded_ask_is_cancelled_with_a_reason_naming_the_new_one_and_the_result_says_so ... FAILED
+test result: FAILED. 24 passed; 2 failed; 0 ignored; 0 measured; 205 filtered out; finished in 0.21s
+thread 'question_ask::tests::a_new_ask_that_cannot_be_filed_leaves_the_ask_it_would_replace_pending' (3679588) panicked at crates/loom-mcp/src/question_ask/tests.rs:385:5:
+  left: Some("cancelled")
+ right: Some("pending")
+thread 'question_ask::tests::a_superseded_ask_is_cancelled_with_a_reason_naming_the_new_one_and_the_result_says_so' (3679624) panicked at crates/loom-mcp/src/question_ask/tests.rs:345:5:
+EXIT-mutants=0
+EXIT=0

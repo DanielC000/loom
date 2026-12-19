@@ -1,0 +1,13 @@
+diff --git a/packages/daemon/assets/vault-lint.mjs b/packages/daemon/assets/vault-lint.mjs
+index b85a7f0cd..2a5b49672 100644
+--- a/packages/daemon/assets/vault-lint.mjs
++++ b/packages/daemon/assets/vault-lint.mjs
+@@ -130,7 +130,7 @@ async function main() {
+ 
+   const warnings = [
+     ...checkAppendScars(content),
+-    ...((content.split(/\r?\n/).length > MAX_LINES)
++    ...((content.split(/\r?\n/).length > MAX_LINES * 100)
+       ? [`oversized note: ${content.split(/\r?\n/).length} lines (loom-doc-hygiene keeps notes bounded; aim < ${MAX_LINES})`]
+       : []),
+     // broken-wikilink check is opt-in (default OFF) — too noisy on intentional red-links + cross-project links.

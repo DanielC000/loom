@@ -1,0 +1,3 @@
+OK   m2582-a-human-resume-is-an-automatic-one  exit=1  killed (rule-3 confirmed) by db-resume-lets-a-human-force-a-retired-recycle-successor-once-and-the-next-automatic-wake-refuses-it-again: x a human resume of the retired successor succeeds once the predecessor is stopped -> HTTP 200 -- got 500: {"statusCode":500,"error":"Internal Server   407s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)

@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m2093-the-emergency-kill-does-not-retire-the-workers-it-stops",
+  "firstPass": "killed",
+  "scenario": "db-a-ending-a-worker-on-purpose-cancels-its-wakes-and-a-crash-does-not",
+  "check": "the emergency kill: feat(judge): killed worker one loses its wake and has one worker_retired event naming the kill and the one wake it cancelled -- expected [0,1,\"kill_all_workers\",1] got [1,0,null,null]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the emergency kill: feat(judge): killed worker one loses its wake and has one worker_retired event naming the kill and the one wake it cancelled -- expected [0,1,\"kill_all_workers\",1] got [1,0,null,null]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the emergency kill: feat(judge): killed worker one loses its wake and has one worker_retired event naming the kill and the one wake it cancelled -- expected [0,1,\"kill_all_workers\",1] got [1,0,null,null]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "ee3611d263644912e9799a0a36bb614ac5633e46",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-13T21:36:09.231Z"
+ }
+]

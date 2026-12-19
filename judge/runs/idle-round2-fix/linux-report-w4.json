@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m1971-a-fired-wake-is-not-claimed-before-it-is-delivered",
+  "firstPass": "killed",
+  "scenario": "wake-that-has-fired-no-longer-parks-its-worker-as-wake-parked",
+  "check": "(reported) the wake note reached the worker once -- expected 1 got 7",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(reported) the wake note reached the worker once -- expected 1 got 6",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(reported) the wake note reached the worker once -- expected 1 got 6",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "541da0c75785ae39ae31d55a2a6826bc87f9d527",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-22T19:29:10.425Z"
+ }
+]

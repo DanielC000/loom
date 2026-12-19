@@ -1,0 +1,86 @@
+RAM-GATE FreePhysicalMemory=13328712KB min=2621440KB waited=3s at 2026-12-18T12:35:36.849Z
+judge: target=unset elements=2 daemon=C:\hostedtoolcache\windows\node\22.24.0\x64\node.exe D:\a\loom\loom\packages\daemon\dist\index.js
+chunk 5/40: 35 of 1386 scenarios
+project-rename-archive-restore
+connections-ssh-repin-refusals-and-manual-edit-audit
+merge-batch-files-a-drop-event-per-dropped-candidate-with-its-own-reason-and-flags-a-conflict
+db-scheduler-a-deferral-is-filed-again-when-its-reason-changes-between-passes-and-stamps-the-new-time
+db-sessions-whose-engine-transcript-is-gone-are-marked-dead-at-boot
+db-audit-hand-off-still-reaches-the-live-home-operator-after-the-owner-renames-the-home
+db-a-a-recycle-of-a-manager-in-a-barred-project-is-refused-before-anything-changes-and-works-once-the-project-is-unbarred
+merge-confirm-merges-first-call-despite-residue-and-classifies-an-empty-stage
+db-reconcile-a-landing-found-for-one-row-in-a-boot-is-not-finished-again-for-a-second-row-sharing-its-branch
+merge-quarantine-boot-attributes-a-torn-latch-to-every-missing-folder-sharing-its-key-registered-first-or-second-order-b
+merge-quarantine-boot-reasons-of-two-missing-folders-sharing-json-and-tmp-latch-files-each-carry-their-own-files-wording
+skills-a-planted-manifest-cannot-delete-outside-the-skills-directory-or-turn-injection-off
+merge-batch-advances-the-watermark-when-the-repopath-is-rebound-to-its-trailing-separator-spelling-while-the-gate-runs
+merge-batch-retained-branch-moved-after-review-is-refused-by-the-reviewed-tip-rule
+merge-quarantine-boot-keeps-two-registered-repositories-held-apart-when-the-ghost-claim-never-reaches-the-collision
+manager-idle-message-says-its-workers-are-idle-and-unreported-only-for-a-stranded-one
+mcp-operators-refuse-the-human-only-commit-trailer-keys
+mcp-memory-read-lists-what-a-note-shares-with-another-live-note-by-card-decision-and-path
+mcp-worker-capacity-follows-a-stop-and-an-in-flight-spawn-exactly
+mcp-worker-list-dangling-placeholder-names-a-stopped-workers-unmerged-branch-for-its-own-managers-lineage-only
+worker-resume-of-a-stopped-worker-is-refused-while-its-merge-gate-is-held
+pty-wake-me-refuses-a-wake-under-thirty-seconds-or-over-a-day-or-without-a-note-or-with-two-fire-times-or-an-eleventh-pending-wake-and-lets-only-its-own-session-cancel-it
+pty-kickoff-memory-drop-line-names-each-dropped-note-with-its-title-and-warns-about-a-cited-one
+pty-answering-a-request-tells-the-manager-which-deferred-cards-wait-on-exactly-that-request
+worker-run-gate-pins-the-test-concurrency-env
+ws-companion-survives-malformed-frames
+rest-credential-ask-validates-its-env-var-name-and-provision-target
+rest-usage-limits-reports-whether-the-usage-hold-latch-is-armed
+rest-companion-name-is-trimmed-and-sanitized-persisted-and-opens-the-first-turn-and-the-config-put-renames-clears-and-bounds-it
+connections-oauth-create-and-consent-url
+e2e-board-stale-save-and-defer-release
+mcp-conformance-suite
+merge-gate-runs-refuses-red-and-can-be-switched-off
+rest-task-relations
+setup-agents-profiles-and-reads
+
+(node:8248) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  project-rename-archive-restore  PATCH renames a project, archive hides it into the archived list, restore brings it back, and unknown ids are 404  (16 checks, 1180ms)
+PASS  connections-ssh-repin-refusals-and-manual-edit-audit  a refused re-pin leaves the pin and the audit log alone, a PUT that moves the pin at an unchanged address is audited as a manual-edit re-pin, and other PUTs file nothing  (17 checks, 517ms)
+        > callSettled b1-db-r13-batch.mjs:30<-runner.mjs:292 merge_batch: answered 10337ms
+        > callSettled b1-db-r13-batch.mjs:47<-runner.mjs:292 merge_batch: answered 5886ms
+PASS  merge-batch-files-a-drop-event-per-dropped-candidate-with-its-own-reason-and-flags-a-conflict  merge_batch files one batch_merge_dropped event per dropped candidate carrying the batch op id, its branch and its own reason, even when nothing landed, and flags a candidate that conflicts with a landed one  (9 checks, 98813ms)
+PASS  db-scheduler-a-deferral-is-filed-again-when-its-reason-changes-between-passes-and-stamps-the-new-time  a manager schedule deferred by the manager cap and then changed to the auditor kind while the auditor budget is full is deferred again for the new reason, with a second event and a later stamp  (9 checks, 12249ms)
+PASS  db-sessions-whose-engine-transcript-is-gone-are-marked-dead-at-boot  at boot a stopped session whose engine transcript no longer exists is marked dead while a stopped session whose transcript is there stays resumable  (3 checks, 14152ms)
+PASS  db-audit-hand-off-still-reaches-the-live-home-operator-after-the-owner-renames-the-home  the Workspace Auditor's audit_handoff reaches the one live home operator as delivered-live and nothing else, before the owner renames the setup home and after it  (4 checks, 16118ms)
+PASS  db-a-a-recycle-of-a-manager-in-a-barred-project-is-refused-before-anything-changes-and-works-once-the-project-is-unbarred  recycle_me by a manager whose project is bound to the workspace home path is refused with the bar's text and advice to end or escalate, leaves the manager live with no successor row, files one manager_session_barred event with source recycle under it, and succeeds on the same manager once the project is bound to an ordinary repo again  (7 checks, 6121ms)
+PASS  merge-confirm-merges-first-call-despite-residue-and-classifies-an-empty-stage  a confirm merges a two-commit branch in one squash commit on its first call despite a stale MERGE_HEAD or unmerged entries without one, finishes a branch whose work main already carries as ALREADY_MERGED without a new commit, and refuses a branch whose only commit is empty as STAGE_EMPTY_RETRY with the worktree kept, as a soft no-diff refusal when its worker never reported and as the orphaned-work hard error when it reported done  (23 checks, 138996ms)
+PASS  db-reconcile-a-landing-found-for-one-row-in-a-boot-is-not-finished-again-for-a-second-row-sharing-its-branch  two stopped session rows share one worktree and branch whose squash landed while the daemon was down: the boot files one merge_done, for the row it visits first, and none for the other  (6 checks, 52081ms)
+PASS  merge-quarantine-boot-attributes-a-torn-latch-to-every-missing-folder-sharing-its-key-registered-first-or-second-order-b  a torn latch at the key two missing registered folders walk up to is listed for both, never only the first registered, and the unrelated repository is not quarantined (second folder registered first)  (3 checks, 2530ms)
+PASS  merge-quarantine-boot-reasons-of-two-missing-folders-sharing-json-and-tmp-latch-files-each-carry-their-own-files-wording  at the boot each of two missing folders sharing a torn json file and a torn tmp residue is listed once per file, and the two reasons are the wording of the json file and the wording of the tmp residue, the same for both folders  (2 checks, 2527ms)
+PASS  skills-a-planted-manifest-cannot-delete-outside-the-skills-directory-or-turn-injection-off  a manifest committed in the repository naming a path that climbs out of .claude/skills, an empty name or a dot is not pruned (a sibling directory and the repo's own skill survive, neither entry is written back), and a manifest holding a non-list record for another session does not stop the session's skills being delivered  (11 checks, 9819ms)
+        > callSettled b1-fsgit-r38-landing-first-sight-seed-vs-repopath-rebind.mjs:92<-b1-fsgit-r38-landing-first-sight-seed-vs-repopath-rebind.mjs:26 merge_batch: answered 5445ms
+PASS  merge-batch-advances-the-watermark-when-the-repopath-is-rebound-to-its-trailing-separator-spelling-while-the-gate-runs  a batch on a seeded project that is PATCHed to the same repo with a trailing separator while its gate runs lands both and advances the watermark to the batch tip  (10 checks, 73389ms)
+        > callSettled b1-fsgit-r5-latelanding.mjs:30<-b1-fsgit-r5-latelanding.mjs:81 merge_batch: answered 9527ms
+PASS  merge-batch-retained-branch-moved-after-review-is-refused-by-the-reviewed-tip-rule  a retained branch that gains a commit after its review is refused by the reviewed-tip rule and nothing lands  (6 checks, 60087ms)
+PASS  merge-quarantine-boot-keeps-two-registered-repositories-held-apart-when-the-ghost-claim-never-reaches-the-collision  when F's own latch is read before the ghost claim, or the ghost is read after both, whichever of the three entered first, Y stays held alone at its own latch id and the key of F stays held at F's own latch id, with no entry carrying both  (18 checks, 4851ms)
+PASS  manager-idle-message-says-its-workers-are-idle-and-unreported-only-for-a-stranded-one  an idle manager whose one live worker is idle and unreported is told its live worker is ALSO idle and unreported and that nobody else watches it, while an idle manager whose one live worker reported progress is not told anything is unreported  (7 checks, 111568ms)
+PASS  mcp-operators-refuse-the-human-only-commit-trailer-keys  the Lead and the Setup Assistant refuse orchestration.commitTrailers and commitLogBody, the Lead cannot clear a stored value by unset, prefix unset or replace, and sibling keys stay writable and clearable with both values surviving  (15 checks, 10324ms)
+PASS  mcp-memory-read-lists-what-a-note-shares-with-another-live-note-by-card-decision-and-path  memory_read answers mentions for the cards that resolve to one task on the board, the @decision anchors and the real paths a note shares with another live note, in card, decision, path order, and an empty list for a card no other note cites, an unresolvable or ambiguous hex, a ratio like 3/3, a wikilinked id, an expired sharer or a hex run longer than eight  (58 checks, 7566ms)
+PASS  mcp-worker-capacity-follows-a-stop-and-an-in-flight-spawn-exactly  on a project with cap two and no queued spawn a stop frees exactly one slot in the very next worker_list (live 1, inFlight 0, free 1, no stale read), and while a spawn is still being set up the list reports it as inFlight 1 with free 0 until it lands live  (6 checks, 9852ms)
+PASS  mcp-worker-list-dangling-placeholder-names-a-stopped-workers-unmerged-branch-for-its-own-managers-lineage-only  a stopped worker holding a commit on its task is listed as a dangling placeholder carrying its branch, task and worktree, a taskless stopped worker is listed only when it committed something, a live worker is never a placeholder, removing the worktree from disk drops the row on the next read, and a second manager of the same project on another agent sees none of them  (13 checks, 36013ms)
+PASS  worker-resume-of-a-stopped-worker-is-refused-while-its-merge-gate-is-held  worker_resume of a worker that was stopped while its worker_merge_confirm gate is held is refused merge-in-flight, whole, and changes nothing  (4 checks, 32316ms)
+PASS  pty-wake-me-refuses-a-wake-under-thirty-seconds-or-over-a-day-or-without-a-note-or-with-two-fire-times-or-an-eleventh-pending-wake-and-lets-only-its-own-session-cancel-it  wake_me refuses a delay of ten seconds, one of twenty-five hours, a blank note, no note, a call with neither a delay nor a time, one with both, and an eleventh pending wake of one session, each by its own message and scheduling nothing, accepts a reason in place of a note and lets an explicit delay win over minutes, and a wake of one session cannot be cancelled by another but is by its own  (15 checks, 11260ms)
+PASS  pty-kickoff-memory-drop-line-names-each-dropped-note-with-its-title-and-warns-about-a-cited-one  when the budget drops pinned notes the digest says so on one line that lists every dropped note as key, a dash and its title (a note without a title as the bare key, a title over the cut-off cut with an ellipsis), marks one that never reached a kickoff, and adds a warning naming the notes the kickoff cited by key that were dropped  (9 checks, 14661ms)
+PASS  pty-answering-a-request-tells-the-manager-which-deferred-cards-wait-on-exactly-that-request  when a human answers a request, the manager's answer note carries one deferred-trigger line for each card whose deferredUntilEvent is request-answered with that request's id, two lines for two such cards, none naming a card bound to another request or to the same key under another event kind, and no deferred-trigger line at all when no card is bound to the answered request  (17 checks, 13282ms)
+PASS  worker-run-gate-pins-the-test-concurrency-env  the gate command a worker's run_gate runs sees exactly three test lanes in its environment  (3 checks, 26623ms)
+PASS  ws-companion-survives-malformed-frames  a /ws/companion socket that sends a bare null, number, string or array keeps its socket, and the next chat frame is still recorded in the companion's log, as is a later one  (7 checks, 1313ms)
+PASS  rest-credential-ask-validates-its-env-var-name-and-provision-target  a manager's credential ask is refused with the reserved-names text when its env-var name is a load-bearing, injection, proxy, billing or registry name (case-insensitive, by exact name or prefix), and accepted for a name that merely contains one, for the documented exact-name carve-outs and trimmed; a provisioning target needs a non-blank name and host  (12 checks, 7232ms)
+PASS  rest-usage-limits-reports-whether-the-usage-hold-latch-is-armed  GET /api/usage/limits adds exactly one boolean key, usageHoldArmed, to the usage status: false with no latch file, true for a fresh hit or a known future reset, false for an old hit, a passed reset once the hit's own window is over or an empty object, true while a passed reset's hit window is still ahead, true for a corrupt or non-object latch file, with no timestamp or path in the body, and it follows the platform recencyWindowMs  (14 checks, 6328ms)
+PASS  rest-companion-name-is-trimmed-and-sanitized-persisted-and-opens-the-first-turn-and-the-config-put-renames-clears-and-bounds-it  a companion provisioned with a padded name stores it trimmed and its first turn is the unnamed one with one identity line after the heading, a name carrying newlines and control characters is stored and injected with them stripped, an unnamed one stores an empty name, and the config PUT renames, keeps the name when omitted, clears it with an empty string, sanitizes like provision and refuses an over-long name without writing  (17 checks, 19529ms)
+PASS  connections-oauth-create-and-consent-url  an OAuth connection is validated and created, and its consent step answers a PKCE authorisation URL carrying a fresh state each time; the SonarQube validator checks its inputs  (14 checks, 72ms)
+PASS  e2e-board-stale-save-and-defer-release  a title/body save with a stale baseVersion is a 409 carrying the current row; hold/defer state persists and releases  (15 checks, 322ms)
+PASS  mcp-conformance-suite  the pinned MCP conformance suite's per-check results against each router mount match the recorded baseline  (9 checks, 25045ms)
+PASS  merge-gate-runs-refuses-red-and-can-be-switched-off  a confirmed merge runs the project's gate command and lands only on green; a red gate leaves main and the worktree untouched; with the human-only merge gate off the landing is recorded as ungated  (6 checks, 73754ms)
+PASS  rest-task-relations  task parent/blockedBy relations are validated and reported  (3 checks, 201ms)
+PASS  setup-agents-profiles-and-reads  agent_create, agent_update, profile_create, profile_update and profile_assign build rigs inside the least-privilege envelope; the list and get reads page and resolve prefixes  (53 checks, 8085ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+35/35 scenarios green, 441 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+CHUNK 5/40 EXIT=0
+EXIT=0

@@ -1,0 +1,45 @@
+PASS  (1) orchestration/manager: no host-shaped tool name (60 tools swept)
+PASS  (1) orchestration/worker: no host-shaped tool name (8 tools swept)
+PASS  (1) orchestration/assistant: no host-shaped tool name (2 tools swept)
+PASS  (1) setup: no host-shaped tool name (22 tools swept)
+PASS  (1) core-tasks: no host-shaped tool name (17 tools swept)
+PASS  (1) POSITIVE CONTROL: the sweep catches host_create / project_host_configure / host_doctor
+PASS  (1) the Lead surface carries exactly the host tools: host_create,host_doctor,host_list,host_probe_key,host_remove,host_update,project_host_configure
+PASS  (2) host_create's schema has no key/secret/password/passphrase parameter
+PASS  (2) host_create is strict: additionalProperties is false
+PASS  (2) host_create rejects an extra "privateKey" argument
+PASS  (2) host_create rejects an extra "passphrase" argument
+PASS  (2) host_create rejects an extra "password" argument
+PASS  (2) host_create rejects an extra "secret" argument
+PASS  (2) host_create result carries a public ssh-ed25519 line
+PASS  (2) host_create result carries NO private-key marker
+PASS  (2) host_list result carries NO private-key marker and names the host
+PASS  (3) agent validator rejects or strips {"hosts":[{"id":"h"}]}, never keeps it
+PASS  (3) full (human/Lead) validator rejects or strips {"hosts":[{"id":"h"}]}, never keeps it
+PASS  (3) agent validator rejects or strips {"computeHosts":["h"]}, never keeps it
+PASS  (3) full (human/Lead) validator rejects or strips {"computeHosts":["h"]}, never keeps it
+PASS  (3) agent validator rejects or strips {"hostLegs":[]}, never keeps it
+PASS  (3) full (human/Lead) validator rejects or strips {"hostLegs":[]}, never keeps it
+PASS  (3) agent validator rejects or strips {"orchestration":{"hosts":["h"]}}, never keeps it
+PASS  (3) full (human/Lead) validator rejects or strips {"orchestration":{"hosts":["h"]}}, never keeps it
+PASS  (3) agent validator rejects or strips {"orchestration":{"extraLegHosts":["h"]}}, never keeps it
+PASS  (3) full (human/Lead) validator rejects or strips {"orchestration":{"extraLegHosts":["h"]}}, never keeps it
+PASS  (3) agent validator rejects or strips {"orchestration":{"offloadHost":"h"}}, never keeps it
+PASS  (3) full (human/Lead) validator rejects or strips {"orchestration":{"offloadHost":"h"}}, never keeps it
+PASS  (4) GET /api/hosts is Tier 0 (loopback only)
+PASS  (4) POST /api/hosts is Tier 0 (loopback only)
+PASS  (4) PATCH /api/hosts/:id is Tier 0 (loopback only)
+PASS  (4) DELETE /api/hosts/:id is Tier 0 (loopback only)
+PASS  (4) POST /api/hosts/:id/doctor is Tier 0 (loopback only)
+PASS  (4) POST /api/hosts/probe-key is Tier 0 (loopback only)
+PASS  (4) GET /api/projects/:id/hosts is Tier 0 (loopback only)
+PASS  (4) PUT /api/projects/:id/hosts is Tier 0 (loopback only)
+PASS  (4) POSITIVE CONTROL: routeTier does return a non-zero tier for a known Tier-1 read
+PASS  (5) hosts/** (10 files) imports none of sshExec/sshPolicy/sshApproval/sshShellParse
+PASS  (5) POSITIVE CONTROL: the matcher catches such an import
+PASS  (6) a `connectionId` input never makes createHost adopt an existing connection
+
+ALL PASS
+
+---time
+hosts-trust-boundary 0.54s

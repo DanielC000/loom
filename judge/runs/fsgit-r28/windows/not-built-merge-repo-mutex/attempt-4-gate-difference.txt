@@ -1,0 +1,10 @@
+RECONSTRUCTED from the edit history of the session, NOT a recorded copy of attempt 4's source. The scenario flow of attempt 4 and attempt 5 was the same (confirm A, wait for the first gate run, confirm B, wait for the second gate run, wait for the hook marker, a 3 s window). The only difference was the gate script's wait line.
+
+attempt 4 (the first lateGate):
+  const t=Date.now();while(n>1&&!fs.existsSync(wait)&&Date.now()-t<60000)Atomics.wait(new Int32Array(new SharedArrayBuffer(4)),0,0,20);
+  (the first gate run passed at once; every later run waited for the hook marker file)
+
+attempt 5 (scenario-source-as-tried.txt, the final form):
+  const ready=()=>n===1?+fs.readFileSync(d+"/n","utf8")>=2:fs.existsSync(wait);
+  const t=Date.now();while(!ready()&&Date.now()-t<60000)Atomics.wait(new Int32Array(new SharedArrayBuffer(4)),0,0,20);
+  (the first gate run waited until a second run had begun; later runs waited for the hook marker file)

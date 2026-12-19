@@ -1,0 +1,14 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  db-a-resume-that-throws-does-not-lift-a-workers-retirement-and-a-resume-that-succeeds-does  a worker retired by worker_stop is not resumed by a due wake, a human resume whose engine cannot be launched answers 500 and files no retirement lift so the next due wake is still refused, a human resume that succeeds files one lift so a due wake then fires, and a second worker_stop re-arms the retirement so the next due wake is refused again  (16 checks, 51758ms)
+        x it filed no retirement lift and the worker stays archived -- expected [0,"string"] got [1,"string"]
+        x the next due wake is still refused as administratively retired -- expected [true,0,1] got [false,1,1]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 16 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+
+--- stderr ---
+(node:20460) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

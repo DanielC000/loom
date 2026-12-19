@@ -1,0 +1,550 @@
+RAM-GATE FreePhysicalMemory=2531964KB min=524288KB waited=1s at 2026-12-10T14:25:14.062Z
+judgebox run, commit 7c0063537429d2ca14bc882535d195c32139baf5 tree 97f367ee882591df256fc59a5338dc16b8dc03d9 (card e004f55a, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: cargo fmt --all -- --check
+MEM MemAvailable: 11478840 kB
+Diff in <home>/loom-judge/e004f55a-fmt-31103/crates/loom/src/recover/late/halted.rs:60:
+     // @decision 54434e27 — a partial earlier `consolidated` attempt may have stamped its own banner: clear ONLY that exact text, never a bare
+     // `[loom:orphaned-fleet]` match (shared with `archiveOnExit`'s and the settle's banners).
+     let ours = format!("A halted recycle's successor {}", short(fresh_id));
+-    if store.session_get(predecessor_id.to_owned()).await?.is_some_and(|s| s.last_error.as_deref().is_some_and(|text| text.contains(&ours))) {
++    if store.session_get(predecessor_id.to_owned()).await?.is_some_and(|s| s.last_error.as_deref().is_some_and(|text| text.contains(&ours)))
++    {
+         store.session_set_last_error(predecessor_id.to_owned(), None).await?;
+     }
+     let events = store.events_for_session(predecessor_id.to_owned()).await?;
+Diff in <home>/loom-judge/e004f55a-fmt-31103/crates/loom/src/recover/late/halted.rs:89:
+     let detail = json!({ "deadSuccessorId": fresh_id, "oldStillLive": true, "reparentedWorkers": moved.reparented_workers });
+     store.recycle_finish_halted_pending(predecessor_id.to_owned(), event(predecessor_id, "recycle_fleet_recovered", detail)).await?;
+     fin.halted.recovered.push(predecessor_id.to_owned());
+-    tracing::info!("[halted-recycle-reconcile] predecessor {} recovered their unresumable successor {}'s fleet", short(predecessor_id), short(fresh_id));
++    tracing::info!(
++        "[halted-recycle-reconcile] predecessor {} recovered their unresumable successor {}'s fleet",
++        short(predecessor_id),
++        short(fresh_id)
++    );
+     Ok(())
+ }
+ 
+Diff in <home>/loom-judge/e004f55a-fmt-31103/crates/loom/src/recover/late/halted.rs:131:
+         let detail = json!({
+             "deadSuccessorId": fresh_id, "childSessionCount": children.len(), "workers": workers, "workersTruncated": workers_truncated,
+         });
+-        store.recycle_finish_halted_pending(predecessor_id.to_owned(), event(predecessor_id, "recycle_split_lineage_consolidated", detail)).await?;
++        store
++            .recycle_finish_halted_pending(predecessor_id.to_owned(), event(predecessor_id, "recycle_split_lineage_consolidated", detail))
++            .await?;
+     }
+     // @decision 4775165f — unconditional: this lineage already has (or had) its own owner page this boot, so the crash pass's
+     // `manager_crash_resume_failed` attempt for it would be a duplicate.
+Diff in <home>/loom-judge/e004f55a-fmt-31103/crates/loom/src/recover/late/settle.rs:19:
+             return;
+         }
+         if let Err(e) = finalize_recovery(cx, &moved, fin).await {
+-            tracing::error!("[recycle-settle-reconcile] later pass (recovered) failed for predecessor {}: {e}", short(&moved.predecessor_id));
++            tracing::error!(
++                "[recycle-settle-reconcile] later pass (recovered) failed for predecessor {}: {e}",
++                short(&moved.predecessor_id)
++            );
+         }
+     }
+     for pair in early.deferred {
+Diff in <home>/loom-judge/e004f55a-fmt-31103/crates/loom/src/recover/late/settle.rs:36:
+             return;
+         }
+         if let Err(e) = stamp_stranded(cx, &stranded.predecessor_id, &stranded.fresh_id, reason(&stranded), fin).await {
+-            tracing::error!("[recycle-settle-reconcile] later pass (stranded) failed for predecessor {}: {e}", short(&stranded.predecessor_id));
++            tracing::error!(
++                "[recycle-settle-reconcile] later pass (stranded) failed for predecessor {}: {e}",
++                short(&stranded.predecessor_id)
++            );
+         }
+     }
+     let (r, s, c) = (fin.settle.recovered.len(), fin.settle.stranded.len(), fin.settle.confirmed_live.len());
+Diff in <home>/loom-judge/e004f55a-fmt-31103/crates/loom/src/recover/late/shared/tests.rs:31:
+ fn a_possible_duplicate_tag_stays_first_when_a_peer_frame_is_labelled() {
+     let tagged = "[loom:possible-duplicate root:0a1b2c3d] [loom:from-manager · p]\nbody";
+     let labelled = carried_text(tagged, "deadbeef0123");
+-    assert!(labelled.starts_with("[loom:possible-duplicate root:0a1b2c3d] [loom:inherited-by-recycle · predecessor:deadbeef]\n"), "{labelled}");
++    assert!(
++        labelled.starts_with("[loom:possible-duplicate root:0a1b2c3d] [loom:inherited-by-recycle · predecessor:deadbeef]\n"),
++        "{labelled}"
++    );
+     assert!(labelled.ends_with("[loom:from-manager · p]\nbody"));
+ }
+ 
+Diff in <home>/loom-judge/e004f55a-fmt-31103/crates/loom/src/recover/late/shared.rs:27:
+ }
+ 
+ /// The latest recycle-fleet event when it is an unresolved TIMEOUT alert (not a halted one) naming `fresh_id` (decision 92c20eb9).
+-pub(super) fn latest_matching_unresolved_settle_event<'a>(events: &'a [OrchestrationEvent], fresh_id: &str) -> Option<&'a OrchestrationEvent> {
++pub(super) fn latest_matching_unresolved_settle_event<'a>(
++    events: &'a [OrchestrationEvent],
++    fresh_id: &str,
++) -> Option<&'a OrchestrationEvent> {
+     let latest = latest_fleet_event(events).filter(|e| e.kind == "recycle_fleet_unresolved")?;
+     let halted = latest.detail.as_ref().and_then(|d| d.get("halted")).and_then(Value::as_bool) == Some(true);
+-    (detail_str(latest, "reason") == Some("timeout") && !halted && detail_str(latest, "deadSuccessorId") == Some(fresh_id)).then_some(latest)
++    (detail_str(latest, "reason") == Some("timeout") && !halted && detail_str(latest, "deadSuccessorId") == Some(fresh_id))
++        .then_some(latest)
+ }
+ 
+ /// Cuts the dead successor's link to `predecessor_id`, stamps why, and archives it dead with the retirement marker the resume refusal reads
+Diff in <home>/loom-judge/e004f55a-fmt-31103/crates/loom/src/recover/late/shared.rs:83:
+         let Some(text) = detail_str(&record, "text").map(|t| carried_text(t, dead_id)) else { continue };
+         let carry = Remint { record, recipient: to_id.to_owned(), superseded_under: dead_id.to_owned(), text };
+         if let Err(e) = store.queued_message_remint(carry).await {
+-            tracing::error!("[recycle] re-minting a carried durable message onto {} failed — it stays unresolved on {}: {e}", short(to_id), short(dead_id));
++            tracing::error!(
++                "[recycle] re-minting a carried durable message onto {} failed — it stays unresolved on {}: {e}",
++                short(to_id),
++                short(dead_id)
++            );
+         }
+     }
+     Ok(())
+Diff in <home>/loom-judge/e004f55a-fmt-31103/crates/loom/src/recover/late/shared.rs:98:
+             return;
+         }
+     };
+-    let reason = format!("your successor {fresh_id} reached SessionStart — it is now the legitimate fleet owner; stopping it would undo that");
++    let reason =
++        format!("your successor {fresh_id} reached SessionStart — it is now the legitimate fleet owner; stopping it would undo that");
+     for id in ids {
+         match store.question_cancel_for_agent(old_id.to_owned(), id.clone(), Some(reason.clone())).await {
+             Ok(QuestionCancel::Cancelled) => {}
+Diff in <home>/loom-judge/e004f55a-fmt-31103/crates/loom/src/recover/task/tests.rs:165:
+         resumer: Arc::clone(&resumer),
+         saw_early: Mutex::default(),
+     });
+-    let early = ReconcileEarly { settle: SettleEarly { stranded: vec![stranded()], ..SettleEarly::default() }, ..ReconcileEarly::default() };
++    let early =
++        ReconcileEarly { settle: SettleEarly { stranded: vec![stranded()], ..SettleEarly::default() }, ..ReconcileEarly::default() };
+     let (open, ready) = oneshot::channel();
+     let task = RecoveryTask::start(
+         Arc::clone(&resumer),
+Diff in <home>/loom-judge/e004f55a-fmt-31103/crates/loom/src/main.rs:71:
+     let recovery = (!recovery_inputs.is_empty()).then(|| {
+         let sink = Arc::new(RecordOnly::default());
+         let late = Arc::new(LateReconcile::new(store.clone(), Arc::clone(&control), Arc::clone(&sink)));
+-        RecoveryTask::start(
+-            Arc::clone(&control),
+-            Arc::new(store.clone()),
+-            sink,
+-            late,
+-            recovery_inputs,
+-            ready,
+-            &stop.draining(),
+-        )
++        RecoveryTask::start(Arc::clone(&control), Arc::new(store.clone()), sink, late, recovery_inputs, ready, &stop.draining())
+     });
+     let live = Live { hooks, fleet: hub, control, tokens };
+     let state = wiring::app_state(&env, prepared.store, prepared.skills, prepared.secret, stop.clone(), facts, live);
+Diff in <home>/loom-judge/e004f55a-fmt-31103/crates/loom/tests/recycle_late.rs:72:
+ }
+ 
+ fn session(id: &str, set: &[(&str, &str)]) -> String {
+-    let mut cols =
+-        vec![("id", id), ("project_id", "p"), ("agent_id", "a"), ("cwd", "/gone"), ("process_state", "exited"), ("created_at", TS), ("last_activity", TS)];
++    let mut cols = vec![
++        ("id", id),
++        ("project_id", "p"),
++        ("agent_id", "a"),
++        ("cwd", "/gone"),
++        ("process_state", "exited"),
++        ("created_at", TS),
++        ("last_activity", TS),
++    ];
+     cols.retain(|(name, _)| !set.iter().any(|(s, _)| s == name));
+     cols.extend_from_slice(set);
+     let names: Vec<&str> = cols.iter().map(|(n, _)| *n).collect();
+Diff in <home>/loom-judge/e004f55a-fmt-31103/crates/loom/tests/recycle_late.rs:83:
+ 
+ /// A row of `table` with `set`, every other NOT NULL column without a default filled with a placeholder by its declared type.
+ async fn row(store: &Store, table: &str, set: &[(&str, &str)]) -> Res {
+-    let (table, set): (String, Vec<(String, String)>) = (table.to_owned(), set.iter().map(|(c, v)| ((*c).to_owned(), (*v).to_owned())).collect());
++    let (table, set): (String, Vec<(String, String)>) =
++        (table.to_owned(), set.iter().map(|(c, v)| ((*c).to_owned(), (*v).to_owned())).collect());
+     store
+         .call(move |conn| {
+             let mut stmt = conn.prepare(&format!("PRAGMA table_info({table})"))?;
+Diff in <home>/loom-judge/e004f55a-fmt-31103/crates/loom/tests/recycle_late.rs:141:
+     fn resume(&self, session_id: &str, allow_superseded: bool) -> ControlFuture<Result<(), ResumeError>> {
+         self.calls.lock().unwrap().push((session_id.to_owned(), allow_superseded));
+         let refused = self.refuse.contains(session_id);
+-        Box::pin(async move { if refused { Err(ResumeError::NotFound) } else { Ok(()) } })
++        Box::pin(async move {
++            if refused {
++                Err(ResumeError::NotFound)
++            } else {
++                Ok(())
++            }
++        })
+     }
+ }
+ 
+Diff in <home>/loom-judge/e004f55a-fmt-31103/crates/loom/tests/recycle_late.rs:238:
+     assert_eq!(column(&store, "sessions", "P", "recycle_settle_pending_for").await?, None, "the marker clears last");
+     assert!(column(&store, "sessions", "F", "archived_at").await?.is_some(), "the dead successor is archived");
+     assert_eq!(column(&store, "sessions", "F", "resumability").await?.as_deref(), Some("dead"));
+-    assert!(column(&store, "sessions", "F", "last_error").await?.is_some_and(|e| e.starts_with("[loom:recycle-failed] this session never reached ready")));
++    assert!(column(&store, "sessions", "F", "last_error")
++        .await?
++        .is_some_and(|e| e.starts_with("[loom:recycle-failed] this session never reached ready")));
+     assert_eq!(kinds(&store, "P", "recycle_successor_retired").await?.len(), 1, "the retirement marker the resume refusal reads");
+     let carried = store.queued_messages_unresolved_for_worker("P".into()).await?;
+     assert_eq!(carried.len(), 1, "the held message follows the fleet onto the predecessor");
+Diff in <home>/loom-judge/e004f55a-fmt-31103/crates/loom/tests/recycle_late.rs:245:
+-    assert!(carried[0].detail.as_ref().is_some_and(|d| d["text"].as_str().is_some_and(|t| t.starts_with("[loom:inherited-by-recycle · predecessor:F]"))));
++    assert!(carried[0]
++        .detail
++        .as_ref()
++        .is_some_and(|d| d["text"].as_str().is_some_and(|t| t.starts_with("[loom:inherited-by-recycle · predecessor:F]"))));
+     assert!(store.queued_messages_unresolved_for_worker("F".into()).await?.is_empty());
+     let intents = run.sink.intents.lock().unwrap().clone();
+     assert_eq!(intents.len(), 1);
+Diff in <home>/loom-judge/e004f55a-fmt-31103/crates/loom/tests/recycle_late.rs:267:
+ async fn a_recovered_lineage_whose_predecessor_will_not_resume_is_stranded_visibly_and_the_successor_stays_retired() -> Res {
+     let sql = [session("P", &[("role", "manager"), ("archived_at", TS)]), session("F", &[("role", "manager")]), SETTLED.into()].concat();
+     let (_home, store) = world("settle-recovered-fails", &sql).await?;
+-    let run = run(&store, settle(SettleEarly { recovered: vec![moved("P", "F", 1)], ..Default::default() }), Resumer::refusing(&["P"])).await;
++    let run =
++        run(&store, settle(SettleEarly { recovered: vec![moved("P", "F", 1)], ..Default::default() }), Resumer::refusing(&["P"])).await;
+     assert_eq!(run.finished.retired, set(&["F"]), "the exclusion is recorded before anything that can fail");
+     assert_eq!((run.finished.settle.recovered.len(), run.finished.settle.stranded.as_slice()), (0, &["P".to_owned()][..]));
+     assert_eq!(column(&store, "sessions", "P", "archived_at").await?, None, "un-archived so the banner shows on the live rail");
+Diff in <home>/loom-judge/e004f55a-fmt-31103/crates/loom/tests/recycle_late.rs:303:
+     ('alert', '2026-01-02T00:00:00.000Z', 'P', 'recycle_fleet_unresolved', '{\"deadSuccessorId\":\"F\",\"reason\":\"timeout\"}', 9001);";
+ 
+ #[tokio::test]
+-async fn a_deferred_successor_that_resumes_stays_the_owner_and_a_genuine_alert_is_resolved_with_only_the_later_questions_cancelled() -> Res {
+-    let sql = [session("P", &[("role", "manager")]), session("F", &[("role", "manager"), ("recycled_from", "P")]), SETTLED.into(), ALERT.into()].concat();
++async fn a_deferred_successor_that_resumes_stays_the_owner_and_a_genuine_alert_is_resolved_with_only_the_later_questions_cancelled() -> Res
++{
++    let sql =
++        [session("P", &[("role", "manager")]), session("F", &[("role", "manager"), ("recycled_from", "P")]), SETTLED.into(), ALERT.into()]
++            .concat();
+     let (_home, store) = world("settle-deferred", &sql).await?;
+-    row(&store, "questions", &[("id", "q-before"), ("session_id", "P"), ("project_id", "p"), ("created_at", "2026-01-01T00:00:00.000Z")]).await?;
+-    row(&store, "questions", &[("id", "q-after"), ("session_id", "P"), ("project_id", "p"), ("created_at", "2026-01-03T00:00:00.000Z")]).await?;
++    row(&store, "questions", &[("id", "q-before"), ("session_id", "P"), ("project_id", "p"), ("created_at", "2026-01-01T00:00:00.000Z")])
++        .await?;
++    row(&store, "questions", &[("id", "q-after"), ("session_id", "P"), ("project_id", "p"), ("created_at", "2026-01-03T00:00:00.000Z")])
++        .await?;
+     let run = run(&store, settle(SettleEarly { deferred: vec![pair("P", "F")], ..Default::default() }), Resumer::default()).await;
+     assert_eq!(run.resumer.calls(), [("F".to_owned(), false)], "the successor is resumed WITHOUT allowSuperseded");
+     assert_eq!(run.finished.settle.confirmed_live, ["F"]);
+Diff in <home>/loom-judge/e004f55a-fmt-31103/crates/loom/tests/recycle_late.rs:316:
+     assert_eq!(resolved.len(), 1);
+     assert_eq!(resolved[0].detail, Some(serde_json::json!({"successorId": "F"})));
+     assert_eq!(column(&store, "questions", "q-after", "state").await?.as_deref(), Some("cancelled"));
+-    assert_eq!(column(&store, "questions", "q-after", "cancelled_reason").await?.as_deref(), Some("your successor F reached SessionStart — it is now the legitimate fleet owner; stopping it would undo that"));
++    assert_eq!(
++        column(&store, "questions", "q-after", "cancelled_reason").await?.as_deref(),
++        Some("your successor F reached SessionStart — it is now the legitimate fleet owner; stopping it would undo that")
++    );
+     assert_eq!(column(&store, "questions", "q-before", "state").await?.as_deref(), Some("pending"));
+     assert_eq!(column(&store, "sessions", "P", "recycle_settle_pending_for").await?, None);
+     assert_eq!(column(&store, "sessions", "F", "recycled_from").await?.as_deref(), Some("P"), "the lineage is untouched");
+Diff in <home>/loom-judge/e004f55a-fmt-31103/crates/loom/tests/recycle_late.rs:338:
+ 
+ #[tokio::test]
+ async fn a_store_failure_after_a_good_successor_resume_never_falls_through_to_the_predecessor() -> Res {
+-    let sql = [session("P", &[("role", "manager")]), session("F", &[("role", "manager"), ("recycled_from", "P")]), SETTLED.into(), ALERT.into()].concat();
++    let sql =
++        [session("P", &[("role", "manager")]), session("F", &[("role", "manager"), ("recycled_from", "P")]), SETTLED.into(), ALERT.into()]
++            .concat();
+     let (_home, store) = world("settle-deferred-throws", &sql).await?;
+     exec(&store, "CREATE TRIGGER forced BEFORE INSERT ON orchestration_events WHEN NEW.kind = 'recycle_fleet_resolved' BEGIN SELECT RAISE(ABORT, 'forced'); END;").await?;
+     let run = run(&store, settle(SettleEarly { deferred: vec![pair("P", "F")], ..Default::default() }), Resumer::default()).await;
+Diff in <home>/loom-judge/e004f55a-fmt-31103/crates/loom/tests/recycle_late.rs:345:
+-    assert_eq!(run.resumer.calls(), [("F".to_owned(), false)], "TS's catch-all would also resume the predecessor and reparent a live successor's fleet");
++    assert_eq!(
++        run.resumer.calls(),
++        [("F".to_owned(), false)],
++        "TS's catch-all would also resume the predecessor and reparent a live successor's fleet"
++    );
+     assert_eq!(column(&store, "sessions", "P", "recycle_settle_pending_for").await?.as_deref(), Some("F"));
+     assert_eq!(column(&store, "sessions", "F", "recycled_from").await?.as_deref(), Some("P"));
+     store.close().await;
+Diff in <home>/loom-judge/e004f55a-fmt-31103/crates/loom/tests/recycle_late.rs:353:
+ async fn a_deferred_successor_that_will_not_resume_hands_everything_back_to_the_predecessor() -> Res {
+     let sql = [
+         session("P", &[("role", "manager")]),
+-        session("F", &[("role", "manager"), ("recycled_from", "P"), ("pending_owner_msg_excerpt", "ask"), ("pending_owner_msg_count", "2")]),
++        session(
++            "F",
++            &[("role", "manager"), ("recycled_from", "P"), ("pending_owner_msg_excerpt", "ask"), ("pending_owner_msg_count", "2")],
++        ),
+         session("W", &[("role", "worker"), ("parent_session_id", "F")]),
+         SETTLED.into(),
+     ]
+Diff in <home>/loom-judge/e004f55a-fmt-31103/crates/loom/tests/recycle_late.rs:389:
+ 
+ #[tokio::test]
+ async fn a_deferred_lineage_where_neither_side_resumes_is_stranded_and_the_successor_is_left_untouched() -> Res {
+-    let sql = [session("P", &[("role", "manager"), ("archived_at", TS)]), session("F", &[("role", "manager"), ("recycled_from", "P")]), SETTLED.into()].concat();
++    let sql = [
++        session("P", &[("role", "manager"), ("archived_at", TS)]),
++        session("F", &[("role", "manager"), ("recycled_from", "P")]),
++        SETTLED.into(),
++    ]
++    .concat();
+     let (_home, store) = world("settle-deferred-both", &sql).await?;
+-    let run = run(&store, settle(SettleEarly { deferred: vec![pair("P", "F")], ..Default::default() }), Resumer::refusing(&["F", "P"])).await;
++    let run =
++        run(&store, settle(SettleEarly { deferred: vec![pair("P", "F")], ..Default::default() }), Resumer::refusing(&["F", "P"])).await;
+     assert!(run.finished.retired.is_empty(), "NEVER RESURRECT: the successor's lineage is not touched");
+     assert_eq!(column(&store, "sessions", "F", "recycled_from").await?.as_deref(), Some("P"));
+     assert_eq!(column(&store, "sessions", "F", "archived_at").await?, None);
+Diff in <home>/loom-judge/e004f55a-fmt-31103/crates/loom/tests/recycle_late.rs:398:
+-    assert!(column(&store, "sessions", "P", "last_error").await?.is_some_and(|e| e.contains("reached ready durably but could not actually be resumed")));
++    assert!(column(&store, "sessions", "P", "last_error")
++        .await?
++        .is_some_and(|e| e.contains("reached ready durably but could not actually be resumed")));
+     assert_eq!(run.finished.settle.stranded, ["P"]);
+     store.close().await;
+     Ok(())
+Diff in <home>/loom-judge/e004f55a-fmt-31103/crates/loom/tests/recycle_late.rs:405:
+ 
+ #[tokio::test]
+ async fn a_stranded_lineage_says_which_way_it_got_there() -> Res {
+-    let sql = [session("P", &[("archived_at", TS)]), session("F", &[]), session("P2", &[("archived_at", TS)]), session("F2", &[]), SETTLED.into()].concat();
++    let sql = [
++        session("P", &[("archived_at", TS)]),
++        session("F", &[]),
++        session("P2", &[("archived_at", TS)]),
++        session("F2", &[]),
++        SETTLED.into(),
++    ]
++    .concat();
+     let (_home, store) = world("settle-stranded", &sql).await?;
+-    let stranded = |p: &str, f: &str, ready: bool| Stranded { predecessor_id: p.into(), fresh_id: f.into(), successor_reached_ready_but_unlinked: ready };
+-    let run = run(&store, settle(SettleEarly { stranded: vec![stranded("P", "F", false), stranded("P2", "F2", true)], ..Default::default() }), Resumer::default()).await;
++    let stranded = |p: &str, f: &str, ready: bool| Stranded {
++        predecessor_id: p.into(),
++        fresh_id: f.into(),
++        successor_reached_ready_but_unlinked: ready,
++    };
++    let run = run(
++        &store,
++        settle(SettleEarly { stranded: vec![stranded("P", "F", false), stranded("P2", "F2", true)], ..Default::default() }),
++        Resumer::default(),
++    )
++    .await;
+     assert!(run.resumer.calls().is_empty());
+     assert_eq!(run.finished.settle.stranded, ["P", "P2"]);
+-    assert!(column(&store, "sessions", "P", "last_error").await?.is_some_and(|e| e.contains("its successor F never reached SessionStart, and")));
++    assert!(column(&store, "sessions", "P", "last_error")
++        .await?
++        .is_some_and(|e| e.contains("its successor F never reached SessionStart, and")));
+     assert!(column(&store, "sessions", "P2", "last_error").await?.is_some_and(|e| e.contains(
+         "its successor F2 reached SessionStart and was already superseded by this predecessor in an earlier boot, but that boot's own recovery never completed, and this predecessor is no longer resumable either, and"
+     )));
+Diff in <home>/loom-judge/e004f55a-fmt-31103/crates/loom/tests/recycle_late.rs:427:
+ #[tokio::test]
+ async fn a_halted_recovered_lineage_completes_only_once_its_nudge_is_dispatched() -> Res {
+     let sql = [
+-        session("P", &[("role", "manager"), ("last_error", "[loom:orphaned-fleet] A halted recycle's successor F is unresumable, and this predecessor")]),
++        session(
++            "P",
++            &[
++                ("role", "manager"),
++                ("last_error", "[loom:orphaned-fleet] A halted recycle's successor F is unresumable, and this predecessor"),
++            ],
++        ),
+         session("F", &[("role", "manager")]),
+         HALTED.into(),
+     ]
+Diff in <home>/loom-judge/e004f55a-fmt-31103/crates/loom/tests/recycle_late.rs:441:
+     assert_eq!(column(&store, "sessions", "P", "last_error").await?, None, "its own earlier banner is cleared");
+     assert_eq!(column(&store, "sessions", "P", "halted_recycle_pending_for").await?, None);
+     let done = kinds(&store, "P", "recycle_fleet_recovered").await?;
+-    assert_eq!((done.len(), done[0].detail.clone()), (1, Some(serde_json::json!({"deadSuccessorId": "F", "oldStillLive": true, "reparentedWorkers": 2}))));
++    assert_eq!(
++        (done.len(), done[0].detail.clone()),
++        (1, Some(serde_json::json!({"deadSuccessorId": "F", "oldStillLive": true, "reparentedWorkers": 2})))
++    );
+     assert_eq!(run.sink.intents.lock().unwrap().len(), 1);
+-    assert!(run.sink.intents.lock().unwrap()[0].text.starts_with("[loom:recycle-failed] a daemon restart found your halted recycle's successor F unresumable"));
++    assert!(run.sink.intents.lock().unwrap()[0]
++        .text
++        .starts_with("[loom:recycle-failed] a daemon restart found your halted recycle's successor F unresumable"));
+     assert!(column(&store, "sessions", "F", "archived_at").await?.is_some());
+     assert_eq!(store.queued_messages_unresolved_for_worker("P".into()).await?.len(), 1);
+     store.close().await;
+Diff in <home>/loom-judge/e004f55a-fmt-31103/crates/loom/tests/recycle_late.rs:452:
+ 
+ #[tokio::test]
+ async fn only_the_exact_halted_banner_is_cleared_never_another_orphaned_fleet_banner() -> Res {
+-    let sql = [session("P", &[("role", "manager"), ("last_error", "[loom:orphaned-fleet] a different banner")]), session("F", &[("role", "manager")]), HALTED.into()].concat();
++    let sql = [
++        session("P", &[("role", "manager"), ("last_error", "[loom:orphaned-fleet] a different banner")]),
++        session("F", &[("role", "manager")]),
++        HALTED.into(),
++    ]
++    .concat();
+     let (_home, store) = world("halted-banner", &sql).await?;
+     run(&store, halted(HaltedEarly { recovered: vec![moved("P", "F", 0)], ..Default::default() }), Resumer::default()).await;
+     assert_eq!(column(&store, "sessions", "P", "last_error").await?.as_deref(), Some("[loom:orphaned-fleet] a different banner"));
+Diff in <home>/loom-judge/e004f55a-fmt-31103/crates/loom/tests/recycle_late.rs:464:
+ async fn an_undispatched_nudge_leaves_the_halted_marker_set_and_the_completion_unfiled_for_a_later_boot() -> Res {
+     let sql = [session("P", &[("role", "manager")]), session("F", &[("role", "manager")]), HALTED.into()].concat();
+     let (_home, store) = world("halted-undispatched", &sql).await?;
+-    let run = run_with(&store, halted(HaltedEarly { recovered: vec![moved("P", "F", 1)], ..Default::default() }), Resumer::default(), Dispatch::NotDispatched, CancellationToken::new()).await;
++    let run = run_with(
++        &store,
++        halted(HaltedEarly { recovered: vec![moved("P", "F", 1)], ..Default::default() }),
++        Resumer::default(),
++        Dispatch::NotDispatched,
++        CancellationToken::new(),
++    )
++    .await;
+     assert_eq!(column(&store, "sessions", "P", "halted_recycle_pending_for").await?.as_deref(), Some("F"));
+     assert!(kinds(&store, "P", "recycle_fleet_recovered").await?.is_empty());
+     assert!(run.finished.halted.recovered.is_empty());
+Diff in <home>/loom-judge/e004f55a-fmt-31103/crates/loom/tests/recycle_late.rs:478:
+ async fn a_rerun_after_the_completion_was_filed_only_clears_the_marker_and_nudges_nobody() -> Res {
+     let sql = [session("P", &[("role", "manager")]), session("F", &[("role", "manager")]), HALTED.into()].concat();
+     let (_home, store) = world("halted-rerun", &sql).await?;
+-    store.event_append(loom_store::EventInput {
+-        manager_session_id: "P".into(),
+-        kind: "recycle_fleet_recovered".into(),
+-        detail: serde_json::json!({"deadSuccessorId": "F"}),
+-        worker_session_id: None,
+-        task_id: None,
+-    }).await?;
++    store
++        .event_append(loom_store::EventInput {
++            manager_session_id: "P".into(),
++            kind: "recycle_fleet_recovered".into(),
++            detail: serde_json::json!({"deadSuccessorId": "F"}),
++            worker_session_id: None,
++            task_id: None,
++        })
++        .await?;
+     let run = run(&store, halted(HaltedEarly { recovered: vec![moved("P", "F", 0)], ..Default::default() }), Resumer::default()).await;
+     assert!(run.sink.intents.lock().unwrap().is_empty());
+     assert_eq!(kinds(&store, "P", "recycle_fleet_recovered").await?.len(), 1, "no duplicate event");
+Diff in <home>/loom-judge/e004f55a-fmt-31103/crates/loom/tests/recycle_late.rs:507:
+     let (_home, store) = world("halted-consolidated", &sql).await?;
+     let run = run(&store, halted(HaltedEarly { consolidated: vec![moved("P", "F", 2)], ..Default::default() }), Resumer::default()).await;
+     assert!(run.resumer.calls().is_empty(), "never resumed, only made visible");
+-    assert_eq!((run.finished.consolidated, run.finished.retired), (set(&["P"]), set(&["F"])), "the PREDECESSOR is consolidated, the successor retired");
++    assert_eq!(
++        (run.finished.consolidated, run.finished.retired),
++        (set(&["P"]), set(&["F"])),
++        "the PREDECESSOR is consolidated, the successor retired"
++    );
+     assert_eq!(column(&store, "sessions", "P", "archived_at").await?, None);
+     assert_eq!(column(&store, "sessions", "P", "process_state").await?.as_deref(), Some("exited"));
+     assert_eq!(
+Diff in <home>/loom-judge/e004f55a-fmt-31103/crates/loom/tests/recycle_late.rs:517:
+     let events = kinds(&store, "P", "recycle_split_lineage_consolidated").await?;
+     assert_eq!(events.len(), 1);
+     let detail = events[0].detail.clone().unwrap();
+-    assert_eq!((&detail["deadSuccessorId"], &detail["childSessionCount"], &detail["workersTruncated"]), (&serde_json::json!("F"), &serde_json::json!(2), &serde_json::json!(false)));
++    assert_eq!(
++        (&detail["deadSuccessorId"], &detail["childSessionCount"], &detail["workersTruncated"]),
++        (&serde_json::json!("F"), &serde_json::json!(2), &serde_json::json!(false))
++    );
+     assert_eq!(detail["workers"].as_array().map(Vec::len), Some(1), "only worker-role children are listed");
+-    assert_eq!((&detail["workers"][0]["workerSessionId"], &detail["workers"][0]["taskId"]), (&serde_json::json!("W1"), &serde_json::json!("t1")));
++    assert_eq!(
++        (&detail["workers"][0]["workerSessionId"], &detail["workers"][0]["taskId"]),
++        (&serde_json::json!("W1"), &serde_json::json!("t1"))
++    );
+     assert_eq!(column(&store, "sessions", "P", "halted_recycle_pending_for").await?, None);
+     assert!(run.sink.intents.lock().unwrap().is_empty(), "a consolidated predecessor is not nudged");
+     store.close().await;
+Diff in <home>/loom-judge/e004f55a-fmt-31103/crates/loom/tests/recycle_late.rs:535:
+     let (_home, store) = world("halted-cap", &sql.concat()).await?;
+     run(&store, halted(HaltedEarly { consolidated: vec![moved("P", "F", 21)], ..Default::default() }), Resumer::default()).await;
+     let detail = kinds(&store, "P", "recycle_split_lineage_consolidated").await?[0].detail.clone().unwrap();
+-    assert_eq!((detail["workers"].as_array().map(Vec::len), &detail["workersTruncated"], &detail["childSessionCount"]), (Some(20), &serde_json::json!(true), &serde_json::json!(21)));
++    assert_eq!(
++        (detail["workers"].as_array().map(Vec::len), &detail["workersTruncated"], &detail["childSessionCount"]),
++        (Some(20), &serde_json::json!(true), &serde_json::json!(21))
++    );
+     store.close().await;
+     Ok(())
+ }
+Diff in <home>/loom-judge/e004f55a-fmt-31103/crates/loom/tests/recycle_late.rs:544:
+ async fn a_consolidation_rerun_files_no_second_event() -> Res {
+     let sql = [session("P", &[("role", "manager")]), session("F", &[("role", "manager")]), HALTED.into()].concat();
+     let (_home, store) = world("halted-consolidated-rerun", &sql).await?;
+-    store.event_append(loom_store::EventInput {
+-        manager_session_id: "P".into(),
+-        kind: "recycle_split_lineage_consolidated".into(),
+-        detail: serde_json::json!({"deadSuccessorId": "F"}),
+-        worker_session_id: None,
+-        task_id: None,
+-    }).await?;
++    store
++        .event_append(loom_store::EventInput {
++            manager_session_id: "P".into(),
++            kind: "recycle_split_lineage_consolidated".into(),
++            detail: serde_json::json!({"deadSuccessorId": "F"}),
++            worker_session_id: None,
++            task_id: None,
++        })
++        .await?;
+     let run = run(&store, halted(HaltedEarly { consolidated: vec![moved("P", "F", 0)], ..Default::default() }), Resumer::default()).await;
+     assert_eq!(kinds(&store, "P", "recycle_split_lineage_consolidated").await?.len(), 1);
+     assert_eq!(column(&store, "sessions", "P", "halted_recycle_pending_for").await?, None);
+Diff in <home>/loom-judge/e004f55a-fmt-31103/crates/loom-store/src/question_cancel.rs:36:
+ ) -> Result<QuestionCancel, StoreError> {
+     let refused = |text: &str| Ok(QuestionCancel::Refused(text.to_owned()));
+     let Some(asker_agent) = agent_of(conn, asker_session_id)? else { return refused("session not found") };
+-    let found: Option<(String, String)> = conn
+-        .query_row("SELECT session_id, state FROM questions WHERE id = ?", [question_id], |r| Ok((r.get(0)?, r.get(1)?)))
+-        .optional()?;
++    let found: Option<(String, String)> =
++        conn.query_row("SELECT session_id, state FROM questions WHERE id = ?", [question_id], |r| Ok((r.get(0)?, r.get(1)?))).optional()?;
+     let Some((owner, state)) = found else { return refused("question not found") };
+     if agent_of(conn, &owner)?.as_deref() != Some(asker_agent.as_str()) {
+         return refused("you may only cancel a request asked by your own agent lineage — not another agent's");
+Diff in <home>/loom-judge/e004f55a-fmt-31103/crates/loom-store/src/queued_messages/tests.rs:213:
+     );
+     assert!(detail.get("reportEventId").is_none());
+     let gave_up = of_kind(&conn, "session_message_gave_up").pop().unwrap().detail.unwrap();
+-    assert_eq!((&gave_up["rootMsgId"], &gave_up["chainDepth"]), (&json!("old"), &json!(0)), "the link roots at the OLD id when no root was carried");
++    assert_eq!(
++        (&gave_up["rootMsgId"], &gave_up["chainDepth"]),
++        (&json!("old"), &json!(0)),
++        "the link roots at the OLD id when no root was carried"
++    );
+ }
+ 
+ #[test]
+Diff in <home>/loom-judge/e004f55a-fmt-31103/crates/loom-store/src/queued_messages.rs:165:
+     in_tx(conn, |tx| {
+         append(
+             tx,
+-            &NewEvent { manager_session_id: &sender, worker_session_id: Some(&remint.recipient), kind: QUEUED_KIND, detail: queued, task_id },
++            &NewEvent {
++                manager_session_id: &sender,
++                worker_session_id: Some(&remint.recipient),
++                kind: QUEUED_KIND,
++                detail: queued,
++                task_id,
++            },
+         )?;
+         if let Some(old) = old_msg_id {
+             let superseded =
+Diff in <home>/loom-judge/e004f55a-fmt-31103/crates/loom-store/src/queued_messages.rs:177:
+             });
+             append(
+                 tx,
+-                &NewEvent { manager_session_id: &sender, worker_session_id: Some(&remint.recipient), kind: GAVE_UP_KIND, detail: gave_up, task_id },
++                &NewEvent {
++                    manager_session_id: &sender,
++                    worker_session_id: Some(&remint.recipient),
++                    kind: GAVE_UP_KIND,
++                    detail: gave_up,
++                    task_id,
++                },
+             )?;
+         }
+         Ok(Reminted { msg_id: msg_id.clone() })
+EXIT-fmt=1
+EXIT=1

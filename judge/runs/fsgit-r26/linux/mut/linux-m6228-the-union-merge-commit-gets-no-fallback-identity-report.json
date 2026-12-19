@@ -1,0 +1,14 @@
+[
+ {
+  "id": "m6228-the-union-merge-commit-gets-no-fallback-identity",
+  "firstPass": "survived",
+  "scenario": null,
+  "check": null,
+  "error": null,
+  "confirmation": null,
+  "judgeSha": "73ef6b5e53f016d1b39350286a06e9851fa44835",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-08T03:48:39.344Z"
+ }
+]

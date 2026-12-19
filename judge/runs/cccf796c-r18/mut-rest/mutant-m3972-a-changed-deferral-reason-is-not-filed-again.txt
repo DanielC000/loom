@@ -1,0 +1,14 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  db-scheduler-a-deferral-is-filed-again-when-its-reason-changes-between-passes-and-stamps-the-new-time  a manager schedule deferred by the manager cap and then changed to the auditor kind while the auditor budget is full is deferred again for the new reason, with a second event and a later stamp  (7 checks, 98739ms)
+        ! Error: timed out waiting for the second deferral |     at waitFor (file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/798d6b709cc6/judge/lib/client.mjs:32:9) |     at async S.own [as run] (file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/798d6b709cc6/judge/scenarios/b1-db-r18-budget.mjs:55:20) |     at async runScenarios (file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/798d6b709cc6/judge/lib/runner.mjs:280:9)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 7 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:46296) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] db-scheduler-a-deferral-is-filed-again-when-its-reason-changes-between-passes-and-stamps-the-new-time: kept <home>\AppData\Local\Temp\judge-failures\db-scheduler-a-deferral-is-filed-again-when-its-reason-changes-between-passes-an-1796179654401.log
+
+EXIT=1

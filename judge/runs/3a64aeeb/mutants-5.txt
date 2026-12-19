@@ -1,0 +1,22 @@
+RAM-GATE FreePhysicalMemory=828272KB min=524288KB waited=0s at 2026-12-08T23:01:23.152Z
+judgebox run, commit 68d3ca3d2781e80b4b48b54385c54841c2744df1 tree f9ad39955fb7ea51b0208fddc5ad2a146bac08f7 (card 3a64aeeb, leg mutants-fix, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3400 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/3a64aeeb/mutants-fix.json m6627 m6628
+MEM MemAvailable: 11161060 kB
+== control (unmutated): loom-contract lib only_a_run_session_mounts_no_task_tools  ran=1 failed=0
+== m6627 mounts-task-mcp-is-true-for-a-run-session  file=crates/loom-contract/src/enums.rs  filter=only_a_run_session_mounts_no_task_tools
+-  role != Some(&SessionRole::Run)
++  role != Some(&SessionRole::Setup)
+m6627 KILLED ran=1 failed=1
+test enums::tests::only_a_run_session_mounts_no_task_tools ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 346 filtered out; finished in 0.00s
+thread 'enums::tests::only_a_run_session_mounts_no_task_tools' (1285916) panicked at crates/loom-contract/src/enums.rs:138:9:
+== control (unmutated): loom lib an_empty_repository_path_is_no_repository  ran=1 failed=0
+== m6628 an-empty-repository-path-passes-the-codescape-gate  file=crates/loom/src/spawn/mcp_servers.rs  filter=an_empty_repository_path_is_no_repository
+-  let repo = non_empty(gate.repo_path).filter(|_| gate.enabled)?;
++  let repo = gate.repo_path.filter(|_| gate.enabled)?;
+m6628 KILLED ran=1 failed=1
+test spawn::mcp_servers::tests::an_empty_repository_path_is_no_repository_and_the_supervisor_is_never_walked ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 281 filtered out; finished in 0.00s
+thread 'spawn::mcp_servers::tests::an_empty_repository_path_is_no_repository_and_the_supervisor_is_never_walked' (1300023) panicked at crates/loom/src/spawn/mcp_servers/tests.rs:39:5:
+EXIT-mutants-fix=0
+EXIT=0

@@ -1,0 +1,13 @@
+diff --git a/crates/loom-contract/src/config/project_schema.rs b/crates/loom-contract/src/config/project_schema.rs
+index 33ef632e1..7de3fccbb 100644
+--- a/crates/loom-contract/src/config/project_schema.rs
++++ b/crates/loom-contract/src/config/project_schema.rs
+@@ -357,7 +357,7 @@ const ALLOW_UNSAFE_DENY_ROOTS_ENV: &str = "LOOM_ALLOW_UNSAFE_DENY_ROOTS";
+ fn human_only_opt_in_key_error(session_env: Option<&Value>) -> Option<String> {
+     let found = js_key_order(session_env?.as_object()?.keys())
+         .into_iter()
+-        .find(|k| matches!(k.to_uppercase().as_str(), ALLOW_REAL_HOME_IN_SESSION_ENV | ALLOW_UNSAFE_DENY_ROOTS_ENV))?;
++        .find(|k| k.to_uppercase() == ALLOW_REAL_HOME_IN_SESSION_ENV)?;
+     let named =
+         if found.to_uppercase() == ALLOW_UNSAFE_DENY_ROOTS_ENV { ALLOW_UNSAFE_DENY_ROOTS_ENV } else { ALLOW_REAL_HOME_IN_SESSION_ENV };
+     Some(format!("sessionEnv key \"{found}\" may not be set — {named} is a human-only daemon-launch control that is never forwarded into agent sessions"))

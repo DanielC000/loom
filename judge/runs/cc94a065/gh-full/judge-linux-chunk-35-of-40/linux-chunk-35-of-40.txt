@@ -1,0 +1,75 @@
+RAM-GATE MemAvailable=14657844KB min=2621440KB waited=0s at 2026-12-10T06:42:04.807Z
+chunk 35/40: 31 of 1272 scenarios
+mcp-tasks-list-ready-excludes-held-and-blocked-cards
+db-platform-home-route-rejects-a-platform-marker-naming-the-setup-home-while-the-setup-marker-is-unset-and-a-live-loom-platform-home-exists
+db-halted-recycle-a-halted-successor-that-reaches-ready-after-the-unresolved-alert-resolves-it-and-the-fleet-stays-split
+db-profile-roles-and-the-seeded-setup-and-workspace-auditor-rigs
+db-a-report-held-for-a-stopped-manager-is-redriven-once-when-it-is-resumed
+db-setup-home-on-a-dev-install-seeds-the-setup-assistant-operator-and-the-auditor-beside-the-platform-home-and-a-reboot-adds-nothing
+setup-project-init-project-spawns-a-session-whose-settings-wire-the-decision-record-read-hook-only-while-the-seeded-store-exists
+manager-checkout-refuses-a-trusted-branch-whose-tip-moved-by-any-route-and-names-the-mismatch-odd
+merge-quarantine-clear-by-project-of-the-last-of-3-missing-folders-sharing-torn-tmp-latch-files-keeps-them-and-all-return-on-a-restart
+merge-batch-refuses-a-divert-that-predates-the-batch-and-names-the-watermarks-branch-as-expected
+merge-batch-refuses-the-managers-cancel-of-its-running-retry-and-still-lands-both
+merge-quarantine-boot-clear-while-the-repository-is-absent-lifts-the-real-latch-file-for-good
+hook-session-start-reaches-the-session-that-the-engine-fired-it-for
+worker-report-reminder-is-sent-once-per-episode-and-again-once-the-manager-sends-fresh-direction
+mcp-a-message-to-an-idle-busy-and-unknown-recipient-answers-delivered-held-with-its-landing-and-session-dead-and-never-mixes-their-fields
+mcp-lead-git-writes-refuse-a-project-whose-repo-is-the-operational-home
+mcp-worker-spawn-flags-a-card-whose-title-already-shipped-on-the-mainline-and-spawns-anyway
+orch-concurrent-spawns-get-distinct-worktrees-and-kill-latches-the-pause
+db-tasks-row-written-without-a-priority-reads-p2
+pty-resume-sends-the-memory-digest-again-only-after-the-memory-changed
+pty-transcript-deny-is-added-to-the-assistant-auditor-and-workspace-auditor-whatever-the-projects-own-deny-says-and-never-twice
+connections-are-not-a-project-config-field
+ws-term-survives-malformed-and-mistyped-frames
+ws-revoked-token-socket-that-ignores-the-close-is-torn-down-and-processes-nothing-more
+rest-mainline-watermark-reset-clears-audits-and-adopts-the-live-head
+session-spawn-disallowed-tools-per-role
+contract-platform-handoff-text
+e2e-project-lifecycle-vault-move-and-repo-entries
+merge-quarantine-git-writer-raise
+platform-agent-clone-and-profile-assign
+session-wake-roundtrip
+
+(node:3582) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  mcp-tasks-list-ready-excludes-held-and-blocked-cards  tasks_list ready:true returns a work-ready card, drops a held one and one with an open blocker, and returns the blocked one once its blocker is done  (10 checks, 7238ms)
+PASS  db-platform-home-route-rejects-a-platform-marker-naming-the-setup-home-while-the-setup-marker-is-unset-and-a-live-loom-platform-home-exists  on a dev install whose setup marker is deleted and whose platform marker is rewritten, with the daemon live, to the id of the home named like the setup home, the platform home route does not trust the marker because a distinct live Loom Platform home exists: it serves that home, stamps its id back and neither home gains or loses an agent  (4 checks, 743ms)
+PASS  db-halted-recycle-a-halted-successor-that-reaches-ready-after-the-unresolved-alert-resolves-it-and-the-fleet-stays-split  a halted manager recycle whose successor is still silent past the watch's timeout gets one unresolved alert and a nudge to the predecessor, and when the successor then reaches ready the watch files one resolved event and reclaims nothing: the predecessor stays live, the transferred worker stays on the successor, the successor stays linked and live, and the stranded wake stays put  (12 checks, 13412ms)
+PASS  db-profile-roles-and-the-seeded-setup-and-workspace-auditor-rigs  the profile roles a human can save include setup and exclude auditor and unknown ones; a fresh home seeds the Setup Assistant (setup role, not browser capable) and the Workspace Auditor (workspace-auditor role, no skills, an icon) plus the Platform lead without the dev-only Platform audit, and resetting a tampered Setup Assistant restores its bundled description and icon  (11 checks, 1471ms)
+PASS  db-a-report-held-for-a-stopped-manager-is-redriven-once-when-it-is-resumed  a worker's done report held behind a busy manager stays undelivered while that manager is stopped, and when the manager is resumed with no daemon restart in between it is handed over exactly once and the stored message is marked delivered  (7 checks, 18612ms)
+PASS  db-setup-home-on-a-dev-install-seeds-the-setup-assistant-operator-and-the-auditor-beside-the-platform-home-and-a-reboot-adds-nothing  with the dev flag on, the Platform setup home and the Loom Platform home both exist, the setup home's operator is bound to the setup-role Setup Assistant profile and is no platform lead, its Workspace Auditor runs the workspace-auditor profile with its doctrine prompt and comes after the operator, the Loom Platform home holds exactly its two platform agents, and a reboot adds no project and no agent  (8 checks, 1454ms)
+PASS  setup-project-init-project-spawns-a-session-whose-settings-wire-the-decision-record-read-hook-only-while-the-seeded-store-exists  a plain session spawned in a git project and in a vault project created through the setup route has exactly one Read group under PostToolUse running decision-records.mjs with the home's dedupe directory, and the same project with its docs directory removed has none  (10 checks, 1321ms)
+PASS  manager-checkout-refuses-a-trusted-branch-whose-tip-moved-by-any-route-and-names-the-mismatch-odd  (the odd-numbered routes of ten) after a trusted branch's tip is moved outside Loom by delete and recreate, branch -f onto a descendant or an unrelated commit, a forged porcelain-looking update-ref message, a commit made through a parked worktree or a commit carrying a forged Loom trailer, project_checkout_branch refuses the switch and files a HIGH alert whose evidence names untrusted-tip-mismatch, also when canonical was already checked out on the moved branch, while an untouched trusted branch switches  (16 checks, 121303ms)
+PASS  merge-quarantine-clear-by-project-of-the-last-of-3-missing-folders-sharing-torn-tmp-latch-files-keeps-them-and-all-return-on-a-restart  a clear by project of the last of 3 missing folders sharing torn tmp latch file(s) keeps every file, lists only that folder as lifted and all return after a restart  (8 checks, 2210ms)
+        > callSettled b1-fsgit-r28-watermark-pin.mjs:31<-runner.mjs:281 merge_batch: answered 712ms
+PASS  merge-batch-refuses-a-divert-that-predates-the-batch-and-names-the-watermarks-branch-as-expected  a canonical checkout switched to a stray branch by hand before the batch is dispatched refuses the batch, with the watermark's branch as the expected one and the stray branch as the observed one  (8 checks, 61584ms)
+        > callSettled b1-fsgit-r31-batch-retry.mjs:31<-runner.mjs:281 merge_batch: answered 1517ms
+PASS  merge-batch-refuses-the-managers-cancel-of-its-running-retry-and-still-lands-both  while a batch's retry is running, the manager's gate_cancel of the batch op is refused with the running-merge-gate reason, and the retry then finishes and both branches land  (5 checks, 43414ms)
+PASS  merge-quarantine-boot-clear-while-the-repository-is-absent-lifts-the-real-latch-file-for-good  a latch of a repository that is missing at boot is lifted by a clear by its path while the repository is still missing, the latch file is gone with it, and after the repository is back and the daemon is booted again nothing is quarantined  (4 checks, 2188ms)
+PASS  hook-session-start-reaches-the-session-that-the-engine-fired-it-for  a session whose engine fires its SessionStart hook has the engine's own session id captured and reaches ready, so the hook post was delivered to the session and not merely acknowledged  (3 checks, 6541ms)
+PASS  worker-report-reminder-is-sent-once-per-episode-and-again-once-the-manager-sends-fresh-direction  a worker whose turn ended on an in-progress card with no report is reminded to call worker_report once; the turn that reminder starts ends unreported too and draws no second reminder, read after a worker spawned later has drawn its own first reminder; a worker_message from its manager then re-opens the episode and the next turn end draws one more reminder  (4 checks, 402896ms)
+PASS  mcp-a-message-to-an-idle-busy-and-unknown-recipient-answers-delivered-held-with-its-landing-and-session-dead-and-never-mixes-their-fields  worker_message to an idle worker answers delivered with no reason, position, queued flag or landing time, to a worker mid-turn answers undelivered, held, position one, queued and landing at the next turn boundary with a busy time, and the human input route to an id that is no session answers undelivered, session-dead and not queued with no position or landing time  (5 checks, 24463ms)
+PASS  mcp-lead-git-writes-refuse-a-project-whose-repo-is-the-operational-home  the Lead's git_checkout, git_create_branch, git_commit and git_push refuse a project whose repo path is the operational home or a folder inside it, before git runs (no branch, no commit, the new file left untracked), while the same tools work on an ordinary repo  (19 checks, 5479ms)
+PASS  mcp-worker-spawn-flags-a-card-whose-title-already-shipped-on-the-mainline-and-spawns-anyway  worker_spawn on a card whose normalised title already matches a mainline commit subject answers a shippedMatch naming that commit's sha, its coerced subject and the real mainline branch yet still spawns a live worker with a worktree, while a card whose title never shipped answers no shippedMatch key, and so does a taskless spawn  (7 checks, 6804ms)
+PASS  orch-concurrent-spawns-get-distinct-worktrees-and-kill-latches-the-pause  two worker_spawn calls fired together get distinct sessions, worktrees and branches, and the kill switch latches the global pause until resume  (7 checks, 5402ms)
+PASS  db-tasks-row-written-without-a-priority-reads-p2  a tasks row inserted without a priority column reads back as p2 through GET /api/tasks/:id, while a row inserted with p0 reads p0  (4 checks, 1470ms)
+PASS  pty-resume-sends-the-memory-digest-again-only-after-the-memory-changed  resuming a session whose project memory did not change sends no digest, however many times it is resumed against a budget that drops pinned notes, a memory write makes the next resume send one digest turn, and the resume after that sends none again  (11 checks, 40925ms)
+PASS  pty-transcript-deny-is-added-to-the-assistant-auditor-and-workspace-auditor-whatever-the-projects-own-deny-says-and-never-twice  an assistant, an auditor and a workspace auditor started in a project whose own deny list holds one custom entry carry both that entry and the blanket read deny of the engine transcript root, in a project that already holds the blanket rule they carry it exactly once, and a worker of the custom project carries its own entry and no blanket rule  (24 checks, 12815ms)
+PASS  connections-are-not-a-project-config-field  a connections key in a project config is refused and stores nothing, whether it comes through the REST PATCH (400), the Platform Lead's project_configure or a manager's project_update  (6 checks, 10852ms)
+PASS  ws-term-survives-malformed-and-mistyped-frames  a /ws/term viewer that sends non-object JSON, stdin with a missing, null or non-string data field, or resize frames with bad dimensions keeps its socket and nothing malformed reaches the engine, while the next valid stdin frame does  (17 checks, 8447ms)
+PASS  ws-revoked-token-socket-that-ignores-the-close-is-torn-down-and-processes-nothing-more  when a gateway token is revoked, a /ws/companion or /ws/fleet socket on it whose client ignores the close frame and keeps writing is torn down by the daemon, and a chat frame it writes after the revoke never reaches the companion  (7 checks, 1601ms)
+PASS  rest-mainline-watermark-reset-clears-audits-and-adopts-the-live-head  the human watermark reset deletes the stored watermark and an undelivered alert marker and files one human-reset event carrying what it erased (a high severity one when an alert was discarded, a bounded raw excerpt for an unparseable row), is a clean no-op with nothing stored, is a 404 for an unknown project or repo key, resets only the named key, and on a git repo adopts the checked-out head as watermark and trust, names it in the response and on the event, and refuses a displayed head that is not the live one  (22 checks, 5907ms)
+PASS  session-spawn-disallowed-tools-per-role  every role spawns with exactly its own --disallowedTools list in a fixed order placed before --strict-mcp-config, and a resumed session keeps it  (15 checks, 25162ms)
+PASS  contract-platform-handoff-text  the continuation a recycled platform lead's successor receives is pinned in full  (2 checks, 13568ms)
+PASS  e2e-project-lifecycle-vault-move-and-repo-entries  moving the vault round-trips and reports agents whose startup prompt names the old path; a vault inside the repo and bad repo entries are refused with named causes  (17 checks, 132ms)
+PASS  merge-quarantine-git-writer-raise  an unconfirmed kill of the human git commit latches the repo: the commit is refused, later git writes are refused by the latch, and once the held process is gone the latch lifts and the commit lands  (11 checks, 35340ms)
+PASS  platform-agent-clone-and-profile-assign  agent_clone and agent_clone_batch copy an agent across projects and refuse a human-only rig; profile_assign binds a rig and refuses elevated or human-only ones  (19 checks, 5330ms)
+PASS  session-wake-roundtrip  wake_me schedules a one-shot wake that REST lists and can cancel, and bad input is refused  (7 checks, 6516ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+31/31 scenarios green, 310 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+CHUNK 35/40 EXIT=0
+EXIT=0

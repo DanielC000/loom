@@ -1,0 +1,6 @@
+RAM-GATE FreePhysicalMemory=2663156KB min=2621440KB waited=63s at 2026-12-09T01:31:11.895Z
+OK   m6577-the-boot-sweep-trusts-a-deleted-branch-and-skips-an-absent-row  exit=1  killed (rule-3 confirmed) by boot-sweep-keeps-a-worker-landed-on-main-when-the-watermark-names-a-branch-that-was-deleted-and-files-the-withheld-event: x the sweep filed one withheld event for the subject project, naming the primary repo, the cause and the deleted branch -- expected [{"projectId":"3c4  782s
+OK   m6578-control-identity-fsgit-r30-new-scenarios  exit=0  (control: must be green)  714s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control green; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=10241580KB min=2621440KB waited=0s at 2026-12-10T05:27:33.089Z
+OK   m320-setup-surface-description-changed  exit=1  killed (rule-3 confirmed) by contract-tools-list-setup: x golden setup -- contract-tools-list-setup.setup.json  40s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m8157-usage-backfill-never-stamps-its-marker-r25",
+  "firstPass": "killed",
+  "scenario": "db-the-usage-sampler-writes-first-sight-and-incremental-deltas-skips-a-silent-session-samples-the-tail-at-exit-and-rebuilds-after-the-one-shot-reset",
+  "check": "(5) and both markers are stamped again (TS L259, L354) -- expected [\"string\",\"string\"] got [\"string\",\"object\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(5) and both markers are stamped again (TS L259, L354) -- expected [\"string\",\"string\"] got [\"string\",\"object\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(5) and both markers are stamped again (TS L259, L354) -- expected [\"string\",\"string\"] got [\"string\",\"object\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "80f03765f33af9cf6db6e53f0d5e175549735f33",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-17T23:38:53.338Z"
+ }
+]

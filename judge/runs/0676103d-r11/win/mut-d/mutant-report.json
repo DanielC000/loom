@@ -1,0 +1,134 @@
+[
+ {
+  "id": "m3891-the-periodic-tick-takes-no-snapshots",
+  "firstPass": "killed",
+  "scenario": "periodic-snapshot-copies-a-live-session-s-engine-transcript-to-the-archive-and-refreshes-it-when-the-transcript-grows",
+  "check": "(tick) the archive file appeared while the session was live",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(tick) the archive file appeared while the session was live",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(tick) the archive file appeared while the session was live",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "72ffbef557cf9b9835060059435bd89d10e2ab72",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-01T15:17:20.881Z"
+ },
+ {
+  "id": "m3892-an-archived-transcript-is-never-refreshed",
+  "firstPass": "killed",
+  "scenario": "periodic-snapshot-copies-a-live-session-s-engine-transcript-to-the-archive-and-refreshes-it-when-the-transcript-grows",
+  "check": "(growth) the archive caught up with the longer transcript -- 564 vs 644",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(growth) the archive caught up with the longer transcript -- 564 vs 644",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(growth) the archive caught up with the longer transcript -- 564 vs 644",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "72ffbef557cf9b9835060059435bd89d10e2ab72",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-01T15:17:20.881Z"
+ },
+ {
+  "id": "m3893-the-graceful-stop-takes-no-snapshots",
+  "firstPass": "killed",
+  "scenario": "graceful-stop-snapshots-a-live-session-s-engine-transcript-into-the-archive",
+  "check": "(stop) the transcript is archived byte for byte -- expected \"{\\\"type\\\":\\\"user\\\",\\\"uuid\\\":\\\"d41b6510-a72d-4196-b595-1e1598821b8b\\\",\\\"timestamp\\\":\\\"2026-12-01T15:53:44.052Z\\\",\\\"sessionId\\\":\\\"6d105e8e-2499-4cfb-8a5c-526dd5c64009\\\",\\\"cwd\\\":\\\"<home>\\\\\\\\App",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(stop) the transcript is archived byte for byte -- expected \"{\\\"type\\\":\\\"user\\\",\\\"uuid\\\":\\\"cbb30bd0-2ec1-401d-b28f-a3fcf6031168\\\",\\\"timestamp\\\":\\\"2026-12-01T15:53:52.522Z\\\",\\\"sessionId\\\":\\\"fe4a1d20-33a8-4f79-8ebc-9d04a149ec41\\\",\\\"cwd\\\":\\\"<home>\\\\\\\\App",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(stop) the transcript is archived byte for byte -- expected \"{\\\"type\\\":\\\"user\\\",\\\"uuid\\\":\\\"f7ca2ba4-1850-4910-a8ac-d96ef246387f\\\",\\\"timestamp\\\":\\\"2026-12-01T15:54:00.946Z\\\",\\\"sessionId\\\":\\\"97b9c0a6-2182-49de-a707-cb8eeb36821b\\\",\\\"cwd\\\":\\\"<home>\\\\\\\\App",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "72ffbef557cf9b9835060059435bd89d10e2ab72",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-01T15:17:20.881Z"
+ }
+]

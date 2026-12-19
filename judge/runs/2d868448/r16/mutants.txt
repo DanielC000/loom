@@ -1,0 +1,156 @@
+RAM-GATE FreePhysicalMemory=4598232KB min=524288KB waited=1s at 2026-12-06T03:46:45.416Z
+# MemAvailable=9957268kB min=6815744kB
+# source sha (git get-tar-commit-id of the uploaded archive): e9260af0f12ad76f0854d9908b1362d609b06022
+# leg: mutants  args: 
+# rustc 1.99.0 (b940084d7 2026-09-28)
+TREE BEFORE
+tree-hash-1 (sha1 of git ls-files -s): 0d571ec14034238e18f50d4eb5d83745d5c568c9
+tree-hash-2 (sha256 of sorted per-file sha256 of crates/**/*.rs): cb2bfa65c47662977311b73163413141cff5eec92d4decca599c115c19f55c30
+== control (unmutated): loom-skills seed::tests  ran=17 failed=0
+== sk04 a-missing-base-proves-a-dir-pristine-and-it-is-retired  file=crates/loom-skills/src/seed.rs  filter=seed::tests
+-  let (Some(mine), Some(base)) = (read_text(&self.skill_md(name)), read_text(&self.base_file(name))) else { continue };
++  let (Some(mine), base) = (read_text(&self.skill_md(name)), read_text(&self.base_file(name))) else { continue };
+            let base = base.unwrap_or_else(|| mine.clone());
+sk04 KILLED ran=17 failed=1
+test seed::tests::only_a_pristine_allowlisted_name_that_is_no_longer_bundled_is_retired ... FAILED
+test result: FAILED. 16 passed; 1 failed; 0 ignored; 0 measured; 74 filtered out; finished in 0.01s
+thread 'seed::tests::only_a_pristine_allowlisted_name_that_is_no_longer_bundled_is_retired' (3878329) panicked at crates/loom-skills/src/seed/tests.rs:158:5:
+  left: ["pickup", "session-end", "task-start"]
+ right: ["pickup", "task-start"]
+== sk05 the-seed-overwrites-a-present-skill-md  file=crates/loom-skills/src/seed.rs  filter=seed::tests
+-  copy_tree(&src, self.home(), &[SKILLS, &name], false)
++  copy_tree(&src, self.home(), &[SKILLS, &name], true)
+sk05 KILLED ran=17 failed=4
+test seed::tests::a_customized_skill_md_does_not_hold_back_a_pristine_reference_file_and_an_edited_file_does_not_hold_back_the_others ... FAILED
+test seed::tests::a_customized_skill_is_never_advanced_at_boot_and_keeps_waiting_for_an_adopt ... FAILED
+test seed::tests::a_legacy_customized_skill_with_no_base_reads_customized_with_no_update_until_a_newer_asset_ships ... FAILED
+thread 'seed::tests::a_customized_skill_md_does_not_hold_back_a_pristine_reference_file_and_an_edited_file_does_not_hold_back_the_others' (3878604) panicked at crates/loom-skills/src/seed/tests.rs:72:5:
+  left: "---\nname: w\ndescription: w skill\n---\n\nv2\n"
+ right: "my own text"
+thread 'seed::tests::a_customized_skill_is_never_advanced_at_boot_and_keeps_waiting_for_an_adopt' (3878603) panicked at crates/loom-skills/src/seed/tests.rs:58:5:
+== control (unmutated): loom-skills store::tests  ran=18 failed=0
+== sk18 a-reset-leaves-the-old-store-directory-in-place  file=crates/loom-skills/src/store.rs  filter=store::tests
+-  remove_tree(self.home(), &[SKILLS, name])?;
+        copy_tree(&src,
++  copy_tree(&src,
+sk18 KILLED ran=18 failed=2
+test store::tests::a_delete_and_a_reset_never_follow_a_link_nested_inside_the_skill_directory ... FAILED
+test store::tests::a_reset_restores_the_shipped_directory_rebases_every_file_and_stamps_human ... FAILED
+test result: FAILED. 16 passed; 2 failed; 0 ignored; 0 measured; 73 filtered out; finished in 0.06s
+thread 'store::tests::a_delete_and_a_reset_never_follow_a_link_nested_inside_the_skill_directory' (3879368) panicked at crates/loom-skills/src/store/tests.rs:128:5:
+thread 'store::tests::a_reset_restores_the_shipped_directory_rebases_every_file_and_stamps_human' (3879372) panicked at crates/loom-skills/src/store/tests.rs:275:5:
+== control (unmutated): loom-skills fs_guard::tests  ran=11 failed=0
+== sk32 a-link-leaf-delete-follows-the-link  file=crates/loom-skills/src/fs_guard.rs  filter=fs_guard::tests
+-  Ok(m) if is_link(&m) => fs::remove_file(&p).or_else(|_| fs::remove_dir(&p))?,
+        Ok(m) if m.is_dir() => fs::remove_dir_all(&p)?,
++  Ok(m) if m.is_dir() => fs::remove_dir_all(&p)?,
+        Ok(m) if is_link(&m) => fs::remove_file(&p).or_else(|_| fs::remove_dir(&p))?,
+sk32 SURVIVED ran=11
+== sk34 the-copy-follows-a-source-link-by-the-path-check  file=crates/loom-skills/src/fs_guard.rs  filter=fs_guard::tests
+-  if ty.is_symlink() || is_link_path(&entry.path()) {
++  if false {
+sk34 SURVIVED ran=11
+== control (unmutated): loom-skills store::tests::concurrent_human_writes  ran=1 failed=0
+== sk46 the-store-lock-is-not-taken  file=crates/loom-skills/src/paths.rs  filter=store::tests::concurrent_human_writes
+-  let _held = self.0.lock().unwrap_or_else(PoisonError::into_inner);
+        job()
++  job()
+sk46 KILLED ran=1 failed=1
+test store::tests::concurrent_human_writes_under_the_store_lock_all_end_stamped_human ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 90 filtered out; finished in 0.01s
+thread 'store::tests::concurrent_human_writes_under_the_store_lock_all_end_stamped_human' (3881431) panicked at crates/loom-skills/src/store/tests.rs:148:9:
+  left: None
+ right: Some(Human)
+== control (unmutated): loom-gateway skills_routes::tests::concurrent_puts  ran=1 failed=0
+== sk47 the-routes-run-a-store-call-without-the-lock  file=crates/loom-gateway/src/skills_routes.rs  filter=skills_routes::tests::concurrent_puts
+-  tokio::task::spawn_blocking(move || lock.run(job))
++  tokio::task::spawn_blocking(move || { let _ = &lock; job() })
+sk47 KILLED ran=1 failed=1
+test skills_routes::tests::concurrent_puts_of_many_skills_each_end_stamped_human ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 456 filtered out; finished in 0.03s
+thread 'skills_routes::tests::concurrent_puts_of_many_skills_each_end_stamped_human' (3885295) panicked at crates/loom-gateway/src/skills_routes/tests.rs:229:9:
+  left: Null
+ right: String("human")
+== sk48 the-retire-deletes-the-base-outside-the-guard  file=crates/loom-skills/src/seed.rs  filter=seed::tests
+-  remove_tree(self.home(), &[BASE, &format!("{name}.md")])
++  fs::remove_file(self.base_file(name))
+sk48 KILLED ran=17 failed=1
+test seed::tests::retiring_never_deletes_a_base_snapshot_through_a_skill_base_that_is_a_link ... FAILED
+test result: FAILED. 16 passed; 1 failed; 0 ignored; 0 measured; 74 filtered out; finished in 0.01s
+thread 'seed::tests::retiring_never_deletes_a_base_snapshot_through_a_skill_base_that_is_a_link' (3885636) panicked at crates/loom-skills/src/testing.rs:36:27:
+== sk49 only-a-bare-reparse-attribute-is-a-link  file=crates/loom-skills/src/fs_guard.rs  filter=fs_guard::tests
+-  attributes & FILE_ATTRIBUTE_REPARSE_POINT != 0
++  attributes == FILE_ATTRIBUTE_REPARSE_POINT
+sk49 KILLED ran=11 failed=1
+test fs_guard::tests::any_reparse_point_is_a_link_whatever_its_tag_and_a_plain_attribute_is_not ... FAILED
+test result: FAILED. 10 passed; 1 failed; 0 ignored; 0 measured; 80 filtered out; finished in 0.00s
+thread 'fs_guard::tests::any_reparse_point_is_a_link_whatever_its_tag_and_a_plain_attribute_is_not' (3886010) panicked at crates/loom-skills/src/fs_guard/tests.rs:31:5:
+== sk50 a-failed-fresh-seed-copy-is-swallowed  file=crates/loom-skills/src/seed.rs  filter=seed::tests
+-  copy_tree(&src, self.home(), &[SKILLS, &name], true)?;
+            seeded.push(name);
++  if copy_tree(&src, self.home(), &[SKILLS, &name], true).is_ok() {
+                seeded.push(name);
+            }
+sk50 KILLED ran=17 failed=1
+test seed::tests::a_fresh_seed_that_cannot_copy_a_bundled_skill_is_an_error_and_not_a_warning ... FAILED
+test result: FAILED. 16 passed; 1 failed; 0 ignored; 0 measured; 74 filtered out; finished in 0.01s
+thread 'seed::tests::a_fresh_seed_that_cannot_copy_a_bundled_skill_is_an_error_and_not_a_warning' (3886294) panicked at crates/loom-skills/src/seed/tests.rs:184:5:
+== sk51 a-failed-base-snapshot-write-is-swallowed  file=crates/loom-skills/src/seed.rs  filter=seed::tests
+-  self.write_base(&name, &shipped)?;
+            seeded.push(name);
++  if self.write_base(&name, &shipped).is_ok() {
+                seeded.push(name);
+            }
+sk51 KILLED ran=17 failed=1
+test seed::tests::a_base_snapshot_that_cannot_be_written_is_an_error_and_not_a_warning ... FAILED
+test result: FAILED. 16 passed; 1 failed; 0 ignored; 0 measured; 74 filtered out; finished in 0.01s
+thread 'seed::tests::a_base_snapshot_that_cannot_be_written_is_an_error_and_not_a_warning' (3886622) panicked at crates/loom-skills/src/seed/tests.rs:193:5:
+== sk52 a-recursive-delete-empties-a-nested-link-target  file=crates/loom-skills/src/fs_guard.rs  filter=fs_guard::tests
+-  Ok(m) if m.is_dir() => fs::remove_dir_all(&p)?,
++  Ok(m) if m.is_dir() => {
+            for e in fs::read_dir(&p)?.flatten() {
+                if fs::metadata(e.path()).is_ok_and(|t| t.is_dir()) {
+                    for f in fs::read_dir(e.path())?.flatten() {
+                        let _ = fs::remove_file(f.path());
+                    }
+                }
+            }
+            fs::remove_dir_all(&p)?
+        }
+sk52 KILLED ran=11 failed=1
+test fs_guard::tests::a_recursive_delete_of_a_directory_holding_a_nested_link_removes_the_link_and_never_its_target ... FAILED
+test result: FAILED. 10 passed; 1 failed; 0 ignored; 0 measured; 80 filtered out; finished in 0.00s
+thread 'fs_guard::tests::a_recursive_delete_of_a_directory_holding_a_nested_link_removes_the_link_and_never_its_target' (3886984) panicked at crates/loom-skills/src/testing.rs:36:27:
+== control (unmutated): loom-gateway skills_routes::tests  ran=13 failed=0
+== sk53 a-number-name-prints-its-exact-binary-value  file=crates/loom-gateway/src/skills_routes.rs  filter=skills_routes::tests
+-  format!("type number ({})", n.as_f64().unwrap_or(0.0))
++  format!("type number ({:.0})", n.as_f64().unwrap_or(0.0))
+sk53 KILLED ran=13 failed=1
+test skills_routes::tests::a_name_or_content_that_is_not_a_string_fails_where_the_reference_throws ... FAILED
+test result: FAILED. 12 passed; 1 failed; 0 ignored; 0 measured; 444 filtered out; finished in 0.15s
+thread 'skills_routes::tests::a_name_or_content_that_is_not_a_string_fails_where_the_reference_throws' (3889630) panicked at crates/loom-gateway/src/skills_routes/tests.rs:161:9:
+  left: "{\"statusCode\":500,\"code\":\"ERR_INVALID_ARG_TYPE\",\"error\":\"Internal Server Error\",\"message\":\"The \\\"path\\\" argument must be of type string. Received type number (1152921504606846976)\"}"
+ right: "{\"statusCode\":500,\"code\":\"ERR_INVALID_ARG_TYPE\",\"error\":\"Internal Server Error\",\"message\":\"The \\\"path\\\" argument must be of type string. Received type number (1152921504606847000)\"}"
+== control (unmutated): loom-skills merge::tests::a_long_real_document  ran=1 failed=0
+== sk54 the-lcs-candidate-search-stops-one-too-early-on-long-input  file=crates/loom-skills/src/diff3.rs  filter=merge::tests::a_long_real_document
+-  let here = arena[candidates[s]].buffer2_index < j;
++  let here = arena[candidates[s]].buffer2_index <= j;
+sk54 KILLED ran=1 failed=1
+test merge::tests::a_long_real_document_merges_as_node_diff3_merges_it ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 90 filtered out; finished in 0.00s
+thread 'merge::tests::a_long_real_document_merges_as_node_diff3_merges_it' (3890317) panicked at crates/loom-skills/src/merge/tests.rs:38:9:
+  left: "[{\"mine\":\"\",\"base\":\"# Research — deep-dive note doctrine\",\"shipped\":\"# Research — deep-dive note doctrine\\ninserted 324187\"}]"
+ right: "[{\"mine\":\"\",\"base\":\"\\nThe evergreen HOW for a vault history/geopolitics project: how a rigorous note is **written**,\\n**reviewed**, and **integrated**. It plugs into your role skill — a writer also loads `/worker`, a lead\",\"shipped\":\"inserted 324187\\n\\nThe evergreen HOW for a
+== sk55 the-lcs-next-candidate-bound-is-inclusive-on-long-input  file=crates/loom-skills/src/diff3.rs  filter=merge::tests::a_long_real_document
+-  arena[candidates[s + 1]].buffer2_index > j
++  arena[candidates[s + 1]].buffer2_index >= j
+sk55 KILLED ran=1 failed=1
+test merge::tests::a_long_real_document_merges_as_node_diff3_merges_it ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 90 filtered out; finished in 0.02s
+thread 'merge::tests::a_long_real_document_merges_as_node_diff3_merges_it' (3890629) panicked at crates/loom-skills/src/merge/tests.rs:38:9:
+  left: "[{\"mine\":\"\\n## Findings — structured, deduped, evidence-backed (edited 434013)\",\"base\":\"\\n## Findings — structured, deduped, evidence-backed\",\"shipped\":\"\"}]"
+ right: "[{\"mine\":\"## Findings — structured, deduped, evidence-backed (edited 434013)\\n\\nFile each finding as a task on the platform backlog. Before filing, **dedupe**: check the backlog (and\",\"base\":\"## Findings — structured, deduped, evidence-backed\\n\\nFile each finding as a task on the
+TREE AFTER
+tree-hash-1 (sha1 of git ls-files -s): 0d571ec14034238e18f50d4eb5d83745d5c568c9
+tree-hash-2 (sha256 of sorted per-file sha256 of crates/**/*.rs): cb2bfa65c47662977311b73163413141cff5eec92d4decca599c115c19f55c30
+EXIT=0

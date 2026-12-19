@@ -1,0 +1,18 @@
+RAM-GATE FreePhysicalMemory=3932120KB min=524288KB waited=0s at 2026-12-13T04:04:39.172Z
+judgebox run, commit 3b43a8cb8d7c0c8d22bff71e887d960f58b29dec tree b818d3071668dd7f660e266845e3ca9bf34254e0 (card d08cadf8, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/d08cadf8/mutants.json m7257
+MEM MemAvailable: 11180492 kB
+== control (unmutated): loom-mcp lib wake_me  ran=16 failed=0
+== m7257 a-null-minutes-is-accepted-by-wake-me  file=crates/loom-mcp/src/wake_me.rs  filter=wake_me
+-      minutes: Option<f64>,
++      _shifted: Option<f64>,
+    #[serde(default)]
+    minutes: Option<f64>,
+m7257 KILLED ran=16 failed=1
+test wake_me::tests::a_null_for_any_optional_argument_is_invalid_params_like_the_reference_schema_and_schedules_nothing ... FAILED
+test result: FAILED. 15 passed; 1 failed; 0 ignored; 0 measured; 223 filtered out; finished in 0.05s
+thread 'wake_me::tests::a_null_for_any_optional_argument_is_invalid_params_like_the_reference_schema_and_schedules_nothing' (292706) panicked at crates/loom-mcp/src/wake_me/tests.rs:274:9:
+  left: None
+ right: Some(ErrorCode(-32602))
+EXIT-mutants=0
+EXIT=0

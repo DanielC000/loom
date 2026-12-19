@@ -1,0 +1,218 @@
+# card 025abafa judgebox run at commit 027a1c31c69b89514ddf0036976c1bf93b701d2b (before the two zod-text fixes): the oracle test RED, 38 of 5509 cases
+MemAvailable:    8699856 kB
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling stable_deref_trait v1.2.1
+   Compiling litemap v0.8.3
+   Compiling writeable v0.6.4
+   Compiling utf_types v1.0.0
+   Compiling icu_normalizer_data v2.4.0
+   Compiling icu_properties_data v2.4.0
+   Compiling foldhash v0.2.0
+   Compiling utf8_iter v1.1.0
+   Compiling smallvec v1.16.5
+   Compiling serde_core v1.0.229
+   Compiling hashbrown v0.17.1
+   Compiling libc v0.2.191
+   Compiling zmij v1.0.23
+   Compiling syn v3.0.10
+   Compiling serde v1.0.229
+   Compiling serde_json v1.0.154
+   Compiling percent-encoding v2.3.2
+   Compiling itoa v1.0.19
+   Compiling equivalent v1.0.3
+   Compiling indexmap v2.14.2
+   Compiling form_urlencoded v1.2.2
+   Compiling memchr v2.8.3
+   Compiling find-msvc-tools v0.1.15
+   Compiling shlex v2.0.1
+   Compiling cc v1.11.2
+   Compiling vcpkg v0.2.15
+   Compiling pkg-config v0.3.34
+   Compiling getrandom v0.4.3
+   Compiling errno v0.3.15
+   Compiling syn v2.0.119
+   Compiling pin-project-lite v0.2.17
+   Compiling cfg-if v1.0.5
+   Compiling once_cell v1.21.4
+   Compiling libsqlite3-sys v0.40.0
+   Compiling synstructure v0.14.0
+   Compiling thiserror v2.0.21
+   Compiling unicode-general-category v1.1.0
+   Compiling tracing-core v0.1.36
+   Compiling zerofrom-derive v0.1.8
+   Compiling yoke-derive v0.8.4
+   Compiling zerofrom v0.1.8
+   Compiling zerovec-derive v0.11.7
+   Compiling yoke v0.8.4
+   Compiling displaydoc v0.2.7
+   Compiling zerotrie v0.2.5
+   Compiling zerovec v0.11.9
+   Compiling serde_derive v1.0.229
+   Compiling tracing-attributes v0.1.31
+   Compiling tinystr v0.8.5
+   Compiling icu_locale_core v2.4.0
+   Compiling potential_utf v0.1.6
+   Compiling icu_collections v2.4.0
+   Compiling icu_provider v2.4.0
+   Compiling icu_normalizer v2.4.0
+   Compiling icu_properties v2.4.0
+   Compiling tokio-macros v2.7.2
+   Compiling thiserror-impl v2.0.21
+   Compiling idna_adapter v1.2.2
+   Compiling idna v1.1.0
+   Compiling signal-hook-registry v1.4.8
+   Compiling url v2.5.8
+   Compiling mio v1.2.5
+   Compiling socket2 v0.6.5
+   Compiling loom-contract v0.0.0 (~/loom-judge/r-025abafa-027a1c31/crates/loom-contract)
+   Compiling hashlink v0.12.2
+   Compiling bitflags v2.13.2
+   Compiling fallible-streaming-iterator v0.1.9
+   Compiling fallible-iterator v0.3.0
+   Compiling bytes v1.12.1
+   Compiling rusqlite v0.43.0
+   Compiling uuid v1.29.2
+   Compiling tokio v1.54.1
+   Compiling tracing v0.1.44
+   Compiling serde_path_to_error v0.1.20
+   Compiling loom-store v0.0.0 (~/loom-judge/r-025abafa-027a1c31/crates/loom-store)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 24.24s
+     Running unittests src/lib.rs (target/debug/deps/loom_contract-21560fbcd71347a6)
+
+running 63 tests
+test config::host::tests::absolute_paths_follow_the_host_platform ... ok
+test config::host::tests::bind_host_shapes ... ok
+test config::host::tests::claude_config_dir_key_case_follows_the_platform ... ok
+test config::host::tests::canonical_host_reads_ambiguous_names_as_none ... ok
+test config::host::tests::ip_kinds_follow_node ... ok
+test config::host::tests::forbidden_allowed_hosts_cover_every_loopback_spelling ... ok
+test config::host::tests::tilde_expands_only_for_the_current_user ... ok
+test config::host::tests::trusted_proxy_origins_are_canonical_exact_origins ... ok
+test config::kanban::tests::an_override_is_returned_verbatim_with_every_stored_key ... ok
+test config::kanban::tests::an_override_that_does_not_parse_is_refused_not_replaced_by_the_default ... ok
+test config::kanban::tests::terminal_falls_back_to_the_last_column_and_a_role_less_column_is_fine ... ok
+test config::kanban::tests::terminal_is_the_role_column_when_present ... ok
+test config::lead_guard::tests::a_written_permission_mode_outside_the_allowlist_is_refused ... ok
+test config::lead_guard::tests::a_human_set_permission_mode_cannot_be_touched_in_either_direction ... ok
+test config::lead_guard::tests::every_human_only_key_is_refused_on_a_write ... ok
+test config::lead_guard::tests::gate_commands_may_be_changed_but_never_blanked_or_dropped ... ok
+test config::lead_guard::tests::the_keys_the_lead_may_set_pass_through ... ok
+test config::patch::tests::a_merge_recurses_into_objects_and_replaces_arrays_and_scalars ... ok
+test config::patch::tests::an_absent_path_changes_nothing_and_prunes_nothing ... ok
+test config::patch::tests::collisions_name_every_unset_path_the_patch_also_writes ... ok
+test config::lead_guard::tests::every_human_only_key_is_refused_on_unset_ancestor_unset_and_replace_only_while_stored ... ok
+test config::patch::tests::the_deny_guard_only_adds ... ok
+test config::patch::tests::the_rotation_guard_only_lets_markers_grow_and_the_floor_rise ... ok
+test config::patch::tests::unset_removes_the_leaf_and_prunes_only_emptied_parents ... ok
+test config::policies::tests::card_policies_reject_what_can_never_match ... ok
+test config::policies::tests::gate_steps_split_on_top_level_joins_only ... ok
+test config::policies::tests::taskless_paths_must_be_repo_relative_globs ... ok
+test config::schema::tests::a_non_integer_stops_the_number_checks_and_an_unsafe_one_reports_the_int_bound_first ... ok
+test config::schema::tests::an_array_extra_check_waits_for_clean_items ... ok
+test config::schema::tests::issues_come_in_shape_order_then_the_unknown_keys ... ok
+test config::schema::tests::null_is_a_type_error_unless_the_field_is_nullable ... ok
+test config::schema::tests::output_follows_the_schema_key_order_and_trims ... ok
+test config::schema::tests::the_root_is_named_and_a_record_refuses_a_raw_proto_key ... ok
+test config::types::tests::debug_output_masks_session_env_values_and_the_webhook_url ... ok
+test control_chars::tests::stripping_removes_every_class_and_keeps_whitespace_and_del ... ok
+test control_chars::tests::the_index_counts_utf16_units_not_chars ... ok
+test control_chars::tests::whitespace_and_del_are_clean_and_each_class_is_named ... ok
+test enums::tests::a_non_string_is_refused ... ok
+test enums::tests::an_unknown_literal_is_kept_verbatim_and_never_a_known_variant ... ok
+test enums::tests::every_variant_serializes_to_its_ts_literal_and_reads_back ... ok
+test enums::tests::the_loom_driven_roles_are_the_ts_list ... ok
+test error::tests::a_refusal_keeps_its_code_and_differs_from_a_fault_and_from_another_code ... ok
+test ids::tests::a_non_string_is_not_an_id ... ok
+test ids::tests::an_id_is_a_bare_string_on_the_wire ... ok
+test maybe::tests::map_keeps_the_state_and_changes_only_a_value ... ok
+test maybe::tests::null_and_absent_both_collapse_to_no_value ... ok
+test maybe::tests::the_three_states_read_apart ... ok
+test maybe::tests::the_three_states_write_apart ... ok
+test number::tests::a_non_finite_value_is_not_an_integer ... ok
+test number::tests::every_json_number_reads_back_and_a_string_does_not ... ok
+test number::tests::fractional_values_keep_their_fraction ... ok
+test config::patch::tests::the_union_of_markers_is_capped ... ok
+test number::tests::integral_values_have_no_fraction ... ok
+test number::tests::js_trim_follows_ecmascript_whitespace ... ok
+test number::tests::number_of_text_follows_javascript ... ok
+test number::tests::values_at_and_past_two_to_the_53_stay_floats ... ok
+test secret::tests::debug_never_shows_the_value_even_nested_in_a_derived_debug ... ok
+test task::tests::a_done_card_keeps_has_body_but_drops_its_body ... ok
+test task::tests::a_blocker_stops_blocking_once_in_the_terminal_lane ... ok
+test task::tests::an_id_resolves_exactly_or_by_an_unambiguous_prefix_of_eight_or_more ... ok
+test task::tests::a_released_edge_is_history_not_a_dependency ... ok
+test task::tests::ready_requires_the_lane_no_hold_and_no_open_blocker ... ok
+test task::tests::children_count_toward_the_parent_roll_up ... ok
+
+test result: ok. 63 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/config_vectors.rs (target/debug/deps/config_vectors-2474447083359d40)
+
+running 5 tests
+test a_stale_partial_gate_retry_in_a_project_override_still_parses ... ok
+test a_stored_card_policy_value_survives_untouched_even_when_ts_would_drop_it ... ok
+test the_default_values_equal_the_ts_platform_defaults_and_the_top_level_keys_keep_their_order ... ok
+test the_served_platform_config_keeps_the_ts_key_order ... ok
+test every_vector_case_resolves_like_the_ts_reference ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.19s
+
+     Running tests/validator_vectors.rs (target/debug/deps/validator_vectors-c94b4c1a4c371087)
+
+running 1 test
+test every_validator_answers_exactly_as_ts_did ... FAILED
+
+failures:
+
+---- every_validator_answers_exactly_as_ts_did stdout ----
+
+thread 'every_validator_answers_exactly_as_ts_did' (3300398) panicked at crates/loom-contract/tests/validator_vectors.rs:60:5:
+38 of 5509 cases differ; first ones:
+"human" {"kanbanColumns":""}
+  rust: err kanbanColumns: Invalid input: expected array, received string
+  ts:   err kanbanColumns: Invalid input: expected array, received string; kanbanColumns: a board must have at least one column
+"agent" {"kanbanColumns":""}
+  rust: err kanbanColumns: Invalid input: expected array, received string
+  ts:   err kanbanColumns: Invalid input: expected array, received string; kanbanColumns: a board must have at least one column
+"agent" {"permission":{"mode":null}}
+  rust: err permission.mode: Invalid option: expected one of "acceptEdits"
+  ts:   err permission.mode: Invalid input: expected "acceptEdits"
+"agent" {"permission":{"mode":true}}
+  rust: err permission.mode: Invalid option: expected one of "acceptEdits"
+  ts:   err permission.mode: Invalid input: expected "acceptEdits"
+"agent" {"permission":{"mode":0}}
+  rust: err permission.mode: Invalid option: expected one of "acceptEdits"
+  ts:   err permission.mode: Invalid input: expected "acceptEdits"
+"agent" {"permission":{"mode":1}}
+  rust: err permission.mode: Invalid option: expected one of "acceptEdits"
+  ts:   err permission.mode: Invalid input: expected "acceptEdits"
+"agent" {"permission":{"mode":-1}}
+  rust: err permission.mode: Invalid option: expected one of "acceptEdits"
+  ts:   err permission.mode: Invalid input: expected "acceptEdits"
+"agent" {"permission":{"mode":1.5}}
+  rust: err permission.mode: Invalid option: expected one of "acceptEdits"
+  ts:   err permission.mode: Invalid input: expected "acceptEdits"
+"agent" {"permission":{"mode":21}}
+  rust: err permission.mode: Invalid option: expected one of "acceptEdits"
+  ts:   err permission.mode: Invalid input: expected "acceptEdits"
+"agent" {"permission":{"mode":101}}
+  rust: err permission.mode: Invalid option: expected one of "acceptEdits"
+  ts:   err permission.mode: Invalid input: expected "acceptEdits"
+"agent" {"permission":{"mode":70000}}
+  rust: err permission.mode: Invalid option: expected one of "acceptEdits"
+  ts:   err permission.mode: Invalid input: expected "acceptEdits"
+"agent" {"permission":{"mode":1e+300}}
+  rust: err permission.mode: Invalid option: expected one of "acceptEdits"
+  ts:   err permission.mode: Invalid input: expected "acceptEdits"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    every_validator_answers_exactly_as_ts_did
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.17s
+
+error: test failed, to rerun pass `-p loom-contract --test validator_vectors`
+EXIT=101

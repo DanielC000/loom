@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m6706-the-in-flight-merged-commit-scan-is-keyed-by-the-repository-path-alone",
+  "firstPass": "killed",
+  "scenario": "boot-sweep-holds-its-watermark-base-scan-while-a-branches-read-of-the-checked-out-base-is-answered",
+  "check": "it reports the worker branch merged (the checked-out base holds its trailer commit) -- expected [true] got [false]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "it reports the worker branch merged (the checked-out base holds its trailer commit) -- expected [true] got [false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "it reports the worker branch merged (the checked-out base holds its trailer commit) -- expected [true] got [false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "12efa3ad34070ebc4984744fee21076905634bc4",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-10T03:43:22.298Z"
+ }
+]

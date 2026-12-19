@@ -1,0 +1,6 @@
+OK   m1209-staged-residue-not-refused-anywhere  exit=1  killed by merge-staged-residue-of-a-dead-squash-refuses-the-next-merge-until-a-human-clears-it: x the confirm refuses -- expected false got true  53s
+OK   m1210-staged-residue-refusal-loses-the-human-wording  exit=1  killed by merge-staged-residue-of-a-dead-squash-refuses-the-next-merge-until-a-human-clears-it: x it says the branch is not the problem, that a human must resolve it and that the refusal is deliberate -- canonical repo has staged, uncommitted cha  55s
+OK   m1211-residue-clear-resets-hard  exit=1  killed by merge-leftover-merge-state-is-cleared-and-unstaged-work-is-never-touched: x (A) the unrelated unstaged edit survives untouched -- expected "MY-UNSAVED-WORK\n" got "unrelated-base\n"  65s
+OK   m1212-residue-clear-ignores-unmerged-entries  exit=1  killed by merge-leftover-merge-state-is-cleared-and-unstaged-work-is-never-touched: x (B) the branch's squash lands after the residue clear -- expected true got false  64s
+
+4/4 mutants killed; 0 no-op rewrite(s) 0 green; control NOT green / not run

@@ -1,0 +1,137 @@
+RAM-GATE FreePhysicalMemory=3197436KB min=524288KB waited=1s at 2026-12-03T03:32:22.052Z
+=== CONTROL (unmutated)
+test result: ok. 44 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.40s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.22s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+PASS fresh: 161 sqlite_master rows, 58 tables, 15 probes, 0 
+PASS few-migrations-old: 161 sqlite_master rows, 58 tables, 
+PASS oldest-shape: 161 sqlite_master rows, 58 tables, 15 pro
+PASS topics-era: 161 sqlite_master rows, 58 tables, 15 probe
+=== MUTANT narrowing-ignores-an-existing-binding (migrate/backfill.rs, sed 's/if !bound {/if true {/')
+DIFF @@ -141,7 +141,7 @@
+DIFF          }
+DIFF          let bound =
+DIFF              conn.query_row("SELECT EXISTS(SELECT 1 FROM companion_bindings WHERE session_id = ?)", [&session_id], |r| r.get::<_, bool>(0))?;
+DIFF -        if !bound {
+DIFF +        if true {
+DIFF              conn.execute("UPDATE companion_config SET bindings_seeded = 0 WHERE session_id = ?", [&session_id])?;
+DIFF          }
+DIFF      }
+test migrate::tests::a_refused_seed_that_already_has_a_binding_stays_seeded ... FAILED
+test result: FAILED. 43 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.43s
+error: test failed, to rerun pass `-p loom-store --lib`
+error: 1 target failed:
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+COMPARE-FAILING-INPUTS=0
+=== MUTANT delivered-credentials-skipped (migrate/mod.rs, sed '/backfill::delivered_credentials(conn)?;/d')
+DIFF @@ -46,7 +46,6 @@
+DIFF      additive::orchestration_events(conn)?;
+DIFF      additive::questions(conn)?;
+DIFF      additive::delivered_credentials_columns(conn)?;
+DIFF -    backfill::delivered_credentials(conn)?;
+DIFF      additive::connections(conn)?;
+DIFF      fanout::profile_credential_grants_to_agents(conn)?;
+DIFF      additive::capability_defs(conn)?;
+test migrate::tests::answered_credential_questions_become_delivered_credentials_once ... FAILED
+test result: FAILED. 43 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.38s
+error: test failed, to rerun pass `-p loom-store --lib`
+error: 1 target failed:
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+COMPARE-FAILING-INPUTS=2
+=== MUTANT companion-conversations-skipped (migrate/mod.rs, sed '/backfill::companion_conversations(conn)?;/d')
+DIFF @@ -42,7 +42,6 @@
+DIFF      additive::wakes(conn)?;
+DIFF      additive::pending_gate_ops(conn)?;
+DIFF      additive::companion_messages(conn)?;
+DIFF -    backfill::companion_conversations(conn)?;
+DIFF      additive::orchestration_events(conn)?;
+DIFF      additive::questions(conn)?;
+DIFF      additive::delivered_credentials_columns(conn)?;
+test migrate::tests::a_session_with_messages_gets_conversation_one_started_at_its_first_message ... FAILED
+test result: FAILED. 43 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.49s
+error: test failed, to rerun pass `-p loom-store --lib`
+error: 1 target failed:
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+COMPARE-FAILING-INPUTS=3
+=== MUTANT card-policy-matches-skipped (migrate/mod.rs, sed '/backfill::card_policy_matches_v2(conn)?;/d')
+DIFF @@ -54,7 +54,6 @@
+DIFF      purge::session_env_history(conn)?;
+DIFF      purge::alert_webhook_history(conn)?;
+DIFF      additive::usage_samples(conn)?;
+DIFF -    backfill::card_policy_matches_v2(conn)?;
+DIFF      backfill::card_policy_waivers_v2(conn)?;
+DIFF      additive::mcp_call_log(conn)?;
+DIFF      Ok(())
+test migrate::tests::the_legacy_policy_tables_are_copied_into_their_v2_tables_once ... FAILED
+test result: FAILED. 43 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.59s
+error: test failed, to rerun pass `-p loom-store --lib`
+error: 1 target failed:
+  |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+COMPARE-FAILING-INPUTS=3
+=== MUTANT card-policy-waivers-skipped (migrate/mod.rs, sed '/backfill::card_policy_waivers_v2(conn)?;/d')
+DIFF @@ -55,7 +55,6 @@
+DIFF      purge::alert_webhook_history(conn)?;
+DIFF      additive::usage_samples(conn)?;
+DIFF      backfill::card_policy_matches_v2(conn)?;
+DIFF -    backfill::card_policy_waivers_v2(conn)?;
+DIFF      additive::mcp_call_log(conn)?;
+DIFF      Ok(())
+DIFF  }
+test migrate::tests::the_legacy_policy_tables_are_copied_into_their_v2_tables_once ... FAILED
+test result: FAILED. 43 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.67s
+error: test failed, to rerun pass `-p loom-store --lib`
+error: 1 target failed:
+  |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+COMPARE-FAILING-INPUTS=3
+=== MUTANT event-counter-not-raised (migrate/additive.rs, sed '/UPDATE sqlite_sequence SET seq = MAX/d')
+DIFF @@ -124,7 +124,6 @@
+DIFF      }
+DIFF      let tx = conn.unchecked_transaction()?;
+DIFF      tx.execute("INSERT INTO orchestration_event_seq DEFAULT VALUES", [])?;
+DIFF -    tx.execute("UPDATE sqlite_sequence SET seq = MAX(seq, ?) WHERE name = 'orchestration_event_seq'", [max_seq])?;
+DIFF      tx.execute("DELETE FROM orchestration_event_seq", [])?;
+DIFF      tx.commit()?;
+DIFF      Ok(())
+test migrate::tests::event_sequence_numbers_follow_rowids_and_the_counter_passes_the_maximum ... FAILED
+test result: FAILED. 43 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.53s
+error: test failed, to rerun pass `-p loom-store --lib`
+error: 1 target failed:
+COMPARE-FAILING-INPUTS=3
+=== MUTANT fanout-exemption-never-written (migrate/fanout.rs, sed '/CREDENTIAL_GRANT_FANOUT_EXEMPT_KEY, /d')
+DIFF @@ -109,7 +109,6 @@
+DIFF      }
+DIFF      let profile_count = profiles_out.len();
+DIFF      let summary = json!({ "v": 1, "at": at, "profiles": profiles_out });
+DIFF -    meta::set(&tx, meta::CREDENTIAL_GRANT_FANOUT_EXEMPT_KEY, &json!({ "v": 1, "agents": exemptions }).to_string())?;
+DIFF      meta::set(&tx, meta::CREDENTIAL_GRANT_FANOUT_SUMMARY_KEY, &summary.to_string())?;
+DIFF      meta::set(&tx, meta::CREDENTIAL_GRANT_FANOUT_MARKER, &at)?;
+DIFF      tx.commit()?;
+test migrate::tests::the_fan_out_records_which_grants_a_role_less_profile_moved ... FAILED
+test result: FAILED. 43 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.62s
+error: test failed, to rerun pass `-p loom-store --lib`
+error: 1 target failed:
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+COMPARE-FAILING-INPUTS=2
+=== MUTANT invalid-webhook-not-starred (migrate/purge.rs, sed 's/Err(_) => "\*\*\*".into(),/Err(_) => url.into(),/')
+DIFF @@ -84,6 +84,6 @@
+DIFF  pub(super) fn mask_alert_webhook_url(url: &str) -> String {
+DIFF      match url::Url::parse(url) {
+DIFF          Ok(parsed) => format!("{}://***", parsed.scheme()),
+DIFF -        Err(_) => "***".into(),
+DIFF +        Err(_) => url.into(),
+DIFF      }
+DIFF  }
+test migrate::tests::an_unparseable_webhook_url_in_history_becomes_stars ... FAILED
+test migrate::tests::the_webhook_masker_matches_the_vectors_the_ts_masker_produced ... FAILED
+test result: FAILED. 42 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.56s
+error: test failed, to rerun pass `-p loom-store --lib`
+error: 1 target failed:
+COMPARE-FAILING-INPUTS=3
+=== DONE a
+EXIT=0

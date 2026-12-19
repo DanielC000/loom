@@ -1,0 +1,57 @@
+chunk 2/20: 25 of 500 scenarios
+project-links-lifecycle
+audit-list-sessions-and-transcripts
+db-legacy-card-policy-waivers-created-at-boot
+db-board-read-snapshot-is-recorded-by-a-manager-tasks-list-only
+db-a-plain-start-persists-forced-plain-and-resume-and-fork-never-adopt-a-reassigned-profile
+merge-canonical-untracked-collision-refused-before-the-gate
+mcp-vault-path-never-aliases-or-contains-a-code-repo
+mcp-lead-cannot-set-or-clear-the-human-only-harness-default
+mcp-lead-project-update-rebinds-the-repo-path-only-for-an-ordinary-project-without-live-worktrees
+platform-cross-project-task-defaults-guards-and-paging
+worker-run-gate-failure-nudge-reaches-the-worker
+rest-no-gate-by-design-is-human-only
+mcp-authenticated-request-sends-the-secret-in-the-configured-header-on-the-wire
+setup-templates-bind-bundled-profiles-and-gate-collisions
+ws-companion-in-app-chat
+contract-manager-continuation-text
+e2e-board-stale-save-and-defer-release
+e2e-settings-project-repos-and-reference-repos
+mcp-auth-required
+merge-quarantine-batch-candidate-commit-raise
+orch-worker-self-check-gate
+platform-project-init-archive-and-templates
+rest-skills-seeded
+session-archive-list-restore-and-delete
+surfaces-reserved-home-and-elevated-rig-asymmetry
+
+(node:16188) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  project-links-lifecycle  a link joins two distinct existing projects once, is listed, and deleting it is idempotent  (11 checks, 2038ms)
+PASS  audit-list-sessions-and-transcripts  list_sessions lists sessions across projects as bounded summaries with scope, state and project filters, and transcript_read pages a live or archived transcript and refuses a short prefix and a path escape  (21 checks, 15329ms)
+PASS  db-legacy-card-policy-waivers-created-at-boot  method: drop-table. A DB with none of the four card-policy tables gets them at boot with the project-scoped shapes, a waiver can be set, re-set with a new reason, revoked and set again, a retitle records the old title's match, and a further boot keeps the waiver and the match  (10 checks, 5336ms)
+PASS  db-board-read-snapshot-is-recorded-by-a-manager-tasks-list-only  a manager's tasks_list records one board-read snapshot of the WHOLE non-terminal board under its session and project, whatever filter the call carried; a worker's call and a countsOnly call record nothing  (12 checks, 14124ms)
+PASS  db-a-plain-start-persists-forced-plain-and-resume-and-fork-never-adopt-a-reassigned-profile  a plain start of an agent whose profile has a role records the session as forced plain with no role; after the agent is moved to another profile a resume and a fork of it do not pick up that profile's allowlist, and a stopped role-less session that was not forced plain is not given a reassigned profile's allowlist either; a fork of a row with no stored flag is stamped forced plain  (15 checks, 12676ms)
+PASS  merge-canonical-untracked-collision-refused-before-the-gate  a canonical file that is not tracked but sits on a path the branch adds refuses the confirm before the gate runs, whatever its content, with the file untouched, while an untracked file on another path does not block  (13 checks, 86157ms)
+PASS  mcp-vault-path-never-aliases-or-contains-a-code-repo  REST project create and every surface that rebinds a vault path (a manager's, the Lead's, the Setup Assistant's and the REST patch) refuse a vault path equal to, inside or above the project's code repo and accept a distinct one, leaving the old path in place  (19 checks, 18193ms)
+PASS  mcp-lead-cannot-set-or-clear-the-human-only-harness-default  the Lead's project_configure refuses to set the top-level harness key and refuses every unset spelling, descendant path and replace that would drop a stored one, leaves a string-prefix sibling alone, and the Setup Assistant's config tools have no unset parameter  (28 checks, 10234ms)
+PASS  mcp-lead-project-update-rebinds-the-repo-path-only-for-an-ordinary-project-without-live-worktrees  the Lead's project_update takes repoPath, refuses a non-repository and the reserved home project and an unknown project, is blocked by a live worktree session (naming it) until that worker exits, updates name and vaultPath beside repoPath, and the Setup Assistant's project_update has no repoPath so a smuggled one rejects the whole call  (17 checks, 17680ms)
+PASS  platform-cross-project-task-defaults-guards-and-paging  project_task_create lands on the default lane, refuses an unknown project, project_task_get and project_task_update refuse a card of another project, and list_all_tasks pages with a stable envelope  (9 checks, 7611ms)
+PASS  worker-run-gate-failure-nudge-reaches-the-worker  a worker gate that outlasts the sync wait and then fails pushes exactly one failure nudge naming the op id into the worker's own session  (4 checks, 46319ms)
+PASS  rest-no-gate-by-design-is-human-only  noGateByDesign round-trips on project create, PATCH and setup project-init, a non-boolean PATCH is a 400 that changes nothing, an unrelated PATCH leaves it, and neither operator surface's project_create, project_init or project_update accepts it (nothing created or renamed) or lists it in its schema, nor does a profile  (28 checks, 11905ms)
+PASS  mcp-authenticated-request-sends-the-secret-in-the-configured-header-on-the-wire  authenticated_request puts an api-key connection's secret in its configured header (and not in X-API-Key), keeps the default X-API-Key for an unset one and Authorization for a bearer one, lets no caller header differing only by case ride beside the credential, keeps the other caller headers and the configured Host, and redacts the secret an upstream echoes back from the body, a header and a redirect location  (12 checks, 6637ms)
+PASS  setup-templates-bind-bundled-profiles-and-gate-collisions  applied template agents are bound to the existing bundled profiles with their roles, a human apply is allowed a field-carrying profile collision but never an elevated role, and a refused apply writes nothing  (13 checks, 2154ms)
+PASS  ws-companion-in-app-chat  an authenticated in-app chat socket records a user message in the companion log, and an unauthenticated upgrade is refused  (3 checks, 649ms)
+PASS  contract-manager-continuation-text  the continuation a recycled manager's successor receives is pinned in full  (4 checks, 25071ms)
+PASS  e2e-board-stale-save-and-defer-release  a title/body save with a stale baseVersion is a 409 carrying the current row; hold/defer state persists and releases  (15 checks, 219ms)
+PASS  e2e-settings-project-repos-and-reference-repos  project PATCH validates reference repos and registered repos; create refuses a bad reference repo by name  (22 checks, 745ms)
+PASS  mcp-auth-required  an MCP mount refuses missing, wrong and cross-session tokens  (5 checks, 9860ms)
+PASS  merge-quarantine-batch-candidate-commit-raise  an unconfirmed kill of a batch candidate's commit aborts the whole batch before any gate runs and latches the repo; main does not move, and after a clear the same batch lands both branches and runs its gate  (13 checks, 95792ms)
+PASS  orch-worker-self-check-gate  run_gate runs the project's gate command in the worker's worktree and records it; without a gate command it says nothing ran; gate_status, gate_history, gate_queue and gate_cancel read it back  (19 checks, 47809ms)
+PASS  platform-project-init-archive-and-templates  project_init builds a project under the sanctioned base, project_archive soft-archives it and refuses the reserved home, template_apply stands up a template once  (24 checks, 6785ms)
+PASS  rest-skills-seeded  bundled skills are seeded and readable by name  (7 checks, 94ms)
+PASS  session-archive-list-restore-and-delete  a stopped session is archived, listed globally and per project with its snapshot flag, restorable, and only an archived one can be permanently deleted  (19 checks, 10177ms)
+PASS  surfaces-reserved-home-and-elevated-rig-asymmetry  the Platform Lead and the Setup Assistant share writers but not guards: each surface's refusal of the reserved home, elevated rigs and forbidden spawns is asserted on its own  (29 checks, 11710ms)
+
+25/25 scenarios green, 372 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+CHUNK 2/20 EXIT=0

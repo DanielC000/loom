@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=14947332KB min=2621440KB waited=0s at 2026-12-19T04:10:36.892Z
+OK   m1982-spa-fallback-off  exit=1  killed (rule-3 confirmed) by rest-web-shell-is-served-with-an-spa-fallback-and-api-misses-stay-json: x an unknown client route answers 200 with the shell -- expected [200,"<!doctype html><html><head><title>Loom</title></head><body><div id=\"root\"></d  7s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

@@ -1,0 +1,6 @@
+m6692: the runner never calls the retry step
+--- a/judge/lib/runner.mjs
++++ b/judge/lib/runner.mjs
+@@ -331 +331 @@
+-  const retried = await retryTeardownIfEligible(results, scenarios, { retryTeardown, bail, log, runOne: (sc) => runScenarios([sc], { updateGoldens, log, reap, retryTeardown: false }) });
++  const retried = results;

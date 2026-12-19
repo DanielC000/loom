@@ -1,0 +1,16 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  ws-term-stdin-at-a-companion-session-is-refused-and-the-repaint-behind-it-is-honoured-while-a-manager-session-is-written  a stdin frame sent on /ws/term to a companion session never reaches its engine and leaves the socket open, the repaint frame sent right behind it still reaches the engine as a form feed, and the same two frames at a manager session put the text on that engine's stdin  (4 checks, 7359ms)
+        x (1) the stdin frame itself never reached the companion's engine, and its socket is still open -- expected [0,null] got [1,null]
+        x (1) no turn on the companion's engine carries the text -- expected 0 got 1
+        x (2) at a manager session the repaint reaches the engine and the stdin frame is on its stdin once -- expected [true,1] got [true,0]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 4 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:28736) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] ws-term-stdin-at-a-companion-session-is-refused-and-the-repaint-behind-it-is-honoured-while-a-manager-session-is-written: kept <home>\AppData\Local\Temp\judge-failures\ws-term-stdin-at-a-companion-session-is-refused-and-the-repaint-behind-it-is-hon-1796181685881.log
+
+EXIT=1

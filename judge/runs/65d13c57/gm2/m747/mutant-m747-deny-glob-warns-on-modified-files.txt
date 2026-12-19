@@ -1,0 +1,18 @@
+judge: target=unset elements=2 daemon=/opt/hostedtoolcache/node/22.23.5/x64/bin/node <home>/work/loom/loom/packages/daemon/.judge-mutant-m747-deny-glob-warns-on-modified-files/index.js
+reference TS contract: primary main 011789bcace073c480903e597e6c820d759b50d5 (fix(orchestration): keep the parked notice for a resent wedged message), fork point 934382b4
+FAIL  mcp-merge-review-flags-files-added-under-a-deny-glob-without-blocking  worker_merge's review warns, naming the file, when a branch adds a file under the project's deny glob (also a non-ASCII name), records it on the merge request event, and stays silent for a non-matching add, a modified file, a rename into the folder and a folder that only shares a prefix  (27 checks, 114075ms)
+        x (C) modifying an existing mockup has no warning -- "DENY-GLOB: branch adds 1 file(s) under a project-configured deny path (mockups/**): mockups/existing/direction-1.html. This commonly means a mockup or other deliverable landed in the code repo instead of the vault. Not a hard block — confirming will merge it as-is; verify that's intended before proceeding."
+        x (D) a rename into the folder does not warn (as the TS daemon behaves today) -- "DENY-GLOB: branch adds 1 file(s) under a project-configured deny path (mockups/**): mockups/plan.md. This commonly means a mockup or other deliverable landed in the code repo instead of the vault. Not a hard block — confirming will merge it as-is; verify that's intended before proceeding."
+        x the event of (C) carries no deniedAdds -- [{"id":"a5efa950-26d6-4491-b087-88696729d3b8","ts":"2026-12-19T04:11:25.056Z","kind":"merge_request","detail":{"branch":"loom/e443bf740198","filesChanged":1,"tip":"ba6efd39f1db53fba45a64f5d4138af553b94b4b","repoKey":null,"filesChangedPaths":["mockups/existing/direction-1.html"],"deniedAdds":1,"proje
+        x the event of (D) carries no deniedAdds -- [{"id":"e76c49c9-1bed-47a0-ba33-fc08940d1eca","ts":"2026-12-19T04:11:42.862Z","kind":"merge_request","detail":{"branch":"loom/42d16660a2a5","filesChanged":1,"tip":"fa0f0d5a648055bbc076fee386a3da7719c88203","repoKey":null,"filesChangedPaths":["docs/plan.md","mockups/plan.md"],"deniedAdds":1,"projectI
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 27 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:3723) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] mcp-merge-review-flags-files-added-under-a-deny-glob-without-blocking: kept <home>/work/loom/loom/out-kept-failures-linux-m747-deny-glob-warns-on-modified-files/mcp-merge-review-flags-files-added-under-a-deny-glob-without-blocking-1797653538549.log
+
+EXIT=1

@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=10765128KB min=2621440KB waited=0s at 2026-12-18T00:02:28.713Z
+OK   m8499-in-app-history-row-drops-the-proactive-tag  exit=1  killed (rule-3 confirmed) by ws-companion-reply-in-a-daemon-started-heartbeat-turn-is-tagged-proactive-in-the-frame-and-the-history-and-an-owner-turn-reply-is-not: x (a) it is recorded once, with proactive true -- expected [true] got [false]  354s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

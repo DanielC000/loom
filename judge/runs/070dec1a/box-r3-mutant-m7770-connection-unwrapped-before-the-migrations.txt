@@ -1,0 +1,9 @@
+RAM-GATE FreePhysicalMemory=5768244KB min=524288KB waited=0s at 2026-12-17T04:48:06.960Z
+judgebox run, commit de86beb3c6e9f6116a86cb1581d31ba2a5ba0f03 tree 2ce1e6ab877f7ef476be3e6c3ed7f3df5d65a360 (card 070dec1a, leg mutant-m7770-connection-unwrapped-before-the-migrations, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+/dev/nvme0n1p2  468G  316G  129G  72% /
+MEM MemAvailable: 10762104 kB
+patching file crates/loom-store/src/db_thread.rs
+Hunk #1 FAILED at 129.
+1 out of 1 hunk FAILED -- saving rejects to file crates/loom-store/src/db_thread.rs.rej
+EXIT-mutant-m7770-connection-unwrapped-before-the-migrations=1
+EXIT=1

@@ -1,0 +1,17 @@
+sourceTree=c37cce075b05b079daceefab5cacab3da8975d40
+snapshotTree=016078d5844ae5a2f6104a378d25229995760b56
+jobsPlanned=1
+mode=cargo
+tag=account-home
+oses=windows
+packages=loom-pty
+locked=true
+testFilter=account_home::tests
+expectTests=account_home::tests::the_account_home_is_an_absolute_existing_directory,account_home::tests::the_account_home_is_the_directory_the_environment_names
+expectOses=windows
+coverage=PARTIAL, the listed packages or filter only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+windows-cargo	EXIT=101	tests=1 passed, 1 failed, 0 ignored	failedTests=account_home::tests::the_account_home_is_the_directory_the_environment_names	fileSymlink=ok	dirSymlink=ok	junction=ok	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=ffada883001f7cbff29305b0a67325dd9ffdd14b	run=49490041628.1

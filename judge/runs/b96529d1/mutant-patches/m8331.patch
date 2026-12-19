@@ -1,0 +1,15 @@
+diff --git a/crates/loom-store/src/session_write.rs b/crates/loom-store/src/session_write.rs
+index dfdc2a09a..322a940d6 100644
+--- a/crates/loom-store/src/session_write.rs
++++ b/crates/loom-store/src/session_write.rs
+@@ -66,7 +66,9 @@ pub(crate) fn set_busy(conn: &Connection, id: &str, busy: bool) -> Result<bool,
+ /// that fails takes the busy write with it, so an edge reported as not written never half-committed. The falling edge is the plain write.
+ pub(crate) fn set_busy_edge(conn: &Connection, id: &str, busy: bool) -> Result<bool, StoreError> {
+     if !busy {
+-        return set_busy(conn, id, false);
++        let fell = set_busy(conn, id, false)?;
++        clear_context_exhausted_on_resume(conn, id)?;
++        return Ok(fell);
+     }
+     in_tx(conn, |tx| {
+         let rose = changed(

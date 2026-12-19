@@ -1,0 +1,16 @@
+RAM-GATE FreePhysicalMemory=1417356KB min=524288KB waited=0s at 2026-12-05T22:47:53.258Z
+mutant remote: file=crates/loom-gateway/src/listener/mod.rs filter=listener:: fleet::
+find:    let stream = LingerDrain::new(stream, drains);
+replace: let stream = stream;
+find-count=1
+warning: unused import: `LingerDrain`
+warning: unused variable: `drains`
+test listener::tests::an_oversize_frame_on_the_proxy_listener_gets_its_1009_and_ends_without_a_reset ... FAILED
+test listener::tests::an_oversize_frame_on_the_remote_tls_listener_gets_its_1009_and_ends_without_a_reset ... FAILED
+thread 'listener::tests::an_oversize_frame_on_the_proxy_listener_gets_its_1009_and_ends_without_a_reset' (2922587) panicked at crates/loom-gateway/src/listener/tests.rs:579:9:
+thread 'listener::tests::an_oversize_frame_on_the_remote_tls_listener_gets_its_1009_and_ends_without_a_reset' (2922592) panicked at crates/loom-gateway/src/listener/tests.rs:579:9:
+test result: FAILED. 59 passed; 2 failed; 0 ignored; 0 measured; 240 filtered out; finished in 3.35s
+error: test failed, to rerun pass `-p loom-gateway --lib`
+CARGO-EXIT=101
+restored-diff=none
+EXIT=0

@@ -1,0 +1,34 @@
+RAM-GATE FreePhysicalMemory=3603028KB min=524288KB waited=1s at 2026-12-03T03:27:03.141Z
+FMT-EXIT=0
+    Checking loom-store v0.0.0 (<home>/loom-judge/dac52d7d-r2/crates/loom-store)
+    Checking loom-mcp v0.0.0 (<home>/loom-judge/dac52d7d-r2/crates/loom-mcp)
+    Checking loom-gateway v0.0.0 (<home>/loom-judge/dac52d7d-r2/crates/loom-gateway)
+    Checking loom v0.0.0 (<home>/loom-judge/dac52d7d-r2/crates/loom)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 16.20s
+CLIPPY-EXIT=0
+xtask check: ok
+xtask ci: cargo check -p loom-gateway alone: ok
+xtask ci cargo steps: ok
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.12s
+xtask ci: ok
+XTASK-CI-EXIT=0
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 44 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.23s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.21s
+test result: ok. 53 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+TEST-EXIT=0
+test result: ok. 44 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.21s
+     Running tests/two_process.rs (target/debug/deps/two_process-c656209fb9930dbd)
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.20s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+EXIT=0

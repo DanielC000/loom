@@ -1,0 +1,218 @@
+RAM-GATE FreePhysicalMemory=3799180KB min=2621440KB waited=0s at 2026-12-13T12:08:30.365Z
+PASS  (fixture) an unpinned text=auto file under core.autocrlf=true resolves to policy "crlf"
+PASS  (fixture) the eol=lf-pinned file resolves to policy "lf" regardless of core.autocrlf
+PASS  (fixture) GREEN: clean.json's own CRLF content evaluates ok before any flip
+PASS  (fixture) GREEN: pinned.md's own LF content evaluates ok (the pinned-file case)
+PASS  (fixture) sanity: the simulated flip actually changed the bytes
+PASS  (fixture) RED PROOF: the flipped bytes are caught against the SAME policy the clean bytes passed
+PASS  (fixture) RED PROOF: a flipped file still passes an "lf" policy (proves this is a targeted check, not a blanket fail)
+PASS  (fixture) RED CASE: a never-`git add`ed new file is now VISIBLE to the untracked-file enumerator (this is the exact blindness the card fixes)
+PASS  (fixture) the untracked enumerator does NOT pick up already-tracked files (clean.json/pinned.md stay out of it — no double-scanning)
+PASS  (fixture) `git check-attr` resolves .gitattributes for an untracked path too (no tracked-status requirement)
+PASS  (fixture) RED PROOF: the never-added bare-LF file evaluates as a real violation once scanned (this is the fix, not just visibility)
+PASS  (fixture) DoD-3(b) NEGATIVE CONTROL: the never-added but CORRECT file does NOT spuriously fail
+PASS  (fixture) DoD-3(c): the tracked-file walk stays byte-identical — still finds exactly .gitattributes + clean.json + pinned.md, unaffected by the two new untracked files
+PASS  (fixture) IGNORED-FILE POLARITY: a .gitignore-matched file is NOT swept into the untracked population, even though its own content would otherwise violate the policy
+PASS  (fixture) sanity: excluding the ignored file didn't also hide the two genuinely-untracked files from the same scan
+PASS  (fixture) NESTED-DIR RECURSION: a brand-new, 2-level-deep untracked directory is fully recursed — the .ts sibling is enumerated individually, never collapsed to one directory-level entry
+PASS  (fixture) card d854889d FIX PROOF: the nested .cs file (the real incident's exact file+shape) is enumerated too — with no extension allowlist left to exclude it
+PASS  (fixture) the nested .ts file's own bare-LF bytes evaluate as a real violation against its resolved crlf policy
+PASS  (fixture) the nested .cs file's own bare-LF bytes evaluate as a real violation too, once it reaches evaluate() at all
+PASS  (fixture) DOTFILE PROOF: an extensionless dotfile is enumerated with no extension filter in the way (path.extname(".customrc") === "" — no allowlist entry could ever have matched it)
+PASS  (fixture) the dotfile's own bare-LF bytes evaluate as a real violation once it reaches evaluate() at all
+PASS  (unit) containsNul detects a real embedded NUL byte
+PASS  (unit) containsNul negative control: an ordinary buffer with no NUL returns false
+PASS  sanity: the tracked-file walk found a non-trivial population (found 27274 file(s), no extension filter)
+[working-tree-eol-guard] population: 169 untracked file(s) found alongside 27274 tracked (state the actual population, not just a bare "found 0")
+PASS  sanity: .gitattributes' real eol=lf pin(s) actually resolve to ≥1 tracked file (found 208) — proves check-attr reads .gitattributes rather than defaulting
+PASS  sanity: .gitattributes' real eol=crlf pin (install.ps1) resolves to ≥1 tracked file (found 1)
+[working-tree-eol-guard] binary-by-content tracked file(s) this guard skipped: 18 (docs/images/hero.png, docs/images/screenshot-board.png, docs/images/screenshot-companion.png, docs/images/screenshot-gates.png, docs/images/screenshot-platform.png, docs/images/screenshot-project.png, docs/images/screenshot-skills.png, docs/images/screenshot-terminal.png, docs/images/screenshot-terminals.png, docs/images/social-card.png, judge/fixtures/slice/loom.db, judge/runs/0a592654-r2/README.md, packages/web/design/mockups/01-orchestration.png, packages/web/design/mockups/02-workspace.png, packages/web/design/mockups/03-board.png, packages/web/design/mockups/04-vault.png, packages/web/design/mockups/05-mission-control.png, packages/web/design/mockups/06-review-panel.png)
+PASS  card d854889d: every binary-by-content skip this guard made is confirmed binary by git's own ls-files --eol resolution (found 0 unconfirmed: none)
+PASS  card d854889d: nothing git itself resolves as binary (-text) among tracked files was missed by this guard's own skip (found 0 missed: none)
+  EOL-MISMATCH  judge/TRACEABILITY.md  expected all-crlf, found CRLF=0 bareLF=2572
+  EOL-MISMATCH  judge/runs/fsgit-r39/leg-fix1-label-refusal.txt  expected all-crlf, found CRLF=0 bareLF=27192
+  EOL-MISMATCH  judge/runs/fsgit-r39/leg-fix10-m7383-boot-resolver.txt  expected all-crlf, found CRLF=0 bareLF=27203
+  EOL-MISMATCH  judge/runs/fsgit-r39/leg-fix3-mutant-glob-refusal.txt  expected all-crlf, found CRLF=0 bareLF=9
+  EOL-MISMATCH  judge/runs/fsgit-r39/leg-fix4-m7383-all-six.txt  expected all-crlf, found CRLF=0 bareLF=27197
+  EOL-MISMATCH  judge/runs/fsgit-r39/leg-fix5-m7383-r1-landing.txt  expected all-crlf, found CRLF=0 bareLF=27198
+  EOL-MISMATCH  judge/runs/fsgit-r39/leg-fix6-m7383-facts-landing.txt  expected all-crlf, found CRLF=0 bareLF=27199
+  EOL-MISMATCH  judge/runs/fsgit-r39/leg-fix7-m7383-solo-resolver-crash.txt  expected all-crlf, found CRLF=0 bareLF=27200
+  EOL-MISMATCH  judge/runs/fsgit-r39/leg-fix8-m7383-solo-resolver.txt  expected all-crlf, found CRLF=0 bareLF=27201
+  EOL-MISMATCH  judge/runs/fsgit-r39/leg-fix9-m7383-batch-resolver.txt  expected all-crlf, found CRLF=0 bareLF=27202
+  EOL-MISMATCH  judge/runs/fsgit-r39/selftest-git-shim-release-red.txt  expected all-crlf, found CRLF=0 bareLF=11
+  EOL-MISMATCH  judge/runs/fsgit-r39/selftest-git-shim-release.txt  expected all-crlf, found CRLF=0 bareLF=11
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/check-eol-3.txt  expected all-crlf, found CRLF=0 bareLF=1
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/check-public-fix.txt  expected all-crlf, found CRLF=0 bareLF=2
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/collect-fix-m3.txt  expected all-crlf, found CRLF=0 bareLF=20
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/collect-fix-m4.txt  expected all-crlf, found CRLF=0 bareLF=5
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/collect-fix-ma.txt  expected all-crlf, found CRLF=0 bareLF=5
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/collect-fix-mb.txt  expected all-crlf, found CRLF=0 bareLF=5
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/collect-fix-mc.txt  expected all-crlf, found CRLF=0 bareLF=5
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/collect-fix-md.txt  expected all-crlf, found CRLF=0 bareLF=5
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/collect-fix-me.txt  expected all-crlf, found CRLF=0 bareLF=5
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/collect-fix-mf.txt  expected all-crlf, found CRLF=0 bareLF=5
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/collect-fix-s5.txt  expected all-crlf, found CRLF=0 bareLF=4
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-build-matrix.txt  expected all-crlf, found CRLF=0 bareLF=5
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-check-build-matrix.txt  expected all-crlf, found CRLF=0 bareLF=145
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-check-finds.txt  expected all-crlf, found CRLF=0 bareLF=3
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-check-label-length.txt  expected all-crlf, found CRLF=0 bareLF=3
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-check-map-b1.txt  expected all-crlf, found CRLF=0 bareLF=5
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-check-modes-selftest.txt  expected all-crlf, found CRLF=0 bareLF=190
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-check-port-steps.txt  expected all-crlf, found CRLF=0 bareLF=5
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-check-row-notes.txt  expected all-crlf, found CRLF=0 bareLF=4
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-check-scenario-step.txt  expected all-crlf, found CRLF=0 bareLF=5
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-m3/SUMMARY.txt  expected all-crlf, found CRLF=0 bareLF=14
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-m3/failure-1.txt  expected all-crlf, found CRLF=0 bareLF=270
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-m3/failure-10.txt  expected all-crlf, found CRLF=0 bareLF=163
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-m3/failure-11.txt  expected all-crlf, found CRLF=0 bareLF=163
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-m3/failure-12.txt  expected all-crlf, found CRLF=0 bareLF=163
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-m3/failure-13.txt  expected all-crlf, found CRLF=0 bareLF=84
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-m3/failure-14.txt  expected all-crlf, found CRLF=0 bareLF=84
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-m3/failure-15.txt  expected all-crlf, found CRLF=0 bareLF=84
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-m3/failure-16.txt  expected all-crlf, found CRLF=0 bareLF=83
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-m3/failure-17.txt  expected all-crlf, found CRLF=0 bareLF=249
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-m3/failure-18.txt  expected all-crlf, found CRLF=0 bareLF=249
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-m3/failure-19.txt  expected all-crlf, found CRLF=0 bareLF=291
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-m3/failure-2.txt  expected all-crlf, found CRLF=0 bareLF=270
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-m3/failure-20.txt  expected all-crlf, found CRLF=0 bareLF=249
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-m3/failure-21.txt  expected all-crlf, found CRLF=0 bareLF=291
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-m3/failure-22.txt  expected all-crlf, found CRLF=0 bareLF=291
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-m3/failure-3.txt  expected all-crlf, found CRLF=0 bareLF=270
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-m3/failure-4.txt  expected all-crlf, found CRLF=0 bareLF=243
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-m3/failure-5.txt  expected all-crlf, found CRLF=0 bareLF=243
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-m3/failure-6.txt  expected all-crlf, found CRLF=0 bareLF=243
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-m3/failure-7.txt  expected all-crlf, found CRLF=0 bareLF=123
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-m3/failure-8.txt  expected all-crlf, found CRLF=0 bareLF=122
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-m3/failure-9.txt  expected all-crlf, found CRLF=0 bareLF=123
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-m3/linux-m00-control-identity-logs/mutant-m00-control-identity.txt  expected all-crlf, found CRLF=0 bareLF=40
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-m3/linux-m00-control-identity-provenance.txt  expected all-crlf, found CRLF=0 bareLF=29
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-m3/linux-m00-control-identity-report.json  expected all-crlf, found CRLF=0 bareLF=1
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-m3/linux-m00-control-identity.txt  expected all-crlf, found CRLF=0 bareLF=5
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-m3/linux-m7292-checkmainlinemove-ignores-a-reset-during-the-head-read-r39-logs/mutant-m7292-checkmainlinemove-ignores-a-reset-during-the-head-read-r39.txt  expected all-crlf, found CRLF=0 bareLF=18
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-m3/linux-m7292-checkmainlinemove-ignores-a-reset-during-the-head-read-r39-provenance.txt  expected all-crlf, found CRLF=0 bareLF=29
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-m3/linux-m7292-checkmainlinemove-ignores-a-reset-during-the-head-read-r39-report.json  expected all-crlf, found CRLF=0 bareLF=46
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-m3/linux-m7292-checkmainlinemove-ignores-a-reset-during-the-head-read-r39.txt  expected all-crlf, found CRLF=0 bareLF=5
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-m3/linux-m7293-checkmainlinemove-ignores-a-reset-during-the-facts-read-r39-logs/mutant-m7293-checkmainlinemove-ignores-a-reset-during-the-facts-read-r39.txt  expected all-crlf, found CRLF=0 bareLF=21
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-m3/linux-m7293-checkmainlinemove-ignores-a-reset-during-the-facts-read-r39-provenance.txt  expected all-crlf, found CRLF=0 bareLF=29
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-m3/linux-m7293-checkmainlinemove-ignores-a-reset-during-the-facts-read-r39-report.json  expected all-crlf, found CRLF=0 bareLF=46
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-m3/linux-m7293-checkmainlinemove-ignores-a-reset-during-the-facts-read-r39.txt  expected all-crlf, found CRLF=0 bareLF=5
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-m3/linux-m7294-solo-advance-ignores-a-concurrent-writer-during-the-resolver-r39-logs/mutant-m7294-solo-advance-ignores-a-concurrent-writer-during-the-resolver-r39.txt  expected all-crlf, found CRLF=0 bareLF=19
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-m3/linux-m7294-solo-advance-ignores-a-concurrent-writer-during-the-resolver-r39-provenance.txt  expected all-crlf, found CRLF=0 bareLF=29
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-m3/linux-m7294-solo-advance-ignores-a-concurrent-writer-during-the-resolver-r39-report.json  expected all-crlf, found CRLF=0 bareLF=46
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-m3/linux-m7294-solo-advance-ignores-a-concurrent-writer-during-the-resolver-r39.txt  expected all-crlf, found CRLF=0 bareLF=5
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-m3/linux-m7295-batch-advance-ignores-a-concurrent-writer-during-the-resolver-r39-logs/mutant-m7295-batch-advance-ignores-a-concurrent-writer-during-the-resolver-r39.txt  expected all-crlf, found CRLF=0 bareLF=20
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-m3/linux-m7295-batch-advance-ignores-a-concurrent-writer-during-the-resolver-r39-provenance.txt  expected all-crlf, found CRLF=0 bareLF=29
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-m3/linux-m7295-batch-advance-ignores-a-concurrent-writer-during-the-resolver-r39-report.json  expected all-crlf, found CRLF=0 bareLF=46
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-m3/linux-m7295-batch-advance-ignores-a-concurrent-writer-during-the-resolver-r39.txt  expected all-crlf, found CRLF=0 bareLF=5
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-m3/linux-m7296-boot-first-sight-ignores-a-rebind-during-the-resolver-r39-logs/mutant-m7296-boot-first-sight-ignores-a-rebind-during-the-resolver-r39.txt  expected all-crlf, found CRLF=0 bareLF=17
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-m3/linux-m7296-boot-first-sight-ignores-a-rebind-during-the-resolver-r39-provenance.txt  expected all-crlf, found CRLF=0 bareLF=29
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-m3/linux-m7296-boot-first-sight-ignores-a-rebind-during-the-resolver-r39-report.json  expected all-crlf, found CRLF=0 bareLF=46
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-m3/linux-m7296-boot-first-sight-ignores-a-rebind-during-the-resolver-r39.txt  expected all-crlf, found CRLF=0 bareLF=5
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-m3/linux-m7382-landing-ignores-a-reset-during-its-head-read-r39-logs/mutant-m7382-landing-ignores-a-reset-during-its-head-read-r39.txt  expected all-crlf, found CRLF=0 bareLF=20
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-m3/linux-m7382-landing-ignores-a-reset-during-its-head-read-r39-provenance.txt  expected all-crlf, found CRLF=0 bareLF=29
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-m3/linux-m7382-landing-ignores-a-reset-during-its-head-read-r39-report.json  expected all-crlf, found CRLF=0 bareLF=46
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-m3/linux-m7382-landing-ignores-a-reset-during-its-head-read-r39.txt  expected all-crlf, found CRLF=0 bareLF=5
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-m3/linux-m7383-every-mainline-git-read-is-bounded-at-1-ms-r39-logs/mutant-m7383-every-mainline-git-read-is-bounded-at-1-ms-r39.txt  expected all-crlf, found CRLF=0 bareLF=15
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-m3/linux-m7383-every-mainline-git-read-is-bounded-at-1-ms-r39-provenance.txt  expected all-crlf, found CRLF=0 bareLF=29
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-m3/linux-m7383-every-mainline-git-read-is-bounded-at-1-ms-r39-report.json  expected all-crlf, found CRLF=0 bareLF=14
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-m3/linux-m7383-every-mainline-git-read-is-bounded-at-1-ms-r39.txt  expected all-crlf, found CRLF=0 bareLF=5
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-m3/linux-m7384-checkmainlinemove-returns-the-head-tip-when-the-facts-read-compare-a-provenance.txt  expected all-crlf, found CRLF=0 bareLF=29
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-m3/linux-m7384-checkmainlinemove-returns-the-head-tip-when-the-facts-read-compare-a-report.json  expected all-crlf, found CRLF=0 bareLF=46
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-m3/linux-m7384-checkmainlinemove-returns-the-head-tip-when-the-facts-read-compare-a.txt  expected all-crlf, found CRLF=0 bareLF=5
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-m3/linux-m7384-logs/mutant-m7384.txt  expected all-crlf, found CRLF=0 bareLF=19
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-m4/SUMMARY.txt  expected all-crlf, found CRLF=0 bareLF=7
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-m4/failure-1.txt  expected all-crlf, found CRLF=0 bareLF=83
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-m4/linux-m00-control-identity-logs/mutant-m00-control-identity.txt  expected all-crlf, found CRLF=0 bareLF=40
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-m4/linux-m00-control-identity-provenance.txt  expected all-crlf, found CRLF=0 bareLF=29
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-m4/linux-m00-control-identity-report.json  expected all-crlf, found CRLF=0 bareLF=1
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-m4/linux-m00-control-identity.txt  expected all-crlf, found CRLF=0 bareLF=5
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-m4/linux-m7383-every-mainline-git-read-is-bounded-at-1-ms-r39-logs/mutant-m7383-every-mainline-git-read-is-bounded-at-1-ms-r39.txt  expected all-crlf, found CRLF=0 bareLF=15
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-m4/linux-m7383-every-mainline-git-read-is-bounded-at-1-ms-r39-provenance.txt  expected all-crlf, found CRLF=0 bareLF=29
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-m4/linux-m7383-every-mainline-git-read-is-bounded-at-1-ms-r39-report.json  expected all-crlf, found CRLF=0 bareLF=14
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-m4/linux-m7383-every-mainline-git-read-is-bounded-at-1-ms-r39.txt  expected all-crlf, found CRLF=0 bareLF=5
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-ma/SUMMARY.txt  expected all-crlf, found CRLF=0 bareLF=7
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-ma/failure-1.txt  expected all-crlf, found CRLF=0 bareLF=244
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-ma/failure-2.txt  expected all-crlf, found CRLF=0 bareLF=244
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-ma/failure-3.txt  expected all-crlf, found CRLF=0 bareLF=245
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-ma/linux-m00-control-identity-logs/mutant-m00-control-identity.txt  expected all-crlf, found CRLF=0 bareLF=17
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-ma/linux-m00-control-identity-provenance.txt  expected all-crlf, found CRLF=0 bareLF=29
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-ma/linux-m00-control-identity-report.json  expected all-crlf, found CRLF=0 bareLF=1
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-ma/linux-m00-control-identity.txt  expected all-crlf, found CRLF=0 bareLF=5
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-ma/linux-m7383-every-mainline-git-read-is-bounded-at-1-ms-r39-logs/mutant-m7383-every-mainline-git-read-is-bounded-at-1-ms-r39.txt  expected all-crlf, found CRLF=0 bareLF=16
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-ma/linux-m7383-every-mainline-git-read-is-bounded-at-1-ms-r39-provenance.txt  expected all-crlf, found CRLF=0 bareLF=29
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-ma/linux-m7383-every-mainline-git-read-is-bounded-at-1-ms-r39-report.json  expected all-crlf, found CRLF=0 bareLF=46
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-ma/linux-m7383-every-mainline-git-read-is-bounded-at-1-ms-r39.txt  expected all-crlf, found CRLF=0 bareLF=5
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-map-b1.txt  expected all-crlf, found CRLF=0 bareLF=5
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-mb/SUMMARY.txt  expected all-crlf, found CRLF=0 bareLF=7
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-mb/failure-1.txt  expected all-crlf, found CRLF=0 bareLF=244
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-mb/failure-2.txt  expected all-crlf, found CRLF=0 bareLF=244
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-mb/failure-3.txt  expected all-crlf, found CRLF=0 bareLF=245
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-mb/linux-m00-control-identity-logs/mutant-m00-control-identity.txt  expected all-crlf, found CRLF=0 bareLF=17
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-mb/linux-m00-control-identity-provenance.txt  expected all-crlf, found CRLF=0 bareLF=29
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-mb/linux-m00-control-identity-report.json  expected all-crlf, found CRLF=0 bareLF=1
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-mb/linux-m00-control-identity.txt  expected all-crlf, found CRLF=0 bareLF=5
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-mb/linux-m7383-every-mainline-git-read-is-bounded-at-1-ms-r39-logs/mutant-m7383-every-mainline-git-read-is-bounded-at-1-ms-r39.txt  expected all-crlf, found CRLF=0 bareLF=16
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-mb/linux-m7383-every-mainline-git-read-is-bounded-at-1-ms-r39-provenance.txt  expected all-crlf, found CRLF=0 bareLF=29
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-mb/linux-m7383-every-mainline-git-read-is-bounded-at-1-ms-r39-report.json  expected all-crlf, found CRLF=0 bareLF=46
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-mb/linux-m7383-every-mainline-git-read-is-bounded-at-1-ms-r39.txt  expected all-crlf, found CRLF=0 bareLF=5
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-mc/SUMMARY.txt  expected all-crlf, found CRLF=0 bareLF=7
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-mc/failure-1.txt  expected all-crlf, found CRLF=0 bareLF=167
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-mc/linux-m00-control-identity-logs/mutant-m00-control-identity.txt  expected all-crlf, found CRLF=0 bareLF=17
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-mc/linux-m00-control-identity-provenance.txt  expected all-crlf, found CRLF=0 bareLF=29
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-mc/linux-m00-control-identity-report.json  expected all-crlf, found CRLF=0 bareLF=1
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-mc/linux-m00-control-identity.txt  expected all-crlf, found CRLF=0 bareLF=5
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-mc/linux-m7383-every-mainline-git-read-is-bounded-at-1-ms-r39-logs/mutant-m7383-every-mainline-git-read-is-bounded-at-1-ms-r39.txt  expected all-crlf, found CRLF=0 bareLF=15
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-mc/linux-m7383-every-mainline-git-read-is-bounded-at-1-ms-r39-provenance.txt  expected all-crlf, found CRLF=0 bareLF=29
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-mc/linux-m7383-every-mainline-git-read-is-bounded-at-1-ms-r39-report.json  expected all-crlf, found CRLF=0 bareLF=14
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-mc/linux-m7383-every-mainline-git-read-is-bounded-at-1-ms-r39.txt  expected all-crlf, found CRLF=0 bareLF=5
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-md/SUMMARY.txt  expected all-crlf, found CRLF=0 bareLF=7
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-md/failure-1.txt  expected all-crlf, found CRLF=0 bareLF=166
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-md/failure-2.txt  expected all-crlf, found CRLF=0 bareLF=166
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-md/failure-3.txt  expected all-crlf, found CRLF=0 bareLF=166
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-md/linux-m00-control-identity-logs/mutant-m00-control-identity.txt  expected all-crlf, found CRLF=0 bareLF=17
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-md/linux-m00-control-identity-provenance.txt  expected all-crlf, found CRLF=0 bareLF=29
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-md/linux-m00-control-identity-report.json  expected all-crlf, found CRLF=0 bareLF=1
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-md/linux-m00-control-identity.txt  expected all-crlf, found CRLF=0 bareLF=5
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-md/linux-m7383-every-mainline-git-read-is-bounded-at-1-ms-r39-logs/mutant-m7383-every-mainline-git-read-is-bounded-at-1-ms-r39.txt  expected all-crlf, found CRLF=0 bareLF=16
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-md/linux-m7383-every-mainline-git-read-is-bounded-at-1-ms-r39-provenance.txt  expected all-crlf, found CRLF=0 bareLF=29
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-md/linux-m7383-every-mainline-git-read-is-bounded-at-1-ms-r39-report.json  expected all-crlf, found CRLF=0 bareLF=46
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-md/linux-m7383-every-mainline-git-read-is-bounded-at-1-ms-r39.txt  expected all-crlf, found CRLF=0 bareLF=5
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-me/SUMMARY.txt  expected all-crlf, found CRLF=0 bareLF=7
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-me/failure-1.txt  expected all-crlf, found CRLF=0 bareLF=248
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-me/failure-2.txt  expected all-crlf, found CRLF=0 bareLF=248
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-me/failure-3.txt  expected all-crlf, found CRLF=0 bareLF=248
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-me/linux-m00-control-identity-logs/mutant-m00-control-identity.txt  expected all-crlf, found CRLF=0 bareLF=18
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-me/linux-m00-control-identity-provenance.txt  expected all-crlf, found CRLF=0 bareLF=29
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-me/linux-m00-control-identity-report.json  expected all-crlf, found CRLF=0 bareLF=1
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-me/linux-m00-control-identity.txt  expected all-crlf, found CRLF=0 bareLF=5
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-me/linux-m7383-every-mainline-git-read-is-bounded-at-1-ms-r39-logs/mutant-m7383-every-mainline-git-read-is-bounded-at-1-ms-r39.txt  expected all-crlf, found CRLF=0 bareLF=17
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-me/linux-m7383-every-mainline-git-read-is-bounded-at-1-ms-r39-provenance.txt  expected all-crlf, found CRLF=0 bareLF=29
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-me/linux-m7383-every-mainline-git-read-is-bounded-at-1-ms-r39-report.json  expected all-crlf, found CRLF=0 bareLF=46
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-me/linux-m7383-every-mainline-git-read-is-bounded-at-1-ms-r39.txt  expected all-crlf, found CRLF=0 bareLF=5
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-mf/SUMMARY.txt  expected all-crlf, found CRLF=0 bareLF=7
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-mf/failure-1.txt  expected all-crlf, found CRLF=0 bareLF=84
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-mf/failure-2.txt  expected all-crlf, found CRLF=0 bareLF=84
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-mf/failure-3.txt  expected all-crlf, found CRLF=0 bareLF=84
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-mf/linux-m00-control-identity-logs/mutant-m00-control-identity.txt  expected all-crlf, found CRLF=0 bareLF=15
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-mf/linux-m00-control-identity-provenance.txt  expected all-crlf, found CRLF=0 bareLF=29
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-mf/linux-m00-control-identity-report.json  expected all-crlf, found CRLF=0 bareLF=1
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-mf/linux-m00-control-identity.txt  expected all-crlf, found CRLF=0 bareLF=5
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-mf/linux-m7383-every-mainline-git-read-is-bounded-at-1-ms-r39-logs/mutant-m7383-every-mainline-git-read-is-bounded-at-1-ms-r39.txt  expected all-crlf, found CRLF=0 bareLF=16
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-mf/linux-m7383-every-mainline-git-read-is-bounded-at-1-ms-r39-provenance.txt  expected all-crlf, found CRLF=0 bareLF=29
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-mf/linux-m7383-every-mainline-git-read-is-bounded-at-1-ms-r39-report.json  expected all-crlf, found CRLF=0 bareLF=46
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-mf/linux-m7383-every-mainline-git-read-is-bounded-at-1-ms-r39.txt  expected all-crlf, found CRLF=0 bareLF=5
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-s5/SUMMARY.txt  expected all-crlf, found CRLF=0 bareLF=6
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-s5/linux-scenarios-provenance.txt  expected all-crlf, found CRLF=0 bareLF=29
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-s5/linux-scenarios.txt  expected all-crlf, found CRLF=0 bareLF=642
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-scenario-step.txt  expected all-crlf, found CRLF=0 bareLF=5
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-selftest-row-notes.txt  expected all-crlf, found CRLF=0 bareLF=114
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix-selftest-scenario-step.txt  expected all-crlf, found CRLF=0 bareLF=59
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix2-check-port-steps.txt  expected all-crlf, found CRLF=0 bareLF=5
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/fix2-check-scenario-step.txt  expected all-crlf, found CRLF=0 bareLF=5
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/fsgit-r39/map-sha-fix.tsv  expected all-crlf, found CRLF=0 bareLF=40
+  FIX: run this ONE command from the worktree root to rewrite exactly the files listed above to their expected line endings, then re-run the guard:
+       node packages/daemon/test/working-tree-eol-guard.mjs --fix
+FAIL  every tracked text file's WORKING-TREE bytes on disk, AND every untracked-but-present text file's (never added to git — see this file's header for why those are scanned too), match the line-ending policy .gitattributes + core.autocrlf(=true) imply for it (found 181 violation(s) across 27443 file(s) scanned: 27274 tracked + 169 untracked)
+
+❌ 1 FAILURE(S).
+EXIT=1

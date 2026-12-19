@@ -1,0 +1,6 @@
+RAM-GATE FreePhysicalMemory=4822908KB min=2621440KB waited=0s at 2026-12-08T18:56:44.227Z
+OK   m6524-the-boot-sweep-scans-the-checked-out-branch  exit=1  killed (rule-3 confirmed) by boot-sweep-finalizes-a-worker-landed-on-the-mainline-branch-and-keeps-one-landed-only-on-the-branch-the-checkout-was-diverted-to: x the stray-landed worker was not: no merge done event, its card not done, its worktree and branch kept -- expected [0,false,true,true] got [1,true,fa  390s
+OK   m6527-control-identity-fsgit-r29-fix-round-scenarios  exit=0  (control: must be green)  88s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control green; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

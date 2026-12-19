@@ -1,0 +1,18 @@
+RAM-GATE FreePhysicalMemory=3410696KB min=524288KB waited=0s at 2026-12-08T09:04:42.281Z
+judgebox run, commit 2516e9a4dddf87944ddc3e8ac5ed4e8e081c2387 tree 56d5a7cc99ca7ef752a3e47c6cc2c6c24ee960a6 (card f6235db9, leg mutants4, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/f6235db9/mutants-r4.json m6359
+MEM MemAvailable: 9482284 kB
+== control (unmutated): loom-session start_with _  ran=17 failed=0
+== m6359 a-recycle-does-not-see-its-predecessors-start-in-flight  file=crates/loom-session/src/registry.rs  filter=_
+-  .any(|slot| matches!(slot, Slot::Starting { held, .. } if held.task_id.as_deref() == Some(task)))
++  .any(|slot| matches!(slot, Slot::Starting { held, .. } if held.task_id.as_deref() == Some(task) && claim.exclude.is_none()))
+m6359 KILLED ran=17 failed=4
+test a_recycle_is_refused_while_its_predecessor_is_being_resumed ... FAILED
+test a_recycle_with_a_start_in_flight_and_another_live_holder_names_the_live_holder ... FAILED
+test a_resume_is_refused_for_a_spawn_in_flight_and_then_for_the_live_holder ... FAILED
+thread 'a_recycle_is_refused_while_its_predecessor_is_being_resumed' (2739758) panicked at crates/loom-session/tests/start_with.rs:125:18:
+thread 'a_recycle_with_a_start_in_flight_and_another_live_holder_names_the_live_holder' (2739765) panicked at crates/loom-session/tests/start_with.rs:458:5:
+  left: LiveWorker
+ right: SpawnInFlight
+EXIT-mutants4=0
+EXIT=0

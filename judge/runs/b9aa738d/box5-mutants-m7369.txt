@@ -1,0 +1,32 @@
+RAM-GATE FreePhysicalMemory=5032976KB min=524288KB waited=1s at 2026-12-13T10:56:38.605Z
+judgebox run, commit 6af016e8c2f9be547858f853e597b802f941a841 tree 1296cd407c9e412c182873880ef60637901b837c (card b9aa738d, leg mutants2, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: pnpm install --frozen-lockfile && timeout 5000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/b9aa738d/mutants-2.json m7369
+MEM MemAvailable: 10660812 kB
+Scope: all 4 workspace projects
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +433
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 433, reused 433, downloaded 0, added 433, done
+
+devDependencies:
++ @modelcontextprotocol/conformance 0.1.16
++ @types/node 22.19.19
++ turbo 2.9.14
++ typescript 5.9.3
+
+╭ Warning ─────────────────────────────────────────────────────────────────────╮│                                                                              ││   Ignored build scripts: cpu-features, ssh2.                                 ││   Run "pnpm approve-builds" to pick which dependencies should be allowed     ││   to run scripts.                                                            ││                                                                              │╰──────────────────────────────────────────────────────────────────────────────╯
+
+Done in 1.3s using pnpm v10.6.4
+== control (unmutated): loom-store lib whose_spawn_failed_ends_with_the_banner  ran=1 failed=0
+== m7369 the spawn-failure write follows the archive decision, so its lastError overwrites the banner  file=crates/loom-store/src/session_exit.rs  filter=whose_spawn_failed_ends_with_the_banner
+-  archive_on_exit_isolated(tx, id)?;
++  archive_on_exit_isolated(tx, id)?; if let Some(failure) = failure { write_spawn_failure(tx, id, failure)?; }
+m7369 KILLED ran=1 failed=1
+test exit_archive::tests::a_kept_visible_manager_whose_spawn_failed_ends_with_the_banner_and_the_events_in_the_reference_order ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 999 filtered out; finished in 0.05s
+thread 'exit_archive::tests::a_kept_visible_manager_whose_spawn_failed_ends_with_the_banner_and_the_events_in_the_reference_order' (1757405) panicked at crates/loom-store/src/exit_archive/tests.rs:169:5:
+  left: Some("spawn failed")
+ right: Some("[loom:orphaned-fleet] This manager exited while 1 worker(s)/child session(s) were still live — they are now parentless. Resume this session (it will re-adopt them), or start a manager for this project and have the Platform Lead (session_adopt_orphaned_workers) or the owner (POST /api/s
+EXIT-mutants2=0
+EXIT=0

@@ -1,0 +1,14 @@
+sourceTree=07c92c193d699532297942026ac921765ec00546
+snapshotTree=1b1d26c65872a0eade0d3d9aaf230c9e3c92b051
+jobsPlanned=1
+mode=scenarios
+tag=waits-scn
+oses=windows
+target=ts
+scenarios=session-kickoff-once-never-on-resume-and-handoff-on-recycle,db-first-run-launch-is-suppressed-but-still-spends-the-install-s-one-attempt,db-first-run-launch-starts-the-lead-once-and-never-again-after-a-restart-or-deleting-every-project,db-first-run-launch-needs-an-install-with-no-ordinary-project
+coverage=PARTIAL, the listed scenarios only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+windows-scenarios	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=767912e1ef97027e4b2bf02a947b2a044325f79a	run=49011705618.1

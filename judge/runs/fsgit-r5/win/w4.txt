@@ -1,0 +1,3 @@
+OK   m2159-a-held-branch-owes-no-range  exit=1  killed (rule-3 confirmed) by merge-batch-retained-branch-lands-only-the-late-range-it-owes-and-releases-the-hold: x (review) the late range is shown on its own: both tips, one file extra-a.txt, one deletion and no insertion -- expected ["10b0d1ae14f291efb249ab2519  314s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)

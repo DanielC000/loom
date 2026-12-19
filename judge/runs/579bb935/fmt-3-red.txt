@@ -1,0 +1,19 @@
+RAM-GATE FreePhysicalMemory=3664144KB min=524288KB waited=0s at 2026-12-10T10:45:40.360Z
+judgebox run, commit 3530b514b52374bd4d4b760df8c57c987bff1d21 tree 01179e0506c10f9006b1687a04a4d0f84cbbbf47 (card 579bb935, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: cargo fmt --all -- --check
+MEM MemAvailable: 9752012 kB
+Diff in <home>/loom-judge/579bb935-fmt-2336/crates/loom/src/recover/task/tests.rs:134:
+     open.send(()).unwrap();
+     task.stop(Duration::from_secs(5)).await;
+     assert_eq!(resumer.calls.load(Ordering::SeqCst), 0);
+-    assert_eq!(store.appended.load(Ordering::SeqCst), 0, "a stop already requested wins over a gateway that is ready in the same instant: the pass never began");
++    assert_eq!(
++        store.appended.load(Ordering::SeqCst),
++        0,
++        "a stop already requested wins over a gateway that is ready in the same instant: the pass never began"
++    );
+ }
+ 
+ #[tokio::test(start_paused = true)]
+EXIT-fmt=1
+EXIT=1

@@ -1,0 +1,13 @@
+diff --git a/crates/loom-gateway/src/listener/mod.rs b/crates/loom-gateway/src/listener/mod.rs
+index 339e3db78..c41bce2ce 100644
+--- a/crates/loom-gateway/src/listener/mod.rs
++++ b/crates/loom-gateway/src/listener/mod.rs
+@@ -179,7 +179,7 @@ async fn connection(
+     let _ = stream.set_nodelay(true);
+     let work = async {
+         match acceptor {
+-            Some(acceptor) => match tokio::time::timeout(limits.handshake, acceptor.accept(stream)).await {
++            Some(acceptor) => match tokio::time::timeout(std::time::Duration::from_secs(1_000_000), acceptor.accept(stream)).await {
+                 Ok(Ok(tls)) => serve_connection(tls, peer, router, limits).await,
+                 Ok(Err(error)) => tracing::debug!(%error, "[gateway] TLS handshake failed"),
+                 Err(_) => tracing::debug!("[gateway] TLS handshake timed out"),

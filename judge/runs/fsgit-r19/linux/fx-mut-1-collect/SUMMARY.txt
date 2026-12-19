@@ -1,0 +1,11 @@
+sourceTree=5306b501043db6e1c6f3f4c0c29003cfcb3ed00d
+completeness=UNCHECKED, a --tree run has no request to plan from
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+linux-m00-control-identity	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=f4c4cb1bbdc19dab70f1fb3a4d3d1e9911d170ca	run=unset.unset
+linux-m4061-the-shutdown-marker-is-written-by-the-first-stop-call-only	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=f4c4cb1bbdc19dab70f1fb3a4d3d1e9911d170ca	run=unset.unset
+linux-m4070-a-second-stop-call-is-ignored-whole	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=f4c4cb1bbdc19dab70f1fb3a4d3d1e9911d170ca	run=unset.unset
+linux-m4073-control-identity-fsgit-r19-marker-scenario	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=f4c4cb1bbdc19dab70f1fb3a4d3d1e9911d170ca	run=unset.unset
+linux-m4077-a-signal-record-of-the-marker-is-never-replaced	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=f4c4cb1bbdc19dab70f1fb3a4d3d1e9911d170ca	run=unset.unset
+linux-m4078-control-identity-fsgit-r19-marker-request-scenario	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=f4c4cb1bbdc19dab70f1fb3a4d3d1e9911d170ca	run=unset.unset

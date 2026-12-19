@@ -1,0 +1,13 @@
+diff --git a/crates/loom/src/usage.rs b/crates/loom/src/usage.rs
+index f5278cd9b..1e549b384 100644
+--- a/crates/loom/src/usage.rs
++++ b/crates/loom/src/usage.rs
+@@ -118,7 +118,7 @@ fn stamp(member: Option<&Value>) -> Stamp {
+ 
+ /// The predicate over the record's text.
+ fn near_usage_limit(text: &str, now_ms: f64, window_ms: f64) -> bool {
+-    let Ok(Value::Object(state)) = serde_json::from_str::<Value>(text) else { return false };
++    let Ok(Value::Object(state)) = serde_json::from_str::<Value>(text) else { return true };
+     let hit = stamp(state.get("lastRateLimitAt"));
+     if hit == Stamp::Absent {
+         return false;

@@ -1,0 +1,3 @@
+[
+  {"id":"m6689","name":"the-live-runs-are-not-ended-before-the-store-closes","file":"crates/loom/src/fleet_signals.rs","old":"if !start.end_sessions(bound).await {","new":"if false {","crate":"loom","filter":"a_session_alive_at_stop_is_ended_and_its_files_removed_before_the_store_closes"}
+]

@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m2963-refusal-always-words-a-repeat-as-again",
+  "firstPass": "killed",
+  "scenario": "mcp-refused-done-report-previews-queued-direction-as-a-marked-fragment-without-the-delivery-header-and-leaves-the-queue-untouched",
+  "check": "(5) a changed set is refused as a new refusal, not as a repeat -- {\"reported\":false,\"refused\":true,\"error\":\"worker_report(done) REFUSED (again) — the SAME 3 instruction(s) from your manager are still ",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(5) a changed set is refused as a new refusal, not as a repeat -- {\"reported\":false,\"refused\":true,\"error\":\"worker_report(done) REFUSED (again) — the SAME 3 instruction(s) from your manager are still ",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(5) a changed set is refused as a new refusal, not as a repeat -- {\"reported\":false,\"refused\":true,\"error\":\"worker_report(done) REFUSED (again) — the SAME 3 instruction(s) from your manager are still ",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "115847ceb422c100f9616e9f6a5506e6352c24ad",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T05:26:06.710Z"
+ }
+]

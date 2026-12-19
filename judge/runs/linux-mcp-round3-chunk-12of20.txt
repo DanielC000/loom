@@ -1,0 +1,59 @@
+chunk 12/20: 25 of 500 scenarios
+delivered-credentials-views
+companion-session-state-scope-and-order
+db-legacy-config-history-masks-cleartext-secrets
+db-card-policy-waivers-are-scoped-to-the-project-they-were-given-in
+merge-canonical-staged-change-refuses-before-the-gate-and-unrelated-or-deleted-paths-do-not
+mcp-manager-assign-profile-refuses-elevated-and-human-only-profiles
+mcp-tasks-deferral-fields-are-guarded
+mcp-worker-lookups-that-miss-hint-at-the-right-id-and-never-leak-another-manager
+batch-merge-lands-oldest-work-first-skips-a-main-forward-merge-drops-a-content-merge-and-forfeits-when-main-moves
+requests-amend-lead-surface-and-foreign-refusal
+rest-the-seeded-profiles-gate-the-platform-auditor-on-dev-mode-only
+rest-loopback-listener-refuses-cross-origin-and-rebound-requests
+rest-agent-credential-grants-are-validated-at-write-time
+companion-read-levers-are-scoped-to-granted-projects
+contract-responses-workspace-auditor
+contract-tools-list-auditor
+e2e-gateway-token-gate-and-tiers
+requests-acknowledge-read-and-notices
+merge-confirm-behind-main-needs-a-git-identity
+orch-deploy-runs-the-human-set-command
+worker-message-drain-sender-and-bounds
+rest-unknown-route-404
+seq-session-lifecycle
+session-input-busy-cycle
+internal-routes-need-loopback-secret
+
+(node:13775) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  delivered-credentials-views  delivered credentials list empty for a project, an unknown project is 404, and revoking validates the reason and the id  (4 checks, 979ms)
+PASS  companion-session-state-scope-and-order  sessions_status state live equals the default, exited and all stay inside the granted project, and an exited page is capped newest first with a true total  (15 checks, 26784ms)
+PASS  db-legacy-config-history-masks-cleartext-secrets  config history rows written before masking existed have their sessionEnv values and alert-webhook url masked in place at boot, in the route and in the stored bytes, siblings and row counts untouched, and a second boot changes nothing  (42 checks, 3129ms)
+PASS  db-card-policy-waivers-are-scoped-to-the-project-they-were-given-in  a card-policy waiver clears only the project it was granted in: a card that moves to another project with a same-named policy is unmet there, moving back finds the waiver again, a waiver granted or revoked in the second project leaves the first project's row alone, a legacy waiver is carried once under the card's project at that boot and a later boot does not re-derive it for the card's new project  (14 checks, 6271ms)
+PASS  merge-canonical-staged-change-refuses-before-the-gate-and-unrelated-or-deleted-paths-do-not  any staged canonical change refuses the confirm before the gate runs and stays staged, while an unstaged edit on a path the branch does not change and an unstaged delete of a path it changes do not block the landing  (13 checks, 70849ms)
+PASS  mcp-manager-assign-profile-refuses-elevated-and-human-only-profiles  a manager's agent_assign_profile refuses profiles of an elevated role or carrying vaultWrite, documentConversion, a non-claude harness or allowDelta, leaving the agent as it was, while clean, browser-testing, explicit-claude and null assignments work  (18 checks, 5994ms)
+PASS  mcp-tasks-deferral-fields-are-guarded  deferredUntilEvent accepts the two kinds, trims its key, refuses an unknown kind or blank key as a whole patch, clears on null and never touches the deferral; a placeholder deferredReason cannot replace a long one without allowTruncate, while flag flips, nulls, short and half-size rewrites still land  (25 checks, 4801ms)
+PASS  mcp-worker-lookups-that-miss-hint-at-the-right-id-and-never-leak-another-manager  worker_status, worker_transcript, worker_report_get and the write tools answer an unknown id with 'no such worker session', a task id or its 8-character prefix with a did-you-mean naming the worker, another manager's worker with exactly 'not your worker', another manager's task id with no hint, and never reach the service for a miss  (55 checks, 27700ms)
+fatal: unknown rev --write-tree
+PARTIAL  batch-merge-lands-oldest-work-first-skips-a-main-forward-merge-drops-a-content-merge-and-forfeits-when-main-moves  merge_batch lands branches oldest author date first whatever order they are named in, a branch carrying only a main-forward merge lands without it, a branch carrying a merge of other content is dropped, and a batch whose main moved during the gate is forfeited and lands nothing  (1 checks, 1 SKIPPED, 5745ms)
+        ~ SKIPPED the multi-branch merge_batch landing -- this host's git lacks merge-tree --write-tree (needs git >= 2.38)
+PASS  requests-amend-lead-surface-and-foreign-refusal  the Platform Lead amends its own ask and a project manager cannot amend the Lead's  (5 checks, 9975ms)
+PASS  rest-the-seeded-profiles-gate-the-platform-auditor-on-dev-mode-only  without LOOM_DEV the profile list holds the Workspace Auditor and the Platform-lead rigs and not the Platform-audit one  (3 checks, 9ms)
+PASS  rest-loopback-listener-refuses-cross-origin-and-rebound-requests  a present non-loopback or null Origin, a non-loopback Host and an absent-Origin Sec-Fetch-Site: cross-site /api request (any method, also through a percent-encoded path) are refused 403 before the handler runs, while loopback origins (also the dev proxy's), an absent Origin, other Sec-Fetch-Site values and a key-bearing client pass  (27 checks, 947ms)
+PASS  rest-agent-credential-grants-are-validated-at-write-time  a human's agent write grants a same-project or global connection, refuses a different project's connection (through connections and through a capability binding) naming the id and changing nothing, refuses reserved built-in capability slugs and bad shapes, and refuses a capability grant on a codex-profiled agent in either direction of a profile change  (40 checks, 1016ms)
+PASS  companion-read-levers-are-scoped-to-granted-projects  sessions_status, decisions_list, decision_get, board_list, board_get and vault_lookup read only the granted projects, track what the owner was already told, and refuse an ungranted project, a notice and secret-shaped notes  (33 checks, 14275ms)
+PASS  contract-responses-workspace-auditor  the workspace auditor's session, skill and agent-prompt reads answer with their full pinned response shapes  (5 checks, 5436ms)
+PASS  contract-tools-list-auditor  an auditor's loom-tasks and loom-audit tools/list are pinned in full  (7 checks, 4582ms)
+PASS  e2e-gateway-token-gate-and-tiers  a remote request needs a valid gateway token (absent and wrong look identical), Tier-0 routes stay refused to a token holder, and the host must be the trusted one  (23 checks, 2151ms)
+PASS  requests-acknowledge-read-and-notices  a pending request can be snoozed and un-snoozed, marked read in a batch, and a notice is terminal until the human dismisses it  (19 checks, 4856ms)
+PASS  merge-confirm-behind-main-needs-a-git-identity  confirming a worker whose file main also changed elsewhere is refused with git's own identity error while the canonical repo has no git identity, leaves main untouched, and merges once it has one  (6 checks, 25152ms)
+PASS  orch-deploy-runs-the-human-set-command  deploy exists only while a human has set orchestration.deployCommand, runs it, reports success or the failing exit code with its output tail, is rate limited per manager and settles in gate_status  (12 checks, 5516ms)
+PASS  worker-message-drain-sender-and-bounds  queued agent messages from one sender coalesce into one turn up to a count and a byte bound; a different sender's message always gets its own turn  (6 checks, 34012ms)
+PASS  rest-unknown-route-404  unknown route returns 404 JSON error  (2 checks, 9ms)
+PASS  seq-session-lifecycle  seeded random session lifecycle sequences (seeds 20261111,20261115, 16-48 commands each, every command kind per seed): worker spawn (free, held, at the cap)/stop/recycle/resume and plain start/stop/resume/fork keep one live worker per task, the cap, and engine processes in step with the model  (52 checks, 162308ms)
+PASS  session-input-busy-cycle  composer input reaches the engine and the hook-driven busy flag cycles true -> false  (4 checks, 4841ms)
+PASS  internal-routes-need-loopback-secret  every /internal route except the hook relay refuses a caller without the loopback secret, reads included, and the secret opens the read-only quarantine list  (13 checks, 16ms)
+
+25/25 scenarios green, 444 checks, 1 skipped, 0 engines outlived a stop, 0 engines stuck
+CHUNK 12/20 EXIT=0

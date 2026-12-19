@@ -1,0 +1,4 @@
+mem=3050724
+OK   m3125-a-promoted-temp-latch-always-gets-the-repositorys-own-key-as-its-scalar-recorded-key  exit=1  killed (rule-3 confirmed) by merge-quarantine-boot-keeps-a-latch-armed-at-the-key-of-a-missing-repository-it-records-after-promoting-a-leftover-temp-file-of-it-over-three-boots: x (promoted, declined) a temp file of a registered repository whose own latch declines the claim keeps its key as the scalar -- expected ["<home>\\app  42s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)

@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=11258840KB min=2621440KB waited=0s at 2026-12-06T18:25:53.624Z
+OK   m4065-the-boot-snapshot-stops-at-the-first-doc-it-cannot-copy  exit=1  killed (rule-3 confirmed) by boot-resume-doc-snapshot-goes-on-past-a-doc-it-cannot-copy-and-copies-the-docs-after-it: x (boot) the Lead doc of the failing project was copied into its own archive, byte for byte -- expected [1,"the Lead doc beside it\n"] got [0,null]  13s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

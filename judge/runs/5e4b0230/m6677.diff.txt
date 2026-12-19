@@ -1,0 +1,6 @@
+m6677: the service takes no lock for a resume (specs mutants-r2.json, mutants-r2-lock-a.json, mutants-r2-lock-b.json)
+file: crates/loom/src/resume.rs, in `ResumeService::resume`
+-        self.resume_held(session_id, opts).await
++        { drop(_held); self.resume_held(session_id, opts).await }
+red logs: mut-r3-lock-a.txt (KILLED by two_concurrent_resumes_of_one_session...), mut-r3-lock-b.txt (KILLED by two_managers_of_one_agent_resumed_together...)
+mut-r3-b.txt runs the same mutation against a_resume_that_arrives_while_the_first_is_still_starting: SURVIVED (that test is a pin, see README)

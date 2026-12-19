@@ -1,0 +1,15 @@
+RAM-GATE FreePhysicalMemory=2859324KB min=524288KB waited=0s at 2026-12-07T07:37:44.857Z
+judgebox run, commit 458a698819d83c061a72cb273bd0852ee9c7f88d tree b3473a57054c1e93eeafc8518cb58b5a3256eea4 (card 916002c3, leg features, fresh git archive, --locked except the lock leg, nice 10, TMPDIR outside the checkout)
+COMMAND: echo loom-test-support-lines:; cargo --locked tree -e normal,build,features -p loom | grep -c test-support; echo loom-pty-lines-in-loom:; cargo --locked tree -e normal,build,features -p loom | grep -c loom-pty; echo loom-session-normal-edges-to-loom-pty:; cargo --locked tree -e normal,build,features -p loom-session -i loom-pty; true
+MEM MemAvailable: 11197548 kB
+loom-test-support-lines:
+0
+loom-pty-lines-in-loom:
+0
+loom-session-normal-edges-to-loom-pty:
+loom-pty v0.0.0 (<home>/loom-judge/916002c3-features-18023/crates/loom-pty)
+└── loom-pty feature "default"
+    └── loom-session v0.0.0 (<home>/loom-judge/916002c3-features-18023/crates/loom-session)
+        └── loom-session feature "default" (command-line)
+EXIT-features=0
+EXIT=0

@@ -1,0 +1,199 @@
+RAM-GATE FreePhysicalMemory=3616192KB min=524288KB waited=0s at 2026-12-17T15:39:04.910Z
+# MemAvailable=11134588kB min=6815744kB
+# source sha (git get-tar-commit-id of the uploaded archive): a9bbb123dda291bd2757f43a90cce5327006afab
+# leg: mutant  args: 
+# rustc 1.99.0 (b940084d7 2026-09-28)
+TREE BEFORE
+tree-hash-1 (sha1 of git ls-files -s): d1db347955a67d7b3157d01aa38246a0ec0eda17
+tree-hash-2 (sha256 of sorted per-file sha256 of crates/**/*.rs): 04e31e103a8ce67bbd03721583e52703045664f7577a4eff6a3b937bc78765e6
++ git apply -C1 --ignore-whitespace --check <home>/loom-judge/r-b96529d1-r4/m8327.patch
++ git apply -C1 --ignore-whitespace <home>/loom-judge/r-b96529d1-r4/m8327.patch
+ crates/loom/src/session_recorder.rs | 1 +
+ 1 file changed, 1 insertion(+)
++ nice -n 10 cargo test -j 4 --locked -p loom --no-fail-fast -- --test-threads=4 a_turn_the_actor the_row_a_reader a_boot_after_a_crash the_mid_turn_sampler a_busy_edge_that a_rising_edge_that an_edge_is_on_the_writer a_committed_edge a_turn_that_starts_clears
+   Compiling loom v0.0.0 (<home>/loom-judge/r-b96529d1-r4/tree/crates/loom)
+warning: unreachable pattern
+   --> crates/loom/src/session_recorder.rs:151:17
+    |
+150 |                 Ok(_) => {}
+    |                 ----- matches all the relevant values
+151 |                 Ok(true) => {
+    |                 ^^^^^^^^ no value can reach this
+    |
+    = note: `#[warn(unreachable_patterns)]` (part of `#[warn(unused)]`) on by default
+
+warning: unreachable pattern
+   --> crates/loom/src/session_recorder.rs:156:17
+    |
+150 |                 Ok(_) => {}
+    |                 ----- matches all the relevant values
+...
+156 |                 Ok(false) => {}
+    |                 ^^^^^^^^^ no value can reach this
+
+warning: `loom` (lib) generated 2 warnings
+warning: `loom` (lib test) generated 2 warnings (2 duplicates)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 14.31s
+     Running unittests src/lib.rs (<home>/loom-judge/r-b96529d1-mutant-target/debug/deps/loom-d4c6d81e9ff8f20a)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1277 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (<home>/loom-judge/r-b96529d1-mutant-target/debug/deps/loom-3ad430e9056b69f5)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/boot_order.rs (<home>/loom-judge/r-b96529d1-mutant-target/debug/deps/boot_order-485806f5288b91f1)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 60 filtered out; finished in 0.00s
+
+     Running tests/build_script.rs (<home>/loom-judge/r-b96529d1-mutant-target/debug/deps/build_script-6c306fbe8e6e5e67)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s
+
+     Running tests/cap_drain_registry.rs (<home>/loom-judge/r-b96529d1-mutant-target/debug/deps/cap_drain_registry-88067ad77df3a09b)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+     Running tests/claim_builder.rs (<home>/loom-judge/r-b96529d1-mutant-target/debug/deps/claim_builder-e1567cf604b7b93e)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 21 filtered out; finished in 0.00s
+
+     Running tests/close_releases_home.rs (<home>/loom-judge/r-b96529d1-mutant-target/debug/deps/close_releases_home-70d049c593dcfac7)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running tests/crash_surface.rs (<home>/loom-judge/r-b96529d1-mutant-target/debug/deps/crash_surface-3b7410b14e83bade)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+     Running tests/env_manifest.rs (<home>/loom-judge/r-b96529d1-mutant-target/debug/deps/env_manifest-a39caefbe8b0f001)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s
+
+     Running tests/failed_boot_release.rs (<home>/loom-judge/r-b96529d1-mutant-target/debug/deps/failed_boot_release-60a133b2fe02a592)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running tests/fleet_signals.rs (<home>/loom-judge/r-b96529d1-mutant-target/debug/deps/fleet_signals-b2dfec626c0baa82)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+     Running tests/gitignore.rs (<home>/loom-judge/r-b96529d1-mutant-target/debug/deps/gitignore-b0d4ac66c8fd730b)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+
+     Running tests/home_normalised_once.rs (<home>/loom-judge/r-b96529d1-mutant-target/debug/deps/home_normalised_once-919953e61a20f70c)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s
+
+     Running tests/real_home_precheck.rs (<home>/loom-judge/r-b96529d1-mutant-target/debug/deps/real_home_precheck-b80dc5a83412c859)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+
+     Running tests/recycle_carry.rs (<home>/loom-judge/r-b96529d1-mutant-target/debug/deps/recycle_carry-7454105691951d34)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 17 filtered out; finished in 0.00s
+
+     Running tests/recycle_late.rs (<home>/loom-judge/r-b96529d1-mutant-target/debug/deps/recycle_late-8ba7fdec88d66878)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 30 filtered out; finished in 0.00s
+
+     Running tests/resolve_spawn.rs (<home>/loom-judge/r-b96529d1-mutant-target/debug/deps/resolve_spawn-ed308c288e8ee53e)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s
+
+     Running tests/scheduler_surface.rs (<home>/loom-judge/r-b96529d1-mutant-target/debug/deps/scheduler_surface-adc818143bb0b133)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running tests/session_recorder.rs (<home>/loom-judge/r-b96529d1-mutant-target/debug/deps/session_recorder-30e1e7b6fcb3346e)
+
+running 9 tests
+test a_rising_edge_that_lands_after_the_exit_row_does_not_leave_the_session_busy ... ok
+test a_busy_edge_that_cannot_be_written_never_stops_the_actor ... ok
+test a_boot_after_a_crash_mid_turn_recovers_the_session_busy_and_one_that_was_idle_not ... ok
+test a_turn_the_actor_starts_and_ends_moves_the_store_column_and_stamps_the_activity ... ok
+test a_turn_that_starts_clears_the_context_exhaustion_mark_and_one_that_ends_leaves_it ... ok
+test an_edge_is_on_the_writer_before_record_busy_returns ... ok
+test the_mid_turn_sampler_compare_and_set_writes_only_while_the_turn_runs ... ok
+test the_row_a_reader_loads_shows_a_session_busy_while_its_turn_runs_and_idle_after ... ok
+test a_committed_edge_signals_the_session_and_a_refused_one_signals_nothing ... FAILED
+
+failures:
+
+---- a_committed_edge_signals_the_session_and_a_refused_one_signals_nothing stdout ----
+
+thread 'a_committed_edge_signals_the_session_and_a_refused_one_signals_nothing' (1672562) panicked at crates/loom/tests/session_recorder.rs:672:9:
+a committed edge was never announced
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    a_committed_edge_signals_the_session_and_a_refused_one_signals_nothing
+
+test result: FAILED. 8 passed; 1 failed; 0 ignored; 0 measured; 17 filtered out; finished in 30.26s
+
+error: test failed, to rerun pass `-p loom --test session_recorder`
+     Running tests/skill_warning.rs (<home>/loom-judge/r-b96529d1-mutant-target/debug/deps/skill_warning-badcd85d427b1c41)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s
+
+     Running tests/spawn_world.rs (<home>/loom-judge/r-b96529d1-mutant-target/debug/deps/spawn_world-0822a881507ae2b1)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 0.00s
+
+   Doc-tests loom
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: 1 target failed:
+    `-p loom --test session_recorder`
+EXIT=101
++ git checkout -- .
+TREE AFTER
+tree-hash-1 (sha1 of git ls-files -s): d1db347955a67d7b3157d01aa38246a0ec0eda17
+tree-hash-2 (sha256 of sorted per-file sha256 of crates/**/*.rs): 04e31e103a8ce67bbd03721583e52703045664f7577a4eff6a3b937bc78765e6
+GIT-DIFF-LINES=0
+EXIT=0

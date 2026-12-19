@@ -1,0 +1,2 @@
+tip-tree-text-files-with-CR: 7
+node v22.22.1 git git version 2.34.1

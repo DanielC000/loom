@@ -1,0 +1,7 @@
+m6682: count a retry that is red again as green (the rerun's result is forced ok)
+diff --git a/judge/lib/teardown-retry.mjs b/judge/lib/teardown-retry.mjs
+--- a/judge/lib/teardown-retry.mjs
++++ b/judge/lib/teardown-retry.mjs
+@@ -26 +26 @@ export async function retryTeardownFailures(results, rerun, { allowed = retriesAllowed(), log = console.log } = {}) {
+-    out.push({ ...again, retriedTeardown: r.teardownFailure });
++    out.push({ ...again, ok: true, retriedTeardown: r.teardownFailure });

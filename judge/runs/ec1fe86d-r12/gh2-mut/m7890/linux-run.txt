@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=15049692KB min=2621440KB waited=0s at 2026-12-17T07:40:19.974Z
+OK   m7890-the-persona-reinject-is-typed-twice-after-a-refresh  exit=1  killed (rule-3 confirmed) by pty-companion-refresh-types-the-persona-again-with-no-clear-and-leaves-history-and-viewer-untouched: x and still once after a later owner line has been typed and its turn ended -- expected 1 got 2  68s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

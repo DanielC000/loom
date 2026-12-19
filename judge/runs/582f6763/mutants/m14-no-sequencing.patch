@@ -1,0 +1,14 @@
+diff --git a/crates/loom-gateway/src/pause_latch.rs b/crates/loom-gateway/src/pause_latch.rs
+--- a/crates/loom-gateway/src/pause_latch.rs
++++ b/crates/loom-gateway/src/pause_latch.rs
+@@ -33,5 +33,4 @@ impl PauseLatch {
+     pub fn pause(&self, scope: &str) {
+-        let _sequenced = self.sequencing.lock().unwrap_or_else(PoisonError::into_inner);
+         {
+             let mut scopes = self.scopes.lock().unwrap_or_else(PoisonError::into_inner);
+             if !scopes.iter().any(|held| held == scope) {
+@@ -44,4 +43,3 @@ impl PauseLatch {
+     pub fn resume(&self, scope: &str) {
+-        let _sequenced = self.sequencing.lock().unwrap_or_else(PoisonError::into_inner);
+         self.scopes.lock().unwrap_or_else(PoisonError::into_inner).retain(|held| held != scope);
+         self.notify();

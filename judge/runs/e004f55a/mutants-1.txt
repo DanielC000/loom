@@ -1,0 +1,73 @@
+RAM-GATE FreePhysicalMemory=2759232KB min=524288KB waited=0s at 2026-12-10T14:58:07.946Z
+judgebox run, commit ac978802ed21f92a04eb33c37d88fcd98d0248a1 tree 4dcf68484f6946c595848bb829e6e317ba7346ee (card e004f55a, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/e004f55a/mutants.json m6854 m6855 m6856 m6857 m6858 m6859 m6860 m6861 m6862
+MEM MemAvailable: 10325488 kB
+== control (unmutated): loom recycle_late a_row_whose_finish_fails  ran=1 failed=0
+== m6854 settle-retirement-is-not-recorded-first  file=crates/loom/src/recover/late/settle.rs  filter=a_row_whose_finish_fails
+-      fin.retired.insert(fresh_id.to_owned());
+    carry_pending(cx.store
++      carry_pending(cx.store
+m6854 BAD-SPEC old occurs 0 times
+== control (unmutated): loom recycle_late a_recovered_lineage_is_archived  ran=1 failed=0
+== m6855 settle-marker-is-never-cleared-after-recovery  file=crates/loom/src/recover/late/settle.rs  filter=a_recovered_lineage_is_archived
+-      cx.store.recycle_clear_settle_pending(predecessor_id.to_owned()).await?;
+    fin.settle.recovered.push
++      fin.settle.recovered.push
+m6855 BAD-SPEC old occurs 0 times
+== control (unmutated): loom recycle_late a_recovered_lineage  ran=2 failed=0
+== m6856 settle-predecessor-resumes-without-the-override  file=crates/loom/src/recover/late/settle.rs  filter=a_recovered_lineage
+-  cx.resumer.resume(predecessor_id, true).await {
+        tracing::warn!("[recycle-settle-reconcile] predecessor
++  cx.resumer.resume(predecessor_id, false).await {
+        tracing::warn!("[recycle-settle-reconcile] predecessor
+m6856 BAD-SPEC old occurs 0 times
+== control (unmutated): loom recycle_late a_deferred_successor_that_resumes  ran=1 failed=0
+== m6857 settle-deferred-successor-resumes-with-the-override  file=crates/loom/src/recover/late/settle.rs  filter=a_deferred_successor_that_resumes
+-  cx.resumer.resume(fresh_id, false).await.is_ok()
++  cx.resumer.resume(fresh_id, true).await.is_ok()
+m6857 KILLED ran=1 failed=1
+test a_deferred_successor_that_resumes_stays_the_owner_and_a_genuine_alert_is_resolved_with_only_the_later_questions_cancelled ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 19 filtered out; finished in 0.24s
+thread 'a_deferred_successor_that_resumes_stays_the_owner_and_a_genuine_alert_is_resolved_with_only_the_later_questions_cancelled' (378542) panicked at crates/loom/tests/recycle_late.rs:339:5:
+  left: [("F", true)]
+ right: [("F", false)]
+== control (unmutated): loom lib recover::late::shared::tests  ran=5 failed=0
+== m6858 settle-alert-match-accepts-a-halted-alert  file=crates/loom/src/recover/late/shared.rs  filter=recover::late::shared::tests
+-  == Some("timeout") && !halted && detail_str
++  == Some("timeout") && detail_str
+m6858 KILLED ran=5 failed=1
+test recover::late::shared::tests::the_settle_alert_matches_only_the_latest_fleet_event_when_it_is_a_timeout_naming_the_successor ... FAILED
+test result: FAILED. 4 passed; 1 failed; 0 ignored; 0 measured; 513 filtered out; finished in 0.00s
+thread 'recover::late::shared::tests::the_settle_alert_matches_only_the_latest_fleet_event_when_it_is_a_timeout_naming_the_successor' (379254) panicked at crates/loom/src/recover/late/shared/tests.rs:61:5:
+== m6859 settle-alert-match-accepts-any-reason  file=crates/loom/src/recover/late/shared.rs  filter=recover::late::shared::tests
+-  detail_str(latest, "reason") == Some("timeout")
++  detail_str(latest, "reason").is_some()
+m6859 KILLED ran=5 failed=1
+test recover::late::shared::tests::the_settle_alert_matches_only_the_latest_fleet_event_when_it_is_a_timeout_naming_the_successor ... FAILED
+test result: FAILED. 4 passed; 1 failed; 0 ignored; 0 measured; 513 filtered out; finished in 0.00s
+thread 'recover::late::shared::tests::the_settle_alert_matches_only_the_latest_fleet_event_when_it_is_a_timeout_naming_the_successor' (379581) panicked at crates/loom/src/recover/late/shared/tests.rs:63:5:
+== m6860 carry-labels-only-a-non-peer-text  file=crates/loom/src/recover/late/shared.rs  filter=recover::late::shared::tests
+-  if !is_peer_frame(stripped) {
++  if is_peer_frame(stripped) {
+m6860 KILLED ran=5 failed=2
+test recover::late::shared::tests::only_a_peer_frame_is_labelled_as_inherited_and_the_original_text_follows_it_untouched ... FAILED
+test recover::late::shared::tests::a_possible_duplicate_tag_stays_first_when_a_peer_frame_is_labelled ... FAILED
+test result: FAILED. 3 passed; 2 failed; 0 ignored; 0 measured; 513 filtered out; finished in 0.00s
+thread 'recover::late::shared::tests::only_a_peer_frame_is_labelled_as_inherited_and_the_original_text_follows_it_untouched' (379947) panicked at crates/loom/src/recover/late/shared/tests.rs:23:5:
+thread 'recover::late::shared::tests::a_possible_duplicate_tag_stays_first_when_a_peer_frame_is_labelled' (379946) panicked at crates/loom/src/recover/late/shared/tests.rs:34:5:
+== m6861 dead-successor-unlinks-another-predecessors-link  file=crates/loom/src/recover/late/shared.rs  filter=a_recovered_lineage
+-  if fresh.recycled_from.as_deref() == Some(predecessor_id) {
++  if fresh.recycled_from.as_deref() != Some(predecessor_id) {
+m6861 SURVIVED ran=2
+== control (unmutated): loom recycle_late an_undispatched_nudge  ran=1 failed=0
+== m6862 halted-completes-whether-or-not-the-nudge-dispatched  file=crates/loom/src/recover/late/halted.rs  filter=an_undispatched_nudge
+-  if cx.sink.nudge(intent) == Dispatch::NotDispatched {
++  if cx.sink.nudge(intent) == Dispatch::NotDispatched && false {
+m6862 KILLED ran=1 failed=1
+test an_undispatched_nudge_leaves_the_halted_marker_set_and_the_completion_unfiled_for_a_later_boot ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 19 filtered out; finished in 0.29s
+thread 'an_undispatched_nudge_leaves_the_halted_marker_set_and_the_completion_unfiled_for_a_later_boot' (381834) panicked at crates/loom/tests/recycle_late.rs:556:5:
+  left: None
+ right: Some("F")
+EXIT-mutants=0
+EXIT=0

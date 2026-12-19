@@ -1,0 +1,30 @@
+RAM-GATE FreePhysicalMemory=2000564KB min=524288KB waited=0s at 2026-12-06T19:18:48.361Z
+judgebox run, commit c81f950863678385bd4ca91122577ddcf2fb69bc tree 2f67a890185557da8ab4f6059cc92a93265c0ade (card fd51f411, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 11345576 kB
+Diff in <home>/loom-judge/fd51f411-fmt-2332/crates/loom/src/boot.rs:15:
+ use loom_store::{SeedReport, Store, Ticker, Walks};
+ use tokio::net::TcpListener;
+ 
+-use crate::{backup, discover};
+ use crate::env::{sibling_of, Env};
+ use crate::gitignore;
++use crate::{backup, discover};
+ 
+ #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+ pub enum Step {
+Diff in <home>/loom-judge/fd51f411-fmt-2332/crates/loom/tests/boot_order.rs:251:
+ /// one snapshot at every boot, and only the ticker follows the override.
+ #[tokio::test]
+ async fn the_boot_snapshot_ignores_the_stored_override_and_only_the_ticker_follows_it() -> Result<(), Box<dyn std::error::Error>> {
+-    for (label, stored) in [
+-        ("disabled", r#"{"backup":{"enabled":false,"keep":3}}"#),
+-        ("interval 0", r#"{"backup":{"intervalMinutes":0,"keep":3}}"#),
+-    ] {
++    for (label, stored) in
++        [("disabled", r#"{"backup":{"enabled":false,"keep":3}}"#), ("interval 0", r#"{"backup":{"intervalMinutes":0,"keep":3}}"#)]
++    {
+         let home = TempHome::new(&format!("backup-override-{}", label.replace(' ', "-")));
+         let first = prepare(&home.env()?).await?;
+         let projects = first.store.projects_list_all().await?.len();
+EXIT-fmt=1
+EXIT=1

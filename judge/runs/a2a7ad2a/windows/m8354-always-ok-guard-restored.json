@@ -1,0 +1,21 @@
+{
+  "mode": "cargo",
+  "oses": [
+    "windows"
+  ],
+  "packages": [
+    "loom"
+  ],
+  "testFilter": [
+    "boot::pin_tests::backup_guard::"
+  ],
+  "expectTests": [
+    "boot::pin_tests::backup_guard::a_periodic_tick_while_the_home_leads_elsewhere_is_refused_at_the_first_assertion",
+    "boot::pin_tests::backup_guard::a_periodic_tick_after_the_store_closed_is_refused_as_a_released_pin"
+  ],
+  "expectOses": [
+    "windows"
+  ],
+  "tag": "a2a7ad2a-m8354",
+  "retention_days": 7
+}

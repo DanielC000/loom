@@ -1,0 +1,21 @@
+judge: target=unset elements=2 daemon=C:\hostedtoolcache\windows\node\22.23.5\x64\node.exe D:\a\loom\loom\packages\daemon\.judge-mutant-m7293-checkmainlinemove-ignores-a-reset-during-the-facts-read-r39\index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+margin: before the reset 1 ms after the read was held (the daemon's own bound on it is 10000 ms)
+margin: after the reset's answer 56 ms after the read was held (the daemon's own bound on it is 10000 ms)
+margin: before the release 57 ms after the read was held (the daemon's own bound on it is 10000 ms)
+landing verdict: {"merged":true}
+FAIL  landing-files-nothing-off-the-old-watermark-when-a-human-reset-is-answered-during-its-held-facts-read  a landing whose facts read is held, with the tip moved by a bare ref write since the watermark, while the human reset is answered, files no alert and no nudge and leaves the adopted watermark  (13 checks, 56403ms)
+        x the whole list of mainline events is exactly the reset's own -- expected [{"projectId":"9203d829-52ae-4cea-8005-0ad470b2a982","repoKey":"primary","source":"human-reset","severity":"low","reset":true,"reason":"mainline watermark reset by a human","previousWatermark":{"branch":"master","sha":"249d229b61fa41e740a084ea4ac58950ccf3237f"},"adoptedTrust":{"branch":"master","sha got [{"projectId":"9203d829-52ae-4cea-8005-0ad470b2a982","repoKey":"primary","branch":"master","from":"249d229b61fa41e740a084ea4ac58950ccf3237f","to":"4e86b087c133774616313d239c36d456abb5a030","severity":"high","evidence":["reflog-raw-write"],"suspectShas":["4e86b087c133774616313d239c36d456abb5a030"],"r
+        x no mainline nudge reached the manager's stdin -- expected 0 got 1
+        x the watermark is exactly what the reset adopted -- expected {"branch":"master","sha":"4e86b087c133774616313d239c36d456abb5a030"} got {"branch":"master","sha":"13895f455d6fbd95fa91b35fb3fd06ae8725a56a"}
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 13 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:2552) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] landing-files-nothing-off-the-old-watermark-when-a-human-reset-is-answered-during-its-held-facts-read: kept D:\a\loom\loom\out-kept-failures\landing-files-nothing-off-the-old-watermark-when-a-human-reset-is-answered-durin-1797166405942.log
+
+EXIT=1

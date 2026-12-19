@@ -1,0 +1,16 @@
+{
+  "mode": "scenarios",
+  "oses": ["windows", "linux"],
+  "target": "ts",
+  "scenarios": [
+    "pty-kickoff-banner-warns-a-new-project-claim-only-on-a-board-of-more-than-ten-cards-and-never-on-a-conditional-or-quoted-claim-or-a-worker",
+    "pty-platform-lead-first-turn-carries-the-dev-addendum-exactly-once-under-loom-dev-at-spawn-and-at-recycle",
+    "pty-platform-lead-first-turn-carries-no-dev-addendum-without-loom-dev-at-spawn-and-at-recycle",
+    "pty-worker-flush-on-a-clean-composer-answers-composer-empty-and-writes-nothing-to-the-engine",
+    "pty-message-queued-behind-a-human-draft-is-not-released-by-a-lone-esc-an-arrow-key-or-a-multi-line-paste-only-by-ctrl-c",
+    "pty-merge-done-notice-of-a-confirm-pending-when-the-manager-recycled-reaches-the-successor-and-never-the-predecessor",
+    "pty-merge-rejected-notice-of-a-confirm-pending-when-the-manager-recycled-reaches-the-successor-and-never-the-predecessor"
+  ],
+  "tag": "ec1fe86d-r15-scen",
+  "retention_days": 7
+}

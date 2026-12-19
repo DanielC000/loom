@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=13595272KB min=2621440KB waited=3s at 2026-12-13T23:00:14.081Z
+OK   m2093-the-emergency-kill-does-not-retire-the-workers-it-stops  exit=1  killed (rule-3 confirmed) by db-a-ending-a-worker-on-purpose-cancels-its-wakes-and-a-crash-does-not: x the emergency kill: feat(judge): killed worker one loses its wake and has one worker_retired event naming the kill and the one wake it cancelled --   786s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

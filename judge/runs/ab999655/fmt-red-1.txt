@@ -1,0 +1,41 @@
+RAM-GATE FreePhysicalMemory=2099340KB min=524288KB waited=0s at 2026-12-07T03:15:26.756Z
+judgebox run, commit 46683f5b316750f07a0c943e663b131d9ce9453f tree e1637fea1cd4635078b69acbe628fbcffcc2f66c (card ab999655, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: cargo fmt --all -- --check
+MEM MemAvailable: 11271996 kB
+Diff in <home>/loom-judge/ab999655-fmt-1709/crates/loom-session/src/plan_drain.rs:63:
+ pub enum DrainPlan {
+     Hold(HoldReason),
+     /// Queue indices to drain together as one turn, ascending; not always a prefix, and not always contiguous from 0.
+-    Deliver { indices: Vec<usize> },
++    Deliver {
++        indices: Vec<usize>,
++    },
+ }
+ 
+ /// Every refusal in `drainPending` is side-effect free, so their order changes nothing but which reason is named; the first that applies wins.
+Diff in <home>/loom-judge/ab999655-fmt-1709/crates/loom-session/src/plan_drain.rs:109:
+         return DrainPlan::Hold(HoldReason::AllHeld);
+     };
+     if gates.context_exhausted {
+-        let composer = queue
+-            .iter()
+-            .position(|entry| !entry.is_give_up_held(now_ms) && entry.sender_id.as_deref() == Some(HUMAN_COMPOSER_SENDER_ID));
++        let composer =
++            queue.iter().position(|entry| !entry.is_give_up_held(now_ms) && entry.sender_id.as_deref() == Some(HUMAN_COMPOSER_SENDER_ID));
+         return composer.map_or(DrainPlan::Hold(HoldReason::NoComposerEntry), |index| DrainPlan::Deliver { indices: vec![index] });
+     }
+     let tail = &queue[start + 1..];
+Diff in <home>/loom-judge/ab999655-fmt-1709/crates/loom-session/src/plan_drain.rs:418:
+         let until = |ms| Entry { give_up_held_until_ms: Some(ms), ..agent("a") };
+         assert_eq!(plan_drain(NOW, &open(), &[until(NOW + 1)], &DrainConfig::default()), DrainPlan::Hold(HoldReason::AllHeld));
+         assert_eq!(plan_drain(NOW, &open(), &[until(NOW)], &DrainConfig::default()), DrainPlan::Deliver { indices: vec![0] });
+-        assert_eq!(plan_drain(NOW, &open(), &[held(agent("a")), held(warning())], &DrainConfig::default()), DrainPlan::Hold(HoldReason::AllHeld));
++        assert_eq!(
++            plan_drain(NOW, &open(), &[held(agent("a")), held(warning())], &DrainConfig::default()),
++            DrainPlan::Hold(HoldReason::AllHeld)
++        );
+     }
+ 
+     /// context-exhausted-drain-hold.mjs (8)/(14)/(16): exhausted, only a human-composer entry drains, alone, wherever it sits.
+EXIT-fmt=1
+EXIT=1

@@ -1,0 +1,266 @@
+[
+ {
+  "id": "m3561-merge-confirm-marks-every-fresh-run-as-an-identity-mismatch",
+  "firstPass": "killed",
+  "scenario": "pty-merge-rejection-note-is-withheld-for-a-done-card-and-repeated-for-a-rerun-only-when-the-commit-differs",
+  "check": "(A) the first gate run of a branch announces itself as genuinely new, names the commit it ran on, and is not served from a cache -- expected {\"supersededBy\":\"genuinely-new\",\"currentIdentity\":\"e0cf7b70",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(A) the first gate run of a branch announces itself as genuinely new, names the commit it ran on, and is not served from a cache -- expected {\"supersededBy\":\"genuinely-new\",\"currentIdentity\":\"4d63ced3",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(A) the first gate run of a branch announces itself as genuinely new, names the commit it ran on, and is not served from a cache -- expected {\"supersededBy\":\"genuinely-new\",\"currentIdentity\":\"0c559d4e",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "d4a88f71b1cb26ba9dfb069376e8f78815af0130",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-30T09:20:55.014Z"
+ },
+ {
+  "id": "m3562-merge-confirm-fresh-run-drops-the-cached-verdict-identity",
+  "firstPass": "killed",
+  "scenario": "pty-merge-rejection-note-is-withheld-for-a-done-card-and-repeated-for-a-rerun-only-when-the-commit-differs",
+  "check": "(D) a forced re-run of the same commit announces that it was forced, naming the commit the earlier verdict and this run both cover -- expected {\"supersededBy\":\"forced\",\"cachedVerdictIdentity\":\"3004a4b",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(D) a forced re-run of the same commit announces that it was forced, naming the commit the earlier verdict and this run both cover -- expected {\"supersededBy\":\"forced\",\"cachedVerdictIdentity\":\"2cb9c8e",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(D) a forced re-run of the same commit announces that it was forced, naming the commit the earlier verdict and this run both cover -- expected {\"supersededBy\":\"forced\",\"cachedVerdictIdentity\":\"c6fd352",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "d4a88f71b1cb26ba9dfb069376e8f78815af0130",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-30T09:20:55.014Z"
+ },
+ {
+  "id": "m3563-merge-confirm-fresh-run-drops-the-current-identity",
+  "firstPass": "killed",
+  "scenario": "pty-merge-rejection-note-is-withheld-for-a-done-card-and-repeated-for-a-rerun-only-when-the-commit-differs",
+  "check": "(A) the first gate run of a branch announces itself as genuinely new, names the commit it ran on, and is not served from a cache -- expected {\"supersededBy\":\"genuinely-new\",\"currentIdentity\":\"58268e69",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(A) the first gate run of a branch announces itself as genuinely new, names the commit it ran on, and is not served from a cache -- expected {\"supersededBy\":\"genuinely-new\",\"currentIdentity\":\"1bf24f3e",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(A) the first gate run of a branch announces itself as genuinely new, names the commit it ran on, and is not served from a cache -- expected {\"supersededBy\":\"genuinely-new\",\"currentIdentity\":\"a0379406",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "d4a88f71b1cb26ba9dfb069376e8f78815af0130",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-30T09:20:55.014Z"
+ },
+ {
+  "id": "m3564-batch-settle-note-counts-no-candidate-as-routed",
+  "firstPass": "killed",
+  "scenario": "batch-merge-lands-oldest-work-first-skips-a-main-forward-merge-drops-a-content-merge-and-forfeits-when-main-moves",
+  "check": "the settle note says the batch landed nothing, routes both candidates to a per-branch re-gate and names main advancing as each one's reason -- expected [true,true,false,true,true] got [true,false,fals",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the settle note says the batch landed nothing, routes both candidates to a per-branch re-gate and names main advancing as each one's reason -- expected [true,true,false,true,true] got [true,false,fals",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the settle note says the batch landed nothing, routes both candidates to a per-branch re-gate and names main advancing as each one's reason -- expected [true,true,false,true,true] got [true,false,fals",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "d4a88f71b1cb26ba9dfb069376e8f78815af0130",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-30T09:20:55.014Z"
+ },
+ {
+  "id": "m3565-forfeited-batch-gate-status-claims-the-batch-landed",
+  "firstPass": "killed",
+  "scenario": "batch-merge-lands-oldest-work-first-skips-a-main-forward-merge-drops-a-content-merge-and-forfeits-when-main-moves",
+  "check": "the gate passed and the batch landed nothing -- expected [\"settled\",\"pass\",true,2,false] got [\"settled\",\"pass\",true,2,true]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the gate passed and the batch landed nothing -- expected [\"settled\",\"pass\",true,2,false] got [\"settled\",\"pass\",true,2,true]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the gate passed and the batch landed nothing -- expected [\"settled\",\"pass\",true,2,false] got [\"settled\",\"pass\",true,2,true]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "d4a88f71b1cb26ba9dfb069376e8f78815af0130",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-30T09:20:55.014Z"
+ },
+ {
+  "id": "m3566-red-batch-gate-is-recorded-as-a-pass",
+  "firstPass": "killed",
+  "scenario": "batch-merge-red-gate-conflict-drop-order-and-authorship",
+  "check": "a red gate does not land the batch -- {\"pending\":true,\"opId\":\"48224460-4ba2-4b7c-9c2c-05024acbf937\",\"status\":{\"state\":\"settled\",\"gateType\":\"merge\",\"elapsedMs\":null,\"idleMs\":null,\"admittedAt\":\"2026-11-",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a red gate does not land the batch -- {\"pending\":true,\"opId\":\"d183fbb9-9829-4858-b018-7255abd10c71\",\"status\":{\"state\":\"settled\",\"gateType\":\"merge\",\"elapsedMs\":null,\"idleMs\":null,\"admittedAt\":\"2026-11-",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a red gate does not land the batch -- {\"pending\":true,\"opId\":\"84c8afa6-6a6b-4d61-920e-008b750a2fdf\",\"status\":{\"state\":\"settled\",\"gateType\":\"merge\",\"elapsedMs\":null,\"idleMs\":null,\"admittedAt\":\"2026-11-",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "d4a88f71b1cb26ba9dfb069376e8f78815af0130",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-30T09:20:55.014Z"
+ }
+]

@@ -1,0 +1,10 @@
+OK   m415-vault-raw-csp-dropped  exit=1  killed by e2e-gateway-remote-vault-and-attachments: x non-PDF raw files carry the sandbox CSP and nosniff -- expected ["sandbox; default-src 'none'","nosniff"] got [null,"nosniff"]  10s
+OK   m467-profile-document-conversion-reads-off  exit=1  killed by e2e-profile-document-conversion-and-agent-connection-grant: x a profile GET reads it back on -- expected true got false  2s
+OK   m504-seq-live-worker-claim-ignored  exit=1  killed by seq-session-lifecycle: x sessions seed 20261111: worker_list shows exactly the model's live workers once the engines have settled (held 9/10 steps) -- first violated at step  148s
+OK   m623-spawn-task-id-not-trimmed  exit=1  killed by mcp-worker-spawn-refuses-bad-agents-and-tasks-without-side-effects: x a too-short truncated task id with a trailing space: the refusal says "does not resolve" -- worker_spawn taskId '2369f ' is not a valid task id  11s
+OK   m793-review-name-status-not-nul-separated  exit=1  killed by mcp-merge-review-flags-files-added-under-a-deny-glob-without-blocking: x (A) an added mockup file raises a DENY-GLOB warning -- {"filesChanged":1,"insertions":1,"deletions":0,"files":[{"file":"mockups/schedules-history/di  126s
+OK   m1512-first-text-alias-site-ignores-message  exit=1  killed by mcp-tool-argument-aliases-resolve-with-the-canonical-name-winning: x worker_message with the message alias delivers -- {"error":"text (or message) is required"}  117s
+OK   m800-task-version-backfills-to-zero  exit=1  killed by db-legacy-tasks-deferred-card-keeps-its-flag-and-gets-no-invented-stamp: x deferredStuck and version are added in the same pass -- expected [false,1] got [false,0]  8s
+OK   m803-deferred-items-read-null  exit=1  killed by db-legacy-tasks-deferral-columns-keep-their-rows: x deferredItems backfills to an empty array, never null -- expected [] got null  18s
+
+8/8 mutants killed; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)

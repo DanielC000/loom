@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m8153-usage-reset-does-not-clear-the-samples-r25",
+  "firstPass": "killed",
+  "scenario": "db-the-usage-sampler-writes-first-sight-and-incremental-deltas-skips-a-silent-session-samples-the-tail-at-exit-and-rebuilds-after-the-one-shot-reset",
+  "check": "(5) a boot with the reset marker gone clears the stale sample, re-seeds one per session with usage, none for zero (TS L258, L261, L351-L353, L366) -- expected {\"29bb3344-52fe-4d33-8768-3685861a7ee6\":[1,1350,540,260,130],\"48bd228f-93c0-4152-b397-09a33390ea25\":[1,800,350,0,0]} got {\"bf66c733-1ff3-463c-9d9d-8236b93b7882\":[1,99999,1,0,0],\"29bb3344-52fe",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(5) a boot with the reset marker gone clears the stale sample, re-seeds one per session with usage, none for zero (TS L258, L261, L351-L353, L366) -- expected {\"ba0e03ea-5ab6-4da3-87a0-fba3c9cea953\":[1,1350,540,260,130],\"c1969874-9cc9-47ba-8681-e672b03bfc3e\":[1,800,350,0,0]} got {\"951f5af1-9318-4010-ad4e-783aa31f7d37\":[1,99999,1,0,0],\"ba0e03ea-5ab6",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(5) a boot with the reset marker gone clears the stale sample, re-seeds one per session with usage, none for zero (TS L258, L261, L351-L353, L366) -- expected {\"05d2a0bc-15e2-489c-8a6a-2568cbcc9bf0\":[1,1350,540,260,130],\"58142f50-3e0b-4e86-8b91-4239265c44db\":[1,800,350,0,0]} got {\"4699aee0-129d-460a-a025-29a571878829\":[1,99999,1,0,0],\"05d2a0bc-15e2",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "80f03765f33af9cf6db6e53f0d5e175549735f33",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-17T23:38:48.830Z"
+ }
+]

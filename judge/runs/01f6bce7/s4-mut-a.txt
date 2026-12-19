@@ -1,0 +1,24 @@
+RAM-GATE FreePhysicalMemory=2408816KB min=524288KB waited=0s at 2026-12-12T22:32:17.177Z
+judgebox run, commit 127b93788cbf11417de97d93cdd8c20ea4033f8c tree 26c3db58f084e6ff580ab4bea53d13449407a369 (card 01f6bce7, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/01f6bce7/mutants.json m7208 m7209
+MEM MemAvailable: 11126452 kB
+== control (unmutated): loom recycle_late a_deferred_successor  ran=4 failed=0
+== m7208 the-boot-settle-uses-a-divergent-match-for-the-unresolved-alert  file=crates/loom/src/recover/late/settle.rs  filter=a_deferred_successor
+-  if let Some(unresolved) = latest_matching_unresolved_settle_event(&events, fresh_id) {
++  if let Some(unresolved) = events.iter().rev().find(|e| e.kind == "recycle_fleet_unresolved") {
+m7208 KILLED ran=4 failed=1
+test a_deferred_successor_files_no_resolution_for_a_halted_alert_or_another_successors_alert ... FAILED
+test result: FAILED. 3 passed; 1 failed; 0 ignored; 0 measured; 24 filtered out; finished in 0.37s
+thread 'a_deferred_successor_files_no_resolution_for_a_halted_alert_or_another_successors_alert' (3565636) panicked at crates/loom/tests/recycle_late.rs:407:9:
+== control (unmutated): loom-mcp lib question_ask  ran=25 failed=0
+== m7209 the-superseded-guard-is-read-outside-the-insert-job  file=crates/loom-store/src/question_insert.rs  filter=question_ask
+-  if guard.refuse_if_superseded && superseded_by_recycle
++  if false && guard.refuse_if_superseded && superseded_by_recycle
+m7209 KILLED ran=25 failed=1
+test question_ask::tests::a_recycle_that_commits_between_the_early_read_and_the_insert_still_refuses_the_ask ... FAILED
+test result: FAILED. 24 passed; 1 failed; 0 ignored; 0 measured; 205 filtered out; finished in 0.21s
+thread 'question_ask::tests::a_recycle_that_commits_between_the_early_read_and_the_insert_still_refuses_the_ask' (3568307) panicked at crates/loom-mcp/src/question_ask/tests.rs:426:5:
+  left: Null
+ right: "you are being retired (recycled); your successor successor-1 owns the fleet"
+EXIT-mutants=0
+EXIT=0

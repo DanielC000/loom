@@ -1,0 +1,190 @@
+RAM-GATE FreePhysicalMemory=1565284KB min=524288KB waited=1s at 2026-12-05T14:36:54.444Z
+# command: nice -n 10 cargo test -j 4 --locked <filter> per mutant
+# source sha: 83a79697decdf562fd385b55ff2c587849f38564
+== fmt
+Diff in <home>/loom-judge/r-be6d735f-q2272919531/crates/loom-gateway/src/lib.rs:253:
+         pub async fn refuses_a_bad_body(&self, method: &str, path: &str) {
+             let json = [("authorization", self.bearer.as_str()), ("content-type", "application/json")];
+             let xml = [("authorization", self.bearer.as_str()), ("content-type", "text/xml")];
+-            let answer = |status: u16, code: &str, error: &str, message: &str| {
+-                serde_json::json!({ "statusCode": status, "code": code, "error": error, "message": message })
+-            };
++            let answer = |status: u16, code: &str, error: &str, message: &str| serde_json::json!({ "statusCode": status, "code": code, "error": error, "message": message });
+             let cases = [
+-                (&json, "{nope", answer(400, "FST_ERR_CTP_INVALID_JSON_BODY", "Bad Request", "Body is not valid JSON but content-type is set to 'application/json'")),
+-                (&json, "", answer(400, "FST_ERR_CTP_EMPTY_JSON_BODY", "Bad Request", "Body cannot be empty when content-type is set to 'application/json'")),
++                (
++                    &json,
++                    "{nope",
++                    answer(
++                        400,
++                        "FST_ERR_CTP_INVALID_JSON_BODY",
++                        "Bad Request",
++                        "Body is not valid JSON but content-type is set to 'application/json'",
++                    ),
++                ),
++                (
++                    &json,
++                    "",
++                    answer(
++                        400,
++                        "FST_ERR_CTP_EMPTY_JSON_BODY",
++                        "Bad Request",
++                        "Body cannot be empty when content-type is set to 'application/json'",
++                    ),
++                ),
+                 (&xml, "<a/>", answer(415, "FST_ERR_CTP_INVALID_MEDIA_TYPE", "Unsupported Media Type", "Unsupported Media Type")),
+             ];
+             for (headers, body, expected) in cases {
+Diff in <home>/loom-judge/r-be6d735f-q2272919531/crates/loom-gateway/src/lib.rs:265:
+                 let (status, _, text) = send_full(&self.router, method, path, headers, body, Some(LOOPBACK)).await;
+                 let got: serde_json::Value = serde_json::from_str(&text).unwrap_or_default();
+-                assert_eq!((status.as_u16(), got), (expected["statusCode"].as_u64().unwrap() as u16, expected), "{method} {path} with {body:?}");
++                assert_eq!(
++                    (status.as_u16(), got),
++                    (expected["statusCode"].as_u64().unwrap() as u16, expected),
++                    "{method} {path} with {body:?}"
++                );
+             }
+         }
+ 
+Diff in <home>/loom-judge/r-be6d735f-q2272919531/crates/loom-gateway/src/link_routes.rs:69:
+     }
+ }
+ 
+-pub async fn delete(State(state): State<AppState>, Path(id): Path<String>, headers: axum::http::HeaderMap, body: axum::body::Body) -> Response {
++pub async fn delete(
++    State(state): State<AppState>,
++    Path(id): Path<String>,
++    headers: axum::http::HeaderMap,
++    body: axum::body::Body,
++) -> Response {
+     if let Err(refusal) = object_body(&headers, body).await {
+         return *refusal;
+     }
+Diff in <home>/loom-judge/r-be6d735f-q2272919531/crates/loom-gateway/src/project_routes/tests.rs:333:
+         r.refuses_a_bad_body("POST", &format!("/api/projects/{id}/restore")).await;
+         r.refuses_a_bad_body("DELETE", &format!("/api/projects/{id}/permanent")).await;
+     }
+-    assert_eq!(count(&r, "SELECT count(*) FROM projects WHERE id = '0f8fad5b-d9cb-469f-a165-70867728950e' AND archived_at IS NULL").await, 1);
++    assert_eq!(
++        count(&r, "SELECT count(*) FROM projects WHERE id = '0f8fad5b-d9cb-469f-a165-70867728950e' AND archived_at IS NULL").await,
++        1
++    );
+     assert_eq!(snapshots(&r), 0, "no snapshot was taken, so nothing was deleted");
+     assert!(r.state.projects.dirs.work.join(P).join("f.bin").exists());
+ }
+Diff in <home>/loom-judge/r-be6d735f-q2272919531/crates/loom-gateway/src/project_routes.rs:72:
+ 
+ /// The refusal the action would meet now, or the project's name. Writes nothing.
+ async fn precheck(state: &AppState, id: &str, action: ProjectAction, confirm: Confirm) -> Result<String, ApiError> {
+-    let checked = state.store.project_guard(id.to_owned(), guard(state, id, action, confirm)).await.map_err(|e| ApiError::from_error(&e))?;
++    let checked =
++        state.store.project_guard(id.to_owned(), guard(state, id, action, confirm)).await.map_err(|e| ApiError::from_error(&e))?;
+     checked.map(|p| p.name).map_err(|r| refusal_error(action, &r))
+ }
+ 
+Diff in <home>/loom-judge/r-be6d735f-q2272919531/crates/loom-gateway/src/project_routes.rs:79:
+-pub async fn archive(State(state): State<AppState>, Path(id): Path<String>, headers: axum::http::HeaderMap, body: axum::body::Body) -> Reply {
++pub async fn archive(
++    State(state): State<AppState>,
++    Path(id): Path<String>,
++    headers: axum::http::HeaderMap,
++    body: axum::body::Body,
++) -> Reply {
+     if let Err(refusal) = object_body(&headers, body).await {
+         return Ok(*refusal);
+     }
+Diff in <home>/loom-judge/r-be6d735f-q2272919531/crates/loom-gateway/src/project_routes.rs:91:
+     }
+ }
+ 
+-pub async fn restore(State(state): State<AppState>, Path(id): Path<String>, headers: axum::http::HeaderMap, body: axum::body::Body) -> Reply {
++pub async fn restore(
++    State(state): State<AppState>,
++    Path(id): Path<String>,
++    headers: axum::http::HeaderMap,
++    body: axum::body::Body,
++) -> Reply {
+     if let Err(refusal) = object_body(&headers, body).await {
+         return Ok(*refusal);
+     }
+Diff in <home>/loom-judge/r-be6d735f-q2272919531/crates/loom-gateway/src/project_routes.rs:98:
+-    state.store.project_get(id.clone()).await.map_err(|e| ApiError::from_error(&e))?.ok_or_else(|| ApiError::not_found("project not found"))?;
++    state
++        .store
++        .project_get(id.clone())
++        .await
++        .map_err(|e| ApiError::from_error(&e))?
++        .ok_or_else(|| ApiError::not_found("project not found"))?;
+     state.store.project_restore(id.clone()).await.map_err(|e| ApiError::from_error(&e))?;
+     let restored = state.store.project_get(id).await.map_err(|e| ApiError::from_error(&e))?;
+     project_json(&restored.ok_or_else(|| ApiError::new(ErrorKind::Fault, "the project vanished while it was restored"))?)
+Diff in <home>/loom-judge/r-be6d735f-q2272919531/crates/loom-gateway/src/project_routes.rs:140:
+     Ok(Removed { backup, sessions: deleted.session_ids.len() })
+ }
+ 
+-pub async fn permanent(State(state): State<AppState>, Path(id): Path<String>, headers: axum::http::HeaderMap, body: axum::body::Body) -> Reply {
++pub async fn permanent(
++    State(state): State<AppState>,
++    Path(id): Path<String>,
++    headers: axum::http::HeaderMap,
++    body: axum::body::Body,
++) -> Reply {
+     if let Err(refusal) = object_body(&headers, body).await {
+         return Ok(*refusal);
+     }
+Diff in <home>/loom-judge/r-be6d735f-q2272919531/crates/loom-gateway/src/vault_routes.rs:32:
+ 
+ /// The project's vault directory, or the reply for a project that is unknown or has none.
+ async fn vault_of(state: &AppState, id: String) -> Result<PathBuf, ApiError> {
+-    let project = state.store.project_get(id).await.map_err(|e| ApiError::from_error(&e))?.ok_or_else(|| ApiError::not_found("project not found"))?;
++    let project =
++        state.store.project_get(id).await.map_err(|e| ApiError::from_error(&e))?.ok_or_else(|| ApiError::not_found("project not found"))?;
+     if project.vault_path.is_empty() {
+         return Err(ApiError::new(ErrorKind::Invalid, "project has no vault"));
+     }
+Diff in <home>/loom-judge/r-be6d735f-q2272919531/crates/loom-store/src/lib.rs:58:
+ 
+ pub use agents::{AgentDeleted, AgentPatch, ConnectionAdded};
+ pub use api_keys::{ApiKeyPatch, KeyWrite, NewApiKey};
+-pub use db_thread::DB_FILE;
+ pub use backup::{snapshot_filename, take_backup, take_pre_purge_backup};
+ pub use board_layout::project_task_ids;
+ pub use capability_defs::NewCapabilityDef;
+Diff in <home>/loom-judge/r-be6d735f-q2272919531/crates/loom-store/src/lib.rs:67:
+ pub use config_read::{Before, ConfigRead, ConfigReplace};
+ pub use connections::{ConnectionPatch, NewConnection};
+ pub use db_thread::Store;
++pub use db_thread::DB_FILE;
+ pub use error::StoreError;
+ pub use escalations::{TriageLink, TriagedEscalation};
+ pub use event_reads::{presence_key, seq_map_key, WorkerEventPresence};
+fmt exit=1
+== clippy
+    Checking loom v0.0.0 (<home>/loom-judge/r-be6d735f-q2272919531/crates/loom)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 23.30s
+clippy exit=0
+== test
+test result: ok. 284 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.41s
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s
+test result: ok. 435 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 16.94s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.17s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test exit=0
+== mutants
+TREE BEFORE (index crates): 060f68ea5de19743 72ebc11d6b6a7762
+TREE AFTER (index crates): 060f68ea5de19743 72ebc11d6b6a7762
+A  .cargo/config.toml
+A  .gitattributes
+A  .github/ISSUE_TEMPLATE/bug_report.md
+A  .github/ISSUE_TEMPLATE/config.yml
+A  .github/ISSUE_TEMPLATE/feature_request.md
+A  .github/PULL_REQUEST_TEMPLATE.md
+A  .github/workflows/ci.yml
+A  .github/workflows/judge-remote.yml
+A  .github/workflows/pages.yml
+A  .github/workflows/release.yml
+DONE
+EXIT=0

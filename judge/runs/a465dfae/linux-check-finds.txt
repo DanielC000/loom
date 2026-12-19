@@ -1,0 +1,2 @@
+1967 mutant(s): every find matches exactly once
+EXIT=0

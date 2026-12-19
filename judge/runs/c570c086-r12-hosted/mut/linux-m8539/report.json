@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m8539-boot-escalation-without-dedupe",
+  "firstPass": "killed",
+  "scenario": "mcp-parked-large-kickoff-is-escalated-at-the-next-boot-and-never-twice",
+  "check": "(4) a further boot appended no second escalation event -- expected 1 got 2",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(4) a further boot appended no second escalation event -- expected 1 got 2",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(4) a further boot appended no second escalation event -- expected 1 got 2",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "34c155851c2660393d7ce0398867cabb570fa7d0",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-19T11:28:52.271Z"
+ }
+]

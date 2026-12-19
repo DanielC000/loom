@@ -1,0 +1,14 @@
+[
+ {
+  "id": "m7627-companion-home-migration-accepts-any-parsed-blob-r23",
+  "firstPass": "survived",
+  "scenario": null,
+  "check": null,
+  "error": null,
+  "confirmation": null,
+  "judgeSha": "2d1ceb5487a52e6daaef1f7164ab3eb3ef208d0c",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-16T23:18:20.871Z"
+ }
+]

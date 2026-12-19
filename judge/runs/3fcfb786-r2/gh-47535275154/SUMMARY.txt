@@ -1,0 +1,13 @@
+sourceTree=5559d60a669dea304436821f9c16b5f22583a4c5
+jobsPlanned=2
+mode=scenarios
+tag=be6d-scen
+oses=windows,linux
+target=rust
+scenarios=rest-daemon-without-a-web-dist-still-serves-its-api,rest-web-shell-is-served-with-an-spa-fallback-and-api-misses-stay-json
+coverage=PARTIAL, the listed scenarios only
+requestFile=given with --request: the plan and the cargo checks come from that file, the snapshot itself was not checked
+complete=yes
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+linux-scenarios	EXIT=0	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=dac1748fffeae260ba59e2a87df56591a1674e08	run=47535275154.1
+windows-scenarios	EXIT=0	image=win25-vs2026/20261129.326.1	git version 2.56.1.windows.1	node v22.23.5	pnpm 10.6.4	sourceTip=dac1748fffeae260ba59e2a87df56591a1674e08	run=47535275154.1

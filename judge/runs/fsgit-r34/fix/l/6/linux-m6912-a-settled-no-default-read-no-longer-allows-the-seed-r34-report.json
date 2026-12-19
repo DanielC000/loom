@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m6912-a-settled-no-default-read-no-longer-allows-the-seed-r34",
+  "firstPass": "killed",
+  "scenario": "boot-first-sight-defer-streak-restarts-after-a-settled-read-and-a-settled-no-default-read-seeds",
+  "check": "a settled no-default read seeds the watermark, clears the streak row and files nothing more -- expected [true,null,1,1] got [false,null,1,1]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a settled no-default read seeds the watermark, clears the streak row and files nothing more -- expected [true,null,1,1] got [false,null,1,1]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a settled no-default read seeds the watermark, clears the streak row and files nothing more -- expected [true,null,1,1] got [false,null,1,1]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "ea448af3d1803a27adb637d1d4c2b454297e999a",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-11T04:59:36.316Z"
+ }
+]

@@ -1,0 +1,25 @@
+RAM-GATE FreePhysicalMemory=3542548KB min=524288KB waited=0s at 2026-12-06T02:00:04.139Z
+# MemAvailable=11054580kB min=6815744kB
+# source sha (git get-tar-commit-id of the uploaded archive): d808751b5ddc87ac559df05cfd12b77b75472781
+# leg: mutants  args: 
+# rustc 1.99.0 (b940084d7 2026-09-28)
+TREE BEFORE
+tree-hash-1 (sha1 of git ls-files -s): db5c491c449899c441d993693aa2b27d5b1a384c
+tree-hash-2 (sha256 of sorted per-file sha256 of crates/**/*.rs): cf9aa8cffe070d3c4ad69812b3a9bdb0bb27e6a80c49a7af2206bcb73d86e545
+== control (unmutated): loom-mcp reserved  ran=7 failed=0
+== lm10 a-project-writer-ignores-the-reserved-refusal  file=crates/loom-mcp/src/setup_tools.rs  filter=reserved
+-  setup_may_touch_project_error(&project) {
+            Some(refused) => Err(refusal(refused)),
++  setup_may_touch_project_error(&project) {
+            Some(_) => Ok(project),
+lm10 KILLED ran=7 failed=3
+test setup_tools::tests::project_archive_refuses_a_reserved_project_and_leaves_it_live ... FAILED
+test setup_tools::tests::every_project_writer_refuses_a_reserved_project_and_an_unknown_one_before_anything_else ... FAILED
+test setup_tools::tests::a_reserved_project_and_its_agent_resolve_by_prefix_and_then_get_the_reserved_refusal ... FAILED
+thread 'setup_tools::tests::project_archive_refuses_a_reserved_project_and_leaves_it_live' (3263797) panicked at crates/loom-mcp/src/setup_tools/tests.rs:280:5:
+thread 'setup_tools::tests::every_project_writer_refuses_a_reserved_project_and_an_unknown_one_before_anything_else' (3263796) panicked at crates/loom-mcp/src/setup_tools/tests.rs:129:22:
+thread 'setup_tools::tests::a_reserved_project_and_its_agent_resolve_by_prefix_and_then_get_the_reserved_refusal' (3263794) panicked at crates/loom-mcp/src/setup_tools/tests.rs:129:22:
+TREE AFTER
+tree-hash-1 (sha1 of git ls-files -s): db5c491c449899c441d993693aa2b27d5b1a384c
+tree-hash-2 (sha256 of sorted per-file sha256 of crates/**/*.rs): cf9aa8cffe070d3c4ad69812b3a9bdb0bb27e6a80c49a7af2206bcb73d86e545
+EXIT=0

@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m8062-update-check-ignores-the-channel",
+  "firstPass": "killed",
+  "scenario": "rest-update-status-follows-the-registry-dist-tag-of-the-persisted-channel",
+  "check": "(b) the persisted beta channel reads the beta tag -- expected [\"beta\",\"99.1.0-beta.1\",true] got [\"beta\",\"99.0.0\",true]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(b) the persisted beta channel reads the beta tag -- expected [\"beta\",\"99.1.0-beta.1\",true] got [\"beta\",\"99.0.0\",true]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(b) the persisted beta channel reads the beta tag -- expected [\"beta\",\"99.1.0-beta.1\",true] got [\"beta\",\"99.0.0\",true]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "44a36acf8a48651c7c8ceb02cc370485767faf93",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-17T09:59:53.625Z"
+ }
+]

@@ -1,0 +1,80 @@
+RAM-GATE FreePhysicalMemory=2950272KB min=524288KB waited=0s at 2026-12-04T19:57:40.578Z
+diff --git a/judge/goldens/mcp-agent-surfaces-omit-human-only-tools.worker-tool-names.json b/judge/goldens/mcp-agent-surfaces-omit-human-only-tools.worker-tool-names.json
+index 55ebbbce..6821f56e 100644
+--- a/judge/goldens/mcp-agent-surfaces-omit-human-only-tools.worker-tool-names.json
++++ b/judge/goldens/mcp-agent-surfaces-omit-human-only-tools.worker-tool-names.json
+@@ -25,0 +26,4 @@
++    "job_cancel",
++    "job_list",
++    "job_result",
++    "job_run",
+@@ -26,0 +31 @@
++    "park_me",
+diff --git a/judge/goldens/mcp-conformance-suite.loom-orchestration.json b/judge/goldens/mcp-conformance-suite.loom-orchestration.json
+index 61df93e5..c441a671 100644
+--- a/judge/goldens/mcp-conformance-suite.loom-orchestration.json
++++ b/judge/goldens/mcp-conformance-suite.loom-orchestration.json
+@@ -24 +24 @@
+-    "Tool 'json_schema_2020_12_tool' not found. Available tools: <57 tools>"
++    "Tool 'json_schema_2020_12_tool' not found. Available tools: <60 tools>"
+diff --git a/judge/goldens/mcp-conformance-suite.loom-platform.json b/judge/goldens/mcp-conformance-suite.loom-platform.json
+index c441a671..d0b3fa37 100644
+--- a/judge/goldens/mcp-conformance-suite.loom-platform.json
++++ b/judge/goldens/mcp-conformance-suite.loom-platform.json
+@@ -24 +24 @@
+-    "Tool 'json_schema_2020_12_tool' not found. Available tools: <60 tools>"
++    "Tool 'json_schema_2020_12_tool' not found. Available tools: <70 tools>"
+diff --git a/judge/goldens/mcp-manager-surface.manager-tool-names.json b/judge/goldens/mcp-manager-surface.manager-tool-names.json
+index 22a03d91..1fefd7b9 100644
+--- a/judge/goldens/mcp-manager-surface.manager-tool-names.json
++++ b/judge/goldens/mcp-manager-surface.manager-tool-names.json
+@@ -46,0 +47 @@
++  "worker_park",
+@@ -52,0 +54 @@
++  "worker_resume",
+@@ -58 +60,2 @@
+-  "worker_transcript"
++  "worker_transcript",
++  "worker_unpark"
++    "name": "worker_park",
++    "inputSchema": {
++      "type": "object",
++      "properties": {
++        "workerSessionId": {
++          "type": "string"
++        "minutes": {
++          "type": "number"
++        "wakeAt": {
++          "type": "string"
++        "mode": {
++          "type": "string",
++      "required": [
++    "execution": {
++    "name": "worker_resume",
++    "inputSchema": {
++      "type": "object",
++      "properties": {
++        "workerSessionId": {
++          "type": "string"
++        "nudge": {
++          "type": "string"
++      "required": [
++    "execution": {
++    "name": "worker_unpark",
++    "inputSchema": {
++      "type": "object",
++      "properties": {
++        "workerSessionId": {
++          "type": "string"
++        "text": {
++          "type": "string"
++      "required": [
++    "execution": {
++    "name": "job_cancel",
++    "name": "job_list",
++    "name": "job_result",
++    "name": "job_run",
++        "name": {
++        "name"
++    "name": "park_me",
+EXIT=0

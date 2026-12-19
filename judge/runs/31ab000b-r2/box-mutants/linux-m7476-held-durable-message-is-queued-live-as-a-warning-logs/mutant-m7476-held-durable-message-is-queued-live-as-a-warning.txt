@@ -1,0 +1,15 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-31f96ba1def79bf5eb602d1252b56398808ea829-1bfaaf76-lane1/packages/daemon/.judge-mutant-m7476-held-durable-message-is-queued-live-as-a-warning/index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+FAIL  db-a-report-held-behind-a-busy-manager-is-stored-and-redriven-after-a-crash  a worker's done report to a manager that is mid-turn is answered queued and stored as a durable agent-kind queued message from the worker carrying the id of its worker_report event, and after the daemon is killed and restarted the manager receives that report once, and the queued message is marked delivered  (9 checks, 21302ms)
+        x (L92) the sleeping manager's live queue holds the report once as a system and agent entry with the stored text -- expected [1,"system","agent","[loom:worker-report] worker 000c95a0-c0c6-4c4d-9c10-5b3de9d2e9ac (task f6dc33e0-e5bf-49b0-8e35-04600ce393e9) — done: DID THE THING | ctx: unknown | auto-retired (declared no-op done (noChanges), 0 commits ahead — its concurrency slot is freed, no worker_stop needed)"] got [1,"system","warning","[loom:worker-report] worker 000c95a0-c0c6-4c4d-9c10-5b3de9d2e9ac (task f6dc33e0-e5bf-49b0-8e35-04600ce393e9) — done: DID THE THING | ctx: unknown | auto-retired (declared no-op done (noChanges), 0 commits ahead — its concurrency slot is freed, no worker_stop needed)"]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 9 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:3271596) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] db-a-report-held-behind-a-busy-manager-is-stored-and-redriven-after-a-crash: kept <home>/loom-judge/r-31f96ba1def79bf5eb602d1252b56398808ea829-1bfaaf76/out-kept-failures/db-a-report-held-behind-a-busy-manager-is-stored-and-redriven-after-a-crash-1797226222003.log
+
+EXIT=1

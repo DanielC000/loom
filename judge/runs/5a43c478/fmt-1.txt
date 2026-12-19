@@ -1,0 +1,130 @@
+RAM-GATE FreePhysicalMemory=3089016KB min=524288KB waited=0s at 2026-12-13T08:25:02.611Z
+judgebox run, commit 36518c2b835fd1a82cc01d82b67704f0fbdb7a17 tree a23bf609cb794d34b9ff74cce9967b2bbccd66d0 (card 5a43c478, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: cargo fmt --all -- --check
+MEM MemAvailable: 11219764 kB
+Diff in <home>/loom-judge/5a43c478-fmt-2234/crates/loom/src/deploy_staleness/compute.rs:51:
+ /// is reported in this order: HEAD, ancestry, history.
+ pub async fn compute(git: &dyn GitReader, repo: &Path, facts: &BuiltFacts) -> DeployStaleness {
+     let Some(built) = facts.built_sha.as_deref().filter(|sha| !sha.is_empty()) else {
+-        return unavailable("no commit sha is compiled into this binary (it was built outside a git checkout), so it cannot be compared with mainline");
++        return unavailable(
++            "no commit sha is compiled into this binary (it was built outside a git checkout), so it cannot be compared with mainline",
++        );
+     };
+     let range = format!("{built}..HEAD");
+     let (head, ancestry, history) = tokio::join!(
+Diff in <home>/loom-judge/5a43c478-fmt-2234/crates/loom/src/deploy_staleness/compute.rs:70:
+     let is_ancestor = match ancestry {
+         Ok(_) => true,
+         Err(GitReadError { exit_status: Some(1), .. }) => false,
+-        Err(error) => return unavailable(format!("could not tell whether the running build is an ancestor of mainline HEAD: {}", error.message)),
++        Err(error) => {
++            return unavailable(format!("could not tell whether the running build is an ancestor of mainline HEAD: {}", error.message))
++        }
+     };
+     let commits_behind = match history.as_ref().map(|out| out.trim().parse::<u64>()) {
+         Ok(Ok(count)) => count,
+Diff in <home>/loom-judge/5a43c478-fmt-2234/crates/loom/src/deploy_staleness/git.rs:66:
+             Err(_) => Err(failed(format!("git took longer than {} s", self.bound.as_secs()))),
+             Ok((_, _, Err(error))) => Err(failed(format!("waiting for git failed: {error}"))),
+             Ok((out, _, Ok(status))) if status.success() => Ok(out),
+-            Ok((_, err, Ok(status))) => {
+-                Err(GitReadError { exit_status: status.code(), message: err.lines().next().unwrap_or("git exited with an error").to_owned() })
+-            }
++            Ok((_, err, Ok(status))) => Err(GitReadError {
++                exit_status: status.code(),
++                message: err.lines().next().unwrap_or("git exited with an error").to_owned(),
++            }),
+         }
+     }
+ }
+Diff in <home>/loom-judge/5a43c478-fmt-2234/crates/loom/src/deploy_staleness/source.rs:60:
+ impl GitStalenessSource {
+     /// `repo_root` is the checkout to compare against (`None`: a packaged install); `exe` and `started` decide whether the binary on disk was
+     /// replaced since this process began.
+-    pub fn new(git: Arc<dyn GitReader>, repo_root: Option<PathBuf>, built_sha: Option<String>, exe: Option<PathBuf>, started: SystemTime) -> Self {
++    pub fn new(
++        git: Arc<dyn GitReader>,
++        repo_root: Option<PathBuf>,
++        built_sha: Option<String>,
++        exe: Option<PathBuf>,
++        started: SystemTime,
++    ) -> Self {
+         Self { git, repo_root, built_sha, exe, started }
+     }
+ 
+Diff in <home>/loom-judge/5a43c478-fmt-2234/crates/loom/src/deploy_staleness/tests.rs:224:
+ 
+ #[test]
+ fn a_check_that_failed_says_so_without_claiming_stale_or_current() {
+-    let failed = DeployStaleness::Unavailable { reason: "could not read mainline HEAD: boom".to_owned(), kind: ReasonKind::CouldNotMeasure };
++    let failed =
++        DeployStaleness::Unavailable { reason: "could not read mainline HEAD: boom".to_owned(), kind: ReasonKind::CouldNotMeasure };
+     assert_eq!(
+         render_note(&failed),
+         "[loom:deploy-staleness-unknown] Could not determine whether this daemon is current, because could not read mainline HEAD: boom. \
+Diff in <home>/loom-judge/5a43c478-fmt-2234/crates/loom/src/deploy_staleness/tests.rs:302:
+     let script = Arc::new(Script::ancestor(1));
+     let source = source_over(script.clone(), None);
+     assert!(source.packaged());
+-    assert_eq!(
+-        render_note(&source.read().await.unwrap()),
+-        "",
+-    );
++    assert_eq!(render_note(&source.read().await.unwrap()), "",);
+     assert!(matches!(source.read().await.unwrap(), DeployStaleness::Unavailable { kind: ReasonKind::NotApplicable, .. }));
+     assert!(script.calls.lock().unwrap().is_empty());
+ }
+Diff in <home>/loom-judge/5a43c478-fmt-2234/crates/loom/src/lib.rs:3:
+ #![cfg_attr(test, allow(clippy::disallowed_methods, reason = "unit tests make and read their own temp files"))]
+ 
+ pub mod backup;
++pub mod boot;
+ #[cfg(test)]
+ #[path = "../build/identity.rs"]
+ mod build_identity;
+Diff in <home>/loom-judge/5a43c478-fmt-2234/crates/loom/src/lib.rs:9:
+-pub mod boot;
+ pub mod canonical_git;
+ pub mod cap_drain;
+ pub mod cap_queue;
+Diff in <home>/loom-judge/5a43c478-fmt-2234/crates/loom/src/resume.rs:160:
+         let probes = Arc::new(FsProbes::new(start.claude_dirs().projects_root()));
+         let plans =
+             PlanEnv { base_env: env.inherited.0.clone(), sentinel_dir: env.home.join("tmp").join("git-sentinel"), store: store.clone() };
+-        Self { inner: Arc::new(Inner { gate: Default::default(), store, start, sources, claims, probes, path_probe, env, plans, staleness }) }
++        Self {
++            inner: Arc::new(Inner { gate: Default::default(), store, start, sources, claims, probes, path_probe, env, plans, staleness }),
++        }
+     }
+ 
+     #[cfg(test)]
+Diff in <home>/loom-judge/5a43c478-fmt-2234/crates/loom/src/main.rs:78:
+     let prewarm = sources.start_prewarm();
+     let claims = ClaimBuilder::new(store.clone(), Handle::current(), Arc::new(NoMerges));
+     let staleness = Arc::new(GitStalenessSource::for_this_process(Arc::new(RealGit::new(env.inherited.0.clone()))));
+-    let control = Arc::new(ResumeService::new(store.clone(), Arc::clone(&ctx), sources, claims, Arc::new(RealProbe), env.clone(), staleness));
++    let control =
++        Arc::new(ResumeService::new(store.clone(), Arc::clone(&ctx), sources, claims, Arc::new(RealProbe), env.clone(), staleness));
+     let cap_queue = Arc::new(std::sync::Mutex::new(CapQueue::new(Arc::new(loom_session::SystemClock), None)));
+     let recycler = Arc::new(Recycler::new((*control).clone(), store.clone(), Arc::clone(&ctx), cap_queue, &env, stop.draining()));
+     let (accepting, ready) = tokio::sync::oneshot::channel();
+Diff in <home>/loom-judge/5a43c478-fmt-2234/crates/loom/tests/boot_order.rs:1966:
+     let merges = std::sync::Arc::new(loom::spawn::claim::NoMerges);
+     let claims = loom::spawn::claim::ClaimBuilder::new(store.clone(), tokio::runtime::Handle::current(), merges);
+     let probe = std::sync::Arc::new(loom_gateway::project_validate::probe::RealProbe);
+-    let control = loom::resume::ResumeService::new(store.clone(), ctx.clone(), sources, claims, probe, env.clone(), std::sync::Arc::new(loom::deploy_staleness::Packaged));
++    let control = loom::resume::ResumeService::new(
++        store.clone(),
++        ctx.clone(),
++        sources,
++        claims,
++        probe,
++        env.clone(),
++        std::sync::Arc::new(loom::deploy_staleness::Packaged),
++    );
+     let control = std::sync::Arc::new(control);
+     let live = Live { hooks, fleet: hub, control, recycler: std::sync::Arc::new(loom_mcp::NoRecycler), tokens, liveness };
+     let state = wiring::app_state(env, prepared.store, prepared.skills, prepared.secret, stop, facts(home), live);
+EXIT-fmt=1
+EXIT=1

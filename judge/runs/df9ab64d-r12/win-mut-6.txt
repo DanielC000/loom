@@ -1,0 +1,3 @@
+OK   m3743-disabled-companion-reads-a-refused-home  exit=1  killed (rule-3 confirmed) by rest-companion-status-of-a-disabled-companion-never-reads-alerting-or-home-refused-and-reads-both-again-when-re-enabled: x (5) the disabled companion is still listed with its turn counters but reads neither alerting nor a refused home -- expected ["9230efea-f9d1-45b2-a44  113s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)

@@ -1,0 +1,16 @@
+diff --git a/crates/loom-store/src/home_job.rs b/crates/loom-store/src/home_job.rs
+index ed4753a87..70d6fee9d 100644
+--- a/crates/loom-store/src/home_job.rs
++++ b/crates/loom-store/src/home_job.rs
+@@ -47,7 +47,10 @@ pub async fn run_in_home<T: Send + 'static>(
+     };
+     match tokio::task::spawn_blocking(run).await {
+         Ok(done) => done,
+-        Err(ended) => Err(failure_of(stage, &ended)),
++        Err(ended) => match ended.try_into_panic() {
++            Ok(panic) => std::panic::resume_unwind(panic),
++            Err(other) => Err(failure_of(stage, &other)),
++        },
+     }
+ }
+ 

@@ -1,0 +1,5 @@
+RAM gate passed: FreePhysicalMemory=3623824 KB, CPU=52% (quiet samples=3) at 2026-12-01T05:35:31Z
+OK   m3667-a-settled-merge-op-still-parks-its-worker-while-it-is-retained  exit=1  killed (rule-3 confirmed) by idle-notice-for-a-worker-whose-merge-just-settled-or-was-evicted-is-the-did-not-report-copy-not-the-merge-parked-one: x (f) one notice for the worker whose merge has just settled, the whole did-NOT-report copy and no merge-parked one -- expected [1,true] got [1,false]  686s
+OK   m3668-a-settled-merge-op-is-never-evicted-from-the-workers-row  exit=1  killed (rule-3 confirmed) by idle-notice-for-a-worker-whose-merge-just-settled-or-was-evicted-is-the-did-not-report-copy-not-the-merge-parked-one: x (e setup) the settled merge op is gone from the worker's row once its retention has passed  470s
+
+2/2 mutants killed (rule-3 confirmed) [2 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)

@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=3279256KB min=524288KB waited=0s at 2026-12-17T16:15:16.580Z
+# source sha (git get-tar-commit-id of the uploaded archive): 04e7d6c4275a21c6df45742a71d5f220039238bf
+# leg: cleanup-target  args: 
+EXIT=0
+EXIT=0

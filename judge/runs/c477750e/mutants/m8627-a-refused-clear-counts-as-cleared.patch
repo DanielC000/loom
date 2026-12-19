@@ -1,0 +1,13 @@
+diff --git a/crates/loom/src/rate_limit/watcher.rs b/crates/loom/src/rate_limit/watcher.rs
+index b54b70ee6..365617cf8 100644
+--- a/crates/loom/src/rate_limit/watcher.rs
++++ b/crates/loom/src/rate_limit/watcher.rs
+@@ -218,7 +218,7 @@ impl<H: RateLimitHost + 'static> RateLimitWatcher<H> {
+             }
+             Ok(Err(error)) => {
+                 tracing::error!(%error, "[rate-limit-watcher] the usage record could not be cleared");
+-                false
++                true
+             }
+             Err(error) => {
+                 tracing::error!(%error, "[rate-limit-watcher] the usage record clear panicked or was cancelled");

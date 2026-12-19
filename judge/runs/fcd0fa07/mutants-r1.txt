@@ -1,0 +1,184 @@
+RAM-GATE FreePhysicalMemory=2818408KB min=524288KB waited=0s at 2026-12-08T01:47:49.728Z
+judgebox run, commit 1a3eb49318bcb24c7e3ff1e892da7e82829166af tree 6f0018477b2465bb8981ca38947b28e587ff8c24 (card fcd0fa07, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/fcd0fa07/mutants.json 
+MEM MemAvailable: 11308140 kB
+== control (unmutated): loom-session lib tests::  ran=141 failed=0
+== m6184 a-stop-hook-does-not-end-the-turn  file=crates/loom-session/src/actor.rs  filter=tests::
+-  if kind == HookKind::Stop {
++  if kind == HookKind::StopFailure {
+m6184 KILLED ran=141 failed=1
+test tests::a_hook_is_applied_in_arrival_order_with_the_commands_around_it ... FAILED
+test result: FAILED. 140 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+thread 'tests::a_hook_is_applied_in_arrival_order_with_the_commands_around_it' (1526932) panicked at crates/loom-session/src/tests.rs:486:5:
+== m6185 an-applied-hook-is-not-counted  file=crates/loom-session/src/actor.rs  filter=tests::
+-  self.hooks_applied += 1;
++  self.hooks_applied += 0;
+m6185 KILLED ran=141 failed=2
+test tests::a_watched_tool_hook_is_never_refused_by_a_full_command_queue ... FAILED
+test tests::the_barrier_answers_applied_once_the_hook_is_applied_and_timed_out_while_it_is_not ... FAILED
+test result: FAILED. 139 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+thread 'tests::a_watched_tool_hook_is_never_refused_by_a_full_command_queue' (1527406) panicked at crates/loom-session/src/tests.rs:538:5:
+  left: TimedOut
+ right: Applied
+thread 'tests::the_barrier_answers_applied_once_the_hook_is_applied_and_timed_out_while_it_is_not' (1527423) panicked at crates/loom-session/src/tests.rs:504:5:
+== m6186 a-timed-out-barrier-answers-applied  file=crates/loom-session/src/handle.rs  filter=tests::
+-  Err(_) => HookBarrier::TimedOut,
++  Err(_) => HookBarrier::Applied,
+m6186 KILLED ran=141 failed=1
+test tests::the_barrier_answers_applied_once_the_hook_is_applied_and_timed_out_while_it_is_not ... FAILED
+test result: FAILED. 140 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+thread 'tests::the_barrier_answers_applied_once_the_hook_is_applied_and_timed_out_while_it_is_not' (1527874) panicked at crates/loom-session/src/tests.rs:501:5:
+  left: Applied
+ right: TimedOut
+== m6187 an-ended-session-answers-applied  file=crates/loom-session/src/handle.rs  filter=tests::
+-  Ok(Ok(_)) => HookBarrier::Gone,
++  Ok(Ok(_)) => HookBarrier::Applied,
+m6187 KILLED ran=141 failed=2
+test tests::every_handle_call_answers_a_gone_session_as_an_exited_actor_does ... FAILED
+test tests::the_barrier_answers_gone_for_a_hook_a_session_ended_without_applying ... FAILED
+test result: FAILED. 139 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+thread 'tests::every_handle_call_answers_a_gone_session_as_an_exited_actor_does' (1528326) panicked at crates/loom-session/src/tests.rs:631:5:
+  left: Applied
+ right: Gone
+thread 'tests::the_barrier_answers_gone_for_a_hook_a_session_ended_without_applying' (1528333) panicked at crates/loom-session/src/tests.rs:517:5:
+== m6188 the-barrier-does-not-wake-for-a-dead-session  file=crates/loom-session/src/handle.rs  filter=tests::
+-  |s| s.hooks_applied >= seq || !s.alive
++  |s| s.hooks_applied >= seq
+m6188 SURVIVED ran=141
+== m6189 a-delivered-hook-is-not-numbered  file=crates/loom-session/src/hook.rs  filter=tests::
+-  *submitted += 1;
++  
+m6189 KILLED ran=141 failed=4
+test tests::a_hook_is_applied_in_arrival_order_with_the_commands_around_it ... FAILED
+test tests::a_watched_tool_hook_is_never_refused_by_a_full_command_queue ... FAILED
+test tests::the_barrier_answers_applied_once_the_hook_is_applied_and_timed_out_while_it_is_not ... FAILED
+thread 'tests::a_hook_is_applied_in_arrival_order_with_the_commands_around_it' (1529203) panicked at crates/loom-session/src/tests.rs:481:5:
+  left: Some(0)
+ right: Some(1)
+thread 'tests::a_watched_tool_hook_is_never_refused_by_a_full_command_queue' (1529224) panicked at crates/loom-session/src/tests.rs:535:5:
+== m6190 a-failed-exit-row-settles-as-committed  file=crates/loom-session/src/actor.rs  filter=tests::
+-  Ok(Ok(())) => ExitRow::Committed,
++  Ok(Ok(())) | Ok(Err(_)) => ExitRow::Committed,
+m6190 KILLED ran=141 failed=1
+test tests::an_exit_whose_row_fails_still_settles_as_failed ... FAILED
+test result: FAILED. 140 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+thread 'tests::an_exit_whose_row_fails_still_settles_as_failed' (1529685) panicked at crates/loom-session/src/tests.rs:567:5:
+  left: Committed
+ right: Failed
+== m6191 the-exit-row-wait-is-a-day  file=crates/loom-session/src/actor.rs  filter=tests::
+-  tokio::time::timeout(self.cfg.record_timeout, self.recorder.record_exit(&self.id, record))
++  tokio::time::timeout(Duration::from_secs(86_400), self.recorder.record_exit(&self.id, record))
+m6191 KILLED ran=141 failed=1
+test tests::an_exit_whose_row_never_commits_settles_as_failed_after_the_bound ... FAILED
+test result: FAILED. 140 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+thread 'tests::an_exit_whose_row_never_commits_settles_as_failed_after_the_bound' (1530147) panicked at crates/loom-session/src/tests.rs:62:82:
+== m6192 an-exit-is-committed-before-its-row  file=crates/loom-session/src/actor.rs  filter=tests::
+-  self.exit_row = ExitRow::Pending;
++  self.exit_row = ExitRow::Committed;
+m6192 KILLED ran=141 failed=3
+test tests::an_exit_is_dead_at_once_and_settles_only_after_its_row_commits ... FAILED
+test tests::an_exit_whose_row_fails_still_settles_as_failed ... FAILED
+test tests::an_exit_whose_row_never_commits_settles_as_failed_after_the_bound ... FAILED
+thread 'tests::an_exit_is_dead_at_once_and_settles_only_after_its_row_commits' (1530593) panicked at crates/loom-session/src/tests.rs:62:122:
+thread 'tests::an_exit_whose_row_fails_still_settles_as_failed' (1530594) panicked at crates/loom-session/src/tests.rs:62:122:
+thread 'tests::an_exit_whose_row_never_commits_settles_as_failed_after_the_bound' (1530595) panicked at crates/loom-session/src/tests.rs:62:122:
+== m6193 the-out-of-band-kill-signals-nothing  file=crates/loom-session/src/handle.rs  filter=tests::
+-  tree.is_alive().then(|| tree.kill(how))
++  tree.is_alive().then(|| tree.kill(how)).filter(|_| false)
+m6193 KILLED ran=141 failed=1
+test tests::a_tree_is_killed_without_the_actor_and_only_the_captured_one ... FAILED
+test result: FAILED. 140 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+thread 'tests::a_tree_is_killed_without_the_actor_and_only_the_captured_one' (1531043) panicked at crates/loom-session/src/tests.rs:608:65:
+== m6194 a-gone-session-is-an-error-again  file=crates/loom-session/src/handle.rs  filter=tests::
+-  Err(SessionError::ActorGone) => Ok(exited),
++  Err(SessionError::ActorGone) => Err(SessionError::ActorGone),
+m6194 KILLED ran=141 failed=4
+test tests::a_panic_in_one_actor_ends_that_session_and_nothing_else ... FAILED
+test tests::an_enqueue_whose_actor_ends_before_it_answers_is_a_dead_session_drop ... FAILED
+test tests::an_exit_whose_row_never_commits_settles_as_failed_after_the_bound ... FAILED
+thread 'tests::a_panic_in_one_actor_ends_that_session_and_nothing_else' (1531490) panicked at crates/loom-session/src/tests.rs:199:5:
+  left: Err(ActorGone)
+ right: Ok(Dropped(SessionDead))
+thread 'tests::an_enqueue_whose_actor_ends_before_it_answers_is_a_dead_session_drop' (1531507) panicked at crates/loom-session/src/tests.rs:301:5:
+== m6195 a-timed-human-submit-block-has-no-deadline  file=crates/loom-session/src/actor.rs  filter=tests::
+-  DrainBlock::HumanSubmit => self.holds.human_submit_held_until_ms,
++  DrainBlock::HumanSubmit => None,
+m6195 KILLED ran=141 failed=1
+test tests::the_drain_block_and_its_deadline_are_published_in_the_snapshot ... FAILED
+test result: FAILED. 140 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+thread 'tests::the_drain_block_and_its_deadline_are_published_in_the_snapshot' (1531978) panicked at crates/loom-session/src/tests.rs:654:5:
+  left: None
+ right: Some(5005000)
+== m6196 the-snapshot-publishes-no-drain-block  file=crates/loom-session/src/actor.rs  filter=tests::
+-  let drain_block = drain_block(now, &self.phase, &self.holds, &self.slots);
++  let drain_block = None;
+m6196 KILLED ran=141 failed=1
+test tests::the_drain_block_and_its_deadline_are_published_in_the_snapshot ... FAILED
+test result: FAILED. 140 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+thread 'tests::the_drain_block_and_its_deadline_are_published_in_the_snapshot' (1532437) panicked at crates/loom-session/src/tests.rs:641:5:
+  left: None
+ right: Some(Starting)
+== m6197 a-hook-is-refused-when-the-command-queue-is-full  file=crates/loom-session/src/handle.rs  filter=tests::
+-  self.hooks.submit(&self.queue, kind)
++  if self.permits.available_permits() == 0 { None } else { self.hooks.submit(&self.queue, kind) }
+m6197 KILLED ran=141 failed=1
+test tests::a_watched_tool_hook_is_never_refused_by_a_full_command_queue ... FAILED
+test result: FAILED. 140 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+thread 'tests::a_watched_tool_hook_is_never_refused_by_a_full_command_queue' (1532871) panicked at crates/loom-session/src/tests.rs:535:5:
+  left: None
+ right: Some(1)
+== m6198 a-panicked-session-with-a-failed-row-settles-as-committed  file=crates/loom-session/src/registry.rs  filter=tests::
+-  if matches!(outcome, Ok(Ok(()))) {
++  if outcome.is_ok() {
+m6198 KILLED ran=141 failed=1
+test tests::a_panicked_session_settles_its_exit_after_its_row_in_both_outcomes ... FAILED
+test result: FAILED. 140 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+thread 'tests::a_panicked_session_settles_its_exit_after_its_row_in_both_outcomes' (1533311) panicked at crates/loom-session/src/tests.rs:597:9:
+  left: Committed
+ right: Failed
+== m6199 a-panicked-session-never-settles  file=crates/loom-session/src/registry.rs  filter=tests::
+-  s.snapshot.send_modify(|snapshot| snapshot.exit_row = row);
++  let _ = row;
+m6199 KILLED ran=141 failed=1
+test tests::a_panicked_session_settles_its_exit_after_its_row_in_both_outcomes ... FAILED
+test result: FAILED. 140 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+thread 'tests::a_panicked_session_settles_its_exit_after_its_row_in_both_outcomes' (1533770) panicked at crates/loom-session/src/tests.rs:62:122:
+== m6200 the-command-queue-holds-one-too-few  file=crates/loom-session/src/registry.rs  filter=tests::
+-  Semaphore::new(COMMAND_QUEUE)
++  Semaphore::new(COMMAND_QUEUE - 1)
+m6200 KILLED ran=141 failed=2
+test tests::a_watched_tool_hook_is_never_refused_by_a_full_command_queue ... FAILED
+test tests::the_command_channel_holds_exactly_its_bound_and_a_caller_waits_for_room ... FAILED
+test result: FAILED. 139 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+thread 'tests::a_watched_tool_hook_is_never_refused_by_a_full_command_queue' (1534237) panicked at crates/loom-session/src/tests.rs:531:9:
+thread 'tests::the_command_channel_holds_exactly_its_bound_and_a_caller_waits_for_room' (1534258) panicked at crates/loom-session/src/tests.rs:159:9:
+== m6201 a-hook-is-never-applied  file=crates/loom-session/src/actor.rs  filter=tests::
+-  Command::Hook { kind } => self.apply_hook(kind),
++  Command::Hook { .. } => {}
+m6201 KILLED ran=141 failed=3
+test tests::a_hook_is_applied_in_arrival_order_with_the_commands_around_it ... FAILED
+test tests::a_watched_tool_hook_is_never_refused_by_a_full_command_queue ... FAILED
+test tests::the_barrier_answers_applied_once_the_hook_is_applied_and_timed_out_while_it_is_not ... FAILED
+thread 'tests::a_hook_is_applied_in_arrival_order_with_the_commands_around_it' (1534671) panicked at crates/loom-session/src/tests.rs:486:5:
+thread 'tests::a_watched_tool_hook_is_never_refused_by_a_full_command_queue' (1534685) panicked at crates/loom-session/src/tests.rs:538:5:
+  left: TimedOut
+ right: Applied
+== control (unmutated): loom-gateway lib lone_surrogate_escape  ran=1 failed=0
+== m6203 a-lone-surrogate-escape-is-left-for-serde-to-refuse  file=crates/loom-contract/src/js_json.rs  filter=lone_surrogate_escape
+-  replace(i, i + 6, "\\uFFFD");
++  {}
+m6203 KILLED ran=1 failed=1
+test hook::tests::a_hook_whose_payload_holds_a_lone_surrogate_escape_is_accepted_and_handed_on ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 586 filtered out; finished in 0.01s
+thread 'hook::tests::a_hook_whose_payload_holds_a_lone_surrogate_escape_is_accepted_and_handed_on' (1540433) panicked at crates/loom-gateway/src/hook.rs:351:9:
+  left: (400, "{\"statusCode\":400,\"code\":\"FST_ERR_CTP_INVALID_JSON_BODY\",\"error\":\"Bad Request\",\"message\":\"Body is not valid JSON but content-type is set to 'application/json'\"}")
+ right: (200, "{\"ok\":true}")
+== m6202 a-stop-of-a-gone-session-is-an-error  file=crates/loom-session/src/handle.rs  filter=tests::
+-  self.call(|reply| Command::Stop { how, reply }).await.unwrap_or_default()
++  self.call(|reply| Command::Stop { how, reply }).await?
+m6202 KILLED ran=141 failed=1
+test tests::every_handle_call_answers_a_gone_session_as_an_exited_actor_does ... FAILED
+test result: FAILED. 140 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+thread 'tests::every_handle_call_answers_a_gone_session_as_an_exited_actor_does' (1540851) panicked at crates/loom-session/src/tests.rs:630:5:
+EXIT-mutants=0
+EXIT=0

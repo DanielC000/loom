@@ -1,0 +1,156 @@
+RAM-GATE FreePhysicalMemory=13706192KB min=2621440KB waited=3s at 2026-12-15T12:37:27.105Z
+    Updating crates.io index
+ Downloading crates ...
+  Downloaded form_urlencoded v1.2.2
+  Downloaded windows-link v0.2.1
+  Downloaded idna_adapter v1.2.2
+  Downloaded yoke-derive v0.8.4
+  Downloaded zerofrom-derive v0.1.8
+  Downloaded equivalent v1.0.3
+  Downloaded stable_deref_trait v1.2.1
+  Downloaded zerofrom v0.1.8
+  Downloaded percent-encoding v2.3.2
+  Downloaded utf8_iter v1.1.0
+  Downloaded potential_utf v0.1.6
+  Downloaded displaydoc v0.2.7
+  Downloaded writeable v0.6.4
+  Downloaded synstructure v0.14.0
+  Downloaded zmij v1.0.23
+  Downloaded utf_types v1.0.0
+  Downloaded foldhash v0.2.0
+  Downloaded zerovec-derive v0.11.7
+  Downloaded itoa v1.0.19
+  Downloaded autocfg v1.5.1
+  Downloaded quote v1.0.47
+  Downloaded tinystr v0.8.5
+  Downloaded yoke v0.8.4
+  Downloaded smallvec v1.16.5
+  Downloaded unicode-general-category v1.1.0
+  Downloaded litemap v0.8.3
+  Downloaded serde_core v1.0.229
+  Downloaded tinyvec v1.13.3
+  Downloaded unicode-ident v1.0.27
+  Downloaded num-traits v0.2.19
+  Downloaded serde_derive v1.0.229
+  Downloaded icu_normalizer_data v2.4.0
+  Downloaded icu_provider v2.4.0
+  Downloaded proc-macro2 v1.0.107
+  Downloaded icu_locale_core v2.4.0
+  Downloaded serde v1.0.229
+  Downloaded icu_properties_data v2.4.0
+  Downloaded url v2.5.8
+  Downloaded zerotrie v0.2.5
+  Downloaded indexmap v2.14.2
+  Downloaded memchr v2.8.3
+  Downloaded icu_collections v2.4.0
+  Downloaded zerovec v0.11.9
+  Downloaded icu_properties v2.4.0
+  Downloaded idna v1.1.0
+  Downloaded unicode-normalization v0.1.24
+  Downloaded hashbrown v0.17.1
+  Downloaded serde_json v1.0.154
+  Downloaded chrono v0.4.45
+  Downloaded syn v3.0.10
+  Downloaded icu_normalizer v2.4.0
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling stable_deref_trait v1.2.1
+   Compiling utf_types v1.0.0
+   Compiling litemap v0.8.3
+   Compiling writeable v0.6.4
+   Compiling utf8_iter v1.1.0
+   Compiling icu_properties_data v2.4.0
+   Compiling icu_normalizer_data v2.4.0
+   Compiling autocfg v1.5.1
+   Compiling serde_core v1.0.229
+   Compiling smallvec v1.16.5
+   Compiling zmij v1.0.23
+   Compiling num-traits v0.2.19
+   Compiling unicode-general-category v1.1.0
+   Compiling syn v3.0.10
+   Compiling serde_json v1.0.154
+   Compiling serde v1.0.229
+   Compiling equivalent v1.0.3
+   Compiling hashbrown v0.17.1
+   Compiling percent-encoding v2.3.2
+   Compiling form_urlencoded v1.2.2
+   Compiling indexmap v2.14.2
+   Compiling tinyvec v1.13.3
+   Compiling foldhash v0.2.0
+   Compiling memchr v2.8.3
+   Compiling itoa v1.0.19
+   Compiling synstructure v0.14.0
+   Compiling windows-link v0.2.1
+   Compiling chrono v0.4.45
+   Compiling unicode-normalization v0.1.24
+   Compiling zerofrom-derive v0.1.8
+   Compiling yoke-derive v0.8.4
+   Compiling zerovec-derive v0.11.7
+   Compiling displaydoc v0.2.7
+   Compiling zerofrom v0.1.8
+   Compiling serde_derive v1.0.229
+   Compiling yoke v0.8.4
+   Compiling zerovec v0.11.9
+   Compiling zerotrie v0.2.5
+   Compiling tinystr v0.8.5
+   Compiling potential_utf v0.1.6
+   Compiling icu_collections v2.4.0
+   Compiling icu_locale_core v2.4.0
+   Compiling icu_provider v2.4.0
+   Compiling icu_normalizer v2.4.0
+   Compiling icu_properties v2.4.0
+   Compiling idna_adapter v1.2.2
+   Compiling idna v1.1.0
+   Compiling url v2.5.8
+   Compiling loom-contract v0.0.0 (D:\a\loom\loom\crates\loom-contract)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 29.51s
+     Running unittests src\lib.rs (target\debug\deps\loom_contract-95ef6d38472060e7.exe)
+
+running 2 tests
+test cron_zone::tests::civil_days_round_trip_and_weekday_of_the_epoch_is_thursday ... ok
+test cron_zone::tests::iso_strings_follow_date_to_iso_string ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 435 filtered out; finished in 0.00s
+
+     Running tests\config_tiers.rs (target\debug\deps\config_tiers-29ea7807dfc5d402.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 12 filtered out; finished in 0.00s
+
+     Running tests\config_vectors.rs (target\debug\deps\config_vectors-ab6c7400a4536382.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s
+
+     Running tests\cron_vectors.rs (target\debug\deps\cron_vectors-53282178bb64f916.exe)
+
+running 4 tests
+test a_hashed_h_slot_is_refused_where_cron_parser_draws_a_random_one ... ok
+test an_expression_that_never_fires_still_answers ... ok
+test the_os_zone_is_sane_and_agrees_with_a_table_read_from_it ... ok
+test every_row_matches_what_cron_parser_answered ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.99s
+
+     Running tests\obsidian_auto_start.rs (target\debug\deps\obsidian_auto_start-8217c713778af33a.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+
+     Running tests\validator_vectors.rs (target\debug\deps\validator_vectors-01b9ff260e50edf7.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+   Doc-tests loom_contract
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+EXIT=0

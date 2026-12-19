@@ -1,0 +1,10 @@
+[
+  {"id":"m6786","name":"the-shape-check-is-dropped-from-every-canonical-call","file":"crates/loom/src/canonical_git.rs","old":"        shape::check(&self.repo, self.pin_toplevel.as_deref())?;","new":"","crate":"loom","filter":"canonical_git::"},
+  {"id":"m6787","name":"the-pipe-reads-wait-for-ever-after-the-child-exits","file":"crates/loom/src/canonical_git/run.rs","old":"        pipe.recv_timeout(timeout.saturating_sub(started.elapsed()))","new":"        pipe.recv()","crate":"loom","filter":"canonical_git::"},
+  {"id":"m6788","name":"the-commondir-pin-is-never-consulted-first","file":"crates/loom/src/canonical_git/shape.rs","old":"        Some(pinned) => check_pinned(repo, pinned),","new":"        Some(_) => check_unpinned(repo),","crate":"loom","filter":"pinned"},
+  {"id":"m6789","name":"an-abnormal-check-ignore-exit-reads-as-not-ignored","file":"crates/loom/src/current_plan.rs","old":"            other => Err(GitError::Failed(format!(\"git check-ignore ended with {other:?}\"))),","new":"            _ => Ok(false),","crate":"loom","filter":"current_plan::"},
+  {"id":"m6790","name":"default-ignorable-and-format-chars-are-no-longer-stripped-from-the-body","file":"crates/loom-contract/src/current_plan.rs","old":"filter(|c| !is_invisible(*c) && !is_default_ignorable_or_format(*c))","new":"filter(|c| !is_invisible(*c))","crate":"loom-contract","filter":"current_plan::"},
+  {"id":"m6791","name":"a-zero-zero-identity-is-comparable","file":"crates/loom/src/current_plan.rs","old":"    stat.identity.dev != 0 || stat.identity.ino != 0","new":"    true","crate":"loom","filter":"current_plan::"},
+  {"id":"m6792","name":"the-path-is-not-resolved-again-after-the-open","file":"crates/loom/src/current_plan.rs","old":"    if !still_inside {","new":"    if false {","crate":"loom","filter":"current_plan::"},
+  {"id":"m6793","name":"the-plan-is-opened-with-a-blocking-open","file":"crates/loom/src/current_plan.rs","old":"        options.custom_flags(libc::O_NONBLOCK);","new":"        options.custom_flags(0);","crate":"loom","filter":"current_plan::"}
+]

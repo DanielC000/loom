@@ -1,0 +1,134 @@
+[
+ {
+  "id": "m4893-a-resume-awaits-between-its-cap-check-and-the-resume",
+  "firstPass": "killed",
+  "scenario": "worker-resume-at-a-full-cap-is-refused-with-the-capacity-and-never-queued-and-two-concurrent-resumes-at-one-free-slot-admit-exactly-one",
+  "check": "two concurrent resumes at one free slot admit exactly one and refuse the other cap-full -- expected [1,1] got [2,0]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "two concurrent resumes at one free slot admit exactly one and refuse the other cap-full -- expected [1,1] got [2,0]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "two concurrent resumes at one free slot admit exactly one and refuse the other cap-full -- expected [1,1] got [2,0]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "e3920e989dae4d180cfff7da818b493f9e7a1390",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-05T00:40:26.262Z"
+ },
+ {
+  "id": "m4915-boot-collection-does-not-protect-a-parked-workers-worktree",
+  "firstPass": "killed",
+  "scenario": "worker-boot-recovery-after-a-crash-resumes-a-cut-off-worker-but-leaves-a-parked-one-parked-and-its-timed-wake-still-resumes-it",
+  "check": "the wake that survived the restart resumed the same engine session, and its wake is consumed -- expected [\"045a6254-4c65-4614-b6cf-ea188cc9aa17\",\"045a6254-4c65-4614-b6cf-ea188cc9aa17\",false,\"045a6254-4c65-4614-b6cf-ea188cc9aa17\",0] got [null,null,false,\"045a6254-4c65-4614-b6cf-ea188cc9aa17\",0]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the wake that survived the restart resumed the same engine session, and its wake is consumed -- expected [\"6020b5bc-82dd-447c-9e5d-187291387500\",\"6020b5bc-82dd-447c-9e5d-187291387500\",false,\"6020b5bc-82dd-447c-9e5d-187291387500\",0] got [null,null,false,\"6020b5bc-82dd-447c-9e5d-187291387500\",0]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the wake that survived the restart resumed the same engine session, and its wake is consumed -- expected [\"c292d65e-9f44-4d17-8d75-48c98047651b\",\"c292d65e-9f44-4d17-8d75-48c98047651b\",false,\"c292d65e-9f44-4d17-8d75-48c98047651b\",0] got [null,null,false,\"c292d65e-9f44-4d17-8d75-48c98047651b\",0]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "e3920e989dae4d180cfff7da818b493f9e7a1390",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-05T00:40:26.262Z"
+ },
+ {
+  "id": "m4916-the-exit-of-a-parked-worker-archives-it",
+  "firstPass": "killed",
+  "scenario": "worker-park-timed-wake-resumes-the-same-engine-session-delivers-its-note-and-clears-the-park",
+  "check": "(setup) the park holds: exited, parked, unarchived and no second boot -- expected [true,false,1] got [null,true,1]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(setup) the park holds: exited, parked, unarchived and no second boot -- expected [true,false,1] got [null,true,1]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(setup) the park holds: exited, parked, unarchived and no second boot -- expected [true,false,1] got [null,true,1]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "e3920e989dae4d180cfff7da818b493f9e7a1390",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-05T00:40:26.262Z"
+ }
+]

@@ -1,0 +1,18 @@
+sourceTree=9353b7050d97318720874a2c8320e84178ef71d6
+snapshotTree=37da8368017ce707f23c1df5933dfc7da8a9bfad
+jobsPlanned=6
+mode=mutants
+tag=r35-mut-r34
+oses=windows
+mutantsRun=m00-control-identity,m6906-a-failed-dirty-tree-read-reads-as-no-work-r34,m6907-a-timed-out-dirty-tree-read-reads-as-no-work-r34,m6908-a-non-timeout-dirty-tree-read-failure-reads-as-no-work-r34,m6909-the-outer-time-bound-on-the-dirty-tree-read-is-lifted-r34,m6910-control-identity-fsgit-r34-keep-work-failsafe
+coverage=PARTIAL, the listed mutants only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+windows-m00-control-identity	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=85242cc4a925ceb5fb5b577a9f4c915ca72febc0	run=48990933158.1
+windows-m6906-a-failed-dirty-tree-read-reads-as-no-work-r34	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=85242cc4a925ceb5fb5b577a9f4c915ca72febc0	run=48990933158.1
+windows-m6907-a-timed-out-dirty-tree-read-reads-as-no-work-r34	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=85242cc4a925ceb5fb5b577a9f4c915ca72febc0	run=48990933158.1
+windows-m6908-a-non-timeout-dirty-tree-read-failure-reads-as-no-work-r34	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=85242cc4a925ceb5fb5b577a9f4c915ca72febc0	run=48990933158.1
+windows-m6909-the-outer-time-bound-on-the-dirty-tree-read-is-lifted-r34	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=85242cc4a925ceb5fb5b577a9f4c915ca72febc0	run=48990933158.1
+windows-m6910-control-identity-fsgit-r34-keep-work-failsafe	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=85242cc4a925ceb5fb5b577a9f4c915ca72febc0	run=48990933158.1

@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m4061-the-shutdown-marker-is-written-by-the-first-stop-call-only",
+  "firstPass": "killed",
+  "scenario": "shutdown-marker-is-overwritten-by-a-signal-sent-while-an-earlier-stop-is-held-up-by-a-merge-in-flight",
+  "check": "(signal) the marker was replaced by the signal-kind record of the same daemon -- expected [\"signal\",\"SIGTERM\",\"SIGTERM\",3665] got [\"intentional\",\"POST /internal/shutdown\",null,3665]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(signal) the marker was replaced by the signal-kind record of the same daemon -- expected [\"signal\",\"SIGTERM\",\"SIGTERM\",4166] got [\"intentional\",\"POST /internal/shutdown\",null,4166]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(signal) the marker was replaced by the signal-kind record of the same daemon -- expected [\"signal\",\"SIGTERM\",\"SIGTERM\",4669] got [\"intentional\",\"POST /internal/shutdown\",null,4669]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "bb1711994ec15fe2dafec659605b8b0c5249fe38",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-19T04:12:22.388Z"
+ }
+]

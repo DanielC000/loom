@@ -1,0 +1,14 @@
+[
+ {
+  "id": "m7992-agents-table-never-gains-profile-id-r25",
+  "firstPass": "crash-or-error-only",
+  "scenario": "db-a-database-with-the-old-topics-table-and-startup-prompt-column-opens-in-place-and-the-bundled-profiles-seed-once",
+  "check": null,
+  "error": "Error: daemon exited early ({\"code\":1,\"sig\":null}): [boot] sharedVaultRoots NOT seeded: no shared notes-vault root found — the seed is one-shot and will not run again; add one under Settings if you us",
+  "confirmation": null,
+  "judgeSha": "03ff2e12e442d9f5313bb2a5b636fdb099a86b10",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-17T09:52:33.832Z"
+ }
+]

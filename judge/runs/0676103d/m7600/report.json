@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7600-checkmainlinemove-does-not-wait-for-its-head-read-when-a-watermark-is-stored-r40",
+  "firstPass": "killed",
+  "scenario": "boot-files-nothing-off-the-old-watermark-when-a-human-reset-is-answered-during-its-held-head-read",
+  "check": "(setup) the boot's mainline pass reached the project's trailing repo key (the trailing key's own read, if cut off, leaves it unwritten) -- expected true got false",
+  "error": "Error: the boot's mainline pass never reached the trailing repo key of project 86acef0d-3fbb-4a06-83d0-f1cb5244b81b |     at runPass (fil<repo>/judge/lib/mainline.mjs:92:27) |     at async oneProject ",
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(setup) the boot's mainline pass reached the project's trailing repo key (the trailing key's own read, if cut off, leaves it unwritten) -- expected true got false",
+     "error": "Error: the boot's mainline pass never reached the trailing repo key of project 5324d0b7-c6a0-4f51-937d-20d8e12b1f67 |     at runPass (fil<repo>/judge/lib/mainline.mjs:92:27) |     at async oneProject "
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(setup) the boot's mainline pass reached the project's trailing repo key (the trailing key's own read, if cut off, leaves it unwritten) -- expected true got false",
+     "error": "Error: the boot's mainline pass never reached the trailing repo key of project 8a4d65a5-72a6-44a7-8941-a68f90ac92c6 |     at runPass (fil<repo>/judge/lib/mainline.mjs:92:27) |     at async oneProject "
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "6661b030427ae80bd6eb453f719fa14a89b90287",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-16T17:48:22.840Z"
+ }
+]

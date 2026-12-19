@@ -1,0 +1,12 @@
+diff --git a/crates/loom/src/real_home.rs b/crates/loom/src/real_home.rs
+index 04d22ed89..b291885d2 100644
+--- a/crates/loom/src/real_home.rs
++++ b/crates/loom/src/real_home.rs
+@@ -256,7 +256,6 @@ impl HomePin {
+             refused.stage = Some(stage);
+             refused
+         };
+-        check(&self.env).map_err(at)?;
+         match file_stat(&self.env.home) {
+             Ok(now) if now.is_dir && now.identity == self.pinned => {}
+             _ => return Err(Self::moved(&self.env, stage)),

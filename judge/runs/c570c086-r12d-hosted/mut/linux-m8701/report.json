@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m8701-broken-spawn-holdoff-always-elapsed",
+  "firstPass": "killed",
+  "scenario": "mcp-never-started-worker-has-no-delivered-broken-spawn-notice-before-the-holdoff-and-exactly-one-from-the-recheck-timer-after-it",
+  "check": "(3) exactly one never-started notice reached the manager for the worker, read after a delivery barrier -- expected 1 got 4",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(3) exactly one never-started notice reached the manager for the worker, read after a delivery barrier -- expected 1 got 4",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(3) exactly one never-started notice reached the manager for the worker, read after a delivery barrier -- expected 1 got 4",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "ceca6711d52c791d5eca9b985e3cf746d7ad58c3",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-19T15:17:02.937Z"
+ }
+]

@@ -1,0 +1,14 @@
+[
+ {
+  "id": "m6062-the-clear-no-longer-sees-an-active-entry-that-names-a-corrupt-file",
+  "firstPass": "survived",
+  "scenario": null,
+  "check": null,
+  "error": null,
+  "confirmation": null,
+  "judgeSha": "629503f07d1fc4ebe7b5ff8f7c53e3c2c4e24db6",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-10T05:24:56.504Z"
+ }
+]

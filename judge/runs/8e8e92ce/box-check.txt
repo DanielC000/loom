@@ -1,0 +1,30 @@
+RAM-GATE FreePhysicalMemory=6145096KB min=524288KB waited=0s at 2026-12-15T11:54:23.126Z
+judgebox run, commit 90a3b32e9751bc77bcfec02ebdbe22f5113f2fac, leg check, fresh git archive, nice 10
+MemAvailable:   10471308 kB
+    Checking tokio v1.54.1
+    Checking loom-contract v0.0.0 (<home>/loom-judge/8e8e92ce-src-90a3b32e9751/crates/loom-contract)
+   Compiling loom v0.0.0 (<home>/loom-judge/8e8e92ce-src-90a3b32e9751/crates/loom)
+    Checking loom-authz v0.0.0 (<home>/loom-judge/8e8e92ce-src-90a3b32e9751/crates/loom-authz)
+    Checking sysinfo v0.40.5
+    Checking xtask v0.0.0 (<home>/loom-judge/8e8e92ce-src-90a3b32e9751/xtask)
+    Checking tokio-util v0.7.20
+    Checking loom-pty v0.0.0 (<home>/loom-judge/8e8e92ce-src-90a3b32e9751/crates/loom-pty)
+    Checking tokio-stream v0.1.19
+    Checking hyper v1.12.0
+    Checking rmcp v3.10.0
+    Checking tokio-tungstenite v0.29.0
+    Checking tower v0.5.3
+    Checking hyper-util v0.1.21
+    Checking loom-keys v0.0.0 (<home>/loom-judge/8e8e92ce-src-90a3b32e9751/crates/loom-keys)
+    Checking loom-store v0.0.0 (<home>/loom-judge/8e8e92ce-src-90a3b32e9751/crates/loom-store)
+    Checking loom-setup-host v0.0.0 (<home>/loom-judge/8e8e92ce-src-90a3b32e9751/crates/loom-setup-host)
+    Checking loom-skills v0.0.0 (<home>/loom-judge/8e8e92ce-src-90a3b32e9751/crates/loom-skills)
+    Checking axum v0.8.9
+    Checking loom-engine v0.0.0 (<home>/loom-judge/8e8e92ce-src-90a3b32e9751/crates/loom-engine)
+    Checking tokio-rustls v0.26.6
+    Checking loom-session v0.0.0 (<home>/loom-judge/8e8e92ce-src-90a3b32e9751/crates/loom-session)
+    Checking loom-mcp v0.0.0 (<home>/loom-judge/8e8e92ce-src-90a3b32e9751/crates/loom-mcp)
+    Checking loom-gateway v0.0.0 (<home>/loom-judge/8e8e92ce-src-90a3b32e9751/crates/loom-gateway)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 44.47s
+EXIT-check=0
+EXIT=0

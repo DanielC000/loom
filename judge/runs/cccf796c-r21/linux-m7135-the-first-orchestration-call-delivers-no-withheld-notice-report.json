@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7135-the-first-orchestration-call-delivers-no-withheld-notice",
+  "firstPass": "killed",
+  "scenario": "db-boot-sweep-with-no-live-manager-files-the-withheld-event-over-a-garbage-marker-holds-the-nudge-and-delivers-it-once-on-the-resumed-managers-first-orchestration-call",
+  "check": "the resumed manager is told ONCE on its first orchestration call: the project, the unreadable record, the checkout-first order and the reset route -- expected [1,true,true,true,true] got [0,null,null,null,null]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the resumed manager is told ONCE on its first orchestration call: the project, the unreadable record, the checkout-first order and the reset route -- expected [1,true,true,true,true] got [0,null,null,null,null]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the resumed manager is told ONCE on its first orchestration call: the project, the unreadable record, the checkout-first order and the reset route -- expected [1,true,true,true,true] got [0,null,null,null,null]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "036132dfe417d0a56b6d46e7a554f5b6bcc36c60",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-12T17:19:29.182Z"
+ }
+]

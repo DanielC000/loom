@@ -1,0 +1,14 @@
+# test: -p loom-gateway --lib vault_guard:: vault_routes::
+diff --git a/a/crates/loom-gateway/src/vault_guard.rs b/b/crates/loom-gateway/src/vault_guard.rs
+index c9caa14..952b5de 100644
+--- a/a/crates/loom-gateway/src/vault_guard.rs
++++ b/b/crates/loom-gateway/src/vault_guard.rs
+@@ -28,7 +28,7 @@ pub(crate) fn resolve(vault: &Path, rel: &str) -> Option<PathBuf> {
+ /// The root joined with `rel`, collapsed lexically over the WHOLE path: only the final result has to lie inside the root, as in TS, so a
+ /// `..` may step out and back in (`../<vault-dir>/note.md`). Refused: NUL, `:` on Windows, an absolute path, a prefix.
+ pub(super) fn join_inside(root: &Path, rel: &str) -> Option<PathBuf> {
+-    if rel.contains('\0') || (cfg!(windows) && rel.contains(':')) {
++    if rel.contains('\0') {
+         return None;
+     }
+     let mut out = root.to_path_buf();

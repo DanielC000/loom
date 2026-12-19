@@ -1,0 +1,17 @@
+judge: target=unset elements=2 daemon=C:\hostedtoolcache\windows\node\22.23.5\x64\node.exe D:\a\loom\loom\packages\daemon\.judge-mutant-m94-graceful-stop-never-escalates\index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+FAIL  session-stop-escalates-and-reaps-descendants  a graceful stop of an engine that ignores Ctrl-C escalates to a hard kill, and no process of the session survives  (6 checks, 91921ms)
+        x the engine that ignores Ctrl-C is stopped anyway
+        x neither the engine nor its descendant survives the stop -- expected [false,false] got [true,true]
+        ! Error: timed out waiting for engine relaunched |     at waitFor (file:///D:/a/loom/loom/judge/lib/client.mjs:32:9) |     at async Object.run (file:///D:/a/loom/loom/judge/scenarios/sessions.mjs:110:5) |     at async runScenarios (file:///D:/a/loom/loom/judge/lib/runner.mjs:283:9)
+
+pid-reuse verdicts (this process only; a shard prints its own): 1 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 6 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:7336) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] session-stop-escalates-and-reaps-descendants: kept D:\a\loom\loom\out-kept-failures\session-stop-escalates-and-reaps-descendants-1797204006592.log
+
+EXIT=1

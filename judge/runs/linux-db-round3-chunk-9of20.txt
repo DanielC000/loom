@@ -1,0 +1,62 @@
+chunk 9/20: 27 of 531 scenarios
+merge-gate-status-and-gate-next
+companion-auto-recycle-flag-rules
+db-legacy-capability-rows-are-rewritten-only-when-pristine
+db-delivered-credentials-outlive-their-asking-session-and-agent-but-not-their-project
+db-binding-a-project-pins-its-repo-and-deleting-it-retires-the-pin
+merge-staged-residue-of-a-dead-squash-refuses-the-next-merge-until-a-human-clears-it
+merge-gate-does-not-skip-a-docs-only-diff-in-a-repo-whose-tests-read-docs-or-that-is-not-js-ts
+mcp-merge-by-a-foreign-manager-is-refused-and-never-cached
+mcp-deferral-behind-a-request-marks-an-unfireable-one-stuck
+mcp-project-configure-description-lists-only-keys-the-tool-accepts
+orch-manager-writes-stay-inside-its-own-project
+companion-write-routes-refuse-a-non-assistant-session
+cli-update-refuses-while-a-daemon-with-no-pid-record-will-not-stop
+ws-frame-size-cap-closes-an-oversized-frame-with-1009
+rest-remote-head-is-admitted-for-two-reads-only
+companion-bindings-senders-home-pairing
+contract-responses-tasks-memory-wake
+e2e-board-done-window
+e2e-profile-document-conversion-and-agent-connection-grant
+profiles-edit-reset-and-adopt-guards
+merge-quarantine-batch-present-index-lock
+orch-peer-message-tools
+persist-graceful-shutdown-exit
+rest-task-crud
+session-rate-limit-clear-and-modal-hold
+setup-project-configure-update-archive
+vault-write-tree-raw-and-guards
+
+(node:25900) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  merge-gate-status-and-gate-next  the merge-gate status reports cadence and counters, gate-next marks the next landing as gated, and unknown projects or repos are 404  (9 checks, 882ms)
+PASS  companion-auto-recycle-flag-rules  the auto-recycle flag defaults off, persists both ways, refuses non-booleans, unknown, non-companion and unconfigured targets, and the ordinary config PUT can neither set nor clear it  (18 checks, 4631ms)
+PASS  db-legacy-capability-rows-are-rewritten-only-when-pristine  at boot a github capability row still on the old npx shape moves to the managed binary, an image-gen row on the old npx shape moves to the pinned npm install, a hand-customised or differently-kinded row is left byte for byte as it was, and a second boot changes nothing  (7 checks, 4122ms)
+PASS  db-delivered-credentials-outlive-their-asking-session-and-agent-but-not-their-project  a delivered credential keeps delivering, unrevoked and byte-for-byte the same sealed value, after the session or the agent that asked for it is deleted (its Request goes, the delivery stays); deleting the whole project removes it  (13 checks, 15439ms)
+PASS  db-binding-a-project-pins-its-repo-and-deleting-it-retires-the-pin  creating a project pins the real top level of its primary repo and of each extra repo at bind time, without a pin for a repo that is not bound, and deleting the project retires its own pins and no other project's  (7 checks, 1223ms)
+PASS  merge-staged-residue-of-a-dead-squash-refuses-the-next-merge-until-a-human-clears-it  a squash of one branch left staged in the canonical checkout makes the next confirm refuse with a deliberate not-the-branch's-fault wording, leaves the residue and main as they were and lands nothing under the second branch, and the same confirm merges once the residue is reset  (10 checks, 42562ms)
+PASS  merge-gate-does-not-skip-a-docs-only-diff-in-a-repo-whose-tests-read-docs-or-that-is-not-js-ts  a docs-only branch still runs the gate when a test in the repo reads docs/ and when the repo's only source file is Python, so the skip is never certified for a project the scan cannot vouch for  (2 checks, 47844ms)
+PASS  mcp-merge-by-a-foreign-manager-is-refused-and-never-cached  another project's manager is refused worker_merge, worker_merge_confirm and a merge_batch naming a worker it does not own, nothing lands, and the owner's own confirm afterwards lands the worker fresh instead of replaying the refusal  (8 checks, 28809ms)
+PASS  mcp-deferral-behind-a-request-marks-an-unfireable-one-stuck  a card deferred until a request is answered reads stuck when that request was dismissed, never existed or is a notice, and not stuck while it is pending or once it is answered, and a gate-fail-naming deferral is never stuck even with a dismissed request's id as its key  (25 checks, 5173ms)
+PASS  mcp-project-configure-description-lists-only-keys-the-tool-accepts  the settable-keys sentence of project_configure on the Lead and on the Setup Assistant names keys the tool accepts as top-level keys (an unknown key is the one refused with the valid-key list) and does not advertise keys it refuses: sessionEnv on the Setup Assistant and harness on the Lead  (16 checks, 9084ms)
+PASS  orch-manager-writes-stay-inside-its-own-project  a manager's agent, schedule and profile writes refuse a foreign project's agent or schedule, name the blocking foreign or archived reference on profile_delete, and leave the foreign state untouched  (25 checks, 6024ms)
+PASS  companion-write-routes-refuse-a-non-assistant-session  the companion bindings, allowed-senders and pairing writes refuse a worker session with 400 and an unknown session with 404, write nothing, and still accept an assistant session  (10 checks, 5065ms)
+PASS  cli-update-refuses-while-a-daemon-with-no-pid-record-will-not-stop  loom update against a daemon that answers on the port, has no PID record and ignores the shutdown hook exits 1 refusing to update and naming the still-running daemon, never reaches the npm install step and never signals the daemon  (6 checks, 92ms)
+PASS  ws-frame-size-cap-closes-an-oversized-frame-with-1009  a /ws/fleet or /ws/term frame over 8 MiB is closed 1009 and its payload never acted on, a frame just under it is processed and the socket stays open, and the daemon serves a new socket afterwards  (9 checks, 6054ms)
+PASS  rest-remote-head-is-admitted-for-two-reads-only  through the proxy listener a HEAD of the raw vault file and of a question attachment reaches its Tier-1 read (with the real Content-Length), no other HEAD does, and neither route is opened to another method  (11 checks, 2349ms)
+PASS  companion-bindings-senders-home-pairing  a chat binding needs a companion, a channel, a numeric DM chat id and a scope, a route binds once, allowed senders and pairing codes validate, and a home needs a live binding  (33 checks, 4655ms)
+PASS  contract-responses-tasks-memory-wake  the project memory tools, the wake timers, the card's requests and the decision lookup answer with their full pinned response shapes  (13 checks, 4679ms)
+PASS  e2e-board-done-window  GET board?doneLimit=N windows only the done lane, reports the true doneTotal and effective doneLimit, and fails open on garbage  (11 checks, 120ms)
+PASS  e2e-profile-document-conversion-and-agent-connection-grant  documentConversion reads back on the profile after a PUT and clears again, and a connection grant is stored on the AGENT row while the bound profile gains nothing  (13 checks, 46ms)
+PASS  profiles-edit-reset-and-adopt-guards  a bundled profile edit is validated and marks it customized, reset restores it, and bundled-only operations refuse a user profile  (21 checks, 1141ms)
+PARTIAL  merge-quarantine-batch-present-index-lock  a real .git/index.lock in the canonical repo refuses a batch before anything is assembled, raises no latch, and the same batch lands both branches once the lock is gone  (1 checks, 1 SKIPPED, 4802ms)
+        ~ SKIPPED the batch landing -- this host's git lacks merge-tree --write-tree (needs git >= 2.38)
+PASS  orch-peer-message-tools  peer tools appear only once the owner links two projects; a manager messages its linked peer, cannot reach an unlinked, unknown or own project, and reads delivery status only for its own messages  (12 checks, 13857ms)
+PASS  persist-graceful-shutdown-exit  POST /internal/shutdown stops the process cleanly with exit code 0  (4 checks, 1024ms)
+PASS  rest-task-crud  task create/get/move/validation/delete  (10 checks, 54ms)
+PASS  session-rate-limit-clear-and-modal-hold  clearing a rate limit answers the session row, releasing a modal hold needs a held session, and both refuse an unknown session  (6 checks, 4531ms)
+PASS  setup-project-configure-update-archive  project_configure merges and guards the agent config tier, project_update is atomic, and project_archive refuses the reserved home  (27 checks, 4761ms)
+PASS  vault-write-tree-raw-and-guards  vault files are created, overwritten, read, served raw under a sandbox policy and deleted, each write commits to the vault's git, and escapes and gaps are refused  (26 checks, 360ms)
+
+27/27 scenarios green, 353 checks, 1 skipped, 0 engines outlived a stop, 0 engines stuck
+CHUNK 9/20 EXIT=0

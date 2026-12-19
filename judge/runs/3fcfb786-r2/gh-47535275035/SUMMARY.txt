@@ -1,0 +1,15 @@
+sourceTree=a70acacc6c9358857a8708d6c15e1d7ea399a3dd
+jobsPlanned=2
+mode=cargo
+tag=cargo
+oses=windows,linux
+packages=loom-gateway
+locked=true
+testFilter=an_ipv6_bind_host_is_dual_stack_so_an_ipv4_client_reaches_it,a_bind_failure_is_a_refusal_naming_the_address,a_header_block_that_is_not_finished_in_10_seconds_is_cut
+expectTests=an_ipv6_bind_host_is_dual_stack_so_an_ipv4_client_reaches_it,a_header_block_that_is_not_finished_in_10_seconds_is_cut
+coverage=PARTIAL, the listed packages or filter only
+requestFile=given with --request: the plan and the cargo checks come from that file, the snapshot itself was not checked
+complete=yes
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+linux-cargo	EXIT=0	tests=3 passed, 0 failed, 0 ignored	fileSymlink=ok	junction=ok	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=c4e6b0e3955f918ef7d3a5a8bc9d728dd23a6dbd	run=47535275035.1
+windows-cargo	EXIT=0	tests=3 passed, 0 failed, 0 ignored	fileSymlink=ok	junction=ok	image=win25-vs2026/20261129.326.1	git version 2.56.1.windows.1	node v22.23.5	pnpm 10.6.4	sourceTip=c4e6b0e3955f918ef7d3a5a8bc9d728dd23a6dbd	run=47535275035.1

@@ -1,0 +1,328 @@
+RAM-GATE FreePhysicalMemory=27209836KB min=524288KB waited=0s at 2026-12-19T08:47:10.246Z
+# source sha (git get-tar-commit-id of the uploaded archive): a2e1afee7e3c7afce4234440f046894c55f51ffc
+# leg: tests-loom  args: boot
+DISK-FREE-KB 95808596
+MEM MemAvailable: 11113856 kB
+   Compiling tokio v1.54.1
+   Compiling loom-fspath v0.0.0 (<home>/loom-judge/7333f094-r12/tree-tests-loom/crates/loom-fspath)
+   Compiling loom-sqlite-handle v0.0.0 (<home>/loom-judge/7333f094-r12/tree-tests-loom/crates/loom-sqlite-handle)
+   Compiling regex-syntax v0.8.11
+   Compiling loom-authz v0.0.0 (<home>/loom-judge/7333f094-r12/tree-tests-loom/crates/loom-authz)
+   Compiling loom-contract v0.0.0 (<home>/loom-judge/7333f094-r12/tree-tests-loom/crates/loom-contract)
+   Compiling regex-automata v0.4.18
+   Compiling loom v0.0.0 (<home>/loom-judge/7333f094-r12/tree-tests-loom/crates/loom)
+   Compiling sysinfo v0.40.5
+   Compiling matchers v0.2.0
+   Compiling tracing-subscriber v0.3.23
+   Compiling hyper v1.12.0
+   Compiling tokio-util v0.7.20
+   Compiling tokio-stream v0.1.19
+   Compiling loom-pty v0.0.0 (<home>/loom-judge/7333f094-r12/tree-tests-loom/crates/loom-pty)
+   Compiling hyper-util v0.1.21
+   Compiling rmcp v3.10.0
+   Compiling tokio-tungstenite v0.29.0
+   Compiling loom-skills v0.0.0 (<home>/loom-judge/7333f094-r12/tree-tests-loom/crates/loom-skills)
+   Compiling loom-setup-host v0.0.0 (<home>/loom-judge/7333f094-r12/tree-tests-loom/crates/loom-setup-host)
+   Compiling loom-store v0.0.0 (<home>/loom-judge/7333f094-r12/tree-tests-loom/crates/loom-store)
+   Compiling loom-keys v0.0.0 (<home>/loom-judge/7333f094-r12/tree-tests-loom/crates/loom-keys)
+   Compiling tower v0.5.3
+   Compiling loom-engine v0.0.0 (<home>/loom-judge/7333f094-r12/tree-tests-loom/crates/loom-engine)
+   Compiling axum v0.8.9
+   Compiling tokio-rustls v0.26.6
+   Compiling loom-session v0.0.0 (<home>/loom-judge/7333f094-r12/tree-tests-loom/crates/loom-session)
+   Compiling loom-mcp v0.0.0 (<home>/loom-judge/7333f094-r12/tree-tests-loom/crates/loom-mcp)
+   Compiling loom-gateway v0.0.0 (<home>/loom-judge/7333f094-r12/tree-tests-loom/crates/loom-gateway)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1m 25s
+     Running unittests src/lib.rs (<home>/loom-judge/7333f094-target/debug/deps/loom-59a9d8ffcdc18a14)
+
+running 110 tests
+test boot::pin_tests::a_held_lock_moved_along_with_a_retargeted_home_is_refused_by_the_pin_alone ... ok
+test boot::pin_tests::a_backup_source_opened_in_another_home_while_the_directories_were_renamed_is_refused_after_they_come_back ... ok
+test boot::pin_tests::a_stop_between_two_stages_after_a_swap_writes_no_marker_into_the_swapped_home ... ok
+test boot::pin_tests::a_stop_between_two_stages_of_an_unswapped_boot_writes_the_marker ... ok
+test boot::pin_tests::a_backup_source_opened_in_another_home_while_the_link_was_away_is_refused_after_the_link_comes_back ... ok
+test boot::pin_tests::a_lock_file_swapped_for_a_link_to_the_protected_lock_is_refused_before_the_skill_seed ... ok
+test boot::pin_tests::a_loom_db_that_is_a_link_is_refused_with_its_own_reason ... ok
+test boot::pin_tests::a_stop_after_a_pin_refusal_writes_no_marker ... ok
+test boot::pin_tests::a_backup_source_opened_while_the_link_was_away_really_holds_the_other_homes_file ... ok
+test boot::pin_tests::a_backup_source_opened_while_the_directories_were_renamed_really_holds_the_other_homes_file ... ok
+test boot::pin_tests::a_swap_that_stays_in_place_through_the_db_open_is_refused_before_any_statement ... ok
+test boot::pin_tests::a_store_opened_in_another_home_while_the_directories_were_renamed_is_refused_after_they_come_back ... ok
+test boot::pin_tests::a_store_opened_in_another_home_while_the_link_was_away_is_refused_after_the_link_comes_back ... ok
+test boot::pin_tests::a_swap_to_another_plain_home_is_refused_by_the_pin_before_the_skill_seed ... ok
+test boot::pin_tests::a_swap_to_the_protected_home_after_the_backup_source_opens_is_refused ... ok
+test boot::pin_tests::a_swap_to_the_protected_home_after_the_db_open_is_refused_before_any_statement ... ok
+test boot::pin_tests::a_swap_to_another_plain_home_is_refused_by_the_pin_after_the_db_open ... ok
+test boot::pin_tests::a_swap_to_the_protected_home_before_ensure_dirs_is_refused ... ok
+test boot::pin_tests::a_swap_to_the_protected_home_before_the_backup_is_refused ... ok
+test boot::pin_tests::a_swap_to_the_protected_home_before_the_db_open_is_refused ... ok
+test boot::pin_tests::a_store_opened_while_the_directories_were_renamed_really_holds_the_other_homes_file ... ok
+test boot::pin_tests::a_store_opened_while_the_link_was_away_really_holds_the_other_homes_file ... ok
+test boot::pin_tests::a_boot_cancelled_while_the_migrations_run_leaves_the_connection_open has been running for over 60 seconds
+test boot::pin_tests::a_boot_with_no_swap_asserts_at_every_stage_in_order has been running for over 60 seconds
+test boot::pin_tests::a_home_sent_away_and_back_before_the_marker_stage_reads_the_marker_from_the_claimed_home has been running for over 60 seconds
+test boot::pin_tests::a_refusal_at_the_marker_read_stops_the_boot_before_the_loopback_secret has been running for over 60 seconds
+test boot::pin_tests::a_refused_stop_after_the_store_opened_does_not_close_the_store has been running for over 60 seconds
+test boot::pin_tests::a_stop_after_a_clean_boot_writes_the_marker has been running for over 60 seconds
+test boot::pin_tests::a_store_closed_after_a_swap_leaves_the_protected_wal_alone_with_no_stop_involved has been running for over 60 seconds
+test boot::pin_tests::a_swap_to_another_plain_home_before_the_loopback_secret_writes_no_key_there has been running for over 60 seconds
+test boot::pin_tests::a_swap_to_another_plain_home_before_the_marker_job_leaves_its_marker_alone has been running for over 60 seconds
+test boot::pin_tests::a_swap_to_another_plain_home_before_the_marker_read_leaves_its_marker_alone has been running for over 60 seconds
+test boot::pin_tests::a_swap_to_another_plain_home_before_the_secret_job_leaves_its_empty_key_alone has been running for over 60 seconds
+test boot::pin_tests::a_swap_to_another_plain_home_before_the_secret_job_writes_no_key_there has been running for over 60 seconds
+test boot::pin_tests::a_boot_cancelled_while_the_migrations_run_leaves_the_connection_open ... ok
+test boot::pin_tests::a_swap_to_the_protected_home_before_the_loopback_secret_writes_no_key_there has been running for over 60 seconds
+test boot::pin_tests::a_refusal_at_the_marker_read_stops_the_boot_before_the_loopback_secret ... ok
+test boot::pin_tests::a_swap_to_another_plain_home_before_the_loopback_secret_writes_no_key_there ... ok
+test boot::pin_tests::a_store_closed_after_a_swap_leaves_the_protected_wal_alone_with_no_stop_involved ... ok
+test boot::pin_tests::a_refused_stop_after_the_store_opened_does_not_close_the_store ... ok
+test boot::pin_tests::a_swap_to_the_protected_home_before_the_skill_seed_is_refused ... ok
+test boot::pin_tests::a_boot_with_no_swap_asserts_at_every_stage_in_order ... ok
+test boot::pin_tests::a_swap_to_another_plain_home_before_the_marker_read_leaves_its_marker_alone ... ok
+test boot::pin_tests::a_swap_to_another_plain_home_before_the_secret_job_writes_no_key_there ... ok
+test boot::pin_tests::a_swap_to_another_plain_home_before_the_marker_job_leaves_its_marker_alone ... ok
+test boot::pin_tests::a_swap_to_the_protected_home_before_the_loopback_secret_writes_no_key_there ... ok
+test boot::pin_tests::a_swap_to_another_plain_home_before_the_secret_job_leaves_its_empty_key_alone ... ok
+test boot::pin_tests::a_stop_after_a_clean_boot_writes_the_marker ... ok
+test boot::pin_tests::a_home_sent_away_and_back_before_the_marker_stage_reads_the_marker_from_the_claimed_home ... ok
+test boot::pin_tests::a_swap_to_the_protected_home_before_the_marker_job_leaves_its_marker_alone ... ok
+test boot::pin_tests::home_guard::a_store_opened_in_another_home_while_the_link_was_away_is_refused_by_the_shared_guards_opened_check ... ok
+test boot::pin_tests::home_guard::a_store_opened_while_the_directories_were_renamed_is_refused_by_the_shared_guards_opened_check ... ok
+test boot::pin_tests::a_swap_to_the_protected_home_before_the_marker_read_leaves_its_marker_alone ... ok
+test boot::pin_tests::a_swap_to_the_protected_home_before_the_secret_job_leaves_its_empty_key_alone ... ok
+test boot::pin_tests::a_swap_to_the_protected_home_before_the_secret_job_writes_no_key_there ... ok
+test boot::pin_tests::home_guard::a_store_opened_in_a_plain_home_passes_the_shared_guards_opened_check ... ok
+test boot::pin_tests::a_teardown_stop_after_a_swap_to_another_plain_home_writes_no_marker_and_leaves_that_home_alone ... ok
+test boot::pin_tests::a_teardown_stop_after_a_swap_to_the_protected_home_writes_no_marker_and_leaves_its_wal_alone ... ok
+test boot::pin_tests::the_claim_checks_and_the_pin_are_one_awaited_job ... ok
+test boot::tests::a_held_job_keeps_the_home_claimed_after_its_caller_is_gone_until_it_returns ... ok
+test boot::tests::a_home_swapped_for_a_link_between_the_check_and_the_claim_is_refused_before_any_store_opens ... ok
+test boot::tests::a_lock_file_replaced_by_a_link_after_the_claim_is_refused ... ok
+test boot::tests::a_lock_file_that_is_a_hard_link_to_a_protected_lock_is_refused ... ok
+test boot::tests::a_lock_file_that_is_a_link_to_a_protected_lock_is_refused_at_the_claim ... ok
+test boot::pin_tests::backup_guard::a_claim_taken_before_the_store_closed_keeps_the_home_locked_until_it_is_dropped ... ok
+test boot::pin_tests::a_teardown_stop_on_an_unswapped_home_writes_the_marker_and_the_close_removes_the_wal ... ok
+test boot::tests::a_swap_in_and_out_around_the_claim_that_leaves_another_lock_file_is_refused ... ok
+test boot::tests::a_swap_in_and_out_around_the_claim_that_leaves_no_lock_file_is_refused ... ok
+test env::tests::the_settle_timeout_defaults_to_the_longer_boot_wait_plus_ten_seconds ... ok
+test recover::nul_scan::prepass::tests::a_scan_is_started_only_after_an_unclean_stop_and_only_for_a_boot_with_workers ... ok
+test recover::task::tests::the_scan_the_boot_started_is_awaited_by_the_pass_and_its_finding_reaches_the_executor ... ok
+test boot::pin_tests::backup_guard::a_periodic_tick_after_the_directories_were_renamed_and_back_copies_and_rotates_nothing ... ok
+test boot::pin_tests::home_guard::a_held_lock_moved_along_with_a_retargeted_home_refuses_the_shared_guard_by_the_boots_pin ... ok
+test boot::pin_tests::home_guard::a_swap_to_another_plain_home_after_the_boot_refuses_the_shared_guard ... ok
+test boot::pin_tests::backup_guard::a_periodic_tick_while_the_home_leads_elsewhere_is_refused_at_the_first_assertion ... ok
+test boot::pin_tests::backup_guard::a_pre_purge_backup_after_the_home_went_away_and_back_is_refused_and_writes_nothing ... ok
+test boot::pin_tests::backup_guard::a_pre_purge_backup_after_the_directories_were_renamed_and_back_is_refused_and_writes_nothing ... ok
+test boot::pin_tests::backup_guard::a_periodic_tick_after_the_store_closed_is_refused_as_a_released_pin ... ok
+test boot::pin_tests::backup_guard::a_periodic_tick_after_the_home_went_away_and_back_copies_and_rotates_nothing ... ok
+test boot::pin_tests::home_guard::a_swap_to_the_protected_home_after_the_boot_refuses_the_shared_guard ... ok
+test boot::pin_tests::home_guard::a_write_after_the_store_closed_is_refused_as_a_released_pin_and_does_not_mark_the_home_refused ... ok
+test boot::pin_tests::home_guard::an_opened_handle_checked_after_the_store_closed_is_refused_as_a_released_pin_and_does_not_mark_the_home_refused ... ok
+test boot::pin_tests::home_guard::an_unswapped_home_passes_the_shared_guard_as_a_concrete_type_and_as_the_trait_the_gateway_holds ... ok
+test resume::tests::fleet::the_boot_resume_starts_through_the_registry_so_the_task_claim_refuses_a_second_worker_of_the_task ... ok
+test resume::tests::kill_in_flight::a_boot_or_crash_recovery_pass_that_decided_before_a_kill_skips_the_worker_and_never_counts_a_crash ... ok
+test resume::tests::parked_hold::the_boot_fleet_resume_of_a_parked_row_starts_held ... ok
+test resume::tests::kill_in_flight::a_boot_pass_with_no_pause_check_of_its_own_is_held_by_the_pause_at_the_claim ... ok
+test scheduler::boot_tests::an_unusable_cadence_reads_as_the_default ... ok
+test resume::tests::kill_in_flight::a_boot_recovery_that_began_before_a_kill_resumes_its_manager_and_skips_its_worker ... ok
+test scheduler::boot_tests::the_caps_are_the_platform_override_before_the_default_and_the_cadence_is_the_watcher_setting ... ok
+test scheduler::boot_tests::the_gate_is_the_env_flag_or_the_resolved_flag_and_the_env_flag_is_only_the_literal_one ... ok
+test boot::tests::a_plain_home_boots_through_the_lock_identity_check ... ok
+test boot::tests::a_missing_home_created_between_the_check_and_the_claim_still_boots ... ok
+test boot::tests::a_home_reached_through_a_link_that_stays_boots ... ok
+test shutdown_marker::tests::the_boot_deletes_a_valid_signal_record_and_reads_it ... ok
+test shutdown_marker::tests::the_boot_deletes_a_record_it_cannot_use_and_reports_none ... ok
+test spawn::resolve::tests::only_a_worker_or_assistant_boot_cycle_target_is_pinned_to_auto ... ok
+test spawn::claude_bin::tests::the_real_path_is_searched_through_the_boot_snapshot ... ok
+test spawn::runs::tests::nothing_is_removed_while_the_session_boots ... ok
+test spawn::prepare::tests::the_boot_mode_the_disallow_list_and_the_name_flag_follow_their_inputs ... ok
+test resume::tests::recycle_settle::halted::a_halt_files_both_nudge_rows_whole_and_leaves_the_halted_marker_to_the_boot ... ok
+test resume::tests::recycle_settle::halted::finish::a_claim_that_stopped_before_its_recovery_is_finished_at_the_next_boot_exactly_once ... ok
+test resume::tests::recycle_settle::halted::finish::a_boot_finish_started_before_the_recovery_pass_resumed_the_predecessor_files_no_died_alert ... ok
+test resume::tests::recycle_settle::halted::finish::a_boot_finish_moves_the_exited_workers_too_and_its_nudge_says_how_many_came_back_live_and_exited ... ok
+test start::tests::the_boot_built_sources_resolve_from_the_boot_environment_and_store ... ok
+test start::tests::the_boot_built_token_check_reads_the_fixed_file_in_test_mode_only ... ok
+test stopping::tests::a_boot_that_finishes_is_handed_back ... ok
+test stopping::tests::a_signal_during_a_pending_boot_before_the_lock_writes_nothing ... ok
+test stopping::tests::a_signal_during_a_pending_boot_after_the_lock_ends_it_with_a_signal_marker ... ok
+test start::tests::the_boot_built_context_starts_a_session_over_the_environments_directories ... ok
+test spawn::sources::tests::the_boot_prewarm_returns_before_the_probe_ends_and_a_stop_ends_the_probe_and_its_child ... ok
+test resume::tests::recycle_settle::halted::finish::the_boot_finish_waits_for_the_recovery_pass_to_end ... ok
+test scheduler::tests::a_failed_boot_reconcile_never_arms_the_runner ... ok
+test start::tests::an_unexpected_exit_of_a_session_the_boot_built_context_runs_files_the_death_the_watcher_acts_on ... ok
+test start::tests::an_exit_after_the_draining_token_the_boot_built_context_was_given_fires_files_no_death ... ok
+test start::tests::a_turn_of_a_session_the_boot_built_context_runs_reaches_the_busy_column ... ok
+test scheduler::boot_tests::an_enabled_boot_with_no_gates_starts_nothing_and_a_disabled_one_starts_nothing_either ... ok
+test scheduler::tests::the_boot_reconcile_skips_a_missed_slot_and_records_it_for_an_enabled_schedule_only ... ok
+test scheduler::boot_tests::a_due_schedule_fires_a_live_manager_through_the_start_context_the_resume_service_and_the_host_main_builds ... ok
+test resume::tests::recycle_settle::halted::finish::a_stop_ends_the_background_finisher_and_leaves_the_hand_back_for_the_next_boot ... ok
+test resume::tests::recycle_settle::halted::owed::a_pre_boot_pair_whose_timestamp_is_later_than_the_boot_still_gets_the_boot_scope ... ok
+test resume::tests::recycle_settle::halted::finish::the_boot_finish_lists_nothing_until_the_recovery_pass_ended ... ok
+test resume::tests::recycle_settle::halted::finish::a_pair_retired_before_the_boot_is_finished_with_the_boot_scope_by_a_recycle_too ... ok
+
+test result: ok. 110 passed; 0 failed; 0 ignored; 0 measured; 1223 filtered out; finished in 114.37s
+
+     Running unittests src/main.rs (<home>/loom-judge/7333f094-target/debug/deps/loom-63d753124208919e)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/boot_order.rs (<home>/loom-judge/7333f094-target/debug/deps/boot_order-9119d97eacc3c9f5)
+
+running 25 tests
+test a_boot_refused_on_a_fresh_home_creates_no_directory ... ok
+test a_boot_dropped_after_the_claim_frees_the_home ... ok
+test a_boot_that_fails_after_the_claim_frees_the_home ... ok
+test a_link_at_the_skills_directory_fails_the_boot_naming_the_path_and_the_reason ... ok
+test a_boot_dropped_while_its_directories_job_runs_keeps_the_home_claimed_until_the_job_returns ... ok
+test a_boot_dropped_while_its_skill_seed_job_runs_keeps_the_home_claimed_until_the_job_returns ... ok
+test a_flag_off_first_boot_stamps_nothing_and_asks_for_the_launch ... ok
+test the_home_is_claimed_before_any_other_boot_write ... ok
+test a_first_boot_writes_no_snapshot_and_starts_the_ticker ... ok
+test a_second_boot_on_the_same_home_is_refused_and_writes_no_key ... ok
+test a_reboot_waits_out_a_child_that_holds_the_claim_and_a_bare_boot_is_refused ... ok
+test at_every_pause_a_probe_is_refused_exactly_when_the_boot_marks_the_home_locked ... ok
+test a_boot_dropped_while_its_marker_job_runs_keeps_the_home_claimed_until_the_job_returns ... ok
+test the_state_the_daemon_serves_asserts_the_boots_pin_until_the_store_closes ... ok
+test the_sources_the_real_builder_makes_get_their_version_only_from_the_boot_prewarm ... ok
+test a_permanent_delete_over_a_swapped_home_is_refused_by_the_boots_pin_and_deletes_nothing ... ok
+test a_boot_dropped_while_its_snapshot_job_runs_keeps_the_home_claimed_until_the_job_returns ... ok
+test a_boot_refused_by_the_home_lock_writes_nothing_under_the_home ... ok
+test recovery::a_second_boot_derives_nothing_because_nothing_is_left_live ... ok
+test a_boot_marks_the_sessions_the_last_run_left_live_exited_and_returns_them ... ok
+test recovery::a_halted_marker_left_by_a_prior_boot_is_continued_and_a_stale_one_is_cleared ... ok
+test a_suppressed_first_boot_spends_the_attempt_and_a_flag_off_boot_keeps_it ... ok
+test the_boot_snapshot_ignores_the_stored_override_and_only_the_ticker_follows_it ... ok
+test the_boot_consumes_whatever_marker_the_last_run_left_and_keeps_a_usable_one ... ok
+test the_boot_seeds_the_profiles_and_homes_and_a_second_boot_adds_nothing_in_both_dev_states ... ok
+
+test result: ok. 25 passed; 0 failed; 0 ignored; 0 measured; 37 filtered out; finished in 6.99s
+
+     Running tests/build_script.rs (<home>/loom-judge/7333f094-target/debug/deps/build_script-5a9ebdb272aa243d)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s
+
+     Running tests/cap_drain_registry.rs (<home>/loom-judge/7333f094-target/debug/deps/cap_drain_registry-d5d53ed406209694)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+     Running tests/claim_builder.rs (<home>/loom-judge/7333f094-target/debug/deps/claim_builder-b7644bc5542bafa2)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 21 filtered out; finished in 0.00s
+
+     Running tests/close_releases_home.rs (<home>/loom-judge/7333f094-target/debug/deps/close_releases_home-d29bc4d9818079b5)
+
+running 1 test
+test the_home_is_free_the_moment_a_booted_stores_close_returns ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.34s
+
+     Running tests/crash_surface.rs (<home>/loom-judge/7333f094-target/debug/deps/crash_surface-f89b950970884772)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+     Running tests/env_manifest.rs (<home>/loom-judge/7333f094-target/debug/deps/env_manifest-83a4263cc64f251a)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s
+
+     Running tests/failed_boot_release.rs (<home>/loom-judge/7333f094-target/debug/deps/failed_boot_release-feeb3d6d223d5385)
+
+running 1 test
+test every_boot_that_fails_after_the_claim_has_freed_the_home_when_prepare_returns ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/fleet_signals.rs (<home>/loom-judge/7333f094-target/debug/deps/fleet_signals-6a533806f76039ab)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+     Running tests/gitignore.rs (<home>/loom-judge/7333f094-target/debug/deps/gitignore-08b23e32a2926a5f)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+
+     Running tests/home_normalised_once.rs (<home>/loom-judge/7333f094-target/debug/deps/home_normalised_once-46a7a016b3fd6b00)
+
+running 2 tests
+test a_boot_on_a_dotdot_home_makes_the_folded_directory_and_no_stray_one ... ok
+test a_normal_home_boots_and_holds_its_lock ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.25s
+
+     Running tests/real_home_precheck.rs (<home>/loom-judge/7333f094-target/debug/deps/real_home_precheck-7e88566527e87d71)
+
+running 3 tests
+test a_refused_boot_on_a_missing_home_creates_nothing ... ok
+test a_refused_boot_leaves_an_existing_home_byte_untouched ... ok
+test the_opt_in_lets_the_boot_go_on_to_claim_the_home ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.19s
+
+     Running tests/recycle_carry.rs (<home>/loom-judge/7333f094-target/debug/deps/recycle_carry-e6e7de07622baa6d)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 17 filtered out; finished in 0.00s
+
+     Running tests/recycle_late.rs (<home>/loom-judge/7333f094-target/debug/deps/recycle_late-c589a82ccbea2a6b)
+
+running 2 tests
+test an_undispatched_nudge_leaves_the_halted_marker_set_and_the_completion_unfiled_for_a_later_boot ... ok
+test a_halted_recovered_lineage_with_no_live_predecessor_is_complete_after_one_boot_with_one_record ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 28 filtered out; finished in 0.26s
+
+     Running tests/resolve_spawn.rs (<home>/loom-judge/7333f094-target/debug/deps/resolve_spawn-d70dca979ce3c3f8)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s
+
+     Running tests/scheduler_surface.rs (<home>/loom-judge/7333f094-target/debug/deps/scheduler_surface-3f68baf08a79ff7f)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running tests/session_recorder.rs (<home>/loom-judge/7333f094-target/debug/deps/session_recorder-8249dd3c0cfd620b)
+
+running 1 test
+test a_boot_after_a_crash_mid_turn_recovers_the_session_busy_and_one_that_was_idle_not ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 28 filtered out; finished in 0.40s
+
+     Running tests/skill_warning.rs (<home>/loom-judge/7333f094-target/debug/deps/skill_warning-dd3bde1a50d231c1)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s
+
+     Running tests/spawn_world.rs (<home>/loom-judge/7333f094-target/debug/deps/spawn_world-303a105cb59295cd)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 0.00s
+
+   Doc-tests loom
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+EXIT-tests-loom=0
+EXIT=0
+EXIT=0

@@ -1,0 +1,9 @@
+RAM-GATE FreePhysicalMemory=3363092KB min=524288KB waited=1s at 2026-12-16T16:10:30.298Z
+judgebox run, commit d4a5118b9e8d5e3a30dc9df08338679f865230d9 (card 478f1246, leg build orig 100, --locked, nice 10, TMPDIR outside the checkout)
+/dev/nvme0n1p2  468G  336G  109G  76% /
+MEM MemAvailable: 9907336 kB
+   Compiling loom-session v0.0.0 (<home>/loom-judge/478f1246-box/crates/loom-session)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 10.65s
+  Executable tests/start_with.rs (target/debug/deps/start_with-99c12d65182e45a4)
+EXIT-build=0
+EXIT=0

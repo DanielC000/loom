@@ -1,0 +1,9 @@
+RAM-GATE FreePhysicalMemory=3196360KB min=524288KB waited=0s at 2026-12-06T22:18:48.393Z
+LANE-HELD lane 5 after 0s
+box-run: m.filter.split is not a function
+tar: <home>/loom-judge/r-db803c6586278d1f027c42ba126ee3ebfbbf3f16-989fdabd/out: Cannot open: No such file or directory
+tar: Error is not recoverable: exiting now
+tar: This does not look like a tar archive
+tar: Exiting with failure status due to previous errors
+ssh-run: judge exit 2, logs NOT fetched, tree db803c6586278d1f027c42ba126ee3ebfbbf3f16, kept $HOME/loom-judge/r-db803c6586278d1f027c42ba126ee3ebfbbf3f16-989fdabd on the box
+EXIT=2

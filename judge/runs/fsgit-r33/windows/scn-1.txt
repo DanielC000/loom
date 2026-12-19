@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=3810816KB min=2621440KB waited=1s at 2026-12-10T12:35:22.481Z
+unknown argument: --full
+usage: node judge/run.mjs [--filter <substr>[,...] | --scenario-id <id>[,...]] [--list] [--update-goldens] [--bail] [--coverage <out.json>] [--jobs <n>] [--shard <i>/<n>] [--skip-notes-check] [--mutant-run] [--help]
+exit: 0 all selected scenarios green; 1 any red; 2 usage or harness error. With no arguments it runs every scenario (a full judge).
+EXIT=2

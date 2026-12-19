@@ -1,0 +1,29 @@
+RAM-GATE FreePhysicalMemory=3592696KB min=524288KB waited=0s at 2026-12-17T01:57:32.294Z
+judgebox run, commit c0f6f04bc551e0b9c7ddeb720db4b80dd7ca0d42 tree 8356c4aaf8834a65fbd615e4dc700df041494e22 (card 070dec1a, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+/dev/nvme0n1p2  468G  413G   32G  93% /
+MEM MemAvailable: 10680380 kB
+Diff in <home>/loom-judge/070dec1a-fmt-4961/crates/loom/src/boot/pin_tests.rs:577:
+     let handled = stopped.is_ok_and(|ran| ran.is_none());
+     release.send(()).unwrap();
+     assert!(handled, "the stop ended the boot");
+-    assert!(swapped.fired.load(Ordering::SeqCst) && swapped.reached.load(Ordering::SeqCst), "the swap did not happen: this test proved nothing");
++    assert!(
++        swapped.fired.load(Ordering::SeqCst) && swapped.reached.load(Ordering::SeqCst),
++        "the swap did not happen: this test proved nothing"
++    );
+     let freed = HomeLock::acquire_once_released(&scene.claimed, HomeLock::RELEASE_BOUND).await;
+     assert!(freed.is_ok(), "the open job still holds the claim: {:?}", freed.err());
+     assert!(progress.home_refused(), "the stop was not refused");
+Diff in <home>/loom-judge/070dec1a-fmt-4961/crates/loom/src/stopping.rs:126:
+         }
+         let pin = self.pin.lock().unwrap_or_else(PoisonError::into_inner).clone();
+         match pin {
+-            Some(pin) => pin.assert(MARKER_STAGE).map_err(|refused| format!("[shutdown] the home is no longer the one that was claimed ({:?})", refused.kind)),
++            Some(pin) => pin
++                .assert(MARKER_STAGE)
++                .map_err(|refused| format!("[shutdown] the home is no longer the one that was claimed ({:?})", refused.kind)),
+             None => Err("[shutdown] the home pin was released".to_owned()),
+         }
+     }
+EXIT-fmt=1
+EXIT=1

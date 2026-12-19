@@ -1,0 +1,18 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  ws-companion-new-and-reset-archive-the-conversation-across-channels-clear-the-engine-and-ack-after-a-cleared-frame-while-an-unknown-command-stays-a-turn  '/new' and '/reset' on the owner's in-app chat send the engine '/clear' and never a turn, retain every earlier row of every channel in the closed conversation, open the next conversation holding only the ack, push a cleared frame before the ack frame, keep '/clear' out of history and frames, and an unrecognized slash word is still an ordinary turn  (11 checks, 11758ms)
+        x (3) the current conversation holds only the ack, tagged 2 -- expected [["🆕 Started a fresh conversation."],[2],["companion"]] got [["🆕 Started a fresh conversation."],[1],["companion"]]
+        x (3) conversation 1 is retained whole after the command: both rows, still tagged 1, the telegram one included -- expected [200,["hey from telegram","my name is Daniel"],true,true] got [200,["🆕 Started a fresh conversation."],true,false]
+        x (3) the history lists both conversations newest first, the old one closed with its true count and first-line preview and the new one open with the ack -- expected [[2,1],[false,true],[1,2],"my name is Daniel"] got [[1],[false],[1],null]
+        x (3) /reset opens conversation 3 holding only its ack -- expected [["🆕 Started a fresh conversation."],[3]] got [["🆕 Started a fresh conversation."],[1]]
+        ! TypeError: Cannot read properties of undefined (reading 'map') |     at texts (file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/5bd5c5582621/judge/scenarios/b1-rest-r11-companion-new.mjs:20:34) |     at Object.run (file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/5bd5c5582621/judge/scenarios/b1-rest-r11-companion-new.mjs:59:124) |     at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 11 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:45088) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] ws-companion-new-and-reset-archive-the-conversation-across-channels-clear-the-engine-and-ack-after-a-cleared-frame-while-an-unknown-command-stays-a-turn: kept <home>\AppData\Local\Temp\judge-failures\ws-companion-new-and-reset-archive-the-conversation-across-channels-clear-the-en-1795983787492.log
+
+EXIT=1

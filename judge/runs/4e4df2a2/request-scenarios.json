@@ -1,0 +1,8 @@
+{
+  "mode": "scenarios",
+  "oses": ["windows", "linux"],
+  "scenarios": ["session-start-ready"],
+  "target": "rust",
+  "tag": "4e4df2a2-scen",
+  "retention_days": 7
+}

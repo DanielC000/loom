@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m8701-broken-spawn-holdoff-always-elapsed",
+  "firstPass": "killed",
+  "scenario": "mcp-never-started-worker-draws-no-broken-spawn-notice-before-the-holdoff-and-one-from-the-recheck-timer-after-it",
+  "check": "(2) (setup) at each inside edge the worker's pending queue held exactly one entry (its held kickoff) and the manager was not busy -- [{\"atS\":21.873,\"turnSeq\":0,\"established\":true,\"queue\":[{\"id\":\"78c3acc6-0304-4769-97d4-82b380d061ac\",\"text\":\"## Worktree\\n- Edit only here (your cwd, on your assigned branch; never the main checkout): ",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(2) (setup) at each inside edge the worker's pending queue held exactly one entry (its held kickoff) and the manager was not busy -- [{\"atS\":21.807,\"turnSeq\":0,\"established\":true,\"queue\":[{\"id\":\"0307b389-c010-4b26-8bf0-a2e806a26dda\",\"text\":\"## Worktree\\n- Edit only here (your cwd, on your assigned branch; never the main checkout): ",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(2) (setup) at each inside edge the worker's pending queue held exactly one entry (its held kickoff) and the manager was not busy -- [{\"atS\":21.887,\"turnSeq\":0,\"established\":true,\"queue\":[{\"id\":\"3785a264-fc96-4fd5-9985-a706daf30bd5\",\"text\":\"## Worktree\\n- Edit only here (your cwd, on your assigned branch; never the main checkout): ",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "6ea29aa19c28b43061e50de2e4acadfd0d2f88ab",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-19T12:16:24.619Z"
+ }
+]

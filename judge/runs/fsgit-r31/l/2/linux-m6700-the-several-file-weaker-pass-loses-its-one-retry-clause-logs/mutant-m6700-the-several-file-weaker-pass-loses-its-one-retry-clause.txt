@@ -1,0 +1,17 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-1e725efcfd88f2a6ee7a1b195ac69f077260b30a-a2d469e7-lane1/packages/daemon/.judge-mutant-m6700-the-several-file-weaker-pass-loses-its-one-retry-clause/index.js
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+        > callSettled b1-fsgit-r30-batch-retry.mjs:31<-runner.mjs:281 merge_batch: answered 1709ms
+FAIL  merge-batch-retries-two-failing-files-together-in-one-retry-and-words-the-pass-for-both  a batch gate printing the failure line of two test files is retried for both together in one --only= retry, which passes and lands both branches with the two-file weaker-pass wording  (3 checks, 44798ms)
+        x the answer names both files, that the retry passed, and the two-file weaker-pass wording with the batch clause -- expected ["flaky-two-a,flaky-two-b",true,"⚠ WEAKER PASS: the first gate attempt failed; passed only after retrying 2 files together in ONE isolated retry ('flaky-two-a', 'flaky-two-b'). The cause is not established by this signal alone — plausible explanations include a timeout kill, host contention, an orde got ["flaky-two-a,flaky-two-b",true,"⚠ WEAKER PASS: the first gate attempt failed; passed only after retrying the files in isolation once. The cause is not established by this signal alone — plausible explanations include a timeout kill, host contention, an order-dependent/cross-test-pollution bug, or a
+        x the settled op carries the same two-file warning -- expected ["pass","flaky-two-a,flaky-two-b","⚠ WEAKER PASS: the first gate attempt failed; passed only after retrying 2 files together in ONE isolated retry ('flaky-two-a', 'flaky-two-b'). The cause is not established by this signal alone — plausible explanations include a timeout kill, host contention, an or got ["pass","flaky-two-a,flaky-two-b","⚠ WEAKER PASS: the first gate attempt failed; passed only after retrying the files in isolation once. The cause is not established by this signal alone — plausible explanations include a timeout kill, host contention, an order-dependent/cross-test-pollution bug, or
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 3 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:1161774) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] merge-batch-retries-two-failing-files-together-in-one-retry-and-words-the-pass-for-both: kept <home>/loom-judge/r-1e725efcfd88f2a6ee7a1b195ac69f077260b30a-a2d469e7/t/judge-failures/merge-batch-retries-two-failing-files-together-in-one-retry-and-words-the-pass-f-1796871972173.log
+
+EXIT=1

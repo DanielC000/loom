@@ -1,0 +1,8 @@
+RAM-GATE FreePhysicalMemory=4068848KB min=524288KB waited=0s at 2026-12-16T06:49:11.606Z
+judgebox run, commit d7a55580e3e8691cb0e9ac94809ecac3f32d9684 (card 4efe2dc4, leg build par 5, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 11467524 kB
+   Compiling sysinfo v0.40.5
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 59.92s
+  Executable unittests src/lib.rs (target/debug/deps/loom-087271962c320d92)
+EXIT-build=0
+EXIT=0

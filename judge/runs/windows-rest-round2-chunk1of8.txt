@@ -1,0 +1,131 @@
+chunk 1/8: 61 of 489 scenarios
+board-column-order
+merge-gate-status-and-gate-next
+oauth-callback-refuses-bad-requests
+audit-file-finding-on-the-dev-platform-home
+connections-ssh-repin-refusals-and-manual-edit-audit
+db-legacy-card-policy-waivers-created-at-boot
+db-legacy-pending-gate-ops-table-and-columns
+db-legacy-tasks-oldest-shape-backfills-and-keeps-cas
+db-question-of-a-gone-session-reads-orphaned-and-goes-with-its-session
+db-scheduler-fires-a-due-schedule-only-when-enabled
+db-a-plain-start-persists-forced-plain-and-resume-and-fork-never-adopt-a-reassigned-profile
+merge-canonical-unstaged-edit-on-a-branch-path-refuses-before-the-gate
+merge-batch-retains-a-worktree-edited-during-the-gate-and-removes-a-clean-one
+merge-unstaged-edits-and-a-moved-submodule-never-block-a-landing-and-survive-a-conflict-cleanup
+mcp-platform-role-is-never-minted-by-an-agent-path
+mcp-vault-path-never-aliases-or-contains-a-code-repo
+mcp-worker-spawn-refuses-bad-agents-and-tasks-without-side-effects
+mcp-deferral-behind-several-blockers-needs-all-of-them
+mcp-authenticated-request-redacts-the-secret-in-every-echoed-encoding
+mcp-agent-config-writes-refuse-a-human-only-permission-mode
+batch-merge-lands-oldest-work-first-skips-a-main-forward-merge-drops-a-content-merge-and-forfeits-when-main-moves
+orch-worker-advisories-short-hold-redirect-count-and-idle
+merge-gate-red-owed-gate-forces-a-landing-under-a-wide-interval
+worker-run-gate-pins-the-test-concurrency-env
+requests-amend-ownership-state-lineage-and-event
+rest-the-seeded-profiles-gate-the-platform-auditor-on-dev-mode-only
+hook-instructions-loaded-files-one-event-per-distinct-load
+rest-sessionenv-rotates-a-dotted-key-stored-before-the-guard-but-takes-no-new-one
+ws-companion-survives-malformed-frames
+rest-credential-ask-validates-its-env-var-name-and-provision-target
+rest-agent-credential-grants-are-validated-at-write-time
+ws-term-resizes-a-host-shell-for-well-formed-sizes-only
+tasks-version-counter-is-content-only
+companion-media-and-git-levers
+connections-oauth-create-and-consent-url
+contract-responses-workspace-auditor
+contract-worker-kickoff-full-text
+contract-tools-list-platform-dev
+e2e-archive-search-filters-server-side
+e2e-companion-heartbeat-default
+e2e-gateway-token-gate-and-tiers
+e2e-settings-platform-bounds-and-merge
+requests-input-and-note-only-answers
+skills-user-skill-lifecycle
+mcp-project-scoping
+merge-confirm-behind-main-needs-a-git-identity
+merge-quarantine-leaked-index-lock-removed-and-retried
+orch-project-update-and-archive
+orch-companion-memory
+orch-worker-reads-and-recovery
+worker-message-drain-sender-and-bounds
+platform-lead-manages-projects-agents-and-cards
+platform-git-and-vault-writes
+rest-agent-crud
+rest-project-config-override
+seq-session-lifecycle
+queue-human-entries-edit-reorder-delete
+session-spawn-env-scrub-and-disallowed-tools
+ws-fleet-deltas
+tasks-update-guards-and-versioning
+internal-routes-need-loopback-secret
+
+(node:6340) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  board-column-order  PUT columns/order reorders the columns by key, refuses a stale or malformed list, and an unknown project is 404  (9 checks, 1879ms)
+PASS  merge-gate-status-and-gate-next  the merge-gate status reports cadence and counters, gate-next marks the next landing as gated, and unknown projects or repos are 404  (9 checks, 158ms)
+PASS  oauth-callback-refuses-bad-requests  the OAuth callback is open (no bearer) and answers an HTML 400 for a missing code or state and for an unknown or used state  (5 checks, 7ms)
+PASS  audit-file-finding-on-the-dev-platform-home  audit_file_finding files a severity-tagged card onto the reserved Platform board once per title, refuses nothing it should accept, and an end_me with no scan report files its own low-severity finding  (11 checks, 20743ms)
+PASS  connections-ssh-repin-refusals-and-manual-edit-audit  a refused re-pin leaves the pin and the audit log alone, a PUT that moves the pin at an unchanged address is audited as a manual-edit re-pin, and other PUTs file nothing  (17 checks, 86ms)
+PASS  db-legacy-card-policy-waivers-created-at-boot  method: drop-table. A DB with none of the four card-policy tables gets them at boot with the project-scoped shapes, a waiver can be set, re-set with a new reason, revoked and set again, a retitle records the old title's match, and a further boot keeps the waiver and the match  (10 checks, 5998ms)
+FAIL  db-legacy-pending-gate-ops-table-and-columns  a DB with no pending-gate-ops table gets one at boot, a table in its original seven-column shape gains state, project, surfaced and verdict columns with legacy rows read as surfaced and pending, and a row settled before the verdict columns existed keeps its state and reads no verdict  (5 checks, 29740ms)
+        ! scenario left 1 fake engine process(es) alive after teardown: 27264
+PASS  db-legacy-tasks-oldest-shape-backfills-and-keeps-cas  a tasks table with none of the migrated columns opens in place: version backfills to 1 and gates edits by compare-and-set, merge and deferral provenance read null and are never invented, a hold gains a human holder, and deferred defaults off and survives omitted patches  (19 checks, 11699ms)
+PASS  db-question-of-a-gone-session-reads-orphaned-and-goes-with-its-session  a pending Request reads sessionOrphaned only when its asker is gone for good (resumability dead), not when it is merely stopped and resumable; deleting the asking session or its whole project removes the Request instead of failing on the foreign key  (8 checks, 25330ms)
+PASS  db-scheduler-fires-a-due-schedule-only-when-enabled  with the scheduler enabled a schedule that falls due while the daemon is up is fired: a schedule_fired event names it and a manager of its agent is started, flagged as scheduled and linked to that event, and when that manager recycles itself the successor keeps the scheduled flag  (9 checks, 34447ms)
+PASS  db-a-plain-start-persists-forced-plain-and-resume-and-fork-never-adopt-a-reassigned-profile  a plain start of an agent whose profile has a role records the session as forced plain with no role; after the agent is moved to another profile a resume and a fork of it do not pick up that profile's allowlist, and a stopped role-less session that was not forced plain is not given a reassigned profile's allowlist either; a fork of a row with no stored flag is stamped forced plain  (15 checks, 28408ms)
+PASS  merge-canonical-unstaged-edit-on-a-branch-path-refuses-before-the-gate  a canonical file edited but not staged on a path the branch also changes refuses the confirm before the gate runs, with the file untouched, the branch kept and a merge_rejected event, and a reason that sends the manager to the Platform Lead rather than to a rebase  (8 checks, 34349ms)
+PASS  merge-batch-retains-a-worktree-edited-during-the-gate-and-removes-a-clean-one  a merge_batch whose gate edits two candidates' worktrees without committing lands all three branches, keeps the two edited worktrees and their branches with the edited files listed on the landed rows, keeps the uncommitted files off main, and removes the clean third candidate's worktree and branch  (12 checks, 74172ms)
+PASS  merge-unstaged-edits-and-a-moved-submodule-never-block-a-landing-and-survive-a-conflict-cleanup  an unstaged edit to a tracked file and a submodule checked out ahead of its recorded commit do not block a landing and are left as they were, and a landing refused for a real conflict (before its squash phase), or because main gained a conflicting commit during the gate (a gate-base refusal before any write), leaves an unrelated unstaged edit untouched  (16 checks, 150579ms)
+PASS  mcp-platform-role-is-never-minted-by-an-agent-path  a platform-role profile is a legal profile that gives its agent a plain session without the platform router, and the Lead and the Setup Assistant both refuse session_spawn with role platform  (9 checks, 16613ms)
+PASS  mcp-vault-path-never-aliases-or-contains-a-code-repo  REST project create and every surface that rebinds a vault path (a manager's, the Lead's, the Setup Assistant's and the REST patch) refuse a vault path equal to, inside or above the project's code repo and accept a distinct one, leaving the old path in place  (19 checks, 17361ms)
+PASS  mcp-worker-spawn-refuses-bad-agents-and-tasks-without-side-effects  worker_spawn refuses an omitted, unknown, manager-role or platform-role agent, an unknown, foreign-project or done-lane task, and a held card (alone or also deferred), creating no session each time, while a deferred card spawns and agent names, slugs and task id prefixes resolve  (60 checks, 11185ms)
+PASS  mcp-deferral-behind-several-blockers-needs-all-of-them  a card deferred behind a list of blockers stays deferred until every one has landed, a dangling or zero-commit-closed blocker marks it stuck even with a healthy sibling, two open blockers are not stuck, a one-element or duplicated list collapses to a single id, an empty list is refused, and an unrelated update keeps the list  (13 checks, 6888ms)
+PASS  mcp-authenticated-request-redacts-the-secret-in-every-echoed-encoding  authenticated_request redacts the injected secret from the body, a header and a redirect location whatever encoding the upstream echoes it in (percent, html, json, base64 and an embedded basic header), for an api-key, a custom-header and a bearer connection, while unrelated text, a different case and near misses are left alone  (75 checks, 56236ms)
+PASS  mcp-agent-config-writes-refuse-a-human-only-permission-mode  a manager's project_update, the Setup Assistant's project_configure and project_update and the Lead's project_configure refuse permission.mode default, plan and bypassPermissions with the human-only wording and store nothing, while acceptEdits is still accepted and the human route accepts default and plan  (31 checks, 15645ms)
+warning: in the working copy of 'moved.txt', LF will be replaced by CRLF the next time Git touches it
+PASS  batch-merge-lands-oldest-work-first-skips-a-main-forward-merge-drops-a-content-merge-and-forfeits-when-main-moves  merge_batch lands branches oldest author date first whatever order they are named in, a branch carrying only a main-forward merge lands without it, a branch carrying a merge of other content is dropped, and a batch whose main moved during the gate is forfeited and lands nothing  (11 checks, 233103ms)
+PASS  orch-worker-advisories-short-hold-redirect-count-and-idle  worker_message carries no advisory on an idle delivery or a short hold, and worker_redirect's advisory names the exact discarded count and the re-send remedy only when something was discarded  (8 checks, 27138ms)
+PASS  merge-gate-red-owed-gate-forces-a-landing-under-a-wide-interval  under a wide interval a red gate that was owed refuses the landing and stays owed, and once repaired the very next landing runs it although the interval alone would not  (8 checks, 35732ms)
+PASS  worker-run-gate-pins-the-test-concurrency-env  the gate command a worker's run_gate runs sees exactly three test lanes in its environment  (3 checks, 27095ms)
+PASS  requests-amend-ownership-state-lineage-and-event  an amend keeps untouched fields, clears options with an empty list, is refused for another agent, a cancelled, answered or non-decision ask without touching the answer, and files a question_amended event with the new title  (13 checks, 11703ms)
+PASS  rest-the-seeded-profiles-gate-the-platform-auditor-on-dev-mode-only  without LOOM_DEV the profile list holds the Workspace Auditor and the Platform-lead rigs and not the Platform-audit one  (3 checks, 14ms)
+PASS  hook-instructions-loaded-files-one-event-per-distinct-load  an InstructionsLoaded hook files one instructions_loaded event naming the session, its manager and card with exactly the loaded file's fields, a repeat of the same file, memory type and reason files nothing, a different reason or file files another, optional fields the hook omits are absent, and a parentless session is its own manager  (22 checks, 21000ms)
+PASS  rest-sessionenv-rotates-a-dotted-key-stored-before-the-guard-but-takes-no-new-one  a project that already stores a dotted sessionEnv key (planted as an older release could have stored it) can rotate that key's value over the config PATCH and the engine sees the new value, while a new dotted key, alone or beside the rotation, is still refused naming it and nothing of that write is stored; a project that already stores a CLAUDE_CONFIG_DIR key gets no such rotation: rewriting its value is refused and the stored value stays  (12 checks, 10242ms)
+PASS  ws-companion-survives-malformed-frames  a /ws/companion socket that sends a bare null, number, string or array keeps its socket, and the next chat frame is still recorded in the companion's log, as is a later one  (7 checks, 1849ms)
+PASS  rest-credential-ask-validates-its-env-var-name-and-provision-target  a manager's credential ask is refused with the reserved-names text when its env-var name is a load-bearing, injection, proxy, billing or registry name (case-insensitive, by exact name or prefix), and accepted for a name that merely contains one, for the documented exact-name carve-outs and trimmed; a provisioning target needs a non-blank name and host  (12 checks, 8289ms)
+PASS  rest-agent-credential-grants-are-validated-at-write-time  a human's agent write grants a same-project or global connection, refuses a different project's connection (through connections and through a capability binding) naming the id and changing nothing, refuses reserved built-in capability slugs and bad shapes, and refuses a capability grant on a codex-profiled agent in either direction of a profile change  (40 checks, 2109ms)
+PASS  ws-term-resizes-a-host-shell-for-well-formed-sizes-only  a /ws/term resize frame with whole positive columns and rows inside the bounds resizes a host shell terminal (read back from the shell itself), while a string, negative, zero, huge, fractional or null dimension leaves the size as it was and the socket open, and a valid resize after them still works  (11 checks, 6048ms)
+PASS  tasks-version-counter-is-content-only  the task version advances on title/body writes only, a stale or omitted baseVersion returns the current task with distinct wording, and field moves never invalidate a composer's base  (16 checks, 5130ms)
+PASS  companion-media-and-git-levers  send_media delivers only files inside the configured roots, git_commit commits the granted repo with the owner's own message, and git_push confirms first and publishes the branch to its remote  (24 checks, 27476ms)
+PASS  connections-oauth-create-and-consent-url  an OAuth connection is validated and created, and its consent step answers a PKCE authorisation URL carrying a fresh state each time; the SonarQube validator checks its inputs  (14 checks, 42ms)
+PASS  contract-responses-workspace-auditor  the workspace auditor's session, skill and agent-prompt reads answer with their full pinned response shapes  (5 checks, 6981ms)
+PASS  contract-worker-kickoff-full-text  the kickoff of a worker whose agent has a startupPrompt, on a project with a reference repo, a registered second repo and a pinned memory note, is pinned in full  (8 checks, 29757ms)
+PASS  contract-tools-list-platform-dev  a platform lead's loom-platform tools/list on a dev daemon (LOOM_DEV=1), with its dev-gated tools, is pinned in full  (7 checks, 6650ms)
+PASS  e2e-archive-search-filters-server-side  GET /api/projects/:id/archive?q= filters by agent name and id case-insensitively, reports the filtered total, treats % and _ literally, and a blank q is no filter  (13 checks, 9744ms)
+PASS  e2e-companion-heartbeat-default  an unset heartbeat prompt reads back as raw null beside the resolved default and an explicit one is stored and clearable; a token is stored masked while the companion stays disabled  (11 checks, 564ms)
+PASS  e2e-gateway-token-gate-and-tiers  a remote request needs a valid gateway token (absent and wrong look identical), Tier-0 routes stay refused to a token holder, and the host must be the trusted one  (23 checks, 3877ms)
+PASS  e2e-settings-platform-bounds-and-merge  platform config PATCH: bounds in raw ms, whole-ms integers, sibling preservation, group clear, mutes, clamped resolve  (45 checks, 2075ms)
+PASS  requests-input-and-note-only-answers  an input ask takes a free-text note, a decision with options also accepts a note alone, and an option on an option-less ask is refused  (7 checks, 6127ms)
+PASS  skills-user-skill-lifecycle  a user skill is created, read, edited and deleted, names are validated, and the bundled-only operations refuse it  (23 checks, 159ms)
+PASS  mcp-project-scoping  a session's MCP tools only ever see its own project's board  (4 checks, 9871ms)
+PASS  merge-confirm-behind-main-needs-a-git-identity  confirming a worker whose file main also changed elsewhere is refused with git's own identity error while the canonical repo has no git identity, leaves main untouched, and merges once it has one  (6 checks, 34585ms)
+PASS  merge-quarantine-leaked-index-lock-removed-and-retried  a cleanup reset that hangs, is killed and leaves its index.lock behind has that lock removed and is retried once, so the merge fails as an ordinary squash-commit failure with a clean canonical tree  (7 checks, 75857ms)
+PASS  orch-project-update-and-archive  project_update renames the manager's own project and refuses another; project_archive archives it  (7 checks, 6310ms)
+PASS  orch-companion-memory  a companion's durable memory writes, overwrites, lists, reads and removes entries in a store no other companion shares  (9 checks, 1037ms)
+PASS  orch-worker-reads-and-recovery  a manager reads a worker's transcript and filed reports and runs the recovery levers on it, and cannot reach another project's worker  (23 checks, 35590ms)
+PASS  worker-message-drain-sender-and-bounds  queued agent messages from one sender coalesce into one turn up to a count and a byte bound; a different sender's message always gets its own turn  (6 checks, 36952ms)
+PASS  platform-lead-manages-projects-agents-and-cards  the Platform Lead creates and edits projects, agents, cards, profiles and schedules over MCP and REST sees every change  (47 checks, 7055ms)
+PASS  platform-git-and-vault-writes  git_create_branch, git_checkout, git_commit and git_push act on the project's repo and refuse unsafe input; vault_write confines itself to the vault and commits  (27 checks, 10444ms)
+PASS  rest-agent-crud  agent create/rename/duplicate-name/delete  (9 checks, 209ms)
+PASS  rest-project-config-override  project config PATCH deep-merges, unsets, validates and is history-tracked  (11 checks, 202ms)
+PASS  seq-session-lifecycle  seeded random session lifecycle sequences (seeds 20261111,20261115, 16-48 commands each, every command kind per seed): worker spawn (free, held, at the cap)/stop/recycle/resume and plain start/stop/resume/fork keep one live worker per task, the cap, and engine processes in step with the model  (52 checks, 186469ms)
+PASS  queue-human-entries-edit-reorder-delete  the human's queued composer messages can be edited, reordered and deleted while the session is busy, and edits of missing things say so  (19 checks, 45003ms)
+PASS  session-spawn-env-scrub-and-disallowed-tools  the engine's env drops the daemon's inherited Claude and Anthropic variables, and each role gets its own --disallowedTools set  (12 checks, 13220ms)
+PASS  ws-fleet-deltas  /ws/fleet says hello then pushes session upserts as sessions start  (3 checks, 621ms)
+PASS  tasks-update-guards-and-versioning  tasks_update moves fields without a version, demands baseVersion for a title or body write, appends instead of replacing, and refuses a truncating write, a bad title, an unknown lane and an unreasoned deferral  (38 checks, 5268ms)
+PASS  internal-routes-need-loopback-secret  every /internal route except the hook relay refuses a caller without the loopback secret, reads included, and the secret opens the read-only quarantine list  (13 checks, 40ms)
+
+60/61 scenarios green, 999 checks, 0 skipped
+CHUNK 1/8 EXIT=1

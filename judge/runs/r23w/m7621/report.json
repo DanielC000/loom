@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7621-platform-prompt-migration-refreshes-any-row-r23",
+  "firstPass": "killed",
+  "scenario": "db-platform-prompt-migration-refreshes-an-unedited-prior-prompt-leaves-an-edited-one-and-never-runs-twice",
+  "check": "(b) the user-edited Auditor prompt is left as it was -- expected \"Load your **/platform-audit** doctrine skill first — it is your operating manual (your read-and-file-only identity, the audit job, the hard injection rule, the findings format, and your boun",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(b) the user-edited Auditor prompt is left as it was -- expected \"Load your **/platform-audit** doctrine skill first — it is your operating manual (your read-and-file-only identity, the audit job, the hard injection rule, the findings format, and your boun",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(b) the user-edited Auditor prompt is left as it was -- expected \"Load your **/platform-audit** doctrine skill first — it is your operating manual (your read-and-file-only identity, the audit job, the hard injection rule, the findings format, and your boun",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "ac7a0bcafe59c21539c08cc59139674e7a25b8d4",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-17T00:48:52.534Z"
+ }
+]

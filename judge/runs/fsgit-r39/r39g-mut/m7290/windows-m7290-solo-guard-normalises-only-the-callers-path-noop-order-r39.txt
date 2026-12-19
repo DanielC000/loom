@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=13568936KB min=2621440KB waited=2s at 2026-12-13T14:16:00.509Z
+OK   m7290-solo-guard-normalises-only-the-callers-path-noop-order-r39  exit=1  killed (rule-3 confirmed) by landing-advances-the-watermark-after-a-no-op-rebind-to-the-trailing-separator-spelling-and-back-to-the-plain-repo-while-the-gate-runs: x (setup) the seeding landing merges and stores the watermark at the tip -- expected [true,"d1b4d0461dc9b40619de8656c5c802c6aaf25cad"] got [true,null]  295s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

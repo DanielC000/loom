@@ -1,0 +1,13 @@
+diff --git a/crates/loom-gateway/src/secret.rs b/crates/loom-gateway/src/secret.rs
+index 3dc8ba962..efef026bd 100644
+--- a/crates/loom-gateway/src/secret.rs
++++ b/crates/loom-gateway/src/secret.rs
+@@ -213,7 +213,7 @@ impl LoopbackSecret {
+             fs::create_dir_all(dir)?;
+         }
+         let secret = random_hex()?;
+-        replace_with(path, &secret, retry_limit, &mut || unique_tmp_path(path), seams)?;
++        replace_with(path, &secret, 0, &mut || unique_tmp_path(path), seams)?;
+         Ok(Self(secret.into()))
+     }
+ 

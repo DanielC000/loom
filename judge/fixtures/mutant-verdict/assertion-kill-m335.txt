@@ -1,0 +1,14 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  contract-responses-orchestration-project  the manager's agent, board column, schedule, request, escalation, event and gate-read tools answer with their full pinned response shapes  (15 checks, 8498ms)
+        x golden idle-report -- contract-responses-orchestration-project.idle-report.json
+golden 12 lines, actual 12 lines; first difference at line 5
+      "data": {
+        "recorded": true,
+  -     "state": "working",
+  -     "policy": "watching",
+  +     "policy": "watching",
+  +     "state": "working",
+        "snoozeUntil": null,
+        "unanswered": 0,
+
+0/1 scenarios green (stopped at first red: --bail), 15 checks, 0 skipped

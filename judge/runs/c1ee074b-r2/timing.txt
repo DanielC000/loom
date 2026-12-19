@@ -1,0 +1,20 @@
+RAM-GATE FreePhysicalMemory=3642316KB min=2621440KB waited=0s at 2026-12-04T05:02:56.184Z
+leg-lanes1: lanes=1 jobs=7 wall-seconds=2829 (2026-12-04T03:55:34.940Z to 2026-12-04T04:42:44Z)
+  linux-m00-control-identity lane 0 968s
+  linux-m247-quarantine-family-control lane 0 891s
+  linux-m229-quarantined-refusal-is-cached lane 0 466s
+  linux-m10-hook-token-is-mcp-token lane 0 79s
+  linux-m11-done-allowed-with-queued-direction lane 0 161s
+  linux-m12-redirect-keeps-queue lane 0 159s
+  linux-m13-harness-key-agent-settable lane 0 50s
+  sum of job seconds 2774
+leg-lanes3: lanes=3 jobs=7 wall-seconds=1144 (2026-12-04T04:42:50.567Z to 2026-12-04T05:01:55Z)
+  linux-m00-control-identity lane 0 966s
+  linux-m247-quarantine-family-control lane 1 897s
+  linux-m229-quarantined-refusal-is-cached lane 2 466s
+  linux-m12-redirect-keeps-queue lane 2 159s
+  linux-m11-done-allowed-with-queued-direction lane 1 161s
+  linux-m10-hook-token-is-mcp-token lane 0 79s
+  linux-m13-harness-key-agent-settable lane 0 49s
+  sum of job seconds 2777
+EXIT=0

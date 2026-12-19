@@ -1,0 +1,11 @@
+FINAL ROUND (lock ownership, vector, tool minors). Code commit: the branch tip's parent tree minus this file and the README row.
+judgebox (linux): cargo fmt --check = 0; clippy --workspace --all-targets -D warnings = 0; xtask check ok; xtask ci ok;
+  cargo test --workspace: all ok (loom-store lib 46 passed, tests/two_process 1 passed);
+  store-migration-compare: PASS fresh, few-migrations-old, oldest-shape, topics-era (161 sqlite_master rows, 58 tables, 15 probes, 0 differences).
+windows: cargo test -j 2 -p loom-store: lib 46 passed, tests/two_process 1 passed (raw FreePhysicalMemory 3417644 KB >= 2621440).
+vectors: regenerated on judgebox from the frozen source (same sourceSha256); the only change is the added "http://U+0661U+0662U+0663/" row.
+mutants (windows, db_thread tests):
+  lock taken after the open+migrate  -> RED a_held_home_is_refused_before_the_database_is_created
+  lock dropped when the thread starts (the old last-handle-drop behaviour) -> RED the_lock_outlives_the_last_handle_until_the_thread_closes_the_connection
+Not covered: a cancelled boot() mid-migration has no test (argued in the record).
+Not re-run this round: the 21 db-legacy fixtures, the slice compare and the mutant sets of the earlier logs (they ran at 537baa093).

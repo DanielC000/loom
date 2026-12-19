@@ -1,0 +1,20 @@
+RAM-GATE FreePhysicalMemory=1174880KB min=524288KB waited=0s at 2026-12-13T12:04:56.751Z
+collect: WARNING 7 file(s) would be over 200 characters under judge/runs/col-m3/; re-home them under short names before committing:
+  judge/runs/col-m3/linux-m7295-batch-advance-ignores-a-concurrent-writer-during-the-resolver-r39-failure-landing-keeps-a-concurrent-watermark-when-its-first-sight-resolver-read-is-held--1797159979396.txt (202 characters)
+  judge/runs/col-m3/linux-m7384-checkmainlinemove-returns-the-head-tip-when-the-facts-read-compare-a-failure-landing-files-nothing-off-the-old-watermark-when-a-human-reset-is-answered-durin-1797160062191.txt (205 characters)
+  judge/runs/col-m3/linux-m7384-checkmainlinemove-returns-the-head-tip-when-the-facts-read-compare-a-failure-landing-files-nothing-off-the-old-watermark-when-a-human-reset-is-answered-durin-1797160079763.txt (205 characters)
+  judge/runs/col-m3/linux-m7384-checkmainlinemove-returns-the-head-tip-when-the-facts-read-compare-a-failure-landing-files-nothing-off-the-old-watermark-when-a-human-reset-is-answered-durin-1797160106784.txt (205 characters)
+  judge/runs/col-m3/linux-m7384-checkmainlinemove-returns-the-head-tip-when-the-facts-read-compare-a-failure-landing-files-nothing-off-the-old-watermark-when-a-human-reset-is-answered-durin-1797160124115.txt (205 characters)
+  judge/runs/col-m3/linux-m7384-checkmainlinemove-returns-the-head-tip-when-the-facts-read-compare-a-failure-landing-files-nothing-off-the-old-watermark-when-a-human-reset-is-answered-durin-1797160168436.txt (205 characters)
+  judge/runs/col-m3/linux-m7384-checkmainlinemove-returns-the-head-tip-when-the-facts-read-compare-a-logs/mutant-m7384-checkmainlinemove-returns-the-head-tip-when-the-facts-read-compare-and-set-fails-r39.txt (205 characters)
+collected 58 files into <home>\.loom\tmp\scratch\67ac4a50-53d9-440b-99a8-9869702b1a92/col-m3
+linux-m00-control-identity	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=654aa27f7681d718b6230affc00f5b2176f8f6a7	run=unset.unset
+linux-m7292-checkmainlinemove-ignores-a-reset-during-the-head-read-r39	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=654aa27f7681d718b6230affc00f5b2176f8f6a7	run=unset.unset
+linux-m7293-checkmainlinemove-ignores-a-reset-during-the-facts-read-r39	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=654aa27f7681d718b6230affc00f5b2176f8f6a7	run=unset.unset
+linux-m7294-solo-advance-ignores-a-concurrent-writer-during-the-resolver-r39	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=654aa27f7681d718b6230affc00f5b2176f8f6a7	run=unset.unset
+linux-m7295-batch-advance-ignores-a-concurrent-writer-during-the-resolver-r39	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=654aa27f7681d718b6230affc00f5b2176f8f6a7	run=unset.unset
+linux-m7296-boot-first-sight-ignores-a-rebind-during-the-resolver-r39	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=654aa27f7681d718b6230affc00f5b2176f8f6a7	run=unset.unset
+linux-m7382-landing-ignores-a-reset-during-its-head-read-r39	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=654aa27f7681d718b6230affc00f5b2176f8f6a7	run=unset.unset
+linux-m7383-every-mainline-git-read-is-bounded-at-1-ms-r39	EXIT=1	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=654aa27f7681d718b6230affc00f5b2176f8f6a7	run=unset.unset
+linux-m7384-checkmainlinemove-returns-the-head-tip-when-the-facts-read-compare-a	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=654aa27f7681d718b6230affc00f5b2176f8f6a7	run=unset.unset
+EXIT=0

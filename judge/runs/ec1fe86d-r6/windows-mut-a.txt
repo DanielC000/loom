@@ -1,0 +1,5 @@
+OK   m2870-recycle-drops-every-queued-entry-as-a-stale-context-nudge  exit=1  killed (rule-3 confirmed) by pty-worker-report-held-behind-a-recycling-manager-reaches-its-successor-once-after-the-successors-kickoff-turn-ends-and-the-retired-manager-never: x the report reached the successor exactly once -- expected 1 got 0  417s
+OK   m2871-recycle-skips-the-queue-carry  exit=1  killed (rule-3 confirmed) by pty-worker-report-held-behind-a-recycling-manager-reaches-its-successor-once-after-the-successors-kickoff-turn-ends-and-the-retired-manager-never: x the report reached the successor exactly once -- expected 1 got 0  319s
+BAD  m2872-recycle-carries-each-queued-entry-twice  exit=0  SURVIVED  47s
+
+2/3 mutants killed (rule-3 confirmed) [2 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)

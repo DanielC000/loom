@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=14966952KB min=2621440KB waited=0s at 2026-12-19T11:23:24.233Z
+OK   m8701-broken-spawn-holdoff-always-elapsed  exit=1  killed (rule-3 confirmed) by mcp-worker-idle-at-turn-zero-draws-no-broken-spawn-notice-inside-the-holdoff-and-one-past-it: x (4) that notice reports at least the 60 s holdoff since the pty last started -- [loom:worker-spawn-broken] worker 29a7ee79-456d-4c95-a8da-c00132e5ae  215s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

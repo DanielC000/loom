@@ -1,0 +1,16 @@
+sourceTree=61415c5539c635a672c006c21008f0259f7a6963
+completeness=UNCHECKED, a --tree run has no request to plan from
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+linux-m00-control-identity	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=5ae73ebc773d830522240808b091b8c7aa433c02	run=unset.unset
+linux-m8005-voice-write-drops-the-stored-language-r25	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=5ae73ebc773d830522240808b091b8c7aa433c02	run=unset.unset
+linux-m8006-lang-write-resets-voice-replies-r25	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=5ae73ebc773d830522240808b091b8c7aa433c02	run=unset.unset
+linux-m8007-lang-stores-the-code-as-typed-r25	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=5ae73ebc773d830522240808b091b8c7aa433c02	run=unset.unset
+linux-m8008-lang-accepts-any-letters-and-dashes-r25	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=5ae73ebc773d830522240808b091b8c7aa433c02	run=unset.unset
+linux-m8009-voice-accepts-any-argument-r25	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=5ae73ebc773d830522240808b091b8c7aa433c02	run=unset.unset
+linux-m8010-unknown-slash-word-is-swallowed-r25	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=5ae73ebc773d830522240808b091b8c7aa433c02	run=unset.unset
+linux-m8011-voice-prefs-read-skips-the-companion-check-r25	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=5ae73ebc773d830522240808b091b8c7aa433c02	run=unset.unset
+linux-m8017-lang-command-writes-nothing-r25	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=5ae73ebc773d830522240808b091b8c7aa433c02	run=unset.unset
+linux-m8018-voice-command-writes-nothing-r25	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=5ae73ebc773d830522240808b091b8c7aa433c02	run=unset.unset
+linux-m8019-voice-command-acknowledges-every-mode-as-on-r25	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=5ae73ebc773d830522240808b091b8c7aa433c02	run=unset.unset

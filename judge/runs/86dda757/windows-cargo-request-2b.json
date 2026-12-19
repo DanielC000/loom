@@ -1,0 +1,34 @@
+{
+  "mode": "cargo",
+  "oses": [
+    "windows",
+    "linux"
+  ],
+  "packages": [
+    "loom",
+    "loom-store"
+  ],
+  "testFilter": [
+    "boot::",
+    "real_home::",
+    "stopping::",
+    "backup::"
+  ],
+  "expectTests": [
+    "boot::pin_tests::a_swap_to_another_plain_home_is_refused_by_the_pin_after_the_db_open",
+    "boot::pin_tests::a_stop_after_a_clean_boot_writes_the_marker",
+    "boot::pin_tests::a_stop_after_a_pin_refusal_writes_no_marker",
+    "boot::pin_tests::a_stop_between_two_stages_of_an_unswapped_boot_writes_the_marker",
+    "boot::pin_tests::a_stop_between_two_stages_after_a_swap_writes_no_marker_into_the_swapped_home",
+    "boot::pin_tests::a_held_lock_moved_along_with_a_retargeted_home_is_refused_by_the_pin_alone",
+    "boot::pin_tests::the_claim_checks_and_the_pin_are_one_awaited_job",
+    "boot::tests::a_plain_home_boots_through_the_lock_identity_check",
+    "boot::tests::a_home_reached_through_a_link_that_stays_boots"
+  ],
+  "expectOses": [
+    "windows",
+    "linux"
+  ],
+  "tag": "86dda757-cargo-2b",
+  "retention_days": 7
+}

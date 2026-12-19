@@ -1,0 +1,172 @@
+RAM-GATE FreePhysicalMemory=2046668KB min=524288KB waited=0s at 2026-12-06T22:23:45.910Z
+judgebox run, commit d7d6905910dbeab8ae4d8bf772185506c1fcb4b1 tree a54ad42052cfabdf464e9b1c809acb7a1b7dc370 (card fd51f411, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/fd51f411/mutants.json m5780 m5781 m5782 m5783 m5784 m5788 m5789 m5790 m5791 m5792 m5793 m5794 m5795 m5834 m5840 m5841 m5842
+MEM MemAvailable: 11338432 kB
+== control (unmutated): loom-store lib backup_watcher::tests  ran=12 failed=0
+== m5780 the-ticker-ignores-enabled  file=crates/loom-store/src/backup_watcher.rs  filter=backup_watcher::tests
+-  self.enabled && self.interval_minutes > 0.0
++  self.interval_minutes > 0.0
+m5780 KILLED ran=12 failed=2
+test backup_watcher::tests::a_disabled_ticker_or_one_whose_interval_is_not_positive_has_no_period ... FAILED
+test backup_watcher::tests::a_ticker_that_is_off_starts_nothing_and_takes_no_snapshot ... FAILED
+test result: FAILED. 10 passed; 2 failed; 0 ignored; 0 measured; 768 filtered out; finished in 0.00s
+thread 'backup_watcher::tests::a_disabled_ticker_or_one_whose_interval_is_not_positive_has_no_period' (3682049) panicked at crates/loom-store/src/backup_watcher.rs:159:13:
+  left: Some(60s)
+ right: None
+thread 'backup_watcher::tests::a_ticker_that_is_off_starts_nothing_and_takes_no_snapshot' (3682055) panicked at crates/loom-store/src/backup_watcher.rs:168:13:
+== m5781 an-interval-of-zero-keeps-the-ticker-on  file=crates/loom-store/src/backup_watcher.rs  filter=backup_watcher::tests
+-  self.enabled && self.interval_minutes > 0.0
++  self.enabled && self.interval_minutes >= 0.0
+m5781 KILLED ran=12 failed=2
+test backup_watcher::tests::a_disabled_ticker_or_one_whose_interval_is_not_positive_has_no_period ... FAILED
+test backup_watcher::tests::a_ticker_that_is_off_starts_nothing_and_takes_no_snapshot ... FAILED
+test result: FAILED. 10 passed; 2 failed; 0 ignored; 0 measured; 768 filtered out; finished in 0.00s
+thread 'backup_watcher::tests::a_disabled_ticker_or_one_whose_interval_is_not_positive_has_no_period' (3682372) panicked at crates/loom-store/src/backup_watcher.rs:159:13:
+  left: Some(1ms)
+ right: None
+thread 'backup_watcher::tests::a_ticker_that_is_off_starts_nothing_and_takes_no_snapshot' (3682378) panicked at crates/loom-store/src/backup_watcher.rs:168:13:
+== m5782 no-re-entry-guard  file=crates/loom-store/src/backup_watcher.rs  filter=backup_watcher::tests
+-  if !self.config.is_on() || self.running.swap(true, Ordering::AcqRel) {
++  if !self.config.is_on() {
+m5782 KILLED ran=12 failed=2
+test backup_watcher::tests::a_tick_that_finds_a_snapshot_in_flight_does_nothing_and_the_next_one_runs ... FAILED
+test backup_watcher::tests::a_slow_snapshot_makes_the_following_ticks_skip_and_never_overlaps ... FAILED
+test result: FAILED. 10 passed; 2 failed; 0 ignored; 0 measured; 768 filtered out; finished in 0.00s
+thread 'backup_watcher::tests::a_tick_that_finds_a_snapshot_in_flight_does_nothing_and_the_next_one_runs' (3682707) panicked at crates/loom-store/src/backup_watcher.rs:122:9:
+thread 'backup_watcher::tests::a_slow_snapshot_makes_the_following_ticks_skip_and_never_overlaps' (3682704) panicked at crates/loom-store/src/backup_watcher.rs:285:9:
+== control (unmutated): loom-store lib backup::tests  ran=18 failed=0
+== m5783 rotation-sorts-by-name-not-modified-time  file=crates/loom-store/src/backup.rs  filter=backup::tests
+-  snapshots.sort_by(|a, b| (b.0, &b.1).cmp(&(a.0, &a.1)));
++  snapshots.sort_by(|a, b| b.1.cmp(&a.1));
+m5783 KILLED ran=18 failed=1
+test backup::tests::the_planted_name_that_sorts_last_but_is_oldest_is_pruned_first ... FAILED
+test result: FAILED. 17 passed; 1 failed; 0 ignored; 0 measured; 762 filtered out; finished in 0.35s
+thread 'backup::tests::the_planted_name_that_sorts_last_but_is_oldest_is_pruned_first' (3683387) panicked at crates/loom-store/src/backup.rs:426:9:
+  left: ["loom-b.db", "loom-z.db"]
+ right: ["loom-a.db", "loom-b.db"]
+== m5784 rotation-keeps-the-oldest  file=crates/loom-store/src/backup.rs  filter=backup::tests
+-  snapshots.sort_by(|a, b| (b.0, &b.1).cmp(&(a.0, &a.1)));
++  snapshots.sort_by(|a, b| (a.0, &a.1).cmp(&(b.0, &b.1)));
+m5784 KILLED ran=18 failed=3
+test backup::tests::equal_modified_times_keep_the_larger_names ... FAILED
+test backup::tests::rotation_keeps_the_newest_by_modified_time_and_touches_nothing_else ... FAILED
+test backup::tests::the_planted_name_that_sorts_last_but_is_oldest_is_pruned_first ... FAILED
+thread 'backup::tests::equal_modified_times_keep_the_larger_names' (3683725) panicked at crates/loom-store/src/backup.rs:438:9:
+  left: ["loom-a.db", "loom-b.db"]
+ right: ["loom-c.db", "loom-d.db"]
+thread 'backup::tests::rotation_keeps_the_newest_by_modified_time_and_touches_nothing_else' (3683727) panicked at crates/loom-store/src/backup.rs:275:9:
+== m5788 the-first-tick-fires-at-the-start  file=crates/loom-store/src/backup_watcher.rs  filter=backup_watcher::tests
+-  interval_at(Instant::now() + period, period)
++  interval_at(Instant::now(), period)
+m5788 KILLED ran=12 failed=2
+test backup_watcher::tests::nothing_is_taken_before_the_first_period_has_passed ... FAILED
+test backup_watcher::tests::the_first_snapshot_comes_one_period_after_the_start_and_then_every_period ... FAILED
+test result: FAILED. 10 passed; 2 failed; 0 ignored; 0 measured; 768 filtered out; finished in 0.00s
+thread 'backup_watcher::tests::nothing_is_taken_before_the_first_period_has_passed' (3684064) panicked at crates/loom-store/src/backup_watcher.rs:256:9:
+thread 'backup_watcher::tests::the_first_snapshot_comes_one_period_after_the_start_and_then_every_period' (3684065) panicked at crates/loom-store/src/backup_watcher.rs:241:9:
+  left: (0ns, 60s)
+ right: (60s, 60s)
+== m5789 the-in-flight-flag-is-never-released  file=crates/loom-store/src/backup_watcher.rs  filter=backup_watcher::tests
+-  self.0.store(false, Ordering::Release);
++  let _ = &self.0;
+m5789 KILLED ran=12 failed=5
+test backup_watcher::tests::a_tick_that_finds_a_snapshot_in_flight_does_nothing_and_the_next_one_runs ... FAILED
+test backup_watcher::tests::a_snapshot_that_panics_or_fails_does_not_block_the_next_tick ... FAILED
+test backup_watcher::tests::a_slow_snapshot_makes_the_following_ticks_skip_and_never_overlaps ... FAILED
+thread 'backup_watcher::tests::a_tick_that_finds_a_snapshot_in_flight_does_nothing_and_the_next_one_runs' (3684391) panicked at crates/loom-store/src/backup_watcher.rs:212:9:
+  left: None
+ right: Some("snapshot")
+thread 'backup_watcher::tests::a_snapshot_that_panics_or_fails_does_not_block_the_next_tick' (3684389) panicked at crates/loom-store/src/backup_watcher.rs:122:9:
+== m5790 rotation-prunes-any-file-ending-in-db  file=crates/loom-store/src/backup.rs  filter=backup::tests
+-  name.starts_with(SNAPSHOT_PREFIX) && name.ends_with(SNAPSHOT_SUFFIX)
++  name.ends_with(SNAPSHOT_SUFFIX)
+m5790 KILLED ran=18 failed=1
+test backup::tests::rotation_keeps_the_newest_by_modified_time_and_touches_nothing_else ... FAILED
+test result: FAILED. 17 passed; 1 failed; 0 ignored; 0 measured; 762 filtered out; finished in 0.36s
+thread 'backup::tests::rotation_keeps_the_newest_by_modified_time_and_touches_nothing_else' (3684724) panicked at crates/loom-store/src/backup.rs:275:9:
+  left: ["loom-d.db", "loom-dir.db", "loom-e.db", "loom-x.txt", "notes.txt"]
+ right: ["loom-d.db", "loom-dir.db", "loom-e.db", "loom-x.txt", "notes.txt", "pre-purge.db"]
+== m5791 the-partial-sweep-ignores-age  file=crates/loom-store/src/backup.rs  filter=backup::tests
+-  let abandoned = now.duration_since(modified).is_ok_and(|age| age > BACKUP_TIMEOUT);
++  let abandoned = true;
+m5791 KILLED ran=18 failed=2
+test backup::tests::a_partial_file_never_counts_toward_keep ... FAILED
+test backup::tests::only_an_abandoned_partial_is_swept ... FAILED
+test result: FAILED. 16 passed; 2 failed; 0 ignored; 0 measured; 762 filtered out; finished in 0.34s
+thread 'backup::tests::a_partial_file_never_counts_toward_keep' (3685052) panicked at crates/loom-store/src/backup.rs:407:9:
+  left: ["loom-a.db", "loom-b.db"]
+ right: [".partial-2026-12-04T10-20-30.123Z.tmp", "loom-a.db", "loom-b.db"]
+thread 'backup::tests::only_an_abandoned_partial_is_swept' (3685059) panicked at crates/loom-store/src/backup.rs:472:9:
+== m5792 a-tie-keeps-the-smaller-names  file=crates/loom-store/src/backup.rs  filter=backup::tests
+-  snapshots.sort_by(|a, b| (b.0, &b.1).cmp(&(a.0, &a.1)));
++  snapshots.sort_by(|a, b| (b.0, &a.1).cmp(&(a.0, &b.1)));
+m5792 KILLED ran=18 failed=1
+test backup::tests::equal_modified_times_keep_the_larger_names ... FAILED
+test result: FAILED. 17 passed; 1 failed; 0 ignored; 0 measured; 762 filtered out; finished in 0.32s
+thread 'backup::tests::equal_modified_times_keep_the_larger_names' (3685401) panicked at crates/loom-store/src/backup.rs:438:9:
+  left: ["loom-a.db", "loom-b.db"]
+ right: ["loom-c.db", "loom-d.db"]
+== m5793 the-partial-sweep-ignores-the-suffix  file=crates/loom-store/src/backup.rs  filter=backup::tests
+-  name.starts_with(PARTIAL_PREFIX) && name.ends_with(PARTIAL_SUFFIX)
++  name.starts_with(PARTIAL_PREFIX)
+m5793 BAD-SPEC old occurs 0 times
+== m5794 an-impossible-delay-runs-at-the-maximum  file=crates/loom-store/src/backup_watcher.rs  filter=backup_watcher::tests
+-  { ms } else { 1.0 };
++  { ms } else { MAX_TIMER_MS };
+m5794 KILLED ran=12 failed=1
+test backup_watcher::tests::a_delay_node_cannot_run_is_one_millisecond ... FAILED
+test result: FAILED. 11 passed; 1 failed; 0 ignored; 0 measured; 768 filtered out; finished in 0.00s
+thread 'backup_watcher::tests::a_delay_node_cannot_run_is_one_millisecond' (3685724) panicked at crates/loom-store/src/backup_watcher.rs:142:9:
+  left: Some(2147483.647s)
+ right: Some(1ms)
+== m5795 the-test-cadence-is-ignored-by-the-period  file=crates/loom-store/src/backup_watcher.rs  filter=backup_watcher::tests
+-  self.interval_ms.unwrap_or(self.interval_minutes * 60_000.0)
++  self.interval_minutes * 60_000.0
+m5795 KILLED ran=12 failed=2
+test backup_watcher::tests::a_delay_node_cannot_run_is_one_millisecond ... FAILED
+test backup_watcher::tests::the_period_is_the_test_cadence_or_the_minutes ... FAILED
+test result: FAILED. 10 passed; 2 failed; 0 ignored; 0 measured; 768 filtered out; finished in 0.00s
+thread 'backup_watcher::tests::a_delay_node_cannot_run_is_one_millisecond' (3686040) panicked at crates/loom-store/src/backup_watcher.rs:142:9:
+  left: Some(60s)
+ right: Some(1ms)
+thread 'backup_watcher::tests::the_period_is_the_test_cadence_or_the_minutes' (3686051) panicked at crates/loom-store/src/backup_watcher.rs:135:9:
+== m5834 the-copy-is-written-under-the-final-name  file=crates/loom-store/src/backup.rs  filter=backup::tests
+-  .and_then(|()| copy_online(src, &partial))
++  .and_then(|()| copy_online(src, &dest))
+m5834 KILLED ran=18 failed=6
+test backup::tests::a_failed_copy_leaves_no_partial_and_no_snapshot ... FAILED
+test backup::tests::a_snapshot_completes_while_a_writer_holds_a_transaction_open ... FAILED
+test backup::tests::a_crash_image_with_data_only_in_the_log_is_snapshotted_whole ... FAILED
+thread 'backup::tests::a_failed_copy_leaves_no_partial_and_no_snapshot' (3686366) panicked at crates/loom-store/src/backup.rs:522:9:
+  left: 1
+ right: 0
+thread 'backup::tests::a_snapshot_completes_while_a_writer_holds_a_transaction_open' (3686371) panicked at crates/loom-store/src/backup.rs:253:48:
+== m5840 the-hold-is-dropped-when-the-job-starts  file=crates/loom-store/src/backup.rs  filter=backup::tests
+-  let _hold = hold;
++  drop(hold);
+m5840 KILLED ran=18 failed=1
+test backup::tests::an_abandoned_snapshot_keeps_the_ticker_busy_until_its_job_returns ... FAILED
+test result: FAILED. 17 passed; 1 failed; 0 ignored; 0 measured; 762 filtered out; finished in 0.31s
+thread 'backup::tests::an_abandoned_snapshot_keeps_the_ticker_busy_until_its_job_returns' (3686717) panicked at crates/loom-store/src/backup.rs:339:9:
+  left: (Some("second"), true)
+ right: (None, false)
+== m5841 the-hold-is-released-when-the-job-is-abandoned  file=crates/loom-store/src/backup.rs  filter=backup::tests
+-  let _hold = hold;
++  let _hold = ();
+m5841 KILLED ran=18 failed=1
+test backup::tests::an_abandoned_snapshot_keeps_the_ticker_busy_until_its_job_returns ... FAILED
+test result: FAILED. 17 passed; 1 failed; 0 ignored; 0 measured; 762 filtered out; finished in 0.33s
+thread 'backup::tests::an_abandoned_snapshot_keeps_the_ticker_busy_until_its_job_returns' (3687067) panicked at crates/loom-store/src/backup.rs:339:9:
+  left: (Some("second"), true)
+ right: (None, false)
+== m5842 the-sweep-leaves-the-sqlite-companions  file=crates/loom-store/src/backup.rs  filter=backup::tests
+-  ["", "-journal", "-wal", "-shm"]
++  ["", "", "", ""]
+m5842 KILLED ran=18 failed=1
+test backup::tests::only_an_abandoned_partial_is_swept ... FAILED
+test result: FAILED. 17 passed; 1 failed; 0 ignored; 0 measured; 762 filtered out; finished in 0.31s
+thread 'backup::tests::only_an_abandoned_partial_is_swept' (3687413) panicked at crates/loom-store/src/backup.rs:472:9:
+  left: [".partial-old.tmp-journal", ".partial-old.tmp-other", ".partial-old.tmp-shm", ".partial-old.tmp-wal", ".partial-old.txt", ".partial-young.tmp", ".partial-young.tmp-journal", "loom-keep.db", "partial-old.tmp"]
+ right: [".partial-old.tmp-other", ".partial-old.txt", ".partial-young.tmp", ".partial-young.tmp-journal", "loom-keep.db", "partial-old.tmp"]
+EXIT-mutants=0
+EXIT=0

@@ -1,0 +1,115 @@
+RAM-GATE FreePhysicalMemory=4343072KB min=524288KB waited=0s at 2026-12-10T23:28:19.153Z
+judgebox run, commit 2ca35844f738ea5bd3cccbbcde23a0ad2658ad5f tree fa7b8b0d9dc98445ef55301630e1f0d31cbd12a1 (card e9ba867f, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/e9ba867f/mutants.json m6918 m6919 m6920 m6921 m6922 m6923 m6924 m6925 m6926 m6927 m6928 m6929
+MEM MemAvailable: 9847680 kB
+== control (unmutated): loom-gateway lib session_routes::tests::a_run_or_retired_operator_role  ran=1 failed=0
+== m6918 start-role-run-is-started-not-refused  file=crates/loom-gateway/src/session_routes.rs  filter=session_routes::tests::a_run_or_retired_operator_role
+-  Some("run") => Dispatch::Refused(RUN_REFUSED),
++  Some("run") => Dispatch::Start(StartKind::Auto),
+m6918 KILLED ran=1 failed=1
+test session_routes::tests::a_run_or_retired_operator_role_is_refused_before_the_session_layer_is_asked ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 620 filtered out; finished in 0.92s
+thread 'session_routes::tests::a_run_or_retired_operator_role_is_refused_before_the_session_layer_is_asked' (1634753) panicked at crates/loom-gateway/src/session_routes/tests.rs:197:9:
+  left: (200, Object {"id": String("s1"), "projectId": String("0f8fad5b-d9cb-469f-a165-70867728950e"), "agentId": String("agent-1"), "engineSessionId": Null, "title": Null, "reachedReadyAt": Null, "cwd": String("/c"), "processState": String("exited"), "resumability": String("unknown"), "busy": Bool(
+ right: (400, Object {"error": String("the 'run' session kind is not human-spawnable; Agent Runs are started internally (R3 adds the keyed trigger)")})
+== m6919 start-role-operator-is-started-not-refused  file=crates/loom-gateway/src/session_routes.rs  filter=session_routes::tests::a_run_or_retired_operator_role
+-  Some("operator") => Dispatch::Refused(OPERATOR_REFUSED),
++  Some("operator") => Dispatch::Start(StartKind::Auto),
+m6919 KILLED ran=1 failed=1
+test session_routes::tests::a_run_or_retired_operator_role_is_refused_before_the_session_layer_is_asked ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 620 filtered out; finished in 0.23s
+thread 'session_routes::tests::a_run_or_retired_operator_role_is_refused_before_the_session_layer_is_asked' (1635771) panicked at crates/loom-gateway/src/session_routes/tests.rs:197:9:
+  left: (200, Object {"id": String("s1"), "projectId": String("0f8fad5b-d9cb-469f-a165-70867728950e"), "agentId": String("agent-1"), "engineSessionId": Null, "title": Null, "reachedReadyAt": Null, "cwd": String("/c"), "processState": String("exited"), "resumability": String("unknown"), "busy": Bool(
+ right: (400, Object {"error": String("the 'operator' session role was retired")})
+== control (unmutated): loom-gateway lib session_routes::tests::a_start_dispatches_on_the_role  ran=1 failed=0
+== m6920 start-unknown-role-is-refused-not-started  file=crates/loom-gateway/src/session_routes.rs  filter=session_routes::tests::a_start_dispatches_on_the_role
+-  _ => Dispatch::Start(StartKind::Auto),
++  _ => Dispatch::Refused("unknown role"),
+m6920 KILLED ran=1 failed=1
+test session_routes::tests::a_start_dispatches_on_the_role_as_the_reference_does ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 620 filtered out; finished in 7.87s
+thread 'session_routes::tests::a_start_dispatches_on_the_role_as_the_reference_does' (1640339) panicked at crates/loom-gateway/src/session_routes/tests.rs:183:9:
+  left: 400
+ right: 200
+== m6921 start-plain-is-not-forced-plain  file=crates/loom-gateway/src/session_routes.rs  filter=session_routes::tests::a_start_dispatches_on_the_role
+-  Some("plain") => Dispatch::Start(StartKind::Plain),
++  Some("plain") => Dispatch::Start(StartKind::Auto),
+m6921 KILLED ran=1 failed=1
+test session_routes::tests::a_start_dispatches_on_the_role_as_the_reference_does ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 620 filtered out; finished in 4.08s
+thread 'session_routes::tests::a_start_dispatches_on_the_role_as_the_reference_does' (1643307) panicked at crates/loom-gateway/src/session_routes/tests.rs:184:9:
+  left: [("agent-1", Auto)]
+ right: [("agent-1", Plain)]
+== control (unmutated): loom-gateway lib session_routes::tests::an_elevated_role_start  ran=1 failed=0
+== m6922 start-setup-role-is-started-not-answered-as-not-built  file=crates/loom-gateway/src/session_routes.rs  filter=session_routes::tests::an_elevated_role_start
+-  Some("setup") => Dispatch::NotBuilt("setup"),
++  Some("setup") => Dispatch::Start(StartKind::Auto),
+m6922 KILLED ran=1 failed=1
+test session_routes::tests::an_elevated_role_start_is_answered_as_not_built ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 620 filtered out; finished in 0.27s
+thread 'session_routes::tests::an_elevated_role_start_is_answered_as_not_built' (1645321) panicked at crates/loom-gateway/src/session_routes/tests.rs:209:9:
+  left: (200, Object {"id": String("s1"), "projectId": String("0f8fad5b-d9cb-469f-a165-70867728950e"), "agentId": String("agent-1"), "engineSessionId": Null, "title": Null, "reachedReadyAt": Null, "cwd": String("/c"), "processState": String("exited"), "resumability": String("unknown"), "busy": Bool(
+ right: (501, Object {"error": String("not supported by this build yet: starting a setup session")})
+== control (unmutated): loom-gateway lib session_routes::tests::a_start_answers_each_failure  ran=1 failed=0
+== m6923 start-second-live-manager-answers-500-not-409  file=crates/loom-gateway/src/session_routes.rs  filter=session_routes::tests::a_start_answers_each_failure
+-  Err(StartFailure::SecondLiveManager { message, holder_session_id }) => held(&message, &holder_session_id),
++  Err(StartFailure::SecondLiveManager { message, .. }) => unhandled(None, &message),
+m6923 KILLED ran=1 failed=1
+test session_routes::tests::a_start_answers_each_failure_with_its_own_status ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 620 filtered out; finished in 0.43s
+thread 'session_routes::tests::a_start_answers_each_failure_with_its_own_status' (1647457) panicked at crates/loom-gateway/src/session_routes/tests.rs:152:9:
+  left: (500, Object {"statusCode": Number(500), "error": String("Internal Server Error"), "message": String("a live manager exists")})
+ right: (409, Object {"error": String("a live manager exists"), "holderSessionId": String("m9")})
+== m6924 start-unknown-agent-answers-400-not-404  file=crates/loom-gateway/src/session_routes.rs  filter=session_routes::tests::a_start_answers_each_failure
+-  Err(StartFailure::AgentNotFound) => body(StatusCode::NOT_FOUND, "agent not found"),
++  Err(StartFailure::AgentNotFound) => body(StatusCode::BAD_REQUEST, "agent not found"),
+m6924 KILLED ran=1 failed=1
+test session_routes::tests::a_start_answers_each_failure_with_its_own_status ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 620 filtered out; finished in 0.24s
+thread 'session_routes::tests::a_start_answers_each_failure_with_its_own_status' (1647919) panicked at crates/loom-gateway/src/session_routes/tests.rs:152:9:
+  left: (400, Object {"error": String("agent not found")})
+ right: (404, Object {"error": String("agent not found")})
+== control (unmutated): loom lib resume::tests::fresh::  ran=9 failed=0
+== m6925 fresh-manager-start-loses-the-human-authority  file=crates/loom/src/resume/fresh.rs  filter=resume::tests::fresh::
+-  StartKind::Manager => (Some(SessionRole::Manager), false, GrantCheck::HumanAuthorized(HumanAuthority::from_human_rest())),
++  StartKind::Manager => (Some(SessionRole::Manager), false, GrantCheck::Enforce),
+m6925 KILLED ran=9 failed=1
+test resume::tests::fresh::a_manager_start_of_a_worker_profile_with_a_human_grant_is_allowed ... FAILED
+test result: FAILED. 8 passed; 1 failed; 0 ignored; 0 measured; 561 filtered out; finished in 1.40s
+thread 'resume::tests::fresh::a_manager_start_of_a_worker_profile_with_a_human_grant_is_allowed' (1653678) panicked at crates/loom/src/resume/tests/fresh.rs:116:68:
+== m6926 fresh-manager-start-skips-the-barred-project-refusal  file=crates/loom/src/resume/fresh.rs  filter=resume::tests::fresh::
+-  if self.project_barred(&project).await {
++  if false && self.project_barred(&project).await {
+m6926 KILLED ran=9 failed=1
+test resume::tests::fresh::a_manager_start_in_a_barred_project_is_refused_and_a_plain_one_is_not ... FAILED
+test result: FAILED. 8 passed; 1 failed; 0 ignored; 0 measured; 561 filtered out; finished in 1.79s
+thread 'resume::tests::fresh::a_manager_start_in_a_barred_project_is_refused_and_a_plain_one_is_not' (1654755) panicked at crates/loom/src/resume/tests/fresh.rs:99:62:
+== m6927 fresh-manager-start-skips-the-second-live-manager-refusal  file=crates/loom/src/resume/fresh.rs  filter=resume::tests::fresh::
+-  self.checks().refuse_second_live_manager(&agent.id).await?;
++  ();
+m6927 KILLED ran=9 failed=2
+test resume::tests::fresh::a_second_live_manager_of_the_agent_is_refused_naming_the_holder_and_writes_nothing ... FAILED
+test resume::tests::fresh::a_profile_derived_manager_is_refused_beside_a_live_manager_too ... FAILED
+test result: FAILED. 7 passed; 2 failed; 0 ignored; 0 measured; 561 filtered out; finished in 2.12s
+thread 'resume::tests::fresh::a_second_live_manager_of_the_agent_is_refused_naming_the_holder_and_writes_nothing' (1656065) panicked at crates/loom/src/resume/tests/fresh.rs:64:62:
+thread 'resume::tests::fresh::a_profile_derived_manager_is_refused_beside_a_live_manager_too' (1656064) panicked at crates/loom/src/resume/tests/fresh.rs:90:62:
+== m6928 fresh-auto-start-does-not-pin-forced-plain-false  file=crates/loom/src/resume/fresh.rs  filter=resume::tests::fresh::
+-  StartKind::Auto => Some(false),
++  StartKind::Auto => None,
+m6928 KILLED ran=9 failed=1
+test resume::tests::fresh::a_plain_start_forces_plain_and_an_auto_start_follows_the_profile ... FAILED
+test result: FAILED. 8 passed; 1 failed; 0 ignored; 0 measured; 561 filtered out; finished in 0.85s
+thread 'resume::tests::fresh::a_plain_start_forces_plain_and_an_auto_start_follows_the_profile' (1657024) panicked at crates/loom/src/resume/tests/fresh.rs:53:5:
+  left: (Some("worker"), None)
+ right: (Some("worker"), Some(false))
+== m6929 fresh-unknown-agent-maps-to-a-generic-failure  file=crates/loom/src/resume/error.rs  filter=resume::tests::fresh::
+-  ResumeError::AgentNotFound => StartFailure::AgentNotFound,
++  ResumeError::AgentNotFound => StartFailure::Other("agent not found".to_owned()),
+m6929 KILLED ran=9 failed=1
+test resume::tests::fresh::an_unknown_agent_is_refused_before_anything_is_written ... FAILED
+test result: FAILED. 8 passed; 1 failed; 0 ignored; 0 measured; 561 filtered out; finished in 0.74s
+thread 'resume::tests::fresh::an_unknown_agent_is_refused_before_anything_is_written' (1657920) panicked at crates/loom/src/resume/tests/fresh.rs:24:5:
+  left: Other("agent not found")
+ right: AgentNotFound
+EXIT-mutants=0
+EXIT=0

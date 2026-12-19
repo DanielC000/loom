@@ -1,0 +1,35 @@
+RAM-GATE FreePhysicalMemory=3335680KB min=524288KB waited=0s at 2026-12-10T15:33:21.531Z
+judgebox run, commit 975d3689a8d3ddc30f49d8a0082880ac2e845d01 tree a7d6b8c06a91fa9dc3c7e563b0c8cbf593f46258 (card e004f55a, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: cargo fmt --all -- --check
+MEM MemAvailable: 9148924 kB
+Diff in <home>/loom-judge/e004f55a-fmt-40832/crates/loom/tests/recycle_late.rs:732:
+     let run = run(&store, settle(SettleEarly { deferred: vec![pair("P", "F")], ..Default::default() }), Resumer::refusing(&["F"])).await;
+     assert_eq!(run.resumer.calls(), [("F".to_owned(), false), ("P".to_owned(), true)]);
+     assert_eq!(run.finished.retired, set(&["F"]), "the exclusion is in effect although the hand-back threw");
+-    assert_eq!(column(&store, "sessions", "P", "recycle_settle_pending_for").await?.as_deref(), Some("F"), "the marker stays for the next boot");
++    assert_eq!(
++        column(&store, "sessions", "P", "recycle_settle_pending_for").await?.as_deref(),
++        Some("F"),
++        "the marker stays for the next boot"
++    );
+     assert!(run.finished.settle.recovered.is_empty());
+     store.close().await;
+     Ok(())
+Diff in <home>/loom-judge/e004f55a-fmt-40832/crates/loom/tests/recycle_late.rs:828:
+     let (_home, store) = world("halted-stop-before", &sql).await?;
+     let stop = CancellationToken::new();
+     stop.cancel();
+-    let run = run_with(&store, halted(HaltedEarly { recovered: vec![moved("P", "F", 0)], ..Default::default() }), Resumer::default(), Dispatch::Dispatched, stop).await;
++    let run = run_with(
++        &store,
++        halted(HaltedEarly { recovered: vec![moved("P", "F", 0)], ..Default::default() }),
++        Resumer::default(),
++        Dispatch::Dispatched,
++        stop,
++    )
++    .await;
+     assert_eq!(run.finished, Finished::default());
+     assert!(run.sink.intents.lock().unwrap().is_empty());
+     assert_eq!(column(&store, "sessions", "P", "halted_recycle_pending_for").await?.as_deref(), Some("F"));
+EXIT-fmt=1
+EXIT=1

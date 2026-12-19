@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=3375204KB min=2621440KB waited=150s at 2026-12-01T08:51:25Z
+OK   m3771-a-wake-is-stored-as-a-held-message-the-moment-it-is-set  exit=1  killed (rule-3 confirmed) by db-a-wake-that-fires-while-its-session-is-busy-is-stored-and-delivered-at-the-turn-end: x (setup) the wake is not yet due when the engine shows its sleeping turn, so what is stored afterwards was held by the busy manager -- the wake was a  287s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

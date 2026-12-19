@@ -1,0 +1,12 @@
+RAM-GATE FreePhysicalMemory=2928800KB min=2621440KB waited=73s at 2026-12-14T04:13:05.165Z
+(node:25336) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+judge: target=unset elements=2 daemon=C:\Program Files\nodejs\node.exe <home>\.loom-worktrees\c36e8691-44d8-44ae-91ed-1bae3c632b33\rust-port\4ec14ab22ae7\packages\daemon\dist\index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+PASS  db-a-report-held-for-a-recycled-manager-follows-it-to-its-successor  a worker's done report held behind a busy manager that then recycles itself is re-stored as a queued message naming the successor with the worker still the sender, the old stored message is marked delivered as superseded, and the successor receives the report exactly once while the predecessor never does after its recycle  (8 checks, 44644ms)
+PASS  db-a-report-held-behind-a-busy-manager-is-stored-and-redriven-after-a-crash  a worker's done report to a manager that is mid-turn is answered queued and stored as a durable agent-kind queued message from the worker carrying the id of its worker_report event, and after the daemon is killed and restarted the manager receives that report once, and the queued message is marked delivered  (9 checks, 24813ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+2/2 scenarios green, 17 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+EXIT=0

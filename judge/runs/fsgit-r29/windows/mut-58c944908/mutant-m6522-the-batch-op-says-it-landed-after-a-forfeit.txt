@@ -1,0 +1,16 @@
+judge: target=unset elements=2 daemon=C:\Program Files\nodejs\node.exe <home>\.loom-worktrees\c36e8691-44d8-44ae-91ed-1bae3c632b33\rust-port\79193176150c\packages\daemon\.judge-mutant-m6522-the-batch-op-says-it-landed-after-a-forfeit\index.js
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+        > callSettled b1-fsgit-r29-batch-retry.mjs:124<-runner.mjs:280 merge_batch: went pending (op ac754448-fe9c-4918-8b21-7067bc40a311) 12367ms
+FAIL  merge-batch-forfeits-a-passing-retry-when-main-advanced-during-the-gate-and-claims-no-landing  a batch whose gate failed once and passed on retry, with main advanced by someone else meanwhile, lands nothing and its warning carries no batch clause  (5 checks, 64947ms)
+        x the settled op keeps the assembled count, says nothing landed as a batch, and its warning is the weaker-pass one with NO batch clause -- expected [2,false,"⚠ WEAKER PASS: the first gate attempt failed; passed only after retrying 'flaky-batch-forfeit' in isolation once. The cause is not established by this signal alone — plausible explanations include a timeout kill, host contention, an order-dependent/cross-test-pollution bug, or a flake; rea got [2,true,"⚠ WEAKER PASS: the first gate attempt failed; passed only after retrying 'flaky-batch-forfeit' in isolation once. The cause is not established by this signal alone — plausible explanations include a timeout kill, host contention, an order-dependent/cross-test-pollution bug, or a flake; read
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 5 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:10484) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] merge-batch-forfeits-a-passing-retry-when-main-advanced-during-the-gate-and-claims-no-landing: kept <home>\AppData\Local\Temp\judge-failures\merge-batch-forfeits-a-passing-retry-when-main-advanced-during-the-gate-and-clai-1796752656935.log
+
+EXIT=1

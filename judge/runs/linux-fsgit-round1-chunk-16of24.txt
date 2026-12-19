@@ -1,0 +1,43 @@
+chunk 16/24: 17 of 403 scenarios
+shell-terminals-lifecycle
+db-project-memory-version-gate-ignores-an-updated-at-collision
+merge-batch-assembles-only-reviewed-unmoved-and-never-reviewed-branches
+mcp-merge-by-a-foreign-manager-is-refused-and-never-cached
+mcp-agent-config-writes-are-additive-for-rotation-markers
+orch-manager-writes-stay-inside-its-own-project
+worker-run-gate-failure-nudge-reaches-the-worker
+companion-lifecycle-flags-and-logs
+contract-tools-list-manager
+e2e-fleet-status-push
+requests-attachments-serve-and-track-opens
+merge-quarantine-present-index-lock
+gate-concurrency-is-bounded-by-the-cap
+platform-session-levers
+rest-vault-write-read
+session-stop-resume
+config-tiers-human-elevated-agent
+
+(node:3005) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  shell-terminals-lifecycle  a plain shell terminal needs a project, is listed alive, and deleting it removes it from the list; the default shell is reported  (9 checks, 1135ms)
+PASS  db-project-memory-version-gate-ignores-an-updated-at-collision  a stale writer is refused on the version alone even when the stored updated_at is rewritten to equal the time of the version it read, the newer text survives the attempt, and the holder of the current version still lands  (5 checks, 11795ms)
+PARTIAL  merge-batch-assembles-only-reviewed-unmoved-and-never-reviewed-branches  merge_batch does not assemble a branch that gained a commit after its review, reports it started:false with the re-review message and both tips, never confirms it on its own and keeps its branch, commit and card, while a reviewed unmoved branch and a never reviewed one land  (1 checks, 1 SKIPPED, 5050ms)
+        ~ SKIPPED the merge_batch landing -- this host's git lacks merge-tree --write-tree (needs git >= 2.38)
+PASS  mcp-merge-by-a-foreign-manager-is-refused-and-never-cached  another project's manager is refused worker_merge, worker_merge_confirm and a merge_batch naming a worker it does not own, nothing lands, and the owner's own confirm afterwards lands the worker fresh instead of replaying the refusal  (8 checks, 29707ms)
+PASS  mcp-agent-config-writes-are-additive-for-rotation-markers  a manager's and the Setup Assistant's config writes can add rotation markers and raise the live-commitments floor but cannot drop a marker, lower the floor, or clear or repoint the heading, and the stored array stays clamped at 200, while the human route may replace and clear them  (39 checks, 23574ms)
+PASS  orch-manager-writes-stay-inside-its-own-project  a manager's agent, schedule and profile writes refuse a foreign project's agent or schedule, name the blocking foreign or archived reference on profile_delete, and leave the foreign state untouched  (25 checks, 6604ms)
+PASS  worker-run-gate-failure-nudge-reaches-the-worker  a worker gate that outlasts the sync wait and then fails pushes exactly one failure nudge naming the op id into the worker's own session  (4 checks, 43414ms)
+PASS  companion-lifecycle-flags-and-logs  restricted tools, lead mode and auto-recycle are boolean switches set per companion, recycle needs an exhausted context, upgrade answers the session, and the conversation logs start empty  (22 checks, 7764ms)
+PASS  contract-tools-list-manager  a manager session's loom-tasks and loom-orchestration tools/list are pinned in full  (7 checks, 4991ms)
+PASS  e2e-fleet-status-push  /ws/fleet pushes a status frame on each pause/resume that equals GET /api/orchestration/status  (7 checks, 1394ms)
+PASS  requests-attachments-serve-and-track-opens  a file attached to an ask is served with a sandbox policy, HEAD answers headers only, ids are shape-checked, and the first open is stamped once  (20 checks, 5080ms)
+PASS  merge-quarantine-present-index-lock  a real .git/index.lock in the canonical repo refuses the confirm as a lock refusal, not a quarantine, raises no latch, and the same confirm lands once the lock is gone  (6 checks, 25302ms)
+PASS  gate-concurrency-is-bounded-by-the-cap  worker self-check gates from different workers never run more at once than gate_queue's cap  (1 checks, 67694ms)
+PASS  platform-session-levers  the Lead spawns plain and manager sessions, reads their transcript, messages, stops and reaps them, and refuses the roles it may never mint  (27 checks, 6481ms)
+PASS  rest-vault-write-read  vault file write/read/list round trip within the project vault  (4 checks, 152ms)
+PASS  session-stop-resume  graceful stop leaves a resumable session; resume restarts the engine with --resume <engine id>  (4 checks, 4773ms)
+PASS  config-tiers-human-elevated-agent  human-only config keys are accepted over REST, refused to the elevated platform agent, and unreachable to managers  (6 checks, 10363ms)
+
+17/17 scenarios green, 195 checks, 1 skipped
+CHUNK 16/24 EXIT=0
+SCRIPT_EXIT=0

@@ -1,0 +1,17 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+        > callSettled b1-fsgit-r4-batch.mjs:14<-b1-fsgit-r4-batch.mjs:95 merge_batch: went pending (op 9cec56ec-633e-4ef1-983e-fa710fdb3361)
+FAIL  merge-batch-strips-worker-session-trailers-keeps-authorship-and-leaves-out-an-empty-message-tip  merge_batch lands each of a branch's own commits with the worker's author and date, strips a worker's Claude-Session trailer from every landed commit and counts them per branch while keeping its own branch trailer on the tip, lands a tip whose message is a lone form-feed with its quoted stale branch trailer stripped, and leaves out a tip whose message is empty, naming the cleanup defect  (12 checks, 102415ms)
+        x the batch is ok and lands the three readable branches -- expected [true,true,true,true,false] got [true,true,true,true,true]
+        x (E1) the empty-message tip is left out, its reason naming the cleanup or unreadable defect -- []
+        x (E1) its commit message never landed as an empty-subject commit before the fallback -- expected undefined got {"workerSessionId":"e4e000d9-0187-4d1b-a3b1-4d8d827c5e9c","taskId":"b8ea6dbc-eadd-4713-9abb-6566b6f3fc20","branch":"loom/a41ca9f418e6","sha":"32ff33dfae75815935e72fbc394e5bfa91c65dbc","strippedTrailerCount":0,"strippedReservedLineCount":0,"trailerAdvisory":"unreadable"}
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 12 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:35708) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] merge-batch-strips-worker-session-trailers-keeps-authorship-and-leaves-out-an-empty-message-tip: kept <home>\AppData\Local\Temp\judge-failures\merge-batch-strips-worker-session-trailers-keeps-authorship-and-leaves-out-an-em-1796066485954.log
+
+EXIT=1

@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7440-event-age-zeroed",
+  "firstPass": "killed",
+  "scenario": "stale-request-escalation-planted",
+  "check": "the stale Request drew one request_escalated event naming its title, aged 1500 or 1501 minutes -- expected [[\"pending past the threshold\",true]] got [[\"pending past the threshold\",false]]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the stale Request drew one request_escalated event naming its title, aged 1500 or 1501 minutes -- expected [[\"pending past the threshold\",true]] got [[\"pending past the threshold\",false]]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the stale Request drew one request_escalated event naming its title, aged 1500 or 1501 minutes -- expected [[\"pending past the threshold\",true]] got [[\"pending past the threshold\",false]]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "15c4ea9d2d85a3a54cfaffaf1bd196773b1d85b6",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-13T21:13:25.475Z"
+ }
+]

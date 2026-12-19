@@ -1,0 +1,33 @@
+RAM-GATE FreePhysicalMemory=6700108KB min=524288KB waited=0s at 2026-12-17T06:25:17.294Z
+# MemAvailable=9850584kB min=6815744kB
+# source sha (git get-tar-commit-id of the uploaded archive): f0ec275fc98355a7b527b8eb500d691e43a197fa
+# leg: fmt  args: 
+# rustc 1.99.0 (b940084d7 2026-09-28)
++ cargo fmt --all --check
+Diff in <home>/loom-judge/r-4deac1f1-r51/tree/crates/loom/src/rate_limit/tests/cap.rs:125:
+     std::fs::create_dir_all(fx.usage.path().join("inside")).unwrap();
+     handler(&fx).handle("w1", &cap(Some(seconds(NOW_MS as i64 + 7 * DAY_MS))), NOW_MS as i64).await.unwrap();
+     let armed = detail_of(&events(&fx.store, "usage_latch_armed").await[0]);
+-    assert_eq!(armed["recordFailed"], "held", "a directory in the way already holds the account, so the failed write is named held, never write");
++    assert_eq!(
++        armed["recordFailed"], "held",
++        "a directory in the way already holds the account, so the failed write is named held, never write"
++    );
+     assert!(armed.get("mergedResetsAtSeconds").is_none(), "the merged reset is unknown: {armed}");
+     assert!(armed["resetsAtSeconds"].is_i64(), "the own reset is still reported: {armed}");
+     assert!(row(&fx.store, "w1").await.rate_limited_until.is_some(), "the failed record never skips the park");
+Diff in <home>/loom-judge/r-4deac1f1-r51/tree/crates/loom/src/spawn/hook_consumer/tests.rs:435:
+     idle(&rig).await;
+     until("the session to be ready", || handle.snapshot().ready).await;
+     assert_eq!((host.is_alive("s1"), host.is_busy("s1"), host.is_held("s1")), (true, false, false));
+-    assert_eq!((host.is_alive("ghost"), host.is_busy("ghost"), host.is_held("ghost")), (false, false, false), "a session that is not there");
++    assert_eq!(
++        (host.is_alive("ghost"), host.is_busy("ghost"), host.is_held("ghost")),
++        (false, false, false),
++        "a session that is not there"
++    );
+ 
+     handle.enqueue(loom_session::Queued::new("a turn", loom_session::Kind::Warning), false).await.unwrap();
+     assert_eq!((host.is_busy("s1"), host.is_held("s1")), (true, false), "a delivered turn is in flight");
+EXIT=1
+EXIT=0

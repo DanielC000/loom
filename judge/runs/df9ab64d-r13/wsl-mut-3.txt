@@ -1,0 +1,7 @@
+RAM-GATE FreePhysicalMemory=5207836KB min=2621440KB waited=1s at 2026-12-02T03:44:12.518Z
+OK   m3981-unattributed-counts-tasked-sessions-too  exit=1  killed (rule-3 confirmed) by rest-usage-history-task-partition-puts-each-session-in-exactly-one-of-task-overhead-and-unattributed: x (3) the plain session's usage is the whole unattributed bucket -- expected {"samples":1,"inputTokens":800,"outputTokens":100,"cacheCreationTokens":0  141s
+OK   m3982-session-roles-always-null  exit=1  killed (rule-3 confirmed) by rest-usage-history-task-partition-puts-each-session-in-exactly-one-of-task-overhead-and-unattributed: x (5) bySession reports each session with its role, tokens and cache hit ratio -- expected {"244a84ab-009b-436c-a0f8-629f39b659e3":{"role":"manager","  85s
+OK   m3987-media-sent-to-nobody-is-replayed-on-attach  exit=1  killed (rule-3 confirmed) by ws-companion-send-media-with-no-viewer-attached-reports-sent-pushes-nothing-and-is-not-replayed-or-recorded: x (2) that viewer's only media frame is the second file, never the one sent while nobody was attached -- expected [{"type":"media","chatId":"bdb04b5d-  75s
+
+3/3 mutants killed (rule-3 confirmed) [3 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

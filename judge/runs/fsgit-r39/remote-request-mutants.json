@@ -1,0 +1,7 @@
+{
+  "mode": "mutants",
+  "oses": ["windows"],
+  "mutants": ["m7289*", "m7290*", "m7291*", "m7292*", "m7293*", "m7294*", "m7295*", "m7296*", "m7297*"],
+  "tag": "r39-mut",
+  "retention_days": 7
+}

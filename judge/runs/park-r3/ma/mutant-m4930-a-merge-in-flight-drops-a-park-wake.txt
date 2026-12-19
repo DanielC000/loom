@@ -1,0 +1,14 @@
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+FAIL  worker-park-wake-is-deferred-while-the-parked-workers-merge-is-in-flight-and-nothing-is-dropped  while worker_merge_confirm of a parked worker holds its gate, the worker's due park wake is deferred: the same wake is kept, the worker stays parked, exited and not booted, and no wake is dropped  (6 checks, 136966ms)
+        x the due park wake was deferred by the merge in flight: parked, exited, unarchived, not booted, not unparked, not dropped, same wake kept -- expected ["exited",true,false,1,0,0,["07bfee91-40d9-434e-adba-75c2c0d34386"]] got ["exited",true,false,1,0,1,[]]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 6 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:21228) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] worker-park-wake-is-deferred-while-the-parked-workers-merge-is-in-flight-and-nothing-is-dropped: kept <home>\AppData\Local\Temp\judge-failures\worker-park-wake-is-deferred-while-the-parked-workers-merge-is-in-flight-and-not-1796465273384.log
+
+EXIT=1

@@ -1,0 +1,134 @@
+[
+ {
+  "id": "m3329-a-blocked-report-is-not-parked-awaiting-a-reply-while-its-card-stays-in-the-active-lane",
+  "firstPass": "killed",
+  "scenario": "manager-idle-message-does-not-call-a-worker-unreported-once-it-reported-done-or-blocked",
+  "check": "(blocked) it does not call the worker unreported, say nobody else watches it or say there are no live workers -- [loom:idle] You've been idle ~0 min and your 1 live worker(s) are ALSO idle and unrepor",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(blocked) it does not call the worker unreported, say nobody else watches it or say there are no live workers -- [loom:idle] You've been idle ~0 min and your 1 live worker(s) are ALSO idle and unrepor",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(blocked) it does not call the worker unreported, say nobody else watches it or say there are no live workers -- [loom:idle] You've been idle ~0 min and your 1 live worker(s) are ALSO idle and unrepor",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-11-29T15:32:19.120Z"
+ },
+ {
+  "id": "m3330-broken-spawn-note-reports-a-missing-engine-session-as-null",
+  "firstPass": "killed",
+  "scenario": "pty-worker-whose-engine-never-reported-a-session-draws-a-broken-spawn-note-with-or-without-a-card",
+  "check": "the note of the worker with a card names it, calls it not benign, says no engine session was established, reports none, does not claim it will not resolve, and gives the verify-first remedy order -- e",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the note of the worker with a card names it, calls it not benign, says no engine session was established, reports none, does not claim it will not resolve, and gives the verify-first remedy order -- e",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the note of the worker with a card names it, calls it not benign, says no engine session was established, reports none, does not claim it will not resolve, and gives the verify-first remedy order -- e",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-11-29T15:32:19.120Z"
+ },
+ {
+  "id": "m3331-a-broken-spawn-is-reported-to-its-manager-twice",
+  "firstPass": "killed",
+  "scenario": "pty-worker-whose-engine-never-reported-a-session-draws-a-broken-spawn-note-with-or-without-a-card",
+  "check": "each worker drew exactly one broken-spawn note and no other nudge on the manager -- expected [[\"[loom:worker-spawn-broken]\"],[\"[loom:worker-spawn-broken]\"]] got [[\"[loom:worker-spawn-broken]\",\"[loom:w",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "each worker drew exactly one broken-spawn note and no other nudge on the manager -- expected [[\"[loom:worker-spawn-broken]\"],[\"[loom:worker-spawn-broken]\"]] got [[\"[loom:worker-spawn-broken]\",\"[loom:w",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "each worker drew exactly one broken-spawn note and no other nudge on the manager -- expected [[\"[loom:worker-spawn-broken]\"],[\"[loom:worker-spawn-broken]\"]] got [[\"[loom:worker-spawn-broken]\",\"[loom:w",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-11-29T15:32:19.120Z"
+ }
+]

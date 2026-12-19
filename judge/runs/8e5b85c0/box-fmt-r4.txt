@@ -1,0 +1,21 @@
+RAM-GATE FreePhysicalMemory=25279276KB min=524288KB waited=1s at 2026-12-19T16:29:20.810Z
+# source sha (git get-tar-commit-id of the uploaded archive): 2094b9d379bac1f8c0fb53dc04c1b7a03ae0e8fd
+# leg: fmt  args: 
+DISK-FREE-KB 111951456
+MEM MemAvailable: 11353888 kB
+Diff in <home>/loom-judge/8e5b85c0-r4/tree-fmt/crates/loom-engine/src/permission_rules/tests.rs:173:
+         .collect();
+     assert_eq!(templates.len(), 4, "the home on and off, the config dir on and off: {templates:?}");
+     let render = |template: &str, subject: &str, reason: &str| {
+-        template.replace("${p}", subject).replace("${dir}", subject).replace("${reason}", reason).replace("${ALLOW_UNSAFE_DENY_ROOTS_ENV}", ALLOW_UNSAFE_DENY_ROOTS_ENV_VAR)
++        template
++            .replace("${p}", subject)
++            .replace("${dir}", subject)
++            .replace("${reason}", reason)
++            .replace("${ALLOW_UNSAFE_DENY_ROOTS_ENV}", ALLOW_UNSAFE_DENY_ROOTS_ENV_VAR)
+     };
+     let (home, config, reason) = ("/a[b]/.loom", "/c[d]/.claude", "the character '['");
+     let ours = [
+EXIT-fmt=1
+EXIT=1
+EXIT=0

@@ -1,0 +1,90 @@
+[
+ {
+  "id": "m1966-merge-parked-notice-no-longer-says-no-action-is-needed",
+  "firstPass": "killed",
+  "scenario": "idle-notice-for-a-worker-whose-own-branch-is-in-a-merge-gate-names-the-gate-and-needs-no-action",
+  "check": "(a) it says no action is needed and that a merge-done or merge-failed notice follows -- [loom:worker-idle] worker a951f961-dbd8-476f-acd8-d33bc139440f (task 464b5c36-9b4e-4e76-a7ac-de52be362960) is id",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(a) it says no action is needed and that a merge-done or merge-failed notice follows -- [loom:worker-idle] worker b6545ee6-91df-4dfc-acd1-218bed2c4d06 (task baf4dcd3-a5f1-4880-ba16-3215259a3a92) is id",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(a) it says no action is needed and that a merge-done or merge-failed notice follows -- [loom:worker-idle] worker 32b2323a-8d8c-49c9-ae27-4afb1c799984 (task af8c1097-124b-4887-a186-a4f74b7c8714) is id",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "541da0c75785ae39ae31d55a2a6826bc87f9d527",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-22T19:29:10.425Z"
+ },
+ {
+  "id": "m1967-merge-parked-notice-is-no-longer-an-fyi-copy",
+  "firstPass": "killed",
+  "scenario": "idle-notice-for-a-worker-whose-own-branch-is-in-a-merge-gate-names-the-gate-and-needs-no-action",
+  "check": "(a) one notice for the worker whose branch is in its merge gate -- expected 1 got 0",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(a) one notice for the worker whose branch is in its merge gate -- expected 1 got 0",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(a) one notice for the worker whose branch is in its merge gate -- expected 1 got 0",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "541da0c75785ae39ae31d55a2a6826bc87f9d527",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-22T19:29:10.425Z"
+ }
+]

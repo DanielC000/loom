@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7815-branch-delete-after-a-landing-is-skipped-r24",
+  "firstPass": "killed",
+  "scenario": "db-a-two-candidate-batch-writes-one-ledger-row-and-both-candidates-still-read-as-landed-once-their-branches-are-gone",
+  "check": "a's worker branch is gone -- expected \"\" got \"loom/cbbac70712c4\"",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a's worker branch is gone -- expected \"\" got \"loom/67b1603be9a6\"",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a's worker branch is gone -- expected \"\" got \"loom/d8f61f94017f\"",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "3621a8da3cca60ba4fba1a1257c372ac89889828",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-17T06:02:15.180Z"
+ }
+]

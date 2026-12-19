@@ -1,0 +1,12 @@
+diff --git a/crates/loom/src/boot.rs b/crates/loom/src/boot.rs
+index 76e84ffd6..b1fdcc7b6 100644
+--- a/crates/loom/src/boot.rs
++++ b/crates/loom/src/boot.rs
+@@ -391,6 +391,7 @@ async fn run(
+     after_claim();
+     // @decision 2886c540 — re-check once the claim has created the home, and clear the home for the shutdown marker only after it passes: never move it above the claim or below `make_home`.
+     // @decision 9b812231 — the lock held must live in the home: same place, same rule. @decision 86dda757 — and the pin is taken in this same blocking job, never after an await.
++    check_home(env).await?;
+     let pin = claim_and_pin(env, &lock, progress).await?;
+     progress.mark_home_cleared();
+     trace.push(Step::ClaimHome);

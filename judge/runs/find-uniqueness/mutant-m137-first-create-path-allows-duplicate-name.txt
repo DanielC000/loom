@@ -1,0 +1,15 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  connections-create-name-collisions-across-kinds  a connection name collides across api-key, ssh and oauth creates and after trimming, nothing is persisted by a refusal, and names are case-sensitive  (21 checks, 1597ms)
+        x api-key: "dup-13572-mwo5gpfl-1 api-key" is refused as already existing -- {"id":"e9bfd33c-ac48-4fb1-99b8-c3c9838cc712","name":"dup-13572-mwo5gpfl-1 api-key","host":"api.example.com","authScheme":"api-key","projectId":null,"createdAt":"2026-11-19T22:56:50.652Z"}
+        x api-key: "dup-13572-mwo5gpfl-1 ssh" is refused as already existing -- {"id":"41614e68-a37b-4308-8004-0129546fd0c5","name":"dup-13572-mwo5gpfl-1 ssh","host":"api.example.com","authScheme":"api-key","projectId":null,"createdAt":"2026-11-19T22:56:50.655Z"}
+        x api-key: "dup-13572-mwo5gpfl-1 oauth" is refused as already existing -- {"id":"03f6ab69-2af6-43ff-9831-bb48089d20c4","name":"dup-13572-mwo5gpfl-1 oauth","host":"api.example.com","authScheme":"api-key","projectId":null,"createdAt":"2026-11-19T22:56:50.659Z"}
+        x api-key: "dup-13572-mwo5gpfl-1 api-key" is refused as already existing -- {"id":"322e244f-f56c-41c8-bbcf-f02cb886f65d","name":"dup-13572-mwo5gpfl-1 api-key","host":"api.example.com","authScheme":"api-key","projectId":null,"createdAt":"2026-11-19T22:56:50.663Z"}
+        x api-key: refusals persisted nothing -- expected 3 got 7
+
+0/1 scenarios green (stopped at first red: --bail), 21 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+
+--- stderr ---
+(node:13572) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

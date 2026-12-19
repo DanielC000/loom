@@ -1,0 +1,7 @@
+--- a/crates/loom-engine/src/claude_usage.rs
++++ b/crates/loom-engine/src/claude_usage.rs
+@@ -83,3 +83,3 @@
+     pub fn record(&self, hit_at: &str, resets_at: Option<&str>) -> io::Result<()> {
+-        let _write = WRITE_LOCK.lock().unwrap_or_else(PoisonError::into_inner);
++        let _write = ();
+         let mut state = match self.read() {

@@ -1,0 +1,90 @@
+[
+ {
+  "id": "m2167-a-gateless-confirm-of-a-branch-whose-landing-main-reverted-lands-it-again",
+  "firstPass": "killed",
+  "scenario": "merge-confirm-on-a-project-without-a-gate-refuses-a-branch-whose-landing-main-reverted-and-brings-nothing-back",
+  "check": "(N) the confirm is refused as landedContentDiverged, not merged -- expected [false,true] got [true,null]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(N) the confirm is refused as landedContentDiverged, not merged -- expected [false,true] got [true,null]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(N) the confirm is refused as landedContentDiverged, not merged -- expected [false,true] got [true,null]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "2ccb4d04fdea3fefc4a88b3e0ac56e5e9ed42b12",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T23:17:22.074Z"
+ },
+ {
+  "id": "m2156-a-branch-with-work-main-lacks-counts-as-landed",
+  "firstPass": "killed",
+  "scenario": "merge-confirm-never-finishes-a-branch-as-already-landed-when-it-carries-work-main-lacks",
+  "check": "(B1) a late commit on a new path still gates, lands, and files one merge_done that is not a gate-skipped finish -- expected [true,true,null,1,true] got [false,true,\"already-landed\",1,false]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(B1) a late commit on a new path still gates, lands, and files one merge_done that is not a gate-skipped finish -- expected [true,true,null,1,true] got [false,true,\"already-landed\",1,false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(B1) a late commit on a new path still gates, lands, and files one merge_done that is not a gate-skipped finish -- expected [true,true,null,1,true] got [false,true,\"already-landed\",1,false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "2ccb4d04fdea3fefc4a88b3e0ac56e5e9ed42b12",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T23:17:22.074Z"
+ }
+]

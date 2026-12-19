@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m6913-a-settled-read-naming-another-branch-allows-the-seed-r34",
+  "firstPass": "killed",
+  "scenario": "boot-first-sight-defer-streak-restarts-after-a-settled-read-and-a-settled-no-default-read-seeds",
+  "check": "the settled decline resets the streak row, files its own declined event, files no deferred event, and seeds nothing -- expected [null,1,0,null] got [null,0,0,\"{\\\"branch\\\":\\\"master\\\",\\\"sha\\\":\\\"f9a0a79f11b9453eb5f18314306fa7d0a905d372\\\"}\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the settled decline resets the streak row, files its own declined event, files no deferred event, and seeds nothing -- expected [null,1,0,null] got [null,0,0,\"{\\\"branch\\\":\\\"master\\\",\\\"sha\\\":\\\"bff12522a0997f6cfe7685b39054c3d3ebe77ae5\\\"}\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the settled decline resets the streak row, files its own declined event, files no deferred event, and seeds nothing -- expected [null,1,0,null] got [null,0,0,\"{\\\"branch\\\":\\\"master\\\",\\\"sha\\\":\\\"182cd6033f0ae54a83d6e282279cd68ee951c3af\\\"}\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "ea448af3d1803a27adb637d1d4c2b454297e999a",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-11T04:59:39.830Z"
+ }
+]

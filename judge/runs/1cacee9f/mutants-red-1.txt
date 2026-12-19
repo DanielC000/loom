@@ -1,0 +1,376 @@
+RAM-GATE FreePhysicalMemory=5736824KB min=524288KB waited=0s at 2026-12-15T09:16:51.706Z
+judgebox run, commit 9d69fe1691c2feb1717cd6ec389cca9db8ba990d tree 65703c33c78040f7b42fbdd2859c6a932555ea0c (card 1cacee9f, leg unit, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 10754476 kB
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling stable_deref_trait v1.2.1
+   Compiling writeable v0.6.4
+   Compiling utf_types v1.0.0
+   Compiling litemap v0.8.3
+   Compiling icu_normalizer_data v2.4.0
+   Compiling utf8_iter v1.1.0
+   Compiling icu_properties_data v2.4.0
+   Compiling foldhash v0.2.0
+   Compiling smallvec v1.16.5
+   Compiling serde_core v1.0.229
+   Compiling hashbrown v0.17.1
+   Compiling zmij v1.0.23
+   Compiling equivalent v1.0.3
+   Compiling unicode-general-category v1.1.0
+   Compiling syn v3.0.10
+   Compiling serde v1.0.229
+   Compiling percent-encoding v2.3.2
+   Compiling itoa v1.0.19
+   Compiling libc v0.2.191
+   Compiling serde_json v1.0.154
+   Compiling form_urlencoded v1.2.2
+   Compiling indexmap v2.14.2
+   Compiling tinyvec v1.13.3
+   Compiling memchr v2.8.3
+   Compiling unicode-normalization v0.1.24
+   Compiling shlex v2.0.1
+   Compiling find-msvc-tools v0.1.15
+   Compiling cc v1.11.2
+   Compiling pkg-config v0.3.34
+   Compiling vcpkg v0.2.15
+   Compiling synstructure v0.14.0
+   Compiling getrandom v0.4.3
+   Compiling errno v0.3.15
+   Compiling syn v2.0.119
+   Compiling thiserror v2.0.21
+   Compiling cfg-if v1.0.5
+   Compiling pin-project-lite v0.2.17
+   Compiling once_cell v1.21.4
+   Compiling libsqlite3-sys v0.40.0
+   Compiling tracing-core v0.1.36
+   Compiling zerofrom-derive v0.1.8
+   Compiling yoke-derive v0.8.4
+   Compiling zerovec-derive v0.11.7
+   Compiling zerofrom v0.1.8
+   Compiling yoke v0.8.4
+   Compiling displaydoc v0.2.7
+   Compiling zerotrie v0.2.5
+   Compiling zerovec v0.11.9
+   Compiling serde_derive v1.0.229
+   Compiling tinystr v0.8.5
+   Compiling icu_locale_core v2.4.0
+   Compiling potential_utf v0.1.6
+   Compiling icu_collections v2.4.0
+   Compiling icu_provider v2.4.0
+   Compiling tracing-attributes v0.1.31
+   Compiling icu_properties v2.4.0
+   Compiling icu_normalizer v2.4.0
+   Compiling tokio-macros v2.7.2
+   Compiling idna_adapter v1.2.2
+   Compiling thiserror-impl v2.0.21
+   Compiling idna v1.1.0
+   Compiling url v2.5.8
+   Compiling signal-hook-registry v1.4.8
+   Compiling loom-contract v0.0.0 (<home>/loom-judge/1cacee9f-unit-1618/crates/loom-contract)
+   Compiling socket2 v0.6.5
+   Compiling mio v1.2.5
+   Compiling hashlink v0.12.2
+   Compiling bitflags v2.13.2
+   Compiling fallible-streaming-iterator v0.1.9
+   Compiling fallible-iterator v0.3.0
+   Compiling bytes v1.12.1
+   Compiling uuid v1.29.2
+   Compiling tokio v1.54.1
+   Compiling tracing v0.1.44
+   Compiling serde_path_to_error v0.1.20
+   Compiling rusqlite v0.43.0
+   Compiling loom-store v0.0.0 (<home>/loom-judge/1cacee9f-unit-1618/crates/loom-store)
+warning: function `record_attempt` is never used
+   --> crates/loom-store/src/merge_reconcile_wedges.rs:121:15
+    |
+121 | pub(crate) fn record_attempt(
+    |               ^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `mark_escalated` is never used
+   --> crates/loom-store/src/merge_reconcile_wedges.rs:133:15
+    |
+133 | pub(crate) fn mark_escalated(conn: &Connection, session_id: &str) -> Result<bool, StoreError> {
+    |               ^^^^^^^^^^^^^^
+
+warning: function `record_content` is never used
+   --> crates/loom-store/src/stale_generation.rs:217:15
+    |
+217 | pub(crate) fn record_content(
+    |               ^^^^^^^^^^^^^^
+
+warning: function `record_watermark` is never used
+   --> crates/loom-store/src/stale_generation.rs:230:15
+    |
+230 | pub(crate) fn record_watermark(
+    |               ^^^^^^^^^^^^^^^^
+
+warning: function `mark_content_escalated` is never used
+   --> crates/loom-store/src/stale_generation.rs:242:15
+    |
+242 | pub(crate) fn mark_content_escalated(conn: &Connection, session_id: &str) -> Result<bool, StoreError> {
+    |               ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `mark_watermark_escalated` is never used
+   --> crates/loom-store/src/stale_generation.rs:250:15
+    |
+250 | pub(crate) fn mark_watermark_escalated(conn: &Connection, session_id: &str) -> Result<bool, StoreError> {
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `record` is never used
+  --> crates/loom-store/src/watermark_finalize_skip.rs:98:15
+   |
+98 | pub(crate) fn record(
+   |               ^^^^^^
+
+warning: function `record_attempt` is never used
+   --> crates/loom-store/src/worktree_wedges.rs:147:15
+    |
+147 | pub(crate) fn record_attempt(conn: &Connection, worktree_path: &str, repo_path: &str, reason: &str) -> Result<WedgedWorktree, Store...
+    |               ^^^^^^^^^^^^^^
+
+warning: function `mark_needs_human` is never used
+   --> crates/loom-store/src/worktree_wedges.rs:154:15
+    |
+154 | pub(crate) fn mark_needs_human(conn: &Connection, worktree_path: &str) -> Result<bool, StoreError> {
+    |               ^^^^^^^^^^^^^^^^
+
+warning: `loom-store` (lib) generated 9 warnings
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 31.25s
+     Running unittests src/lib.rs (target/debug/deps/loom_contract-74f2ca57e2595a62)
+
+running 8 tests
+test worktree_identity::tests::a_path_without_an_extended_prefix_is_not_touched ... ok
+test worktree_identity::tests::an_extended_prefix_folds_to_the_ordinary_form_in_any_case ... ok
+test worktree_identity::tests::posix::a_relative_path_resolves_against_the_working_directory ... ok
+test worktree_identity::tests::posix::a_windows_prefix_is_not_folded_off_windows ... ok
+test worktree_identity::tests::posix::case_is_kept ... ok
+test worktree_identity::tests::posix::the_root_has_an_empty_key_as_in_the_reference ... ok
+test worktree_identity::tests::posix::separators_dots_and_a_trailing_slash_do_not_change_the_key ... ok
+test worktree_identity::tests::the_identity_key_is_the_comparison_form ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 426 filtered out; finished in 0.00s
+
+     Running tests/config_tiers.rs (target/debug/deps/config_tiers-f2d1ecb8979e5858)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 12 filtered out; finished in 0.00s
+
+     Running tests/config_vectors.rs (target/debug/deps/config_vectors-f2d8ec7a07d696be)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s
+
+     Running tests/obsidian_auto_start.rs (target/debug/deps/obsidian_auto_start-75d310c2b6b0dd89)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+
+     Running tests/validator_vectors.rs (target/debug/deps/validator_vectors-5c32924f7e2b5416)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/loom_store-140c725c3457033d)
+
+running 54 tests
+test merge_reconcile_wedges::tests::a_first_sighting_creates_the_entry_and_a_repeat_bumps_it_replacing_the_context ... ok
+test merge_reconcile_wedges::tests::a_repeat_keeps_the_escalated_flag_and_moves_the_entry_to_the_end ... ok
+test stale_generation::tests::a_first_content_sighting_is_attempt_one_and_a_repeat_keeps_the_first_time_and_the_flag ... ok
+test stale_generation::tests::a_row_with_content_fields_and_no_kind_is_a_legacy_definitive_row ... ok
+test meta_blob::tests::a_transform_that_answers_no_list_writes_nothing ... ok
+test merge_reconcile_wedges::tests::escalating_is_one_shot_and_needs_a_tracked_session ... ok
+test stale_generation::tests::a_watermark_sighting_counts_on_its_own_and_leaves_the_content_tracker_alone ... ok
+test meta_blob::tests::an_update_inside_an_open_transaction_is_refused ... ok
+test stale_generation::tests::escalating_one_tracker_never_touches_the_other ... ok
+test stale_generation::tests::escalating_the_content_check_needs_a_content_sighting_and_is_one_shot ... ok
+test stale_generation::tests::escalating_the_watermark_needs_a_watermark_tracker ... ok
+test merge_reconcile_wedges::tests::clearing_drops_the_session_and_an_untracked_clear_writes_nothing ... ok
+test merge_reconcile_wedges::tests::the_stored_blob_has_the_reference_keys_and_null_for_an_absent_context ... ok
+test merge_reconcile_wedges::tests::a_row_of_the_wrong_shape_is_dropped_and_a_missing_context_reads_as_none ... ok
+test meta_blob::tests::a_row_that_fails_its_shape_is_dropped_and_the_next_write_removes_it ... ok
+test meta_blob::tests::a_missing_empty_malformed_or_non_array_blob_reads_as_no_rows ... ok
+test merge_reconcile_wedges::tests::racing_attempts_on_distinct_sessions_are_all_kept ... FAILED
+test merge_reconcile_wedges::tests::racing_escalations_have_exactly_one_flipper ... FAILED
+test stale_generation::tests::the_first_content_sighting_on_a_watermark_only_row_is_attempt_one_and_carries_the_watermark ... ok
+test merge_reconcile_wedges::tests::racing_attempts_on_one_session_are_all_counted ... FAILED
+test stale_generation::tests::a_watermark_only_row_stores_no_content_keys ... ok
+test stale_generation::tests::a_row_with_only_some_content_fields_or_an_unknown_kind_or_a_malformed_watermark_is_dropped ... ok
+test stale_generation::tests::marking_a_watermark_only_row_for_content_escalation_writes_nothing ... ok
+test stale_generation::tests::a_write_drops_the_rows_a_read_would_have_dropped ... ok
+test stale_generation::tests::racing_content_escalations_have_exactly_one_flipper ... FAILED
+test stale_generation::tests::the_default_kind_is_written_back_by_the_next_write_that_touches_the_row ... ok
+test watermark_finalize_skip::tests::a_changed_cause_or_branch_updates_the_marker_but_keeps_its_times_and_is_not_new ... ok
+test stale_generation::tests::the_stored_row_is_flat_for_the_content_check_and_nested_for_the_watermark ... ok
+test stale_generation::tests::racing_watermark_escalations_have_exactly_one_flipper ... FAILED
+test stale_generation::tests::racing_content_sightings_are_all_counted ... FAILED
+test worktree_wedges::tests::a_first_sighting_creates_the_entry_and_a_repeat_bumps_it_keeping_the_first_time ... ok
+test worktree_wedges::tests::a_fold_prefers_the_first_listed_entry_on_equal_times ... ok
+test worktree_wedges::tests::a_read_folds_a_duplicate_pair_fail_closed_with_the_earliest_provenance ... ok
+test worktree_wedges::tests::a_repeat_never_unparks_an_entry ... ok
+test stale_generation::tests::racing_watermark_sightings_are_all_counted ... FAILED
+test stale_generation::tests::racing_sightings_of_distinct_sessions_are_all_kept ... FAILED
+test watermark_finalize_skip::tests::a_marker_of_the_wrong_shape_reads_as_absent_so_the_next_record_is_new ... ok
+test watermark_finalize_skip::tests::a_repeat_of_the_same_cause_and_branch_is_not_new_and_writes_nothing ... ok
+test watermark_finalize_skip::tests::an_unreadable_marker_has_no_branch_key ... ok
+test watermark_finalize_skip::tests::clearing_re_arms_the_marker ... ok
+test watermark_finalize_skip::tests::pending_lists_only_this_projects_never_nudged_markers_with_their_raw_text ... ok
+test watermark_finalize_skip::tests::the_first_sighting_creates_a_marker_and_says_it_is_new ... ok
+test worktree_wedges::tests::a_blob_a_reference_daemon_wrote_reads_back ... ok
+test worktree_wedges::tests::clearing_drops_every_spelling_and_an_untracked_clear_writes_nothing ... ok
+test worktree_wedges::tests::a_write_replaces_every_raw_row_of_the_identity ... ok
+test worktree_wedges::tests::parking_an_already_parked_pair_still_heals_the_duplicate_and_says_nothing_flipped ... ok
+test worktree_wedges::tests::a_directory_that_differs_only_in_case_is_another_one_off_windows ... ok
+test watermark_finalize_skip::tests::racing_records_have_exactly_one_new ... FAILED
+test worktree_wedges::tests::parking_flips_once_and_an_untracked_directory_writes_nothing ... ok
+test worktree_wedges::tests::racing_attempts_on_distinct_directories_are_all_kept ... FAILED
+test worktree_wedges::tests::racing_parkings_have_exactly_one_flipper ... FAILED
+test worktree_wedges::tests::racing_attempts_on_one_directory_are_all_counted ... FAILED
+test worktree_wedges::tests::the_stored_blob_has_the_reference_keys ... ok
+test worktree_wedges::tests::two_spellings_of_one_directory_are_one_entry_that_keeps_its_first_spelling ... ok
+
+failures:
+
+---- merge_reconcile_wedges::tests::racing_attempts_on_distinct_sessions_are_all_kept stdout ----
+
+thread 'merge_reconcile_wedges::tests::racing_attempts_on_distinct_sessions_are_all_kept' (411373) panicked at crates/loom-store/src/merge_reconcile_wedges/tests.rs:121:5:
+assertion `left == right` failed
+  left: 1
+ right: 16
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- merge_reconcile_wedges::tests::racing_escalations_have_exactly_one_flipper stdout ----
+
+thread 'merge_reconcile_wedges::tests::racing_escalations_have_exactly_one_flipper' (411375) panicked at crates/loom-store/src/merge_reconcile_wedges/tests.rs:134:5:
+assertion `left == right` failed
+  left: 16
+ right: 1
+
+---- merge_reconcile_wedges::tests::racing_attempts_on_one_session_are_all_counted stdout ----
+
+thread 'merge_reconcile_wedges::tests::racing_attempts_on_one_session_are_all_counted' (411374) panicked at crates/loom-store/src/merge_reconcile_wedges/tests.rs:109:5:
+assertion `left == right` failed
+  left: [1]
+ right: [16]
+
+---- stale_generation::tests::racing_content_escalations_have_exactly_one_flipper stdout ----
+
+thread 'stale_generation::tests::racing_content_escalations_have_exactly_one_flipper' (411401) panicked at crates/loom-store/src/stale_generation/tests.rs:241:5:
+assertion `left == right` failed
+  left: 16
+ right: 1
+
+---- stale_generation::tests::racing_watermark_escalations_have_exactly_one_flipper stdout ----
+
+thread 'stale_generation::tests::racing_watermark_escalations_have_exactly_one_flipper' (411407) panicked at crates/loom-store/src/stale_generation/tests.rs:254:5:
+assertion `left == right` failed
+  left: 16
+ right: 1
+
+---- stale_generation::tests::racing_content_sightings_are_all_counted stdout ----
+
+thread 'stale_generation::tests::racing_content_sightings_are_all_counted' (411403) panicked at crates/loom-store/src/stale_generation/tests.rs:197:5:
+assertion `left == right` failed
+  left: [1]
+ right: [16]
+
+---- stale_generation::tests::racing_watermark_sightings_are_all_counted stdout ----
+
+thread 'stale_generation::tests::racing_watermark_sightings_are_all_counted' (411409) panicked at crates/loom-store/src/stale_generation/tests.rs:210:5:
+assertion `left == right` failed
+  left: [1]
+ right: [16]
+
+---- stale_generation::tests::racing_sightings_of_distinct_sessions_are_all_kept stdout ----
+
+thread 'stale_generation::tests::racing_sightings_of_distinct_sessions_are_all_kept' (411405) panicked at crates/loom-store/src/stale_generation/tests.rs:228:5:
+assertion `left == right` failed
+  left: 1
+ right: 16
+
+---- watermark_finalize_skip::tests::racing_records_have_exactly_one_new stdout ----
+
+thread 'watermark_finalize_skip::tests::racing_records_have_exactly_one_new' (411428) panicked at crates/loom-store/src/watermark_finalize_skip/tests.rs:105:5:
+assertion `left == right` failed
+  left: 16
+ right: 1
+
+---- worktree_wedges::tests::racing_attempts_on_distinct_directories_are_all_kept stdout ----
+
+thread 'worktree_wedges::tests::racing_attempts_on_distinct_directories_are_all_kept' (411442) panicked at crates/loom-store/src/worktree_wedges/tests.rs:201:5:
+assertion `left == right` failed
+  left: 1
+ right: 16
+
+---- worktree_wedges::tests::racing_parkings_have_exactly_one_flipper stdout ----
+
+thread 'worktree_wedges::tests::racing_parkings_have_exactly_one_flipper' (411446) panicked at crates/loom-store/src/worktree_wedges/tests.rs:214:5:
+assertion `left == right` failed
+  left: 16
+ right: 1
+
+---- worktree_wedges::tests::racing_attempts_on_one_directory_are_all_counted stdout ----
+
+thread 'worktree_wedges::tests::racing_attempts_on_one_directory_are_all_counted' (411444) panicked at crates/loom-store/src/worktree_wedges/tests.rs:189:5:
+assertion `left == right` failed
+  left: [1]
+ right: [16]
+
+
+failures:
+    merge_reconcile_wedges::tests::racing_attempts_on_distinct_sessions_are_all_kept
+    merge_reconcile_wedges::tests::racing_attempts_on_one_session_are_all_counted
+    merge_reconcile_wedges::tests::racing_escalations_have_exactly_one_flipper
+    stale_generation::tests::racing_content_escalations_have_exactly_one_flipper
+    stale_generation::tests::racing_content_sightings_are_all_counted
+    stale_generation::tests::racing_sightings_of_distinct_sessions_are_all_kept
+    stale_generation::tests::racing_watermark_escalations_have_exactly_one_flipper
+    stale_generation::tests::racing_watermark_sightings_are_all_counted
+    watermark_finalize_skip::tests::racing_records_have_exactly_one_new
+    worktree_wedges::tests::racing_attempts_on_distinct_directories_are_all_kept
+    worktree_wedges::tests::racing_attempts_on_one_directory_are_all_counted
+    worktree_wedges::tests::racing_parkings_have_exactly_one_flipper
+
+test result: FAILED. 42 passed; 12 failed; 0 ignored; 0 measured; 985 filtered out; finished in 1.84s
+
+error: test failed, to rerun pass `-p loom-store --lib`
+     Running tests/home_lock_fork.rs (target/debug/deps/home_lock_fork-e89ac378433555d1)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running tests/home_reclaim.rs (target/debug/deps/home_reclaim-144ddd248d3d2069)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.00s
+
+     Running tests/two_process.rs (target/debug/deps/two_process-87cf93ab1592afae)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+   Doc-tests loom_contract
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests loom_store
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: 1 target failed:
+    `-p loom-store --lib`
+EXIT-unit=101
+EXIT=101

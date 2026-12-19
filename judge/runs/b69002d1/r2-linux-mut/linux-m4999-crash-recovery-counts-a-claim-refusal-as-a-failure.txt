@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=10958864KB min=2621440KB waited=0s at 2026-12-05T12:50:54.896Z
+OK   m4999-crash-recovery-counts-a-claim-refusal-as-a-failure  exit=1  killed (rule-3 confirmed) by db-task-claim-crash-recovery-skips-a-worker-whose-task-another-recovered-worker-holds-and-counts-it-neither-recovered-nor-failed: x the note counts one worker recovered of the three and one failed to resume -- expected [["1","3"],"1"] got [["1","3"],"2"]  198s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

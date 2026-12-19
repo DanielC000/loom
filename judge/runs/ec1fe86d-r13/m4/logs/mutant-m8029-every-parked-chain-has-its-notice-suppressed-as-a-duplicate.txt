@@ -1,0 +1,16 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-009006fcd4e0b606b802be44d5fc583aab2b8d41-2df09df7-lane1/packages/daemon/.judge-mutant-m8029-every-parked-chain-has-its-notice-suppressed-as-a-duplicate/index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+FAIL  pty-message-never-confirmed-after-every-redelivery-parks-and-its-sender-is-told-once  a worker_message whose text the worker's engine never confirms is re-delivered until its budget is spent, then recorded as parked and its manager is sent one redelivery-parked notice  (4 checks, 61161ms)
+        x one chain parked, with no suppression marker -- expected [1,[[false,null]]] got [1,[[true,"duplicate-parked"]]]
+        x the manager was sent one redelivery-parked notice -- expected 1 got 0
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 4 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:1073992) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] pty-message-never-confirmed-after-every-redelivery-parks-and-its-sender-is-told-once: kept <home>/loom-judge/r-009006fcd4e0b606b802be44d5fc583aab2b8d41-2df09df7/out-kept-failures-linux-m8029-every-parked-chain-has-its-notice-suppressed-as-a-duplicate/pty-message-never-confirmed-after-every-redelivery-parks-and-its-sender-is-told--1797511298998.log
+
+EXIT=1

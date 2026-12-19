@@ -1,0 +1,285 @@
+RAM-GATE FreePhysicalMemory=3449116KB min=524288KB waited=0s at 2026-12-06T15:49:00.429Z
+judgebox run, commit 8e3017a5dc288712513eac65414e6845d861f2a3 tree 6f2219ffec670f02a472371b75b63a72b80cf874 (card 02a608a9, leg unit, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 11423032 kB
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling stable_deref_trait v1.2.1
+   Compiling utf_types v1.0.0
+   Compiling litemap v0.8.3
+   Compiling writeable v0.6.4
+   Compiling utf8_iter v1.1.0
+   Compiling icu_normalizer_data v2.4.0
+   Compiling icu_properties_data v2.4.0
+   Compiling foldhash v0.2.0
+   Compiling serde_core v1.0.229
+   Compiling smallvec v1.16.5
+   Compiling hashbrown v0.17.1
+   Compiling zmij v1.0.23
+   Compiling libc v0.2.191
+   Compiling syn v3.0.10
+   Compiling serde v1.0.229
+   Compiling itoa v1.0.19
+   Compiling percent-encoding v2.3.2
+   Compiling serde_json v1.0.154
+   Compiling equivalent v1.0.3
+   Compiling form_urlencoded v1.2.2
+   Compiling indexmap v2.14.2
+   Compiling memchr v2.8.3
+   Compiling shlex v2.0.1
+   Compiling find-msvc-tools v0.1.15
+   Compiling cc v1.11.2
+   Compiling pkg-config v0.3.34
+   Compiling vcpkg v0.2.15
+   Compiling getrandom v0.4.3
+   Compiling errno v0.3.15
+   Compiling syn v2.0.119
+   Compiling cfg-if v1.0.5
+   Compiling unicode-general-category v1.1.0
+   Compiling synstructure v0.14.0
+   Compiling libsqlite3-sys v0.40.0
+   Compiling pin-project-lite v0.2.17
+   Compiling thiserror v2.0.21
+   Compiling once_cell v1.21.4
+   Compiling tracing-core v0.1.36
+   Compiling zerofrom-derive v0.1.8
+   Compiling yoke-derive v0.8.4
+   Compiling zerovec-derive v0.11.7
+   Compiling zerofrom v0.1.8
+   Compiling yoke v0.8.4
+   Compiling displaydoc v0.2.7
+   Compiling zerotrie v0.2.5
+   Compiling zerovec v0.11.9
+   Compiling serde_derive v1.0.229
+   Compiling tinystr v0.8.5
+   Compiling icu_locale_core v2.4.0
+   Compiling potential_utf v0.1.6
+   Compiling icu_collections v2.4.0
+   Compiling tracing-attributes v0.1.31
+   Compiling icu_provider v2.4.0
+   Compiling icu_properties v2.4.0
+   Compiling icu_normalizer v2.4.0
+   Compiling tokio-macros v2.7.2
+   Compiling idna_adapter v1.2.2
+   Compiling idna v1.1.0
+   Compiling thiserror-impl v2.0.21
+   Compiling url v2.5.8
+   Compiling signal-hook-registry v1.4.8
+   Compiling loom-contract v0.0.0 (<home>/loom-judge/02a608a9-unit-1482/crates/loom-contract)
+   Compiling socket2 v0.6.5
+   Compiling mio v1.2.5
+   Compiling hashlink v0.12.2
+   Compiling bitflags v2.13.2
+   Compiling bytes v1.12.1
+   Compiling fallible-streaming-iterator v0.1.9
+   Compiling fallible-iterator v0.3.0
+   Compiling rusqlite v0.43.0
+   Compiling uuid v1.29.2
+   Compiling tokio v1.54.1
+   Compiling tracing v0.1.44
+   Compiling serde_path_to_error v0.1.20
+   Compiling loom-store v0.0.0 (<home>/loom-judge/02a608a9-unit-1482/crates/loom-store)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 26.10s
+     Running unittests src/lib.rs (target/debug/deps/loom_contract-21560fbcd71347a6)
+
+running 30 tests
+test profile::customization::tests::a_missing_or_empty_snapshot_reads_as_customized ... ok
+test profile::customization::tests::a_clean_adopt_writes_every_field_and_keeps_the_users_edit ... ok
+test profile::customization::tests::a_conflict_takes_the_chosen_side_wholesale ... ok
+test profile::customization::tests::a_conflicting_adopt_names_each_unchosen_field_and_a_bad_choice_is_no_choice ... ok
+test profile::customization::tests::a_provider_compares_as_an_object_whatever_its_key_order ... ok
+test profile::customization::tests::a_reset_takes_every_shipped_field_including_the_ones_the_entry_omits ... ok
+test profile::customization::tests::a_field_that_differs_all_three_ways_conflicts_and_stays_at_mine ... ok
+test profile::customization::tests::a_reordered_list_is_no_edit_and_null_skills_is_not_an_empty_list ... ok
+test profile::customization::tests::a_missing_or_null_member_takes_its_default_and_harness_defaults_to_claude ... ok
+test profile::customization::tests::a_profile_equals_its_own_snapshot_even_when_its_name_is_no_longer_bundled ... ok
+test profile::customization::tests::a_snapshot_the_reference_would_throw_on_is_a_fault ... ok
+test profile::customization::tests::an_untouched_field_fast_forwards_to_shipped ... ok
+test profile::customization::tests::adopting_with_no_update_is_refused ... ok
+test profile::customization::tests::edits_that_do_not_collide_merge_clean_and_keep_the_users_side ... ok
+test profile::customization::tests::a_user_made_name_has_no_versions_and_a_missing_or_empty_snapshot_reads_as_shipped ... ok
+test profile::customization::tests::a_snapshot_that_throws_in_the_reference_is_a_fault_here ... ok
+test profile::customization::tests::mine_equal_to_shipped_is_no_conflict_even_when_base_differs ... ok
+test profile::customization::tests::the_merge_set_is_the_thirteen_fields_without_the_name ... ok
+test profile::customization::tests::harness_is_compared_and_the_name_is_not ... ok
+test profile::customization::tests::one_edited_merge_field_breaks_equality_and_a_reordered_list_does_not ... ok
+test profile::customization::tests::only_a_null_snapshot_throws_and_a_primitive_or_array_reads_as_all_defaults ... ok
+test profile::customization::tests::the_shipped_fields_of_a_flagged_entry_carry_its_flag ... ok
+test profile::customization::tests::the_update_diff_lists_only_the_base_to_shipped_changes_in_field_order ... ok
+test seed_text::tests::each_prompt_keeps_every_shipped_value_and_none_is_the_current_one ... ok
+test workflow_template::tests::a_card_whose_trimmed_title_exists_in_any_column_is_not_seeded_again ... ok
+test seed_text::tests::embedded_text_parses_and_is_complete ... ok
+test seed_text::tests::the_setup_checklist_is_the_five_cards_in_order ... ok
+test seed_text::tests::the_platform_agents_carry_their_prompts_and_the_refresh_table_maps_the_noted_text_to_the_clean_one ... ok
+test workflow_template::tests::the_catalogue_lists_the_two_templates_with_their_agents_and_board_seed_and_no_prompts ... ok
+test profile::customization::tests::the_state_matrix_reads_pristine_customized_update_and_both ... ok
+
+test result: ok. 30 passed; 0 failed; 0 ignored; 0 measured; 259 filtered out; finished in 0.00s
+
+     Running tests/config_tiers.rs (target/debug/deps/config_tiers-c6bcdbb93290b0f3)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 11 filtered out; finished in 0.00s
+
+     Running tests/config_vectors.rs (target/debug/deps/config_vectors-2474447083359d40)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s
+
+     Running tests/validator_vectors.rs (target/debug/deps/validator_vectors-c94b4c1a4c371087)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/loom_store-5e6a83adb296e1ab)
+
+running 123 tests
+test mainline::tests::a_landing_in_one_closure_is_purged_with_its_scope_or_seeds_the_new_one ... ok
+test mainline::tests::the_first_ledger_row_of_a_scope_seeds_the_boundary_once ... ok
+test mainline::tests::a_landing_split_into_row_then_seed_seeds_a_purged_scope_with_a_stale_base ... ok
+test mainline::tests::the_boundary_is_seeded_lazily_from_the_oldest_row_when_a_scope_predates_it ... ok
+test companion_config::tests::a_first_insert_derives_bindings_seeded_from_an_existing_binding_and_an_update_keeps_what_is_stored ... ok
+test companion_bindings::tests::bindings_seeded_is_set_only_by_a_successful_write_and_only_while_unset ... ok
+test mainline::tests::a_failed_boundary_seed_takes_the_ledger_row_with_it ... ok
+test migrate::tests::a_refused_seed_that_already_has_a_binding_stays_seeded ... ok
+test mainline::tests::concurrent_landings_seed_the_boundary_with_the_first_rows_base_and_never_move_it ... ok
+test mainline::tests::a_boundary_seed_split_across_two_calls_overwrites_a_newer_boundary ... ok
+test mainline::tests::the_one_closure_boundary_read_after_a_purge_seeds_the_new_scope ... ok
+test companion_bindings::tests::the_split_insert_then_mark_leaves_the_session_that_lost_the_route_marked_seeded ... ok
+test profile_customization::tests::a_clean_adopt_takes_the_shipped_change_keeps_the_edit_and_advances_the_snapshot ... ok
+test profile_customization::tests::a_reset_of_an_unknown_id_or_a_user_made_name_writes_nothing ... ok
+test profile_customization::tests::a_refused_adopt_writes_neither_the_row_nor_the_snapshot ... ok
+test profile_customization::tests::a_reset_replaces_a_snapshot_the_reference_could_not_parse_and_an_adopt_refuses_it ... ok
+test profile_customization::tests::a_reset_restores_every_shipped_field_and_the_snapshot_and_reads_back_both_rows ... ok
+test profile_customization::tests::a_reset_that_fails_inside_leaves_the_row_and_the_snapshot_alone ... ok
+test migrate::tests::a_refused_telegram_seed_is_narrowed_back_to_unseeded_only_when_the_column_is_added ... ok
+test profile_customization::tests::adopt_refuses_with_no_write_for_an_unknown_id_a_user_made_name_and_no_update ... ok
+test profile_customization::tests::a_view_carries_the_state_for_a_bundled_name_and_none_for_any_other ... ok
+test profile_customization::tests::a_reset_that_re_adds_a_grant_reads_the_agents_in_the_same_transaction ... ok
+test profile_customization::tests::a_view_of_a_snapshot_the_reference_throws_on_is_a_store_error_with_its_text ... ok
+test profile_customization::tests::an_adopt_that_widens_a_grant_reads_the_agents ... ok
+test seed::lead_upgrade::tests::a_dev_install_writes_and_stamps_nothing_and_a_later_non_dev_boot_upgrades_it ... ok
+test seed::lead_upgrade::tests::a_customized_prompt_is_never_rewritten_and_gets_one_offer_card_with_the_marker_pinned ... ok
+test profile_customization::tests::a_conflict_adopts_the_chosen_side ... ok
+test seed::lead_upgrade::tests::a_deleted_offer_card_is_not_filed_again ... ok
+test seed::lead_upgrade::tests::a_failed_card_insert_leaves_no_offer_marker_no_pin_and_no_stamp ... ok
+test seed::lead_upgrade::tests::a_failed_stamp_rolls_back_the_rebind_and_the_resolvers_backfill ... ok
+test seed::lead_upgrade::tests::the_agent_variant_names_the_agent_as_it_is_now ... ok
+test seed::lead_upgrade::tests::a_fresh_non_dev_install_is_already_the_lead_so_the_upgrade_only_stamps_its_one_shot ... ok
+test seed::lead_upgrade::tests::a_pristine_operator_on_the_current_prompt_moves_to_the_lead_profile_and_prompt ... ok
+test seed::lead_upgrade::tests::the_offer_bodies_are_the_reference_text_byte_for_byte ... ok
+test seed::lead_upgrade::tests::a_fresh_non_dev_install_without_the_lead_profile_has_an_unbound_operator_and_is_offered_the_card ... ok
+test seed::lead_upgrade::tests::a_missing_lead_profile_stamps_nothing_keeps_the_resolvers_backfill_and_a_later_boot_upgrades ... ok
+test seed::lead_upgrade::tests::a_failed_upgrade_warns_and_the_boot_goes_on ... ok
+test seed::lead_upgrade::tests::an_offer_marker_already_set_files_no_card_but_the_migration_still_stamps_and_pins ... ok
+test seed::lead_upgrade::tests::an_archived_home_still_upgrades_its_operator_by_name ... ok
+test seed::lead_upgrade::tests::a_second_boot_writes_nothing_and_a_hand_reverted_agent_is_not_touched_again ... ok
+test seed::lead_upgrade::tests::an_agent_already_bound_to_a_platform_role_profile_only_has_its_marker_stamped ... ok
+test seed::lead_upgrade::tests::an_operator_with_no_profile_is_customized_not_pristine ... ok
+test seed::lead_upgrade::tests::the_offer_card_is_a_p2_card_with_the_reference_title ... ok
+test seed::lead_upgrade::tests::the_first_of_two_same_named_lead_profiles_is_the_one_bound ... ok
+test seed::lead_upgrade::tests::the_resolver_decides_before_the_name_lookup ... ok
+test seed::lead_upgrade::tests::the_boot_upgrades_a_pristine_install_once_and_reports_it ... ok
+test seed::notice::tests::the_body_is_the_reference_text_byte_for_byte ... ok
+test seed::lead_upgrade::tests::with_no_agent_one_generic_card_is_filed_and_no_marker_is_pinned ... ok
+test seed::lead_upgrade::tests::with_no_setup_home_nothing_is_written_and_nothing_stamped ... ok
+test seed::notice::tests::a_malformed_entry_is_an_error_and_stamps_nothing ... ok
+test seed::notice::tests::a_set_marker_means_done_whatever_the_summary_says ... ok
+test seed::notice::tests::a_failed_notice_warns_and_the_boot_goes_on ... ok
+test seed::notice::tests::no_stored_summary_files_nothing_and_stamps_nothing ... ok
+test seed::notice::tests::a_summary_with_no_grants_stamps_the_marker_with_no_card_and_needs_no_home ... ok
+test seed::notice::tests::an_explicit_null_kanban_columns_files_the_card_in_the_default_landing_column ... ok
+test seed::lead_upgrade::tests::the_offer_card_lands_in_the_homes_own_default_landing_column_and_a_null_board_is_the_default_one ... ok
+test seed::notice::tests::the_boot_files_the_notice_on_the_home_it_seeds_in_the_same_run_and_only_once ... ok
+test seed::notice::tests::the_card_is_filed_once_with_connection_names_and_never_again_even_after_it_is_deleted ... ok
+test seed::notice::tests::the_card_lands_in_the_homes_own_default_landing_column ... ok
+test seed::notice::tests::with_grants_but_no_home_nothing_is_stamped_so_a_later_boot_files_it ... ok
+test seed::retire::tests::a_customized_prompt_keeps_the_agent_drops_its_marker_and_demotes_the_profile_it_still_uses ... ok
+test seed::retire::tests::a_failure_part_way_rolls_back_everything_the_run_wrote ... ok
+test seed::retire::tests::a_retired_role_profile_is_deleted_only_when_pristine_and_unbound_otherwise_its_role_is_cleared ... ok
+test seed::notice::tests::the_card_and_its_marker_land_together_or_not_at_all ... ok
+test seed::retire::tests::a_second_run_changes_nothing ... ok
+test seed::retire::tests::a_failed_retirement_warns_rolls_back_and_the_boot_goes_on ... ok
+test seed::lead_upgrade::tests::every_prior_assistant_prompt_counts_as_pristine ... ok
+test seed::retire::tests::stored_operator_sessions_become_plain_and_every_other_role_is_left ... ok
+test seed::retire::tests::the_agent_is_found_by_its_marker_never_by_name ... ok
+test seed::retire::tests::a_pristine_seeded_agent_and_profile_are_deleted_for_either_shipped_prompt ... ok
+test seed::tests::a_base_snapshot_already_stored_is_kept_and_a_user_made_profile_gets_none ... ok
+test seed::tests::a_customized_profile_is_never_overwritten_and_a_removed_one_is_seeded_again ... ok
+test seed::retire::tests::the_boot_retires_what_an_older_install_left_once ... ok
+test seed::retire::tests::an_agent_with_no_profile_or_a_profile_that_no_longer_exists_is_deleted_on_the_shipped_prompt ... ok
+test seed::tests::a_deleted_standing_agent_is_seeded_again_under_a_free_name_and_re_marked ... ok
+test seed::tests::a_dev_boot_seeds_platform_audit_too_with_its_bundled_fields ... ok
+test seed::tests::a_dev_operator_on_the_assistant_prompt_is_not_refreshed_to_the_lead_text ... ok
+test seed::tests::a_failed_home_seed_writes_none_of_it ... ok
+test seed::tests::a_failed_platform_prompt_rewrite_leaves_no_stamp_and_no_partial_rewrite ... ok
+test seed::tests::a_foreign_pin_on_the_home_refuses_the_platform_seed_and_writes_nothing_of_it ... ok
+test seed::tests::a_failed_platform_home_seed_writes_none_of_it ... ok
+test seed::retire::tests::an_agent_with_history_or_an_endpoint_is_kept_and_an_archived_session_is_no_history ... ok
+test seed::notice::tests::a_summary_the_reference_ignores_files_nothing_and_stamps_nothing ... ok
+test seed::retire::tests::an_edited_or_snapshotless_bound_profile_keeps_the_agent_even_on_the_shipped_prompt ... ok
+test seed::tests::a_foreign_pin_on_the_home_refuses_the_setup_seed_and_writes_nothing_of_it ... ok
+test seed::tests::a_fresh_dev_boot_seeds_the_setup_assistant_operator_and_no_lead_marker ... ok
+test seed::tests::a_fresh_non_dev_boot_seeds_the_home_with_the_lead_operator_marker_and_checklist ... ok
+test seed::tests::a_home_that_is_no_repository_writes_no_pin_and_no_index_row ... ok
+test seed::tests::a_missing_bundled_profile_seeds_the_operator_with_no_profile ... ok
+test seed::tests::a_non_dev_boot_seeds_every_bundled_profile_but_platform_audit ... ok
+test seed::tests::a_pristine_operator_and_standing_agents_move_to_the_current_prompt_and_a_customized_one_stays ... ok
+test seed::tests::a_renamed_standing_agent_is_found_by_its_marker_so_no_second_copy_is_seeded ... ok
+test seed::tests::a_user_made_profile_with_a_bundled_name_blocks_the_seed_of_that_name ... ok
+test seed::tests::an_archived_home_with_no_marker_counts_as_seeded_and_no_live_twin_is_minted ... ok
+test seed::tests::an_archived_platform_home_with_no_marker_counts_as_seeded ... ok
+test seed::tests::a_seed_step_the_reference_does_not_guard_fails_the_boot ... ok
+test seed::tests::a_seed_step_the_reference_guards_warns_and_the_boot_goes_on ... ok
+test seed::tests::an_install_from_before_the_marker_pins_its_same_named_agent_once_and_never_adopts_a_later_one ... ok
+test seed::tests::every_bundled_profile_gets_its_shipped_base_snapshot_once ... ok
+test seed::tests::a_non_dev_boot_seeds_no_platform_home_and_a_dev_boot_seeds_it_once_with_both_agents ... ok
+test seed::tests::seeding_the_profiles_twice_adds_nothing_the_second_time ... ok
+test seed::tests::the_auditor_and_companion_seed_after_the_operator_bound_to_their_profiles_and_marked ... ok
+test seed::tests::the_checklist_is_five_p2_cards_in_the_default_landing_column_in_order ... ok
+test seed::tests::the_legacy_home_is_renamed_before_the_seed_so_no_twin_is_minted ... ok
+test seed::tests::the_legacy_home_rename_does_not_touch_an_archived_home ... ok
+test seed::tests::the_legacy_home_rename_stops_once_the_setup_marker_exists ... ok
+test seed::tests::the_legacy_operator_agent_is_renamed_only_when_it_runs_a_setup_role_profile ... ok
+test seed::tests::the_platform_home_binds_the_last_of_two_same_named_profiles ... ok
+test seed::tests::the_platform_home_of_a_git_toplevel_is_pinned_with_its_index_row ... ok
+test seed::tests::the_platform_pristine_refresh_moves_a_prior_text_and_leaves_the_rest ... ok
+test seed::tests::the_platform_prompt_migration_never_touches_an_edited_or_renamed_agent ... ok
+test seed::tests::the_platform_prompt_migration_rewrites_a_noted_prompt_once_and_stamps_last ... ok
+test seed::tests::the_second_home_on_the_same_toplevel_gets_an_index_row_and_leaves_the_pin_with_the_first ... ok
+test seed::tests::the_sentinel_is_recorded_even_when_nothing_matched ... ok
+test seed::tests::the_setup_home_binds_the_first_of_two_same_named_profiles ... ok
+test seed::retire::tests::the_retired_config_key_is_stripped_in_place_and_a_blob_that_is_not_an_object_is_never_overwritten ... ok
+test seed::tests::the_setup_home_of_a_git_toplevel_is_pinned_with_its_index_row ... ok
+test seed::tests::the_two_homes_do_not_suppress_each_other ... ok
+test seed::tests::the_refresh_does_nothing_without_a_home_and_skips_an_agent_no_spec_names ... ok
+test seed::tests::the_standing_agents_are_not_seeded_twice_and_not_before_a_home_exists ... ok
+test seed::tests::the_legacy_home_is_left_alone_when_platform_is_taken_it_is_the_platform_home_or_it_is_not_reserved_or_not_exact ... ok
+test seed::tests::the_setup_home_is_not_seeded_again_whatever_became_of_it ... ok
+test seed::tests::two_boots_in_each_dev_state_seed_the_same_rows_and_the_second_writes_nothing ... ok
+
+test result: ok. 123 passed; 0 failed; 0 ignored; 0 measured; 614 filtered out; finished in 6.90s
+
+     Running tests/two_process.rs (target/debug/deps/two_process-14cd387030ac80b8)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+   Doc-tests loom_contract
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests loom_store
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+EXIT-unit=0
+EXIT=0

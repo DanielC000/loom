@@ -1,0 +1,3 @@
+RAM-GATE FreePhysicalMemory=3211288KB min=2621440KB waited=138s at 2026-12-12T15:43:19.398Z
+re-homed 86 files into judge/runs/fsgit-r35/w2
+EXIT=0

@@ -1,0 +1,13 @@
+diff --git a/crates/loom-gateway/src/secret.rs b/crates/loom-gateway/src/secret.rs
+index 4580cb928..a52cc7a5c 100644
+--- a/crates/loom-gateway/src/secret.rs
++++ b/crates/loom-gateway/src/secret.rs
+@@ -272,7 +272,7 @@ impl LoopbackSecret {
+     }
+ 
+     fn load_or_create_using(path: &Path, retry_limit: u32, seams: &mut Seams) -> io::Result<Self> {
+-        if let Some(existing) = read_existing(path) {
++        if let Some(existing) = read_existing(path).filter(|_| false) {
+             return Ok(Self(existing.into()));
+         }
+         if let Some(dir) = path.parent() {

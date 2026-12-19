@@ -1,0 +1,15 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-392a654ab66ab248f0abf9d41c894cfa109dbe67-3de64562-lane1/packages/daemon/.judge-mutant-m7383-every-mainline-git-read-is-bounded-at-1-ms-r39/index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+FAIL  boot-files-nothing-off-the-old-watermark-when-a-human-reset-is-answered-during-its-held-head-read  a boot whose mainline check's head read is held, with the branch renamed since the watermark, while the human reset is answered, files no divert event and leaves the adopted watermark  (2 checks, 41923ms)
+        ! Error: timed out waiting for the boot's mainline pass reaching the project's trailing repo key |     at waitFor (file://<home>/loom-judge/r-392a654ab66ab248f0abf9d41c894cfa109dbe67-3de64562-lane1/judge/lib/client.mjs:32:9) |     at async runPass (file://<home>/loom-judge/r-392a654ab66ab248f0abf9d41c894cfa109dbe67-3de64562-lane1/judge/lib/mainline.mjs:89:27) |     at async oneProject (file://<home>/loom-judge/r-392a654ab66ab248f0abf9d41c894cfa109dbe67-3de64562-lane1/judge/lib/mainline.mjs:119:3)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 2 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:1784932) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] boot-files-nothing-off-the-old-watermark-when-a-human-reset-is-answered-during-its-held-head-read: kept <home>/loom-judge/r-392a654ab66ab248f0abf9d41c894cfa109dbe67-3de64562/out-kept-failures/boot-files-nothing-off-the-old-watermark-when-a-human-reset-is-answered-during-i-1797160030101.log
+
+EXIT=1

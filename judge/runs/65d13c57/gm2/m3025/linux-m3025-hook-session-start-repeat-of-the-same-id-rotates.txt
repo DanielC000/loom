@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=15002628KB min=2621440KB waited=0s at 2026-12-19T04:14:04.784Z
+OK   m3025-hook-session-start-repeat-of-the-same-id-rotates  exit=1  killed (rule-3 confirmed) by hook-engine-session-rotation-moves-the-tracked-id-files-one-event-per-rotation-and-follows-the-new-transcript: x (5) the repeat filed nothing: the two events are first-to-second and second-to-third, in that order -- expected [{"previousEngineSessionId":"371c3a1  42s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

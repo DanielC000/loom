@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m1646-an-exited-manager-is-never-archived",
+  "firstPass": "killed",
+  "scenario": "db-manager-exiting-with-live-workers-stays-listed-with-an-alert-and-a-childless-one-is-archived",
+  "check": "a worker that exits is archived and raises no fleet alert -- expected [true,0] got [false,0]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a worker that exits is archived and raises no fleet alert -- expected [true,0] got [false,0]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a worker that exits is archived and raises no fleet alert -- expected [true,0] got [false,0]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "7cd63fa033230093ab19c11edc05e34a3851d9f0",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-13T22:47:41.657Z"
+ }
+]

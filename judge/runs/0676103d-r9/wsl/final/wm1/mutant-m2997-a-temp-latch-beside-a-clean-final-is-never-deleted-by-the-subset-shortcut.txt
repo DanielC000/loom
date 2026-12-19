@@ -1,0 +1,15 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  merge-quarantine-boot-keeps-the-token-of-a-temp-latch-that-sits-beside-a-clean-final-latch-and-sweeps-one-the-final-already-covers  a leftover temp latch of a repository whose final latch already parses cleanly is swept at boot only when every token it holds is already in the final: a temp holding a token the final never received keeps that token (registered or not), a temp whose tokens the final already holds is removed and the final is left as written  (6 checks, 2345ms)
+        x (subset) the temp the final already covers is gone and the final is byte for byte as planted -- expected [["668e319d16824540ec57a29e.json"],"{\n  \"repoPath\": \"/tmp/ljr-hxgwEA\",\n  \"branch\": \"real-branch\",\n  \"reason\": \"the REAL current reason\",\n  \"enteredAt\": 1795901314059,\n  \"tokens\": [\n    \"sub-t1\"\n  ]\n}\n"] got [["668e319d16824540ec57a29e.json"],"{\n  \"repoPath\": \"/tmp/ljr-hxgwEA\",\n  \"branch\": \"STALE-EARLIER-ATTEMPT\",\n  \"reason\": \"an earlier, now-superseded attempt\",\n  \"enteredAt\": 1795901254060,\n  \"tokens\": [\n    \"sub-t1\"\n  ],\n  \"resolvedKey\": \"/tmp/ljr-hxgwEA\",\n  \"provenanc
+        x (subset) the repository is listed once with the real reason -- expected [1,"the REAL current reason"] got [1,"an earlier, now-superseded attempt"]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 6 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:8285) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] merge-quarantine-boot-keeps-the-token-of-a-temp-latch-that-sits-beside-a-clean-final-latch-and-sweeps-one-the-final-already-covers: kept /tmp/judge-failures/merge-quarantine-boot-keeps-the-token-of-a-temp-latch-that-sits-beside-a-clean-f-1795901315188.log
+
+EXIT=1

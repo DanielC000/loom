@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m8019-voice-command-acknowledges-every-mode-as-on-r25",
+  "firstPass": "killed",
+  "scenario": "db-companion-lang-and-voice-commands-write-the-per-route-preference-row-keep-each-others-field-and-answer-a-usage-line-when-malformed",
+  "check": "(2) /voice off is the last write: voice replies off, the language kept, one row -- expected [[\"✅ Voice replies turned off.\",\"🪪 Channel: in-app\\nChat: c5488889-0b2e-4aea-9597-9f1f45b51269\"],[{\"channel\":\"in-app\",\"chatId\":\"c5488889-0b2e-4aea-9597-9f1f45b51269\",\"senderId\":null,\"sttLang",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(2) /voice off is the last write: voice replies off, the language kept, one row -- expected [[\"✅ Voice replies turned off.\",\"🪪 Channel: in-app\\nChat: 96e452d4-0e56-4245-80f2-fc922e84f2c9\"],[{\"channel\":\"in-app\",\"chatId\":\"96e452d4-0e56-4245-80f2-fc922e84f2c9\",\"senderId\":null,\"sttLang",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(2) /voice off is the last write: voice replies off, the language kept, one row -- expected [[\"✅ Voice replies turned off.\",\"🪪 Channel: in-app\\nChat: 33702ab5-711e-4dca-b686-39f4c0fc5b87\"],[{\"channel\":\"in-app\",\"chatId\":\"33702ab5-711e-4dca-b686-39f4c0fc5b87\",\"senderId\":null,\"sttLang",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "4cf370942a79242ff5fa49f83ff0ef33d53445f0",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-17T17:18:53.406Z"
+ }
+]

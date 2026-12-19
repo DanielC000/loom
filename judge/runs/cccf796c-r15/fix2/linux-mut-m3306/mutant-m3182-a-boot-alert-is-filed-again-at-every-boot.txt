@@ -1,0 +1,15 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  db-mainline-boot-alert-is-filed-once-per-move-across-restarts-and-a-different-move-files-again  a move of main outside Loom is alerted on at the next boot and not again at the next two boots while the watermark stays put, and a later different move files a second alert naming the new tip  (9 checks, 7309ms)
+        x two further boots over the same move file nothing new -- expected 1 got 3
+        x a later, different move files again: two alerts, one per tip, both from the same watermark -- expected [["aa9f2ce5ee76b3602c25d4728c5195534729b436","cf6c44785059eb808b12879377d7dfc7306820e4"],["b855ebdcdeadd9283c4217f9e3fb1fc3e75143c7","b855ebdcdeadd9283c4217f9e3fb1fc3e75143c7"]] got [["aa9f2ce5ee76b3602c25d4728c5195534729b436","aa9f2ce5ee76b3602c25d4728c5195534729b436","aa9f2ce5ee76b3602c25d4728c5195534729b436","cf6c44785059eb808b12879377d7dfc7306820e4"],["b855ebdcdeadd9283c4217f9e3fb1fc3e75143c7","b855ebdcdeadd9283c4217f9e3fb1fc3e75143c7","b855ebdcdeadd9283c4217f9e3fb1fc3e7514
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 9 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:110462) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] db-mainline-boot-alert-is-filed-once-per-move-across-restarts-and-a-different-move-files-again: kept /tmp/judge-failures/db-mainline-boot-alert-is-filed-once-per-move-across-restarts-and-a-different-mo-1795968560556.log
+
+EXIT=1

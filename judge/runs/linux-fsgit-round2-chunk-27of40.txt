@@ -1,0 +1,33 @@
+chunk 27/40: 13 of 523 scenarios
+board-columns-stale-save-protocol
+db-companion-unbind-clears-that-channels-allowlist-codes-and-the-sessions-grants
+merge-solo-landing-commit-message-follows-the-two-project-switches
+mcp-operators-refuse-the-human-only-merge-gate-keys
+mcp-request-attachments-are-validated-on-ask-and-never-expose-their-paths-on-any-read-tool
+requests-amend-ownership-state-lineage-and-event
+rest-credential-ask-validates-its-env-var-name-and-provision-target
+connections-oauth-create-and-consent-url
+e2e-companion-heartbeat-default
+mcp-project-scoping
+orch-worker-reads-and-recovery
+rest-project-config-override
+tasks-update-guards-and-versioning
+
+(node:45161) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  board-columns-stale-save-protocol  a stale column editor gets a 409 naming added and removed keys with the current layout and moves nothing, a clean save re-homes removed columns' cards, and baseKeys is validated  (21 checks, 944ms)
+PASS  db-companion-unbind-clears-that-channels-allowlist-codes-and-the-sessions-grants  a per-channel companion unbind clears only that channel's allowed senders and unredeemed pairing codes (the other channel's and another session's survive) and keeps the capability grants; a full unbind clears the codes, senders and grants of that session alone, is safe to repeat, and a re-bind starts with no allowlist and no grants; deleting a project removes the grants scoped to it  (23 checks, 2119ms)
+PASS  merge-solo-landing-commit-message-follows-the-two-project-switches  a solo landing writes the four reserved trailers and the worker commit log by default, either one can be switched off on its own through the project's orchestration config, and the task still reads as merged by content with its sha in every combination  (20 checks, 95754ms)
+PASS  mcp-operators-refuse-the-human-only-merge-gate-keys  the Lead and the Setup Assistant refuse orchestration.mergeGate and keep a stored one through unset and replace, the Setup Assistant also refuses ungatedLandingCheckCommand, and the Lead may set but never clear that command  (26 checks, 10092ms)
+PASS  mcp-request-attachments-are-validated-on-ask-and-never-expose-their-paths-on-any-read-tool  a manager's question_ask files a request with a valid image attachment and refuses a relative path and a path outside every allowed root with nothing filed, the Lead may attach to a notice, and question_pull, requests_list, task_request_get and the Auditor's requests_list carry the public attachment fields with no original path or stored name anywhere, while answering is unchanged  (25 checks, 13656ms)
+PASS  requests-amend-ownership-state-lineage-and-event  an amend keeps untouched fields, clears options with an empty list, is refused for another agent, a cancelled, answered or non-decision ask without touching the answer, and files a question_amended event with the new title  (13 checks, 9497ms)
+PASS  rest-credential-ask-validates-its-env-var-name-and-provision-target  a manager's credential ask is refused with the reserved-names text when its env-var name is a load-bearing, injection, proxy, billing or registry name (case-insensitive, by exact name or prefix), and accepted for a name that merely contains one, for the documented exact-name carve-outs and trimmed; a provisioning target needs a non-blank name and host  (12 checks, 6794ms)
+PASS  connections-oauth-create-and-consent-url  an OAuth connection is validated and created, and its consent step answers a PKCE authorisation URL carrying a fresh state each time; the SonarQube validator checks its inputs  (14 checks, 18ms)
+PASS  e2e-companion-heartbeat-default  an unset heartbeat prompt reads back as raw null beside the resolved default and an explicit one is stored and clearable; a token is stored masked while the companion stays disabled  (11 checks, 253ms)
+PASS  mcp-project-scoping  a session's MCP tools only ever see its own project's board  (4 checks, 8883ms)
+PASS  orch-worker-reads-and-recovery  a manager reads a worker's transcript and filed reports and runs the recovery levers on it, and cannot reach another project's worker  (23 checks, 30970ms)
+PASS  rest-project-config-override  project config PATCH deep-merges, unsets, validates and is history-tracked  (11 checks, 37ms)
+PASS  tasks-update-guards-and-versioning  tasks_update moves fields without a version, demands baseVersion for a title or body write, appends instead of replacing, and refuses a truncating write, a bad title, an unknown lane and an unreasoned deferral  (38 checks, 4729ms)
+
+13/13 scenarios green, 241 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+CHUNK 27/40 EXIT=0

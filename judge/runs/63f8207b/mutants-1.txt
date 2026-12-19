@@ -1,0 +1,83 @@
+RAM-GATE FreePhysicalMemory=4513124KB min=524288KB waited=0s at 2026-12-10T03:23:10.751Z
+judgebox run, commit 067c85eabe06616ced235bdf38cff44ec5d2c2a9 tree b3fa2f2bbaa7e24a5968a95ab8699e6fef1d7beb (card 63f8207b, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout -k 30 7200 nice -n 10 node judge/runs/63f8207b/mutate.mjs judge/runs/63f8207b/mutants.json 
+MEM MemAvailable: 11305364 kB
+== control (unmutated): loom a_resumed_session_carries  ran=1 failed=0
+== m6712 the-resume-mounts-carry-no-token  file=crates/loom/src/resume/assemble.rs  filter=a_resumed_session_carries
+-  &id, port, Some(mcp_token.as_str()))
++  &id, port, None)
+m6712 KILLED ran=1 failed=1
+test resume::tests::a_resumed_session_carries_a_token_its_mounts_verify_until_its_exit_is_recorded ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 392 filtered out; finished in 0.17s
+thread 'resume::tests::a_resumed_session_carries_a_token_its_mounts_verify_until_its_exit_is_recorded' (1229619) panicked at crates/loom/src/resume/tests.rs:751:90:
+== control (unmutated): loom a_start_mints_one_token_per_run  ran=1 failed=0
+== m6713 the-offer-drops-the-mcp-token  file=crates/loom/src/spawn/runs.rs  filter=a_start_mints_one_token_per_run
+-  mcp_token: mcp_token.clone(),
++  mcp_token: Secret::from(""),
+m6713 KILLED ran=1 failed=1
+test start::tests::a_start_mints_one_token_per_run_and_the_exit_ends_it ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 392 filtered out; finished in 0.47s
+thread 'start::tests::a_start_mints_one_token_per_run_and_the_exit_ends_it' (1230235) panicked at crates/loom/src/start/tests.rs:387:5:
+== control (unmutated): loom an_mcp_token_verifies_for_its_own_session_only  ran=1 failed=0
+== m6714 the-verify-ignores-the-session-id  file=crates/loom/src/spawn/runs.rs  filter=an_mcp_token_verifies_for_its_own_session_only
+-  self.book().offers.get(session_id).map(|offer| offer.mcp_token.clone())
++  self.book().offers.values().next().map(|offer| offer.mcp_token.clone())
+m6714 KILLED ran=1 failed=1
+test spawn::runs::tests::an_mcp_token_verifies_for_its_own_session_only_and_not_as_the_hook_token ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 392 filtered out; finished in 0.00s
+thread 'spawn::runs::tests::an_mcp_token_verifies_for_its_own_session_only_and_not_as_the_hook_token' (1230849) panicked at crates/loom/src/spawn/runs/tests.rs:35:5:
+== m6715 the-exit-keeps-the-offer-and-so-the-token  file=crates/loom/src/spawn/runs.rs  filter=a_start_mints_one_token_per_run
+-  files.extend(book.offers.remove(session_id).and_then(|offer| offer.files));
++  files.extend(book.offers.get_mut(session_id).and_then(|offer| offer.files.take()));
+m6715 KILLED ran=1 failed=1
+test start::tests::a_start_mints_one_token_per_run_and_the_exit_ends_it ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 392 filtered out; finished in 0.16s
+thread 'start::tests::a_start_mints_one_token_per_run_and_the_exit_ends_it' (1231155) panicked at crates/loom/src/start/tests.rs:390:5:
+== control (unmutated): loom a_stop_of_the_daemon_ends_every_runs_token  ran=1 failed=0
+== m6716 the-by-id-end-of-a-shutdown-ends-nothing  file=crates/loom/src/spawn/runs.rs  filter=a_stop_of_the_daemon_ends_every_runs_token
+-  self.end(None, session_id);
++  let _ = session_id;
+m6716 SURVIVED ran=1
+== control (unmutated): loom a_failed_start_and_a_refused_duplicate  ran=1 failed=0
+== m6717 a-failed-start-does-not-withdraw-the-offer  file=crates/loom/src/spawn/runs.rs  filter=a_failed_start_and_a_refused_duplicate
+-  offer.run.is_none() && offer.token == *token
++  false
+m6717 KILLED ran=1 failed=1
+test start::tests::a_failed_start_and_a_refused_duplicate_leave_the_token_of_no_run_but_the_live_one ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 392 filtered out; finished in 0.16s
+thread 'start::tests::a_failed_start_and_a_refused_duplicate_leave_the_token_of_no_run_but_the_live_one' (1232387) panicked at crates/loom/src/start/tests.rs:428:5:
+== m6718 every-start-mints-the-same-token  file=crates/loom/src/start.rs  filter=a_start_mints_one_token_per_run
+-  Secret::from(uuid::Uuid::new_v4().to_string())
++  Secret::from("fixed-mcp-token".to_owned())
+m6718 KILLED ran=1 failed=1
+test start::tests::a_start_mints_one_token_per_run_and_the_exit_ends_it ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 392 filtered out; finished in 0.16s
+thread 'start::tests::a_start_mints_one_token_per_run_and_the_exit_ends_it' (1232695) panicked at crates/loom/src/start/tests.rs:394:5:
+  left: "fixed-mcp-token"
+ right: "fixed-mcp-token"
+== control (unmutated): loom the_fixed_file_is_read_in_test_mode_only  ran=1 failed=0
+== m6719 the-fixed-file-is-read-outside-test-mode  file=crates/loom/src/mcp_tokens.rs  filter=the_fixed_file_is_read_in_test_mode_only
+-  fixed: test_mode.then(|| StaticTokens::from_file(fixed_file))
++  fixed: Some(StaticTokens::from_file(fixed_file))
+m6719 KILLED ran=1 failed=1
+test mcp_tokens::tests::the_fixed_file_is_read_in_test_mode_only ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 392 filtered out; finished in 0.00s
+thread 'mcp_tokens::tests::the_fixed_file_is_read_in_test_mode_only' (1233302) panicked at crates/loom/src/mcp_tokens/tests.rs:27:5:
+== control (unmutated): loom a_fixed_entry_never_answers  ran=1 failed=0
+== m6720 a-fixed-entry-shadows-a-live-run  file=crates/loom/src/mcp_tokens.rs  filter=a_fixed_entry_never_answers
+-  if self.runs.has_offer(session_id) {
++  if false {
+m6720 KILLED ran=1 failed=1
+test mcp_tokens::tests::a_fixed_entry_never_answers_for_a_session_with_a_run_offer ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 392 filtered out; finished in 0.00s
+thread 'mcp_tokens::tests::a_fixed_entry_never_answers_for_a_session_with_a_run_offer' (1233914) panicked at crates/loom/src/mcp_tokens/tests.rs:37:5:
+== control (unmutated): loom an_input_that_does_not_carry  ran=1 failed=0
+== m6721 an-input-with-another-token-is-not-refused  file=crates/loom/src/start.rs  filter=an_input_that_does_not_carry
+-  if input.mcp_token.as_ref() != Some(&mcp_token) {
++  if false {
+m6721 KILLED ran=1 failed=1
+test start::tests::an_input_that_does_not_carry_the_minted_token_is_refused_before_anything_starts ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 392 filtered out; finished in 0.18s
+thread 'start::tests::an_input_that_does_not_carry_the_minted_token_is_refused_before_anything_starts' (1234536) panicked at crates/loom/src/start/tests.rs:438:69:
+EXIT-mutants=0
+EXIT=0

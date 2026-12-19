@@ -1,0 +1,33 @@
+chunk 10/40: 13 of 523 scenarios
+merge-quarantine-internal-routes
+db-legacy-pending-gate-ops-table-and-columns
+merge-canonical-unstaged-edit-on-a-branch-path-refuses-before-the-gate
+vault-commit-leaves-an-oversized-file-out-of-history-until-it-shrinks
+mcp-lead-git-writes-refuse-a-project-whose-repo-is-the-operational-home
+merge-gate-interval-owed-state-last-failure-and-gate-next
+rest-sessionenv-is-masked-on-the-platform-and-setup-home-reads
+tasks-title-type-guard-create-update-override
+contract-tools-list-platform
+requests-decision-ask-answer-pull
+orch-agent-and-profile-admin
+platform-schedules-and-requests
+session-spawn-recipe
+
+(node:18504) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  merge-quarantine-internal-routes  the loopback quarantine routes validate their bodies, report nothing quarantined on a clean repo, and list no entries  (13 checks, 1826ms)
+PASS  db-legacy-pending-gate-ops-table-and-columns  a DB with no pending-gate-ops table gets one at boot, a table in its original seven-column shape gains state, project, surfaced and verdict columns with legacy rows read as surfaced and pending, and a row settled before the verdict columns existed keeps its state and reads no verdict  (5 checks, 13738ms)
+PASS  merge-canonical-unstaged-edit-on-a-branch-path-refuses-before-the-gate  a canonical file edited but not staged on a path the branch also changes refuses the confirm before the gate runs, with the file untouched, the branch kept and a merge_rejected event, and a reason that sends the manager to the Platform Lead rather than to a rebase  (8 checks, 29378ms)
+PASS  vault-commit-leaves-an-oversized-file-out-of-history-until-it-shrinks  a vault write commits the small files but leaves a file above the default size limit untracked on disk, on the next write as well, and commits that file once it is below the limit  (5 checks, 3255ms)
+PASS  mcp-lead-git-writes-refuse-a-project-whose-repo-is-the-operational-home  the Lead's git_checkout, git_create_branch, git_commit and git_push refuse a project whose repo path is the operational home or a folder inside it, before git runs (no branch, no commit, the new file left untracked), while the same tools work on an ordinary repo  (19 checks, 9303ms)
+PASS  merge-gate-interval-owed-state-last-failure-and-gate-next  a red periodic gate refuses the landing without advancing the counter and leaves a gate owed and the failure on the status route, the owed gate runs on the next landing and clears both, and gate-next owes the next landing a gate under a wide interval  (14 checks, 88536ms)
+PASS  rest-sessionenv-is-masked-on-the-platform-and-setup-home-reads  the reserved homes' GET /api/platform/home and /api/setup/home mask a stored sessionEnv at the same length and keep the other config verbatim  (15 checks, 2998ms)
+PASS  tasks-title-type-guard-create-update-override  a type-shaped title with an unrecognised type is refused on create and update unless allowNonConventionalType, while prose, valid types and field-only patches pass  (10 checks, 5178ms)
+PASS  contract-tools-list-platform  a platform lead's loom-tasks and loom-platform tools/list are pinned in full  (7 checks, 4939ms)
+PASS  requests-decision-ask-answer-pull  a decision ask is listed, the human's answer is validated against the offered options, and the manager's pull returns it once  (22 checks, 6009ms)
+PASS  orch-agent-and-profile-admin  a manager lists, reads, edits, profiles and deletes agents in its own project, and refuses the unsafe cases  (18 checks, 6135ms)
+PASS  platform-schedules-and-requests  schedule_update validates and applies edits, and the Lead's question tools ask, amend, resolve with the owner's words, cancel and pull  (25 checks, 11401ms)
+PASS  session-spawn-recipe  the engine is spawned interactively with the load-bearing flag set (never headless)  (9 checks, 5009ms)
+
+13/13 scenarios green, 170 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+CHUNK 10/40 EXIT=0

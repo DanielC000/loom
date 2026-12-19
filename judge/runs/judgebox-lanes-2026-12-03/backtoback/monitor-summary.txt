@@ -1,0 +1,1 @@
+samples=322 interval=3s min_MemAvailable_kB=7172252 min_bytes=7344386048 owner_floor_bytes=4294967296 at_epoch=1796263363

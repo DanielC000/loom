@@ -1,0 +1,7 @@
+--- a/crates/loom-session/src/actor.rs
++++ b/crates/loom-session/src/actor.rs
+@@ -380,3 +380,3 @@
+         let was_held = std::mem::take(&mut self.holds.rate_limited);
+-        if was_held && !self.phase.is_busy() {
++        if (was_held || self.last_prompt.is_none()) && !self.phase.is_busy() {
+             match self.last_prompt.clone() {

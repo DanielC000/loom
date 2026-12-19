@@ -1,0 +1,31 @@
+{
+  "mode": "cargo",
+  "oses": ["windows", "linux"],
+  "packages": ["loom", "loom-gateway"],
+  "testFilter": [
+    "resume::",
+    "start::tests::",
+    "session_routes::"
+  ],
+  "expectTests": [
+    "start::tests::a_session_alive_at_stop_is_ended_and_its_files_removed_before_the_store_closes",
+    "start::tests::a_start_task_that_fails_while_another_run_holds_the_id_does_not_report_that_run_as_its_own",
+    "resume::tests::a_resume_inside_the_exit_window_is_the_already_alive_no_op_and_writes_nothing",
+    "resume::tests::a_resume_held_before_its_start_is_refused_once_the_daemon_is_stopping_and_the_store_closes",
+    "resume::tests::a_resume_flips_the_row_live_spawns_with_the_engine_id_and_clears_what_it_must",
+    "resume::tests::a_worker_whose_task_is_held_by_a_live_worker_is_refused_and_its_row_is_untouched",
+    "resume::tests::a_failed_spawn_leaves_the_row_exited_with_the_error_and_archived_again",
+    "resume::tests::two_concurrent_resumes_of_one_session_start_it_once_and_leave_the_row_live",
+    "resume::tests::two_managers_of_one_agent_resumed_together_start_exactly_one",
+    "resume::tests::a_caller_that_is_dropped_after_the_flip_still_gets_its_session_started_and_its_bookkeeping_done",
+    "resume::tests::a_probe_that_panics_refuses_without_stamping_the_row_dead",
+    "resume::tests::a_start_refused_because_another_start_holds_the_id_does_not_write_the_row",
+    "resume::error::tests::only_a_refused_claim_restores_the_row_and_a_held_id_leaves_it",
+    "resume::error::tests::a_pending_exit_is_a_retryable_refusal_and_a_duplicate_is_not",
+    "session_routes::tests::a_resume_answers_each_failure_with_its_own_status",
+    "session_routes::tests::a_restore_answers_each_failure_with_its_own_status"
+  ],
+  "expectOses": ["windows"],
+  "tag": "cargo",
+  "retention_days": 7
+}

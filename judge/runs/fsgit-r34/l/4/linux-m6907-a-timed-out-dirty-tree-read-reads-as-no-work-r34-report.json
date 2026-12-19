@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m6907-a-timed-out-dirty-tree-read-reads-as-no-work-r34",
+  "firstPass": "killed",
+  "scenario": "boot-reconcile-keeps-a-clean-worktree-whose-dirty-tree-read-hangs-or-whose-gitdir-is-corrupt",
+  "check": "both keep their worktree directory and their card stays in_progress -- expected [true,true,\"in_progress\",\"in_progress\"] got [false,true,\"in_progress\",\"in_progress\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "both keep their worktree directory and their card stays in_progress -- expected [true,true,\"in_progress\",\"in_progress\"] got [false,true,\"in_progress\",\"in_progress\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "both keep their worktree directory and their card stays in_progress -- expected [true,true,\"in_progress\",\"in_progress\"] got [false,true,\"in_progress\",\"in_progress\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "702b8342a8cda9426630663b0928cdb5bbf91eef",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-10T22:37:25.289Z"
+ }
+]

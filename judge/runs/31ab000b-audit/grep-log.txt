@@ -1,0 +1,712 @@
+
+## mainlineWatermark|mainline-watermark|mainline-trust|parseMainlineWatermark|MAINLINE_BRANCH_TRUST
+gateway/server.ts:74:import { readMainlineHead, parseMainlineWatermark, mainlineWatermarkKey } from "../git/mainline-watch.js";
+gateway/server.ts:4008:        // the SAME mainlineWatermarkKey shape resetMainlineWatermark/checkMainlineMove already read.
+gateway/server.ts:4009:        mainlineWatermarks?: { projectId: string; repoKey?: string; branch: string; sha: string }[];
+gateway/server.ts:4455:      const mainlineWatermarkIds: string[] = [];
+gateway/server.ts:4456:      for (const w of b.mainlineWatermarks ?? []) {
+gateway/server.ts:4458:          return reply.code(400).send({ error: "mainlineWatermarks[].projectId, branch and sha are required strings" });
+gateway/server.ts:4461:        deps.db.setMeta(mainlineWatermarkKey(w.projectId, repoKey), JSON.stringify({ branch: w.branch, sha: w.sha }));
+gateway/server.ts:4462:        mainlineWatermarkIds.push(`${w.projectId}:${repoKey}`);
+gateway/server.ts:4476:        projectMemoryIds, scheduleDeferralIds, rawProjectConfigIds, mainlineWatermarkIds, sshExecResults,
+gateway/server.ts:5487:   * checked-out branch, and the watermark row (`mainlineWatermarkKey`/`parseMainlineWatermark`) for the
+gateway/server.ts:5493:    const w = parseMainlineWatermark(deps.db.getMeta(mainlineWatermarkKey(projectId, repoKey)));
+gateway/server.ts:5501:  // only the human's own mainline-watermark reset route may advance trust. "Mainline" is reused, never
+gateway/server.ts:5522:  app.post("/api/projects/:id/mainline-watermark/reset", async (req, reply) => {
+hits=13
+
+## worker_landed_tip|workerLandedTip|landedTip
+hits=0
+
+## ungatedLandingCheckTimeoutMs|startupModeCycles
+mcp/platform.ts:139:// @decision cc39bbf2 — startupModeCycles is HUMAN-only; never add it to agentPermissionOverride or any
+mcp/platform.ts:146:  startupModeCycles: z.number().int().min(0).max(20).optional(),
+mcp/platform.ts:174:// Also omits `startupModeCycles` (see the cc39bbf2 @decision above) — a `.strict()`-rejected unknown key.
+mcp/platform.ts:299:  ungatedLandingCheckTimeoutMs: msBounded(ORCHESTRATION_TIMEOUT_MS_BOUNDS.ungatedLandingCheckTimeoutMs),
+mcp/platform.ts:434:  "orchestration.mergeGate", "orchestration.mergeGateInterval", "permission.startupModeCycles",
+mcp/platform.ts:600:    ungatedLandingCheckCommand: true, ungatedLandingCheckTimeoutMs: true,
+mcp/platform.ts:1742:        description: "PATCH a project's config override: by default the given keys are DEEP-MERGED into the project's EXISTING override (a single-key
+mcp/platform.ts:1773:        // this list covers more than one purpose (mergeGate/mergeGateInterval, permission.startupModeCycles,
+hits=8
+
+## resolveConfig\(.*\)\.(orchestration|permission)
+gateway/server.ts:5996:      const before = resolveMergeGateCadence(resolveConfig(existing.config).orchestration);
+gateway/server.ts:5997:      const after = resolveMergeGateCadence(resolveConfig(merged).orchestration);
+mcp/orchestration.ts:1607:   *  `resolveConfig(...).orchestration.gateCommandTimeoutMs` path the gate itself enforces, or a
+mcp/orchestration.ts:1620:    const resolved = resolveConfig(project?.config).orchestration;
+mcp/orchestration.ts:2592:        if (project) deployCommandConfigured = !!resolveConfig(project.config, db.getPlatformConfig()).orchestration.deployCommand;
+mcp/questionTool.ts:189:      const limit = resolveConfig(ctx.db.getProject(ctx.projectId)?.config).orchestration.maxNoticesPerHour;
+mcp/questionTool.ts:300:  const caps = resolveConfig(project.config).orchestration;
+hits=7
+
+## urfaced(Signatures|Question)|questionSurfaced|surfaced_signature
+hits=0
+
+## waivedBy|listCardPolicyWaivers
+gateway/server.ts:6866:    deps.db.upsertCardPolicyWaiver({ taskId: task.id, projectId: task.projectId, policyId: p.policyId, requirementKind: p.requirement, reason: p.re
+hits=1
+
+## card_policy_waived
+gateway/server.ts:6849:  // writes an audit `card_policy_waived` orchestration event.
+gateway/server.ts:6867:    deps.db.appendEvent({ id: randomUUID(), ts: now, managerSessionId: "", taskId: task.id, kind: "card_policy_waived", detail: { action: "waive", 
+gateway/server.ts:6876:    if (removed) deps.db.appendEvent({ id: randomUUID(), ts: new Date().toISOString(), managerSessionId: "", taskId: task.id, kind: "card_policy_wa
+hits=3
+
+## sticky
+gateway/server.ts:6892:    // Batched (the board polls this): config parsed once, sticky matches in one query, the shared evaluator only for
+gateway/server.ts:6896:      project: p, tasks: deps.db.listTaskIdTitles(p.id), stickyByTask: deps.db.listCardPolicyMatchesForProject(p.id),
+mcp/orchestration.ts:2660:      // only way `parkedDirective` was ever documented to clear (see the "sticky ... clears via a NEWER
+mcp/orchestration.ts:2701:        // actually landed. `parkedDirective` is deliberately null here, NOT sticky like a genuine park —
+mcp/orchestration.ts:3494:      { description: "List your direct-child workers (bare array). Every row (real worker or placeholder) carries `capacity:{cap,live,inFlight,f
+mcp/orchestration.ts:3568:          "`lastFlushAttribution`: the sticky `worker_flush` verdict. `lastMismatch`: derived `{kind, gen, " +
+mcp/tasks.ts:869:  const ev = await evaluateCardPolicies({ rawPolicies: raw, task, phase: "spawn", evidence: { ...dbPolicyEvidence(db, projectId), codeReview: never, chec
+hits=7
+
+## unanswered(Count|Nudge)|lastNudgeAt|nudgeCount
+hits=0
+
+## subscribers|getSubscriber|subscriberCount
+hits=0
+
+## sub:events|subscriptions
+gateway/fleet-hub.ts:67:  /** Register a newly-connected fleet socket with no subscriptions yet. */
+gateway/fleet-hub.ts:189:  /** Test/introspection seam: this socket's current subscriptions (managerId → sinceSeq), or `undefined`
+gateway/fleet-hub.ts:191:  subscriptionsFor(socket: WebSocket): ReadonlyMap<string, number> | undefined {
+gateway/server.ts:7994:  // per-manager `sub:events` bookkeeping below is retained but nothing reads it. The socket handler itself
+gateway/server.ts:8014:      // Field-shape validation matters even in this bookkeeping-only card: C7 will TRUST subscriptionsFor's
+gateway/server.ts:8017:      if (msg.t === "sub:events") {
+gateway/server.ts:8019:      } else if (msg.t === "unsub:events") {
+hits=7
+
+## answeredVia
+gateway/server.ts:7416:      // `answeredVia:"human"` is stamped ONLY here (the human-only REST route); an ssh_exec hold is
+gateway/server.ts:7418:      updated = deps.db.answerQuestion(id, { chosenOption: body.decision, note, answeredAt, decidedScope, decidedExpiresAt, answeredVia: "human" })
+gateway/server.ts:7440:      updated = deps.db.answerQuestion(id, { chosenOption, note, answeredAt, answeredVia: "human" });
+hits=3
+
+## listOpenQuestions|getQuestionInboxItem|question_pull
+gateway/server.ts:7292:  // (question_pull); only a human, over this loopback REST route, ever writes chosenOption/note. On a
+gateway/server.ts:7295:  // to poll question_pull. The web read/answer UI (the attention item, `/question/:id` page, the global
+gateway/server.ts:7305:    return deps.db.listOpenQuestions(q.includeConsumed === "true");
+gateway/server.ts:7309:    const question = deps.db.getQuestionInboxItem(id);
+gateway/server.ts:7319:  // its answer), so this deliberately does NOT reuse listOpenQuestions' open-only filter.
+gateway/server.ts:7431:      // to act on. question_pull already surfaces {chosenOption: null, note} for a note-only answer.
+gateway/server.ts:7451:      // decision-delivery paths this fixes, alongside question_pull and the answered-stuck watchdog): on
+gateway/server.ts:7460:      // An ssh_exec hold is filed by a WORKER, which has no question_pull: it gets its own nudge, only to a
+gateway/server.ts:7469:      const nudge = (sshNudge ?? `Your question "${updated.title}" was answered — pull it (question_pull) when you reach that decision point.`) +
+gateway/server.ts:7471:      // Tagged with the question id (questionId) so a LATER question_pull that consumes this question in
+gateway/server.ts:7475:    } catch { /* best-effort — the answer already persisted; question_pull is the durable fallback */ }
+gateway/server.ts:7515:    // resolution, same enqueueStdin rail), so a manager parked awaiting question_pull is told WHY its ask
+gateway/server.ts:7531:  // `question_pull`/`question_cancel` are byte-identical). `until` is REQUIRED, not defaulted: an ISO
+mcp/audit.ts:94:    // (never touches state/consumed_at, unlike question_pull) — the cross-project sibling of
+mcp/audit.ts:104:          "NEVER drains or flips state, unlike question_pull's drain-and-consume. Returns {items, total, " +
+mcp/orchestration.ts:4361:    // pull (question_pull) is the manager's own pickup: it atomically reads+consumes every 'answered'
+mcp/orchestration.ts:4376:          "terminal 'notice' state — NEVER 'pending', NEVER 'answered', NEVER returned by question_pull, and no " +
+mcp/orchestration.ts:4388:          "different or none (see question_pull's permission-entry shape). ADVISORY ONLY: Loom persists and " +
+mcp/orchestration.ts:4394:          "(question_pull/requests_list/task_request_get) can tell the difference. `key` must name a real " +
+mcp/orchestration.ts:4398:          "\"unknown\" (see question_pull for the {state, detail} shape). \"credential\" — ask for a secret " +
+mcp/orchestration.ts:4408:          "field. You'll get a one-time push nudge when the human answers; call question_pull to fetch it. " +
+mcp/orchestration.ts:4468:      "question_pull",
+mcp/orchestration.ts:4495:          "When remaining>0 a `note` also tells you to call question_pull again to fetch the rest — do " +
+mcp/orchestration.ts:4518:          ? `${remaining} more answered request(s) exist but didn't fit this pull's inline budget — they stay 'answered' (not lost, not re-nud
+mcp/orchestration.ts:4527:    // Agent-lineage-scoped exactly like question_pull/requests_list({mine:true}) — see
+mcp/orchestration.ts:4539:          "to call question_pull instead, and if the answer races in between your decision and this call " +
+mcp/orchestration.ts:4566:          "'consumed'/'cancelled' one is REFUSED (call question_pull instead if it was just answered). " +
+mcp/orchestration.ts:4636:    // Requests — the gap between question_pull (consumes, answered-only, no taskId filter) and
+mcp/orchestration.ts:4649:          "the non-consuming complement to question_pull (which returns only ANSWERED requests and " +
+mcp/orchestration.ts:4655:          "approved/note/scope/expiresAt/lapsed/fulfillment for permission (see question_pull for " +
+mcp/orchestration.ts:4672:          "narrows to requests filed by YOUR OWN agent lineage, the scope question_pull consumes from, " +
+mcp/orchestration.ts:4673:          "so a successor session still sees them; it lists notices too, which question_pull never " +
+mcp/platform.ts:3609:    // --- Lead→human Requests object (ports question_ask/question_pull from the manager surface,
+mcp/platform.ts:3620:    // db.listOpenQuestions) carry no reserved/project filtering either — so a platform-role question is
+mcp/platform.ts:3632:          "terminal 'notice' state, never 'pending' or 'answered', is never returned by question_pull, and " +
+mcp/platform.ts:3643:          "(see question_pull's permission-entry shape). ADVISORY ONLY: Loom persists and surfaces the " +
+mcp/platform.ts:3648:          "landed), so question_pull/requests_list/task_request_get can report it. `key` must name a real " +
+mcp/platform.ts:3651:          "human-only. Omitted, fulfilment reads \"unknown\" (see question_pull for the {state, detail} " +
+mcp/platform.ts:3660:          "answers; call question_pull to fetch it. Returns {questionId}, or with `supersedes` " +
+mcp/platform.ts:3700:      "question_pull",
+mcp/platform.ts:3723:          "tells you to call question_pull again for the rest. A still-'pending' request (never answered) is not " +
+mcp/platform.ts:3740:        // the manager path's card bbc46336 follow-up (see orchestration.ts question_pull). Never touches a
+mcp/platform.ts:3746:          ? `${remaining} more answered request(s) exist but didn't fit this pull's inline budget — they stay 'answered' (not lost, not re-nudged);
+mcp/platform.ts:3765:          "to call question_pull instead, and if the answer races in between your decision and this call " +
+mcp/platform.ts:3792:          "'consumed'/'cancelled' one is REFUSED (call question_pull instead if it was just answered). " +
+mcp/questionTool.ts:97:  return 'this was filed as type:"notice", which asks the owner for nothing and is dropped from question_pull — ' +
+mcp/questionTool.ts:475: * Shape ONE pulled-and-consumed `Question` into `question_pull`'s agent-facing payload (card 695ebab0),
+mcp/questionTool.ts:505: * quoting overhead, and a `question_pull` payload's per-row shape is no larger than theirs.
+mcp/questionTool.ts:510: * `question_pull`'s core: agent-lineage-scoped, BOUNDED, NO-LOSS pull-and-consume (card 91fef05a — see
+mcp/questionTool.ts:512: * a scratch file like every other unbounded-response fix in that card). Shared by BOTH `question_pull`
+mcp/questionTool.ts:540: * answered one `question_pull` just drained). Same credential never-echo guarantee as `questionPullItem` —
+mcp/questionTool.ts:680:      return { error: "cannot cancel — this request was just answered; call question_pull to get the answer instead of discarding it" };
+mcp/questionTool.ts:692: * `cancelQuestionForAgent`/`question_pull` (a recycle successor can still amend a predecessor's still-
+mcp/questionTool.ts:732:      return { error: "cannot amend — this request was just answered; call question_pull to get the answer instead of editing a moot ask" };
+mcp/questionTool.ts:807: * 'answered' row is identical in shape to a REST answer: `question_pull`/`listAnsweredStuckQuestions`/
+mcp/server.ts:295:          "NON-CONSUMING: unlike question_pull (which drains + consumes), this is a stable, re-readable " +
+mcp/server.ts:332:          "question_pull, reading this never flips the request's state — re-readable across turns/agents. " +
+mcp/tasks.ts:800: * ASKING agent already drained it via question_pull, not that the answer is unavailable here. `cancelled`
+mcp/tasks.ts:1152: * stable, re-readable reference distinct from `question_pull`'s agent-scoped drain-and-consume (card
+mcp/tasks.ts:1203: * `state`, unlike `question_pull`. NEVER returns `secret_blob` for a "credential" request — see
+hits=60
+
+## getPendingEntries
+gateway/server.ts:7006:    ({ pending: deps.pty.getPendingEntries((req.params as { id: string }).id) }));
+gateway/server.ts:7016:    const result: Record<string, ReturnType<PtyHost["getPendingEntries"]>> = {};
+gateway/server.ts:7017:    for (const id of ids) result[id] = deps.pty.getPendingEntries(id);
+hits=3
+
+## orphanLatchFiles|latch.?tokens?
+gateway/server.ts:3774:        orphanLatchFiles: e.orphanLatchFiles ?? [],
+hits=1
+
+## WIDE mainline.?watermark|previousBranch
+./db.ts:9:import { parseMainlineWatermark, mainlineWatermarkKey, MAINLINE_DIVERT_EPISODE_PREFIX, MAINLINE_DEFER_STREAK_PREFIX, MAINLINE_BRANCH_TRUST_PREFIX, mainlineBranc
+./db.ts:1802:-- mainline-watermark TRUST (card aa7677fa rounds 19-21, docs/decisions/2a6a292a-*.md) -- a batch's own
+./db.ts:1806:-- landings. This table is NEVER read by isMainlineLedgerReachable, advanceMainlineWatermark{,ForBatch}, or
+./db.ts:2152: * {@link mainlineWatermarkKey}/`MAINLINE_BOOT_ALERT_PREFIX` (git/mainline-watch.ts). Tracks boot-reconcile
+./db.ts:2153: * Pass A's own finalize-withholding condition (its stored mainline watermark is unreadable, or names a
+./db.ts:2160: * forget to purge this key alongside W wherever a mainline-watermark purge path runs (card c013e8a5's
+./db.ts:4636:   * @decision 4fa36502 — a repo REBIND/REPATH resets that (project, repoKey)'s mainline watermark + boot-alert marker through THIS one helper (the chokepo
+./db.ts:4651:    // PASS 2 — retire every OLD/changed source (owner-check + handoff) and reset the mainline watermark.
+./db.ts:4675:      const wKey = `mainline-watermark:${id}:${repoKey}`;
+./db.ts:4699:   * Shared first half of {@link resetMainlineWatermark}/{@link repointMainlineWatermark}: read the current
+./db.ts:4705:  private purgeMainlineWatermarkState(projectId: string, repoKey: string): {
+./db.ts:4706:    hadAnything: boolean; previousWatermark: MainlineWatermark | null; previousWatermarkRaw?: string; unread: Record<string, unknown> | null;
+./db.ts:4708:    const wKey = mainlineWatermarkKey(projectId, repoKey);
+./db.ts:4714:    const previousWatermark = parseMainlineWatermark(rawW);
+./db.ts:4737:  resetMainlineWatermark(projectId: string, repoKey: string, adopt?: { branch: string; sha: string }): { reset: boolean } {
+./db.ts:4738:    const { hadAnything, previousWatermark, previousWatermarkRaw, unread } = this.purgeMainlineWatermarkState(projectId, repoKey);
+./db.ts:4743:      reason: unread ? "mainline watermark reset by a human; an unread mainline alert was discarded by the reset" : "mainline watermark reset by a human",
+./db.ts:4754:   * `{branch, sha}` (unlike {@link resetMainlineWatermark}, which only ever deletes); see that record's
+./db.ts:4757:  repointMainlineWatermark(projectId: string, repoKey: string, branch: string, sha: string, actorSessionId: string): void {
+./db.ts:4758:    const { previousWatermark, previousWatermarkRaw, unread } = this.purgeMainlineWatermarkState(projectId, repoKey);
+./db.ts:4759:    this.setMeta(mainlineWatermarkKey(projectId, repoKey), JSON.stringify({ branch, sha } satisfies MainlineWatermark));
+./db.ts:4765:      reason: `mainline watermark re-pointed to "${branch}" by a manager-initiated project_checkout_branch`,
+./db.ts:4873:   *  on a disagreement between them — never read by any mainline-watermark trust decision.
+./db.ts:4973:   *  mainline-watermark-reset route needs before calling {@link resetMainlineWatermark}; mirrors
+./db.ts:5294:      this.db.prepare("DELETE FROM app_meta WHERE key LIKE ?").run(`mainline-watermark:${id}:%`); // card 4fa36502
+./db.ts:6140:   *  resolves the pair OK again, and from every mainline-watermark purge path (card c013e8a5's rule).
+./db.ts:8224:   * Mirrors {@link repointMainlineWatermark}'s shape (write + durable audit event in one call) rather than
+./gateway/server.ts:74:import { readMainlineHead, parseMainlineWatermark, mainlineWatermarkKey } from "../git/mainline-watch.js";
+./gateway/server.ts:4008:        // the SAME mainlineWatermarkKey shape resetMainlineWatermark/checkMainlineMove already read.
+./gateway/server.ts:4009:        mainlineWatermarks?: { projectId: string; repoKey?: string; branch: string; sha: string }[];
+./gateway/server.ts:4455:      const mainlineWatermarkIds: string[] = [];
+./gateway/server.ts:4456:      for (const w of b.mainlineWatermarks ?? []) {
+./gateway/server.ts:4458:          return reply.code(400).send({ error: "mainlineWatermarks[].projectId, branch and sha are required strings" });
+./gateway/server.ts:4461:        deps.db.setMeta(mainlineWatermarkKey(w.projectId, repoKey), JSON.stringify({ branch: w.branch, sha: w.sha }));
+./gateway/server.ts:4462:        mainlineWatermarkIds.push(`${w.projectId}:${repoKey}`);
+./gateway/server.ts:4476:        projectMemoryIds, scheduleDeferralIds, rawProjectConfigIds, mainlineWatermarkIds, sshExecResults,
+./gateway/server.ts:5484:   * Whether a REST commit on `repoPath` just landed on the branch the mainline watermark for
+./gateway/server.ts:5486:   * `Db.purgeMainlineWatermarkState` already read: `readMainlineHead` for the canonical repo's live
+./gateway/server.ts:5487:   * checked-out branch, and the watermark row (`mainlineWatermarkKey`/`parseMainlineWatermark`) for the
+./gateway/server.ts:5493:    const w = parseMainlineWatermark(deps.db.getMeta(mainlineWatermarkKey(projectId, repoKey)));
+./gateway/server.ts:5501:  // only the human's own mainline-watermark reset route may advance trust. "Mainline" is reused, never
+./gateway/server.ts:5522:  app.post("/api/projects/:id/mainline-watermark/reset", async (req, reply) => {
+./gateway/server.ts:5537:    return deps.db.resetMainlineWatermark(p.id, repoKey, adopt);
+./git/batch-merge.ts:1447:            reason: `canonical repo is checked out on "${entry.branch ?? "(detached)"}", not the expected mainline branch "${deps.expectedBaseBr
+./git/batch-merge.ts:1477:            return { ok: false, branchDiverted: true, observedBranch: post.branch, reason: `fast-forward landed on "${post.branch ?? "(detached)
+./git/mainline-watch.ts:20:export const MAINLINE_WATERMARK_PREFIX = "mainline-watermark:";
+./git/mainline-watch.ts:22:export const mainlineWatermarkKey = (projectId: string, repoKey: string): string => `${MAINLINE_WATERMARK_PREFIX}${projectId}:${repoKey}`;
+./git/mainline-watch.ts:36:export interface MainlineWatermark { branch: string; sha: string }
+./git/mainline-watch.ts:38:export function parseMainlineWatermark(raw: string | undefined): MainlineWatermark | null {
+./git/mainline-watch.ts:41:    const v = JSON.parse(raw) as Partial<MainlineWatermark>;
+./git/mainline-watch.ts:48:export type MainlineWatermarkReadState =
+./git/mainline-watch.ts:50:  | { state: "ok"; watermark: MainlineWatermark }
+./git/mainline-watch.ts:53:export function readMainlineWatermarkStrict(raw: string | undefined): MainlineWatermarkReadState {
+./git/mainline-watch.ts:55:  const w = parseMainlineWatermark(raw);
+./git/mainline-watch.ts:89:export const MAINLINE_WATERMARK_MISSING_REASON = "watermark commit no longer resolvable (possible reflog expire/prune or force-rewrite)";
+./git/mainline-watch.ts:140:    return `[loom:mainline-moved] repo "${a.repoKey}" seeded its mainline watermark from "${a.branch}" (tip ${a.to.slice(0, 8)}) on this proje
+./git/mainline-watch.ts:142:      `ACTION for you (the manager): if "${expected}" is simply out of date, run \`git remote set-head origin -a\` in the canonical repo to re
+./git/mainline-watch.ts:148:      `ACTION for you (the manager): if this switch was deliberate, declare it with \`project_checkout_branch\` (switch to an existing branch,
+./git/mainline-watch.ts:159:      `ACTION for you (the manager): HOLD any further landing on "${a.branch}" until the owner has reviewed this. Trust being null is NOT itse
+./git/mainline-watch.ts:164:    return `[loom:mainline-moved] repo "${a.repoKey}" could not resolve its default mainline branch (refs/remotes/origin/HEAD) several times i
+./git/worktrees.ts:9435: *  requested (`"HEAD"` plus, at most, one stored mainline watermark ref per repoKey).
+./git/worktrees.ts:9629: *  doesn't pass one; a caller holding a resolved mainline watermark ref can pin the scan to it instead, to
+./git/worktrees.ts:10539:  // mainline watermark ref here; every confirm-path caller omits it (default "HEAD", byte-identical).
+./git/worktrees.ts:11127:        reason: `canonical repo is checked out on "${pre.branch ?? "(detached)"}", not the expected mainline branch "${expectedMainlineBranch}" �
+./git/worktrees.ts:11373:        reason: `squash commit ${sha} landed on "${post.branch ?? "(detached)"}", not the expected mainline branch "${expectedMainlineBranch}" �
+./index.ts:1372:    // unresolvable mainline watermark (never the per-SESSION unreadableWatermarkSkipCount/
+./index.ts:1376:      console.log(`[boot] orchestration reconcile: ${reconciled.watermarkSkipAffectedPairs} project/repo pair(s) had finalize withheld this pass by an unr
+./mcp/orchestration.ts:525:      "emitCompareNotApplicableKind?, skipReason? (\"gate-disabled\" when the merge landed with the human-only merge gate OFF, or \"gate-interv
+./mcp/orchestration.ts:5121:          "(project, repoKey)'s mainline watermark to the resulting {branch, sha}, so a later " +
+./mcp/orchestration.ts:5162:          "Returns {ok:true, noop, created?, branch, sha, repoKey, previousBranch} on success; on any of " +
+./sessions/service.ts:42:import { classifyMainlineMove, mainlineWatermarkKey, mainlineBootAlertKey, mainlineDivertEpisodeKey, mainlineDeferStreakKey, MAINLINE_FIRST_SIGHT
+./sessions/service.ts:412: *  change, even though no new `git checkout` ran. `previousBranch` is `null` only when no watermark
+./sessions/service.ts:419:  | { ok: true; noop: boolean; branch: string; sha: string; repoKey: string; previousBranch: string | null; created?: boolean }
+./sessions/service.ts:7639:        error: `refusing: branch "${a.branch}" has no trusted baseline on record — ${landingRemedy}create a NEW branch instead with project_c
+./sessions/service.ts:7654:      error: `refusing: branch "${a.branch}"'s live tip (${liveTip.slice(0, 8)}) does not match its own trusted baseline (${trustedSha.slice(0,
+./sessions/service.ts:7696:        error: `refusing: the current mainline watermark ("${w.branch}" at ${w.sha.slice(0, 8)}) has no trusted baseline on record yet — bran
+./sessions/service.ts:7706:      error: `refusing: the current mainline watermark ("${w.branch}" at ${w.sha.slice(0, 8)}) does not match its own trust record (${trusted.s
+./sessions/service.ts:7757:      // (see docs/decisions/2a6a292a-mainline-watermark-branch-change-only-on-a-trusted-signal.md).
+./sessions/service.ts:7803:      return { ok: false, refused: true, error: `refusing: an unresolved mainline alert already exists for this repo — ask the owner to revie
+./sessions/service.ts:7834:  /** `create:true`'s backing path: create a BRAND NEW branch at the CURRENT mainline watermark's OWN
+./sessions/service.ts:7884:        return { ok: false, refused: true, error: `refusing: an unresolved mainline alert already exists for this repo — ask the owner to rev
+./sessions/service.ts:7905:    const w = parseMainlineWatermark(this.db.getMeta(mainlineWatermarkKey(projectId, repoKey)));
+./sessions/service.ts:7908:      // establish W (resetMainlineWatermark PURGES it; `adopt` only re-stamps TRUST). Name the real
+./sessions/service.ts:7910:      return { ok: false, error: `refusing: no established mainline watermark to branch from yet — a real Loom landing (worker_merge_confirm/
+./sessions/service.ts:7940:        const freshW = parseMainlineWatermark(this.db.getMeta(mainlineWatermarkKey(projectId, repoKey)));
+./sessions/service.ts:7941:        if (!freshW) return { ok: false, error: "refusing: the mainline watermark was cleared while this create was being admitted — no estab
+./sessions/service.ts:7951:    this.db.repointMainlineWatermark(projectId, repoKey, branch, freshStartSha, managerSessionId);
+./sessions/service.ts:7952:    return { ok: true, noop: false, branch, sha: freshStartSha, repoKey, previousBranch: w.branch, created: true };
+./sessions/service.ts:7958:   * {@link createProjectBranch}), then re-point this (project, repoKey)'s mainline watermark to the
+./sessions/service.ts:8025:      const oldWatermark = parseMainlineWatermark(this.db.getMeta(mainlineWatermarkKey(projectId, repoKey)));
+./sessions/service.ts:8028:          return { ok: true, noop: true, branch, sha: currentHead.tip, repoKey, previousBranch: oldWatermark.branch };
+./sessions/service.ts:8037:            fixupRefusal = { ok: false, error: `refusing: the canonical checkout is no longer on "${branch}" (it moved again between the outer 
+./sessions/service.ts:8044:            fixupRefusal = { ok: false, error: `refusing: the checked-out sha ${freshHead.tip} does not match ${re.classifiedTip} — the sha c
+./sessions/service.ts:8047:          this.db.repointMainlineWatermark(projectId, repoKey, branch, freshHead.tip, managerSessionId);
+./sessions/service.ts:8052:        return { ok: true, noop: false, branch, sha: fixupSha, repoKey, previousBranch: oldWatermark?.branch ?? null };
+./sessions/service.ts:8072:        return { ok: false, error: `git checkout reported branch "${result.branch}", not the requested "${branch}" — the mainline watermark w
+./sessions/service.ts:8078:        return { ok: false, error: `checkout to "${branch}" succeeded, but its sha could not be confirmed (git rev-parse HEAD failed) — the m
+./sessions/service.ts:8097:        return { ok: false, error: `checkout to "${branch}" landed on ${result.sha}, which does not match ${classifiedTipAtAdmission} — the s
+./sessions/service.ts:8099:      this.db.repointMainlineWatermark(projectId, repoKey, result.branch, result.sha, managerSessionId);
+./sessions/service.ts:8100:      return { ok: true, noop: false, branch: result.branch, sha: result.sha, repoKey, previousBranch: oldWatermark?.branch ?? null };
+./sessions/service.ts:20847:  /** {@link resolveMainlineWatermarkRef}'s result: `"ok"` with `ref: undefined` means no watermark has
+./sessions/service.ts:20855:  private resolveMainlineWatermarkRef(
+./sessions/service.ts:20858:    const watermarkKey = mainlineWatermarkKey(projectId, repoKey ?? "primary");
+./sessions/service.ts:20867:    const watermarkRead = readMainlineWatermarkStrict(watermarkRaw);
+./sessions/service.ts:20982:    // {@link resolveMainlineWatermarkRef}, threaded through every already-landed lookup and the squash.
+./sessions/service.ts:20987:    const watermarkResolution = this.resolveMainlineWatermarkRef(project.id, worker.repoKey);
+./sessions/service.ts:20991:      const reason = `this project's stored mainline watermark record is ${watermarkResolution.cause === "read-failed" ? "unreadable (a databa
+./sessions/service.ts:23522:    if (mainlineCheckedTip && merge.ok && !merge.noop && merge.sha) await this.advanceMainlineWatermark(project.id, worker.repoKey ?? "primary
+./sessions/service.ts:23707:      // blocks a later merge; `advanceMainlineWatermark`'s landing-trust-freeze alerts once one lands.
+./sessions/service.ts:23710:        const detailText = `${why} The canonical repo is NOT confirmed untouched — HEAD moved to a commit this merge could not verify as its
+./sessions/service.ts:23720:        const detailText = `${why} The commit DID land — canonical repo is NOT untouched. A plain re-confirm should detect this as already m
+./sessions/service.ts:24902:        const watermarkKey = mainlineWatermarkKey(finalProjectId, batchRepoKey);
+./sessions/service.ts:24912:        const watermarkRead = watermarkReadFailed ? { state: "unreadable" as const } : readMainlineWatermarkStrict(watermarkRaw);
+./sessions/service.ts:24916:          const reason = `this project's stored mainline watermark record is ${watermarkReadFailed ? "unreadable (a database read failed)" : "
+./sessions/service.ts:24919:            ...chosen.map((c) => ({ workerSessionId: c.workerSessionId, reason: "this project's mainline watermark record is corrupt/unreadabl
+./sessions/service.ts:24924:          ], opId, undefined, "restore or reset the mainline watermark (see reason) BEFORE any worker_merge_confirm");
+./sessions/service.ts:25407:            if (result.ok && result.landed.length > 0) await this.advanceMainlineWatermarkForBatch(finalProjectId, batchRepoKey, finalRepoPath
+./sessions/service.ts:25951:          ? `[loom:merge-batch-watermark-unreadable] merge_batch [op ${opId}] refused: ${outcome.value.reason ?? "the stored mainline watermar
+./sessions/service.ts:26068:            else if (outcome.value.watermarkUnreadable) verdict = { kind: "skipped", payload: { reason: outcome.value.reason ?? "the stored ma
+./sessions/service.ts:26252:      const key = mainlineWatermarkKey(a.projectId, a.repoKey);
+./sessions/service.ts:26258:      // the way a bare `parseMainlineWatermark(rawW)` would, which is what let `store()` below silently
+./sessions/service.ts:26260:      const watermarkRead = readMainlineWatermarkStrict(rawW);
+./sessions/service.ts:26272:      // advanceMainlineWatermark{,ForBatch}. A BOOT first sight applies firstSightSeedAllowed instead.
+./sessions/service.ts:26278:          // advanceMainlineWatermark{,ForBatch}'s own guard: `head` was read from THIS `a.repoPath`.
+./sessions/service.ts:26306:        // never "safe to land" (see advanceMainlineWatermark{,ForBatch}'s own guard against this too).
+./sessions/service.ts:26366:        const alertDetail = { severity: "high", evidence: v.evidence, suspectShas: v.suspectShas, rawReflogMessages: v.rawReflogMessages, ...(
+./sessions/service.ts:26442:      ? "its stored mainline watermark record is unreadable (corrupt, or a database read failure)"
+./sessions/service.ts:26443:      : `its stored mainline watermark names a branch ("${a.branch ?? "?"}") that no longer resolves (renamed or deleted)`;
+./sessions/service.ts:26444:    return `[loom:watermark-finalize-withheld] project "${a.projectName}" repo "${a.repoKey}" — boot-reconcile could not verify at least one
+./sessions/service.ts:26566:        reason: `first sight ${a.source === "boot" ? "at boot" : "at a landing"}: checked-out branch "${a.branch}" does not match this repo's 
+./sessions/service.ts:26592:        reason: `first sight at a landing: checked-out branch "${a.branch}" does not match this repo's resolvable default mainline branch "${a
+./sessions/service.ts:26623:        reason: `${MAINLINE_FIRST_SIGHT_DEFER_ALERT_THRESHOLD} consecutive attempts to resolve this repo's default mainline branch (refs/remot
+./sessions/service.ts:26649:        reason: `a real landing squashed/fast-forwarded on top of a tip (${to.slice(0, 8)}) that does not EXACTLY match branch "${a.branch}"'s
+./sessions/service.ts:26673:        reason: `a real landing is establishing branch "${a.branch}"'s FIRST mainline trust baseline, but the live tip (${to.slice(0, 8)}) doe
+./sessions/service.ts:26757:  private async advanceMainlineWatermark(projectId: string, repoKey: string, repoPath: string, checkedTip: string, mergeSha: string | undefine
+./sessions/service.ts:26764:      const key = mainlineWatermarkKey(projectId, repoKey);
+./sessions/service.ts:26766:      const watermarkRead = readMainlineWatermarkStrict(rawW);
+./sessions/service.ts:26829:   * Batch twin of {@link advanceMainlineWatermark} (card 59d2577a). A batch fast-forward lands SEVERAL commits, so the solo first-parent rule
+./sessions/service.ts:26833:  private async advanceMainlineWatermarkForBatch(projectId: string, repoKey: string, repoPath: string, checkedTip: string | null, baseMainSha:
+./sessions/service.ts:26843:      const key = mainlineWatermarkKey(projectId, repoKey);
+./sessions/service.ts:26845:      const watermarkRead = readMainlineWatermarkStrict(rawW);
+./sessions/service.ts:27869:   * mainline watermark via `machineReadablePathSet` (`-z`, both sides of a rename, through `canonicalGit`) and refuses
+./sessions/service.ts:27889:        const wm = this.resolveMainlineWatermarkRef(project.id, worker.repoKey);
+./sessions/service.ts:27919:      const wm = this.resolveMainlineWatermarkRef(project.id, worker.repoKey);
+./sessions/service.ts:28186:            // {@link resolveMainlineWatermarkRef} confirmWorkerMerge itself resolves — card eb58b8bd: no
+./sessions/service.ts:28189:            const crWatermarkResolution = this.resolveMainlineWatermarkRef(project.id, worker.repoKey);
+./sessions/service.ts:30363:    mainlineRefCache: Map<string, ReturnType<SessionService["resolveMainlineWatermarkRef"]>>,
+./sessions/service.ts:30416:        const reason = "the stored mainline watermark for this repo is corrupt (fails validation) — a human mainline-watermark reset clears 
+./sessions/service.ts:30422:          const msg = `[loom:merge-orphaned] worker ${s.id.slice(0, 8)} (branch ${branch}, task ${taskId.slice(0, 8)}) on project "${project.n
+./sessions/service.ts:30427:          console.warn(`[reconcile] worker ${s.id} stale-generation own-landing — escalated [loom:merge-orphaned] to ${target.slice(0, 8)} f
+./sessions/service.ts:30443:        const msg = `[loom:merge-orphaned] worker ${s.id.slice(0, 8)} (branch ${branch}, task ${taskId.slice(0, 8)}) on project "${project.nam
+./sessions/service.ts:30555:    mainlineRefCache: Map<string, ReturnType<SessionService["resolveMainlineWatermarkRef"]>>,
+./sessions/service.ts:30569:    // @decision e5458ccd — never scan bare "HEAD": resolve the SAME stored mainline watermark ref Pass A
+./sessions/service.ts:30575:      mainlineRefResolution = this.resolveMainlineWatermarkRef(project.id, s.repoKey);
+./sessions/service.ts:30659:          // @decision e5458ccd — Round 3 item 1: pass the SAME resolved mainline watermark ref the
+./sessions/service.ts:30749:    // Card eb58b8bd: Pass A's own memo for {@link resolveMainlineWatermarkRef}, keyed `${projectId}:${repoKey}`
+./sessions/service.ts:30753:    const mainlineRefCache = new Map<string, ReturnType<SessionService["resolveMainlineWatermarkRef"]>>();
+./sessions/service.ts:30756:    // as a stored watermark row (resolveMainlineWatermarkRef's "ok" state only reads the DB row, no git)
+./sessions/service.ts:30882:    let unreadableWatermarkSkipCount = 0; // card eb58b8bd: sessions skipped THIS pass (landed-lookup/finalize only) because their project+rep
+./sessions/service.ts:30883:    let unresolvableWatermarkRefSkipCount = 0; // card eb58b8bd round 2: sessions skipped THIS pass (landed-lookup/finalize only) because thei
+./sessions/service.ts:31001:        // Card eb58b8bd: resolve the stored mainline watermark ref ONCE per (project, repoKey) this pass —
+./sessions/service.ts:31002:        // the same shared {@link resolveMainlineWatermarkRef} confirmWorkerMerge itself uses — and thread
+./sessions/service.ts:31017:          mainlineRefResolution = this.resolveMainlineWatermarkRef(project.id, s.repoKey);
+./sessions/service.ts:31060:        // (a human fixing the watermark, e.g. via the mainline-watermark/reset route, resolves it then).
+./sessions/service.ts:31266:        "this pass because their project's stored mainline watermark record is unreadable (corrupt, or a " +
+./sessions/service.ts:31269:        "via POST /api/projects/:id/mainline-watermark/reset if this persists.");
+./sessions/service.ts:31279:        "finalize this pass because their project's stored mainline watermark names a branch that no " +
+./sessions/service.ts:31283:        "POST /api/projects/:id/mainline-watermark/reset.");
+hits=168
+
+## WIDE worker.?landed.?tip
+./db.ts:1739:-- @decision 5958c149 -- worker_landed_tip is a DIFFERENT fact from tip above: tip is the squash
+./db.ts:1740:-- commit's OWN sha (mainline-reachability walking); worker_landed_tip is the WORKER BRANCH's head at
+./db.ts:1753:-- shape worker_landed_tip above already uses; never in this CREATE TABLE's own INDEX statements though --
+./db.ts:1757:-- (project_id, repo_key, worker_branch, worker_landed_tip) together, never worker_landed_tip alone: a
+./db.ts:1770:  worker_landed_tip TEXT,
+./db.ts:1800:-- of mainline_landed_commits.worker_landed_tip (solo only -- that column is always NULL for a batch row).
+./db.ts:1810:-- same purity bar card aa7677fa round 20's "Do not" list holds mainline_landed_commits.worker_landed_tip
+./db.ts:1819:-- (project_id, repo_key, worker_branch, worker_landed_tip) together -- never worker_landed_tip alone; see
+./db.ts:1827:  worker_landed_tip TEXT NOT NULL,
+./db.ts:1831:CREATE INDEX IF NOT EXISTS idx_batch_landed_worker_tips_lookup ON batch_landed_worker_tips(project_id, repo_key, worker_branch, worker_landed_tip);
+./db.ts:3285:      "SELECT 1 FROM mainline_landed_commits WHERE project_id = ? AND repo_key = ? AND worker_branch = ? AND worker_landed_tip IS NOT NULL LIMIT 1",
+./db.ts:3288:      "SELECT tip FROM mainline_landed_commits WHERE project_id = ? AND repo_key = ? AND worker_branch = ? AND worker_landed_tip = ?",
+./db.ts:3416:   * Idempotent additive migration: ADD COLUMN `worker_landed_tip` on `mainline_landed_commits` for an
+./db.ts:3424:   * Unlike `worker_landed_tip` above, `worker_branch` DOES get an index (card eaa057d5) — created HERE,
+./db.ts:3432:    if (!have.has("worker_landed_tip")) this.db.exec("ALTER TABLE mainline_landed_commits ADD COLUMN worker_landed_tip TEXT");
+./db.ts:3435:      "CREATE INDEX IF NOT EXISTS idx_mainline_landed_commits_worker_branch ON mainline_landed_commits(project_id, repo_key, worker_branch, worker_landed_tip
+./db.ts:4792:   * @decision 5958c149 — `workerLandedTip` is a SEPARATE fact from `tip`/`base`, never derived from
+./db.ts:4796:   * above, the MAINLINE branch), threaded alongside `workerLandedTip` so {@link getLandedCommitByWorkerTip}
+./db.ts:4797:   * matches on both together. Omitted writes NULL, same as `workerLandedTip` when absent. */
+./db.ts:4798:  recordMainlineLandedCommit(projectId: string, repoKey: string, branch: string, tip: string, base: string, workerLandedTip?: string, workerBranch?: string):
+./db.ts:4801:    this.db.prepare("INSERT INTO mainline_landed_commits (project_id, repo_key, branch, tip, base, landed_at, worker_landed_tip, worker_branch) VALUES (?, ?,
+./db.ts:4802:      .run(projectId, repoKey, branch, tip, base, new Date().toISOString(), workerLandedTip ?? null, workerBranch ?? null);
+./db.ts:4819:    const rows = this.db.prepare("SELECT worker_landed_tip FROM mainline_landed_commits WHERE project_id = ? AND repo_key = ? AND tip = ?")
+./db.ts:4820:      .all(projectId, repoKey, tip) as { worker_landed_tip: string | null }[];
+./db.ts:4821:    const distinct = new Set(rows.map((r) => r.worker_landed_tip).filter((v): v is string => v !== null));
+./db.ts:4827:   *  @decision e8d4fdc3 round 2 — keyed on (`branch`, `workerLandedTip`) TOGETHER, never tip alone: a
+./db.ts:4830:  getLandedCommitByWorkerTip(projectId: string, repoKey: string, branch: string, workerLandedTip: string): string | null {
+./db.ts:4831:    const rows = this.getLandedCommitByWorkerTipStmt.all(projectId, repoKey, branch, workerLandedTip) as { tip: string }[];
+./db.ts:4840:  recordBatchLandedWorkerTip(projectId: string, repoKey: string, workerBranch: string, workerLandedTip: string, landedSha: string): void {
+./db.ts:4841:    this.db.prepare("INSERT INTO batch_landed_worker_tips (project_id, repo_key, worker_branch, worker_landed_tip, landed_sha, landed_at) VALUES (?, ?, ?, ?,
+./db.ts:4842:      .run(projectId, repoKey, workerBranch, workerLandedTip, landedSha, new Date().toISOString());
+./db.ts:4846:   *  match, and (round 2) (`branch`, `workerLandedTip`)-together keying posture as its sibling. */
+./db.ts:4847:  getBatchLandedWorkerTip(projectId: string, repoKey: string, branch: string, workerLandedTip: string): string | null {
+./db.ts:4848:    const rows = this.db.prepare("SELECT landed_sha FROM batch_landed_worker_tips WHERE project_id = ? AND repo_key = ? AND worker_branch = ? AND worker_land
+./db.ts:4849:      .all(projectId, repoKey, branch, workerLandedTip) as { landed_sha: string }[];
+./db.ts:4862:      "SELECT tip, landed_at FROM mainline_landed_commits WHERE project_id = ? AND repo_key = ? AND worker_branch = ? AND worker_landed_tip IS NOT NULL ORDER
+./sessions/service.ts:26714:   *  @decision 5958c149 — a skipped write (any `return` below) drops `workerLandedTip` along with the
+./sessions/service.ts:26718:   *  the MAINLINE branch landed onto) is threaded through the SAME skip rules as `workerLandedTip` —
+./sessions/service.ts:26720:  private recordMainlineLedgerEntryIfRepoUnchanged(projectId: string, repoKey: string, repoPath: string, branch: string, tip: string, base: st
+./sessions/service.ts:26736:      this.db.recordMainlineLandedCommit(projectId, repoKey, branch, tip, base, workerLandedTip, workerBranch);
+hits=40
+
+## WIDE ungated.?landing.?check
+./db.ts:13117:    // Card bd9a483b: `runUngatedLandingCheck` stamps this directly onto its OWN `worker_gate` event (never
+./gateway/server.ts:6011:      ungatedLandingCheckCommand: v.value.orchestration?.ungatedLandingCheckCommand,
+./mcp/orchestration.ts:4876:    // @decision bd9a483b — OPTIONAL SAFETY NET ungatedLandingCheckCommand on an interval-skipped landing.
+./mcp/orchestration.ts:4946:        description: "STEP 2: after reviewing, confirm the merge. HELD BRANCH: a branch a merge retained (commits added after it landed) is la
+./mcp/orchestration.ts:5045:        description: "Reviewed-tip rule (see `worker_merge_confirm`): a candidate whose branch moved after its review is NOT assembled and is 
+./mcp/platform.ts:297:  ungatedLandingCheckCommand: gateCommandSchema,
+./mcp/platform.ts:298:  // Pairs with ungatedLandingCheckCommand; omitted from the agent path alongside it.
+./mcp/platform.ts:299:  ungatedLandingCheckTimeoutMs: msBounded(ORCHESTRATION_TIMEOUT_MS_BOUNDS.ungatedLandingCheckTimeoutMs),
+./mcp/platform.ts:455:/** Nested keys the Lead may CHANGE but never BLANK or DROP (card fa777608; `ungatedLandingCheckCommand`
+./mcp/platform.ts:461:export const NON_CLEARABLE_NESTED_PROJECT_CONFIG_KEYS: readonly string[] = ["orchestration.gateCommand", "orchestration.ungatedLandingCheckCommand"]
+./mcp/platform.ts:587: * exfil-capable — gateCommand/deployCommand/ungatedLandingCheckCommand (host-RCE via spawnSync; see
+./mcp/platform.ts:588: * confirmWorkerMerge/deployOwnProject/runUngatedLandingCheck in sessions/service.ts), alertWebhook (a
+./mcp/platform.ts:600:    ungatedLandingCheckCommand: true, ungatedLandingCheckTimeoutMs: true,
+./mcp/platform.ts:1742:        description: "PATCH a project's config override: by default the given keys are DEEP-MERGED into the project's EXISTING override (a single-k
+./mcp/platform.ts:1868:          ungatedLandingCheckCommand: v.value.orchestration?.ungatedLandingCheckCommand,
+./orchestration/gate-runner.ts:80: * string (also `ungatedLandingCheckCommand`/`deployCommand`, or a `repos[].gateCommand`/
+./orchestration/gate-runner.ts:81: * `repos[].ungatedLandingCheckCommand` entry — anything run through {@link splitGateSteps}) can name a
+./orchestration/gate-runner.ts:110: * gate-shaped fields in one call (`orchestration.gateCommand` / `ungatedLandingCheckCommand` /
+./orchestration/gate-runner.ts:111: * `deployCommand`, or a `repos[]` entry's `gateCommand` / `ungatedLandingCheckCommand`) — checks each
+./orchestration/gate-semaphore.ts:129:   * Card bd9a483b: set ONLY by the `ungatedLandingCheckCommand` safety-net check — see that field's own
+./orchestration/gate-semaphore.ts:130:   * canonical doc (`OrchestrationConfig.ungatedLandingCheckCommand`, shared/config.ts) for the full
+./orchestration/pending-ops.ts:53: *  Card bd9a483b — "ungated-landing-check-failed": the safety-net check failed on an interval-skipped
+./orchestration/pending-ops.ts:77:const NEVER_CACHED_OUTCOMES: ReadonlySet<PendingOpOutcome> = new Set(["cancelled", "policy-refused", "stale-base", "not-your-worker", "w
+./projects/repos.ts:44: *  `gateCommand`/`ungatedLandingCheckCommand` has a step that is a state-only shell builtin (`cd`, …)
+./projects/repos.ts:231:    let ungatedLandingCheckCommand: string | undefined;
+./projects/repos.ts:232:    if (entry.ungatedLandingCheckCommand !== undefined) {
+./projects/repos.ts:233:      if (typeof entry.ungatedLandingCheckCommand !== "string" || !entry.ungatedLandingCheckCommand.trim()) {
+./projects/repos.ts:234:        return { ok: false, error: `repos entry "${key}" ungatedLandingCheckCommand must be a non-empty string when given` };
+./projects/repos.ts:236:      if (splitGateSteps(entry.ungatedLandingCheckCommand).length === 0) {
+./projects/repos.ts:237:        return { ok: false, error: `repos entry "${key}" ungatedLandingCheckCommand must split into at least one non-empty step (via top-level "&&
+./projects/repos.ts:240:      const stateWarning = gateStateOnlyStepWarning(entry.ungatedLandingCheckCommand);
+./projects/repos.ts:241:      if (stateWarning) warnings.push(`repos entry "${key}" ungatedLandingCheckCommand: ${stateWarning}`);
+./projects/repos.ts:242:      ungatedLandingCheckCommand = entry.ungatedLandingCheckCommand;
+./projects/repos.ts:250:      ...(ungatedLandingCheckCommand === undefined ? {} : { ungatedLandingCheckCommand }),
+./projects/repos.ts:309:  if (diff.updated.length) parts.push(`reconfigured (path/gateCommand/noGateByDesign/ungatedLandingCheckCommand changed): ${fmt(diff.updated)}`);
+./projects/resolve-repo.ts:16:   * Card bd9a483b: this repo's OWN `ungatedLandingCheckCommand` — resolved EXACTLY like `gateCommand`
+./projects/resolve-repo.ts:17:   * above (primary reads the project-level `orchestration.ungatedLandingCheckCommand`; a registry entry
+./projects/resolve-repo.ts:21:  ungatedLandingCheckCommand: string | undefined;
+./projects/resolve-repo.ts:31:   * UNLIKE `gateCommand`/`ungatedLandingCheckCommand` above, there is no registry-entry-level override
+./projects/resolve-repo.ts:93:      ungatedLandingCheckCommand: resolvedOrch.ungatedLandingCheckCommand || undefined,
+./projects/resolve-repo.ts:105:    ungatedLandingCheckCommand: entry.ungatedLandingCheckCommand,
+./sessions/service.ts:196:   *  the per-project `orchestration.ungatedLandingCheckCommand` safety-net check running on an interval-
+./sessions/service.ts:506: * True when `entry` is gateType `"worker"` AND NOT the `ungatedLandingCheckCommand` safety-net check —
+./sessions/service.ts:1052:  /** Card bd9a483b: the per-project `orchestration.ungatedLandingCheckCommand` safety-net check failed on
+./sessions/service.ts:1053:   *  an interval-skipped landing — nothing squashed, classified `"ungated-landing-check-failed"`
+./sessions/service.ts:1058:  ungatedLandingCheckFailed?: boolean;
+./sessions/service.ts:7066:      // op always mints its key as `landing-check:<workerSessionId>` (runUngatedLandingCheck). Scoped to
+./sessions/service.ts:8425:          ? "this op is the manager's own ungated-landing-check (part of its worker_merge_confirm call), not your own run_gate self-check — w
+./sessions/service.ts:21323:    // Card bd9a483b (CR round 2): the ungated-landing-check safety net runs BEFORE the repo guard is ever
+./sessions/service.ts:21356:    // @decision 89bc3b86 — `extraEventFields` lets the ungated-landing-check site thread its own
+./sessions/service.ts:21357:    //  `ungatedLandingCheckOpId`/`landingCheckOnly` onto the replacement event, never into the return value.
+./sessions/service.ts:21377:    // at the squash point, and the NEW one right after the ungated-landing-check's own stale-tip
+./sessions/service.ts:22104:          // Card bd9a483b — the per-repo `ungatedLandingCheckCommand` safety-net check runs HERE, strictly
+./sessions/service.ts:22109:          // `OrchestrationConfig.ungatedLandingCheckCommand`'s own doc; read it there, not restated here.
+./sessions/service.ts:22110:          if (gateDisabled && mergeSkipReason === "gate-interval" && targetRepo.ungatedLandingCheckCommand) {
+./sessions/service.ts:22114:            if (preStamp.head === null && !fs.existsSync(worktreePath)) return refuseWorktreeMissingAtAdmission("before the ungated landing ch
+./sessions/service.ts:22116:              return refuseWorktreeDirty("before-gate", preStamp.dirty ? "the worktree is dirty before the ungated landing check could run" : 
+./sessions/service.ts:22118:            const landingCheck = await this.runUngatedLandingCheck({
+./sessions/service.ts:22120:              workerSessionId, command: targetRepo.ungatedLandingCheckCommand,
+./sessions/service.ts:22121:              timeoutMs: orchestration.ungatedLandingCheckTimeoutMs, cap: orchestration.maxConcurrentGates,
+./sessions/service.ts:22127:            // @decision 89bc3b86 — `runUngatedLandingCheck` disambiguates a vanished worktree BEFORE
+./sessions/service.ts:22131:              return refuseWorktreeMissingAtAdmission("during the ungated landing check's own gate-queue wait or run", { landingCheckOnly: tru
+./sessions/service.ts:22137:              const why = `ungated landing check failed: ${landingCheck.failedStep ?? "an unidentified step"} — this is this repo's own \`un
+./sessions/service.ts:22139:              const { suppressed, sha } = await rejectNotify("ungated_landing_check_failed", `[loom:merge-rejected] worker ${workerSessionId} 
+./sessions/service.ts:22140:              evt("merge_rejected", { reason: "ungated_landing_check_failed", sha, landingCheckOnly: true, ungatedLandingCheckOpId: landingChe
+./sessions/service.ts:22141:              return { merged: false, reason: why, detailText, notified: !suppressed, opId: thisOpId, gateRan: false, ungatedLandingCheckFaile
+./sessions/service.ts:22344:                const why = `the worktree changed with a new commit while the ungated landing check was running (or while it queued/waited for
+./sessions/service.ts:22346:                const { suppressed, sha } = await rejectNotify("ungated_landing_check_stale", `[loom:merge-rejected] worker ${workerSessionId}
+./sessions/service.ts:22347:                evt("merge_rejected", { reason: "ungated_landing_check_stale", sha, landingCheckOnly: true, ungatedLandingCheckOpId: landingCh
+./sessions/service.ts:22348:                return { merged: false, reason: why, detailText, notified: !suppressed, opId: thisOpId, gateRan: false, ungatedLandingCheckFai
+./sessions/service.ts:23478:    // this is the SECOND of the two refuseIfGateOwed() calls — the first ran right after the ungated-landing-check's own re-verification,
+./sessions/service.ts:23536:      // human-only mergeGate/mergeGateInterval/ungatedLandingCheckCommand settings themselves. Fired
+./sessions/service.ts:26901:   * Card bd9a483b (CR round 2): run a repo's `ungatedLandingCheckCommand` safety-net check — see that
+./sessions/service.ts:26902:   * field's own canonical doc (`OrchestrationConfig.ungatedLandingCheckCommand`, shared/config.ts) for the
+./sessions/service.ts:26909:  private async runUngatedLandingCheck(args: {
+./sessions/service.ts:28422:        // Card bd9a483b — `ungatedLandingCheckFailed` classifies distinctly too, checked before the
+./sessions/service.ts:28443:        classifyOutcome: (outcome) => (!outcome.ok ? (outcome.error instanceof NotYourWorkerError ? "not-your-worker" : "unknown") : outcome.v
+hits=77
+
+## WIDE startup.?mode.?cycles
+./mcp/platform.ts:139:// @decision cc39bbf2 — startupModeCycles is HUMAN-only; never add it to agentPermissionOverride or any
+./mcp/platform.ts:146:  startupModeCycles: z.number().int().min(0).max(20).optional(),
+./mcp/platform.ts:174:// Also omits `startupModeCycles` (see the cc39bbf2 @decision above) — a `.strict()`-rejected unknown key.
+./mcp/platform.ts:434:  "orchestration.mergeGate", "orchestration.mergeGateInterval", "permission.startupModeCycles",
+./mcp/platform.ts:1742:        description: "PATCH a project's config override: by default the given keys are DEEP-MERGED into the project's EXISTING override (a single-k
+./mcp/platform.ts:1773:        // this list covers more than one purpose (mergeGate/mergeGateInterval, permission.startupModeCycles,
+./pty/host.ts:1732: * Used to derive a RESUME's TARGET mode from the SAME `startupModeCycles` a fresh spawn uses, so a
+./pty/host.ts:1833: * otherwise, if `startupModeCycles` is set, the target it derives via {@link modeAfterCyclesFromAcceptEdits};
+./pty/host.ts:1839:export function resolveModeTarget(o: { resumeModeTarget?: LandedMode | null; startupModeCycles?: number }): LandedMode | null {
+./pty/host.ts:1840:  return o.resumeModeTarget ?? ((o.startupModeCycles ?? 0) > 0 ? modeAfterCyclesFromAcceptEdits(o.startupModeCycles ?? 0) : null);
+./pty/host.ts:1854:export function computeBootMode(permission: { mode: PermissionPolicy["mode"]; startupModeCycles?: number }, resumeModeTarget?: LandedMode | null): CliP
+./pty/host.ts:1855:  const bootTarget = resolveModeTarget({ resumeModeTarget, startupModeCycles: permission.startupModeCycles });
+./pty/host.ts:3811:  startupModeCycles: number; // Shift+Tab presses to inject once, after SessionStart, to reach the target mode
+./pty/host.ts:3891:  // startupModeCycles (see the SessionStart handler); both converge via the same cycleToMode primitive.
+./pty/host.ts:4354:   * their own `startupModeCycles` — see `computeBootMode`).
+./pty/host.ts:7130:      startupModeCycles: opts.permission.startupModeCycles ?? 0,
+./pty/host.ts:7433:      startupModeCycles: 0, startupCyclesDone: true, startupCycleInFlight: false, // a shell never cycles a permission mode — never flipped
+./pty/host.ts:8761:      startupModeCycles: 0, startupCyclesDone: true, startupCycleInFlight: false, // a canned entry never cycles a permission mode — never flipped
+./pty/host.ts:9909:        // from the SAME `startupModeCycles` config count a blind cycle would have used
+./pty/host.ts:9911:        // fresh spawn of the config reaches. Bounded + graceful (see cycleToMode); `startupModeCycles:0`
+./pty/host.ts:9919:          const target = resolveModeTarget({ resumeModeTarget: live.resumeModeTarget, startupModeCycles: live.startupModeCycles });
+./pty/host.ts:15518:   * platform-default (`startupModeCycles:2`) session still converges there, but a project that deliberately
+./pty/host.ts:15519:   * sets `startupModeCycles:0` (stay at the gate-free acceptEdits boot mode) is honoured on BOTH fresh
+./pty/host.ts:15570:    // a project that deliberately configures NO cycling (startupModeCycles:0) converges to `acceptEdits`
+./pty/host.ts:15573:    // `startupModeCycles`, so `cycles:0` → `acceptEdits`, never `null`) — the fresh path is the one that
+./pty/host.ts:15574:    // can genuinely have no target (`startupModeCycles:0` and no `resumeModeTarget`).
+./pty/host.ts:15575:    const healTarget = resolveModeTarget({ resumeModeTarget: live.resumeModeTarget, startupModeCycles: live.startupModeCycles });
+./sessions/service.ts:2727: * The WORKER/ASSISTANT `startupModeCycles` pin (audit finding 760cd01d / card 5603f40f): pins a spawned
+./sessions/service.ts:2729: * `config.permission.startupModeCycles` knob, since neither has a live human at its TUI to answer an
+./sessions/service.ts:2739:    ? { ...permission, startupModeCycles: cyclesToReachFromAcceptEdits("auto") }
+./sessions/service.ts:3862:    // @decision 760cd01d — do not let config.permission.startupModeCycles determine a worker's boot-cycle
+./sessions/service.ts:5161:        // @decision f05e4897 — do not give --resume a blind Shift-Tab count (or blind startupModeCycles:0
+./sessions/service.ts:5164:        permission: { ...resumePermission, startupModeCycles: 0 },
+./sessions/service.ts:5165:        resumeModeTarget: modeAfterCyclesFromAcceptEdits(resumePermission.startupModeCycles ?? 0),
+./sessions/service.ts:5348:        permission: { ...permission, startupModeCycles: permission.startupModeCycles ?? 0 },
+hits=35
+
+## WIDE waived.?by
+./db.ts:1586:  waived_by TEXT NOT NULL,
+./db.ts:1600:  waived_by TEXT NOT NULL,
+./db.ts:3332:        `INSERT OR IGNORE INTO card_policy_waivers_v2 (task_id, project_id, policy_id, requirement_kind, reason, waived_by, created_at)
+./db.ts:3333:         SELECT w.task_id, t.project_id, w.policy_id, w.requirement_kind, w.reason, w.waived_by, w.created_at FROM card_policy_waivers w JOIN tasks t ON t.id
+./db.ts:11877:  upsertCardPolicyWaiver(w: { taskId: string; projectId: string; policyId: string; requirementKind: string; reason: string; waivedBy: string; createdAt: str
+./db.ts:11879:      `INSERT INTO card_policy_waivers_v2 (task_id, project_id, policy_id, requirement_kind, reason, waived_by, created_at)
+./db.ts:11880:       VALUES (@taskId, @projectId, @policyId, @requirementKind, @reason, @waivedBy, @createdAt)
+./db.ts:11881:       ON CONFLICT(task_id, project_id, policy_id, requirement_kind) DO UPDATE SET reason = excluded.reason, waived_by = excluded.waived_by, created_at = ex
+./db.ts:11923:  listCardPolicyWaivers(taskId: string, projectId: string): { taskId: string; projectId: string; policyId: string; requirementKind: string; reason: string; 
+./db.ts:11924:    return (this.db.prepare("SELECT task_id, project_id, policy_id, requirement_kind, reason, waived_by, created_at FROM card_policy_waivers_v2 WHERE task_i
+./db.ts:11926:      reason: r.reason as string, waivedBy: r.waived_by as string, createdAt: r.created_at as string,
+./gateway/server.ts:6866:    deps.db.upsertCardPolicyWaiver({ taskId: task.id, projectId: task.projectId, policyId: p.policyId, requirementKind: p.requirement, reason: p.
+./orchestration/card-policy.ts:228:      if (waived) { verdicts.push({ ...base, status: "waived", detail: "waived by the owner" }); continue; }
+hits=13
+
+## WIDE surfaced.?(sig|question)|alreadySurfaced
+./companion/capabilities.ts:703:// mutable post-creation, so omitting them would mask a real amendment as alreadySurfaced:true.
+./companion/capabilities.ts:744:          "`alreadySurfaced`: true means you already read this EXACT decision (same state, same answer) on " +
+./companion/capabilities.ts:751:          "entry that is BOTH unchanged (`alreadySurfaced:true`) AND already existed at `since` comes back " +
+./companion/capabilities.ts:752:          "as just `{questionId, projectId, projectName, title, state, alreadySurfaced:true, " +
+./companion/capabilities.ts:778:        // Decisions-relay dedup (card 0c1365d0): batch-read each row's last-surfaced signature, diff it
+./companion/capabilities.ts:779:        // against the CURRENT signature to derive `alreadySurfaced`, then stamp the current signature back
+./companion/capabilities.ts:780:        // so the NEXT read of an unchanged decision comes back alreadySurfaced:true. Both steps are
+./companion/capabilities.ts:782:        // read itself — it just degrades every entry to alreadySurfaced:false (the safe direction: "narrate
+./companion/capabilities.ts:786:          surfaced = db.getQuestionSurfacedSignatures(rows.map((q) => q.id));
+./companion/capabilities.ts:791:          const alreadySurfaced = surfaced.get(q.id) === signature;
+./companion/capabilities.ts:795:          // full even if it happens to already read alreadySurfaced:true (e.g. two calls in the same tick).
+./companion/capabilities.ts:797:          if (since !== undefined && alreadySurfaced && q.createdAt <= since) {
+./companion/capabilities.ts:800:              title: q.title, state: q.state, alreadySurfaced, slimmed: true,
+./companion/capabilities.ts:808:            alreadySurfaced,
+./companion/capabilities.ts:836:          "the same `alreadySurfaced` flag decisions_list reports, or {error:\"no such decision\"} when the id " +
+./companion/capabilities.ts:852:        try { surfaced = db.getQuestionSurfacedSignatures([q.id]); } catch { /* degrade to not-surfaced */ }
+./companion/capabilities.ts:855:        const alreadySurfaced = surfaced.get(q.id) === signature;
+./companion/capabilities.ts:863:            alreadySurfaced,
+./companion/config.ts:67: * (`alreadySurfaced:true`, dependency 0c1365d0) — so the prompt below keeps the cheap check every tick but
+./companion/config.ts:73:  "A decision's `alreadySurfaced:true` means you already told the owner about it in this exact state: do " +
+./companion/config.ts:75:  "or something else prompts it. If every tracked decision is alreadySurfaced:true (or otherwise " +
+./db.ts:2745:  // reads back as "not yet surfaced" (see getQuestionSurfacedSignatures) rather than a false match.
+./db.ts:12132:  getQuestionSurfacedSignatures(ids: string[]): Map<string, string> {
+./db.ts:12143:   * Decisions-relay dedup (card 0c1365d0): idempotently stamp a question's last-surfaced signature —
+./index.ts:1344:  // counters as SEPARATE surfaced signals rather than appending to this line — readability, not a test
+hits=25
+
+## WIDE unanswered
+./companion/attention-push.ts:497:        `${truncateText(projectName, TITLED_ALERT_PROJECT_NAME_MAX_CHARS)}: Request pending ${ageStr}, unanswered${qRef}`,
+./companion/attention-push.ts:502:      line = `${projectName}: manager asleep, unanswered idle nudges — ${m8}`;
+./companion/capabilities.ts:1521:          "has unanswered owner Requests — pass it along to the owner; the move itself still succeeds.",
+./db.ts:632:  idle_nudge_unanswered INTEGER NOT NULL DEFAULT 0,    -- consecutive unanswered nudges
+./db.ts:639:  -- the last context-nudge time + unanswered count so the re-nudge cadence + escalate-after-cap survive a
+./db.ts:643:  context_nudge_unanswered INTEGER NOT NULL DEFAULT 0,   -- consecutive unanswered context nudges
+./db.ts:2360:  idle_nudge_unanswered: "INTEGER NOT NULL DEFAULT 0",
+./db.ts:2369:  context_nudge_unanswered: "INTEGER NOT NULL DEFAULT 0",
+./db.ts:2896:  unanswered: number;
+./db.ts:2907:  unanswered: number;
+./db.ts:8555:      "SELECT idle_nudge_policy, idle_nudge_snooze_until, last_idle_nudge_at, idle_nudge_unanswered, idle_disposition_at FROM sessions WHERE id = ?",
+./db.ts:8562:      unanswered: (r.idle_nudge_unanswered as number) ?? 0,
+./db.ts:8575:  /** Record that an idle nudge fired: stamp last_idle_nudge_at and increment the unanswered counter. */
+./db.ts:8577:    this.db.prepare("UPDATE sessions SET last_idle_nudge_at = ?, idle_nudge_unanswered = idle_nudge_unanswered + 1 WHERE id = ?")
+./db.ts:8583:   * touches last_idle_nudge_at/idle_nudge_unanswered — those pace re-nudge cadence and are read as "a
+./db.ts:8594:   * policy → 'watching', unanswered → 0, snooze cleared. Mirrors clearRateLimitDeadline's role.
+./db.ts:8597:    this.db.prepare("UPDATE sessions SET idle_nudge_policy = 'watching', idle_nudge_snooze_until = NULL, idle_nudge_unanswered = 0 WHERE id = ?")
+./db.ts:8683:      "SELECT context_nudge_policy, last_context_nudge_at, context_nudge_unanswered FROM sessions WHERE id = ?",
+./db.ts:8689:      unanswered: (r.context_nudge_unanswered as number) ?? 0,
+./db.ts:8697:  /** Record that a context-recycle nudge fired: stamp last_context_nudge_at + increment the unanswered counter. */
+./db.ts:8699:    this.db.prepare("UPDATE sessions SET last_context_nudge_at = ?, context_nudge_unanswered = context_nudge_unanswered + 1 WHERE id = ?")
+./mcp/orchestration.ts:6129:          "a Request via `question_ask` instead. Always clears your unanswered-nudge counter. Pass a " +
+./mcp/platform.ts:356:  maxUnansweredRecycleNudges: z.number().int().min(0).max(100).optional(),
+./mcp/platform.ts:360:  maxUnansweredNudges: z.number().int().min(0).optional(),
+./mcp/platform.ts:2687:          "a Request via `question_ask` instead. Always clears your unanswered-nudge counter. Pass a " +
+./orchestration/context-watcher.ts:146: * `context_nudge_unanswered` / `context_nudge_policy`), not an in-memory Set, so a snooze/cap/escalation
+./orchestration/context-watcher.ts:148: * window; a manager that has ignored `maxUnansweredRecycleNudges` consecutive nudges (still `watching`)
+./orchestration/context-watcher.ts:152: * watchdog's `idleNudgeMinutes` / `maxUnansweredNudges`).
+./orchestration/context-watcher.ts:251:      // so a manager at/over the unanswered cap has slept through every nudge → escalate ONCE instead of
+./orchestration/context-watcher.ts:255:      if (state.unanswered >= cfg.maxUnansweredRecycleNudges) {
+./orchestration/context-watcher.ts:258:          detail: { reason: "unanswered_cap", unanswered: state.unanswered, pct },
+./orchestration/context-watcher.ts:262:        console.log(`[context-watcher] ESCALATED manager ${m.id} (${state.unanswered} unanswered recycle nudges → escalated, ~${p
+./orchestration/context-watcher.ts:291:      db.recordContextNudge(m.id, nowIso); // stamp last_context_nudge_at + increment context_nudge_unanswered
+./orchestration/context-watcher.ts:293:      console.log(`[context-watcher] nudged manager ${m.id} to recycle (${result.delivered ? "delivered" : "queued, lands next turn
+./orchestration/context-watcher.ts:359:   * per-project cadence, unanswered-cap escalation and DoD-4 purge behaviour. Signal: `turnSeq`, the
+./orchestration/context-watcher.ts:380:    if (state.unanswered >= cfg.maxUnansweredRecycleNudges) {
+./orchestration/context-watcher.ts:383:        detail: { reason: "unanswered_cap", unanswered: state.unanswered, pct: null, turns },
+./orchestration/context-watcher.ts:387:      console.log(`[context-watcher] ESCALATED manager ${m.id} (${state.unanswered} unanswered recycle nudges → escalated, ${turn
+./orchestration/context-watcher.ts:405:    console.log(`[context-watcher] nudged manager ${m.id} to recycle by turn count (${result.delivered ? "delivered" : "queued, lan
+./orchestration/context-watcher.ts:742:   * falling through into the recycle-ratio nudge, the unanswered-cap escalation, and the emergency
+./orchestration/idle-watcher.ts:222: * idleness, and at most `maxUnansweredNudges` times. A manager that has slept through every nudge
+./orchestration/idle-watcher.ts:223: * (unanswered ≥ cap, still `watching`) ESCALATES ONCE (Task 4): we append an `idle_escalated` event —
+./orchestration/idle-watcher.ts:418:      // back at the wheel — re-arm it (watching / unanswered 0 / snooze clear) before we evaluate.
+./orchestration/idle-watcher.ts:446:      // until genuine activity or a human reclaims it (Task 4). unanswered is already 0 for a manager
+./orchestration/idle-watcher.ts:460:      // NOTE: the unanswered≥cap case is NOT a skip here — it ESCALATES at the nudge-decision point below
+./orchestration/idle-watcher.ts:469:      // unanswered-cap branch below — a human already knows their own usage is capped). logSkipIfChanged
+./orchestration/idle-watcher.ts:521:      // idle≥window-since-last-nudge, alive). If it's also at/over the unanswered cap it slept through
+./orchestration/idle-watcher.ts:527:      if (state.unanswered >= cfg.maxUnansweredNudges) {
+./orchestration/idle-watcher.ts:530:          detail: { reason: "unanswered_cap", unanswered: state.unanswered },
+./orchestration/idle-watcher.ts:534:        console.log(`[idle-watcher] ESCALATED idle manager ${m.id} (${state.unanswered} unanswered nudges → suppressed)`);
+./orchestration/idle-watcher.ts:555:      // Likewise a card carrying a PENDING (unanswered) connected owner Request (db.listQuestionsForTask,
+./orchestration/idle-watcher.ts:672:      // work still nudges. Never let the escalate-on-unanswered-cap branch be gated by this predicate.
+./orchestration/idle-watcher.ts:766:      db.recordIdleNudge(m.id, nowIso); // stamp last_idle_nudge_at + increment idle_nudge_unanswered
+./orchestration/idle-watcher.ts:768:      console.log(`[idle-watcher] nudged idle manager ${m.id} (~${n}m idle, ${openTodos} actionable, unanswered→${state.unanswered +
+./orchestration/idle-watcher.ts:988:      // "nudged" only suppresses it from `nudgedAnsweredQuestions` (no DB cooldown, no unanswered strike,
+./orchestration/idle-watcher.ts:1063:      db.recordIdleNudge(w.id, nowIso); // stamp last_idle_nudge_at (paces the re-nudge; unanswered unused for workers)
+./orchestration/scheduler.ts:132:   *    gated on an unanswered owner Request is deferred, via the SAME transition-only bookkeeping as the
+./orchestration/scheduler.ts:212:      // known to be fully gated on an unanswered owner Request would just boot an identical seat that
+./orchestration/wake-impact.ts:87: * unanswered-nudge-cap ESCALATION (idle-watcher.ts, the manager stopped responding to nudges) rather
+./profiles/grantReach.ts:28: * count a pending-binding row, which is an unanswered request and reports reach that does not exist.
+./pty/host.ts:7921:      // run — `isTrustDialogPrompt` never fired, and the dialog sat unanswered until the test's own
+./sessions/service.ts:15960:   * happened to poll. RE-ARM it ('watching', snooze cleared, unanswered 0) so the idle path wakes it
+./sessions/service.ts:19467:   * EVERY case, leaves the unanswered-nudge counter at 0 (the manager engaged, so the escalation clock
+./sessions/service.ts:19468:   * resets). resetIdleNudgeState clears policy+snooze+unanswered to the watching baseline; for
+./sessions/service.ts:19480:    recorded: boolean; state: string; policy: IdleNudgePolicy; snoozeUntil: string | null; unanswered: number;
+./sessions/service.ts:19495:    // working → back at work: drop straight to the watching baseline (policy/snooze/unanswered all clear).
+./sessions/service.ts:19520:      this.db.resetIdleNudgeState(sessionId); // zero the unanswered counter first (P1 setIdleNudgePolicy doesn't)
+./sessions/service.ts:19531:      this.db.resetIdleNudgeState(sessionId); // zero the unanswered counter first
+./sessions/service.ts:19572:    // resetIdleNudgeState always zeros the counter and we never re-bump it here ⇒ unanswered === 0.
+./sessions/service.ts:19574:      recorded: true, state, policy, snoozeUntil, unanswered: 0,
+hits=70
+
+## WIDE idle.?nudge.?(unanswered|state)|last.?idle.?nudge
+./db.ts:631:  last_idle_nudge_at TEXT,                             -- ISO ts | NULL (last nudge fired)
+./db.ts:632:  idle_nudge_unanswered INTEGER NOT NULL DEFAULT 0,    -- consecutive unanswered nudges
+./db.ts:633:  -- The manager's own most recent idle_report('waiting'|'done') call, DISTINCT from last_idle_nudge_at
+./db.ts:635:  -- check anchors on max(last_idle_nudge_at, idle_disposition_at) so an orchestration event the manager
+./db.ts:2359:  last_idle_nudge_at: "TEXT",
+./db.ts:2360:  idle_nudge_unanswered: "INTEGER NOT NULL DEFAULT 0",
+./db.ts:2363:  // reset-on-activity anchor already treats as absent (falls back to last_idle_nudge_at alone).
+./db.ts:2892:export interface IdleNudgeState {
+./db.ts:2895:  lastIdleNudgeAt: string | null;
+./db.ts:2903:/** Per-manager context-recycle-nudge state read back from the sessions row (parity w/ IdleNudgeState). */
+./db.ts:8553:  getIdleNudgeState(id: string): IdleNudgeState | undefined {
+./db.ts:8555:      "SELECT idle_nudge_policy, idle_nudge_snooze_until, last_idle_nudge_at, idle_nudge_unanswered, idle_disposition_at FROM sessions WHERE id = ?",
+./db.ts:8561:      lastIdleNudgeAt: (r.last_idle_nudge_at as string) ?? null,
+./db.ts:8562:      unanswered: (r.idle_nudge_unanswered as number) ?? 0,
+./db.ts:8575:  /** Record that an idle nudge fired: stamp last_idle_nudge_at and increment the unanswered counter. */
+./db.ts:8577:    this.db.prepare("UPDATE sessions SET last_idle_nudge_at = ?, idle_nudge_unanswered = idle_nudge_unanswered + 1 WHERE id = ?")
+./db.ts:8583:   * touches last_idle_nudge_at/idle_nudge_unanswered — those pace re-nudge cadence and are read as "a
+./db.ts:8596:  resetIdleNudgeState(id: string): void {
+./db.ts:8597:    this.db.prepare("UPDATE sessions SET idle_nudge_policy = 'watching', idle_nudge_snooze_until = NULL, idle_nudge_unanswered = 0 WHERE id = ?")
+./orchestration/idle-watcher.ts:128: * A nudged manager that produces one of these AFTER its last nudge is re-armed (resetIdleNudgeState).
+./orchestration/idle-watcher.ts:182: * doesn't call recordIdleNudge (last_idle_nudge_at never advances), so without this throttle the FULL scan
+./orchestration/idle-watcher.ts:221: * (`last_idle_nudge_at`): a re-nudge only fires after another full `idleNudgeMinutes` of continued
+./orchestration/idle-watcher.ts:420:      // getIdleNudgeState returns undefined ONLY when the session row itself is missing, but `m` came
+./orchestration/idle-watcher.ts:424:      let state = db.getIdleNudgeState(m.id);
+./orchestration/idle-watcher.ts:426:      // Card 86c9bdbd: anchor on the LATER of lastIdleNudgeAt (when a nudge was last actually sent) and
+./orchestration/idle-watcher.ts:428:      // lastIdleNudgeAt alone. lastIdleNudgeAt is frozen at the PREVIOUS nudge and is never advanced by
+./orchestration/idle-watcher.ts:432:      // both land "after lastIdleNudgeAt" — and wiped a snooze the manager had JUST deliberately set,
+./orchestration/idle-watcher.ts:435:      const resetAnchor = this.laterIso(state.lastIdleNudgeAt, state.idleDispositionAt);
+./orchestration/idle-watcher.ts:437:        db.resetIdleNudgeState(m.id);
+./orchestration/idle-watcher.ts:438:        state = db.getIdleNudgeState(m.id);
+./orchestration/idle-watcher.ts:449:        db.resetIdleNudgeState(m.id);
+./orchestration/idle-watcher.ts:450:        state = db.getIdleNudgeState(m.id);
+./orchestration/idle-watcher.ts:512:      const lastNudgeMs = state.lastIdleNudgeAt ? Date.parse(state.lastIdleNudgeAt) : 0;
+./orchestration/idle-watcher.ts:766:      db.recordIdleNudge(m.id, nowIso); // stamp last_idle_nudge_at + increment idle_nudge_unanswered
+./orchestration/idle-watcher.ts:897:   * `questions.created_at` alone, and never read or mutate `idle_nudge_state` from here — the two must
+./orchestration/idle-watcher.ts:942:   * idle_report — reusing the SAME idle-nudge-state policy the manager idle loop above reads. Nudged
+./orchestration/idle-watcher.ts:972:      const state = db.getIdleNudgeState(m.id);
+./orchestration/idle-watcher.ts:1012:   * is just a cheap pre-filter that avoids touching idle_nudge_state for an obviously-done worker), the
+./orchestration/idle-watcher.ts:1051:      const state = db.getIdleNudgeState(w.id);
+./orchestration/idle-watcher.ts:1054:      const lastNudgeMs = state.lastIdleNudgeAt ? Date.parse(state.lastIdleNudgeAt) : 0;
+./orchestration/idle-watcher.ts:1063:      db.recordIdleNudge(w.id, nowIso); // stamp last_idle_nudge_at (paces the re-nudge; unanswered unused for workers)
+./orchestration/wake-impact.ts:91: * 'idle_report' via resetIdleNudgeState-then-set (recordIdleReport). Whichever of the two kinds is MOST
+./orchestration/wake-impact.ts:145:  const state = db.getIdleNudgeState(id);
+./sessions/service.ts:15971:      const state = this.db.getIdleNudgeState(managerSessionId);
+./sessions/service.ts:15972:      if (state && state.policy !== "watching") this.db.resetIdleNudgeState(managerSessionId);
+./sessions/service.ts:19468:   * resets). resetIdleNudgeState clears policy+snooze+unanswered to the watching baseline; for
+./sessions/service.ts:19499:      this.db.resetIdleNudgeState(sessionId);
+./sessions/service.ts:19520:      this.db.resetIdleNudgeState(sessionId); // zero the unanswered counter first (P1 setIdleNudgePolicy doesn't)
+./sessions/service.ts:19522:      // Card 86c9bdbd: stamp idle_disposition_at to THIS call's own instant — NOT last_idle_nudge_at
+./sessions/service.ts:19531:      this.db.resetIdleNudgeState(sessionId); // zero the unanswered counter first
+./sessions/service.ts:19572:    // resetIdleNudgeState always zeros the counter and we never re-bump it here ⇒ unanswered === 0.
+hits=51
+
+## WIDE subscriber.?(count|list)|getSubscribers|subscribersFor|attachedClients
+./gateway/server.ts:7913:    // terminate() after a grace) and detached from the pty's subscriber list; the pty itself is never paused
+hits=1
+
+## WIDE latch.?tokens?
+hits=0
+
+## WIDE detail: \{[^}]*(sha|tip|watermark)
+./db.ts:8227:  setSessionCutBaseSha(id: string, newSha: string, actorSessionId: string, detail: { taskId: string | null; projectId: string; repoKey: string; branch: strin
+./db.ts:8232:      detail: { sessionId: id, newCutBaseSha: newSha, ...detail },
+./gateway/server.ts:7493:        detail: { phase: "approval-cleared", projectId: q.projectId, approvalRequestId: id, connectionId: sshApprovalConnectionId(q), scope: q.de
+./index.ts:205:        detail: { reason: seeded.outcome === "none" ? "shared-roots-seed-none" : "shared-roots-seed-ambiguous", ...(seeded.outcome === "ambiguous" ? { cand
+./sessions/service.ts:11245:            detail: { fromSessionId: revive.sourceSessionId, toSessionId: worker.id, taskId, commitSha: revive.commitSha },
+./sessions/service.ts:13596:      kind: "repeated_tool_call", detail: { tool: info.tool, argsHash: info.argsHash, count: info.count, threshold: info.threshold },
+./sessions/service.ts:24267:            detail: { opId: a.opId, branch: a.branch, landedTip: a.landedTip ?? null, liveTip, phase, landedSha: a.landedSha, source: "solo", 
+./sessions/service.ts:25234:                return { passed: false, reason: err.message, detail: { forfeitedAtAdmission: true, currentMainSha: err.currentMainSha } };
+./sessions/service.ts:25740:                  detail: { opId, branch: lb.branch, assembledTip: flag.assembledTip, liveTip: flag.liveTip, phase, landedSha: lb.sha, repoKey
+./sessions/service.ts:27485:        detail: { opId, distImporterCheckOnly: true, landedSha, touchedDistPaths, ...(durationMs !== undefined ? { durationMs } : {}), ...deta
+./sessions/service.ts:30288:            taskId: args.taskId, kind: "merge_done", detail: { branch: args.branch, repoKey: args.repoKey, ...(args.mergedSha ? { mergedSha: a
+./sessions/service.ts:30404:        detail: { branch: null, repoKey: s.repoKey ?? null, reconciled: true, staleGenerationAttributed: true, attributedLandedSha: attributio
+hits=12
+
+## the merge-quarantine list handler body (gateway/server.ts, 3740-3790) mentions tokens
+hits=0
+
+## WIDE decisionSurfaceSignature|alreadySurfaced
+./companion/attention-push.ts:735:   *  immutable once written (never mutated after insert — same premise `decisionSurfaceSignature`'s doc
+./companion/attention-push.ts:767:  /** Deterministic "as of this event" fingerprint for an escalation (mirrors decisionSurfaceSignature's
+./companion/capabilities.ts:703:// mutable post-creation, so omitting them would mask a real amendment as alreadySurfaced:true.
+./companion/capabilities.ts:704:function decisionSurfaceSignature(q: Pick<Question, "state" | "chosenOption" | "answeredAt" | "consumedAt" | "title" | "body" | "options">
+./companion/capabilities.ts:744:          "`alreadySurfaced`: true means you already read this EXACT decision (same state, same answer) on " +
+./companion/capabilities.ts:751:          "entry that is BOTH unchanged (`alreadySurfaced:true`) AND already existed at `since` comes back " +
+./companion/capabilities.ts:752:          "as just `{questionId, projectId, projectName, title, state, alreadySurfaced:true, " +
+./companion/capabilities.ts:779:        // against the CURRENT signature to derive `alreadySurfaced`, then stamp the current signature back
+./companion/capabilities.ts:780:        // so the NEXT read of an unchanged decision comes back alreadySurfaced:true. Both steps are
+./companion/capabilities.ts:782:        // read itself — it just degrades every entry to alreadySurfaced:false (the safe direction: "narrate
+./companion/capabilities.ts:790:          const signature = decisionSurfaceSignature(q);
+./companion/capabilities.ts:791:          const alreadySurfaced = surfaced.get(q.id) === signature;
+./companion/capabilities.ts:795:          // full even if it happens to already read alreadySurfaced:true (e.g. two calls in the same tick).
+./companion/capabilities.ts:797:          if (since !== undefined && alreadySurfaced && q.createdAt <= since) {
+./companion/capabilities.ts:800:              title: q.title, state: q.state, alreadySurfaced, slimmed: true,
+./companion/capabilities.ts:808:            alreadySurfaced,
+./companion/capabilities.ts:836:          "the same `alreadySurfaced` flag decisions_list reports, or {error:\"no such decision\"} when the id " +
+./companion/capabilities.ts:854:        const signature = decisionSurfaceSignature(q);
+./companion/capabilities.ts:855:        const alreadySurfaced = surfaced.get(q.id) === signature;
+./companion/capabilities.ts:863:            alreadySurfaced,
+./companion/config.ts:67: * (`alreadySurfaced:true`, dependency 0c1365d0) — so the prompt below keeps the cheap check every tick but
+./companion/config.ts:73:  "A decision's `alreadySurfaced:true` means you already told the owner about it in this exact state: do " +
+./companion/config.ts:75:  "or something else prompts it. If every tracked decision is alreadySurfaced:true (or otherwise " +
+hits=23

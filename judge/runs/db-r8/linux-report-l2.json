@@ -1,0 +1,266 @@
+[
+ {
+  "id": "m2288-a-dead-never-started-worker-successor-keeps-its-link",
+  "firstPass": "killed",
+  "scenario": "db-a-recycling-a-never-started-successor-keeps-its-own-link-and-a-dead-third-generation-unlinks-only-itself",
+  "check": "the third generation's own link is cut -- expected null got \"d716f350-3745-4b04-8f76-fdd2d42b8a0c\"",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the third generation's own link is cut -- expected null got \"87d2b03a-814f-45e2-b8e8-41b27bcbabe6\"",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the third generation's own link is cut -- expected null got \"bae1cb4d-f407-43ce-a645-7af58173c2d6\"",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "9c9141a45e8874dc34fab4b9537d1722f59aeffe",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T03:33:59.880Z"
+ },
+ {
+  "id": "m2289-a-dead-never-started-worker-successor-also-cuts-its-predecessors-link",
+  "firstPass": "killed",
+  "scenario": "db-a-recycling-a-never-started-successor-keeps-its-own-link-and-a-dead-third-generation-unlinks-only-itself",
+  "check": "the earlier link from the middle worker to the first is undisturbed -- expected \"edc896e5-9add-4ff8-b7f1-d3b626e43517\" got null",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the earlier link from the middle worker to the first is undisturbed -- expected \"36c5a248-7abb-4754-902d-f0edc1ec1c27\" got null",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the earlier link from the middle worker to the first is undisturbed -- expected \"81503e40-8a3b-47a7-b2e1-3d0b582526af\" got null",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "9c9141a45e8874dc34fab4b9537d1722f59aeffe",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T03:33:59.880Z"
+ },
+ {
+  "id": "m2290-a-dead-never-started-worker-successor-files-no-recycle-failure",
+  "firstPass": "killed",
+  "scenario": "db-a-recycling-a-never-started-successor-keeps-its-own-link-and-a-dead-third-generation-unlinks-only-itself",
+  "check": "one recycle failure names the third generation, its predecessor and the death before SessionStart -- expected [1,\"88aa1c2f-31e9-4e4f-bc06-c97a23b34ff3\",\"0576c2b4-2e11-44ef-9632-67b41e0a93b2\",true] got",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "one recycle failure names the third generation, its predecessor and the death before SessionStart -- expected [1,\"15c04cb5-715b-4d7a-b52c-96b271d904ad\",\"f1d974bb-b2da-4816-adbb-6ac190663b3e\",true] got",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "one recycle failure names the third generation, its predecessor and the death before SessionStart -- expected [1,\"75fb2dd2-5a2e-4558-9fe4-9ba1786d897f\",\"57b1d4e1-c1ec-4c87-bb2b-489e1b39d00d\",true] got",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "9c9141a45e8874dc34fab4b9537d1722f59aeffe",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T03:33:59.880Z"
+ },
+ {
+  "id": "m2291-a-never-started-successor-made-ready-by-the-fallback-is-unlinked-when-it-dies",
+  "firstPass": "killed",
+  "scenario": "db-a-a-manager-recycle-successor-made-ready-by-the-readiness-fallback-stays-linked-when-it-dies",
+  "check": "the successor is still linked to its predecessor -- expected \"bfc5f0f4-964d-4660-95eb-180faf071f6c\" got null",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the successor is still linked to its predecessor -- expected \"0ca0164e-3301-4ea9-9f07-124949f601f3\" got null",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the successor is still linked to its predecessor -- expected \"a5be7d79-de9e-49ac-b1b3-c356aab09d48\" got null",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "9c9141a45e8874dc34fab4b9537d1722f59aeffe",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T03:33:59.880Z"
+ },
+ {
+  "id": "m2292-a-never-started-successor-with-a-worker-report-is-unlinked-when-it-dies",
+  "firstPass": "killed",
+  "scenario": "db-a-a-worker-recycle-successor-that-reported-before-it-died-stays-linked-and-no-recycle-failure-is-filed",
+  "check": "the successor is still linked to its predecessor -- expected \"c570b1a1-15d6-4fbd-9a02-cae8ce243c65\" got null",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the successor is still linked to its predecessor -- expected \"589d0908-4bab-4eea-b41b-749868ddc6d5\" got null",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the successor is still linked to its predecessor -- expected \"6a6c1754-b658-4fdf-9b75-81cec7d1f855\" got null",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "9c9141a45e8874dc34fab4b9537d1722f59aeffe",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T03:33:59.880Z"
+ },
+ {
+  "id": "m2293-the-recycle-failure-of-a-dead-manager-successor-is-filed-under-the-successor",
+  "firstPass": "killed",
+  "scenario": "db-a-a-manager-recycle-successor-that-dies-before-session-start-is-unlinked-and-reported-under-its-predecessor",
+  "check": "one recycle failure is filed under the predecessor manager and under no worker -- expected [1,null] got [0,null]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "one recycle failure is filed under the predecessor manager and under no worker -- expected [1,null] got [0,null]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "one recycle failure is filed under the predecessor manager and under no worker -- expected [1,null] got [0,null]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "9c9141a45e8874dc34fab4b9537d1722f59aeffe",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T03:33:59.880Z"
+ }
+]

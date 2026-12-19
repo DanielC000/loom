@@ -1,0 +1,17 @@
+sourceTree=c78cd0ac151bcb2585d40c4ad0e225752cd44b22
+snapshotTree=fa270ac175d81127a48db382e1dbd743f5107284
+jobsPlanned=1
+mode=cargo
+tag=home-refusal-7dcabe6d-e
+oses=windows
+packages=loom
+locked=true
+testFilter=an_explicit_work_root_whose
+expectTests=env::tests::an_explicit_work_root_whose_bad_segment_folds_away_boots_and_is_kept_as_given
+expectOses=windows
+coverage=PARTIAL, the listed packages or filter only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+windows-cargo	EXIT=101	tests=0 passed, 1 failed, 0 ignored	failedTests=env::tests::an_explicit_work_root_whose_bad_segment_folds_away_boots_and_is_kept_as_given	fileSymlink=ok	dirSymlink=ok	junction=ok	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=aeb76c6b535fd1adae2d3ffd742d22f747dbc922	run=49669970821.1

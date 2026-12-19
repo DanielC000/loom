@@ -1,0 +1,9 @@
+--- a/crates/loom-engine/src/claude_usage.rs
++++ b/crates/loom-engine/src/claude_usage.rs
+@@ -94,3 +94,5 @@
+             state.insert("lastResetsAt".to_owned(), Value::String(resets_at.to_owned()));
+-        }
++        } else {
++            state.remove("lastResetsAt");
++        }
+         let text = serde_json::to_string_pretty(&Value::Object(state)).map_err(io::Error::other)?;

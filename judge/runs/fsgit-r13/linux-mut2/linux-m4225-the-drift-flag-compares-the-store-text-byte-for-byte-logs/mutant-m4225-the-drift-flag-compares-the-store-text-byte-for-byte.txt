@@ -1,0 +1,16 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  skill-publish-writes-the-store-text-over-a-bundled-asset-only-and-publish-and-reset-clear-the-drift-flag  a store copy that differs from its shipped text only by line endings reads unedited; a real edit reads edited; publish copies it over the asset and reset takes the shipped text back, both clearing the flag; a user-made skill cannot be published  (14 checks, 1815ms)
+        x (drift) the skill is bundled and a line-ending and trailing-newline difference reads unedited -- expected [true,false] got [true,true]
+        x (publish) the flag is clear -- expected false got true
+        x (reset) the flag is clear and the store holds the published text -- expected [false,"---\nname: loom-x\ndescription: X\n---\n\n# loom-x\n\nEDITED in the UI.\n"] got [true,"---\nname: loom-x\ndescription: X\n---\n\n# loom-x\n\nEDITED in the UI.\n"]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 14 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:1137853) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] skill-publish-writes-the-store-text-over-a-bundled-asset-only-and-publish-and-reset-clear-the-drift-flag: kept /tmp/judge-failures/skill-publish-writes-the-store-text-over-a-bundled-asset-only-and-publish-and-re-1796266497850.log
+
+EXIT=1

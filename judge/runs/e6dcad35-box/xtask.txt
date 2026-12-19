@@ -1,0 +1,5 @@
+box tree bff867c3d45a47d334d919b875fb1209be10e339 (archive tree dee9db98b02b09d7cca7dd7ed320de9535930c7d)
+source commit 279af3b369462f88532daf11389036c81e55816b tree dee9db98b02b09d7cca7dd7ed320de9535930c7d leg=xtask MemAvailable=11517880kB
+git tree bff867c3d45a47d334d919b875fb1209be10e339
+xtask check: ok
+EXIT=0

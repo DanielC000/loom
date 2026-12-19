@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=11177288KB min=2621440KB waited=0s at 2026-12-08T17:34:55.540Z
+OK   m6521-the-batch-ignores-a-failed-resumed-step  exit=1  killed (rule-3 confirmed) by merge-batch-lands-nothing-when-the-step-resumed-after-a-passing-retry-fails: x the batch is refused although its retry passed, naming its op, and records the retry as passed -- expected [false,"string","flaky-batch-mid2",true]   234s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

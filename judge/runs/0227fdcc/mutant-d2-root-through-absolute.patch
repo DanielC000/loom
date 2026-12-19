@@ -1,0 +1,9 @@
+--- a/crates/loom-gateway/src/vault_guard.rs
++++ b/crates/loom-gateway/src/vault_guard.rs
+@@ -20,5 +20,5 @@
+ /// dot or space names nothing: Node's `realpath` takes it literally, where `std::fs` would open the stripped sibling (@decision 0227fdcc).
+ pub(crate) fn resolve(vault: &Path, rel: &str) -> Option<PathBuf> {
+-    let root = loom_fspath::resolve(vault);
++    let root = std::path::absolute(vault).ok()?;
+     let target = join_inside(&root, rel)?;
+     if loom_fspath::aliases_on_windows(&target) {

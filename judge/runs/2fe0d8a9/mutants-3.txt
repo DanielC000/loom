@@ -1,0 +1,33 @@
+RAM-GATE FreePhysicalMemory=2642392KB min=524288KB waited=1s at 2026-12-10T16:52:21.017Z
+judgebox run, commit a153f50d4a16278fc006b096c7e5008cfe8189d1 tree cbb5393c76f0ae8e2dc248b33768a25751dd78bf (card 2fe0d8a9, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/2fe0d8a9/mutants.json m6894 m6895 m6896 m6897
+MEM MemAvailable: 10836000 kB
+== control (unmutated): loom lib recover::nul_scan::prepass::tests::  ran=9 failed=1
+test recover::nul_scan::prepass::tests::one_hung_lane_does_not_hold_back_the_scans_the_other_lanes_finish ... ok
+
+failures:
+
+---- recover::nul_scan::prepass::tests::a_scan_that_answered_nothing_or_panicked_is_absent_and_the_others_are_kept stdout ----
+
+thread 'tokio-rt-worker' (827759) panicked at crates/loom/src/recover/nul_scan/prepass/tests.rs:63:23:
+the scan failed
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+thread 'recover::nul_scan::prepass::tests::a_scan_that_answered_nothing_or_panicked_is_absent_and_the_others_are_kept' (827755) panicked at crates/loom/src/recover/nul_scan/prepass/tests.rs:96:5:
+assertion `left == right` failed
+  left: ["w0", "w1", "w3"]
+ right: ["w0", "w3"]
+
+
+failures:
+    recover::nul_scan::prepass::tests::a_scan_that_answered_nothing_or_panicked_is_absent_and_the_others_are_kept
+
+test result: FAILED. 8 passed; 1 failed; 0 ignored; 0 measured; 544 filtered out; finished in 0.30s
+
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.16s
+     Running unittests src/lib.rs (<home>/loom-judge/2fe0d8a9-target/debug/deps/loom-b00934adf8def092)
+error: test failed, to rerun pass `-p loom --lib`
+
+CONTROL-FAILED
+EXIT-mutants=4
+EXIT=4

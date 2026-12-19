@@ -1,0 +1,134 @@
+[
+ {
+  "id": "m3188-a-repo-path-rebind-that-changes-nothing-still-resets-the-baseline",
+  "firstPass": "killed",
+  "scenario": "db-mainline-rebind-of-the-repo-path-resets-the-baseline-and-files-one-audit-event-and-a-no-op-rebind-does-not",
+  "check": "a no-op rebind and a rename keep the watermark and file nothing, and the path is stored as it was spelled -- expected [\"5f86d92c3a1934c640a125aa9eae7074f92aac54\",[],\"/tmp/ljr-p7nlUv/\"] got [null,[{\"id",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a no-op rebind and a rename keep the watermark and file nothing, and the path is stored as it was spelled -- expected [\"ae7d70d84e2cec735ab1463f330d3944e7ee4f32\",[],\"/tmp/ljr-LZlE0p/\"] got [null,[{\"id",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a no-op rebind and a rename keep the watermark and file nothing, and the path is stored as it was spelled -- expected [\"35728daba76db3dee074dd353850ddfedd0c71d6\",[],\"/tmp/ljr-hNBpDU/\"] got [null,[{\"id",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "b07794305880f186df3e68d14b822e0456b76e43",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T15:07:24.142Z"
+ },
+ {
+  "id": "m3189-a-rebind-over-an-unread-alert-files-a-low-event",
+  "firstPass": "killed",
+  "scenario": "db-mainline-rebind-over-a-boot-alert-marker-carries-an-unread-one-in-a-high-event-and-keeps-a-delivered-one-low",
+  "check": "the rebind files one high event carrying the marker's branch, from, to and evidence and saying an unread alert was discarded -- expected [1,\"high\",\"rebind\",true,\"master\",\"aaaaaaaa11111111\",\"bbbbbbbb22",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the rebind files one high event carrying the marker's branch, from, to and evidence and saying an unread alert was discarded -- expected [1,\"high\",\"rebind\",true,\"master\",\"aaaaaaaa11111111\",\"bbbbbbbb22",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the rebind files one high event carrying the marker's branch, from, to and evidence and saying an unread alert was discarded -- expected [1,\"high\",\"rebind\",true,\"master\",\"aaaaaaaa11111111\",\"bbbbbbbb22",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "b07794305880f186df3e68d14b822e0456b76e43",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T15:07:24.142Z"
+ },
+ {
+  "id": "m3190-a-rebind-event-does-not-say-an-unread-alert-was-discarded",
+  "firstPass": "killed",
+  "scenario": "db-mainline-rebind-over-a-boot-alert-marker-carries-an-unread-one-in-a-high-event-and-keeps-a-delivered-one-low",
+  "check": "the rebind files one high event carrying the marker's branch, from, to and evidence and saying an unread alert was discarded -- expected [1,\"high\",\"rebind\",true,\"master\",\"aaaaaaaa11111111\",\"bbbbbbbb22",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the rebind files one high event carrying the marker's branch, from, to and evidence and saying an unread alert was discarded -- expected [1,\"high\",\"rebind\",true,\"master\",\"aaaaaaaa11111111\",\"bbbbbbbb22",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the rebind files one high event carrying the marker's branch, from, to and evidence and saying an unread alert was discarded -- expected [1,\"high\",\"rebind\",true,\"master\",\"aaaaaaaa11111111\",\"bbbbbbbb22",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "b07794305880f186df3e68d14b822e0456b76e43",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T15:07:24.142Z"
+ }
+]

@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m5821-a-shared-file-marks-only-the-first-kept-claimant",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-clear-by-path-of-the-last-of-3-missing-folders-sharing-torn-json-latch-files-keeps-them-and-all-return-on-a-restart",
+  "check": "(clear last alone) the whole reason says the cleared folder shares the file and MAY RE-DIVERT, naming every other folder -- expected \"this identity's own quarantine record is lifted, but it shares a corrupt/unreadable latch file that is still needed by 2 other pending claimant(s) (<home>/loom-judge/r-90bc40fe1af599a8322d8d",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(clear last alone) the whole reason says the cleared folder shares the file and MAY RE-DIVERT, naming every other folder -- expected \"this identity's own quarantine record is lifted, but it shares a corrupt/unreadable latch file that is still needed by 2 other pending claimant(s) (<home>/loom-judge/r-90bc40fe1af599a8322d8d",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(clear last alone) the whole reason says the cleared folder shares the file and MAY RE-DIVERT, naming every other folder -- expected \"this identity's own quarantine record is lifted, but it shares a corrupt/unreadable latch file that is still needed by 2 other pending claimant(s) (<home>/loom-judge/r-90bc40fe1af599a8322d8d",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "14f358099255ec6d676d66d34cc7a18a3613e7b2",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-07T20:16:33.419Z"
+ }
+]

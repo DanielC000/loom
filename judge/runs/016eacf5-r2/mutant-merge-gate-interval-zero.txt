@@ -1,0 +1,28 @@
+# card 016eacf5 run 'merge-gate-interval-zero', commit b5b10ab7a57f98078caac1c818f99700ad9446f0, patch mutant-merge-gate-interval-zero.diff
+# box MemAvailable: 11039840 kB
+## cargo test --locked -p loom-contract --lib merge_gate
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.85s
+     Running unittests src/lib.rs (<home>/loom-judge/r-016eacf5-2705222780-target/debug/deps/loom_contract-f8b4bf3d13ef0ac3)
+
+running 1 test
+test config::merge_gate::tests::the_cadence_is_every_unless_the_gate_is_off_and_then_interval_only_for_a_whole_number ... FAILED
+
+failures:
+
+---- config::merge_gate::tests::the_cadence_is_every_unless_the_gate_is_off_and_then_interval_only_for_a_whole_number stdout ----
+
+thread 'config::merge_gate::tests::the_cadence_is_every_unless_the_gate_is_off_and_then_interval_only_for_a_whole_number' (557786) panicked at crates/loom-contract/src/config/merge_gate.rs:44:9:
+assertion `left == right` failed
+  left: (Interval, Some(0))
+ right: (Never, None)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    config::merge_gate::tests::the_cadence_is_every_unless_the_gate_is_off_and_then_interval_only_for_a_whole_number
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 83 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p loom-contract --lib`
+test exit=101
+# run dir removed

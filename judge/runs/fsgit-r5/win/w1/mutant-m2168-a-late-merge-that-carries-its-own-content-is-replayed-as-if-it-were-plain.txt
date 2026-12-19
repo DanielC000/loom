@@ -1,0 +1,16 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  merge-batch-retained-branch-with-a-late-merge-carrying-its-own-content-or-from-a-branch-main-lacks-is-refused-by-name-and-nothing-lands  a retained branch whose worker merged main and added content inside that merge, or merged a side branch that is not on main, is reviewed with no late range and a warning naming the merge, and its confirm is refused with main unmoved and neither the merge's own file nor the file the side branch removed changing on main  (15 checks, 126308ms)
+        x (content-merge) the review shows no late range and its warning names the merge and its resolution content -- expected [null,true,true] got [{"assembledTip":"ae6ac9b4151bc297f65b9d82cbf37bced460296b","liveTip":"fd571e9799495fe8ede1dedb95f43ba31149a987","filesChanged":2,"insertions":1,"deletions":1,"files":[{"file":"extra-a.txt","insertions":0,"deletions":1,"binary":false},{"file":"late-z.txt","insertions":1,"deletions":0,"binary":false}
+        x (content-merge) the confirm is refused naming the merge, main is unmoved and h.txt is not silently dropped onto it -- expected [false,true,"592a5d20d12089c2e9163301d0b34987dceba87f",false] got [true,false,"94b90943b3f104b2d7474b171204c5aef345e035",false]
+        x (side-merge) the review shows no late range and its warning names the merge of a branch not on main -- expected [null,true,true] got [{"assembledTip":"d75e83ec180068b0f2d582df69cbfd9bdad4c327","liveTip":"70c03cc74429dfaea9af226fa7838c44adfbb43a","filesChanged":2,"insertions":1,"deletions":1,"files":[{"file":"extra-a.txt","insertions":0,"deletions":1,"binary":false},{"file":"x1.txt","insertions":1,"deletions":0,"binary":false}],"c
+        x (side-merge) the confirm is refused and nothing lands: main is unmoved and has no z.txt -- expected [false,"b61a4543939bca4810331025d38c7f3fc4bb25c8",false] got [true,"53514ff3a224d8ef739d4154cd73a1ce4357205e",false]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 15 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+
+--- stderr ---
+(node:15136) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

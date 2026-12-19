@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=10021484KB min=2621440KB waited=0s at 2026-12-17T11:53:04.820Z
+BAD  m8213-terminal-stop-runs-after-the-codex-dispatch  exit=1  UNMUTATED-RED (first pass killed by rest-a-terminal-stop-on-a-codex-agent-session-is-refused-and-a-real-shell-and-a-normal-stop-still-work: x (1) the codex session is not exited and its engine process is alive after the refused stop -- {"pid":956367})  113s
+
+0/1 mutants killed (rule-3 confirmed) [0 confirmed, 0 unconfirmed, 0 order-dependent, 1 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=1

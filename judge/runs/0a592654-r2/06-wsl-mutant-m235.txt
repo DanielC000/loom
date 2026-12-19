@@ -1,0 +1,5 @@
+tree=t-1 judge-code sha=772a5e77 (git archive, core.eol=lf); whole-tree CR bytes: 7 files only (spikes/pty-host/corpus/*.bin, install.ps1), 0 in judge/ and packages/ text; git version 2.34.1 node=v22.22.1; mutant m235-cleanup-retry
+OK   m235-cleanup-retry-failure-not-transient  exit=1  killed (rule-3 confirmed) by merge-quarantine-solo-transient: x the confirm was rejected as a transient squash failure -- expected ["d18e3d6b-5ab7-4af2-b578-67e172977807","solo_merge_transient"] got ["d18e3d6b-5a  361s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

@@ -1,0 +1,24 @@
+RAM-GATE FreePhysicalMemory=3364124KB min=2621440KB waited=0s at 2026-12-02T11:03:50.971Z
+git git version 2.34.1 node v22.22.1 pnpm 10.6.4
+whole-tree text CR files:
+./spikes/pty-host/corpus/windows-plan.bin
+./spikes/pty-host/corpus/linux-acceptEdits.bin
+./spikes/pty-host/corpus/linux-auto.bin
+./spikes/pty-host/corpus/linux-plan.bin
+./spikes/pty-host/corpus/windows-acceptEdits.bin
+./spikes/pty-host/corpus/windows-auto.bin
+./install.ps1
+CR count: 314
+park scenario CR=0 LF=92
++ typescript 5.9.3
+
+╭ Warning ─────────────────────────────────────────────────────────────────────╮│                                                                              ││   Ignored build scripts: cpu-features, ssh2.                                 ││   Run "pnpm approve-builds" to pick which dependencies should be allowed     ││   to run scripts.                                                            ││                                                                              │╰──────────────────────────────────────────────────────────────────────────────╯
+
+Done in 1.9s using pnpm v10.6.4
+
+ Tasks:    7 successful, 7 total
+Cached:    0 cached, 7 total
+  Time:    31.281s 
+
+SETUP-DONE
+EXIT=0

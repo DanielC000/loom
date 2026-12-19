@@ -1,0 +1,15 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  mcp-a-request-stored-with-an-id-prefix-for-its-card-is-still-listed-for-that-card-and-never-for-another-projects-same-prefix-card  tasks_get, task_requests_list and task_request_get on a card list a Request whose stored card link was cut to the card id's first eight characters beside a full-id Request, a legacy Request the human has answered reads as answered, and a second project's Request carrying the same eight characters is not listed for the first card  (6 checks, 13625ms)
+        x (1) tasks_get answers the card and counts the legacy and the full-id Request only -- expected [null,"ca20a3b1-75ff-4cba-b761-7688436f2031",2,["2439c17a-04c2-47bb-9c13-8583bec2a850","67c347c9-c1e3-445e-9f4f-80a5ac4bd1b0"]] got [null,"ca20a3b1-75ff-4cba-b761-7688436f2031",1,["67c347c9-c1e3-445e-9f4f-80a5ac4bd1b0"]]
+        x (1) task_requests_list answers exactly those two rows, the legacy one under its own title -- expected [["2439c17a-04c2-47bb-9c13-8583bec2a850","67c347c9-c1e3-445e-9f4f-80a5ac4bd1b0"],"Legacy prefix-linked decision"] got [["67c347c9-c1e3-445e-9f4f-80a5ac4bd1b0"],null]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 6 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:47968) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] mcp-a-request-stored-with-an-id-prefix-for-its-card-is-still-listed-for-that-card-and-never-for-another-projects-same-prefix-card: kept <home>\AppData\Local\Temp\judge-failures\mcp-a-request-stored-with-an-id-prefix-for-its-card-is-still-listed-for-that-car-1796004301697.log
+
+EXIT=1

@@ -1,0 +1,3 @@
+RAM-READ FreePhysicalMemory=5510576KB
+3336 mutant(s): every find matches exactly once
+EXIT=0

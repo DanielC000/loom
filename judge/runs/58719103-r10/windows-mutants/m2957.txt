@@ -1,0 +1,3 @@
+OK   m2957-end-me-files-no-refusal-event  exit=1  killed (rule-3 confirmed) by mcp-end-me-refuses-while-an-inbound-message-is-queued-or-a-worker-is-live-and-records-each-outcome: x (2) one end_me_refused event names the reason and the pending count -- expected [["queued-inbound",1]] got []  295s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)

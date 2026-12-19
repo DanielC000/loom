@@ -1,0 +1,14 @@
+{
+  "mode": "cargo",
+  "oses": ["windows"],
+  "packages": ["loom-pty", "loom-engine"],
+  "testFilter": ["sys::tests::a_stat_says_whether_the_path_is_a_directory", "trust_lock::tests::real::"],
+  "expectTests": [
+    "sys::tests::a_stat_says_whether_the_path_is_a_directory",
+    "trust_lock::tests::real::a_young_real_directory_at_the_lock_path_degrades_and_is_left_alone",
+    "trust_lock::tests::real::an_old_real_directory_at_the_lock_path_is_not_moved_aside_and_loses_nothing"
+  ],
+  "expectOses": ["windows"],
+  "tag": "e77c8572-m2",
+  "retention_days": 7
+}

@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=13435248KB min=2621440KB waited=3s at 2026-12-17T07:18:34.646Z
+OK   m7812-platform-prompt-migration-skips-its-marker-after-a-rewrite-r24  exit=1  killed (rule-3 confirmed) by db-platform-prompt-migration-refreshes-an-unedited-prior-prompt-leaves-an-edited-one-and-never-runs-twice: x (b) the one-shot marker is stamped after the migration -- null  20s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

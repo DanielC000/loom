@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=11050728KB min=2621440KB waited=0s at 2026-12-18T00:53:36.018Z
+OK   m8549-control-resumed-size  exit=0  (control: must be green)  34s
+
+0/0 mutants killed (rule-3 confirmed); 0 no-op rewrite(s) 0 green; control green; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

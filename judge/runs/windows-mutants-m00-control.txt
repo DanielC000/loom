@@ -1,0 +1,3 @@
+OK   m00-control-identity  exit=0  (control: must be green)  1732s
+
+0/0 mutants killed; control green

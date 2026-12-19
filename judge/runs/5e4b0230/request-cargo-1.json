@@ -1,0 +1,30 @@
+{
+  "mode": "cargo",
+  "oses": ["windows", "linux"],
+  "packages": ["loom", "loom-gateway"],
+  "testFilter": [
+    "resume::",
+    "start::tests::",
+    "session_routes::"
+  ],
+  "expectTests": [
+    "resume::tests::a_resume_flips_the_row_live_spawns_with_the_engine_id_and_clears_what_it_must",
+    "resume::tests::a_missing_transcript_stamps_the_row_dead",
+    "resume::tests::a_missing_working_directory_stamps_the_row_dead",
+    "resume::tests::a_recycled_session_is_refused_to_an_automatic_caller_and_resumed_for_a_human",
+    "resume::tests::a_manager_in_a_barred_project_is_refused_and_the_refusal_is_filed",
+    "resume::tests::a_worker_whose_task_is_held_by_a_live_worker_is_refused_and_its_row_is_untouched",
+    "resume::tests::a_failed_spawn_leaves_the_row_exited_with_the_error_and_archived_again",
+    "resume::tests::the_halted_partner_of_a_recycle_may_run_beside_its_predecessor_but_not_a_third_manager",
+    "resume::tests::a_restore_of_a_dead_session_only_shows_it_again",
+    "resume::probes::tests::a_transcript_is_found_in_any_project_directory",
+    "resume::probes::tests::an_engine_id_that_names_another_path_never_matches",
+    "resume::error::tests::exactly_the_refusals_of_the_reference_set_are_refusals",
+    "start::tests::a_start_task_that_fails_after_the_session_started_reports_it_started",
+    "session_routes::tests::a_resume_answers_each_failure_with_its_own_status",
+    "session_routes::tests::a_restore_answers_each_failure_with_its_own_status"
+  ],
+  "expectOses": ["windows"],
+  "tag": "cargo",
+  "retention_days": 7
+}

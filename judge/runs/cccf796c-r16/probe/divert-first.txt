@@ -1,0 +1,10 @@
+RAM-OK FreePhysicalMemory=3155200
+(node:19516) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+PASS  db-mainline-divert-boot-alert-is-filed-once-with-the-divert-wording-and-a-solo-landing-refuses-onto-the-stray-branch-and-files-its-own-event  a canonical checkout moved to another branch while the daemon is down gives one high boot event with the divert evidence and no watermark change, a nudge to the live manager that names both branches and the remedies, no second event at the next boot, and then a solo landing is refused with nothing moved while the stray branch's new tip files one more event  (12 checks, 70372ms)
+PASS  db-mainline-divert-a-raw-write-made-while-the-checkout-was-diverted-is-still-caught-once-the-branch-is-back  a bare update-ref of main made while another branch is checked out is seen as a divert by a boot that finds the checkout still off, leaving the watermark alone, and the boot after the checkout is switched back files the raw-write event from the old watermark to the written tip  (5 checks, 36340ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+2/2 scenarios green, 17 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries

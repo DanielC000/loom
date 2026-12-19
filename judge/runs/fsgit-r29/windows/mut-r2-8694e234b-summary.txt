@@ -1,0 +1,7 @@
+RAM-GATE FreePhysicalMemory=5298704KB min=2621440KB waited=0s at 2026-12-08T18:20:06.087Z
+OK   m6523-the-respawn-counts-a-branch-ahead-by-its-bare-name  exit=1  killed (rule-3 confirmed) by respawn-onto-a-branch-with-unmerged-work-keeps-it-when-a-tag-named-like-the-branch-points-at-main: x the unmerged file survives the respawn -- expected "important work not yet landed\n" got null  65s
+BAD  m6526-the-boot-sweep-scans-the-checked-out-branch-at-every-site  exit=0  SURVIVED  78s
+OK   m6527-control-identity-fsgit-r29-fix-round-scenarios  exit=0  (control: must be green)  89s
+
+1/2 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control green; 0 skipped (platform), 0 skipped (requirement)
+EXIT=1

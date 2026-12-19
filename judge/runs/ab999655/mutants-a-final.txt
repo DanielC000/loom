@@ -1,0 +1,239 @@
+RAM-GATE FreePhysicalMemory=4649600KB min=524288KB waited=1s at 2026-12-07T03:45:56.765Z
+judgebox run, commit 70342a8144945a0a36e364ae39b80987e5c7b42a tree 367f3d690440e6619b1ce1f1c778af7cd4ff6f3e (card ab999655, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/ab999655/mutants.json m5858 m5859 m5860 m5861 m5862 m5863 m5864 m5865 m5866 m5867 m5868 m5869 m5886 m5887 m5888 m5889 m5890 m5891 m5892 m5893 m5894 m5895 m5896 m5897
+MEM MemAvailable: 11406208 kB
+== control (unmutated): loom-session lib plan_drain::tests  ran=32 failed=0
+== m5858 the-dispatch-ignores-the-legacy-toggle  file=crates/loom-session/src/plan_drain.rs  filter=plan_drain::tests
+-  let run = if !cfg.coalesce_agent_messages && head.kind == Kind::Agent {
++  let run = if head.kind == Kind::Agent {
+m5858 KILLED ran=32 failed=3
+test plan_drain::tests::a_differing_proactive_flag_breaks_a_same_route_run ... FAILED
+test plan_drain::tests::the_legacy_toggle_coalesces_every_sender ... FAILED
+test plan_drain::tests::the_legacy_toggle_ignores_kind ... FAILED
+thread 'plan_drain::tests::a_differing_proactive_flag_breaks_a_same_route_run' (45396) panicked at crates/loom-session/src/plan_drain.rs:398:9:
+  left: [0]
+ right: [0, 1]
+thread 'plan_drain::tests::the_legacy_toggle_coalesces_every_sender' (45420) panicked at crates/loom-session/src/plan_drain.rs:372:9:
+== m5859 a-warning-head-takes-the-agent-run  file=crates/loom-session/src/plan_drain.rs  filter=plan_drain::tests
+-  let run = if !cfg.coalesce_agent_messages && head.kind == Kind::Agent {
++  let run = if !cfg.coalesce_agent_messages {
+m5859 KILLED ran=32 failed=4
+test plan_drain::tests::a_different_route_breaks_a_same_route_run ... FAILED
+test plan_drain::tests::a_held_entry_ends_a_same_route_run_but_a_requeued_one_joins ... FAILED
+test plan_drain::tests::a_run_never_mixes_kinds ... FAILED
+thread 'plan_drain::tests::a_different_route_breaks_a_same_route_run' (45528) panicked at crates/loom-session/src/plan_drain.rs:389:9:
+  left: [0]
+ right: [0, 1]
+thread 'plan_drain::tests::a_held_entry_ends_a_same_route_run_but_a_requeued_one_joins' (45534) panicked at crates/loom-session/src/plan_drain.rs:406:9:
+== m5860 the-run-ignores-the-sender  file=crates/loom-session/src/entry.rs  filter=plan_drain::tests
+-  && self.sender_id == next.sender_id
++  && true
+m5860 KILLED ran=32 failed=4
+test plan_drain::tests::a_different_sender_breaks_the_run ... FAILED
+test plan_drain::tests::a_session_that_is_not_exhausted_drains_the_head ... FAILED
+test plan_drain::tests::composer_entries_coalesce_and_a_senderless_entry_ends_the_run ... FAILED
+thread 'plan_drain::tests::a_different_sender_breaks_the_run' (45672) panicked at crates/loom-session/src/plan_drain.rs:235:9:
+  left: [0, 1]
+ right: [0]
+thread 'plan_drain::tests::a_session_that_is_not_exhausted_drains_the_head' (45685) panicked at crates/loom-session/src/plan_drain.rs:452:9:
+== m5861 a-null-sender-matches-a-null-sender  file=crates/loom-session/src/entry.rs  filter=plan_drain::tests
+-  && self.sender_id.is_some()
++  && true
+m5861 KILLED ran=32 failed=2
+test plan_drain::tests::two_null_senders_never_coalesce ... FAILED
+test plan_drain::tests::two_system_nudges_never_coalesce_but_two_real_senders_do ... FAILED
+test result: FAILED. 30 passed; 2 failed; 0 ignored; 0 measured; 16 filtered out; finished in 0.00s
+thread 'plan_drain::tests::two_null_senders_never_coalesce' (45834) panicked at crates/loom-session/src/plan_drain.rs:251:9:
+  left: [0, 1]
+ right: [0]
+thread 'plan_drain::tests::two_system_nudges_never_coalesce_but_two_real_senders_do' (45835) panicked at crates/loom-session/src/plan_drain.rs:258:9:
+== m5862 the-count-bound-admits-one-more  file=crates/loom-session/src/plan_drain.rs  filter=plan_drain::tests
+-  if run >= cfg.max_count {
++  if run > cfg.max_count {
+m5862 KILLED ran=32 failed=1
+test plan_drain::tests::the_count_bound_stops_a_run ... FAILED
+test result: FAILED. 31 passed; 1 failed; 0 ignored; 0 measured; 16 filtered out; finished in 0.00s
+thread 'plan_drain::tests::the_count_bound_stops_a_run' (45965) panicked at crates/loom-session/src/plan_drain.rs:275:9:
+  left: [0, 1, 2, 3]
+ right: [0, 1, 2]
+== m5863 the-byte-bound-leaves-out-the-separator  file=crates/loom-session/src/plan_drain.rs  filter=plan_drain::tests
+-  if written + DRAIN_SEPARATOR_LEN + next.written_len > cfg.max_bytes {
++  if written + next.written_len > cfg.max_bytes {
+m5863 KILLED ran=32 failed=1
+test plan_drain::tests::a_run_that_exactly_fills_the_byte_bound_is_admitted ... FAILED
+test result: FAILED. 31 passed; 1 failed; 0 ignored; 0 measured; 16 filtered out; finished in 0.00s
+thread 'plan_drain::tests::a_run_that_exactly_fills_the_byte_bound_is_admitted' (46088) panicked at crates/loom-session/src/plan_drain.rs:302:9:
+  left: [0, 1, 2]
+ right: [0, 1]
+== m5864 a-requeued-entry-extends-a-run  file=crates/loom-session/src/plan_drain.rs  filter=plan_drain::tests
+-  if next.give_up_gen.is_some() {
++  if false {
+m5864 KILLED ran=32 failed=1
+test plan_drain::tests::a_requeued_entry_never_extends_a_run ... FAILED
+test result: FAILED. 31 passed; 1 failed; 0 ignored; 0 measured; 16 filtered out; finished in 0.00s
+thread 'plan_drain::tests::a_requeued_entry_never_extends_a_run' (46220) panicked at crates/loom-session/src/plan_drain.rs:324:9:
+  left: [0, 1, 2]
+ right: [0]
+== m5865 a-requeued-head-coalesces  file=crates/loom-session/src/plan_drain.rs  filter=plan_drain::tests
+-  if head.give_up_gen.is_some() {
++  if false {
+m5865 KILLED ran=32 failed=1
+test plan_drain::tests::a_requeued_head_drains_alone ... FAILED
+test result: FAILED. 31 passed; 1 failed; 0 ignored; 0 measured; 16 filtered out; finished in 0.00s
+thread 'plan_drain::tests::a_requeued_head_drains_alone' (46363) panicked at crates/loom-session/src/plan_drain.rs:318:9:
+  left: [0, 1, 2]
+ right: [0]
+== m5866 the-agent-run-ignores-the-route  file=crates/loom-session/src/entry.rs  filter=plan_drain::tests
+-  && self.route_key == next.route_key
++  && true
+m5866 KILLED ran=32 failed=1
+test plan_drain::tests::a_different_route_breaks_an_agent_run ... FAILED
+test result: FAILED. 31 passed; 1 failed; 0 ignored; 0 measured; 16 filtered out; finished in 0.00s
+thread 'plan_drain::tests::a_different_route_breaks_an_agent_run' (46488) panicked at crates/loom-session/src/plan_drain.rs:339:9:
+  left: [0, 1]
+ right: [0]
+== m5867 the-agent-run-ignores-proactive  file=crates/loom-session/src/entry.rs  filter=plan_drain::tests
+-  && self.proactive == next.proactive
++  && true
+m5867 KILLED ran=32 failed=1
+test plan_drain::tests::a_differing_proactive_flag_breaks_an_agent_run ... FAILED
+test result: FAILED. 31 passed; 1 failed; 0 ignored; 0 measured; 16 filtered out; finished in 0.00s
+thread 'plan_drain::tests::a_differing_proactive_flag_breaks_an_agent_run' (46626) panicked at crates/loom-session/src/plan_drain.rs:331:9:
+  left: [0, 1]
+ right: [0]
+== m5868 a-held-entry-extends-an-agent-run  file=crates/loom-session/src/plan_drain.rs  filter=plan_drain::tests
+-  if next.is_give_up_held(now_ms) {
++  if false {
+m5868 KILLED ran=32 failed=1
+test plan_drain::tests::a_held_entry_ends_an_agent_run ... FAILED
+test result: FAILED. 31 passed; 1 failed; 0 ignored; 0 measured; 16 filtered out; finished in 0.00s
+thread 'plan_drain::tests::a_held_entry_ends_an_agent_run' (46764) panicked at crates/loom-session/src/plan_drain.rs:346:9:
+  left: [0, 1, 2]
+ right: [0]
+== m5869 an-exhausted-session-drains-any-free-entry  file=crates/loom-session/src/plan_drain.rs  filter=plan_drain::tests
+-  .position(|entry| !entry.is_give_up_held(now_ms) && entry.sender_id.as_deref() == Some(HUMAN_COMPOSER_SENDER_ID));
++  .position(|entry| !entry.is_give_up_held(now_ms));
+m5869 KILLED ran=32 failed=2
+test plan_drain::tests::an_exhausted_session_drains_one_composer_entry_wherever_it_sits ... FAILED
+test plan_drain::tests::an_exhausted_session_with_no_free_composer_entry_holds ... FAILED
+test result: FAILED. 30 passed; 2 failed; 0 ignored; 0 measured; 16 filtered out; finished in 0.00s
+thread 'plan_drain::tests::an_exhausted_session_drains_one_composer_entry_wherever_it_sits' (46908) panicked at crates/loom-session/src/plan_drain.rs:434:9:
+  left: Deliver { indices: [0] }
+ right: Deliver { indices: [1] }
+thread 'plan_drain::tests::an_exhausted_session_with_no_free_composer_entry_holds' (46909) panicked at crates/loom-session/src/plan_drain.rs:444:9:
+== m5886 an-exhausted-session-drains-a-held-composer-entry  file=crates/loom-session/src/plan_drain.rs  filter=plan_drain::tests
+-  .position(|entry| !entry.is_give_up_held(now_ms) && entry.sender_id.as_deref() == Some(HUMAN_COMPOSER_SENDER_ID));
++  .position(|entry| entry.sender_id.as_deref() == Some(HUMAN_COMPOSER_SENDER_ID));
+m5886 KILLED ran=32 failed=1
+test plan_drain::tests::an_exhausted_session_with_no_free_composer_entry_holds ... FAILED
+test result: FAILED. 31 passed; 1 failed; 0 ignored; 0 measured; 16 filtered out; finished in 0.00s
+thread 'plan_drain::tests::an_exhausted_session_with_no_free_composer_entry_holds' (47051) panicked at crates/loom-session/src/plan_drain.rs:445:9:
+  left: Deliver { indices: [0] }
+ right: Hold(NoComposerEntry)
+== m5887 a-held-head-is-not-skipped  file=crates/loom-session/src/plan_drain.rs  filter=plan_drain::tests
+-  queue.iter().enumerate().find(|(_, entry)| !entry.is_give_up_held(now_ms))
++  queue.iter().enumerate().next()
+m5887 KILLED ran=32 failed=2
+test plan_drain::tests::a_hold_ends_at_its_deadline_and_a_fully_held_queue_is_a_hold ... FAILED
+test plan_drain::tests::a_held_head_is_skipped_for_the_first_free_entry ... FAILED
+test result: FAILED. 30 passed; 2 failed; 0 ignored; 0 measured; 16 filtered out; finished in 0.00s
+thread 'plan_drain::tests::a_hold_ends_at_its_deadline_and_a_fully_held_queue_is_a_hold' (47177) panicked at crates/loom-session/src/plan_drain.rs:420:9:
+  left: Deliver { indices: [0] }
+ right: Hold(AllHeld)
+thread 'plan_drain::tests::a_held_head_is_skipped_for_the_first_free_entry' (47176) panicked at crates/loom-session/src/plan_drain.rs:412:9:
+== m5888 the-same-route-run-ignores-the-route  file=crates/loom-session/src/plan_drain.rs  filter=plan_drain::tests
+-  if behind.route_key != head.route_key {
++  if false {
+m5888 KILLED ran=32 failed=1
+test plan_drain::tests::a_different_route_breaks_a_same_route_run ... FAILED
+test result: FAILED. 31 passed; 1 failed; 0 ignored; 0 measured; 16 filtered out; finished in 0.00s
+thread 'plan_drain::tests::a_different_route_breaks_a_same_route_run' (47303) panicked at crates/loom-session/src/plan_drain.rs:387:9:
+  left: [0, 1, 2]
+ right: [0]
+== m5889 the-same-route-run-ignores-proactive  file=crates/loom-session/src/plan_drain.rs  filter=plan_drain::tests
+-  if behind.proactive != head.proactive {
++  if false {
+m5889 KILLED ran=32 failed=1
+test plan_drain::tests::a_differing_proactive_flag_breaks_a_same_route_run ... FAILED
+test result: FAILED. 31 passed; 1 failed; 0 ignored; 0 measured; 16 filtered out; finished in 0.00s
+thread 'plan_drain::tests::a_differing_proactive_flag_breaks_a_same_route_run' (47441) panicked at crates/loom-session/src/plan_drain.rs:396:9:
+  left: [0, 1]
+ right: [0]
+== m5890 a-held-entry-extends-a-same-route-run  file=crates/loom-session/src/plan_drain.rs  filter=plan_drain::tests
+-  if behind.is_give_up_held(now_ms) {
++  if false {
+m5890 KILLED ran=32 failed=1
+test plan_drain::tests::a_held_entry_ends_a_same_route_run_but_a_requeued_one_joins ... FAILED
+test result: FAILED. 31 passed; 1 failed; 0 ignored; 0 measured; 16 filtered out; finished in 0.00s
+thread 'plan_drain::tests::a_held_entry_ends_a_same_route_run_but_a_requeued_one_joins' (47579) panicked at crates/loom-session/src/plan_drain.rs:405:9:
+  left: [0, 1, 2]
+ right: [0]
+== m5891 a-same-route-run-mixes-kinds  file=crates/loom-session/src/plan_drain.rs  filter=plan_drain::tests
+-  if !cfg.coalesce_agent_messages && behind.kind != head.kind {
++  if false {
+m5891 KILLED ran=32 failed=2
+test plan_drain::tests::a_run_never_mixes_kinds ... FAILED
+test plan_drain::tests::the_legacy_toggle_ignores_kind ... FAILED
+test result: FAILED. 30 passed; 2 failed; 0 ignored; 0 measured; 16 filtered out; finished in 0.00s
+thread 'plan_drain::tests::a_run_never_mixes_kinds' (47720) panicked at crates/loom-session/src/plan_drain.rs:360:9:
+  left: [0, 1, 2, 3]
+ right: [0, 1]
+thread 'plan_drain::tests::the_legacy_toggle_ignores_kind' (47736) panicked at crates/loom-session/src/plan_drain.rs:379:9:
+== m5892 the-legacy-toggle-still-honours-kind  file=crates/loom-session/src/plan_drain.rs  filter=plan_drain::tests
+-  if !cfg.coalesce_agent_messages && behind.kind != head.kind {
++  if behind.kind != head.kind {
+m5892 KILLED ran=32 failed=1
+test plan_drain::tests::the_legacy_toggle_ignores_kind ... FAILED
+test result: FAILED. 31 passed; 1 failed; 0 ignored; 0 measured; 16 filtered out; finished in 0.00s
+thread 'plan_drain::tests::the_legacy_toggle_ignores_kind' (47878) panicked at crates/loom-session/src/plan_drain.rs:378:9:
+  left: [0]
+ right: [0, 1, 2]
+== m5893 the-human-submit-hold-outlasts-its-deadline  file=crates/loom-session/src/plan_drain.rs  filter=plan_drain::tests
+-  gates.human_submit_held_until_ms.is_some_and(|until| now_ms < until)
++  gates.human_submit_held_until_ms.is_some_and(|until| now_ms <= until)
+m5893 KILLED ran=32 failed=1
+test plan_drain::tests::the_human_submit_hold_ends_at_its_deadline ... FAILED
+test result: FAILED. 31 passed; 1 failed; 0 ignored; 0 measured; 16 filtered out; finished in 0.00s
+thread 'plan_drain::tests::the_human_submit_hold_ends_at_its_deadline' (48011) panicked at crates/loom-session/src/plan_drain.rs:499:9:
+  left: Hold(HumanSubmit)
+ right: Deliver { indices: [0] }
+== m5894 the-give-up-hold-outlasts-its-deadline  file=crates/loom-session/src/entry.rs  filter=plan_drain::tests
+-  self.give_up_held_until_ms.is_some_and(|until| now_ms < until)
++  self.give_up_held_until_ms.is_some_and(|until| now_ms <= until)
+m5894 KILLED ran=32 failed=1
+test plan_drain::tests::a_hold_ends_at_its_deadline_and_a_fully_held_queue_is_a_hold ... FAILED
+test result: FAILED. 31 passed; 1 failed; 0 ignored; 0 measured; 16 filtered out; finished in 0.00s
+thread 'plan_drain::tests::a_hold_ends_at_its_deadline_and_a_fully_held_queue_is_a_hold' (48129) panicked at crates/loom-session/src/plan_drain.rs:421:9:
+  left: Hold(AllHeld)
+ right: Deliver { indices: [0] }
+== control (unmutated): loom-session lib entry::tests  ran=3 failed=0
+== m5895 the-system-sender-keeps-an-identity  file=crates/loom-session/src/entry.rs  filter=entry::tests
+-  sender.filter(|s| *s != "system")
++  sender
+m5895 KILLED ran=3 failed=1
+test entry::tests::only_the_literal_system_sender_loses_its_identity ... FAILED
+test result: FAILED. 2 passed; 1 failed; 0 ignored; 0 measured; 45 filtered out; finished in 0.00s
+thread 'entry::tests::only_the_literal_system_sender_loses_its_identity' (48362) panicked at crates/loom-session/src/entry.rs:99:9:
+  left: Some("system")
+ right: None
+== m5896 the-length-counts-characters-not-utf16-units  file=crates/loom-session/src/entry.rs  filter=entry::tests
+-  text.encode_utf16().count()
++  text.chars().count()
+m5896 KILLED ran=3 failed=1
+test entry::tests::the_length_is_counted_in_utf16_code_units ... FAILED
+test result: FAILED. 2 passed; 1 failed; 0 ignored; 0 measured; 45 filtered out; finished in 0.00s
+thread 'entry::tests::the_length_is_counted_in_utf16_code_units' (48475) panicked at crates/loom-session/src/entry.rs:117:9:
+  left: 1
+ right: 2
+== control (unmutated): loom-session lib plan_insert::tests  ran=13 failed=0
+== m5897 the-reorder-scans-the-whole-queue  file=crates/loom-session/src/plan_insert.rs  filter=plan_insert::tests
+-  let lookback_start = queue.len().saturating_sub(cfg.max_count);
++  let lookback_start = 0;
+m5897 KILLED ran=13 failed=1
+test plan_insert::tests::the_scan_looks_back_only_max_count_entries ... FAILED
+test result: FAILED. 12 passed; 1 failed; 0 ignored; 0 measured; 35 filtered out; finished in 0.00s
+thread 'plan_insert::tests::the_scan_looks_back_only_max_count_entries' (48704) panicked at crates/loom-session/src/plan_insert.rs:133:9:
+  left: 1
+ right: 4
+EXIT-mutants=0
+EXIT=0

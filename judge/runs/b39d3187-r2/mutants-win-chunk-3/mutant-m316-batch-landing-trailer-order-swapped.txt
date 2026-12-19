@@ -1,0 +1,36 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+        > callSettled contract-landings.mjs:45<-runner.mjs:280 merge_batch: answered 8545ms
+FAIL  contract-batch-landing-commit-messages  a batch landing keeps each branch's own commits, and the full message of every landed commit (the tip with its reserved trailers) is pinned  (3 checks, 57192ms)
+        x golden messages -- contract-batch-landing-commit-messages.messages.txt
+golden 16 lines, actual 16 lines; first difference at line 6
+    
+    Loom-Worker-Branch: loom/<branch>
+  - Loom-Worker-Base: <sha>
+  - Loom-Worker-PathSet: 4a4b55c4493035ec0bed03691db731c90689849117999f82d4bcb9a66eb5846e
+  - 
+  - --- fix(judge): batch B only
+  - 
+  - Loom-Worker-Branch: loom/<branch>
+  - Loom-Worker-Base: <sha>
+  - Loom-Worker-PathSet: fdf352cf9bcd55ccaefc89468d92124e2e7849929e28372307f819d141843a2e
+  + Loom-Worker-PathSet: 4a4b55c4493035ec0bed03691db731c90689849117999f82d4bcb9a66eb5846e
+  + Loom-Worker-Base: <sha>
+  + 
+  + --- fix(judge): batch B only
+  + 
+  + Loom-Worker-Branch: loom/<branch>
+  + Loom-Worker-PathSet: fdf352cf9bcd55ccaefc89468d92124e2e7849929e28372307f819d141843a2e
+  + Loom-Worker-Base: <sha>
+    
+    
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 3 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:5812) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] contract-batch-landing-commit-messages: kept <home>\AppData\Local\Temp\judge-failures\contract-batch-landing-commit-messages-1796145910971.log
+
+EXIT=1

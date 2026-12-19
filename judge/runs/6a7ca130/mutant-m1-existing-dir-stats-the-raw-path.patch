@@ -1,0 +1,9 @@
+--- a/crates/loom-setup-host/src/project_validate/probe.rs
++++ b/crates/loom-setup-host/src/project_validate/probe.rs
+@@ -53,5 +53,5 @@
+
+ fn existing_dir(path: &str) -> bool {
+-    !path.is_empty() && !super::paths::aliases_on_windows(path) && Path::new(&*reachable(path)).metadata().is_ok_and(|m| m.is_dir())
++    !path.is_empty() && !super::paths::aliases_on_windows(path) && Path::new(path).metadata().is_ok_and(|m| m.is_dir())
+ }
+

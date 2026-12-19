@@ -1,0 +1,19 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  rest-merge-gate-interval-is-human-only-bounded-and-clears-a-gate-owed-on-a-cadence-change  mergeGateInterval accepts 1..1000 integers over the human PATCH and refuses 0, 1001, 1.5, a string and null without changing the stored value, neither operator surface may set it or clear it by unset, prefix or replace, the status reports the resulting cadence, and a human cadence change (but not a no-op or an interval edit while the gate is on) clears a gate-next owed  (40 checks, 11708ms)
+        x interval 0 is refused -> HTTP 400 -- got 200: {"id":"0d2b658a-ce53-4ec2-95cc-36e36cdf949b","name":"p-2072-mwkhj737-1","repoPath":"<home>\\AppData\\Local\\Temp\\ljr-HipcIY","vaultPath":"","config":{"orchestration":{"mergeGateInterval":0}},"createdAt":"2026-11-17T09:23:37.540Z","archivedAt":null,"reserved":false,"referenceRepos":[],"noG
+        x interval 0: the stored value is still 5 -- expected 5 got 0
+        x interval 1001 is refused -> HTTP 400 -- got 200: {"id":"0d2b658a-ce53-4ec2-95cc-36e36cdf949b","name":"p-2072-mwkhj737-1","repoPath":"<home>\\AppData\\Local\\Temp\\ljr-HipcIY","vaultPath":"","config":{"orchestration":{"mergeGateInterval":1001}},"createdAt":"2026-11-17T09:23:37.540Z","archivedAt":null,"reserved":false,"referenceRepos":[],"
+        x interval 1001: the stored value is still 5 -- expected 5 got 1001
+        x interval 1.5 is refused -> HTTP 400 -- got 200: {"id":"0d2b658a-ce53-4ec2-95cc-36e36cdf949b","name":"p-2072-mwkhj737-1","repoPath":"<home>\\AppData\\Local\\Temp\\ljr-HipcIY","vaultPath":"","config":{"orchestration":{"mergeGateInterval":1.5}},"createdAt":"2026-11-17T09:23:37.540Z","archivedAt":null,"reserved":false,"referenceRepos":[],"n
+        x interval 1.5: the stored value is still 5 -- expected 5 got 1.5
+        x interval "5": the stored value is still 5 -- expected 5 got 1.5
+        x interval null: the stored value is still 5 -- expected 5 got 1.5
+        x a sibling unset still works and the interval survives (the control) -- [{"ok":true,"projectId":"0d2b658a-ce53-4ec2-95cc-36e36cdf949b","config":{"orchestration":{"mergeGateInterval":1.5}}},{"mergeGateInterval":1.5}]
+
+0/1 scenarios green (stopped at first red: --bail), 40 checks, 0 skipped
+
+--- stderr ---
+(node:2072) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

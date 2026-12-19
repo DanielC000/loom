@@ -1,0 +1,17 @@
+sourceTree=bd5abbaa8bd704756e81a509d74274539bff7016
+snapshotTree=bfac24265ae64abcff7dc91c9ac6dc9c5ed75150
+jobsPlanned=1
+mode=cargo
+tag=7333f094-wmut-r5-2
+oses=windows
+packages=loom-gateway
+locked=true
+testFilter=secret::tests::
+expectTests=secret::tests::the_key_is_opened_without_following_a_link
+expectOses=windows
+coverage=PARTIAL, the listed packages or filter only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+windows-cargo	EXIT=101	tests=24 passed, 1 failed, 0 ignored	failedTests=secret::tests::the_key_is_opened_without_following_a_link	fileSymlink=ok	dirSymlink=ok	junction=ok	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=7510de4ed452d4d0af2c99e5751a5d5249aac4f3	run=50475731031.1

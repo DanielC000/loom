@@ -1,0 +1,46 @@
+chunk 4/20: 19 of 381 scenarios
+capability-catalog-crud
+audit-suggest-preset-and-end-me
+db-legacy-human-hold-column-migrates-to-held-once
+mcp-manager-question-notice-advisory-and-bounded-pull
+batch-merge-red-gate-conflict-drop-order-and-authorship
+requests-amend-successor-lineage-and-empty-patch
+cli-open-print-url-prints-the-credential-url-only-on-request
+setup-templates-roster-board-seed-and-apply-effects
+connections-api-key-crud-and-validation
+contract-platform-handoff-text
+e2e-card-policies-match-unmet-waive
+e2e-project-lifecycle-vault-move-and-repo-entries
+mcp-rest-board-parity
+merge-quarantine-git-writer-raise
+orch-merge-batch
+platform-agent-clone-and-profile-assign
+rest-platform-config
+session-wake-roundtrip
+rest-parameterless-reads-answer
+
+(node:13132) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  capability-catalog-crud  an owner capability is created, validated, edited for passEnv only, listed after the builtins and deleted idempotently  (21 checks, 1969ms)
+PASS  audit-suggest-preset-and-end-me  preset_suggestion_suggest files a pending suggestion once and dedupes against suggestions and presets, and end_me stops the auditor's own session  (8 checks, 9055ms)
+PASS  db-legacy-human-hold-column-migrates-to-held-once  a board with a humanHold or roleless blocked column is migrated at the first boot over it: its cards become held by a human in the ready lane, the column leaves the stored layout, an untouched board is not rewritten, and the one-shot marker stops a later boot from moving more  (8 checks, 7821ms)
+PASS  mcp-manager-question-notice-advisory-and-bounded-pull  a notice that carries action or fulfillmentTarget is filed with a non-blocking advisory (other shapes get none), and question_pull returns an oldest-first prefix within its size budget with a remaining count, consuming only what it returned  (17 checks, 7354ms)
+FAIL  batch-merge-red-gate-conflict-drop-order-and-authorship  merge_batch lands several branches in order without squashing, keeps each author and commit subject, drops a conflicting branch, and a red gate leaves main untouched  (9 checks, 148187ms)
+        x the batch reports exactly the clean branch as landed -- {"ok":false,"opId":"7b7592ce-e81a-47b5-8f8f-ae550bc531e0","landed":[],"fallback":[{"workerSessionId":"de3a7e37-aa18-46b1-a863-a0ff7fe0ae5e","reason":"failed to resolve branch tip: loom/d59b598ef48f does not resolve to an exact refs/heads/loom/d59b598ef48f","started":true},{"workerSessionId":"4e4009d3-f153-465c-8438-d4880a5b44f5","reason":"loom/5cc03f33a847: conflict cherry-picking 1bfea47 onto the batch","started":true}],"reason":"nothing landed cleanly into the batch — every candidate was dropped","phaseTimings":{"worktreeCutMs":281,"assemblyMs":1242}}
+PASS  requests-amend-successor-lineage-and-empty-patch  a second session of the same agent can amend the ask the first filed, and an amend naming no field is refused  (4 checks, 12935ms)
+PASS  cli-open-print-url-prints-the-credential-url-only-on-request  loom open --print-url prints exactly one line, the tokenized URL for the chosen host and port with the token URL-encoded, and warns on stderr that it is a live credential, refuses any host but 127.0.0.1 and localhost with exit 2, exits 1 with nothing on stdout when the credential is missing or unreadable, and loom status never prints the token  (29 checks, 3518ms)
+PASS  setup-templates-roster-board-seed-and-apply-effects  the bundled presets have exactly their documented names, rosters and starter card, apply creates those agents and that card, and a refused apply writes nothing  (13 checks, 266ms)
+PASS  connections-api-key-crud-and-validation  a bearer connection is created, listed, edited and deleted with field validation, and the secret is never returned  (20 checks, 70ms)
+PASS  contract-platform-handoff-text  the continuation a recycled platform lead's successor receives is pinned in full  (4 checks, 16992ms)
+PASS  e2e-card-policies-match-unmet-waive  a stored policy marks only matching cards unmet, a waiver needs a reason and flips the verdict, revoking restores it, and card ids are resolved to full ids or refused  (19 checks, 265ms)
+PASS  e2e-project-lifecycle-vault-move-and-repo-entries  moving the vault round-trips and reports agents whose startup prompt names the old path; a vault inside the repo and bad repo entries are refused with named causes  (17 checks, 1424ms)
+PASS  mcp-rest-board-parity  REST and MCP read and write the same task store, including a column move  (4 checks, 5289ms)
+PASS  merge-quarantine-git-writer-raise  an unconfirmed kill of the human git commit latches the repo: the commit is refused, later git writes are refused by the latch, and once the held process is gone the latch lifts and the commit lands  (11 checks, 40149ms)
+PASS  orch-merge-batch  merge_batch lands several reviewed worker branches in one pass with one commit each, runs the gate once, and refuses an empty or single-branch batch  (12 checks, 80362ms)
+PASS  platform-agent-clone-and-profile-assign  agent_clone and agent_clone_batch copy an agent across projects and refuse a human-only rig; profile_assign binds a rig and refuses elevated or human-only ones  (19 checks, 7607ms)
+PASS  rest-platform-config  platform config resolves defaults and records overrides with history  (4 checks, 27ms)
+PASS  session-wake-roundtrip  wake_me schedules a one-shot wake that REST lists and can cancel, and bad input is refused  (7 checks, 5250ms)
+PASS  rest-parameterless-reads-answer  every parameterless GET route in the reference inventory answers without a server error, with a pinned status and body kind  (3 checks, 1666ms)
+
+18/19 scenarios green, 229 checks, 0 skipped
+CHUNK 4/20 EXIT=1

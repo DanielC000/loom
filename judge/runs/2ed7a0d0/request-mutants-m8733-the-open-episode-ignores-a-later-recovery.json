@@ -1,0 +1,22 @@
+{
+  "mode": "cargo",
+  "oses": [
+    "windows",
+    "linux"
+  ],
+  "packages": [
+    "loom-store"
+  ],
+  "testFilter": [
+    "crash_recovery::tests::"
+  ],
+  "expectTests": [
+    "crash_recovery::tests::an_intended_stop_with_no_open_episode_files_nothing"
+  ],
+  "expectOses": [
+    "windows",
+    "linux"
+  ],
+  "tag": "2ed7a0d0-m8733",
+  "retention_days": 7
+}

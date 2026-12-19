@@ -1,0 +1,16 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  pty-held-fyi-is-dropped-when-its-worker-starts-another-turn-while-another-workers-copy-stays-held  of two held wake-parked idle notices, the one whose worker then starts a turn is gone from the next turn's block while the other worker's notice, held the same way, is still there  (13 checks, 57487ms)
+        x (purge) the block counts ONE held notice: the first worker's -- [loom:fyi, no action needed] 2 background notice(s) held until this turn — informational only, nothing below this block asks you to reply to them:
+- [loom:worker-idle] worker 3532a307-a234-4f77-9d70-427e95587014 (task fa775b91-5bd8-43e6-8ab4-68b13ad16f1d) reported worker_report(progress) and is park
+        x (purge) the second worker's held notice is gone from it -- expected null got "- [loom:worker-idle] worker 86bbceb6-1d92-4058-ab0a-a46a297f0a05 (task 9680d8ea-286e-4cb3-b72c-a7868e58aa60) reported worker_report(progress) and is parked on its OWN scheduled wake (self-resumes at 2026-11-29T07:31:23.621Z) — no reply owed; it will continue on its own. Only step in if you want to 
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 13 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:15434) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] pty-held-fyi-is-dropped-when-its-worker-starts-another-turn-while-another-workers-copy-stays-held: kept /tmp/judge-failures/pty-held-fyi-is-dropped-when-its-worker-starts-another-turn-while-another-worker-1795901493192.log
+
+EXIT=1

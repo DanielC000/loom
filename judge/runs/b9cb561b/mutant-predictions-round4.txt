@@ -1,0 +1,15 @@
+Predictions for fix round 4 (written BEFORE any mutant ran). Each line: id, the test that must die, the assertion expected to fire.
+
+m7416 (respec, wall clock): a_pre_boot_pair_whose_timestamp_is_later_than_the_boot_still_gets_the_boot_scope -> `recovered[0].get("exitedWorkers").is_some()` (the retirement stamped 2999 is "not before now", so the live scope runs and the boot-only field is missing).
+m7418 S1: every_episode_of_a_reopened_pair_gets_a_fresh_three_refusals_and_no_second_alert -> the `refused` helper's `matches!(answer, Err(Refused))` in episode 3 (the alert never moves, so episode 3's first recycle proceeds).
+m7419 S2: loom-store replacement_of test the_replacement_of_a_pair_is_the_latest_successor_named_after_its_retirement_by_either_route -> `assert_eq!(.., Some("g"), "the halt alone")` (the halt route names nobody).
+m7420 S5: a_refusal_stamped_earlier_than_the_marker_but_appended_after_it_is_counted -> the `contains("(refusal 2 of 3)")` assert (the marker stamped 2999 sorts last, so the count restarts at one).
+m7421 S8: the_boot_finish_waits_for_the_recovery_pass_to_end -> `assert!(pending.is_err())` (the wait is ready on the first poll).
+m7422 NIT-2: a_pair_is_listed_again_when_the_successor_that_superseded_it_was_retired_after_it -> `assert!(pairs(&conn).contains(..))` (the later retirement sets the pair aside for good).
+m7423 NIT-4: two_faulting_owed_pairs_are_each_refused_and_counted_on_their_own -> `assert!(refusals.iter().all(|e| e.worker_session_id.is_none()))`.
+m7424 S3: a_reattempt_that_finishes_one_pair_and_faults_on_another_names_both -> `assert_ne!(refusal.message, STORE_FAULT)` (the finished answer is dropped, so the plain store fault comes back).
+m7425 S4: an_alert_for_an_unreadable_owed_list_names_no_pair -> `assert_eq!(alerts[0].get("deadSuccessorId"), None)` (a null is present).
+m7426 S6 case 1: an_alert_filed_while_another_pair_refuses_does_not_reset_the_count -> the `refused` helper's `matches!(answer, Err(Refused))` (the recycle proceeds while the second pair refuses).
+m7427 S1: the_recycle_after_the_bound_proceeds_only_once_its_episode_boundary_is_durable -> `message.contains("could not be written")` via the `refused` helper (the recycle proceeds without a marker).
+
+Re-pointed specs (old text moved): m7332, m7378 (finish_owed's list read), m7389 (the OwedFaults pattern), m7397 and m7414 (settle.rs' replacement_of call), m7410 (OwedFaults return), m7412, m7413 (the marker-keyed episode and the new arm), m7416 (above). Every other spec was checked to occur exactly once, with and without CRLF. The m7412 mutant (`since = 0`) and m7418 share an `old` line and differ in `new`.

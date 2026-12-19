@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=10344824KB min=2621440KB waited=0s at 2026-12-17T15:15:54.456Z
+BAD  m8156-usage-backfill-seeds-a-zero-usage-session-r25  exit=0  SURVIVED  201s
+
+0/1 mutants killed (rule-3 confirmed); 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=1

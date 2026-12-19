@@ -1,0 +1,11 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  rest-project-write-and-read-responses-mask-session-env  create, rename, config PATCH, archive, restore, the archived list and the setup project-init (vault and git) answer with sessionEnv values as same-length filler, never touch the stored value, add no sessionEnv to a bare project and prune an empty one  (39 checks, 5505ms)
+        x sessionEnv config PATCH: JUDGE_PROBE_ALPHA is present, the right length and not the value -- {"JUDGE_PROBE_ALPHA":"•••••••••••••••••••••••••••••","JUDGE_PROBE_SHORT":"••"}
+
+0/1 scenarios green (stopped at first red: --bail), 39 checks, 0 skipped
+
+--- stderr ---
+(node:19616) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

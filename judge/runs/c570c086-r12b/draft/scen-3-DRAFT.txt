@@ -1,0 +1,11 @@
+RAM-GATE FreePhysicalMemory=28257252KB min=2621440KB waited=0s at 2026-12-19T11:42:31.339Z
+(node:25356) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+judge: target=unset elements=2 daemon=C:\Program Files\nodejs\node.exe <home>\.loom-worktrees\c36e8691-44d8-44ae-91ed-1bae3c632b33\rust-port\039f51dfe346\packages\daemon\dist\index.js
+reference TS contract: primary main 011789bcace073c480903e597e6c820d759b50d5 (fix(orchestration): keep the parked notice for a resent wedged message), fork point 934382b4
+PASS  mcp-parked-large-kickoff-is-escalated-at-the-next-boot-and-never-twice  a large kickoff parked inside its window when the daemon stops draws, at the next boot, one kickoff_confirm_escalated event with source boot and one broken-spawn notice to its manager, and a further boot sends nothing more  (16 checks, 104517ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+1/1 scenarios green, 16 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries, 105 s wall
+EXIT=0

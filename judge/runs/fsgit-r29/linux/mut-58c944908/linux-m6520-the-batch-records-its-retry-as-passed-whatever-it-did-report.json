@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m6520-the-batch-records-its-retry-as-passed-whatever-it-did",
+  "firstPass": "killed",
+  "scenario": "merge-batch-refuses-and-gates-each-branch-alone-when-its-single-file-retry-fails-too",
+  "check": "the answer records the retry as failed with the failed-retry warning for 2 branches -- expected [\"flaky-batch-fail\",false,\"⚠ RETRY ALSO FAILED: the first gate attempt failed, and retrying 'flaky-batch-fail' in isolation once failed too. This means the failure reproduces in isolation — i",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the answer records the retry as failed with the failed-retry warning for 2 branches -- expected [\"flaky-batch-fail\",false,\"⚠ RETRY ALSO FAILED: the first gate attempt failed, and retrying 'flaky-batch-fail' in isolation once failed too. This means the failure reproduces in isolation — i",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the answer records the retry as failed with the failed-retry warning for 2 branches -- expected [\"flaky-batch-fail\",false,\"⚠ RETRY ALSO FAILED: the first gate attempt failed, and retrying 'flaky-batch-fail' in isolation once failed too. This means the failure reproduces in isolation — i",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "eb58bf49e7e9475831acf9ae737a19f71ff9ed9d",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-08T17:29:15.398Z"
+ }
+]

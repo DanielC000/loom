@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=4766824KB min=2621440KB waited=0s at 2026-12-02T07:57:12.330Z
+OK   m4049-the-resume-doc-prune-cuts-from-directory-order  exit=1  killed (rule-3 confirmed) by resume-doc-boot-snapshot-copies-each-non-empty-doc-beside-it-keeps-the-twenty-newest-auto-copies-and-leaves-rotation-archives-and-the-doc-alone: x (retain) twenty stay: the boot's own and the nineteen planted copies that sort last by code unit -- expected [20,["auto-2000-_11.md","auto-2000-_12.  26s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

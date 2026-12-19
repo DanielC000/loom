@@ -1,0 +1,30 @@
+{
+  "mode": "cargo",
+  "oses": ["windows", "linux"],
+  "packages": ["loom"],
+  "testFilter": [
+    "spawn::claude_version::tests::",
+    "spawn::sources::tests::",
+    "the_sources_the_real_builder_makes_get_their_version_only_from_the_boot_prewarm",
+    "the_claude_version_prewarm_follows_the_bind_and_the_first_run_and_precedes_the_serve"
+  ],
+  "expectTests": [
+    "spawn::claude_version::tests::on_windows_the_rule_is_what_path_is_absolute_says_and_the_variable_is_found_in_any_case",
+    "spawn::claude_version::tests::the_tree_kill_path_needs_an_absolute_system_root_and_a_rejected_one_warns_without_its_value",
+    "spawn::claude_version::tests::the_tree_kill_is_the_system_roots_taskkill_on_windows_only",
+    "spawn::claude_version::tests::a_cancel_ends_a_probe_in_flight_within_the_stop_bound_and_reaps_the_child",
+    "spawn::claude_version::tests::a_probe_started_after_the_cancel_never_runs_the_child",
+    "spawn::claude_version::tests::a_cancelled_cmd_probe_takes_down_the_process_it_started",
+    "spawn::claude_version::tests::a_timed_out_cmd_probe_takes_down_the_process_it_started",
+    "spawn::claude_version::tests::a_real_cmd_file_is_run_and_its_version_read",
+    "spawn::claude_version::tests::a_hanging_probe_is_killed_and_reaped_when_the_timeout_expires",
+    "spawn::sources::tests::the_boot_prewarm_returns_before_the_probe_ends_and_a_stop_ends_the_probe_and_its_child",
+    "spawn::sources::tests::a_stop_with_a_finished_prewarm_returns_at_once_and_the_version_stays_cached",
+    "spawn::sources::tests::resolve_composes_the_executable_version_session_env_and_credentials_of_this_spawn",
+    "the_sources_the_real_builder_makes_get_their_version_only_from_the_boot_prewarm",
+    "the_claude_version_prewarm_follows_the_bind_and_the_first_run_and_precedes_the_serve"
+  ],
+  "expectOses": ["windows"],
+  "tag": "cargo",
+  "retention_days": 7
+}

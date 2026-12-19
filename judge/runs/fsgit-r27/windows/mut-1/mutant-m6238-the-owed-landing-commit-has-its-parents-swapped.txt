@@ -1,0 +1,24 @@
+judge: target=unset elements=2 daemon=C:\Program Files\nodejs\node.exe <home>\.loom-worktrees\c36e8691-44d8-44ae-91ed-1bae3c632b33\rust-port\79193176150c\packages\daemon\.judge-mutant-m6238-the-owed-landing-commit-has-its-parents-swapped\index.js
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+        > callSettled b1-fsgit-r27-owed.mjs:25<-runner.mjs:280 merge_batch: answered 5435ms
+FAIL  merge-main-into-the-worktree-of-a-held-branch-with-no-git-identity-commits-under-the-fallback-identity  the owed-landing commit of a held branch on a host with no git identity is made under Loom's fallback identity as author and committer  (7 checks, 54209ms)
+        x the worktree's head is a merge commit whose parents are the branch tip and main's head -- expected ["5a58bdcc375157e8c62c54f8db1291863e595003","d96940c6f1caf756cfb93701665c8eefcced4e53"] got ["d96940c6f1caf756cfb93701665c8eefcced4e53","5a58bdcc375157e8c62c54f8db1291863e595003"]
+        > callSettled b1-fsgit-r27-owed.mjs:25<-runner.mjs:280 merge_batch: answered 5174ms
+FAIL  merge-main-into-the-worktree-of-a-held-branch-keeps-an-author-from-the-environment-and-gives-the-committer-the-fallback  the owed-landing commit with the author given by GIT_AUTHOR_NAME and GIT_AUTHOR_EMAIL and nothing given for the committer keeps the author and gives only the committer the fallback  (7 checks, 54018ms)
+        x the worktree's head is a merge commit whose parents are the branch tip and main's head -- expected ["6b27928362c81f0c08d4f3c1820a8f07ea9dabb2","488b2b35eb5f7402c442dedc822e737d532413d6"] got ["488b2b35eb5f7402c442dedc822e737d532413d6","6b27928362c81f0c08d4f3c1820a8f07ea9dabb2"]
+        > callSettled b1-fsgit-r27-owed.mjs:25<-runner.mjs:280 merge_batch: answered 5276ms
+FAIL  merge-main-into-the-worktree-of-a-held-branch-survives-an-ambient-askpass-variable  the owed-landing commit is still made, with the author kept and the committer under the fallback, when the daemon's environment carries a GIT_ASKPASS  (7 checks, 53877ms)
+        x the worktree's head is a merge commit whose parents are the branch tip and main's head -- expected ["05a99fc6906733fbb1d0db915ddbadf795d6fe99","b3b2ad11b46d54571e4758841b100f98466a5727"] got ["b3b2ad11b46d54571e4758841b100f98466a5727","05a99fc6906733fbb1d0db915ddbadf795d6fe99"]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/3 scenarios green, 21 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:19548) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] merge-main-into-the-worktree-of-a-held-branch-with-no-git-identity-commits-under-the-fallback-identity: kept <home>\AppData\Local\Temp\judge-failures\merge-main-into-the-worktree-of-a-held-branch-with-no-git-identity-commits-under-1796713567412.log
+[diag] merge-main-into-the-worktree-of-a-held-branch-keeps-an-author-from-the-environment-and-gives-the-committer-the-fallback: kept <home>\AppData\Local\Temp\judge-failures\merge-main-into-the-worktree-of-a-held-branch-keeps-an-author-from-the-environme-1796713621448.log
+[diag] merge-main-into-the-worktree-of-a-held-branch-survives-an-ambient-askpass-variable: kept <home>\AppData\Local\Temp\judge-failures\merge-main-into-the-worktree-of-a-held-branch-survives-an-ambient-askpass-variab-1796713675323.log
+
+EXIT=1

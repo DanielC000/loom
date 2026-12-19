@@ -1,0 +1,7 @@
+RAM-GATE FreePhysicalMemory=2994892KB min=2621440KB waited=0s at 2026-12-06T22:14:48.660Z
+OK   m4075-the-identity-wide-check-for-a-lingering-latch-file-counts-no-temp-file  exit=1  killed (rule-3 confirmed) by merge-quarantine-clear-by-path-records-a-cleared-token-durably-unless-a-temp-file-of-the-same-repository-in-a-strict-name-holds-another-token-pending-tier: x (strict-other) the tokens recorded as cleared are exactly those of the repositories whose temp file no check of the clear counts -- expected ["token  24s
+OK   m4076-the-token-aware-check-for-a-lingering-latch-file-counts-no-temp-file  exit=1  killed (rule-3 confirmed) by merge-quarantine-clear-by-path-records-a-cleared-token-durably-unless-a-temp-file-in-a-strict-name-still-holds-it-active-tier: x (safety) the tokens recorded as cleared are exactly those of the repositories whose temp file no check of the clear counts -- expected ["token-lax",  26s
+OK   m5815-control-identity-fsgit-r21-scenarios  exit=0  (control: must be green)  8s
+
+2/2 mutants killed (rule-3 confirmed) [2 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control green; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

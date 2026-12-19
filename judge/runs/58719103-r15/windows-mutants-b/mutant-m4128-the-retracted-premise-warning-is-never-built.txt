@@ -1,0 +1,25 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  mcp-worker-merge-warns-of-a-retracted-premise-only-for-a-fix-card-whose-body-declares-it-on-a-line-of-its-own  worker_merge on one worker whose card is rewritten case by case answers a RETRACTED-PREMISE warning naming the marker for each declared retraction under a fix( title and no warning for a mid-sentence mention, a quoted template, a checklist verdict, an empty body or a title that is not fix(, leaving the subject preview unchanged  (75 checks, 38818ms)
+        x (A) a standalone RETRACTED line under a heading: the whole warning -- expected "RETRACTED-PREMISE: this card's body carries a retraction marker (\"retracted\") but its title still claims `fix(…)` — retitle before confirming (title = squash subject)." got undefined
+        x (A) a standalone WON'T-DO heading: the whole warning -- expected "RETRACTED-PREMISE: this card's body carries a retraction marker (\"won't-do\") but its title still claims `fix(…)` — retitle before confirming (title = squash subject)." got undefined
+        x (A) a standalone NOT A BUG line: the whole warning -- expected "RETRACTED-PREMISE: this card's body carries a retraction marker (\"not a bug\") but its title still claims `fix(…)` — retitle before confirming (title = squash subject)." got undefined
+        x (A) an emoji-prefixed RETRACTED BY THE MANAGER heading: the whole warning -- expected "RETRACTED-PREMISE: this card's body carries a retraction marker (\"retracted\") but its title still claims `fix(…)` — retitle before confirming (title = squash subject)." got undefined
+        x (A) a bold RETRACTED with a date and a reason: the whole warning -- expected "RETRACTED-PREMISE: this card's body carries a retraction marker (\"retracted\") but its title still claims `fix(…)` — retitle before confirming (title = squash subject)." got undefined
+        x (A) a RETRACTED with a colon and an explanation: the whole warning -- expected "RETRACTED-PREMISE: this card's body carries a retraction marker (\"retracted\") but its title still claims `fix(…)` — retitle before confirming (title = squash subject)." got undefined
+        x (A) a RETRACTED with an em-dash explanation: the whole warning -- expected "RETRACTED-PREMISE: this card's body carries a retraction marker (\"retracted\") but its title still claims `fix(…)` — retitle before confirming (title = squash subject)." got undefined
+        x (A) a PREMISE RETRACTED heading with a timestamp: the whole warning -- expected "RETRACTED-PREMISE: this card's body carries a retraction marker (\"premise retracted\") but its title still claims `fix(…)` — retitle before confirming (title = squash subject)." got undefined
+        x (A) a PREMISE PARTLY RETRACTED heading with a backtick timestamp: the whole warning -- expected "RETRACTED-PREMISE: this card's body carries a retraction marker (\"premise retracted\") but its title still claims `fix(…)` — retitle before confirming (title = squash subject)." got undefined
+        x (A) the first live false-positive prose plus a real marker line: the whole warning -- expected "RETRACTED-PREMISE: this card's body carries a retraction marker (\"retracted\") but its title still claims `fix(…)` — retitle before confirming (title = squash subject)." got undefined
+        x (A) the second live false-positive prose plus a real marker line: the whole warning -- expected "RETRACTED-PREMISE: this card's body carries a retraction marker (\"retracted\") but its title still claims `fix(…)` — retitle before confirming (title = squash subject)." got undefined
+        x (A) the quoted warning template plus a real marker line: the whole warning -- expected "RETRACTED-PREMISE: this card's body carries a retraction marker (\"retracted\") but its title still claims `fix(…)` — retitle before confirming (title = squash subject)." got undefined
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 75 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:17928) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] mcp-worker-merge-warns-of-a-retracted-premise-only-for-a-fix-card-whose-body-declares-it-on-a-line-of-its-own: kept <home>\AppData\Local\Temp\judge-failures\mcp-worker-merge-warns-of-a-retracted-premise-only-for-a-fix-card-whose-body-dec-1796219984881.log
+
+EXIT=1

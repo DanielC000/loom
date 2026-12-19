@@ -1,0 +1,16 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-0c344f34629052441d6c2c6de62f385327e37f02-fa51e074-lane2/packages/daemon/.judge-mutant-m3741-watcher-marks-any-busy-companion-exhausted/index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+FAIL  rest-companion-recycle-answers-the-session-on-an-exhausted-companion-and-refuses-an-unknown-a-non-companion-and-a-healthy-one-without-touching-the-engine  the recycle route answers 404 for an unknown session and 400 for a plain one and 409 with the not-exhausted text for a healthy companion, each starting no engine, and for a companion the context watcher marked exhausted from its transcript answers 200 with the session, starts one fresh engine whose first prompt leads with the recycle preamble and clears the mark, after which a second recycle is the 409 again and the fresh engine is left running  (6 checks, 26256ms)
+        x (1) a companion whose context is not exhausted is a 409 whose whole text says nothing was changed -- expected [409,{"error":"this companion's context is not exhausted — recycle is only available to recover an exhausted companion (nothing was changed)"}] got [200,{"sessionId":"2a551292-ec70-4ef2-9395-6633e4873727","session":{"id":"2a551292-ec70-4ef2-9395-6633e4873727","projectId":"a19c75d0-ca86-488e-aece-881aa1e95883","agentId":"4f04166d-cf34-46d0-8eaf-4c571aacc6d9","engineSessionId":null,"title":null,"reachedReadyAt":"2026-12-18T00:12:28.827Z","cwd":"/
+        ! Error: timed out waiting for the companion inside its sleep turn and busy |     at waitFor (file://<home>/loom-judge/r-0c344f34629052441d6c2c6de62f385327e37f02-fa51e074-lane2/judge/lib/client.mjs:32:9) |     at async S.own [as run] (file://<home>/loom-judge/r-0c344f34629052441d6c2c6de62f385327e37f02-fa51e074-lane2/judge/scenarios/b1-rest-r11-companion-recycle.mjs:37:5) |     at async runPasses (file://<home>/loom-judge/r-0c344f34629052441d6c2c6de62f385327e37f02-fa51e074-lane2/judge/lib/runner.mjs:292:9)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 6 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:2603656) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] rest-companion-recycle-answers-the-session-on-an-exhausted-companion-and-refuses-an-unknown-a-non-companion-and-a-healthy-one-without-touching-the-engine: kept <home>/loom-judge/r-0c344f34629052441d6c2c6de62f385327e37f02-fa51e074/out-kept-failures-linux-m3741-watcher-marks-any-busy-companion-exhausted/rest-companion-recycle-answers-the-session-on-an-exhausted-companion-and-refuses-1797552769766.log
+
+EXIT=1

@@ -1,0 +1,53 @@
+RAM-GATE FreePhysicalMemory=4853080KB min=524288KB waited=0s at 2026-12-06T03:01:40.974Z
+# MemAvailable=10742616kB min=6815744kB
+# source sha (git get-tar-commit-id of the uploaded archive): 45a4a814827b1702551e898b26a7b02a6abb8db0
+# leg: unit-red
+# rustc 1.99.0 (b940084d7 2026-09-28)
+# patched copy: --locked dropped from the clippy argument builder
+# Cargo.lock sha256 at HEAD: 7e427a1997e982b40d950ea2a30f99476cd8051204c70a76a77e492b3ac4b85e
++ nice -n 10 cargo test -p xtask --locked -j 4 -- locked
+   Compiling serde_core v1.0.229
+   Compiling zmij v1.0.23
+   Compiling hashbrown v0.17.1
+   Compiling winnow v1.0.5
+   Compiling equivalent v1.0.3
+   Compiling serde_json v1.0.154
+   Compiling toml_parser v1.1.7+spec-1.1.0
+   Compiling indexmap v2.14.2
+   Compiling itoa v1.0.19
+   Compiling foldhash v0.2.0
+   Compiling memchr v2.8.3
+   Compiling toml_datetime v1.1.3+spec-1.1.0
+   Compiling serde_spanned v1.1.3
+   Compiling toml v1.2.3+spec-1.1.0
+   Compiling xtask v0.0.0 (<home>/loom-judge/r-d73f0bd5-r4/tree-unit-red/xtask)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.60s
+     Running unittests src/main.rs (<home>/loom-judge/r-d73f0bd5-r4/target/debug/deps/xtask-efbe6a20081350a1)
+
+running 2 tests
+test cargo_runs::tests::every_cargo_call_of_ci_is_locked ... FAILED
+test cargo_runs::tests::locked_comes_before_the_clippy_separator ... FAILED
+
+failures:
+
+---- cargo_runs::tests::every_cargo_call_of_ci_is_locked stdout ----
+
+thread 'cargo_runs::tests::every_cargo_call_of_ci_is_locked' (3574228) panicked at xtask/src/cargo_runs.rs:145:13:
+["clippy", "--workspace", "--all-targets", "-j", "2", "--", "-D", "warnings"]
+
+---- cargo_runs::tests::locked_comes_before_the_clippy_separator stdout ----
+
+thread 'cargo_runs::tests::locked_comes_before_the_clippy_separator' (3574229) panicked at xtask/src/cargo_runs.rs:155:9:
+["clippy", "--workspace", "--all-targets", "--", "-D", "warnings"]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    cargo_runs::tests::every_cargo_call_of_ci_is_locked
+    cargo_runs::tests::locked_comes_before_the_clippy_separator
+
+test result: FAILED. 0 passed; 2 failed; 0 ignored; 0 measured; 60 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p xtask --bin xtask`
+EXIT=101
+EXIT=0

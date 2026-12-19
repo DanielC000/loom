@@ -1,0 +1,11 @@
+--- a/crates/loom-engine/src/claude_usage.rs
++++ b/crates/loom-engine/src/claude_usage.rs
+@@ -146,6 +146,4 @@
+         let record = remove_entry(&self.path);
+-        if let Err(error) = remove_entry(&legacy) {
+-            tracing::warn!(%error, "[usage] the legacy temp file beside the usage record could not be removed");
+-        }
+-        record
++        let legacy_result = remove_entry(&legacy);
++        record.and(legacy_result)
+     }

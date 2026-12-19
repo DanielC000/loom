@@ -1,0 +1,75 @@
+RAM-GATE FreePhysicalMemory=3184140KB min=524288KB waited=1s at 2026-12-05T13:46:36.863Z
+# command: nice -n 10 bash <home>/loom-judge/r-be6d735f-2573312353-legs/mut.sh
+# cwd: <home>/loom-judge/r-be6d735f-2573312353
+# TMPDIR: <home>/loom-judge/r-be6d735f-2573312353-tmp
+# source sha: 83a79697decdf562fd385b55ff2c587849f38564 tree: df7dacbe43cccca5cd163d9dbe9682416f90dca9
+# MemAvailable kB at start: 11382292
+TREE BEFORE 04f0052d2108c986
+cp: cannot stat 'a/crates/loom-store/src/project_guard.rs': No such file or directory
+m01-reserved-not-refused PATCH-FAILED
+cp: cannot stat 'a/crates/loom-store/src/project_guard.rs': No such file or directory
+m02-purge-of-an-unarchived-project PATCH-FAILED
+cp: cannot stat 'a/crates/loom-store/src/project_guard.rs': No such file or directory
+m03-live-sessions-not-refused PATCH-FAILED
+cp: cannot stat 'a/crates/loom-store/src/project_guard.rs': No such file or directory
+m04-archive-checks-the-gate PATCH-FAILED
+cp: cannot stat 'a/crates/loom-store/src/project_guard.rs': No such file or directory
+m05-gate-ignored PATCH-FAILED
+cp: cannot stat 'a/crates/loom-store/src/project_guard.rs': No such file or directory
+m06-confirm-name-ignored PATCH-FAILED
+cp: cannot stat 'a/crates/loom-store/src/project_guard.rs': No such file or directory
+m07-act-deletes-without-the-second-check PATCH-FAILED
+cp: cannot stat 'a/crates/loom-store/src/project_guard.rs': No such file or directory
+m08-preview-counts-every-projects-tasks PATCH-FAILED
+cp: cannot stat 'a/crates/loom-gateway/src/project_dirs.rs': No such file or directory
+m09-any-id-is-a-project-segment PATCH-FAILED
+cp: cannot stat 'a/crates/loom-gateway/src/project_dirs.rs': No such file or directory
+m10-a-clean-failure-is-not-retried PATCH-FAILED
+cp: cannot stat 'a/crates/loom-gateway/src/project_dirs.rs': No such file or directory
+m11-a-missing-directory-is-a-failure PATCH-FAILED
+cp: cannot stat 'a/crates/loom-gateway/src/project_dirs.rs': No such file or directory
+m12-measuring-follows-links PATCH-FAILED
+cp: cannot stat 'a/crates/loom-gateway/src/project_dirs.rs': No such file or directory
+m13-a-wedged-removal-is-retried PATCH-FAILED
+cp: cannot stat 'a/crates/loom-gateway/src/vault_guard.rs': No such file or directory
+m14-the-vault-guard-never-canonicalises PATCH-FAILED
+cp: cannot stat 'a/crates/loom-gateway/src/vault_guard.rs': No such file or directory
+m15-containment-by-string-prefix PATCH-FAILED
+cp: cannot stat 'a/crates/loom-gateway/src/vault_guard.rs': No such file or directory
+m16-an-absolute-path-is-accepted PATCH-FAILED
+cp: cannot stat 'a/crates/loom-gateway/src/vault_guard.rs': No such file or directory
+m17-the-vault-root-is-not-canonicalised PATCH-FAILED
+cp: cannot stat 'a/crates/loom-gateway/src/vault_routes.rs': No such file or directory
+m18-raw-without-the-sandbox-csp PATCH-FAILED
+cp: cannot stat 'a/crates/loom-gateway/src/vault_routes.rs': No such file or directory
+m19-raw-sandboxes-a-pdf-too PATCH-FAILED
+cp: cannot stat 'a/crates/loom-gateway/src/vault_routes.rs': No such file or directory
+m20-raw-active-types-are-not-attachments PATCH-FAILED
+cp: cannot stat 'a/crates/loom-gateway/src/vault_routes.rs': No such file or directory
+m21-head-opens-the-file PATCH-FAILED
+cp: cannot stat 'a/crates/loom-gateway/src/vault_routes.rs': No such file or directory
+m22-raw-has-no-size-cap PATCH-FAILED
+cp: cannot stat 'a/crates/loom-gateway/src/vault_routes.rs': No such file or directory
+m23-raw-without-nosniff PATCH-FAILED
+cp: cannot stat 'a/crates/loom-gateway/src/vault_routes.rs': No such file or directory
+m24-a-repeated-path-takes-the-first PATCH-FAILED
+cp: cannot stat 'a/crates/loom-gateway/src/project_routes.rs': No such file or directory
+m25-a-failed-snapshot-does-not-stop-the-delete PATCH-FAILED
+cp: cannot stat 'a/crates/loom-gateway/src/project_routes.rs': No such file or directory
+m26-the-second-gate-check-is-skipped PATCH-FAILED
+cp: cannot stat 'a/crates/loom-gateway/src/project_routes.rs': No such file or directory
+m27-archive-removes-the-work-directory PATCH-FAILED
+cp: cannot stat 'a/crates/loom-gateway/src/project_routes.rs': No such file or directory
+m28-a-purge-ignores-the-typed-name PATCH-FAILED
+cp: cannot stat 'a/crates/loom-gateway/src/project_routes.rs': No such file or directory
+m29-a-delete-leaves-the-directories PATCH-FAILED
+cp: cannot stat 'a/crates/loom-gateway/src/project_routes.rs': No such file or directory
+m30-the-list-leaks-the-session-env PATCH-FAILED
+cp: cannot stat 'a/crates/loom-gateway/src/link_routes.rs': No such file or directory
+m31-an-existing-link-is-created-again PATCH-FAILED
+cp: cannot stat 'a/crates/loom-gateway/src/link_routes.rs': No such file or directory
+m32-a-self-link-is-allowed PATCH-FAILED
+TREE AFTER 04f0052d2108c986
+TREE RESTORED BYTE FOR BYTE
+EXIT=0
+EXIT=0

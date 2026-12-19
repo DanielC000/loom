@@ -1,0 +1,13 @@
+diff --git a/crates/loom/src/rate_limit/clear.rs b/crates/loom/src/rate_limit/clear.rs
+index 446347d50..41381552c 100644
+--- a/crates/loom/src/rate_limit/clear.rs
++++ b/crates/loom/src/rate_limit/clear.rs
+@@ -101,7 +101,7 @@ impl<H: RateLimitHost + 'static> Inner<H> {
+         let rows = self.store.session_rate_limited().await.map_err(|error| error.to_string())?;
+         let mut resumed = 0;
+         for row in rows {
+-            let live = row.process_state == "live";
++            let live = true;
+             match self.clear_row(&row.id, row.role.as_deref(), live).await {
+                 Ok(was_resumed) => {
+                     resumed += usize::from(was_resumed);

@@ -1,0 +1,5 @@
+RAM-READ FreePhysicalMemory=5398868KB
+(node:35476) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+port-steps.json and the per-step counts in port-order.md are current (1382 scenarios)
+EXIT=0

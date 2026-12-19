@@ -1,0 +1,18 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-8ca87e8796f34a31314e29bd3ca87c0df9f385fa-4b9defcf-lane2/packages/daemon/.judge-mutant-m7073-the-ticker-never-checks-for-a-cleared-lock/index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+FAIL  vault-ticker-files-one-stale-lock-event-per-lock-for-an-idle-vault-and-one-cleared-event-when-it-goes-and-never-removes-a-lock-or-flags-a-fresh-one  an idle vault with an old index lock gets one stale-lock event from the ticker, a fresh lock none, a lock that is still there no cleared event, and a removed lock one cleared event after which a new old lock files a second stale event  (15 checks, 139082ms)
+        x (S) B's stale lock filed one stale event and, once removed, one cleared event naming the project and the repository -- expected [1,1,"c45d01db-38f5-4935-aa05-aaed59921ee6","<home>/loom-judge/r-8ca87e8796f34a31314e29bd3ca87c0df9f385fa-4b9defcf/t/ljr-UKOwCQ"] got [1,0,null,"<home>/loom-judge/r-8ca87e8796f34a31314e29bd3ca87c0df9f385fa-4b9defcf-lane2"]
+        x (S) a new old lock on A after its cleared event files a second stale event, and A has one cleared event -- expected [2,1] got [2,0]
+        x (S) B's events did not repeat on the ticks that followed, and the new lock is still there -- expected [1,1,true] got [1,0,true]
+        x (S) the new lock's removal files A's second cleared event, naming the project and the repository, and no further stale event -- expected [2,"<home>/loom-judge/r-8ca87e8796f34a31314e29bd3ca87c0df9f385fa-4b9defcf/t/ljr-bRo4fr",2] got [0,"<home>/loom-judge/r-8ca87e8796f34a31314e29bd3ca87c0df9f385fa-4b9defcf-lane2",2]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 15 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:1528775) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] vault-ticker-files-one-stale-lock-event-per-lock-for-an-idle-vault-and-one-cleared-event-when-it-goes-and-never-removes-a-lock-or-flags-a-fresh-one: kept <home>/loom-judge/r-8ca87e8796f34a31314e29bd3ca87c0df9f385fa-4b9defcf/out-kept-failures/vault-ticker-files-one-stale-lock-event-per-lock-for-an-idle-vault-and-one-clear-1797063838318.log
+
+EXIT=1

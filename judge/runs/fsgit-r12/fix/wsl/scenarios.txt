@@ -1,0 +1,10 @@
+RAM-GATE FreePhysicalMemory=3150744KB min=2621440KB waited=53s at 2026-12-02T09:29:51.099Z
+(Use `node --trace-warnings ...` to show where the warning was created)
+PARTIAL  resume-doc-boot-snapshot-copies-each-non-empty-doc-beside-it-keeps-the-twenty-newest-auto-copies-and-leaves-rotation-archives-and-the-doc-alone  at boot every project's non-empty resume doc, under its configured name, is copied byte for byte to <name>.archive/auto-<ISO>.md; a missing or empty doc is skipped without creating an archive; of the auto copies only the twenty newest stay and a rotation archive in the same folder is never touched; the doc itself is untouched, and a copy survives the doc being emptied  (11 checks, 1 SKIPPED, 3031ms)
+        ~ SKIPPED (setup) the planted copies' directory order differs from their code-unit order -- this host's readdir lists the names sorted (libuv sorts a POSIX listing), so a prune without its own sort cannot be told apart here; listing began auto-2000-_00.md,auto-2000-_01.md,auto-2000-_02.md
+PASS  session-log-is-appended-across-a-resume-with-a-reopen-line-naming-fresh-spawn-or-resume  a session's log file opens with a reopen line naming a fresh spawn, and after a stop and a resume the earlier text is still there followed by a reopen line naming a resume  (9 checks, 10419ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+2/2 scenarios green, 20 checks, 1 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+EXIT=0

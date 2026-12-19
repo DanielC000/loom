@@ -1,0 +1,27 @@
+RAM-GATE FreePhysicalMemory=2377664KB min=524288KB waited=1s at 2026-12-06T10:32:09.897Z
+judgebox run, commit 311dc962124b86cb1cedc6620c641cfbd18b53fd tree 71de8db456570bec932d9c82feeebf909a55c2a3 (card d98098aa, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 11615444 kB
+== control (unmutated): loom-gateway lib template_routes::tests  ran=11 failed=0
+== m5565 the-home-ancestor-walk-runs-even-for-a-human-apply  file=crates/loom-gateway/src/template_routes.rs  filter=template_routes::tests
+-      if human_authorized {
++      if false {
+m5565 KILLED ran=11 failed=1
+test template_routes::tests::a_human_apply_walks_no_path_and_never_on_the_database_thread ... FAILED
+test result: FAILED. 10 passed; 1 failed; 0 ignored; 0 measured; 595 filtered out; finished in 0.08s
+thread 'tokio-rt-worker' (1739740) panicked at crates/loom-gateway/src/template_routes/tests.rs:235:9:
+thread 'template_routes::tests::a_human_apply_walks_no_path_and_never_on_the_database_thread' (1739730) panicked at crates/loom-gateway/src/template_routes/tests.rs:244:5:
+  left: 500
+ right: 201
+== m5566 the-apply-route-stops-passing-human-authorized  file=crates/loom-gateway/src/template_routes.rs  filter=template_routes::tests
+-  const HUMAN_AUTHORIZED: bool = true;
++  const HUMAN_AUTHORIZED: bool = false;
+m5566 KILLED ran=11 failed=2
+test template_routes::tests::a_human_apply_walks_no_path_and_never_on_the_database_thread ... FAILED
+test template_routes::tests::the_human_route_lifts_the_field_check_and_binds_a_manager_rig_in_the_reserved_home ... FAILED
+test result: FAILED. 9 passed; 2 failed; 0 ignored; 0 measured; 595 filtered out; finished in 0.08s
+thread 'tokio-rt-worker' (1740107) panicked at crates/loom-gateway/src/template_routes/tests.rs:235:9:
+thread 'template_routes::tests::a_human_apply_walks_no_path_and_never_on_the_database_thread' (1740099) panicked at crates/loom-gateway/src/template_routes/tests.rs:244:5:
+  left: 500
+ right: 201
+EXIT-mutants=0
+EXIT=0

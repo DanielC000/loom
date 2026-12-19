@@ -1,0 +1,3 @@
+OK   m3360-a-clear-deletes-a-temp-file-whose-record-names-no-repository  exit=1  killed (rule-3 confirmed) by merge-quarantine-clear-sweeps-a-temp-file-that-only-repeats-the-cleared-tokens-and-keeps-one-with-no-repository-and-one-of-a-folder-that-shares-the-key: x (clear) R's own file and the subset temp file are gone, the other two temp files are still there -- expected ["19d06d3e6527466226c39e77.json.tmp-888  21s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)

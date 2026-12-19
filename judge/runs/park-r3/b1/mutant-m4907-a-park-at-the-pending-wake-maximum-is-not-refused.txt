@@ -1,0 +1,14 @@
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+FAIL  worker-park-at-the-pending-wake-maximum-is-refused-too-many-wakes-and-changes-nothing  worker_park of an idle worker that already holds ten pending wakes is refused too-many-wakes, whole, naming wake_cancel, and files no wake and no event, and the same worker parks once one wake is cancelled  (14 checks, 31533ms)
+        x the park is refused too-many-wakes, whole, and changes nothing -- expected [false,{"parked":false,"refused":true,"reason":"too-many-wakes","message":"the worker already has the maximum number of pending wakes; cancel one (wake_cancel) before parking, since a park always files its own wake"},{"listed":true,"processState":"live","parked":false,"parkedWakeAt":null,"wakes":["0 got [false,{"error":"too many pending wakes (max 10); cancel one first"},{"listed":true,"processState":"live","parked":false,"parkedWakeAt":null,"wakes":["0e47f283-73dd-4fc4-b28b-d8fad95f584c","1c73e7f8-d695-42e5-8be1-f4b35a371f87","36864a92-1bb1-4583-8f8c-0e7a2355f78d","5200c51c-2a82-4d66-a098-b075c232
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 14 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:35572) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] worker-park-at-the-pending-wake-maximum-is-refused-too-many-wakes-and-changes-nothing: kept <home>\AppData\Local\Temp\judge-failures\worker-park-at-the-pending-wake-maximum-is-refused-too-many-wakes-and-changes-no-1796475743847.log
+
+EXIT=1

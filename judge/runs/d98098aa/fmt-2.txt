@@ -1,0 +1,14 @@
+RAM-GATE FreePhysicalMemory=4088820KB min=524288KB waited=0s at 2026-12-06T09:29:49.696Z
+judgebox run, commit 5c61fd88f5c60e3d89458b5448c8b9791d0a5005 tree 04c119a499d79d1d2e3b5da8baeb60306195ab5c (card d98098aa, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 11543388 kB
+Diff in <home>/loom-judge/d98098aa-fmt-1881/crates/loom-contract/src/workflow_template/tests.rs:89:
+             n += 1;
+             format!("new-{n}")
+         };
+-        plan_apply(find_workflow_template(template).unwrap(), &facts, opts, &mut new_id,"2026-01-01T00:00:00.000Z")
++        plan_apply(find_workflow_template(template).unwrap(), &facts, opts, &mut new_id, "2026-01-01T00:00:00.000Z")
+     }
+ }
+ 
+EXIT-fmt=1
+EXIT=1

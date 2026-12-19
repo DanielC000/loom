@@ -1,0 +1,15 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  merge-batch-retained-branch-late-revert-still-lands-after-the-worker-merged-main-into-it  a retained branch whose worker then merged an older main commit, or the current main that brought the reverted file back, and committed one more file still lands its late revert and the new file, with the older commit's file and the branch's other work kept  (13 checks, 121645ms)
+        x (older) the review's late-range subjects are the landing's: the revert and the new file's commit -- expected ["feat(judge): late-revert","feat(judge): late-z"] got ["feat(judge): late-revert","feat(judge): worker merges older main","feat(judge): late-z"]
+        x (current) the confirm merges and main lost extra-a.txt, gained late-z.txt and kept feature-a.txt -- expected [true,false,true,true,true] got [true,true,true,true,true]
+        x (current) the review's late-range subjects are the landing's: the revert and the new file's commit -- expected ["feat(judge): late-revert","feat(judge): late-z"] got ["feat(judge): late-revert","feat(judge): worker merges current main","feat(judge): late-z"]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 13 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+
+--- stderr ---
+(node:10880) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

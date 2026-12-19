@@ -1,0 +1,21 @@
+judge: target=unset elements=2 daemon=C:\Program Files\nodejs\node.exe <home>\.loom-worktrees\c36e8691-44d8-44ae-91ed-1bae3c632b33\rust-port\79193176150c\packages\daemon\.judge-mutant-m5812-a-clear-by-key-leaves-the-cleared-entry-armed-in-memory\index.js
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+FAIL  merge-quarantine-clear-by-path-records-a-cleared-token-durably-unless-a-temp-file-in-a-strict-name-still-holds-it-active-tier  a clear by path of an existing registered repository records the cleared token in the daemon's cleared-tokens file when the temp file left beside it, at another hash, has a name of no latch writer, and withholds it when the name is a writer's or a safety name  (25 checks, 4163ms)
+        x (lax, clear) the clear by path lifts the repository, except that a same-token writer-shaped temp file is content-kept and not reported as lifted -- expected [true,true,["<home>\\AppData\\Local\\Temp\\ljr-SIJZ4Z"],false,[]] got [true,true,[],false,[]]
+        x (lax, clear) the list route no longer names the repository: even a content-kept file leaves nothing of it armed in memory -- expected [] got [{"repoPath":"<home>\\AppData\\Local\\Temp\\ljr-SIJZ4Z","branch":"lax-branch","reason":"planted latch of an existing repository (lax)","registered":true,"placeholder":false}]
+        x (nested, clear) the clear by path lifts the repository, except that a same-token writer-shaped temp file is content-kept and not reported as lifted -- expected [true,true,["<home>\\AppData\\Local\\Temp\\ljr-mQygxF"],false,[]] got [true,true,[],false,[]]
+        x (nested, clear) the list route no longer names the repository: even a content-kept file leaves nothing of it armed in memory -- expected [] got [{"repoPath":"<home>\\AppData\\Local\\Temp\\ljr-mQygxF","branch":"nested-branch","reason":"planted latch of an existing repository (nested)","registered":true,"placeholder":false}]
+        x (strict, clear) the list route no longer names the repository: even a content-kept file leaves nothing of it armed in memory -- expected [] got [{"repoPath":"<home>\\AppData\\Local\\Temp\\ljr-ecWhLO","branch":"strict-branch","reason":"planted latch of an existing repository (strict)","registered":true,"placeholder":false}]
+        x (safety, clear) the clear by path lifts the repository, except that a same-token writer-shaped temp file is content-kept and not reported as lifted -- expected [true,true,["<home>\\AppData\\Local\\Temp\\ljr-MmMmoY"],false,[]] got [true,true,[],false,[]]
+        x (safety, clear) the list route no longer names the repository: even a content-kept file leaves nothing of it armed in memory -- expected [] got [{"repoPath":"<home>\\AppData\\Local\\Temp\\ljr-MmMmoY","branch":"safety-branch","reason":"planted latch of an existing repository (safety)","registered":true,"placeholder":false}]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 25 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:5104) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] merge-quarantine-clear-by-path-records-a-cleared-token-durably-unless-a-temp-file-in-a-strict-name-still-holds-it-active-tier: kept <home>\AppData\Local\Temp\judge-failures\merge-quarantine-clear-by-path-records-a-cleared-token-durably-unless-a-temp-fil-1796613409770.log
+
+EXIT=1

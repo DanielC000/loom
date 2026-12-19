@@ -1,0 +1,14 @@
+RAM-GATE FreePhysicalMemory=3496424KB min=2621440KB waited=0s at 2026-12-06T22:39:42.216Z
+(node:6412) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+judge: target=unset elements=2 daemon=C:\Program Files\nodejs\node.exe <home>\.loom-worktrees\c36e8691-44d8-44ae-91ed-1bae3c632b33\rust-port\79193176150c\packages\daemon\dist\index.js
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+PASS  merge-quarantine-clear-by-id-records-a-cleared-token-durably-unless-a-temp-file-in-a-strict-name-still-holds-it-pending-tier  a clear by the id of the latch of a repository that does not exist records the cleared token in the daemon's cleared-tokens file when the temp file left beside it, at another hash, has a name of no latch writer, and withholds it when the name is a writer's  (21 checks, 3476ms)
+PASS  merge-quarantine-clear-by-id-records-a-cleared-token-durably-unless-a-temp-file-in-a-strict-name-still-holds-it-active-tier  a clear by the id of the latch of an existing registered repository records the cleared token in the daemon's cleared-tokens file when the temp file left beside it, at another hash, has a name of no latch writer, and withholds it when the name is a writer's  (21 checks, 4182ms)
+PASS  merge-quarantine-clear-by-path-records-a-cleared-token-durably-unless-a-temp-file-in-a-strict-name-still-holds-it-active-tier  a clear by path of an existing registered repository records the cleared token in the daemon's cleared-tokens file when the temp file left beside it, at another hash, has a name of no latch writer, and withholds it when the name is a writer's or a safety name  (21 checks, 4309ms)
+PASS  merge-quarantine-clear-by-path-records-a-cleared-token-durably-unless-a-temp-file-of-the-same-repository-in-a-strict-name-holds-another-token-pending-tier  a clear by path of a repository that does not exist records the cleared token when the temp file of that repository left beside it, at another hash, holds ANOTHER token and has no latch-writer name, and withholds it when the name is a writer's or a safety name  (16 checks, 3440ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+4/4 scenarios green, 79 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+EXIT=0

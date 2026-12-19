@@ -1,0 +1,9 @@
+diff --git a/crates/loom-store/src/question_answer.rs b/crates/loom-store/src/question_answer.rs
+index 5f1bebcb0..7d6e4d1f2 100644
+--- a/crates/loom-store/src/question_answer.rs
++++ b/crates/loom-store/src/question_answer.rs
+@@ -203,3 +203,3 @@ pub(crate) fn cancel(conn: &Connection, id: &str, reason: Option<&str>, cancelle
+         id,
+-        "UPDATE questions SET state = 'cancelled', cancelled_reason = ?, cancelled_by = ?, cancelled_at = ? WHERE id = ? AND state = 'pending'",
++        "UPDATE questions SET state = 'cancelled', cancelled_reason = ?, cancelled_by = ?, cancelled_at = ? WHERE id = ?",
+         params![reason, cancelled_by.as_str(), iso_now(), id],

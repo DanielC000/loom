@@ -1,0 +1,27 @@
+RAM-GATE FreePhysicalMemory=4005900KB min=524288KB waited=0s at 2026-12-06T08:02:19.117Z
+judgebox run, commit b659bfc81ca677ad23f3c2cce853f47f61be613a tree d50b81b2d8a1e7cd463763f4b6cef121d2bf5655 (card 004abb12, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 11493660 kB
+== control (unmutated): loom-store seed::tests  ran=47 failed=0
+== n05 the-platform-home-seed-is-not-one-transaction  file=crates/loom-store/src/seed/platform.rs  filter=seed::tests
+-  insert_home(tx, &project, PLATFORM_MARKER, walks)?;
++  insert_home(tx, &project, PLATFORM_MARKER, walks)?; tx.execute_batch("COMMIT; BEGIN IMMEDIATE")?;
+n05 KILLED ran=47 failed=1
+test seed::tests::a_failed_platform_home_seed_writes_none_of_it ... FAILED
+test result: FAILED. 46 passed; 1 failed; 0 ignored; 0 measured; 618 filtered out; finished in 2.24s
+thread 'seed::tests::a_failed_platform_home_seed_writes_none_of_it' (1204724) panicked at crates/loom-store/src/seed/tests.rs:562:5:
+  left: (1, Some("3f3efaca-556b-42be-a5f7-e8222cf1c6ca"))
+ right: (0, None)
+== control (unmutated): loom-store project_write::tests  ran=26 failed=0
+== n06 the-project-insert-core-skips-the-conflict-check  file=crates/loom-store/src/project_write.rs  filter=project_write::tests
+-  if let Some(error) = commondir::first_conflict(tx, &project.id, &repos, walks)? {
++  if let Some(error) = None::<String> {
+n06 KILLED ran=26 failed=2
+test project_write::tests::concurrent_inserts_onto_one_path_have_exactly_one_winner ... FAILED
+test project_write::tests::insert_onto_a_path_another_project_pins_is_refused_whole_and_writes_nothing ... FAILED
+test result: FAILED. 24 passed; 2 failed; 0 ignored; 0 measured; 639 filtered out; finished in 0.98s
+thread 'project_write::tests::concurrent_inserts_onto_one_path_have_exactly_one_winner' (1205457) panicked at crates/loom-store/src/project_write/tests.rs:346:5:
+  left: 8
+ right: 1
+thread 'project_write::tests::insert_onto_a_path_another_project_pins_is_refused_whole_and_writes_nothing' (1205464) panicked at crates/loom-store/src/project_write/tests.rs:67:82:
+EXIT-mutants=0
+EXIT=0

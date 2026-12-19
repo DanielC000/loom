@@ -1,0 +1,16 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  mcp-workspace-auditor-agent-prompt-read-and-skill-read-spill-an-oversized-value-to-its-own-scratch-and-keep-a-small-one-inline  the workspace auditor's agent_prompt_read of an agent whose startup prompt is past the inline budget answers a pointer to a file in its own scratch directory holding the prompt exactly, and skill_read does the same for an oversized skill, while a small prompt and a small skill stay inline with no file and an unknown agent or skill still answers its plain error  (16 checks, 7603ms)
+        x (A) an oversized prompt read is a pointer, not the inline prompt: the id, project and name, a file, its length and a note -- expected [["id","name","note","projectId","startupPromptChars","startupPromptFile"],"eb979646-d731-40e4-aa64-071065a0f0c8","b2814972-2404-44f9-b979-377a01e0e984","a-54871-mx29399s-3",53000] got [["id","name","projectId","startupPrompt"],"eb979646-d731-40e4-aa64-071065a0f0c8","b2814972-2404-44f9-b979-377a01e0e984","a-54871-mx29399s-3",null]
+        x (A) the file is inside this auditor session's own scratch directory -- undefined
+        x (A) the file holds the prompt exactly -- expected true got false
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 16 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:54871) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] mcp-workspace-auditor-agent-prompt-read-and-skill-read-spill-an-oversized-value-to-its-own-scratch-and-keep-a-small-one-inline: kept /tmp/judge-failures/mcp-workspace-auditor-agent-prompt-read-and-skill-read-spill-an-oversized-value--1795981628142.log
+
+EXIT=1

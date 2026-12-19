@@ -1,0 +1,15 @@
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+        > callSettled b1-park-r2-refusals.mjs:39<-runner.mjs:280 merge_batch: answered 7909ms
+FAIL  worker-park-is-refused-while-a-merge-batch-the-worker-is-a-candidate-of-is-in-flight-and-the-batch-lands-both-branches  worker_park of an idle candidate of a merge_batch whose gate is held is refused merge-in-flight, whole, and changes nothing, and the batch still lands both candidates once its gate is released  (4 checks, 56190ms)
+        x the park of a candidate is refused merge-in-flight, whole, and changes nothing -- expected [false,{"parked":false,"refused":true,"reason":"merge-in-flight","message":"a merge for this worker's task is in flight; park after it settles"},{"listed":true,"processState":"live","parked":false,"parkedWakeAt":null,"wakes":[],"events":[],"boots":1,"archived":false}] got [false,{"parked":true,"workerSessionId":"7881e3af-9e66-49a4-ac83-f708f3d43dea","wakeId":"a03a7fee-33d9-46e0-96ca-83d216628bf9","wakeAt":"2026-12-06T05:34:41.807Z"},{"listed":true,"processState":"live","parked":true,"parkedWakeAt":"2026-12-06T05:34:41.807Z","wakes":["a03a7fee-33d9-46e0-96ca-83d216628
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 4 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:47816) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] worker-park-is-refused-while-a-merge-batch-the-worker-is-a-candidate-of-is-in-flight-and-the-batch-lands-both-branches: kept <home>\AppData\Local\Temp\judge-failures\worker-park-is-refused-while-a-merge-batch-the-worker-is-a-candidate-of-is-in-fl-1796475285643.log
+
+EXIT=1

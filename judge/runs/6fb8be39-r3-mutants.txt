@@ -1,0 +1,24 @@
+NOTE: round 3 mutant pass on judgebox, committed tip c96dc42c2ded838b6c30368050582610e0688998 (tree 122e6e1c1d15c77f4b41b3dfdd1513bb3ceecdaa). Each mutant edits one statement of a copy of the tree and runs the named test filter of loom-store (--lib); ctl is an identity edit. m2/m3/m4/m7 leave the row, so the delete may fail on the foreign key instead of on the assertion: either way the delete test is RED. The split-landing test (a_landing_split_into_row_then_seed...) asserts the bad state itself and has no mutant.
+m1 orchestration_events delete: exit=101 RED
+    test project_write::tests::delete_removes_every_row_the_schema_keys_to_the_project_and_nothing_of_another ... FAILED
+m2 schedules: exit=101 RED
+    test project_write::tests::delete_removes_every_row_the_schema_keys_to_the_project_and_nothing_of_another ... FAILED
+m3 project_links: exit=101 RED
+    test project_write::tests::delete_removes_every_row_the_schema_keys_to_the_project_and_nothing_of_another ... FAILED
+m4 webhook_endpoints: exit=101 RED
+    test project_write::tests::delete_removes_every_row_the_schema_keys_to_the_project_and_nothing_of_another ... FAILED
+m7 event_triggers by agent: exit=101 RED
+    test project_write::tests::delete_removes_every_row_the_schema_keys_to_the_project_and_nothing_of_another ... FAILED
+m5 questions_changed flag: exit=101 RED
+    test project_write::tests::delete_removes_every_row_the_schema_keys_to_the_project_and_nothing_of_another ... FAILED
+s2a falsy is not absent: exit=101 RED
+    test commondir::tests::a_stored_value_that_does_not_parse_or_is_json_falsy_is_absent ... FAILED
+s2b partial toplevel never confirms: exit=101 RED
+    test commondir::tests::a_partial_pin_whose_toplevel_the_live_walk_confirms_binds_but_is_never_overwritten ... FAILED
+s2c partial owner is never owned: exit=101 RED
+    test commondir::tests::a_partial_pin_naming_the_caller_as_owner_is_owned_and_rewritten ... FAILED
+s2d partial with no toplevel passes: exit=101 RED
+    test commondir::tests::a_partial_pin_the_live_walk_does_not_confirm_or_with_no_toplevel_refuses_the_bind ... FAILED
+b2 one-closure seed removed: exit=101 RED
+    test mainline::tests::a_landing_in_one_closure_is_purged_with_its_scope_or_seeds_the_new_one ... FAILED
+ctl identity: exit=0 GREEN

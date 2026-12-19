@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m1128-ssh-parse-message-echoed-raw",
+  "firstPass": "killed",
+  "scenario": "rest-ssh-connection-refuses-a-pasted-public-key-with-fixed-text",
+  "check": "cipher-name echo: the exact fixed error text -- expected \"invalid private key: could not read this private key\" got \"invalid private key: Unsupported cipher for OpenSSH key: LEAKCIPHERMARKER\"",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "cipher-name echo: the exact fixed error text -- expected \"invalid private key: could not read this private key\" got \"invalid private key: Unsupported cipher for OpenSSH key: LEAKCIPHERMARKER\"",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "cipher-name echo: the exact fixed error text -- expected \"invalid private key: could not read this private key\" got \"invalid private key: Unsupported cipher for OpenSSH key: LEAKCIPHERMARKER\"",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "629503f07d1fc4ebe7b5ff8f7c53e3c2c4e24db6",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-10T05:24:56.504Z"
+ }
+]

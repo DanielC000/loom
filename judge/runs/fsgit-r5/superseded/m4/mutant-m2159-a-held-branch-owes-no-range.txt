@@ -1,0 +1,18 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  merge-batch-retained-branch-lands-only-the-late-range-it-owes-and-releases-the-hold  a branch a batch retained after it reverted one of its own files during the gate is reviewed with that late range shown on its own, and its confirm lands exactly that range as one commit that touches only the reverted file, so main ends without the file and with the branch's other work, the branch is finalized and the commit carries the branch trailer  (11 checks, 57209ms)
+        x (review) the late range is shown on its own: both tips, one file extra-a.txt, one deletion and no insertion -- expected ["b302be9073243cee85853f13770a16cdbd7dcfce","a6ea4fbd341fc53405ecda61efc2e5630deab048",1,["extra-a.txt"],1,0] got [null,null,null,[],null,null]
+        x (review) the late range lists the late commit's subject -- expected ["feat(judge): late-revert"] got undefined
+        x (land) the confirm merges and main ends without the reverted file but with the branch's other work -- expected [true,false,true] got [false,true,true]
+        x (land) exactly one new commit lands and it touches only extra-a.txt -- expected ["1","extra-a.txt"] got ["0",""]
+        x (land) that commit carries the branch trailer -- expected true got false
+        x (land) the branch is deleted and the card left in progress -- expected ["",true] got ["+ loom/f0705da87bb4",true]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 11 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+
+--- stderr ---
+(node:23692) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

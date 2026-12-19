@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=11120392KB min=2621440KB waited=0s at 2026-12-18T07:15:35.332Z
+OK   m8583-stale-request-scan-skips-a-busy-asker  exit=1  killed (rule-3 confirmed) by stale-requests-of-a-busy-asker-escalate-as-one-event-each-in-one-pass-once-only-and-a-cancelled-one-never: x (1) the asker was still mid-turn when they fired -- expected true got false  227s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

@@ -1,0 +1,15 @@
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+FAIL  worker-resume-at-a-full-cap-is-refused-with-the-capacity-and-never-queued-and-two-concurrent-resumes-at-one-free-slot-admit-exactly-one  worker_resume at a full worker cap is refused cap-full, whole with the capacity, and nothing is queued or changed, the same call succeeds once a slot is free, and two concurrent resumes of two stopped workers at one free slot resume exactly one and refuse the other cap-full  (4 checks, 57315ms)
+        x two concurrent resumes at one free slot admit exactly one and refuse the other cap-full -- expected [1,1] got [2,0]
+        x exactly one of the two workers is live -- expected 1 got 2
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 4 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:41844) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] worker-resume-at-a-full-cap-is-refused-with-the-capacity-and-never-queued-and-two-concurrent-resumes-at-one-free-slot-admit-exactly-one: kept <home>\AppData\Local\Temp\judge-failures\worker-resume-at-a-full-cap-is-refused-with-the-capacity-and-never-queued-and-tw-1796452034184.log
+
+EXIT=1

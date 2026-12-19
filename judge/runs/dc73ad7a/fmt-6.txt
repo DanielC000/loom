@@ -1,0 +1,17 @@
+RAM-GATE FreePhysicalMemory=730420KB min=524288KB waited=0s at 2026-12-12T18:26:37.740Z
+judgebox run, commit 312b9845ad6655fae7c8d5cdd257b7d22d0979cf tree e86b249b7478d1c239e7fe3e7b9b998ce0585225 (card dc73ad7a, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: cargo fmt --all -- --check
+MEM MemAvailable: 10326784 kB
+Diff in <home>/loom-judge/dc73ad7a-fmt-3455/crates/loom/src/start_prompt/resume_doc.rs:23:
+     let filename = filename_override.map(js_trim).filter(|name| !name.is_empty()).unwrap_or(DEFAULT_FILENAME);
+     let vault = join_normalized(vault_path, "", platform);
+     let candidate = join_normalized(vault_path, filename, platform);
+-    let inside = !is_rooted(filename, platform)
+-        && (candidate == vault || candidate.starts_with(&format!("{}/", vault.trim_end_matches('/'))));
++    let inside =
++        !is_rooted(filename, platform) && (candidate == vault || candidate.starts_with(&format!("{}/", vault.trim_end_matches('/'))));
+     let joined = join_normalized(vault_path, if inside { filename } else { DEFAULT_FILENAME }, platform);
+     match platform {
+         EnvPlatform::Windows => joined.replace('/', "\\"),
+EXIT-fmt=1
+EXIT=1

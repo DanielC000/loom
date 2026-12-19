@@ -1,0 +1,398 @@
+[
+ {
+  "id": "m2505-emergency-text-queues-at-the-tail",
+  "firstPass": "killed",
+  "scenario": "pty-manager-over-the-emergency-floor-is-interrupted-once-and-its-emergency-text-drains-ahead-of-the-reports-already-queued",
+  "check": "the emergency text is the first turn after the sleep and both reports, the first worker's before the second's, arrive only after it -- [2,0,1]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the emergency text is the first turn after the sleep and both reports, the first worker's before the second's, arrive only after it -- [2,0,1]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the emergency text is the first turn after the sleep and both reports, the first worker's before the second's, arrive only after it -- [2,0,1]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "c43f23a797e2b12921f8518dd785e4a19e8ee845",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-24T22:38:38.507Z"
+ },
+ {
+  "id": "m2506-emergency-text-drops-the-hand-off-clause",
+  "firstPass": "killed",
+  "scenario": "pty-manager-over-the-emergency-floor-is-interrupted-once-and-its-emergency-text-drains-ahead-of-the-reports-already-queued",
+  "check": "the emergency turn is the whole emergency text under its tag, before any late-delivery stamp -- expected \"[loom:context-emergency:redirect]Your context is ~92% of your 1000k window — this is the EMERG",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the emergency turn is the whole emergency text under its tag, before any late-delivery stamp -- expected \"[loom:context-emergency:redirect]Your context is ~92% of your 1000k window — this is the EMERG",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the emergency turn is the whole emergency text under its tag, before any late-delivery stamp -- expected \"[loom:context-emergency:redirect]Your context is ~92% of your 1000k window — this is the EMERG",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "c43f23a797e2b12921f8518dd785e4a19e8ee845",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-24T22:38:38.507Z"
+ },
+ {
+  "id": "m2507-resume-boots-in-the-projects-gate-free-mode",
+  "firstPass": "killed",
+  "scenario": "pty-resumed-manager-boots-in-the-mode-a-fresh-one-of-its-project-reaches-and-no-shift-tab-is-typed-into-either",
+  "check": "the resumed manager boots in the same mode as its fresh engine in each project, the settings file naming it too -- expected [[\"auto\",\"auto\"],[\"plan\",\"plan\"],[\"acceptEdits\",\"acceptEdits\"]] got [[\"accep",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the resumed manager boots in the same mode as its fresh engine in each project, the settings file naming it too -- expected [[\"auto\",\"auto\"],[\"plan\",\"plan\"],[\"acceptEdits\",\"acceptEdits\"]] got [[\"accep",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the resumed manager boots in the same mode as its fresh engine in each project, the settings file naming it too -- expected [[\"auto\",\"auto\"],[\"plan\",\"plan\"],[\"acceptEdits\",\"acceptEdits\"]] got [[\"accep",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "c43f23a797e2b12921f8518dd785e4a19e8ee845",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-24T22:38:38.507Z"
+ },
+ {
+  "id": "m2509-broken-spawn-note-drops-the-no-session-cause",
+  "firstPass": "killed",
+  "scenario": "pty-worker-whose-engine-never-reported-a-session-draws-a-broken-spawn-note-with-or-without-a-card",
+  "check": "the note of the worker with a card names it, calls it not benign, says no engine session was established, reports none, does not claim it will not resolve, and gives the verify-first remedy order -- e",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the note of the worker with a card names it, calls it not benign, says no engine session was established, reports none, does not claim it will not resolve, and gives the verify-first remedy order -- e",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the note of the worker with a card names it, calls it not benign, says no engine session was established, reports none, does not claim it will not resolve, and gives the verify-first remedy order -- e",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "c43f23a797e2b12921f8518dd785e4a19e8ee845",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-24T22:38:38.507Z"
+ },
+ {
+  "id": "m2510-taskless-worker-draws-no-broken-spawn-note",
+  "firstPass": "killed",
+  "scenario": "pty-worker-whose-engine-never-reported-a-session-draws-a-broken-spawn-note-with-or-without-a-card",
+  "check": "the note of the worker without a card says the same, with no card named -- expected [true,true,true,true,false,true,true,true,false] got [false,false,false,false,false,false,false,false,false]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the note of the worker without a card says the same, with no card named -- expected [true,true,true,true,false,true,true,true,false] got [false,false,false,false,false,false,false,false,false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the note of the worker without a card says the same, with no card named -- expected [true,true,true,true,false,true,true,true,false] got [false,false,false,false,false,false,false,false,false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "c43f23a797e2b12921f8518dd785e4a19e8ee845",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-24T22:38:38.507Z"
+ },
+ {
+  "id": "m2511-broken-spawn-note-allows-messaging-before-verifying",
+  "firstPass": "killed",
+  "scenario": "pty-worker-whose-engine-never-reported-a-session-draws-a-broken-spawn-note-with-or-without-a-card",
+  "check": "the note of the worker with a card names it, calls it not benign, says no engine session was established, reports none, does not claim it will not resolve, and gives the verify-first remedy order -- e",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the note of the worker with a card names it, calls it not benign, says no engine session was established, reports none, does not claim it will not resolve, and gives the verify-first remedy order -- e",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the note of the worker with a card names it, calls it not benign, says no engine session was established, reports none, does not claim it will not resolve, and gives the verify-first remedy order -- e",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "c43f23a797e2b12921f8518dd785e4a19e8ee845",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-24T22:38:38.507Z"
+ },
+ {
+  "id": "m2512-out-of-band-landing-does-not-silence-the-rejection-note",
+  "firstPass": "killed",
+  "scenario": "pty-merge-whose-gate-lands-the-branch-itself-and-fails-records-the-rejection-but-tells-the-manager-nothing",
+  "check": "the merge is refused for a failed gate, with nobody notified -- expected [false,\"build gate failed\",false] got [false,\"build gate failed\",true]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the merge is refused for a failed gate, with nobody notified -- expected [false,\"build gate failed\",false] got [false,\"build gate failed\",true]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the merge is refused for a failed gate, with nobody notified -- expected [false,\"build gate failed\",false] got [false,\"build gate failed\",true]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "c43f23a797e2b12921f8518dd785e4a19e8ee845",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-24T22:38:38.507Z"
+ },
+ {
+  "id": "m2513-every-rejection-note-is-silenced",
+  "firstPass": "killed",
+  "scenario": "pty-merge-whose-gate-lands-the-branch-itself-and-fails-records-the-rejection-but-tells-the-manager-nothing",
+  "check": "(control) a plain red for another worker is refused and reports the manager notified -- expected [false,\"build gate failed\",true] got [false,\"build gate failed\",false]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(control) a plain red for another worker is refused and reports the manager notified -- expected [false,\"build gate failed\",true] got [false,\"build gate failed\",false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(control) a plain red for another worker is refused and reports the manager notified -- expected [false,\"build gate failed\",true] got [false,\"build gate failed\",false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "c43f23a797e2b12921f8518dd785e4a19e8ee845",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-24T22:38:38.507Z"
+ },
+ {
+  "id": "m2514-boot-mode-ignores-the-resume-target",
+  "firstPass": "killed",
+  "scenario": "pty-resumed-manager-boots-in-the-mode-a-fresh-one-of-its-project-reaches-and-no-shift-tab-is-typed-into-either",
+  "check": "a fresh manager boots in auto, plan and acceptEdits for two, one and no startup cycles, the settings file naming the same mode -- expected [[\"auto\",\"auto\"],[\"plan\",\"plan\"],[\"acceptEdits\",\"acceptEdits\"",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a fresh manager boots in auto, plan and acceptEdits for two, one and no startup cycles, the settings file naming the same mode -- expected [[\"auto\",\"auto\"],[\"plan\",\"plan\"],[\"acceptEdits\",\"acceptEdits\"",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a fresh manager boots in auto, plan and acceptEdits for two, one and no startup cycles, the settings file naming the same mode -- expected [[\"auto\",\"auto\"],[\"plan\",\"plan\"],[\"acceptEdits\",\"acceptEdits\"",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "c43f23a797e2b12921f8518dd785e4a19e8ee845",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-24T22:38:38.507Z"
+ }
+]

@@ -1,0 +1,13 @@
+diff --git a/crates/loom/src/rate_limit/decide.rs b/crates/loom/src/rate_limit/decide.rs
+index e9726fd4b..cb99ba2ab 100644
+--- a/crates/loom/src/rate_limit/decide.rs
++++ b/crates/loom/src/rate_limit/decide.rs
+@@ -259,7 +259,7 @@ pub fn decide_rate_limit_park(
+     }
+     let by_reset = rate_limited_until(resolved, now_ms, cfg);
+     let until = match backoff_ms {
+-        Some(backoff) if resolved.is_some() => by_reset.max(now_ms + backoff),
++        Some(backoff) if resolved.is_some() => now_ms + backoff,
+         Some(backoff) => now_ms + backoff,
+         None => by_reset,
+     };

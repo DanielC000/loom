@@ -1,0 +1,34 @@
+{
+  "mode": "cargo",
+  "oses": ["windows", "linux"],
+  "packages": ["loom", "loom-store"],
+  "testFilter": [
+    "scheduler::",
+    "resume::tests::scheduled",
+    "start_prompt::tests::a_scheduled",
+    "questions::tests::a_project_has_a_pending_request",
+    "a_tick_over_a_real_store_fires_a_due_schedule_through_the_public_seams",
+    "schedules::tests",
+    "wake::"
+  ],
+  "expectTests": [
+    "schedules::tests::a_claim_is_made_once_and_only_on_an_enabled_schedule_still_on_the_slot_that_was_read",
+    "scheduler::tests::a_stop_during_a_pass_starts_no_further_schedule",
+    "scheduler::tests::a_pause_that_begins_during_a_pass_holds_the_schedules_behind_it",
+    "scheduler::tests::a_schedule_disabled_deleted_or_moved_between_the_read_and_the_claim_is_not_started",
+    "scheduler::tests::the_next_fire_is_computed_off_the_runtime_thread",
+    "scheduler::tests::the_usage_read_is_made_off_the_runtime_thread",
+    "scheduler::tests::a_failed_boot_reconcile_never_arms_the_runner",
+    "scheduler::tests::a_started_session_counts_against_the_cap_even_when_its_fired_event_cannot_be_written",
+    "scheduler::tests::a_standing_manager_never_counts_against_the_manager_cap",
+    "resume::tests::scheduled::only_a_schedule_a_human_created_carries_a_human_set_grant_onto_the_manager_role",
+    "resume::tests::scheduled::a_schedule_rebound_to_an_agent_after_it_fell_due_no_longer_vouches_for_the_human",
+    "scheduler::tests::two_overlapping_ticks_start_a_due_schedule_once",
+    "scheduler::owner_gate::tests::a_pending_request_gates_an_empty_board_and_a_board_of_only_waiting_cards",
+    "start_prompt::tests::a_scheduled_prompt_follows_the_composed_one_under_its_heading_and_precedes_the_plan_and_the_memory",
+    "questions::tests::a_project_has_a_pending_request_whether_or_not_a_card_is_linked_and_only_while_it_is_pending",
+    "a_tick_over_a_real_store_fires_a_due_schedule_through_the_public_seams"
+  ],
+  "tag": "cargo",
+  "retention_days": 7
+}

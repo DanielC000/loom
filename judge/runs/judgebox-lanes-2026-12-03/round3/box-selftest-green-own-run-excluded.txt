@@ -1,0 +1,121 @@
+RAM-GATE FreePhysicalMemory=3025532KB min=524288KB waited=1s at 2026-12-03T02:50:21.326Z
+PASS request: a valid full request is accepted
+PASS request: unknown key refused
+PASS request: prototype key as an os refused (toString)
+PASS request: prototype key as an os refused (__proto__)
+PASS request: chunks without 0 refused
+PASS request: chunks without 0 accepted with skipPreflight
+PASS request: skipPreflight with chunks containing 0 refused
+PASS request: skipPreflight false refused
+PASS request: skipPreflight without chunks refused
+PASS request: shards in mutants mode refused
+PASS request: bad tag refused
+PASS request: repeated os refused
+PASS plan: an exact mutant id plans (control + 1)
+PASS plan: a bare prefix without * matches nothing
+PASS plan: prefix* expands to the whole family, not a substring match
+PASS plan: a mutants request with no mutant runnable on a requested OS refused
+PASS check-public: a clean directory passes
+PASS check-public: a UTF-8 hit refused
+PASS check-public: a UTF-16LE hit refused
+PASS check-public: an odd-offset UTF-16LE hit refused
+PASS check-public: a NUL-interleaved hit refused
+PASS check-public: a non .txt/.json file refused
+PASS check-public: a scrub refusal line refused
+PASS check-public: an empty directory refused
+PASS make-snapshot: builds the snapshot
+PASS make-snapshot: the commit is parentless
+PASS make-snapshot: differs from the tip by the request file only
+PASS make-snapshot: author and committer dates are +0000
+PASS make-snapshot: not signed
+PASS make-snapshot: an existing branch refused
+PASS make-snapshot: a request carrying sourceTip refused
+PASS make-snapshot: a tip that already holds the request file refused (no second file name may change)
+PASS make-snapshot: a refusal leaves no branch behind
+PASS collect: a complete run is collected
+PASS collect: a run the box's RAM backstop aborted is refused, never collected as a pass
+PASS collect: same-named files of different jobs both survive
+PASS collect: SUMMARY says the run is complete
+PASS collect: SUMMARY says whether the preflight ran
+PASS collect: SUMMARY names what was run
+PASS collect: an existing destination is refused, not overwritten
+PASS collect: a missing planned job refused
+PASS collect: a refusal writes nothing
+PASS collect: an extra job refused
+PASS collect: a planned job without a log refused
+PASS collect: a wrong checked-out tree refused
+PASS collect: a wrong source tree refused
+PASS collect: a commit that is not a snapshot refused
+PASS collect: a snapshot carrying a change beyond the request file refused
+PASS collect: a log with no EXIT= line (RAM-GATE only) refused
+PASS collect: a missing chunk-0 preflight refused
+PASS collect: a chunk-0 preflight with no EXIT= line refused
+PASS collect: an interrupted job is collected but the run is flagged incomplete and exits non-zero
+PASS collect: a file outside every planned job's folder refused
+PASS collect: --tree with the right tree is collected and says completeness is unchecked
+PASS collect: --tree with a wrong tree refused
+PASS scrub-log: a wsl.exe that exits non-zero (the distro-less stub; node with wsl's args fails the same way) draws a SCRUB-WARNING
+PASS scrub-log: a wsl.exe that does not exist is no WSL and draws no warning
+PASS workflow: the run job sets JUDGE_WSL_EXE to a name that does not exist
+PASS seal: a log naming /home passes with no WSL
+PASS ssh-run: a build-reap exits 144, writes RAM-REAPED.txt and removes the box run dir
+PASS ssh-run: collect refuses the output of a build-reap
+PASS ssh-run: a judge-reap exits 144, writes RAM-REAPED.txt and removes the box run dir
+PASS ssh-run: collect refuses the output of a judge-reap
+PASS ssh-args: a plain full run is accepted with 8 shards
+PASS ssh-args: --scenarios is accepted
+PASS ssh-args: --only is accepted
+PASS ssh-args: --shards with --chunks is accepted
+PASS ssh-args: a short commit refused
+PASS ssh-args: an uppercase commit refused
+PASS ssh-args: a ref name instead of a sha refused
+PASS ssh-args: an option-shaped host refused
+PASS ssh-args: a missing --out refused
+PASS ssh-args: an unknown flag refused
+PASS ssh-args: a prototype key as a flag refused
+PASS ssh-args: a repeated flag refused
+PASS ssh-args: a flag without a value refused
+PASS ssh-args: --scenarios with a shell metacharacter refused
+PASS ssh-args: --only with a space refused
+PASS ssh-args: --mutants with a shell metacharacter refused
+PASS ssh-args: --max-wait takes a positive integer only
+PASS ssh-args: --scenarios and --only together refused
+PASS ssh-args: --scenarios and --mutants together refused
+PASS ssh-args: --chunks without --shards refused
+PASS ssh-args: --shards with --scenarios refused
+PASS ssh-args: an empty list item refused
+PASS ssh-args: --gc needs only a host
+PASS ssh-args: --gc with --commit refused
+PASS ssh-args: --gc without a host refused
+PASS shape: --chunks out of range refused
+PASS shape: duplicate chunks refused
+PASS shape: chunks 3,5 plan two jobs and need no preflight
+PASS shape: an unmatched mutant refused
+PASS shape: --scenarios plans one scenarios job
+PASS lanes: a box-lane.sh with the admissions record gets all 6 lanes, any older one only 2, an empty or missing one too
+PASS filterJobs: an unset, empty, zero, negative, fractional or non-numeric JUDGE_FILTER_JOBS means 1; 1..99 is kept
+PASS box-lane: runs the command 10 nicer than its caller and reports the lane
+PASS box-lane: the command's exit code is passed through
+PASS box-lane: a bad lane count refused
+PASS box-lane: a non-numeric RAM need refused
+PASS box-lane: a missing -- refused
+PASS box-lane: a second run waits for the busy lane, logs it, then runs
+PASS box-lane: with 2 lanes a second run takes the free lane without waiting
+PASS box-lane: beside two older-script runs holding lane-0 and lane-1, a 6-lane run takes a lane above them without waiting
+PASS box-lane: with only lanes 0 and 1 allowed and both held by older runs it waits and never double-books
+PASS box-lane: lanes are taken from the highest down, leaving lane-0 and lane-1 to older runs
+PASS box-lane: an admission right after another needs a reserve for it too, logs the count, and passes once the ramp window is over
+PASS box-lane: the admissions record keeps only the window's own entries
+PASS box-lane: a run's own earlier admission is not counted, another run's recent one is
+PASS box-lane: lane mode starts nothing heavy, so it waits for no RAM and records no admission
+PASS box-lane: a second admission is not held up by a command still running under an earlier one (admit.lock does not leak into it)
+PASS box-lane: a shared phase re-checks RAM then runs the command
+PASS box-lane: a shared phase with an unmet RAM need never runs
+PASS box-lane: a second build waits for the first, logs it, then runs
+PASS box-job: a run dir outside ~/loom-judge/r-<tree> refused before anything runs
+PASS box-lane: a phase's exit code is passed through and logged as RUN-END
+PASS box-job: the judge's temp variables point into the run dir and its shards default to 3
+PASS box-job: the owner backstop ends its own run when MemAvailable is under the reserve, says RAM-REAP and exits 144
+PASS box-job: the backstop signals nothing but its own group
+selftest: all passed
+EXIT=0

@@ -1,0 +1,18 @@
+sourceTree=132b8847e63eed21836546ca3ca186828edd1b88
+snapshotTree=4e8871f5ce0ef8391770d3a06f552dbd374023d0
+jobsPlanned=2
+mode=cargo
+tag=dc73ad7a-cargo-2
+oses=windows,linux
+packages=loom,loom-engine,loom-session
+locked=true
+testFilter=resume::tests::kickoff::,start_prompt::,session_name::tests,wait_ready_resolves,start::tests::an_empty_kickoff
+expectTests=resume::tests::kickoff::a_manager_start_delivers_the_plan_block_after_its_prompt_with_a_forged_frame_escaped,resume::tests::kickoff::a_start_of_a_worker_profile_delivers_the_plan_block_after_its_prompt_with_a_forged_frame_escaped,resume::tests::kickoff::a_plain_start_and_a_setup_or_auditor_profile_start_deliver_no_plan_block_though_the_project_names_one,resume::tests::kickoff::a_resume_of_the_same_session_id_after_its_first_run_ended_unready_is_not_given_the_first_runs_prompt,resume::tests::kickoff::a_started_session_is_spawned_with_its_name_when_the_installed_claude_knows_the_flag_and_without_it_when_not,resume::tests::kickoff::an_agent_with_no_prompt_is_given_no_first_turn,resume::tests::kickoff::only_a_manager_start_files_the_discovery_block_event_and_it_says_nothing_was_injected,resume::tests::kickoff::the_agent_prompt_is_the_first_turn_after_ready_and_queues_behind_a_message_held_before_it,start::tests::an_empty_kickoff_delivers_no_turn,start_prompt::resume_doc::tests::the_default_and_a_blank_override_name_the_default_filename,start_prompt::resume_doc::tests::a_plain_override_is_trimmed_and_a_nested_one_inside_the_vault_is_kept,start_prompt::resume_doc::tests::the_path_is_folded_as_nodes_join_folds_it_with_the_platforms_separator,start_prompt::resume_doc::tests::this_platforms_spelling_is_the_one_the_manager_block_uses,start_prompt::manager::tests::a_manager_with_a_vault_and_its_own_prompt_gets_the_block_the_snapshot_and_then_its_prompt,start_prompt::tests::a_forged_frame_and_a_forged_closing_fence_inside_the_plan_file_are_escaped_in_the_composed_prompt,tests::wait_ready_resolves_true_only_once_the_session_is_ready
+expectOses=windows,linux
+coverage=PARTIAL, the listed packages or filter only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+linux-cargo	EXIT=0	tests=38 passed, 0 failed, 0 ignored	fileSymlink=ok	dirSymlink=ok	junction=ok	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=b7c9f8f309c18536f2a4d31f2a92021fb2b0a349	run=49008313105.1
+windows-cargo	EXIT=0	tests=38 passed, 0 failed, 0 ignored	fileSymlink=ok	dirSymlink=ok	junction=ok	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=b7c9f8f309c18536f2a4d31f2a92021fb2b0a349	run=49008313105.1

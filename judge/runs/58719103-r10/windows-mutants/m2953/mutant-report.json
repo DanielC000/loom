@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m2953-directive-status-accepts-a-malformed-root",
+  "firstPass": "killed",
+  "scenario": "mcp-directive-status-reads-a-workers-own-deliveries-by-root-label-across-turns-and-a-recycle-and-refuses-a-malformed-root",
+  "check": "(2) the root \"not-hex!\" is refused as an error with no deliveries field -- {\"deliveries\":[],\"currentTurnSeq\":1,\"truncated\":false,\"deliveryCount\":0}",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(2) the root \"not-hex!\" is refused as an error with no deliveries field -- {\"deliveries\":[],\"currentTurnSeq\":1,\"truncated\":false,\"deliveryCount\":0}",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(2) the root \"not-hex!\" is refused as an error with no deliveries field -- {\"deliveries\":[],\"currentTurnSeq\":1,\"truncated\":false,\"deliveryCount\":0}",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "115847ceb422c100f9616e9f6a5506e6352c24ad",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T05:26:06.710Z"
+ }
+]

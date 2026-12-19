@@ -1,0 +1,5 @@
+m6660 (re-run, its target line changed): a join error after Started reads as a failed start (spec mutants-r2.json)
+file: crates/loom/src/start.rs, in `StartCtx::start_claude_session`
+-            Err(error) => match registered.get() {
++            Err(error) => match None::<&SessionHandle> {
+red log: mut-r3-b.txt (KILLED by a_start_task_that_fails_after_the_session_started_reports_it_started)

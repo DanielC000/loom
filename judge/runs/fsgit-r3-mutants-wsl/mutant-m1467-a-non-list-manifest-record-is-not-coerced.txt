@@ -1,0 +1,11 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  skills-a-planted-manifest-cannot-delete-outside-the-skills-directory-or-turn-injection-off  a manifest committed in the repository naming a path that climbs out of .claude/skills, an empty name or a dot is not pruned (a sibling directory and the repo's own skill survive, neither entry is written back), and a manifest holding a non-list record for another session does not stop the session's skills being delivered  (7 checks, 1771ms)
+        x (C) a non-list record of another session does not stop the delivery -- expected true got false
+
+0/1 scenarios green (stopped at first red: --bail), 7 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+
+--- stderr ---
+(node:3735) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

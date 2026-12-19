@@ -1,0 +1,11 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  db-seeded-image-gen-capability-has-its-pinned-recipe-and-single-tool-grant  the image-gen capability seeded into a fresh home is a pinned npm package that needs a connection and a scratch dir, grants only the generate_image tool (not the server wildcard or generate_video), carries a description that names the spend-guard gap and the owner-set cap, and is not seeded twice by a further boot  (7 checks, 3794ms)
+        x it grants exactly the one image tool, not the server wildcard and not video -- expected [["mcp__image-gen__generate_image"],false,false] got [["mcp__image-gen"],true,false]
+
+0/1 scenarios green (stopped at first red: --bail), 7 checks, 0 skipped
+
+--- stderr ---
+(node:7704) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

@@ -1,0 +1,16 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-597e3f5759ad45b0f1e42bda04b99fd22a6fc51a-2fe83b5c-lane1/packages/daemon/.judge-mutant-m6567-the-stale-branch-is-landed-though-its-content-is-already-on-main/index.js
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+        > callSettled b1-fsgit-r29-batch-assembly.mjs:60<-runner.mjs:280 merge_batch: answered 3919ms
+FAIL  merge-batch-drops-a-stale-branch-whose-content-main-already-holds-and-leaves-the-new-branch-untouched  a branch whose content main already holds under other commits, batched after a branch cut once main held it, is dropped at assembly with an empty-commit reason and the new branch's commit keeps its own trailer  (4 checks, 48559ms)
+        x one drop event names the stale branch with the empty-commit reason, not a conflict -- expected [1,"loom/638cb95d63d1: cherry-pick of ce42bc2 produced an empty commit — its content was already present in the batch tree; dropping this branch rather than risk amending an unrelated commit",false] got [1,"loom/638cb95d63d1: commit failed while landing commit ce42bc2: On branch loom/1b0441a82352\nnothing to commit, working tree clean",false]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 4 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:1811029) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] merge-batch-drops-a-stale-branch-whose-content-main-already-holds-and-leaves-the-new-branch-untouched: kept <home>/loom-judge/r-597e3f5759ad45b0f1e42bda04b99fd22a6fc51a-2fe83b5c/t/judge-failures/merge-batch-drops-a-stale-branch-whose-content-main-already-holds-and-leaves-the-1796779979422.log
+
+EXIT=1

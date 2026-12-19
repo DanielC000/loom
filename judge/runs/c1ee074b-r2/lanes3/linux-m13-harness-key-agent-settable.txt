@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=10968824KB min=2621440KB waited=0s at 2026-12-04T05:01:00.773Z
+OK   m13-harness-key-agent-settable  exit=1  killed (rule-3 confirmed) by config-tiers-human-elevated-agent: x the elevated agent is refused the harness key, naming it human-only -- {"ok":true,"projectId":"1b32cec5-f8fa-44a0-9fe8-95c666a958db","config":{"harn  49s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

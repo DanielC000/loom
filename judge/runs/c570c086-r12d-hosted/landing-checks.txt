@@ -1,0 +1,36 @@
+== node judge/tools/check-row-notes.mjs --file judge/traceability/b1-idle-round12.tsv
+row notes: 4 pinned rows checked, 0 incomplete (0 in strict rounds)
+exit=0
+== node judge/tools/check-row-notes.mjs --anchor
+row notes: not row-disposition files, not checked: b1-followup.tsv, b1-review.tsv, b1-sample.tsv, b1-tests.tsv
+row notes: 861 pinned rows checked, 103 incomplete (0 in strict rounds)
+exit=0
+== node judge/traceability/build-matrix.mjs --check
+round rows: 827 rows reproduce in b1-tests.tsv
+b1-tests.tsv regenerates unchanged: 1623 B1 tests; scenario 866, covered-by 82, covered-by-crate 2, candidate 0, not yet 638, dropped 35; reviewed 784, round rows 827
+row notes: not row-disposition files, not checked: b1-followup.tsv, b1-review.tsv, b1-sample.tsv, b1-tests.tsv
+row notes: 861 pinned rows checked, 103 incomplete (0 in strict rounds)
+exit=0
+== node judge/traceability/map-b1.mjs --check
+b1-tests.tsv regenerates unchanged: 1623 B1 tests; scenario 866, covered-by 82, covered-by-crate 2, candidate 0, not yet 638, dropped 35; reviewed 784, round rows 827
+exit=0
+== node judge/tools/check-label-length.mjs
+ok: no new check label over 150 characters, no stale allowlist entry
+exit=0
+== node judge/tools/check-port-steps.mjs
+port-steps.json and the per-step counts in port-order.md are current (1388 scenarios)
+exit=0
+== node judge/tools/check-mutant-finds.mjs
+3377 mutant(s): every find matches exactly once
+exit=0
+== node judge/tools/notes-selftest.mjs
+ok   a notice of another worker, another tag or another wording is not read
+ok   two notices coalesced into one turn are read as two
+ok   two kickoff-escalation notices riding one turn count two, where counting turns that start with the tag says one
+ok   a notice after a restart note in the same turn is counted, one for another worker or another tag is not
+exit=0
+== node packages/daemon/test/working-tree-eol-guard.mjs (run after this file was written with its final line endings)
+PASS  every tracked text file's WORKING-TREE bytes on disk, AND every untracked-but-present text file's (never added to git — see this file's header for why those are scanned too), match the line-en
+
+✅ ALL PASS — the guard fires on a simulated flip in a real fixture repo, and every tracked AND untracked text file in this repo currently matches its implied line-ending policy.
+exit=0

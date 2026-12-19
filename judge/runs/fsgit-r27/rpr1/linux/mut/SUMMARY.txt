@@ -1,0 +1,15 @@
+sourceTree=37daa46768a420d1d9e659335d0ca7894252deaa
+completeness=UNCHECKED, a --tree run has no request to plan from
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+linux-m00-control-identity	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=fde50b6975f521bdcc0a50cd9f0dc3d0e738f089	run=unset.unset
+linux-m6236-the-owed-landing-commit-gets-no-fallback-identity	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=fde50b6975f521bdcc0a50cd9f0dc3d0e738f089	run=unset.unset
+linux-m6237-the-owed-landing-commit-keeps-the-ambient-transport-variables	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=fde50b6975f521bdcc0a50cd9f0dc3d0e738f089	run=unset.unset
+linux-m6238-the-owed-landing-commit-has-its-parents-swapped	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=fde50b6975f521bdcc0a50cd9f0dc3d0e738f089	run=unset.unset
+linux-m6239-control-identity-fsgit-r27-new-scenarios	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=fde50b6975f521bdcc0a50cd9f0dc3d0e738f089	run=unset.unset
+linux-m6240-the-solo-squash-merges-the-bare-branch-name	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=fde50b6975f521bdcc0a50cd9f0dc3d0e738f089	run=unset.unset
+linux-m6329-the-batch-lands-the-bare-branch-name	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=fde50b6975f521bdcc0a50cd9f0dc3d0e738f089	run=unset.unset
+linux-m6330-a-merged-worker-with-a-lingering-worktree-directory-is-not-idempoten	EXIT=1	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=fde50b6975f521bdcc0a50cd9f0dc3d0e738f089	run=unset.unset
+linux-m6331-the-batch-does-not-skip-a-policy-blocked-candidate	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=fde50b6975f521bdcc0a50cd9f0dc3d0e738f089	run=unset.unset
+linux-m6333-control-identity-fsgit-r27-batch-and-landing-scenarios	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=fde50b6975f521bdcc0a50cd9f0dc3d0e738f089	run=unset.unset

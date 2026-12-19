@@ -1,0 +1,11 @@
+{
+  "mode": "scenarios",
+  "oses": ["windows", "linux"],
+  "target": "ts",
+  "scenarios": [
+    "pty-kickoff-memory-cited-reserve-takes-at-most-three-notes-and-the-rest-keep-their-rotation-place",
+    "pty-platform-lead-lineages-each-get-their-own-resume-doc-in-their-first-turn-and-a-recycle-successor-keeps-it"
+  ],
+  "tag": "ec1fe86d-r14-fix-scen",
+  "retention_days": 7
+}

@@ -1,0 +1,8 @@
+Privacy grep of the whole branch diff (rust-port before this card to the tip), NUL bytes stripped, categories only.
+
+Categories checked: a Windows profile path, a Linux home path, an email address, a private-range IPv4 address, a first-connection known-hosts warning, a worktree path, a Loom home path.
+Positive control: one line carrying a sample of four categories was matched by the same patterns.
+
+Final round: the same categories were re-run over the whole branch diff and over the collected GitHub-runner logs (`win-*`); every match there is a judge self-test placeholder or the runner's own home, no real target. The collector's own public check ran inside `collect.mjs`.
+
+Result: no real target of any category. The only matches are the judge's own scrubber self-test fixtures (placeholder user names inside the check-row-notes/scrub self-test lines of the kept logs) and a git CRLF warning naming a patch file whose name contains an at-sign. The box's home and address appear only as the judge's placeholder.

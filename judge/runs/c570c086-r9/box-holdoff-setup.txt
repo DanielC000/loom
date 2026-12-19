@@ -1,0 +1,2 @@
+sha d119c58a099c10c0569167fbbc1a27c7aaf9801a
+cmd: node judge/ci/ssh-run.mjs --host judgebox --commit <sha> --out <dl> --scenarios pty-broken-spawn-note-is-withheld-at-the-first-idle-edge-and-sent-once-the-pty-has-run-sixty-seconds

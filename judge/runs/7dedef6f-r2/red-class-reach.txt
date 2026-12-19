@@ -1,0 +1,3 @@
+FAIL class: a method the scenario calls is reached and its sibling is not -- route:/api/projects/:id/board:P8-3,route:/api/sessions/:id/input:P8-5,route:/api/sessions/:id/merge:P8-8
+FAIL class: an uncalled class method is not reached (naming the class reaches its constructor only) -- route:/api/projects/:id/board:P8-3,route:/api/sessions/:id/input:P8-5,route:/api/sessions/:id/merge:P8-8
+FAIL class: a method reached through this.<method> inside a reached method is reached -- route:/api/projects/:id/board:P8-3,route:/api/sessions/:id/input:P8-5,route:/api/sessions/:id/merge:P8-8

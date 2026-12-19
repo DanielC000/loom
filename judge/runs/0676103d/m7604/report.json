@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7604-solo-advance-files-the-seeded-stray-notice-before-its-repopath-guard-r40",
+  "firstPass": "killed",
+  "scenario": "landing-files-no-seeded-stray-notice-when-the-project-is-rebound-during-its-held-resolver-read-and-the-default-branch-disagrees",
+  "check": "no watermark under the key that now names the other repo, no mainline event of any kind, no mainline nudge on the manager's stdin -- expected [null,0,0] got [null,1,1]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "no watermark under the key that now names the other repo, no mainline event of any kind, no mainline nudge on the manager's stdin -- expected [null,0,0] got [null,1,1]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "no watermark under the key that now names the other repo, no mainline event of any kind, no mainline nudge on the manager's stdin -- expected [null,0,0] got [null,1,1]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "81253c7c237eac67c70682eda4366c8394b5d7c4",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-16T17:58:12.109Z"
+ }
+]

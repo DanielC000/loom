@@ -1,0 +1,23 @@
+{
+  "mode": "mutants",
+  "oses": [
+    "windows"
+  ],
+  "mutants": [
+    "m8491-control-identity-rest-r17-scenarios",
+    "m8494-commitless-repo-log-lists-a-phantom-commit",
+    "m8495-resolvable-head-is-taken-as-commitless",
+    "m8492-refused-start-detach-adds-a-log-dir-to-an-existing-home",
+    "m8493-start-detach-refuses-whatever-guard-is-held-wide",
+    "m8496-co-occupant-route-never-carries-the-latch-id",
+    "m8497-in-app-reply-is-never-proactive",
+    "m8498-in-app-frame-drops-the-proactive-tag",
+    "m8499-in-app-history-row-drops-the-proactive-tag",
+    "m8500-in-app-frame-tags-every-reply-proactive",
+    "m8501-in-app-history-row-tags-every-reply-proactive",
+    "m8502-identity-clear-never-reports-a-kept-latch",
+    "m8503-every-clear-reports-a-kept-latch"
+  ],
+  "tag": "r17-mutants",
+  "retention_days": 7
+}

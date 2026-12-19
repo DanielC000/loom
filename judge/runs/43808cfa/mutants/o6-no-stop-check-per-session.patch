@@ -1,0 +1,14 @@
+diff --git a/crates/loom/src/rate_limit/watcher.rs b/crates/loom/src/rate_limit/watcher.rs
+index 7ac6b8072..2bf2404b8 100644
+--- a/crates/loom/src/rate_limit/watcher.rs
++++ b/crates/loom/src/rate_limit/watcher.rs
+@@ -55,9 +55,6 @@ impl<H: RateLimitHost + 'static> RateLimitWatcher<H> {
+     pub async fn tick(&self, now_ms: f64) -> Result<TickReport, StoreError> {
+         let mut report = TickReport::default();
+         for session in self.store.session_rate_limit_episodes().await? {
+-            if self.cancel.is_cancelled() {
+-                return Ok(report);
+-            }
+             if !self.host.is_alive(&session.id) {
+                 continue;
+             }

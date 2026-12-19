@@ -1,0 +1,17 @@
+RAM-GATE FreePhysicalMemory=1125596KB min=524288KB waited=0s at 2026-12-05T22:48:59.254Z
+mutant rotation-stamp: file=crates/loom-gateway/src/token_sockets.rs filter=token_sockets::
+find:    store.gateway_token_record(id.to_owned()).await.unwrap().unwrap().hash
+replace: store.gateway_token_record(id.to_owned()).await.unwrap().unwrap().token.rotated_at.unwrap_or_default().into()
+find2:    Ok(Some(record)) if record.hash != *generation => Err
+replace2: Ok(Some(record)) if Secret::from(record.token.rotated_at.clone().unwrap_or_default()) != *generation => Err
+find-count=1
+find2-count=1
+test token_sockets::tests::the_socket_is_registered_before_the_token_is_read_so_a_change_during_the_read_still_closes_it ... FAILED
+test token_sockets::tests::a_rotation_in_the_same_millisecond_as_the_verified_one_is_still_seen ... FAILED
+thread 'token_sockets::tests::the_socket_is_registered_before_the_token_is_read_so_a_change_during_the_read_still_closes_it' (2930494) panicked at crates/loom-gateway/src/token_sockets.rs:292:91:
+thread 'token_sockets::tests::a_rotation_in_the_same_millisecond_as_the_verified_one_is_still_seen' (2930490) panicked at crates/loom-gateway/src/token_sockets.rs:251:9:
+test result: FAILED. 4 passed; 2 failed; 0 ignored; 0 measured; 295 filtered out; finished in 0.03s
+error: test failed, to rerun pass `-p loom-gateway --lib`
+CARGO-EXIT=101
+restored-diff=none
+EXIT=0

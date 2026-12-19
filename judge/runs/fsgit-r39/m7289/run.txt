@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=11068196KB min=2621440KB waited=0s at 2026-12-13T09:15:49.683Z
+OK   m7289-solo-guard-normalises-only-the-projects-path-noop-order-r39  exit=1  killed (rule-3 confirmed) by landing-advances-the-watermark-after-a-no-op-rebind-to-the-trailing-separator-spelling-and-back-to-the-plain-repo-while-the-gate-runs: x the watermark advanced from the seed tip to the landed tip -- expected [true,true,{"branch":"master","sha":"d3de5338420ac3405c6092aac9f97b7d3334bf07  274s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

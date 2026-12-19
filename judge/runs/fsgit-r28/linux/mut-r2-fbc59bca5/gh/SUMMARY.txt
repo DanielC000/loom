@@ -1,0 +1,14 @@
+sourceTree=996211f39321f82e8e3a52e878775b838f437612
+completeness=UNCHECKED, a --tree run has no request to plan from
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+linux-m00-control-identity	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=fbc59bca50de04a5a2966263dda624a06f1eadca	run=unset.unset
+linux-m6494-a-restarted-daemon-does-not-treat-a-terminal-card-as-a-finished-merg	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=fbc59bca50de04a5a2966263dda624a06f1eadca	run=unset.unset
+linux-m6495-the-git-writer-commit-is-not-admitted-through-the-canonical-index-lo	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=fbc59bca50de04a5a2966263dda624a06f1eadca	run=unset.unset
+linux-m6498-the-worktree-cut-is-not-admitted-through-the-canonical-index-lock	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=fbc59bca50de04a5a2966263dda624a06f1eadca	run=unset.unset
+linux-m6499-the-batch-pin-follows-the-live-checkout-instead-of-the-watermark	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=fbc59bca50de04a5a2966263dda624a06f1eadca	run=unset.unset
+linux-m6502-the-diverted-batch-refusal-carries-no-fallback-list	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=fbc59bca50de04a5a2966263dda624a06f1eadca	run=unset.unset
+linux-m6503-the-solo-merge-answer-carries-no-op-id	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=fbc59bca50de04a5a2966263dda624a06f1eadca	run=unset.unset
+linux-m6504-control-identity-fsgit-r28-fix-round-scenarios	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=fbc59bca50de04a5a2966263dda624a06f1eadca	run=unset.unset
+linux-m6505-the-batch-pin-follows-the-live-checkout-seen-by-the-during-gate-scen	EXIT=1	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=fbc59bca50de04a5a2966263dda624a06f1eadca	run=unset.unset

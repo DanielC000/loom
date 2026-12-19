@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m6700-the-several-file-weaker-pass-loses-its-one-retry-clause",
+  "firstPass": "killed",
+  "scenario": "merge-batch-retries-two-failing-files-together-in-one-retry-and-words-the-pass-for-both",
+  "check": "the answer names both files, that the retry passed, and the two-file weaker-pass wording with the batch clause -- expected [\"flaky-two-a,flaky-two-b\",true,\"⚠ WEAKER PASS: the first gate attempt failed; passed only after retrying 2 files together in ONE isolated retry ('flaky-two-a', 'flaky-two-b'). The cause is n",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the answer names both files, that the retry passed, and the two-file weaker-pass wording with the batch clause -- expected [\"flaky-two-a,flaky-two-b\",true,\"⚠ WEAKER PASS: the first gate attempt failed; passed only after retrying 2 files together in ONE isolated retry ('flaky-two-a', 'flaky-two-b'). The cause is n",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the answer names both files, that the retry passed, and the two-file weaker-pass wording with the batch clause -- expected [\"flaky-two-a,flaky-two-b\",true,\"⚠ WEAKER PASS: the first gate attempt failed; passed only after retrying 2 files together in ONE isolated retry ('flaky-two-a', 'flaky-two-b'). The cause is n",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "80dccf9a17d9b9c66a66c9eb0452c0026790ba3b",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-10T03:05:19.230Z"
+ }
+]

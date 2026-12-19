@@ -1,0 +1,71 @@
+RAM-GATE FreePhysicalMemory=4765784KB min=524288KB waited=0s at 2026-12-12T10:10:16.803Z
+judgebox run, commit 58d5a3d7b5d40154ff45a7b34aeceb3869c723ad tree 2e56280312c9bd0223136d1dcf64a09eb771ca88 (card 4e4df2a2, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: cargo fmt --all -- --check
+MEM MemAvailable: 11098248 kB
+Diff in <home>/loom-judge/4e4df2a2-fmt-2391/crates/loom/src/spawn/hook_consumer/tests.rs:93:
+         .unwrap();
+     let registry = SessionRegistry::new(Arc::new(Quiet));
+     let seen = Arc::new(Seen { store: store.clone(), runtime: Handle::current(), rows: Mutex::default() });
+-    let hooks = SessionHooks::new(registry.clone(), Arc::new(SessionRuns::default()), Handle::current(), store.clone(), seen.clone()).with_seams(seams);
++    let hooks = SessionHooks::new(registry.clone(), Arc::new(SessionRuns::default()), Handle::current(), store.clone(), seen.clone())
++        .with_seams(seams);
+     Rig { store, registry, seen, hooks, _fx: fx }
+ }
+ 
+Diff in <home>/loom-judge/4e4df2a2-fmt-2391/crates/loom/src/spawn/hook_consumer/tests.rs:306:
+ /// CR MINOR-1: a capture queued behind the barrier does not write for a run that ended while it waited.
+ #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+ async fn a_capture_held_back_while_its_run_ends_writes_nothing_afterwards() {
+-    let rig = rig_with("hook-ended", Seams::with_hold(Hold { reached: tokio::sync::Notify::new(), release: tokio::sync::Semaphore::new(0) })).await;
++    let rig =
++        rig_with("hook-ended", Seams::with_hold(Hold { reached: tokio::sync::Notify::new(), release: tokio::sync::Semaphore::new(0) }))
++            .await;
+     let (child, fake) = fake_child();
+     let handle = rig.registry.adopt("s1", child, SessionConfig::default()).unwrap();
+     session_start(&rig, "s1", Some("eng-1"));
+Diff in <home>/loom-judge/4e4df2a2-fmt-2391/crates/loom/src/spawn/hook_consumer/tests.rs:363:
+         assert_eq!(ingress.submit(HookEvent::new("s1".to_owned(), json!({ "hook_event_name": "Stop" }), 10)), Admission::Queued);
+     }
+     let start = json!({ "hook_event_name": "SessionStart", "session_id": "eng-1" });
+-    assert_eq!(ingress.submit(HookEvent::new("s1".to_owned(), start, 10)), Admission::Queued, "the share is full and the hook is still admitted");
++    assert_eq!(
++        ingress.submit(HookEvent::new("s1".to_owned(), start, 10)),
++        Admission::Queued,
++        "the share is full and the hook is still admitted"
++    );
+     let drain = tokio::spawn({
+         let ingress = ingress.clone();
+         async move { ingress.drain().await }
+Diff in <home>/loom-judge/4e4df2a2-fmt-2391/crates/loom-engine/src/lib.rs:80:
+     WrittenSettings, DECISION_RECORD_STORE_KINDS,
+ };
+ pub use transcript::{
+-    encode_project_dir, engine_transcript_path, is_engine_session_id, line_timestamp, list_all_transcript_ids, parse_transcript_file, read_transcript,
+-    TranscriptResolver, TranscriptTurn, TurnRole, RESOLVED_PATH_CACHE_MAX, TOOL_RESULT_BODY_CAP,
++    encode_project_dir, engine_transcript_path, is_engine_session_id, line_timestamp, list_all_transcript_ids, parse_transcript_file,
++    read_transcript, TranscriptResolver, TranscriptTurn, TurnRole, RESOLVED_PATH_CACHE_MAX, TOOL_RESULT_BODY_CAP,
+ };
+ pub use trust_lock::{HostLockPlatform, LockPlatform, LockStat, LockedRun, TrustLock};
+ 
+Diff in <home>/loom-judge/4e4df2a2-fmt-2391/crates/loom-gateway/src/hook_queue.rs:520:
+         let body = "x".repeat(10_000);
+         let hook = json!({ "hook_event_name": "SessionStart", "session_id": "engine-1", "cwd": body, "transcript_path": "p" });
+         assert_eq!(q.push(HookEvent::new("s".into(), hook, 10_000)), Admission::Shrunk);
+-        let watched = json!({ "hook_event_name": "PreToolUse", "tool_name": "mcp__x__wake_me", "tool_input": { "k": body }, "session_id": "no" });
++        let watched =
++            json!({ "hook_event_name": "PreToolUse", "tool_name": "mcp__x__wake_me", "tool_input": { "k": body }, "session_id": "no" });
+         assert_eq!(q.push(HookEvent::new("s".into(), watched, 10_000)), Admission::Shrunk);
+         let (first, second) = (q.pop().map(|e| (e.hook, e.bytes)), q.pop().map(|e| (e.hook, e.bytes)));
+         assert_eq!(first.as_ref().map(|f| &f.0), Some(&json!({ "hook_event_name": "SessionStart", "session_id": "engine-1" })));
+Diff in <home>/loom-judge/4e4df2a2-fmt-2391/crates/loom-gateway/src/lib.rs:60:
+ pub use bearer::{api_key_bearer, api_key_from_bearer, gateway_token_from_bearer, AuthError, Lookup, TokenRecords};
+ pub use config_routes::{ClearGateOwed, ConfigContext, MergeGateCadenceSink, NoVaultRescan, SharedVaultRoots};
+ pub use fleet::{Connection, FleetHub};
+-pub use hook::{tokens_match, Discarded, HookConsumer, HookEvent, HookIngress, HookTokens, Limits, NoSessions, HOOK_QUEUE_CAPACITY};
+ pub use guard::LogGate;
++pub use hook::{tokens_match, Discarded, HookConsumer, HookEvent, HookIngress, HookTokens, Limits, NoSessions, HOOK_QUEUE_CAPACITY};
+ pub use hook_queue::{logged_session, Admission, WATCHED_TOOLS};
+ pub use listener::{serve_listening, serve_with_remote, Opened};
+ pub use loom_authz::Tier;
+EXIT-fmt=1
+EXIT=1

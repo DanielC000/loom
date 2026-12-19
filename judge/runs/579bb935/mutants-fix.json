@@ -1,0 +1,5 @@
+[
+  {"id":"m6851","name":"the-recheck-ignores-a-park","file":"crates/loom/src/recover/recheck.rs","old":"    if store.session_is_worker_parked(worker.id.clone()).await? {","new":"    if false && store.session_is_worker_parked(worker.id.clone()).await? {","crate":"loom","test":"boot_order","filter":"the_recheck"},
+  {"id":"m6852","name":"the-recheck-ignores-a-recycle-successor","file":"crates/loom/src/recover/recheck.rs","old":"    if store.session_has_successor(worker.id).await? {","new":"    if false && store.session_has_successor(worker.id).await? {","crate":"loom","test":"boot_order","filter":"the_recheck"},
+  {"id":"m6853","name":"a-sticky-merged-sha-bars-a-worker-the-column-says-is-open","file":"crates/loom/src/recover/recheck.rs","old":"            Some(task) => in_terminal_lane(store, &worker.project_id, &task).await?,","new":"            Some(task) => task.merged_sha.is_some() || in_terminal_lane(store, &worker.project_id, &task).await?,","crate":"loom","test":"boot_order","filter":"the_recheck"}
+]

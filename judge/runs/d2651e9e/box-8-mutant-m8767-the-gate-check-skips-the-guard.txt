@@ -1,0 +1,58 @@
+RAM-GATE FreePhysicalMemory=27252524KB min=524288KB waited=1s at 2026-12-19T13:37:28.473Z
+judgebox run, commit b42fcd29251a194d0091611ebf36ed91d1984495 tree 5a0086d5826b6da55ad3bf80e4c56c5c62e12d76 (card d2651e9e, leg mutant-m8767-the-gate-check-skips-the-guard, fresh git archive via box-cargo-leg.sh, --locked, nice 10)
+DISK-FREE-KB 98324028
+MEM MemAvailable: 11285940 kB
+patching file crates/loom/src/home_guard.rs
+   Compiling loom-fspath v0.0.0 (<home>/loom-judge/d2651e9e-mutant-m8767-the-gate-check-skips-the-guard-7101/crates/loom-fspath)
+   Compiling loom-pty v0.0.0 (<home>/loom-judge/d2651e9e-mutant-m8767-the-gate-check-skips-the-guard-7101/crates/loom-pty)
+   Compiling loom-sqlite-handle v0.0.0 (<home>/loom-judge/d2651e9e-mutant-m8767-the-gate-check-skips-the-guard-7101/crates/loom-sqlite-handle)
+   Compiling loom v0.0.0 (<home>/loom-judge/d2651e9e-mutant-m8767-the-gate-check-skips-the-guard-7101/crates/loom)
+   Compiling loom-contract v0.0.0 (<home>/loom-judge/d2651e9e-mutant-m8767-the-gate-check-skips-the-guard-7101/crates/loom-contract)
+   Compiling loom-authz v0.0.0 (<home>/loom-judge/d2651e9e-mutant-m8767-the-gate-check-skips-the-guard-7101/crates/loom-authz)
+   Compiling loom-session v0.0.0 (<home>/loom-judge/d2651e9e-mutant-m8767-the-gate-check-skips-the-guard-7101/crates/loom-session)
+   Compiling loom-skills v0.0.0 (<home>/loom-judge/d2651e9e-mutant-m8767-the-gate-check-skips-the-guard-7101/crates/loom-skills)
+   Compiling loom-setup-host v0.0.0 (<home>/loom-judge/d2651e9e-mutant-m8767-the-gate-check-skips-the-guard-7101/crates/loom-setup-host)
+   Compiling loom-store v0.0.0 (<home>/loom-judge/d2651e9e-mutant-m8767-the-gate-check-skips-the-guard-7101/crates/loom-store)
+   Compiling loom-keys v0.0.0 (<home>/loom-judge/d2651e9e-mutant-m8767-the-gate-check-skips-the-guard-7101/crates/loom-keys)
+   Compiling loom-engine v0.0.0 (<home>/loom-judge/d2651e9e-mutant-m8767-the-gate-check-skips-the-guard-7101/crates/loom-engine)
+   Compiling loom-mcp v0.0.0 (<home>/loom-judge/d2651e9e-mutant-m8767-the-gate-check-skips-the-guard-7101/crates/loom-mcp)
+   Compiling loom-gateway v0.0.0 (<home>/loom-judge/d2651e9e-mutant-m8767-the-gate-check-skips-the-guard-7101/crates/loom-gateway)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 45.93s
+     Running unittests src/lib.rs (<home>/loom-judge/d2651e9e-target/debug/deps/loom-bcff52a59a79df69)
+
+running 4 tests
+test boot::pin_tests::usage_gate::a_swap_no_assertion_has_seen_yet_holds_the_gate_and_marks_the_home_refused ... FAILED
+test boot::pin_tests::usage_gate::a_refused_cap_record_holds_the_gate_and_the_hold_outlives_the_swap ... ok
+test boot::pin_tests::usage_gate::an_unswapped_home_leaves_the_gate_as_the_record_and_the_window_say ... ok
+test boot::pin_tests::usage_gate::a_gate_read_after_the_store_closed_holds_and_does_not_mark_the_home_refused ... FAILED
+
+failures:
+
+---- boot::pin_tests::usage_gate::a_swap_no_assertion_has_seen_yet_holds_the_gate_and_marks_the_home_refused stdout ----
+
+thread 'boot::pin_tests::usage_gate::a_swap_no_assertion_has_seen_yet_holds_the_gate_and_marks_the_home_refused' (953415) panicked at crates/loom/src/boot/pin_tests/usage_gate.rs:70:5:
+assertion `left == right` failed: a swapped home left the gate open
+  left: Ok(false)
+ right: Ok(true)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- boot::pin_tests::usage_gate::a_gate_read_after_the_store_closed_holds_and_does_not_mark_the_home_refused stdout ----
+
+thread 'boot::pin_tests::usage_gate::a_gate_read_after_the_store_closed_holds_and_does_not_mark_the_home_refused' (953413) panicked at crates/loom/src/boot/pin_tests/usage_gate.rs:103:5:
+assertion `left == right` failed: a released pin left the gate open
+  left: Ok(false)
+ right: Ok(true)
+
+
+failures:
+    boot::pin_tests::usage_gate::a_gate_read_after_the_store_closed_holds_and_does_not_mark_the_home_refused
+    boot::pin_tests::usage_gate::a_swap_no_assertion_has_seen_yet_holds_the_gate_and_marks_the_home_refused
+
+test result: FAILED. 2 passed; 2 failed; 0 ignored; 0 measured; 1352 filtered out; finished in 0.34s
+
+error: test failed, to rerun pass `-p loom --lib`
+error: 1 target failed:
+    `-p loom --lib`
+EXIT-mutant-m8767-the-gate-check-skips-the-guard=101
+EXIT-leg-mutant-m8767-the-gate-check-skips-the-guard=101
+EXIT=101

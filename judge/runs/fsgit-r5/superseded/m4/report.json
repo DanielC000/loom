@@ -1,0 +1,90 @@
+[
+ {
+  "id": "m2159-a-held-branch-owes-no-range",
+  "firstPass": "killed",
+  "scenario": "merge-batch-retained-branch-lands-only-the-late-range-it-owes-and-releases-the-hold",
+  "check": "(review) the late range is shown on its own: both tips, one file extra-a.txt, one deletion and no insertion -- expected [\"b302be9073243cee85853f13770a16cdbd7dcfce\",\"a6ea4fbd341fc53405ecda61efc2e5630de",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(review) the late range is shown on its own: both tips, one file extra-a.txt, one deletion and no insertion -- expected [\"a0421ccd2ea1ab641c14d969102e3c4a12b1791b\",\"1926ddc12e50559351c37bdfbf5c66b9191",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(review) the late range is shown on its own: both tips, one file extra-a.txt, one deletion and no insertion -- expected [\"2db0fca4642d2d2b698334dc9a92fedaa6fe22e1\",\"ef5500ffcca2ecbbe736b30437dd6e898ae",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "13620a3c0692f3cb403329162a736c94a492c8c9",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T18:05:04.324Z"
+ },
+ {
+  "id": "m2160-a-rewritten-held-branch-is-landed-anyway",
+  "firstPass": "killed",
+  "scenario": "merge-batch-retained-branch-rewritten-is-refused-as-held-and-nothing-lands",
+  "check": "(rewritten) the review presents no late range and warns that the held branch was rewritten -- expected [null,true] got [null,false]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(rewritten) the review presents no late range and warns that the held branch was rewritten -- expected [null,true] got [null,false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(rewritten) the review presents no late range and warns that the held branch was rewritten -- expected [null,true] got [null,false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "13620a3c0692f3cb403329162a736c94a492c8c9",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T18:05:04.324Z"
+ }
+]

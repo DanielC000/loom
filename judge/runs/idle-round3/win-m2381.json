@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m2381-the-did-not-report-notice-grows-a-trailing-clause",
+  "firstPass": "killed",
+  "scenario": "idle-notice-for-a-tasked-child-of-a-manager-that-a-boot-demoted-from-the-retired-operator-role-names-its-task-and-whether-it-reported",
+  "check": "the child that never reported: the whole did-NOT-report copy naming its task, to its closing clause -- [loom:worker-idle] worker 9ad651c4-8053-4891-9d33-7015d8065ac6 (task 9865581f-79e2-4880-8543-8016",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the child that never reported: the whole did-NOT-report copy naming its task, to its closing clause -- [loom:worker-idle] worker af6ad960-deec-42c8-96a2-871f88475342 (task 43b3d2d6-eaa1-45da-8228-e548",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the child that never reported: the whole did-NOT-report copy naming its task, to its closing clause -- [loom:worker-idle] worker 370cc8fa-f1e9-4ed6-8dcf-a59c46688f0a (task 70763fb9-29d0-409e-b21b-3f4f",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "345c9ca7c9146c7f8f32f29cf5d6b822717911a0",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T22:33:47.175Z"
+ }
+]

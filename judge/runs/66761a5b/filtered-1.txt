@@ -1,0 +1,359 @@
+RAM-GATE FreePhysicalMemory=6062720KB min=524288KB waited=0s at 2026-12-11T03:54:31.982Z
+judgebox run, commit 897bba8d3edda4a169ffe46f2ddf37ae24a0df56 tree ec7fc456a919e273d6c392e1914de063ffacfc25 (card 66761a5b, leg filtered, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: LOOM_TEST_NO_SKIP=1 nice -n 10 cargo test -p loom --locked -j 4 --no-fail-fast -- cmd_shim prepare
+MEM MemAvailable: 10887776 kB
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling libc v0.2.191
+   Compiling cfg-if v1.0.5
+   Compiling pin-project-lite v0.2.17
+   Compiling typenum v1.20.1
+   Compiling itoa v1.0.19
+   Compiling bytes v1.12.1
+   Compiling stable_deref_trait v1.2.1
+   Compiling version_check v0.9.5
+   Compiling syn v3.0.10
+   Compiling memchr v2.8.3
+   Compiling generic-array v0.14.7
+   Compiling serde_core v1.0.229
+   Compiling errno v0.3.15
+   Compiling syn v2.0.119
+   Compiling futures-core v0.3.34
+   Compiling smallvec v1.16.5
+   Compiling signal-hook-registry v1.4.8
+   Compiling mio v1.2.5
+   Compiling socket2 v0.6.5
+   Compiling once_cell v1.21.4
+   Compiling foldhash v0.2.0
+   Compiling hashbrown v0.17.1
+   Compiling crypto-common v0.1.7
+   Compiling utf_types v1.0.0
+   Compiling serde v1.0.229
+   Compiling litemap v0.8.3
+   Compiling find-msvc-tools v0.1.15
+   Compiling writeable v0.6.4
+   Compiling shlex v2.0.1
+   Compiling utf8_iter v1.1.0
+   Compiling cc v1.11.2
+   Compiling synstructure v0.14.0
+   Compiling icu_normalizer_data v2.4.0
+   Compiling icu_properties_data v2.4.0
+   Compiling zmij v1.0.23
+   Compiling tracing-core v0.1.36
+   Compiling thiserror v2.0.21
+   Compiling zerofrom-derive v0.1.8
+   Compiling yoke-derive v0.8.4
+   Compiling zerovec-derive v0.11.7
+   Compiling displaydoc v0.2.7
+   Compiling tokio-macros v2.7.2
+   Compiling serde_derive v1.0.229
+   Compiling zerofrom v0.1.8
+   Compiling serde_json v1.0.154
+   Compiling yoke v0.8.4
+   Compiling equivalent v1.0.3
+   Compiling zerovec v0.11.9
+   Compiling zerotrie v0.2.5
+   Compiling tokio v1.54.1
+   Compiling indexmap v2.14.2
+   Compiling tinystr v0.8.5
+   Compiling icu_locale_core v2.4.0
+   Compiling potential_utf v0.1.6
+   Compiling icu_collections v2.4.0
+   Compiling icu_provider v2.4.0
+   Compiling tracing-attributes v0.1.31
+   Compiling thiserror-impl v2.0.21
+   Compiling http v1.5.0
+   Compiling percent-encoding v2.3.2
+   Compiling futures-sink v0.3.34
+   Compiling form_urlencoded v1.2.2
+   Compiling futures-channel v0.3.34
+   Compiling icu_properties v2.4.0
+   Compiling icu_normalizer v2.4.0
+   Compiling tracing v0.1.44
+   Compiling futures-macro v0.3.34
+   Compiling slab v0.4.12
+   Compiling futures-io v0.3.34
+   Compiling futures-task v0.3.34
+   Compiling idna_adapter v1.2.2
+   Compiling cpufeatures v0.2.17
+   Compiling log v0.4.35
+   Compiling getrandom v0.3.4
+   Compiling unicode-general-category v1.1.0
+   Compiling futures-util v0.3.34
+   Compiling idna v1.1.0
+   Compiling http-body v1.1.0
+   Compiling hybrid-array v0.4.15
+   Compiling zerocopy v0.8.66
+   Compiling rand_core v0.10.1
+   Compiling subtle v2.6.1
+   Compiling bitflags v2.13.2
+   Compiling tinyvec v1.13.3
+   Compiling getrandom v0.4.3
+   Compiling url v2.5.8
+   Compiling unicode-normalization v0.1.24
+   Compiling httparse v1.10.1
+   Compiling zeroize v1.9.2
+   Compiling autocfg v1.5.1
+   Compiling cpufeatures v0.3.1
+   Compiling loom-contract v0.0.0 (<home>/loom-judge/66761a5b-filtered-17884/crates/loom-contract)
+   Compiling num-traits v0.2.19
+   Compiling crypto-common v0.2.2
+   Compiling block-buffer v0.12.1
+   Compiling ring v0.17.14
+   Compiling cfg_aliases v0.1.1
+   Compiling pkg-config v0.3.34
+   Compiling const-oid v0.10.3
+   Compiling thiserror v1.0.69
+   Compiling vcpkg v0.2.15
+   Compiling tower-service v0.3.3
+   Compiling digest v0.11.3
+   Compiling nix v0.28.0
+   Compiling libsqlite3-sys v0.40.0
+   Compiling rand_core v0.9.5
+   Compiling http-body-util v0.1.5
+   Compiling thiserror-impl v1.0.69
+   Compiling ppv-lite86 v0.2.21
+   Compiling inout v0.1.4
+   Compiling block-buffer v0.10.4
+   Compiling ref-cast v1.0.27
+   Compiling anyhow v1.0.104
+   Compiling digest v0.10.7
+   Compiling cipher v0.4.4
+   Compiling rand_chacha v0.9.0
+   Compiling sha2 v0.11.1
+   Compiling uuid v1.29.2
+   Compiling universal-hash v0.5.1
+   Compiling ref-cast-impl v1.0.27
+   Compiling serde_derive_internals v0.30.0
+   Compiling getrandom v0.2.17
+   Compiling base64 v0.23.1
+   Compiling untrusted v0.9.0
+   Compiling opaque-debug v0.3.1
+   Compiling polyval v0.6.2
+   Compiling schemars_derive v1.2.3
+   Compiling chrono v0.4.45
+   Compiling rand v0.9.5
+   Compiling sha1 v0.10.7
+   Compiling filedescriptor v0.8.3
+   Compiling futures-executor v0.3.34
+   Compiling chacha20 v0.10.2
+   Compiling rustls-pki-types v1.16.0
+   Compiling hashlink v0.12.2
+   Compiling serde_path_to_error v0.1.20
+   Compiling serial2 v0.2.39
+   Compiling downcast-rs v1.2.1
+   Compiling rustls v0.23.47
+   Compiling httpdate v1.0.3
+   Compiling dyn-clone v1.0.20
+   Compiling sync_wrapper v1.0.2
+   Compiling fallible-iterator v0.3.0
+   Compiling data-encoding v2.11.1
+   Compiling atomic-waker v1.1.2
+   Compiling rmcp v3.10.0
+   Compiling shell-words v1.1.1
+   Compiling tower-layer v0.3.3
+   Compiling fallible-streaming-iterator v0.1.9
+   Compiling tungstenite v0.29.0
+   Compiling portable-pty v0.9.0
+   Compiling hyper v1.12.0
+   Compiling schemars v1.2.3
+   Compiling rustls-webpki v0.103.17
+   Compiling rand v0.10.4
+   Compiling futures v0.3.34
+   Compiling ghash v0.5.1
+   Compiling aes v0.8.4
+   Compiling ctr v0.9.2
+   Compiling sse-stream v0.2.6
+   Compiling tokio-util v0.7.20
+   Compiling tokio-stream v0.1.19
+   Compiling async-trait v0.1.92
+   Compiling rusqlite v0.43.0
+   Compiling aead v0.5.2
+   Compiling pastey v0.2.3
+   Compiling ryu v1.0.23
+   Compiling mime v0.3.18
+   Compiling regex-syntax v0.8.11
+   Compiling axum-core v0.5.6
+   Compiling serde_urlencoded v0.7.1
+   Compiling loom-store v0.0.0 (<home>/loom-judge/66761a5b-filtered-17884/crates/loom-store)
+   Compiling regex-automata v0.4.18
+   Compiling aes-gcm v0.10.3
+   Compiling hyper-util v0.1.21
+   Compiling tokio-tungstenite v0.29.0
+   Compiling loom-pty v0.0.0 (<home>/loom-judge/66761a5b-filtered-17884/crates/loom-pty)
+   Compiling tower v0.5.3
+   Compiling loom-skills v0.0.0 (<home>/loom-judge/66761a5b-filtered-17884/crates/loom-skills)
+   Compiling loom-setup-host v0.0.0 (<home>/loom-judge/66761a5b-filtered-17884/crates/loom-setup-host)
+   Compiling lazy_static v1.5.1
+   Compiling matchit v0.8.4
+   Compiling base64 v0.22.1
+   Compiling axum v0.8.9
+   Compiling sharded-slab v0.1.7
+   Compiling tokio-rustls v0.26.6
+   Compiling matchers v0.2.0
+   Compiling loom-keys v0.0.0 (<home>/loom-judge/66761a5b-filtered-17884/crates/loom-keys)
+   Compiling loom-mcp v0.0.0 (<home>/loom-judge/66761a5b-filtered-17884/crates/loom-mcp)
+   Compiling tracing-log v0.2.0
+   Compiling thread_local v1.1.10
+   Compiling nu-ansi-term v0.50.3
+   Compiling loom-authz v0.0.0 (<home>/loom-judge/66761a5b-filtered-17884/crates/loom-authz)
+   Compiling tracing-subscriber v0.3.23
+   Compiling loom-session v0.0.0 (<home>/loom-judge/66761a5b-filtered-17884/crates/loom-session)
+   Compiling loom-gateway v0.0.0 (<home>/loom-judge/66761a5b-filtered-17884/crates/loom-gateway)
+   Compiling loom-engine v0.0.0 (<home>/loom-judge/66761a5b-filtered-17884/crates/loom-engine)
+   Compiling sysinfo v0.40.5
+   Compiling loom v0.0.0 (<home>/loom-judge/66761a5b-filtered-17884/crates/loom)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1m 19s
+     Running unittests src/lib.rs (target/debug/deps/loom-85179371e033c5c7)
+
+running 58 tests
+test spawn::cmd_shim::tests::a_file_without_the_dp0_lookup_is_refused ... ok
+test spawn::cmd_shim::tests::a_decoy_invocation_behind_a_remark_does_not_count ... ok
+test spawn::cmd_shim::tests::a_pnpm_style_shim_with_two_invocations_is_refused ... ok
+test spawn::cmd_shim::tests::a_non_script_entry_is_refused ... ok
+test spawn::cmd_shim::tests::a_real_npm_shim_resolves_to_its_entry_beside_it ... ok
+test spawn::cmd_shim::tests::a_node_exe_beside_the_shim_wins_over_the_fallback ... ok
+test spawn::cmd_shim::tests::a_second_copy_of_the_block_is_refused_as_ambiguous ... ok
+test spawn::cmd_shim::tests::an_entry_that_climbs_out_of_the_shim_directory_is_refused ... ok
+test spawn::cmd_shim::tests::another_interpreter_or_interpreter_flags_are_refused ... ok
+test spawn::cmd_shim::tests::only_a_windows_cmd_or_bat_needs_the_shim_path ... ok
+test spawn::cmd_shim::tests::bare_line_feeds_and_mjs_and_cjs_entries_are_accepted ... ok
+test spawn::cmd_shim::tests::no_node_anywhere_is_refused ... ok
+test recover::execute::tests::a_task_that_landed_after_prepare_is_not_resumed_and_counts_as_not_resumed ... ok
+test spawn::prepare::tests::a_corrupt_engine_config_is_refused_once_after_one_pause_and_left_untouched ... ok
+test spawn::prepare::tests::a_relative_hook_assets_directory_is_refused_and_leaves_no_settings_file ... ok
+test spawn::cmd_shim::tests::a_shim_on_disk_finds_node_through_the_path_when_none_sits_beside_it ... ok
+test spawn::prepare::tests::a_missing_claude_executable_refuses_before_anything_is_written ... ok
+test spawn::prepare::tests::a_free_lock_reports_no_degrade ... ok
+test spawn::prepare::tests::a_shape_failure_is_logged_without_the_context_that_names_the_file ... ok
+test spawn::prepare::tests::a_trust_error_names_its_kind_and_never_its_path ... ok
+test spawn::prepare::tests::a_cmd_that_is_not_a_standard_npm_shim_is_spawned_as_it_stands ... ok
+test spawn::prepare::tests::a_real_mcp_token_forces_the_file_even_with_no_capability_secret ... ok
+test spawn::prepare::tests::a_world_read_for_another_project_is_refused_before_anything_is_written ... ok
+test spawn::prepare::tests::a_world_read_for_another_role_is_refused_before_anything_is_written ... ok
+test spawn::prepare::tests::a_failing_mcp_config_write_removes_the_settings_file_already_written ... ok
+test spawn::prepare::tests::a_config_that_heals_during_the_pause_lets_the_second_attempt_succeed ... ok
+test spawn::prepare::tests::a_spawn_trusts_the_directory_writes_both_files_and_returns_the_spec ... ok
+test spawn::prepare::tests::a_secret_in_the_map_alone_forces_the_file_whether_it_is_an_env_value_or_a_header ... ok
+test spawn::prepare::tests::a_windows_cmd_shim_is_spawned_as_node_and_its_entry_with_the_argv_after_it ... ok
+test spawn::prepare::tests::deny::another_role_gets_no_other_project_rules ... ok
+test spawn::prepare::tests::a_world_read_for_the_spawns_own_project_is_accepted ... ok
+test spawn::prepare::tests::deny::a_settings_directory_that_is_a_symlink_is_denied_under_its_real_path_too ... ok
+test spawn::prepare::tests::deny::a_worker_is_denied_every_other_projects_transcripts_and_the_reserved_homes_are_among_them ... ok
+test spawn::prepare::tests::deny::a_rebound_platform_home_is_denied_at_its_own_root_for_a_role_that_is_not_exempt ... ok
+test spawn::prepare::tests::an_installed_claude_too_old_for_the_name_flag_gets_none ... ok
+test spawn::prepare::tests::env::the_daemon_pinned_names_and_the_project_work_dir_are_set_after_the_merge ... ok
+test spawn::prepare::tests::env::a_skills_failure_is_logged_without_a_path_reported_as_data_and_never_stops_the_spawn ... ok
+test spawn::prepare::tests::env::a_project_id_that_is_not_a_plain_token_is_refused ... ok
+test spawn::prepare::tests::deny::no_platform_home_adds_no_rebound_rule ... ok
+test spawn::prepare::tests::env::the_env_scrub_warnings_are_logged_by_name_and_never_with_a_value ... ok
+test spawn::prepare::tests::a_command_line_over_the_windows_limit_is_refused_and_removes_its_files ... ok
+test spawn::prepare::tests::env::a_clean_skills_delivery_reports_nothing ... ok
+test spawn::prepare::tests::deny::the_settings_directory_and_the_home_are_denied_to_every_role ... ok
+test spawn::prepare::tests::missing_hook_assets_refuse_once_and_leave_no_settings_file ... ok
+test spawn::prepare::tests::env::an_empty_preflight_is_replaced_and_a_deliberate_one_wins ... ok
+test spawn::resolve::tests::the_prepare_parts_carry_the_resolution_and_an_empty_capability_seam ... ok
+test spawn::prepare::tests::env::the_session_env_autostart_flag_hands_the_session_the_preflight_script ... ok
+test spawn::prepare::tests::with_no_token_and_no_secret_the_servers_ride_the_command_line_and_a_stale_file_goes ... ok
+test spawn::skill_scan::tests::the_scan_reads_what_the_prepare_claimed ... ok
+test spawn::prepare::tests::the_boot_mode_the_disallow_list_and_the_name_flag_follow_their_inputs ... ok
+test spawn::prepare::tests::the_retry_pause_is_the_entropy_mapped_onto_150_to_400_milliseconds ... ok
+test spawn::prepare::tests::the_skills_the_session_claims_are_carried_for_the_permission_scan ... ok
+test spawn::prepare::tests::env::the_preflight_flag_is_read_from_the_built_env_so_the_session_env_overrides_the_daemons ... ok
+test spawn::prepare::tests::skills::the_obsidian_fragment_follows_the_sessions_own_env_and_never_the_daemons ... ok
+test spawn::prepare::tests::skills::a_capability_bound_skill_reaches_only_a_granted_session_in_its_own_worktree ... ok
+test spawn::prepare::tests::env::with_autostart_off_or_not_exactly_one_there_is_no_preflight_script ... ok
+test spawn::prepare::tests::a_lock_that_cannot_be_taken_is_reported_as_data_and_the_spawn_still_goes ... ok
+test start::tests::a_prepare_that_failed_before_the_skill_delivery_never_scans_the_working_directory ... ok
+
+test result: ok. 58 passed; 0 failed; 0 ignored; 0 measured; 561 filtered out; finished in 0.21s
+
+     Running unittests src/main.rs (target/debug/deps/loom-b7d39c38aa105c82)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/boot_order.rs (target/debug/deps/boot_order-43340e0cc5d20580)
+
+running 1 test
+test the_crash_recovery_runs_after_the_serve_is_accepting_and_not_in_prepare ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 54 filtered out; finished in 0.00s
+
+     Running tests/cap_drain_registry.rs (target/debug/deps/cap_drain_registry-831f1f72d2f7cb75)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+     Running tests/claim_builder.rs (target/debug/deps/claim_builder-31a398f013cda052)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 19 filtered out; finished in 0.00s
+
+     Running tests/env_manifest.rs (target/debug/deps/env_manifest-933c8c5ab9183289)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s
+
+     Running tests/failed_boot_release.rs (target/debug/deps/failed_boot_release-2dad5402b3e3b259)
+
+running 1 test
+test every_boot_that_fails_after_the_claim_has_freed_the_home_when_prepare_returns ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/fleet_signals.rs (target/debug/deps/fleet_signals-06b4b7bda3e30599)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+     Running tests/gitignore.rs (target/debug/deps/gitignore-53c39192c259695f)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+
+     Running tests/recycle_late.rs (target/debug/deps/recycle_late-a32e453ff17b0862)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 27 filtered out; finished in 0.00s
+
+     Running tests/resolve_spawn.rs (target/debug/deps/resolve_spawn-61d55fe6c0e19af4)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s
+
+     Running tests/session_recorder.rs (target/debug/deps/session_recorder-bfbbc90ccfa69a29)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 16 filtered out; finished in 0.00s
+
+     Running tests/skill_warning.rs (target/debug/deps/skill_warning-a8fad0eac3fa6104)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s
+
+     Running tests/spawn_world.rs (target/debug/deps/spawn_world-e8926c545c9407ce)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 0.00s
+
+   Doc-tests loom
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+EXIT-filtered=0
+EXIT=0

@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=11114612KB min=2621440KB waited=0s at 2026-12-05T20:23:06.160Z
+OK   m4893-a-resume-awaits-between-its-cap-check-and-the-resume  exit=1  killed (rule-3 confirmed) by worker-resume-at-a-full-cap-is-refused-with-the-capacity-and-never-queued-and-two-concurrent-resumes-at-one-free-slot-admit-exactly-one: x two concurrent resumes at one free slot admit exactly one and refuse the other cap-full -- expected [1,1] got [2,0]  236s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

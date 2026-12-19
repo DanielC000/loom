@@ -1,0 +1,19 @@
+{
+  "mode": "scenarios",
+  "oses": [
+    "windows",
+    "linux"
+  ],
+  "target": "rust",
+  "scenarios": [
+    "rest-loopback-port-treats-proxy-shaped-requests-as-forwarded",
+    "rest-proxy-listener-fails-closed-behind-real-reverse-proxies",
+    "rest-proxy-listener-opens-only-with-a-token-and-a-valid-config",
+    "rest-proxy-failed-token-flood-is-throttled-and-never-locks-out-a-valid-token",
+    "e2e-gateway-per-token-rate-limit",
+    "rest-daemon-without-a-web-dist-still-serves-its-api",
+    "rest-web-shell-is-served-with-an-spa-fallback-and-api-misses-stay-json"
+  ],
+  "tag": "final-rust",
+  "retention_days": 7
+}

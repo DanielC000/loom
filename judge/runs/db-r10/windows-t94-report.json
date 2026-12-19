@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m2594-a-wake-aimed-at-the-oldest-manager-is-not-redirected",
+  "firstPass": "killed",
+  "scenario": "db-resume-a-wake-aimed-at-the-oldest-of-two-recycled-managers-lands-on-the-newest-live-one-and-resumes-neither-stale-row",
+  "check": "a trigger still aimed at the oldest manager lands on the newest live one, not the middle one -- expected [\"28983db4-df70-4a6a-9fa0-7a3913932e6e\",\"85eeb23a-1a0a-4c81-8ade-1f911b983500\"] got [null,null]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a trigger still aimed at the oldest manager lands on the newest live one, not the middle one -- expected [\"8dc465ae-de36-46fb-b289-f5ed170ec8da\",\"df95efd8-037f-422d-a1ea-a90915ef0a90\"] got [null,null]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a trigger still aimed at the oldest manager lands on the newest live one, not the middle one -- expected [\"0db51b67-3ec9-4615-b253-49d69f236503\",\"a9b85859-0d87-4ea6-98c0-49d5b7f29546\"] got [null,null]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "0720662441c9bdb5f9d838049281e74ffbeb470b",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-24T09:37:01.117Z"
+ }
+]

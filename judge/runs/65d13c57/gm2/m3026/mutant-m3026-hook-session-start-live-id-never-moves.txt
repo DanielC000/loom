@@ -1,0 +1,16 @@
+judge: target=unset elements=2 daemon=/opt/hostedtoolcache/node/22.23.5/x64/bin/node <home>/work/loom/loom/packages/daemon/.judge-mutant-m3026-hook-session-start-live-id-never-moves/index.js
+reference TS contract: primary main 011789bcace073c480903e597e6c820d759b50d5 (fix(orchestration): keep the parked notice for a resent wedged message), fork point 934382b4
+FAIL  hook-engine-session-rotation-moves-the-tracked-id-files-one-event-per-rotation-and-follows-the-new-transcript  a second SessionStart hook with a different engine session id moves the session's tracked engine session id, files exactly one engine_session_rotated event naming the old and new ids under the session as its own manager with no card, a repeat of the same id files none, a further rotation files another naming the previous one, and after a rotation the daemon measures context from the new engine session's transcript rather than the abandoned one  (13 checks, 15569ms)
+        x (4) the context is read from the rotated-to transcript, input plus cache read, not the abandoned one -- expected 150010 got 1000
+        x (5) the repeat filed nothing: the two events are first-to-second and second-to-third, in that order -- expected [{"previousEngineSessionId":"177670bc-6557-41b2-b238-47e2b5ebfbea","newEngineSessionId":"engine-b-3596-mxtwfhjo-5","projectId":"3bfbb2c9-5225-4c3d-9c68-4c9017215529"},{"previousEngineSessionId":"engine-b-3596-mxtwfhjo-5","newEngineSessionId":"engine-c-3596-mxtwfnra-7","projectId":"3bfbb2c9-5225-4c3d got [{"previousEngineSessionId":"177670bc-6557-41b2-b238-47e2b5ebfbea","newEngineSessionId":"engine-b-3596-mxtwfhjo-5","projectId":"3bfbb2c9-5225-4c3d-9c68-4c9017215529"},{"previousEngineSessionId":"177670bc-6557-41b2-b238-47e2b5ebfbea","newEngineSessionId":"engine-b-3596-mxtwfhjo-5","projectId":"3bfbb2
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 13 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:3596) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] hook-engine-session-rotation-moves-the-tracked-id-files-one-event-per-rotation-and-follows-the-new-transcript: kept <home>/work/loom/loom/out-kept-failures-linux-m3026-hook-session-start-live-id-never-moves/hook-engine-session-rotation-moves-the-tracked-id-files-one-event-per-rotation-a-1797653424652.log
+
+EXIT=1

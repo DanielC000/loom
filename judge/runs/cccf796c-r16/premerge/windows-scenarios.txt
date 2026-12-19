@@ -1,0 +1,942 @@
+waiting RAM free=3144496
+waiting RAM free=3096520
+waiting RAM free=3021808
+waiting RAM free=3195780
+waiting RAM free=3370244
+waiting RAM free=323waiting RAM free=2952436
+waiting RAM free=3077500
+waiting RAM free=3091560
+waiting RAM free=3188376
+waiting RAM free=3099752
+waiting RAM free=3139212
+waiting RAM free=3023856
+waiting RAM free=3150944
+waiting RAM free=3181608
+waiting RAM free=3160096
+waiting RAM free=3240008
+waiting RAM free=3296784
+waiting RAM free=3285316
+waiting RAM free=3214584
+waiting RAM free=3132568
+waiting RAM free=3167048
+waiting RAM free=3237200
+waiting RAM free=3137404
+waiting RAM free=3091644
+waiting RAM free=3151532
+waiting RAM free=2936916
+waiting RAM free=3218012
+waiting RAM free=3033308
+waiting RAM free=3060280
+waiting RAM free=2970844
+waiting RAM free=3009036
+waiting RAM free=3167576
+waiting RAM free=3100928
+waiting RAM free=3026248
+waiting RAM free=3120092
+waiting RAM free=3214984
+waiting RAM free=2865120
+waiting RAM free=2974248
+waiting RAM free=2940372
+waiting RAM free=2876164
+waiting RAM free=2941364
+waiting RAM free=3053000
+waiting RAM free=2981600
+waiting RAM free=2894252
+waiting RAM free=3121424
+waiting RAM free=3130280
+waiting RAM free=3206744
+waiting RAM free=3127144
+waiting RAM free=3046040
+waiting RAM free=3072064
+waiting RAM free=3088748
+waiting RAM free=3205100
+waiting RAM free=3100664
+waiting RAM free=3260296
+waiting RAM free=3101820
+waiting RAM free=3094900
+waiting RAM free=3075780
+waiting RAM free=3093444
+waiting RAM free=2959360
+waiting RAM free=2886288
+waiting RAM free=3017044
+waiting RAM free=2951904
+waiting RAM free=2767140
+waiting RAM free=2965172
+waiting RAM free=2910244
+waiting RAM free=2829204
+waiting RAM free=3002812
+waiting RAM free=2922432
+waiting RAM free=2890016
+waiting RAM free=2906844
+waiting RAM free=3104492
+waiting RAM free=2969856
+waiting RAM free=2944344
+waiting RAM free=3075804
+waiting RAM free=2928496
+waiting RAM free=2802556
+waiting RAM free=3055172
+waiting RAM free=3018624
+waiting RAM free=2897704
+waiting RAM free=3010020
+waiting RAM free=2958400
+waiting RAM free=2966832
+waiting RAM free=2862592
+waiting RAM free=2905264
+waiting RAM free=2846948
+waiting RAM free=2733792
+waiting RAM free=2886784
+waiting RAM free=2695644
+waiting RAM free=2896452
+waiting RAM free=2856220
+waiting RAM free=2904772
+waiting RAM free=2897488
+waiting RAM free=2982632
+waiting RAM free=2770040
+waiting RAM free=2948400
+waiting RAM free=2966500
+waiting RAM free=2978752
+waiting RAM free=2862716
+waiting RAM free=2845328
+waiting RAM free=2831316
+waiting RAM free=3014724
+waiting RAM free=3009544
+waiting RAM free=3001520
+waiting RAM free=3036552
+waiting RAM free=2962148
+waiting RAM free=2943520
+waiting RAM free=2945848
+waiting RAM free=2982784
+waiting RAM free=3042240
+waiting RAM free=3005228
+waiting RAM free=2911276
+waiting RAM free=3045008
+waiting RAM free=2806976
+waiting RAM free=2940304
+waiting RAM free=2900100
+waiting RAM free=2743136
+waiting RAM free=2805152
+waiting RAM free=2641248
+waiting RAM free=2851740
+waiting RAM free=2922568
+waiting RAM free=2996212
+waiting RAM free=2858088
+waiting RAM free=3015444
+waiting RAM free=2949696
+waiting RAM free=2851488
+waiting RAM free=2968448
+waiting RAM free=2966072
+waiting RAM free=2730724
+waiting RAM free=2892432
+waiting RAM free=3034752
+waiting RAM free=3001768
+waiting RAM free=3078828
+waiting RAM free=3066192
+waiting RAM free=2913552
+waiting RAM free=2845472
+waiting RAM free=3051352
+waiting RAM free=2904708
+waiting RAM free=2898912
+waiting RAM free=2955212
+waiting RAM free=2829444
+waiting RAM free=2978532
+waiting RAM free=3023164
+waiting RAM free=2907424
+waiting RAM free=2884552
+waiting RAM free=2945576
+waiting RAM free=2824884
+waiting RAM free=2839364
+waiting RAM free=2885916
+waiting RAM free=2700760
+waiting RAM free=2631228
+waiting RAM free=2738752
+waiting RAM free=2878792
+waiting RAM free=2977072
+waiting RAM free=3167960
+waiting RAM free=3178748
+waiting RAM free=3165628
+waiting RAM free=3099856
+waiting RAM free=3029320
+waiting RAM free=3154628
+waiting RAM free=2995324
+waiting RAM free=3097056
+waiting RAM free=3103312
+waiting RAM free=2810972
+waiting RAM free=2985188
+waiting RAM free=3296004
+waiting RAM free=3225220
+waiting RAM free=3127016
+waiting RAM free=3242360
+waiting RAM free=3110624
+waiting RAM free=3186368
+waiting RAM free=3120376
+waiting RAM free=2965108
+waiting RAM free=3027508
+waiting RAM free=2891904
+waiting RAM free=2835048
+waiting RAM free=2957460
+waiting RAM free=2809916
+waiting RAM free=2776836
+waiting RAM free=2863588
+waiting RAM free=2959688
+waiting RAM free=2955912
+waiting RAM free=2895480
+waiting RAM free=3096148
+waiting RAM free=3026120
+waiting RAM free=3004192
+waiting RAM free=2972520
+waiting RAM free=2985852
+waiting RAM free=2899628
+waiting RAM free=2811352
+waiting RAM free=2888188
+waiting RAM free=3060372
+waiting RAM free=2975540
+waiting RAM free=2886676
+waiting RAM free=2930444
+waiting RAM free=2833592
+waiting RAM free=2870392
+waiting RAM free=3065784
+waiting RAM free=2934064
+waiting RAM free=2901420
+waiting RAM free=2840372
+waiting RAM free=2739860
+waiting RAM free=2752340
+waiting RAM free=2736964
+waiting RAM free=2666176
+waiting RAM free=2630604
+waiting RAM free=2835428
+waiting RAM free=2816616
+waiting RAM free=2758208
+waiting RAM free=3216576
+waiting RAM free=3091396
+waiting RAM free=3151076
+waiting RAM free=3120244
+waiting RAM free=3008572
+waiting RAM free=3056172
+waiting RAM free=3044924
+waiting RAM free=2968872
+waiting RAM free=3086736
+waiting RAM free=3101076
+waiting RAM free=3060728
+waiting RAM free=2932492
+waiting RAM free=2906988
+waiting RAM free=2893032
+waiting RAM free=2958520
+waiting RAM free=2966060
+waiting RAM free=2857640
+waiting RAM free=2847280
+waiting RAM free=2918968
+waiting RAM free=2850720
+waiting RAM free=2887712
+waiting RAM free=2772948
+waiting RAM free=2809588
+waiting RAM free=2852604
+waiting RAM free=2709688
+waiting RAM free=2826228
+waiting RAM free=2873192
+waiting RAM free=2659872
+waiting RAM free=2841396
+waiting RAM free=2762100
+waiting RAM free=2738200
+waiting RAM free=2858852
+waiting RAM free=2862864
+waiting RAM free=2742440
+waiting RAM free=2818064
+waiting RAM free=2737564
+waiting RAM free=2717576
+waiting RAM free=2920572
+waiting RAM free=3037360
+waiting RAM free=3017420
+waiting RAM free=2999396
+waiting RAM free=3138852
+waiting RAM free=3136268
+waiting RAM free=3188584
+waiting RAM free=3128748
+waiting RAM free=3237076
+waiting RAM free=3113892
+waiting RAM free=3151832
+waiting RAM free=2970540
+waiting RAM free=2999772
+waiting RAM free=3046088
+waiting RAM free=3132136
+waiting RAM free=3189776
+waiting RAM free=3093660
+waiting RAM free=3006880
+waiting RAM free=2991156
+waiting RAM free=2955456
+waiting RAM free=3071788
+waiting RAM free=3160912
+waiting RAM free=3070556
+waiting RAM free=3251228
+waiting RAM free=3323680
+waiting RAM free=3218692
+waiting RAM free=3199132
+waiting RAM free=3222616
+waiting RAM free=3128000
+waiting RAM free=3011032
+waiting RAM free=3086040
+waiting RAM free=3132736
+waiting RAM free=3111832
+waiting RAM free=3215696
+waiting RAM free=2977864
+waiting RAM free=3146216
+waiting RAM free=3082512
+waiting RAM free=3044488
+waiting RAM free=3066548
+waiting RAM free=3201340
+waiting RAM free=3180172
+waiting RAM free=3115108
+waiting RAM free=3187864
+waiting RAM free=3203040
+waiting RAM free=3179732
+waiting RAM free=3145892
+waiting RAM free=3070344
+waiting RAM free=3031716
+waiting RAM free=3038904
+waiting RAM free=3076884
+waiting RAM free=3111620
+waiting RAM free=3000164
+waiting RAM free=3327868
+waiting RAM free=3314144
+waiting RAM free=3246696
+waiting RAM free=3363032
+waiting RAM free=3316120
+waiting RAM free=3293732
+waiting RAM free=3288572
+waiting RAM free=3198420
+waiting RAM free=3199428
+waiting RAM free=3165336
+waiting RAM free=3147424
+waiting RAM free=3146828
+waiting RAM free=3165672
+waiting RAM free=3173688
+waiting RAM free=3242996
+waiting RAM free=3178876
+waiting RAM free=3164020
+waiting RAM free=3158548
+waiting RAM free=3247220
+waiting RAM free=3279224
+waiting RAM free=3339232
+waiting RAM free=3275720
+waiting RAM free=3289960
+waiting RAM free=3275808
+waiting RAM free=3370376
+waiting RAM free=3355076
+waiting RAM free=3451224
+waiting RAM free=3399420
+waiting RAM free=3365280
+waiting RAM free=3383296
+waiting RAM free=3369856
+waiting RAM free=3421812
+waiting RAM free=3411124
+waiting RAM free=3302844
+waiting RAM free=3363420
+waiting RAM free=3348228
+waiting RAM free=3381668
+waiting RAM free=3438492
+waiting RAM free=3420528
+waiting RAM free=3431224
+waiting RAM free=3561648
+waiting RAM free=3506400
+waiting RAM free=3427936
+waiting RAM free=3427668
+waiting RAM free=3524940
+waiting RAM free=3547380
+waiting RAM free=3375448
+waiting RAM free=3283968
+waiting RAM free=3343788
+waiting RAM free=3396168
+waiting RAM free=3367712
+waiting RAM free=3449196
+waiting RAM free=3419892
+waiting RAM free=3357732
+waiting RAM free=3537264
+waiting RAM free=3470008
+waiting RAM free=3437888
+waiting RAM free=3480348
+waiting RAM free=3307300
+waiting RAM free=3249140
+waiting RAM free=3365512
+waiting RAM free=3406016
+waiting RAM free=3467072
+waiting RAM free=3419704
+waiting RAM free=3357444
+waiting RAM free=3299608
+waiting RAM free=3292012
+waiting RAM free=2993292
+waiting RAM free=3203012
+waiting RAM free=3330440
+waiting RAM free=3293104
+waiting RAM free=3376980
+waiting RAM free=3183608
+waiting RAM free=3290544
+waiting RAM free=3202440
+waiting RAM free=3324536
+waiting RAM free=3491292
+waiting RAM free=3869992
+waiting RAM free=3657456
+waiting RAM free=3456356
+waiting RAM free=3317932
+waiting RAM free=3455236
+waiting RAM free=3481320
+waiting RAM free=3513940
+waiting RAM free=3328476
+waiting RAM free=3412868
+waiting RAM free=3384192
+waiting RAM free=3361940
+waiting RAM free=3312180
+waiting RAM free=3575444
+waiting RAM free=3553924
+waiting RAM free=3497076
+waiting RAM free=3502324
+waiting RAM free=3467372
+waiting RAM free=3511276
+waiting RAM free=3352880
+waiting RAM free=3236044
+waiting RAM free=3453080
+waiting RAM free=3104132
+waiting RAM free=3488636
+waiting RAM free=3445308
+waiting RAM free=3623996
+waiting RAM free=3520472
+waiting RAM free=3298244
+waiting RAM free=3415908
+waiting RAM free=3418584
+waiting RAM free=3496340
+waiting RAM free=3306160
+waiting RAM free=3156320
+waiting RAM free=3081816
+waiting RAM free=3031748
+waiting RAM free=2936460
+waiting RAM free=2964832
+waiting RAM free=3044520
+waiting RAM free=3065728
+waiting RAM free=3105632
+waiting RAM free=3043212
+waiting RAM free=2937128
+waiting RAM free=3104456
+waiting RAM free=3175144
+waiting RAM free=3105384
+waiting RAM free=3030704
+waiting RAM free=3105880
+waiting RAM free=3029964
+waiting RAM free=3003784
+waiting RAM free=2972744
+waiting RAM free=3093628
+waiting RAM free=3030680
+waiting RAM free=3046336
+waiting RAM free=3077936
+waiting RAM free=3041296
+waiting RAM free=3007176
+waiting RAM free=2997796
+waiting RAM free=3289360
+waiting RAM free=3265056
+waiting RAM free=3226788
+waiting RAM free=3099272
+waiting RAM free=3316536
+waiting RAM free=3363868
+waiting RAM free=3217560
+waiting RAM free=3307808
+waiting RAM free=3328912
+waiting RAM free=3534456
+waiting RAM free=3734024
+waiting RAM free=3663932
+waiting RAM free=2699160
+waiting RAM free=2666376
+waiting RAM free=2762508
+waiting RAM free=2674756
+waiting RAM free=2672788
+waiting RAM free=2746700
+waiting RAM free=2857736
+waiting RAM free=2825820
+waiting RAM free=2904692
+waiting RAM free=2712056
+waiting RAM free=2903200
+waiting RAM free=2703916
+waiting RAM free=2855260
+waiting RAM free=2760020
+waiting RAM free=2839060
+waiting RAM free=2748840
+waiting RAM free=2683784
+waiting RAM free=2590356
+waiting RAM free=2913804
+waiting RAM free=2601080
+waiting RAM free=2803628
+waiting RAM free=2593112
+waiting RAM free=2785632
+waiting RAM free=2616204
+waiting RAM free=2779252
+waiting RAM free=2863536
+waiting RAM free=2809340
+waiting RAM free=2879496
+waiting RAM free=2791200
+waiting RAM free=2775228
+waiting RAM free=2931240
+waiting RAM free=3056900
+waiting RAM free=3374000
+waiting RAM free=3421724
+waiting RAM free=3352080
+waiting RAM free=3286936
+waiting RAM free=3148752
+waiting RAM free=3194528
+waiting RAM free=3182176
+waiting RAM free=3182780
+waiting RAM free=3041896
+waiting RAM free=3036432
+waiting RAM free=3103192
+waiting RAM free=3295428
+waiting RAM free=3194052
+waiting RAM free=3192276
+waiting RAM free=3127776
+waiting RAM free=3076572
+waiting RAM free=2924076
+waiting RAM free=3114960
+waiting RAM free=3081932
+waiting RAM free=2836200
+waiting RAM free=2934728
+waiting RAM free=3047860
+waiting RAM free=3087812
+waiting RAM free=2987804
+waiting RAM free=2982988
+waiting RAM free=3047236
+waiting RAM free=3018844
+waiting RAM free=3267908
+waiting RAM free=3338256
+waiting RAM free=3344624
+waiting RAM free=3227304
+waiting RAM free=3227260
+waiting RAM free=3290972
+waiting RAM free=3221664
+waiting RAM free=3231904
+waiting RAM free=3120868
+waiting RAM free=3402796
+waiting RAM free=3594480
+waiting RAM free=3473984
+waiting RAM free=3454276
+waiting RAM free=3519576
+waiting RAM free=3408460
+waiting RAM free=3649748
+waiting RAM free=3516552
+waiting RAM free=3642896
+waiting RAM free=3568344
+waiting RAM free=3575736
+waiting RAM free=3376532
+waiting RAM free=3428868
+waiting RAM free=3415200
+waiting RAM free=3421204
+waiting RAM free=3441320
+waiting RAM free=3358388
+waiting RAM free=3347944
+waiting RAM free=3260532
+waiting RAM free=3372104
+waiting RAM free=3377340
+waiting RAM free=3577676
+waiting RAM free=3460448
+waiting RAM free=3435212
+waiting RAM free=3622388
+waiting RAM free=3455540
+waiting RAM free=3378796
+waiting RAM free=3372064
+waiting RAM free=3412120
+waiting RAM free=3395212
+waiting RAM free=3238124
+waiting RAM free=3394260
+waiting RAM free=3430600
+waiting RAM free=3386164
+waiting RAM free=3351616
+waiting RAM free=3382744
+waiting RAM free=3477140
+waiting RAM free=3426776
+waiting RAM free=3277568
+waiting RAM free=3164620
+waiting RAM free=3442656
+waiting RAM free=3554164
+waiting RAM free=3474708
+waiting RAM free=3471892
+waiting RAM free=3396312
+waiting RAM free=3455372
+waiting RAM free=3531756
+waiting RAM free=3399688
+waiting RAM free=3426520
+waiting RAM free=3413156
+waiting RAM free=3363064
+waiting RAM free=3350688
+waiting RAM free=3325532
+waiting RAM free=3527720
+waiting RAM free=3458916
+waiting RAM free=3439044
+waiting RAM free=3373896
+waiting RAM free=3262220
+waiting RAM free=3346024
+waiting RAM free=3350352
+waiting RAM free=3294512
+waiting RAM free=3346076
+waiting RAM free=3416652
+waiting RAM free=3452736
+waiting RAM free=3429268
+waiting RAM free=3466204
+waiting RAM free=3389160
+waiting RAM free=3459520
+waiting RAM free=3442268
+waiting RAM free=3495276
+waiting RAM free=3236008
+waiting RAM free=3201376
+waiting RAM free=3078760
+waiting RAM free=3417860
+waiting RAM free=3617788
+waiting RAM free=3478624
+waiting RAM free=3389288
+waiting RAM free=3389516
+waiting RAM free=3411576
+waiting RAM free=3372304
+waiting RAM free=3449832
+waiting RAM free=3379368
+waiting RAM free=3304424
+waiting RAM free=3178208
+waiting RAM free=3251412
+waiting RAM free=3525488
+waiting RAM free=3589164
+waiting RAM free=3497648
+waiting RAM free=3392792
+waiting RAM free=3485604
+waiting RAM free=3440472
+waiting RAM free=3404100
+waiting RAM free=3474536
+waiting RAM free=3582064
+waiting RAM free=3430364
+waiting RAM free=3589656
+waiting RAM free=3438116
+waiting RAM free=3615388
+waiting RAM free=3700308
+waiting RAM free=3230160
+waiting RAM free=3017096
+waiting RAM free=3238692
+waiting RAM free=3231020
+waiting RAM free=3328764
+waiting RAM free=3404628
+waiting RAM free=3172584
+waiting RAM free=3321048
+waiting RAM free=3245760
+waiting RAM free=3227048
+waiting RAM free=3211968
+waiting RAM free=3476484
+waiting RAM free=3496356
+waiting RAM free=3399340
+waiting RAM free=3147892
+waiting RAM free=3129324
+waiting RAM free=3237736
+waiting RAM free=3268512
+waiting RAM free=3397688
+waiting RAM free=3530932
+waiting RAM free=3531784
+waiting RAM free=3595140
+waiting RAM free=3567024
+waiting RAM free=3324864
+waiting RAM free=3238020
+waiting RAM free=3205192
+waiting RAM free=2891172
+waiting RAM free=3405264
+waiting RAM free=3169216
+waiting RAM free=3047752
+waiting RAM free=3240152
+waiting RAM free=3151088
+waiting RAM free=3023300
+waiting RAM free=3279548
+waiting RAM free=3278896
+waiting RAM free=3089572
+waiting RAM free=3259020
+waiting RAM free=3195276
+waiting RAM free=3026964
+waiting RAM free=3334776
+waiting RAM free=3310636
+waiting RAM free=3259800
+waiting RAM free=3390416
+waiting RAM free=3310732
+waiting RAM free=3005764
+waiting RAM free=3232124
+waiting RAM free=3180184
+waiting RAM free=3123500
+waiting RAM free=3035148
+waiting RAM free=3185376
+waiting RAM free=3490820
+waiting RAM free=3278232
+waiting RAM free=3124480
+waiting RAM free=3141120
+waiting RAM free=3253652
+waiting RAM free=3178988
+waiting RAM free=3061664
+waiting RAM free=2988348
+waiting RAM free=3009356
+waiting RAM free=2964724
+waiting RAM free=2951904
+waiting RAM free=3018172
+waiting RAM free=2901532
+waiting RAM free=2755260
+waiting RAM free=2769944
+waiting RAM free=3206700
+waiting RAM free=2929508
+waiting RAM free=3002188
+waiting RAM free=3076416
+waiting RAM free=3029468
+waiting RAM free=3013752
+waiting RAM free=2923308
+waiting RAM free=3079460
+waiting RAM free=3029112
+waiting RAM free=3018976
+waiting RAM free=2961732
+waiting RAM free=2932376
+waiting RAM free=2830540
+waiting RAM free=3042660
+waiting RAM free=3468452
+waiting RAM free=3772208
+waiting RAM free=3817860
+waiting RAM free=3802472
+waiting RAM free=3510372
+waiting RAM free=3794552
+waiting RAM free=3756736
+waiting RAM free=3786520
+waiting RAM free=3688180
+waiting RAM free=3775380
+waiting RAM free=3824448
+waiting RAM free=3767856
+waiting RAM free=3721644
+waiting RAM free=3801916
+waiting RAM free=3802596
+waiting RAM free=3821900
+waiting RAM free=3711088
+waiting RAM free=3753752
+waiting RAM free=3740548
+waiting RAM free=3723428
+waiting RAM free=3673200
+waiting RAM free=3754548
+waiting RAM free=3732888
+waiting RAM free=3876768
+waiting RAM free=3442296
+waiting RAM free=3587092
+waiting RAM free=3437268
+waiting RAM free=3711280
+waiting RAM free=4049672
+RAM-OK FreePhysicalMemory=4430084
+PASS  real tree: round files load without error
+PASS  real tree: every round row is already in b1-tests.tsv
+PASS  real tree: round rows are numerous enough to be the real corpus
+PASS  a tampered round note is reported as drift on exactly that test
+PASS  the later round of the same family wins, with its own row content
+PASS  the superseded earlier row is listed with old and new status and round
+PASS  a test whose rows disagree across two families is an error
+PASS  a later round number in another family does not override: it is still an error
+PASS  a b1-review row for a test a round owns is reported as shadowed
+PASS  real tree: no b1-review row is shadowed by a round
+PASS  control: matching prompts by pid alone gives B the earlier engine's three prompts too
+PASS  a reused pid counts only the prompts after its own boot
+PASS  the earlier session keeps its own three prompts
+PASS  a resume of one session, a second boot under another pid, counts both engines in order
+PASS  a session with no boot has no prompts
+PASS  control: events matched by pid alone hand B the earlier engine's sleep and result
+PASS  eventsOfBoot gives B only its own result, and no sleep
+PASS  eventsOfBoot of A stops at the boot that reused its pid
+PASS  eventsOfSession keeps log order and each session's own events only
+PASS  a resumed session's events from both engines come back in order
+PASS  a boot the log does not hold, or none, has no events
+PASS  isBootOf is false for a non-boot record naming the id
+PASS  bareEscapes: an ESC alone in its chunk is bare even when the next chunk opens with [
+PASS  bareEscapes: an ESC followed by [ inside one chunk is a key sequence, not bare
+PASS  bareEscapes: a chunk-final ESC that shares its chunk and is followed by [ in the next chunk is a split key sequence
+PASS  bareEscapes: two ESC in two chunks count two, and a chunk with none counts none
+PASS  arrivedBefore: a needle that arrived before the event is true, and one that arrived after, absent or with the event absent is false
+PASS  rawArrivalIndex: a needle whole inside one chunk is found at that chunk
+PASS  rawArrivalIndex: a needle split across two chunks, inside its first eight characters, is found where it starts
+PASS  rawArrivalIndex: a needle split across three chunks is found where it starts
+PASS  rawArrivalIndex: a needle split after its eighth character is found where it starts
+PASS  rawArrivalIndex: a tag sharing the needle's first eight characters that arrives first is not the needle
+PASS  rawArrivalIndex: a sharing tag alone, or only the needle's head, is absent
+PASS  rawArrivalIndex: an absent needle, and a log with no stdin, is -1
+PASS  rawArrivalIndex: the index counts every event, not only stdin chunks
+PASS  rawArrivalIndex: an empty needle is -1
+PASS  rawArrivalIndex: a repeated needle gives its first arrival
+PASS  arrivedBefore: a sharing tag that arrived before the event does not stand in for the needle that arrived after it
+PASS  arrivedBefore: a needle split across chunks that starts before the event and completes after it counts as arrived before
+engine-events selftest: all checks passed
+ok   every hostile key is removed
+ok   every benign key survives
+ok   the input env is not mutated
+ok   the TS strip-list parity keys are removed
+ok   win32: a differently-cased key (Git_Dir) is removed
+ok   the daemon child keeps a scenario's explicit GIT_DIR / GIT_CONFIG_COUNT
+ok   the daemon child drops the host's copies of every other hostile key, incl. GIT_CONFIG_GLOBAL
+ok   the daemon child keeps benign host env
+ok   the daemon child drops the host's NODE_ENV but keeps a scenario's explicit one
+ok   control: a hostile GIT_DIR really redirects an unscrubbed git call
+ok   scrubProcessGitEnv removes them from process.env
+ok   a git call after the scrub targets its own cwd repo
+ok   the global gitconfig is pinned to an empty judge-owned file
+ok   two notes of one tag joined in one turn count two, where counting turns would say one
+ok   each note runs from its own tag onwards
+ok   a note of a different tag between them is not counted, and rides inside the first note
+ok   notes spread over separate turns count the same as when coalesced
+ok   a turn without the tag counts nothing
+ok   an empty list counts nothing
+ok   a duplicated note in one turn is counted twice
+ok   a message duplicated into one turn counts two by occurrence, where counting turns says one
+ok   occurrences add up across turns and a text that is absent counts nothing
+ok   a line of 9000 characters arrives whole
+ok   a written 0x7f (read by the fake as BS) erases one character each
+ok   a written 0x08 (read by the fake as DEL) erases one character each
+ok   Ctrl-U kills the line
+ok   an erase never reaches into a previous prompt
+ok   (setup) a turn that ignores SIGINT
+ok   an ignored Ctrl-C clears what was typed before it, and the text after it submits
+ok   one Ctrl-C byte is one interrupt
+ok   two Ctrl-C bytes in one chunk are two interrupts, the text between them is cleared
+ok   two Ctrl-C bytes in one chunk interrupt twice
+all fake-claude stdin checks passed
+start-retries selftest: ok
+PASS  scrubbed: spelling #0 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #0
+PASS  scrubbed: spelling #1 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #1
+PASS  scrubbed: spelling #2 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #2
+PASS  scrubbed: spelling #3 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #3
+PASS  scrubbed: spelling #4 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #4
+PASS  scrubbed: spelling #5 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #5
+PASS  scrubbed: spelling #6 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #6
+PASS  scrubbed: spelling #7 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #7
+PASS  scrubbed: spelling #8 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #8
+PASS  scrubbed: spelling #9 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #9
+PASS  scrubbed: spelling #10 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #10
+PASS  scrubbed: spelling #11 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #11
+PASS  a POSIX home given as the home dir is scrubbed
+PASS  the placeholder replaces only the path
+PASS  text without the path is unchanged
+PASS  a longer user name sharing the prefix is not partly scrubbed
+PASS  a path at the end of a sentence still scrubs
+PASS  a differently cased spelling is scrubbed when case-insensitive
+PASS  a differently cased spelling is left alone when case-sensitive
+PASS  a regex metacharacter in the name is matched literally
+PASS  an empty home and user scrub nothing
+PASS  a short-name profile path is scrubbed (native)
+PASS  a short-name profile path is scrubbed (lower case, forward slash, ~12)
+PASS  a short-name profile path is scrubbed (escaped, MSYS, WSL, URL-encoded)
+PASS  a short name is left alone off Windows
+PASS  another profile's short name is left alone
+PASS  an 8.3-safe name gets no short form
+PASS  a short name followed by a name character is not scrubbed
+PASS  control: a per-chunk scrub leaks a path split across chunk boundaries
+PASS  a path split across chunk boundaries is scrubbed, because lines are re-assembled first
+PASS  run.mjs: ran to its normal end with real scrubbing
+PASS  run.mjs: no spelling of the home path survives
+PASS  run.mjs: a placeholder stands in for the path
+PASS  control (run.mjs): with the scrubber stubbed out the same run leaks, so the clean result above could have failed
+PASS  run-chunk.mjs: ran to its normal end with real scrubbing
+PASS  run-chunk.mjs: no spelling of the home path survives
+PASS  run-chunk.mjs: a placeholder stands in for the path
+PASS  control (run-chunk.mjs): with the scrubber stubbed out the same run leaks, so the clean result above could have failed
+PASS  a synchronous throw: ran to its normal end with real scrubbing
+PASS  a synchronous throw: no spelling of the home path survives
+PASS  a synchronous throw: a placeholder stands in for the path
+PASS  control (a synchronous throw): with the scrubber stubbed out the same run leaks, so the clean result above could have failed
+PASS  an unhandled rejection: ran to its normal end with real scrubbing
+PASS  an unhandled rejection: no spelling of the home path survives
+PASS  an unhandled rejection: a placeholder stands in for the path
+PASS  control (an unhandled rejection): with the scrubber stubbed out the same run leaks, so the clean result above could have failed
+PASS  run-mutants.mjs (stdout): ran to its normal end with real scrubbing
+PASS  run-mutants.mjs (stdout): no spelling of the home path survives
+PASS  run-mutants.mjs (stdout): a placeholder stands in for the path
+PASS  control (run-mutants.mjs (stdout)): with the scrubber stubbed out the same run leaks, so the clean result above could have failed
+PASS  run-mutants.mjs (log file): ran to its normal end with real scrubbing
+PASS  run-mutants.mjs (log file): no spelling of the home path survives
+PASS  run-mutants.mjs (log file): a placeholder stands in for the path
+PASS  control (run-mutants.mjs (log file)): with the scrubber stubbed out the same run leaks, so the clean result above could have failed
+PASS  scrubOwnOutput called twice prints a fatal trace once
+PASS  a Buffer write passes through byte-exact and unscrubbed
+PASS  every leaked line keeps its marker and tail after scrubbing (run.mjs)
+PASS  a golden recorded from home-path-bearing values holds no spelling of the home path
+PASS  a golden shows the placeholder where the home path was
+PASS  control (golden): with the scrubber stubbed out the same write leaks
+PASS  the mcp-conformance log is written through scrubHome (source check, not a run)
+scrub selftest ok
+PASS  synthetic: helper, wrapper and label-less sites; comment and helper bodies skipped
+PASS  synthetic: labels are the leading literal
+PASS  note grammar: asserted and not asserted ranges
+PASS  note grammar: a keyword that does not start a clause counts for nothing
+PASS  note grammar: unparseable range text is an error, not dropped
+PASS  note grammar: a nested parenthesis is dropped whole
+PASS  note grammar: a semicolon and a sentence stop inside a parenthesis do not split the clause
+PASS  note grammar: a semicolon after the closing parenthesis still splits
+PASS  note grammar: an unclosed parenthesis is a loud error
+PASS  note grammar: a stray closing parenthesis is a loud error
+PASS  note grammar: parentheses closed in the wrong order are a loud error
+PASS  a fully pinned row that lists a not-asserted line is a contradiction
+PASS  a pinned in part row may list not-asserted lines
+PASS  real worker-spawn-held-guard: its six sites are extracted
+PASS  real worker-spawn-held-guard: a note with the TS (4) site omitted is flagged at exactly that line (round 1 finding)
+PASS  real worker-spawn-held-guard: the accounted note is clean
+PASS  real worker-spawn-held-guard: a prose-only note is flagged on every site
+PASS  real worker-spawn-agent-name: the foreign-name (4') site left out is flagged (round 1 overclaim)
+PASS  real connections-redact-variants: the probe lines round 2 named are all extracted sites
+PASS  real connections-redact-variants: a note naming only the first sites flags the later probes (round 2 finding)
+PASS  real operational-home-manager-profile-guard: the ancestor (A1) and exact (A1-exact) sites are both extracted
+PASS  real operational-home-manager-profile-guard: leaving the ancestor case out of the note is flagged
+PASS  committed round 1 rows that carry accounting are clean
+PASS  per-family strict-from: mcp and db round 1 are info only, round 2 is strict
+PASS  per-family strict-from: rest round 1 and any unknown family are strict from round 1
+PASS  checkFiles defaults: the committed mcp and db round 1 rows are info only
+PASS  --strict-from override applies to every file
+PASS  over-wide Asserted range: endpoints that are not sites are errors
+PASS  over-wide Not asserted range is an error too
+PASS  a range covers only the sites inside it (L101-L107 leaves L113, L116, L122)
+PASS  a listed line that is not a site is an error
+PASS  a site on both lists is flagged
+PASS  zero-site row fails
+PASS  the failed++ counter shape extracts sites from workspace-trust-dialog-signature.mjs
+PASS  the failed++ counter shape extracts sites from powershell-env.mjs
+PASS  a wrapper with a prefixed label template is a helper: its calls are the sites
+PASS  real ws-fleet-questions-signal: the expectSignal calls are sites (L128-L142 included)
+PASS  a named node:assert import is a helper
+PASS  end to end: a strict row with no anchor exits 1 naming the re-anchor step
+PASS  end to end: --anchor records the sha and the clean row then exits 0
+PASS  end to end: an anchor at another reference sha is STALE and fails a strict row
+PASS  end to end: the same stale row is only information in a non-strict round
+PASS  end to end: an incomplete strict row exits 1 and names its unaccounted sites
+PASS  end to end: --strict-from NaN is a usage error
+PASS  end to end: a b1 tsv that is not a round file is named, not skipped silently
+check-row-notes self-test passed
+row notes: not row-disposition files, not checked: b1-followup.tsv, b1-review.tsv, b1-sample.tsv, b1-tests.tsv
+row notes: 655 pinned rows checked, 100 incomplete (0 in strict rounds)
+(node:28616) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+PASS  db-mainline-landed-batch-with-a-lost-watermark-advance-reads-as-explained-and-a-bypass-in-the-same-window-alerts  a batch that landed while the stored watermark stayed at the pre-landing tip is read at the next boot as an explained move: no alert and the watermark catches up, and the same rewind with an untrailered raw write on top alerts with the raw-write evidence  (8 checks, 109485ms)
+PASS  db-mainline-ledger-worker-tip-columns-are-added-once-to-a-table-that-predates-both-and-a-landing-then-fills-them  a ledger table from before the worker tip and worker branch columns opens in place: both columns are added once, the old row keeps its commit ids with both null, a further boot changes nothing, and a real landing afterwards writes the squash commit, the worker's head and its branch  (5 checks, 36477ms)
+PASS  db-mainline-boot-alert-is-filed-once-per-move-across-restarts-and-a-different-move-files-again  a move of main outside Loom is alerted on at the next boot and not again at the next two boots while the watermark stays put, and a later different move files a second alert naming the new tip  (9 checks, 11414ms)
+PASS  db-mainline-boot-loom-tip-cap-skip-files-a-low-unverifiable-event-and-still-stores-the-watermark  a human commit on main with no more than the cap of loom branches at the new tip files nothing and moves the watermark, and the same commit with more than the cap of them files one low unverifiable event naming the skip and moves the watermark too  (8 checks, 8025ms)
+PASS  db-mainline-rebind-of-the-repo-path-resets-the-baseline-and-files-one-audit-event-and-a-no-op-rebind-does-not  a no-op repo path rebind or a rename keeps the watermark and files nothing, a rebind to another repo deletes the watermark and files one low rebind event naming both paths, the next boot re-seeds the new repo's tip without an alert, and a stale watermark read against the new repo is a loud alert  (14 checks, 7398ms)
+PASS  db-mainline-rebind-over-a-boot-alert-marker-carries-an-unread-one-in-a-high-event-and-keeps-a-delivered-one-low  a rebind over a boot alert marker nobody has been told about files a high rebind event that carries the discarded alert and says it was unread, a rebind over a delivered marker stays low with no discarded alert, and both delete the marker  (11 checks, 5805ms)
+PASS  db-mainline-repos-registry-repath-resets-only-that-keys-baseline-and-removing-a-key-drops-its-baseline  re-pathing one key of the repos registry resets that key's watermark only and files one event naming it, and removing a key drops its watermark and files one event with no target path  (11 checks, 4855ms)
+PASS  db-mainline-first-landing-on-a-stray-branch-seeds-the-watermark-and-files-one-low-event-and-one-nudge-once  a first landing that lands on a stray branch while the repo's default is another is not refused, seeds the watermark from the stray branch, files one low first-sight-seeded-stray event and one nudge to the manager naming both branches and the remedy, and a second first-sight landing onto the same stray branch seeds again without a second event  (13 checks, 57628ms)
+PASS  db-mainline-batch-landings-start-silent-and-alert-once-on-a-move-made-between-batches-with-a-trust-freeze  a first batch files nothing and stores the landed tip, a worker's bare update-ref of main between batches gives the next batch exactly one move event carrying both evidences and one trust-freeze event with a nudge each while it still lands, and the batch after and one after a human commit file nothing  (13 checks, 206552ms)
+PASS  db-mainline-batch-first-sight-on-a-stray-branch-seeds-with-one-notice-and-a-corrupt-watermark-row-refuses-the-landing-untouched  a first-sight batch on a branch other than the resolvable default seeds the watermark from it with one low event and one nudge that a repeat does not renew, and a batch over an unreadable watermark row is refused with the row left byte for byte while the same batch lands once a valid row is back  (9 checks, 143602ms)
+PASS  db-mainline-boot-clean-boot-moves-the-watermark-and-the-next-landing-freezes-trust-once-and-a-move-made-while-down-is-alerted-once-and-re-detected-by-the-next-landing  a human commit made while the daemon is down is silent at boot and moves the watermark, the next landing files one trust-freeze event and one nudge, a move of main made while down files one boot event whose nudge reaches the live manager and leaves the watermark, the next landing re-detects it with one more event and nudge, and a further boot and landing add nothing  (18 checks, 139824ms)
+PASS  db-mainline-boot-first-sight-on-a-stray-branch-with-a-resolvable-default-stays-unseeded-and-files-one-low-event-once  a project whose repo is checked out on a branch other than its resolvable default has no watermark seeded at boot and gets one low first-sight-declined event naming both branches, and a second boot files nothing more  (5 checks, 5425ms)
+PASS  db-mainline-divert-boot-alert-is-filed-once-with-the-divert-wording-and-a-solo-landing-refuses-onto-the-stray-branch-and-files-its-own-event  a canonical checkout moved to another branch while the daemon is down gives one high boot event with the divert evidence and no watermark change, a nudge to the live manager that names both branches and the remedies, no second event at the next boot, and then a solo landing is refused with nothing moved while the stray branch's new tip files one more event  (13 checks, 70044ms)
+PASS  db-mainline-divert-a-raw-write-made-while-the-checkout-was-diverted-is-still-caught-once-the-branch-is-back  a bare update-ref of main made while another branch is checked out is seen as a divert by a boot that finds the checkout still off, leaving the watermark alone, and the boot after the checkout is switched back files the raw-write event from the old watermark to the written tip  (6 checks, 36260ms)
+PASS  db-mainline-ledger-worker-branch-column-is-added-once-to-a-table-that-has-the-worker-tip-and-a-landing-then-fills-it-branch-keyed  a ledger table that has the worker tip column but not the worker branch column opens in place: the branch column is added once, every old row keeps its commit ids and worker tip with a null branch, a further boot changes nothing, and a real landing afterwards writes its worker's branch beside its tip while the old rows stay as they were  (6 checks, 36076ms)
+PASS  db-mainline-boot-pass-skips-a-repo-with-no-branch-head-without-a-store-or-an-event-and-still-stores-the-keys-after-it  at boot a repo whose HEAD is detached keeps its watermark and files nothing while the next repo key is still stored, so the trailing-key wait alone proves nothing about the key before it, and the next boot with the branch back moves the watermark to the tip, and so does a check whose ancestry read fails  (11 checks, 13997ms)
+PASS  db-mainline-boot-reads-a-rewind-a-dangling-watermark-and-a-forged-divergent-move-as-high-alerts-and-keeps-porcelain-moves-silent  at boot a bare rewind of main, a watermark naming no commit and a porcelain-looking move onto a loom branch's own commit each file one high alert naming their evidence and leave the watermark alone, while a forward commit, a porcelain reset and an amend file nothing and move the watermark  (13 checks, 15447ms)
+PASS  db-mainline-ledger-worker-branch-column-and-index-arrive-with-the-migration  a ledger table from before the worker-branch column opens in place: the column and its index (project, repo, worker branch, then worker tip, in that order) are added, the old row keeps its commit ids with the new columns null, and a further boot adds neither twice  (5 checks, 4760ms)
+PASS  db-mainline-ledger-without-the-worker-tip-column-is-migrated-and-a-landing-succeeds  a ledger table from before both worker columns opens in place: the worker-tip column is added once, the old row keeps its commit ids, and a landing then records its own row with the worker tip filled  (7 checks, 33769ms)
+PASS  rest-git-commit-prompts-a-trust-freeze-only-when-it-lands-on-the-branch-the-mainline-watermark-trusts  the human commit route answers willFreezeMainlineTrust true when the commit landed on the branch the stored watermark names, leaves the field out when no watermark exists, when the watermark names another branch and when the commit failed on a clean tree, and never moves the watermark itself  (13 checks, 6698ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+20/20 scenarios green, 198 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+EXIT=0

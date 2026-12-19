@@ -1,0 +1,22 @@
+RAM-GATE FreePhysicalMemory=23395348KB min=524288KB waited=1s at 2026-12-19T16:37:49.033Z
+judgebox run, commit 2b626e7d508b001739867142eae121c36c5a652e tree fe984857b1c69bb96d887bd0e77847caa6ff384b (card ad2eeae5, leg fmt, fresh git archive via box-cargo-leg.sh, --locked, nice 10)
+DISK-FREE-KB 106412700
+MEM MemAvailable: 9958084 kB
+Diff in <home>/loom-judge/ad2eeae5-fmt-26007/crates/loom-skills/src/paths.rs:79:
+     pub fn new(home: impl Into<PathBuf>, assets: impl Into<PathBuf>) -> Self {
+         let assets = assets.into();
+         let assets_aliased = loom_fspath::aliases_on_windows(&assets);
+-        Self { home: HomeRoot::new(home.into()), assets: AssetRoot::new(assets), assets_aliased, package_assets: None, lock: StoreLock::default() }
++        Self {
++            home: HomeRoot::new(home.into()),
++            assets: AssetRoot::new(assets),
++            assets_aliased,
++            package_assets: None,
++            lock: StoreLock::default(),
++        }
+     }
+ 
+     /// The same store whose every write under the home asserts `home` first and whose lock holds a share of its claim for each call. Call it before the
+EXIT-fmt=1
+EXIT-leg-fmt=1
+EXIT=1

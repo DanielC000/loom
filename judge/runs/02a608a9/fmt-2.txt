@@ -1,0 +1,18 @@
+RAM-GATE FreePhysicalMemory=3304756KB min=524288KB waited=0s at 2026-12-06T15:53:03.117Z
+judgebox run, commit e0a00d604bd8e246b41a6dd373ffe5ba2d04e081 tree 3bcfbb6bbdabcbe3f4cde238cc590f924c608e98 (card 02a608a9, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 11464796 kB
+Diff in <home>/loom-judge/02a608a9-fmt-1228/crates/loom-store/src/seed/lead_upgrade/tests.rs:170:
+     conn.execute("UPDATE projects SET archived_at = '2026-02-01T00:00:00.000Z' WHERE id = ?", [&home.id]).unwrap();
+ 
+     assert_eq!(upgrade(&conn), offered());
+-    assert_eq!(lead_marker(&conn).as_deref(), Some(agent.id.as_str()), "the resolver reads live homes only, so only the upgrade can pin it");
++    assert_eq!(
++        lead_marker(&conn).as_deref(),
++        Some(agent.id.as_str()),
++        "the resolver reads live homes only, so only the upgrade can pin it"
++    );
+ }
+ 
+ #[test]
+EXIT-fmt=1
+EXIT=1

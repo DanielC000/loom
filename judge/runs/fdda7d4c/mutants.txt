@@ -1,0 +1,224 @@
+RAM-GATE FreePhysicalMemory=4601692KB min=524288KB waited=0s at 2026-12-08T10:04:54.732Z
+judgebox run, commit 70d19a32a970f26424c1d871c18d4e19890a2712 tree bdd10fc0a8ad8aca63e8bd5a3d7413965b54de1f (card fdda7d4c, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/fdda7d4c/mutants.json 
+MEM MemAvailable: 9623216 kB
+== control (unmutated): loom-store lib task_write::tests::  ran=42 failed=0
+== m6345 a-field-only-patch-advances-the-version  file=crates/loom-store/src/task_write.rs  filter=task_write::tests::
+-  if patch.touches_content() { cur.version + 1 } else { cur.version },
++  cur.version + 1,
+m6345 KILLED ran=42 failed=2
+test task_write::tests::a_field_only_patch_moves_the_update_time_and_keeps_the_version ... FAILED
+test task_write::tests::a_field_only_write_does_not_stale_a_pending_title_edit ... FAILED
+test result: FAILED. 40 passed; 2 failed; 0 ignored; 0 measured; 838 filtered out; finished in 2.03s
+thread 'task_write::tests::a_field_only_patch_moves_the_update_time_and_keeps_the_version' (3012411) panicked at crates/loom-store/src/task_write/tests.rs:93:5:
+  left: ("p1", "b", true, 2)
+ right: ("p1", "b", true, 1)
+thread 'task_write::tests::a_field_only_write_does_not_stale_a_pending_title_edit' (3012412) panicked at crates/loom-store/src/task_write/tests.rs:254:5:
+== m6346 a-title-patch-leaves-the-version  file=crates/loom-store/src/task_write.rs  filter=task_write::tests::
+-  if patch.touches_content() { cur.version + 1 } else { cur.version },
++  cur.version,
+m6346 KILLED ran=42 failed=4
+test task_write::tests::a_title_or_body_patch_advances_the_version_by_one_and_strips_control_bytes ... FAILED
+test task_write::tests::racing_checked_updates_of_one_base_apply_exactly_one_and_the_rest_see_the_winner ... FAILED
+test task_write::tests::the_checked_update_refuses_a_stale_or_omitted_base_and_applies_the_stored_one ... FAILED
+thread 'task_write::tests::a_title_or_body_patch_advances_the_version_by_one_and_strips_control_bytes' (3013015) panicked at crates/loom-store/src/task_write/tests.rs:103:5:
+  left: (1, "new[31m", "ab")
+ right: (2, "new[31m", "ab")
+thread 'task_write::tests::racing_checked_updates_of_one_base_apply_exactly_one_and_the_rest_see_the_winner' (3013066) panicked at crates/loom-store/src/task_write/tests.rs:442:5:
+== m6347 every-patch-clears-the-stamp-marker  file=crates/loom-store/src/task_write.rs  filter=task_write::tests::
+-  let stamp_source = if patch.merged_sha.is_absent() { cur.merged_stamp_source.clone() } else { None };
++  let stamp_source: Option<String> = None;
+m6347 KILLED ran=42 failed=1
+test task_write::tests::a_patch_that_does_not_name_the_sha_carries_the_marker_forward ... FAILED
+test result: FAILED. 41 passed; 1 failed; 0 ignored; 0 measured; 838 filtered out; finished in 2.70s
+thread 'task_write::tests::a_patch_that_does_not_name_the_sha_carries_the_marker_forward' (3013975) panicked at crates/loom-store/src/task_write/tests.rs:178:5:
+  left: None
+ right: Some("backfill-verification")
+== m6348 a-landing-write-keeps-the-backfill-marker  file=crates/loom-store/src/task_write.rs  filter=task_write::tests::
+-  let stamp_source = if patch.merged_sha.is_absent() { cur.merged_stamp_source.clone() } else { None };
++  let stamp_source = cur.merged_stamp_source.clone();
+m6348 KILLED ran=42 failed=3
+test task_write::tests::a_real_landing_write_after_a_backfill_clears_the_marker ... FAILED
+test task_write::tests::naming_the_sha_as_null_is_still_a_landing_write_and_clears_the_marker ... FAILED
+test task_write::tests::scans_racing_a_landing_never_clobber_it ... FAILED
+thread 'task_write::tests::a_real_landing_write_after_a_backfill_clears_the_marker' (3014947) panicked at crates/loom-store/src/task_write/tests.rs:165:5:
+  left: (Some("real"), Some("backfill"))
+ right: (Some("real"), None)
+thread 'task_write::tests::naming_the_sha_as_null_is_still_a_landing_write_and_clears_the_marker' (3015004) panicked at crates/loom-store/src/task_write/tests.rs:187:5:
+== m6349 the-checked-update-reads-then-writes-in-two-jobs  file=crates/loom-store/src/task_write.rs  filter=task_write::tests::
+-  self.call(move |conn| in_tx(conn, |tx| update_task_checked(tx, &id, &patch, base_version))).await
++  { let seen = self.call({ let id = id.clone(); move |conn| get_task(conn, &id) }).await?; match seen { None => Ok(CheckedUpdate::NotFound), Some(t) if Some(t.version) != base_version => Ok(CheckedUpdate::Stale(Box::new(t))), Some(_) => { let q = self.call({ let id = id.clone(); move |conn| in_tx(conn, |tx| update_task(tx, &id, &patch)) }).await?.unwrap_or(false); let card = self.call(move |conn| get_task(conn, &id)).await?; card.map_or(Ok(CheckedUpdate::NotFound), |c| Ok(CheckedUpdate::Applied { task: Box::new(c), questions_signal: q })) } } }
+m6349 KILLED ran=42 failed=1
+test task_write::tests::racing_checked_updates_of_one_base_apply_exactly_one_and_the_rest_see_the_winner ... FAILED
+test result: FAILED. 41 passed; 1 failed; 0 ignored; 0 measured; 838 filtered out; finished in 2.90s
+thread 'task_write::tests::racing_checked_updates_of_one_base_apply_exactly_one_and_the_rest_see_the_winner' (3016828) panicked at crates/loom-store/src/task_write/tests.rs:442:5:
+  left: (8, 0)
+ right: (1, 7)
+== m6350 the-checked-update-accepts-an-omitted-base  file=crates/loom-store/src/task_write.rs  filter=task_write::tests::
+-  if Some(existing.version) != base_version {
++  if base_version.is_some_and(|b| b != existing.version) {
+m6350 KILLED ran=42 failed=1
+test task_write::tests::the_checked_update_refuses_a_stale_or_omitted_base_and_applies_the_stored_one ... FAILED
+test result: FAILED. 41 passed; 1 failed; 0 ignored; 0 measured; 838 filtered out; finished in 2.82s
+thread 'task_write::tests::the_checked_update_refuses_a_stale_or_omitted_base_and_applies_the_stored_one' (3018481) panicked at crates/loom-store/src/task_write/tests.rs:237:5:
+== m6351 an-update-keeps-control-bytes-in-title-and-body  file=crates/loom-store/src/task_write.rs  filter=task_write::tests::
+-  let stripped = |new: &Option<String>, old: &String| new.as_deref().map_or_else(|| old.clone(), strip_control_chars);
++  let stripped = |new: &Option<String>, old: &String| new.clone().unwrap_or_else(|| old.clone());
+m6351 KILLED ran=42 failed=1
+test task_write::tests::a_title_or_body_patch_advances_the_version_by_one_and_strips_control_bytes ... FAILED
+test result: FAILED. 41 passed; 1 failed; 0 ignored; 0 measured; 838 filtered out; finished in 2.79s
+thread 'task_write::tests::a_title_or_body_patch_advances_the_version_by_one_and_strips_control_bytes' (3019744) panicked at crates/loom-store/src/task_write/tests.rs:103:5:
+  left: (2, "new\u{1b}[31m", "a\0b")
+ right: (2, "new[31m", "ab")
+== control (unmutated): loom-contract lib edge_state::tests::  ran=7 failed=0
+== m6352 a-live-bit-leaves-the-released-flag-set  file=crates/loom-contract/src/edge_state.rs  filter=edge_state::tests::
+-  e.released = false;
++  e.released = e.released;
+m6352 KILLED ran=7 failed=1
+test edge_state::tests::a_released_row_is_history_until_a_live_bit_is_set_and_then_it_is_live ... FAILED
+test result: FAILED. 6 passed; 1 failed; 0 ignored; 0 measured; 326 filtered out; finished in 0.00s
+thread 'edge_state::tests::a_released_row_is_history_until_a_live_bit_is_set_and_then_it_is_live' (3023139) panicked at crates/loom-contract/src/edge_state.rs:161:9:
+  left: [EdgeBits { from: "b", to: "t", declared: true, gates: false, released: true }]
+ right: [EdgeBits { from: "b", to: "t", declared: true, gates: false, released: false }]
+== m6353 an-edge-the-alias-still-gates-dies-with-its-declared-bit  file=crates/loom-contract/src/edge_state.rs  filter=edge_state::tests::
+-  .filter(|e| e.is_live() || e.released)
++  .filter(|e| e.declared || e.released)
+m6353 KILLED ran=7 failed=1
+test edge_state::tests::dropping_the_declared_bit_keeps_an_edge_the_alias_still_gates ... FAILED
+test result: FAILED. 6 passed; 1 failed; 0 ignored; 0 measured; 326 filtered out; finished in 0.00s
+thread 'edge_state::tests::dropping_the_declared_bit_keeps_an_edge_the_alias_still_gates' (3023756) panicked at crates/loom-contract/src/edge_state.rs:138:9:
+  left: []
+ right: [EdgeBits { from: "b", to: "t", declared: false, gates: true, released: false }]
+== m6354 an-item-append-reads-then-writes-in-two-jobs  file=crates/loom-store/src/task_write.rs  filter=task_write::tests::
+-  self.call(move |conn| in_tx(conn, |tx| append_deferred_item(tx, &task_id, &text, &to_task_id))).await
++  { let id2 = task_id.clone(); let found = self.call(move |conn| get_task(conn, &id2)).await?.map(|t| t.deferred_items); let Some(mut items) = found else { return Ok(None) }; let item = json!({ "id": new_id(), "text": text, "toTaskId": to_task_id, "status": "open", "createdAt": "x", "updatedAt": "x" }); items.push(item.clone()); self.call(move |conn| { conn.execute("UPDATE tasks SET deferred_items = ? WHERE id = ?", rusqlite::params![serde_json::to_string(&items)?, task_id])?; Ok(()) }).await?; Ok(Some(item)) }
+m6354 KILLED ran=42 failed=1
+test task_write::tests::racing_appends_to_one_card_all_land ... FAILED
+test result: FAILED. 41 passed; 1 failed; 0 ignored; 0 measured; 838 filtered out; finished in 2.89s
+thread 'task_write::tests::racing_appends_to_one_card_all_land' (3026545) panicked at crates/loom-store/src/task_write/tests.rs:480:5:
+  left: ["n3"]
+ right: ["n0", "n1", "n2", "n3", "n4", "n5", "n6", "n7"]
+== m6355 a-backfill-write-moves-the-update-time  file=crates/loom-store/src/task_write.rs  filter=task_write::tests::
+-  "UPDATE tasks SET merged_sha = ?, merged_repo_key = ?, merged_date = ?, merged_verification = ?, merged_stamp_source = ? WHERE id = ?",
++  "UPDATE tasks SET merged_sha = ?, merged_repo_key = ?, merged_date = ?, merged_verification = ?, merged_stamp_source = ?, updated_at = strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE id = ?",
+m6355 KILLED ran=42 failed=1
+test task_write::tests::a_backfilled_stamp_is_written_with_its_marker_and_touches_neither_the_update_time_nor_the_version ... FAILED
+test result: FAILED. 41 passed; 1 failed; 0 ignored; 0 measured; 838 filtered out; finished in 2.58s
+thread 'task_write::tests::a_backfilled_stamp_is_written_with_its_marker_and_touches_neither_the_update_time_nor_the_version' (3027458) panicked at crates/loom-store/src/task_write/tests.rs:199:5:
+  left: (Some("backfill"), "2026-12-08T10:07:29.634Z", 1)
+ right: (Some("backfill"), "2026-01-01T00:00:00.000Z", 1)
+== m6356 a-relocated-card-leaves-its-requests-behind  file=crates/loom-store/src/task_write.rs  filter=task_write::tests::
+-  "UPDATE questions SET project_id = ?1 WHERE task_id = ?2 OR (length(task_id) = 8 AND ?2 LIKE task_id || '-%')",
++  "UPDATE questions SET project_id = ?1 WHERE task_id = ?2 AND 0 = 1 AND (length(task_id) = 8 AND ?2 LIKE task_id || '-%')",
+m6356 KILLED ran=42 failed=2
+test task_write::tests::a_relocated_card_takes_its_requests_and_alias_edges_and_sheds_its_children_and_other_edges ... FAILED
+test task_write::tests::a_relocation_that_fails_at_its_last_step_leaves_nothing_moved ... FAILED
+test result: FAILED. 40 passed; 2 failed; 0 ignored; 0 measured; 838 filtered out; finished in 2.40s
+thread 'task_write::tests::a_relocated_card_takes_its_requests_and_alias_edges_and_sheds_its_children_and_other_edges' (3028396) panicked at crates/loom-store/src/task_write/tests.rs:324:5:
+thread 'task_write::tests::a_relocation_that_fails_at_its_last_step_leaves_nothing_moved' (3028398) panicked at crates/loom-store/src/task_write/tests.rs:359:5:
+== m6357 a-deleted-blocker-takes-its-alias-edge-with-it  file=crates/loom-store/src/task_write.rs  filter=task_write::tests::
+-  conn.execute("DELETE FROM task_relations WHERE to_task_id = ?1 OR (from_task_id = ?1 AND gates_deferral = 0)", [id])?;
++  conn.execute("DELETE FROM task_relations WHERE to_task_id = ?1 OR from_task_id = ?1", [id])?;
+m6357 KILLED ran=42 failed=1
+test task_write::tests::a_deleted_card_frees_its_children_and_edges_but_leaves_the_alias_edge_it_was_blocking_dangling ... FAILED
+test result: FAILED. 41 passed; 1 failed; 0 ignored; 0 measured; 838 filtered out; finished in 2.51s
+thread 'task_write::tests::a_deleted_card_frees_its_children_and_edges_but_leaves_the_alias_edge_it_was_blocking_dangling' (3030511) panicked at crates/loom-store/src/task_write/tests.rs:390:5:
+  left: 0
+ right: 1
+== control (unmutated): loom-store lib task_edges::tests::  ran=19 failed=0
+== m6358 a-released-alias-edge-the-user-declared-is-also-marked-history  file=crates/loom-store/src/task_edges.rs  filter=task_edges::tests::
+-  released = CASE WHEN declared = 0 THEN 1 ELSE 0 END
++  released = 1
+m6358 KILLED ran=19 failed=1
+test task_edges::tests::a_released_edge_nothing_declared_stays_as_history_and_a_declared_one_stays_live ... FAILED
+test result: FAILED. 18 passed; 1 failed; 0 ignored; 0 measured; 861 filtered out; finished in 1.22s
+thread 'task_edges::tests::a_released_edge_nothing_declared_stays_as_history_and_a_declared_one_stays_live' (3034137) panicked at crates/loom-store/src/task_edges/tests.rs:107:5:
+  left: [("a", "t", "blocks", true, false, true), ("b", "t", "blocks", false, false, true)]
+ right: [("a", "t", "blocks", true, false, false), ("b", "t", "blocks", false, false, true)]
+== m6363 a-scan-overwrites-a-real-landing-with-a-different-sha  file=crates/loom-store/src/task_write.rs  filter=task_write::tests::
+-  StampScan::Found(found) if no_sha || marker == Some("backfill") => {
++  StampScan::Found(found) => {
+m6363 KILLED ran=42 failed=3
+test task_write::tests::a_definitive_negative_drops_a_backfill_whole_and_a_tier_only_stamp_keeps_its_sha ... FAILED
+test task_write::tests::a_scan_never_overwrites_a_real_landing_with_a_different_sha ... FAILED
+test task_write::tests::a_scan_of_the_landed_sha_fills_only_the_tier_and_a_later_scan_refreshes_it ... FAILED
+thread 'task_write::tests::a_definitive_negative_drops_a_backfill_whole_and_a_tier_only_stamp_keeps_its_sha' (3034680) panicked at crates/loom-store/src/task_write/tests.rs:702:5:
+  left: (None, None, None)
+ right: (Some("real"), None, None)
+thread 'task_write::tests::a_scan_never_overwrites_a_real_landing_with_a_different_sha' (3034737) panicked at crates/loom-store/src/task_write/tests.rs:676:5:
+== m6364 a-definitive-negative-drops-a-real-landing  file=crates/loom-store/src/task_write.rs  filter=task_write::tests::
+-  StampScan::DefinitiveNegative if !no_sha && marker == Some("backfill") => Some(StampRewrite::Dropped),
++  StampScan::DefinitiveNegative if !no_sha => Some(StampRewrite::Dropped),
+m6364 KILLED ran=42 failed=2
+test task_write::tests::a_definitive_negative_never_drops_a_real_landing_or_touches_an_unstamped_card ... FAILED
+test task_write::tests::a_definitive_negative_drops_a_backfill_whole_and_a_tier_only_stamp_keeps_its_sha ... FAILED
+test result: FAILED. 40 passed; 2 failed; 0 ignored; 0 measured; 838 filtered out; finished in 2.66s
+thread 'task_write::tests::a_definitive_negative_never_drops_a_real_landing_or_touches_an_unstamped_card' (3035270) panicked at crates/loom-store/src/task_write/tests.rs:710:5:
+  left: Written
+ right: Unchanged
+thread 'task_write::tests::a_definitive_negative_drops_a_backfill_whole_and_a_tier_only_stamp_keeps_its_sha' (3035269) panicked at crates/loom-store/src/task_write/tests.rs:702:5:
+== m6365 a-blocker-fill-overwrites-a-stamped-card  file=crates/loom-store/src/task_write.rs  filter=task_write::tests::
+-  AND (merged_sha IS NULL OR merged_sha = '')
++  AND 1 = 1
+m6365 KILLED ran=42 failed=2
+test task_write::tests::a_blocker_fill_stamps_only_a_card_with_no_sha_and_says_whether_it_did ... FAILED
+test task_write::tests::racing_blocker_fills_stamp_a_card_once_and_exactly_one_racer_wrote_it ... FAILED
+test result: FAILED. 40 passed; 2 failed; 0 ignored; 0 measured; 838 filtered out; finished in 2.68s
+thread 'task_write::tests::a_blocker_fill_stamps_only_a_card_with_no_sha_and_says_whether_it_did' (3035814) panicked at crates/loom-store/src/task_write/tests.rs:722:5:
+thread 'task_write::tests::racing_blocker_fills_stamp_a_card_once_and_exactly_one_racer_wrote_it' (3035908) panicked at crates/loom-store/src/task_write/tests.rs:609:5:
+  left: 8
+ right: 1
+== m6366 the-stamp-scan-reads-then-writes-in-two-jobs  file=crates/loom-store/src/task_write.rs  filter=task_write::tests::
+-  self.call(move |conn| in_tx(conn, |tx| apply_stamp_scan(tx, &id, &scan))).await
++  { let seen = self.call({ let id = id.clone(); move |conn| get_task(conn, &id) }).await?; match (seen, scan) { (None, _) => Ok(StampOutcome::NoTask), (Some(t), _) if t.merged_sha.is_some() => Ok(StampOutcome::Unchanged), (Some(_), StampScan::Found(f)) => { let stamp = StampRewrite::Backfilled(BackfilledStamp { merged_sha: Some(f.sha), merged_repo_key: f.repo_key, merged_date: Some(f.date), merged_verification: f.verification, source: StampSource::Backfill }); self.call(move |conn| rewrite_merged_stamp_blind(conn, &id, &stamp)).await?; Ok(StampOutcome::Written) } (Some(_), StampScan::DefinitiveNegative) => Ok(StampOutcome::Unchanged) } }
+m6366 KILLED ran=42 failed=2
+test task_write::tests::scans_racing_a_landing_never_clobber_it ... FAILED
+test task_write::tests::the_store_methods_reach_the_free_functions ... FAILED
+test result: FAILED. 40 passed; 2 failed; 0 ignored; 0 measured; 838 filtered out; finished in 2.78s
+thread 'task_write::tests::scans_racing_a_landing_never_clobber_it' (3036676) panicked at crates/loom-store/src/task_write/tests.rs:583:5:
+  left: (Some("s1"), Some("backfill"))
+ right: (Some("real"), None)
+thread 'task_write::tests::the_store_methods_reach_the_free_functions' (3036699) panicked at crates/loom-store/src/task_write/tests.rs:749:5:
+== m6367 the-request-reference-check-never-finds-a-request  file=crates/loom-store/src/task_write.rs  filter=task_write::tests::
+-  exists(conn, "SELECT 1 FROM questions WHERE task_id = ? LIMIT 1", [id])
++  Ok(false)
+m6367 KILLED ran=42 failed=2
+test task_write::tests::a_delete_says_whether_a_request_names_the_card ... FAILED
+test task_write::tests::the_update_signals_the_inbox_only_when_the_title_or_column_changed_and_a_request_names_the_card ... FAILED
+test result: FAILED. 40 passed; 2 failed; 0 ignored; 0 measured; 838 filtered out; finished in 2.71s
+thread 'task_write::tests::a_delete_says_whether_a_request_names_the_card' (3037192) panicked at crates/loom-store/src/task_write/tests.rs:736:5:
+thread 'task_write::tests::the_update_signals_the_inbox_only_when_the_title_or_column_changed_and_a_request_names_the_card' (3037311) panicked at crates/loom-store/src/task_write/tests.rs:132:5:
+  left: Some(false)
+ right: Some(true)
+== m6368 an-update-signals-the-inbox-with-no-request-naming-the-card  file=crates/loom-store/src/task_write.rs  filter=task_write::tests::
+-   && referenced_by_a_request(conn, id)?
++  
+m6368 KILLED ran=42 failed=4
+test task_write::tests::a_field_only_patch_moves_the_update_time_and_keeps_the_version ... FAILED
+test task_write::tests::the_checked_update_refuses_a_stale_or_omitted_base_and_applies_the_stored_one ... FAILED
+test task_write::tests::the_update_signals_the_inbox_only_when_the_title_or_column_changed_and_a_request_names_the_card ... FAILED
+thread 'task_write::tests::a_field_only_patch_moves_the_update_time_and_keeps_the_version' (3037804) panicked at crates/loom-store/src/task_write/tests.rs:91:5:
+  left: Some(true)
+ right: Some(false)
+thread 'task_write::tests::the_checked_update_refuses_a_stale_or_omitted_base_and_applies_the_stored_one' (3037959) panicked at crates/loom-store/src/task_write/tests.rs:244:13:
+== m6369 a-definitive-negative-drops-the-landing-s-sha-with-the-tier  file=crates/loom-store/src/task_write.rs  filter=task_write::tests::
+-  StampScan::DefinitiveNegative if !no_sha && marker == Some("backfill-verification") =>
++  StampScan::DefinitiveNegative if !no_sha && marker == Some("backfill-verification") => Some(StampRewrite::Dropped),
+        StampScan::DefinitiveNegative if false =>
+m6369 KILLED ran=42 failed=1
+test task_write::tests::a_definitive_negative_drops_a_backfill_whole_and_a_tier_only_stamp_keeps_its_sha ... FAILED
+test result: FAILED. 41 passed; 1 failed; 0 ignored; 0 measured; 838 filtered out; finished in 2.01s
+thread 'task_write::tests::a_definitive_negative_drops_a_backfill_whole_and_a_tier_only_stamp_keeps_its_sha' (3038332) panicked at crates/loom-store/src/task_write/tests.rs:702:5:
+  left: (None, None, None)
+ right: (Some("real"), None, None)
+== m6370 a-scan-fills-the-tier-of-a-card-landed-at-a-different-sha  file=crates/loom-store/src/task_write.rs  filter=task_write::tests::
+-  if fresh.merged_sha.as_deref() == Some(found.sha.as_str())
++  if true
+m6370 KILLED ran=42 failed=1
+test task_write::tests::a_scan_never_overwrites_a_real_landing_with_a_different_sha ... FAILED
+test result: FAILED. 41 passed; 1 failed; 0 ignored; 0 measured; 838 filtered out; finished in 1.97s
+thread 'task_write::tests::a_scan_never_overwrites_a_real_landing_with_a_different_sha' (3038754) panicked at crates/loom-store/src/task_write/tests.rs:676:5:
+  left: Written
+ right: Unchanged
+EXIT-mutants=0
+EXIT=0

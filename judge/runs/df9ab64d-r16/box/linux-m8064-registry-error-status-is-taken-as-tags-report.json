@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m8064-registry-error-status-is-taken-as-tags",
+  "firstPass": "killed",
+  "scenario": "rest-update-status-follows-the-registry-dist-tag-of-the-persisted-channel",
+  "check": "(c) a registry error leaves a packaged stable status with no latest, update or check time; malformed config reads stable (timing-dependent) -- expected [200,true,\"stable\",null,false,null] got [200,true,\"stable\",null,false,\"2026-12-17T09:49:04.262Z\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(c) a registry error leaves a packaged stable status with no latest, update or check time; malformed config reads stable (timing-dependent) -- expected [200,true,\"stable\",null,false,null] got [200,true,\"stable\",null,false,\"2026-12-17T09:49:14.376Z\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(c) a registry error leaves a packaged stable status with no latest, update or check time; malformed config reads stable (timing-dependent) -- expected [200,true,\"stable\",null,false,null] got [200,true,\"stable\",null,false,\"2026-12-17T09:49:21.802Z\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "8d40915cde7b633b992e92a7e3c048b520ee707b",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-17T09:44:16.160Z"
+ }
+]

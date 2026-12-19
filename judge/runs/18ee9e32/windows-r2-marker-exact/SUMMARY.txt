@@ -1,0 +1,17 @@
+sourceTree=aa65a1635f4b51613e784aa138ec0605d20ec1a6
+jobsPlanned=1
+mode=cargo
+tag=real-home-precheck-2
+oses=windows
+packages=loom
+locked=true
+testFilter=real_home::tests,account_home::tests,a_refused_boot_on_a_missing_home_creates_nothing,a_refused_boot_leaves_an_existing_home_byte_untouched,the_opt_in_lets_the_boot_go_on_to_claim_the_home
+expectTests=real_home::tests::the_account_home_is_protected_when_home_is_overridden_and_the_stamp_names_another_home,real_home::tests::check_is_the_refusal_with_the_real_canonicaliser,real_home::tests::the_whole_message_is_the_ts_template,real_home::tests::a_lower_case_opt_in_name_opts_in_on_windows,real_home::tests::an_empty_stamp_is_no_stamp,real_home::tests::a_link_to_the_real_home_is_the_real_home,real_home::tests::a_home_that_does_not_exist_yet_under_a_linked_ancestor_is_still_the_real_home,real_home::tests::case_does_not_hide_the_real_home_on_windows,real_home::tests::a_marker_name_in_any_case_counts_on_windows,real_home::tests::an_8_3_short_name_of_the_real_home_is_the_real_home,a_refused_boot_on_a_missing_home_creates_nothing,a_refused_boot_leaves_an_existing_home_byte_untouched,the_opt_in_lets_the_boot_go_on_to_claim_the_home
+expectOses=windows (collect flag --expect-os)
+coverage=PARTIAL, the listed packages or filter only
+requestFile=given with --request: the plan and the cargo checks come from that file, the snapshot itself was not checked
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+windows-cargo	EXIT=101	tests=20 passed, 1 failed, 0 ignored	failedTests=real_home::tests::a_marker_name_in_any_case_counts_on_windows	fileSymlink=ok	dirSymlink=ok	junction=ok	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=b7724b40464ae330128d00b53a58092f169553c8	run=49485083975.1

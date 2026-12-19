@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=11028540KB min=2621440KB waited=0s at 2026-12-17T04:07:19.975Z
+BAD  m7730-the-persona-reinject-reports-success-and-types-nothing  exit=1  NOT KILLED (crash/error only): ! Error: timed out waiting for the persona typed again behind the reinject tag |     at waitFor (file://<home>/loom-judge/r-e172ed58e1494e6ce9ed618296  43s
+
+0/1 mutants killed (rule-3 confirmed); 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=1

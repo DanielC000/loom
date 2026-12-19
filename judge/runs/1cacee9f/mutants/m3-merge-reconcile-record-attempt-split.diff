@@ -1,0 +1,16 @@
+diff --git a/crates/loom-store/src/merge_reconcile_wedges.rs b/crates/loom-store/src/merge_reconcile_wedges.rs
+index 26b363c80..8014bdce9 100644
+--- a/crates/loom-store/src/merge_reconcile_wedges.rs
++++ b/crates/loom-store/src/merge_reconcile_wedges.rs
+@@ -158,7 +158,10 @@ impl Store {
+         ctx: ReconcileContext,
+         reason: String,
+     ) -> Result<MergeReconcileWedge, StoreError> {
+-        self.call(move |conn| record_attempt(conn, &session_id, &ctx, &reason)).await
++        let rows = self.call(meta_blob::load::<MergeReconcileWedge>).await?;
++        let (next, entry) = with_attempt(rows, &session_id, &ctx, &reason, &iso_now());
++        self.call(move |conn| meta_blob::store(conn, &next)).await?;
++        Ok(entry)
+     }
+ 
+     /// Marks the entry escalated. True only for the one call that flipped it, so exactly one caller sends the nudge. False when the session is not

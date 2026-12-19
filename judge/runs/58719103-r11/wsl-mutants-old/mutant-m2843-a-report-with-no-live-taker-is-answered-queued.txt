@@ -1,0 +1,15 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  mcp-a-done-report-to-an-exited-manager-is-boarded-moves-the-card-to-review-and-files-a-wake-trigger-under-the-manager  a worker's done report whose manager is stopped is answered boarded, is recorded as one worker_report event, still moves the card to review and files one worker_report_undelivered event under the manager, while the same report to a live manager files none  (7 checks, 16617ms)
+        x (3) a report with no live taker is accepted and boarded -- expected [true,"boarded"] got [true,"queued"]
+        x (3) one worker_report_undelivered event is filed under the manager -- expected 1 got 0
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 7 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:28013) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] mcp-a-done-report-to-an-exited-manager-is-boarded-moves-the-card-to-review-and-files-a-wake-trigger-under-the-manager: kept /tmp/judge-failures/mcp-a-done-report-to-an-exited-manager-is-boarded-moves-the-card-to-review-and-f-1795909607318.log
+
+EXIT=1

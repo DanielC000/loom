@@ -1,0 +1,28 @@
+diff --git a/crates/loom/src/wiring.rs b/crates/loom/src/wiring.rs
+index 10fbab576..93a2ae814 100644
+--- a/crates/loom/src/wiring.rs
++++ b/crates/loom/src/wiring.rs
+@@ -86,6 +86,22 @@ pub fn app_state(env: &Env, held: Held, stop: Stop, facts: Facts, live: Live) ->
+         recycler,
+         supervised: env.supervised,
+         orchestration,
+-        home: Arc::new(home),
++        home: Arc::new(OpenHome(home)),
++    }
++}
++
++struct OpenHome(HomeGuard);
++
++impl loom_store::HomeAssert for OpenHome {
++    fn claim(&self) -> Option<loom_store::HomeClaim> {
++        loom_store::HomeAssert::claim(&self.0)
++    }
++
++    fn assert(&self, _stage: &'static str) -> Result<(), loom_store::GuardRefused> {
++        Ok(())
++    }
++
++    fn assert_opened(&self, _stage: &'static str, _opened: &loom_store::OpenedDb<'_>) -> Result<(), loom_store::GuardRefused> {
++        Ok(())
+     }
+ }

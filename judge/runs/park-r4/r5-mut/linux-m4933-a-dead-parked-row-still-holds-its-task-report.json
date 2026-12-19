@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m4933-a-dead-parked-row-still-holds-its-task",
+  "firstPass": "killed",
+  "scenario": "a-parked-worker-whose-engine-transcript-is-gone-is-dead-and-no-longer-holds-its-task-so-a-spawn-on-it-is-accepted",
+  "check": "the spawn on the dead parked worker's task is accepted: no refusal, no error and a new worker session came back -- {\"error\":\"worker_spawn taskId 'c2a320c2-1e69-4ee4-800d-1306eab29db0' has a PARKED worker (c51330e4-e7aa-4fda-a90d-27abbe9b5666); worker_unpark or worker_stop it first\"}",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the spawn on the dead parked worker's task is accepted: no refusal, no error and a new worker session came back -- {\"error\":\"worker_spawn taskId 'e6f6e8b2-2202-40f0-a65d-63b3882b61bb' has a PARKED worker (a6bc84a8-2e0d-4ada-b9fb-c9e3fcd4bc9e); worker_unpark or worker_stop it first\"}",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the spawn on the dead parked worker's task is accepted: no refusal, no error and a new worker session came back -- {\"error\":\"worker_spawn taskId '0aefae3e-9b8c-4d0b-811b-fd9e29aa4769' has a PARKED worker (fff19e29-19de-4182-a416-95f519ecba0b); worker_unpark or worker_stop it first\"}",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "4197934bc11f69fb0f2d4c0d25f86b5c2c4b1458",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-05T23:18:53.166Z"
+ }
+]

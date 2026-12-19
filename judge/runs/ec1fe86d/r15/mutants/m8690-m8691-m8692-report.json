@@ -1,0 +1,134 @@
+[
+ {
+  "id": "m8690-a-worker-kickoff-is-bannered",
+  "firstPass": "killed",
+  "scenario": "pty-kickoff-banner-warns-a-new-project-claim-only-on-a-board-of-more-than-ten-cards-and-never-on-a-conditional-or-quoted-claim-or-a-worker",
+  "check": "a worker whose kickoff makes the same claim on the 11-card board gets no banner and still gets the kickoff -- expected [false,true] got [true,true]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a worker whose kickoff makes the same claim on the 11-card board gets no banner and still gets the kickoff -- expected [false,true] got [true,true]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a worker whose kickoff makes the same claim on the 11-card board gets no banner and still gets the kickoff -- expected [false,true] got [true,true]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "67be9ea591183d1c4d6c4720b6b9add353e34573",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-19T08:46:25.432Z"
+ },
+ {
+  "id": "m8691-a-lead-without-loom-dev-is-handed-the-dev-addendum",
+  "firstPass": "killed",
+  "scenario": "pty-platform-lead-first-turn-carries-no-dev-addendum-without-loom-dev-at-spawn-and-at-recycle",
+  "check": "the fresh Lead's first turn carries the resume doc block and the addendum the expected number of times -- expected [true,0] got [true,1]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the fresh Lead's first turn carries the resume doc block and the addendum the expected number of times -- expected [true,0] got [true,1]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the fresh Lead's first turn carries the resume doc block and the addendum the expected number of times -- expected [true,0] got [true,1]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "67be9ea591183d1c4d6c4720b6b9add353e34573",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-19T08:46:25.432Z"
+ },
+ {
+  "id": "m8692-a-lead-under-loom-dev-loses-the-dev-addendum",
+  "firstPass": "killed",
+  "scenario": "pty-platform-lead-first-turn-carries-the-dev-addendum-exactly-once-under-loom-dev-at-spawn-and-at-recycle",
+  "check": "the fresh Lead's first turn carries the resume doc block and the addendum the expected number of times -- expected [true,1] got [true,0]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the fresh Lead's first turn carries the resume doc block and the addendum the expected number of times -- expected [true,1] got [true,0]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the fresh Lead's first turn carries the resume doc block and the addendum the expected number of times -- expected [true,1] got [true,0]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "67be9ea591183d1c4d6c4720b6b9add353e34573",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-19T08:46:25.432Z"
+ }
+]

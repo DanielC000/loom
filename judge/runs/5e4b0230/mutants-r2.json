@@ -1,0 +1,8 @@
+[
+  {"id":"m6654","name":"the-working-directory-check-is-skipped","file":"crates/loom/src/resume/checks.rs","old":"if !self.probe(move || probes.cwd_exists(&cwd)).await? {","new":"if false {","crate":"loom","filter":"a_missing_working_directory_stamps_the_row_dead"},
+  {"id":"m6660","name":"a-join-error-after-started-reads-as-a-failed-start","file":"crates/loom/src/start.rs","old":"Err(error) => match registered.get() {","new":"Err(error) => match None::<&SessionHandle> {","crate":"loom","filter":"a_start_task_that_fails_after_the_session_started_reports_it_started"},
+  {"id":"m6677","name":"the-service-takes-no-lock-for-a-resume","file":"crates/loom/src/resume.rs","old":"self.resume_held(session_id, opts).await","new":"{ drop(_held); self.resume_held(session_id, opts).await }","crate":"loom","filter":"a_resume_that_arrives_while_the_first_is_still_starting"},
+  {"id":"m6678","name":"a-start-refused-for-a-held-id-rolls-the-row-back","file":"crates/loom/src/resume.rs","old":"if error.leaves_row() {","new":"if false {","crate":"loom","filter":"a_start_refused_because_another_start_holds_the_id_does_not_write_the_row"},
+  {"id":"m6679","name":"the-resume-runs-on-the-callers-own-future","file":"crates/loom/src/resume.rs","old":"match tokio::spawn(work).await {","new":"match Ok::<_, tokio::task::JoinError>(work.await) {","crate":"loom","filter":"a_caller_that_is_dropped_after_the_flip"},
+  {"id":"m6680","name":"a-panicking-probe-reads-as-not-there","file":"crates/loom/src/resume/checks.rs","old":"tokio::task::spawn_blocking(probe).await.map_err(|_| ResumeError::ProbeFailed)","new":"Ok(tokio::task::spawn_blocking(probe).await.unwrap_or_default())","crate":"loom","filter":"a_probe_that_panics_refuses"}
+]

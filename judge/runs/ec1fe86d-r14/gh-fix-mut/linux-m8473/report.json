@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m8473-every-platform-lead-lineage-claims-the-plain-resume-doc",
+  "firstPass": "killed",
+  "scenario": "pty-platform-lead-lineages-each-get-their-own-resume-doc-in-their-first-turn-and-a-recycle-successor-keeps-it",
+  "check": "a Lead of a new lineage, started while the first is live, is told a file named after its own session and not the plain file -- expected [true,false] got [false,true]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a Lead of a new lineage, started while the first is live, is told a file named after its own session and not the plain file -- expected [true,false] got [false,true]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a Lead of a new lineage, started while the first is live, is told a file named after its own session and not the plain file -- expected [true,false] got [false,true]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "3aff795f64b23847b8368e18d6bdda4a804f38a4",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-18T01:05:58.454Z"
+ }
+]

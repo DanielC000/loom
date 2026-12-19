@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=10696716KB min=2621440KB waited=0s at 2026-12-12T17:33:23.378Z
+OK   m7141-the-terminal-card-skip-needs-the-worktree-on-disk  exit=1  killed (rule-3 confirmed) by db-boot-sweep-skips-a-sibling-row-of-a-card-the-sweep-just-finalized-and-records-no-wedge-for-its-unregistered-repo: x the stale sibling was skipped: no merge was finished for it and no merge-reconcile wedge names it or its project -- expected [0,[]] got [0,[{"sessio  528s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

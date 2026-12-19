@@ -1,0 +1,8 @@
+diff --git a/crates/loom/src/start.rs b/crates/loom/src/start.rs
+--- a/crates/loom/src/start.rs
++++ b/crates/loom/src/start.rs
+@@ -375,3 +375,3 @@
+         sources: Arc::new(SpawnSources::new(env, store)),
+-        caps_in_flight,
++        caps_in_flight: CapsInFlight::default(),
+     }

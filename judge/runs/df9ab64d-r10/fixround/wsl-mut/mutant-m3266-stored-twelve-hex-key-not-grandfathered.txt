@@ -1,0 +1,15 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  rest-repos-registry-refuses-a-new-twelve-hex-key-and-keeps-a-stored-one  a repos entry key of exactly twelve hex characters is a 400 with the task-worktree-key message on create and on a PATCH that changes it, creating no project and changing no stored registry, while an eleven-hex, a thirteen-hex and a twelve-character non-hex key are created and round-trip, and a twelve-hex key already stored on the project (planted) may be re-submitted with a new field  (19 checks, 1180ms)
+        x (A5) re-submitting the stored twelve-hex key with a new field is a 200 -- expected 200 got 400
+        x (A5) the stored key is kept and now carries the new field -- expected [["deadbeef1234"],"npm test"] got [["deadbeef1234"],null]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 19 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:79466) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] rest-repos-registry-refuses-a-new-twelve-hex-key-and-keeps-a-stored-one: kept /tmp/judge-failures/rest-repos-registry-refuses-a-new-twelve-hex-key-and-keeps-a-stored-one-1795914267796.log
+
+EXIT=1

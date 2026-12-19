@@ -1,0 +1,36 @@
+Controlled RAM-REAP run: BOX_REAP_BELOW_KB=20000000 (above any MemAvailable on this box, so the owner's floor is reached on purpose), the real box-job.sh and box-phases.sh, one run, stdin held open for 100 s.
+Before: 10 box-job processes of other runs live (ps count), and a bystander 'setsid sleep 150' of mine alive.
+After: ssh exit=144; box-job count still 10; 0 processes naming the run dir; the bystander ALIVE (checked by exact pid, then killed by exact pid); the run dir removed by me.
+--- job log (box home scrubbed)
+LANE-HELD lane 5 after 0s
+BUILD-LOCK held after 0s
+RAM-OK MemAvailable 9864156 kB >= 6815744 kB (0 admitted in the last 150s)
+RUN-START exclusive
+Scope: all 4 workspace projects
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +433
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 433, reused 433, downloaded 0, added 433, done
+devDependencies:
++ @modelcontextprotocol/conformance 0.1.16
++ @types/node 22.19.19
++ turbo 2.9.14
++ typescript 5.9.3
+╭ Warning ─────────────────────────────────────────────────────────────────────╮│                                                                              ││   Ignored build scripts: cpu-features, ssh2.                                 ││   Run "pnpm approve-builds" to pick which dependencies should be allowed     ││   to run scripts.                                                            ││                                                                              │╰──────────────────────────────────────────────────────────────────────────────╯
+Done in 1.2s using pnpm v10.6.4
+> loom@0.32.0 build <home>/loom-judge/r-a20a14c3da31fe601c5cda2b80e13a3b0a3eb61e-ctrl01
+> turbo build stamp skills-sync
+• turbo 2.9.14
+   • Packages in scope: @loom/daemon, @loom/shared, @loom/web
+   • Running build, stamp, skills-sync in 3 packages
+   • Remote caching disabled
+@loom/web:clean: cache bypass, force executing 9a820ca5f0fd06b0
+@loom/shared:build: cache miss, executing 2ed64bdd24031b39
+RAM-REAP 9625796 20000000
+Shutting down Turborepo tasks...
+Terminated
+ ELIFECYCLE  Command failed.
+ Tasks:    0 successful, 2 total
+Cached:    0 cached, 2 total
+  Time:    499ms 

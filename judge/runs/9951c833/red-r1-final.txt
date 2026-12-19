@@ -1,0 +1,17 @@
+RAM-GATE FreePhysicalMemory=3921984KB min=2621440KB waited=0s at 2026-12-13T14:10:17.922Z
+selftest label: mutant=red-r1 mutant-diff=red-r1.diff.txt tree=43a003059ad4290fc9e905af3fb852827ee4a6d1
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: tier 4: a rejection raised in the run's last turn is counted
+    at file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/8272c5d24670/judge/tools/runner-rejection-selftest.mjs:107:8 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 'ORPHANS=0\nEXIT=0\n',
+  expected: /ORPHANS=1/,
+  operator: 'match'
+}
+
+Node.js v22.16.0
+EXIT=1

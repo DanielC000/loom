@@ -1,0 +1,19 @@
+RAM-GATE FreePhysicalMemory=2345852KB min=524288KB waited=1s at 2026-12-11T02:58:04.240Z
+judgebox run, commit ef27203ddaa60b6e9173d60160a90824f000f97a tree 022f716c4e0924efdb1a9f268c8d2896998afbe3 (card 7fe8ff98, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: cargo fmt --all -- --check
+MEM MemAvailable: 11426036 kB
+Diff in <home>/loom-judge/7fe8ff98-fmt-9619/crates/loom/src/resume/tests/stop.rs:61:
+     child.exit(0);
+     until("the registry let the session go", || !rig.svc.is_live_or_starting("s1")).await;
+     // The fake's tree reports itself killed after any stop (the report's last sweep), so the kill deadline, not `killed`, tells an escalation.
+-    assert!(asked.elapsed() < Duration::from_secs(3), "an engine that exits on Ctrl-C was held to the kill deadline: {:?}", asked.elapsed());
++    assert!(
++        asked.elapsed() < Duration::from_secs(3),
++        "an engine that exits on Ctrl-C was held to the kill deadline: {:?}",
++        asked.elapsed()
++    );
+ }
+ 
+ /// A hard stop that arrives while a graceful one is still waiting for its Ctrl-C to work must not queue behind it: the graceful kill alone would
+EXIT-fmt=1
+EXIT=1

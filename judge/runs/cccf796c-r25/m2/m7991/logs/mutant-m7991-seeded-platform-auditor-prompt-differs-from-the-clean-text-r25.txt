@@ -1,0 +1,15 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-2303ae3cc9fd7cd2311caa231d98b5606d92f982-978bd0f2-lane2/packages/daemon/.judge-mutant-m7991-seeded-platform-auditor-prompt-differs-from-the-clean-text-r25/index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+FAIL  db-platform-prompt-migration-refreshes-an-unedited-prior-prompt-leaves-an-edited-one-and-never-runs-twice  on a dev install the seeded platform prompts carry no phase-gated sentence and the one-shot marker is stamped; an unedited Lead holding the prior phase-NOTE text is refreshed to the seeded text while an edited Auditor is left alone and the marker is stamped; with the marker present a prior-text Lead is left as it is  (10 checks, 28606ms)
+        x (a) the seeded Lead and Auditor prompts are byte-identical to the TS clean constants (TS L69 and L70) -- expected [true,true] got [true,false]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 10 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:527419) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] db-platform-prompt-migration-refreshes-an-unedited-prior-prompt-leaves-an-edited-one-and-never-runs-twice: kept <home>/loom-judge/r-2303ae3cc9fd7cd2311caa231d98b5606d92f982-978bd0f2/out-kept-failures-linux-m7991-seeded-platform-auditor-prompt-differs-from-the-clean-text-r25/db-platform-prompt-migration-refreshes-an-unedited-prior-prompt-leaves-an-edited-1797498647791.log
+
+EXIT=1

@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m3036-the-copies-a-landing-drops-leave-their-stored-messages-unhandled",
+  "firstPass": "killed",
+  "scenario": "report-nudge-held-for-a-busy-manager-is-dropped-for-every-report-of-a-worker-once-its-branch-lands-and-not-for-another-worker",
+  "check": "(a) the landed worker's stored messages are marked handed off once each and the other worker's is not -- expected [1,1,0] got [0,0,0]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(a) the landed worker's stored messages are marked handed off once each and the other worker's is not -- expected [1,1,0] got [0,0,0]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(a) the landed worker's stored messages are marked handed off once each and the other worker's is not -- expected [1,1,0] got [0,0,0]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "0094b32527e269ddabe8eace4f42c7b8fdbfbe85",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T16:08:54.854Z"
+ }
+]

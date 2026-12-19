@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m504-seq-live-worker-claim-ignored",
+  "firstPass": "killed",
+  "scenario": "seq-session-lifecycle",
+  "check": "sessions seed 20261111: worker_list shows exactly the model's live workers once the engines have settled (held 9/10 steps) -- first violated at step 9 (spawn-claimed: task 3 (live worker 6ba6e6 is not the cached spawn)): {\"got\":[\"6ba6e6\",\"479fb5\"],\"want\":[\"6ba6e6\"]} | trace: spawn: task 3 ; start-plain: a fresh session ; res",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "sessions seed 20261111: worker_list shows exactly the model's live workers once the engines have settled (held 9/10 steps) -- first violated at step 9 (spawn-claimed: task 3 (live worker fe8565 is not the cached spawn)): {\"got\":[\"fe8565\",\"d587b3\"],\"want\":[\"fe8565\"]} | trace: spawn: task 3 ; start-plain: a fresh session ; res",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "sessions seed 20261111: worker_list shows exactly the model's live workers once the engines have settled (held 9/10 steps) -- first violated at step 9 (spawn-claimed: task 3 (live worker 54d70c is not the cached spawn)): {\"got\":[\"54d70c\",\"78e478\"],\"want\":[\"54d70c\"]} | trace: spawn: task 3 ; start-plain: a fresh session ; res",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "410cd36657e999907b59c29060956933d9323b04",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-13T22:59:03.019Z"
+ }
+]

@@ -1,0 +1,27 @@
+{
+  "mode": "cargo",
+  "oses": ["windows", "linux"],
+  "packages": ["loom"],
+  "testFilter": [
+    "spawn::claude_bin::tests::",
+    "start::tests::the_boot_built_sources_resolve_from_the_boot_environment_and_store"
+  ],
+  "expectTests": [
+    "spawn::claude_bin::tests::the_real_path_is_searched_through_the_boot_snapshot",
+    "spawn::claude_bin::tests::the_configured_name_wins_over_path",
+    "spawn::claude_bin::tests::a_hit_under_a_relative_path_entry_is_resolved_against_the_working_directory",
+    "spawn::claude_bin::tests::windows_picks_the_exe_of_a_real_exe_and_cmd_pair_unless_pathext_says_otherwise",
+    "spawn::claude_bin::tests::windows_returns_a_rooted_name_without_a_drive_unchanged",
+    "spawn::claude_bin::tests::a_rooted_windows_name_is_absolute_and_a_drive_relative_one_is_not",
+    "spawn::claude_bin::tests::windows_tries_the_pathext_entries_in_order_and_defaults_them",
+    "spawn::claude_bin::tests::windows_leaves_a_name_that_has_an_extension_alone",
+    "spawn::claude_bin::tests::a_drive_prefix_is_not_part_of_the_extension_test",
+    "spawn::claude_bin::tests::windows_candidates_are_joined_as_path_win32_join_does",
+    "spawn::claude_bin::tests::windows_path_entries_split_at_semicolons_in_order_and_keep_their_drive_colons",
+    "spawn::claude_bin::tests::a_name_with_a_separator_resolves_against_the_working_directory_with_dots_folded",
+    "start::tests::the_boot_built_sources_resolve_from_the_boot_environment_and_store"
+  ],
+  "expectOses": ["windows"],
+  "tag": "cargo",
+  "retention_days": 7
+}

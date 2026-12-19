@@ -1,0 +1,14 @@
+sourceTree=31f96ba1def79bf5eb602d1252b56398808ea829
+completeness=UNCHECKED, a --tree run has no request to plan from
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+linux-m00-control-identity	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=4bfbdb6be352e30a32b8deb1372e6fc05c3bb974	run=unset.unset
+linux-m7476-held-durable-message-is-queued-live-as-a-warning	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=4bfbdb6be352e30a32b8deb1372e6fc05c3bb974	run=unset.unset
+linux-m7477-composer-line-is-queued-live-with-the-system-source	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=4bfbdb6be352e30a32b8deb1372e6fc05c3bb974	run=unset.unset
+linux-m7478-switch-back-answers-the-previous-branch-as-the-target	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=4bfbdb6be352e30a32b8deb1372e6fc05c3bb974	run=unset.unset
+linux-m7479-switch-back-answers-a-short-sha	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=4bfbdb6be352e30a32b8deb1372e6fc05c3bb974	run=unset.unset
+linux-m7480-switch-back-answers-no-previous-branch	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=4bfbdb6be352e30a32b8deb1372e6fc05c3bb974	run=unset.unset
+linux-m7481-batch-landing-never-advances-an-established-watermark	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=4bfbdb6be352e30a32b8deb1372e6fc05c3bb974	run=unset.unset
+linux-m7482-batch-landing-does-not-write-the-watermark	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=4bfbdb6be352e30a32b8deb1372e6fc05c3bb974	run=unset.unset
+linux-m7483-batch-landing-sets-the-watermark-to-the-pre-batch-tip	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=4bfbdb6be352e30a32b8deb1372e6fc05c3bb974	run=unset.unset

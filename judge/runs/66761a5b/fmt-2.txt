@@ -1,0 +1,59 @@
+RAM-GATE FreePhysicalMemory=5826504KB min=524288KB waited=0s at 2026-12-11T03:56:49.536Z
+judgebox run, commit 897bba8d3edda4a169ffe46f2ddf37ae24a0df56 tree ec7fc456a919e273d6c392e1914de063ffacfc25 (card 66761a5b, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: cargo fmt --all -- --check
+MEM MemAvailable: 10474908 kB
+Diff in <home>/loom-judge/66761a5b-fmt-18031/crates/loom/src/spawn/cmd_shim/tests.rs:3:
+ 
+ const HEAD: &str = "@ECHO off\r\nGOTO start\r\n:find_dp0\r\nSET dp0=%~dp0\r\nEXIT /b\r\n:start\r\nSETLOCAL\r\nCALL :find_dp0\r\n\r\n";
+ const BLOCK: &str = "IF EXIST \"%dp0%\\node.exe\" (\r\n  SET \"_prog=%dp0%\\node.exe\"\r\n) ELSE (\r\n  SET \"_prog=node\"\r\n  SET PATHEXT=%PATHEXT:;.JS;=;%\r\n)\r\n\r\n";
+-const INVOKE: &str = "endLocal & goto #_undefined_# 2>NUL || title %COMSPEC% & \"%_prog%\"  \"%dp0%\\node_modules\\pkg\\bin\\cli.js\" %*\r\n";
++const INVOKE: &str =
++    "endLocal & goto #_undefined_# 2>NUL || title %COMSPEC% & \"%_prog%\"  \"%dp0%\\node_modules\\pkg\\bin\\cli.js\" %*\r\n";
+ 
+ fn shim(head: &str, block: &str, invoke: &str) -> String {
+     format!("{head}{block}{invoke}")
+Diff in <home>/loom-judge/66761a5b-fmt-18031/crates/loom/src/spawn/cmd_shim.rs:47:
+ /// `.cmd`/`.bat` on Windows only.
+ pub fn needs_windows_cmd_shim(command: &Path, platform: EnvPlatform) -> bool {
+     platform == EnvPlatform::Windows
+-        && command.extension().and_then(|ext| ext.to_str()).is_some_and(|ext| ext.eq_ignore_ascii_case("cmd") || ext.eq_ignore_ascii_case("bat"))
++        && command
++            .extension()
++            .and_then(|ext| ext.to_str())
++            .is_some_and(|ext| ext.eq_ignore_ascii_case("cmd") || ext.eq_ignore_ascii_case("bat"))
+ }
+ 
+ /// The dispatch block `cmd-shim` emits for a node-shebanged package, one entry per line.
+Diff in <home>/loom-judge/66761a5b-fmt-18031/crates/loom/src/spawn/cmd_shim.rs:139:
+ 
+ /// The shim at `cmd_path` read from disk. A `node.exe` beside it wins; otherwise `node` is looked for through `path_env` and `pathext`, where
+ /// the reference uses its own running node.
+-pub fn read_npm_cmd_shim(cmd_path: &Path, platform: EnvPlatform, path_env: Option<&str>, pathext: Option<&str>) -> Result<ShimTarget, ShimRefusal> {
++pub fn read_npm_cmd_shim(
++    cmd_path: &Path,
++    platform: EnvPlatform,
++    path_env: Option<&str>,
++    pathext: Option<&str>,
++) -> Result<ShimTarget, ShimRefusal> {
+     let text = std::fs::read_to_string(cmd_path).map_err(|_| ShimRefusal::Unreadable(cmd_path.to_owned()))?;
+     let sibling = cmd_path.parent().map(|dir| dir.join("node.exe")).filter(|node| node.is_file());
+     let fallback = if sibling.is_some() {
+Diff in <home>/loom-judge/66761a5b-fmt-18031/crates/loom/src/spawn/prepare.rs:9:
+ 
+ use loom_contract::enums::SessionRole;
+ use loom_engine::{
+-    build_spawn_args, canonical_or_resolved, compute_boot_mode, disallowed_tools_for_spawn, ensure_trusted_resilient, gated_session_name,
+-    mcp_config_has_secret, other_project_transcript_deny_rules, preflight_windows_command_line, session_mcp_config_path,
+-    session_settings_path, spawn_deny_list, unlink_session_mcp_config, write_session_mcp_config, write_session_settings, CliPermissionMode,
+-    env_names_match, EnvPlatform, HookScripts, LockPlatform, McpConfig, Resume, SettingsError, SettingsRequest, SpawnArgsRequest, SpawnDenyInputs,
+-    SpawnDisallowInputs, TrustContext,
++    build_spawn_args, canonical_or_resolved, compute_boot_mode, disallowed_tools_for_spawn, ensure_trusted_resilient, env_names_match,
++    gated_session_name, mcp_config_has_secret, other_project_transcript_deny_rules, preflight_windows_command_line,
++    session_mcp_config_path, session_settings_path, spawn_deny_list, unlink_session_mcp_config, write_session_mcp_config,
++    write_session_settings, CliPermissionMode, EnvPlatform, HookScripts, LockPlatform, McpConfig, Resume, SettingsError, SettingsRequest,
++    SpawnArgsRequest, SpawnDenyInputs, SpawnDisallowInputs, TrustContext,
+ };
+ use loom_pty::SpawnSpec;
+ use loom_session::Written;
+EXIT-fmt=1
+EXIT=1

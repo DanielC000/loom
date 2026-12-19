@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=10772932KB min=2621440KB waited=0s at 2026-12-09T01:36:17.737Z
+OK   m6570-the-batch-never-resumes-the-steps-its-failed-chain-did-not-run  exit=1  killed (rule-3 confirmed) by merge-batch-resumes-only-the-steps-its-failed-chain-never-ran-after-a-passing-retry-and-lands-both: x the steps ran once each, in order (the resume ran the third step alone), and the retry ran once -- expected [["1","2","3"],["--only=flaky-batch-mid"  238s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

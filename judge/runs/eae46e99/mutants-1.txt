@@ -1,0 +1,82 @@
+RAM-GATE FreePhysicalMemory=5330032KB min=524288KB waited=0s at 2026-12-10T08:47:38.562Z
+judgebox run, commit fa7b8de04fbbcd1d0fec5de63e9638355e0d774b tree a4dceee523f5d9bd683058c8ac674851873706eb (card eae46e99, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 11199636 kB
+== control (unmutated): loom-contract lib current_plan::  ran=12 failed=0
+== m6760 the-frame-neutraliser-only-guards-a-line-start  file=crates/loom-contract/src/current_plan.rs  filter=current_plan::
+-          if folded[i] == '[' && opens_frame(&folded[i + 1..]) {
++          if folded[i] == '[' && (i == 0 || folded[i - 1] == '\n') && opens_frame(&folded[i + 1..]) {
+m6760 KILLED ran=12 failed=2
+test current_plan::tests::every_loom_frame_opener_is_prefixed_wherever_it_sits ... FAILED
+test current_plan::tests::hidden_prefixes_and_the_fullwidth_bracket_cannot_dodge_the_neutraliser ... FAILED
+test result: FAILED. 10 passed; 2 failed; 0 ignored; 0 measured; 355 filtered out; finished in 0.00s
+thread 'current_plan::tests::every_loom_frame_opener_is_prefixed_wherever_it_sits' (2531254) panicked at crates/loom-contract/src/current_plan/tests.rs:73:5:
+  left: "text [loom:x] mid"
+ right: "text \\[loom:x] mid"
+thread 'current_plan::tests::hidden_prefixes_and_the_fullwidth_bracket_cannot_dodge_the_neutraliser' (2531255) panicked at crates/loom-contract/src/current_plan/tests.rs:87:5:
+== m6761 invisible-characters-are-no-longer-stripped-from-the-body  file=crates/loom-contract/src/current_plan.rs  filter=current_plan::
+-  body.chars().filter(|c| !is_invisible(*c)).map(
++  body.chars().map(
+m6761 KILLED ran=12 failed=1
+test current_plan::tests::hidden_prefixes_and_the_fullwidth_bracket_cannot_dodge_the_neutraliser ... FAILED
+test result: FAILED. 11 passed; 1 failed; 0 ignored; 0 measured; 355 filtered out; finished in 0.00s
+thread 'current_plan::tests::hidden_prefixes_and_the_fullwidth_bracket_cannot_dodge_the_neutraliser' (2532395) panicked at crates/loom-contract/src/current_plan/tests.rs:83:5:
+  left: "\u{feff}\\[loom:x]"
+ right: "\\[loom:x]"
+== control (unmutated): loom lib current_plan::  ran=17 failed=0
+== m6762 the-file-is-confined-lexically-and-never-by-its-realpath  file=crates/loom/src/current_plan.rs  filter=current_plan::
+-      let file_real = real_path(&joined).map_err(|e| if e.kind() == std::io::ErrorKind::NotFound { Missing } else { Unreadable })?;
++      let file_real = joined.clone();
+m6762 KILLED ran=17 failed=5
+test current_plan::tests::a_directory_link_or_junction_to_outside_the_repo_is_refused_at_any_component ... FAILED
+test current_plan::tests::a_link_into_the_git_directory_is_refused_by_its_real_path ... FAILED
+test current_plan::tests::a_missing_file_a_directory_and_a_missing_repo_each_have_their_own_class ... FAILED
+thread 'current_plan::tests::a_directory_link_or_junction_to_outside_the_repo_is_refused_at_any_component' (2545240) panicked at crates/loom/src/current_plan/tests.rs:108:5:
+  left: "[loom:current-plan docs/out/secret.md · mtime 2026-12-10T08:49:56.538Z · HEAD abcdef12] This is the project's CURRENT plan, read live from the primary checkout. Authority order: hard limits (the project's CLAUDE.md, your brief) > this plan > project memory notes. If a memory note conflicts 
+ right: "[loom:current-plan docs/out/secret.md unavailable: outside-repo]"
+thread 'current_plan::tests::a_link_into_the_git_directory_is_refused_by_its_real_path' (2545242) panicked at crates/loom/src/current_plan/tests.rs:132:5:
+== m6763 a-real-path-through-the-git-directory-is-allowed  file=crates/loom/src/current_plan.rs  filter=current_plan::
+-      if has_dot_git(rel_real) {
++      if false {
+m6763 KILLED ran=17 failed=1
+test current_plan::tests::a_link_into_the_git_directory_is_refused_by_its_real_path ... FAILED
+test result: FAILED. 16 passed; 1 failed; 0 ignored; 0 measured; 429 filtered out; finished in 0.49s
+thread 'current_plan::tests::a_link_into_the_git_directory_is_refused_by_its_real_path' (2545757) panicked at crates/loom/src/current_plan/tests.rs:132:5:
+  left: "[loom:current-plan docs/meta/config · mtime 2026-12-10T08:50:02.339Z · HEAD abcdef12] This is the project's CURRENT plan, read live from the primary checkout. Authority order: hard limits (the project's CLAUDE.md, your brief) > this plan > project memory notes. If a memory note conflicts wi
+ right: "[loom:current-plan docs/meta/config unavailable: outside-repo]"
+== m6764 an-unverifiable-ignore-state-reads-the-file  file=crates/loom/src/current_plan.rs  filter=current_plan::
+-  if git.is_ignored(&rel_forward).map_err(|_| Unreadable)? {
++  if git.is_ignored(&rel_forward).unwrap_or(false) {
+m6764 KILLED ran=17 failed=3
+test current_plan::tests::an_ignore_answer_that_is_true_or_unavailable_refuses_and_only_false_reads ... FAILED
+test current_plan::tests::a_repo_with_no_git_directory_of_its_own_is_unreadable_never_a_parents_repository ... FAILED
+test current_plan::tests::a_repository_git_cannot_read_fails_closed ... FAILED
+thread 'current_plan::tests::an_ignore_answer_that_is_true_or_unavailable_refuses_and_only_false_reads' (2546238) panicked at crates/loom/src/current_plan/tests.rs:166:5:
+  left: "[loom:current-plan docs/PLAN.md · mtime 2026-12-10T08:50:06.933Z · HEAD unknown] This is the project's CURRENT plan, read live from the primary checkout. Authority order: hard limits (the project's CLAUDE.md, your brief) > this plan > project memory notes. If a memory note conflicts with th
+ right: "[loom:current-plan docs/PLAN.md unavailable: unreadable]"
+thread 'current_plan::tests::a_repo_with_no_git_directory_of_its_own_is_unreadable_never_a_parents_repository' (2546233) panicked at crates/loom/src/current_plan/tests.rs:332:5:
+== m6765 a-link-gained-after-the-stat-is-not-rechecked-on-the-open-handle  file=crates/loom/src/current_plan.rs  filter=current_plan::
+-  || at_open.nlink > 1 {
++  {
+m6765 KILLED ran=17 failed=1
+test current_plan::tests::a_path_swapped_for_another_file_between_the_stat_and_the_open_is_never_read ... FAILED
+test result: FAILED. 16 passed; 1 failed; 0 ignored; 0 measured; 429 filtered out; finished in 0.34s
+thread 'current_plan::tests::a_path_swapped_for_another_file_between_the_stat_and_the_open_is_never_read' (2546835) panicked at crates/loom/src/current_plan/tests.rs:159:5:
+  left: Ok("x")
+ right: Err(Hardlinked)
+== m6766 the-read-is-not-bounded-by-the-byte-cap  file=crates/loom/src/current_plan.rs  filter=current_plan::
+-  file.by_ref().take(total.min(READ_CAP_BYTES)).read_to_end(&mut bytes)
++  file.by_ref().read_to_end(&mut bytes)
+m6766 KILLED ran=17 failed=1
+test current_plan::tests::the_byte_cap_and_the_char_cap_mark_their_truncation ... FAILED
+test result: FAILED. 16 passed; 1 failed; 0 ignored; 0 measured; 429 filtered out; finished in 0.34s
+thread 'current_plan::tests::the_byte_cap_and_the_char_cap_mark_their_truncation' (2547544) panicked at crates/loom/src/current_plan/tests.rs:187:5:
+== control (unmutated): loom-contract config_tiers current_plan_path  ran=1 failed=0
+== m6767 the-agent-schema-no-longer-omits-the-plan-path  file=crates/loom-contract/src/config/project_schema.rs  filter=current_plan_path
+-      "kickoffPlanFile",
++      "kickoffPlanFileX",
+m6767 KILLED ran=1 failed=1
+test the_current_plan_path_is_validated_syntactically_on_the_human_and_lead_paths_and_cleared_by_an_empty_string ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 11 filtered out; finished in 0.00s
+thread 'the_current_plan_path_is_validated_syntactically_on_the_human_and_lead_paths_and_cleared_by_an_empty_string' (2548455) panicked at crates/loom-contract/tests/config_tiers.rs:189:5:
+EXIT-mutants=0
+EXIT=0

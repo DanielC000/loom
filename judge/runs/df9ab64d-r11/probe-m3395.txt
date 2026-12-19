@@ -1,0 +1,5 @@
+BAD  m9990-probe-busy-edge-clear-neutered  exit=0  SURVIVED  27s
+OK   m9991-probe-both-clears-removed  exit=1  killed (rule-3 confirmed) by rest-companion-recycle-answers-the-session-on-an-exhausted-companion-and-refuses-an-unknown-a-non-companion-and-a-healthy-one-without-touching-the-engine: x (1) the exhaustion mark is already cleared when the 200 returns, before the fresh engine has taken a turn (its first turn would clear it too), and t  142s
+
+1/2 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=1

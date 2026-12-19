@@ -1,0 +1,6 @@
+RAM-GATE FreePhysicalMemory=30623848KB min=2621440KB waited=0s at 2026-12-19T09:52:02.209Z
+OK   m8693-a-flush-on-a-clean-composer-goes-on-to-press-enter  exit=1  killed (rule-3 confirmed) by pty-worker-flush-on-a-clean-composer-answers-composer-empty-and-writes-nothing-to-the-engine: x the flush on the clean composer answers exactly composer-empty, resumable, with no earlier flush attributed -- expected {"ok":false,"reason":"compos  150s
+OK   m8694-a-flush-on-a-clean-composer-presses-enter-and-still-answers-composer-empty  exit=1  killed (rule-3 confirmed) by pty-worker-flush-on-a-clean-composer-answers-composer-empty-and-writes-nothing-to-the-engine: x everything the engine received between the flush and the anchor's first byte is empty once paste markers are removed -- expected "" got "\r"  88s
+
+2/2 mutants killed (rule-3 confirmed) [2 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

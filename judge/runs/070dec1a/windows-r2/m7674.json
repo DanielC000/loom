@@ -1,0 +1,22 @@
+{
+  "mode": "cargo",
+  "oses": [
+    "windows"
+  ],
+  "packages": [
+    "loom"
+  ],
+  "testFilter": [
+    "boot::pin_tests::",
+    "shutdown_marker::",
+    "stopping::"
+  ],
+  "expectTests": [
+    "boot::pin_tests::a_store_closed_after_a_swap_leaves_the_protected_wal_alone_with_no_stop_involved"
+  ],
+  "expectOses": [
+    "windows"
+  ],
+  "tag": "070dec1a-m7674",
+  "retention_days": 7
+}

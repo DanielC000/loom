@@ -1,0 +1,29 @@
+{
+  "mode": "cargo",
+  "oses": ["windows", "linux"],
+  "packages": ["loom", "loom-gateway"],
+  "testFilter": [
+    "resume::tests::fresh::",
+    "session_routes::tests::a_start",
+    "session_routes::tests::a_run_or_retired",
+    "session_routes::tests::an_elevated_role"
+  ],
+  "expectTests": [
+    "resume::tests::fresh::an_unknown_agent_is_refused_before_anything_is_written",
+    "resume::tests::fresh::a_manager_start_inserts_a_live_row_and_spawns_a_fresh_claude",
+    "resume::tests::fresh::a_plain_start_forces_plain_and_an_auto_start_follows_the_profile",
+    "resume::tests::fresh::a_second_live_manager_of_the_agent_is_refused_naming_the_holder_and_writes_nothing",
+    "resume::tests::fresh::a_profile_derived_manager_is_refused_beside_a_live_manager_too",
+    "resume::tests::fresh::a_manager_start_in_a_barred_project_is_refused_and_a_plain_one_is_not",
+    "resume::tests::fresh::a_manager_start_of_a_worker_profile_with_a_human_grant_is_allowed",
+    "resume::tests::fresh::a_failed_spawn_leaves_the_row_exited_with_its_error",
+    "resume::tests::fresh::a_start_error_maps_to_the_failure_the_route_answers",
+    "session_routes::tests::a_start_answers_each_failure_with_its_own_status",
+    "session_routes::tests::a_start_that_succeeds_answers_the_row",
+    "session_routes::tests::a_start_dispatches_on_the_role_as_the_reference_does",
+    "session_routes::tests::a_run_or_retired_operator_role_is_refused_before_the_session_layer_is_asked",
+    "session_routes::tests::an_elevated_role_start_is_answered_as_not_built"
+  ],
+  "tag": "cargo",
+  "retention_days": 7
+}

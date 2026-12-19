@@ -1,0 +1,47 @@
+RAM-GATE FreePhysicalMemory=5048356KB min=524288KB waited=0s at 2026-12-12T19:35:18.644Z
+judgebox run, commit 4a41a37f3384f3f3778404e402aab99cb2e88ce9 tree d51bd31fa748a9e367a41b86ba30d0cd0e92deb3 (card 01f6bce7, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: cargo fmt --all -- --check
+MEM MemAvailable: 11069068 kB
+Diff in <home>/loom-judge/01f6bce7-fmt-16487/crates/loom-mcp/src/question_ask/tests.rs:453:
+             .await,
+     );
+     let fulfillment = r#"{"profileId":"pr","key":"k","expectedValue":3}"#;
+-    let cells = [
+-        (3, "permission"),
+-        (4, "P"),
+-        (5, "pb"),
+-        (9, "deploy"),
+-        (10, "standing"),
+-        (11, "2027-02-03T04:05:06.000Z"),
+-        (14, fulfillment),
+-    ];
++    let cells =
++        [(3, "permission"), (4, "P"), (5, "pb"), (9, "deploy"), (10, "standing"), (11, "2027-02-03T04:05:06.000Z"), (14, fulfillment)];
+     assert_eq!(full_row(&w, &permission).await, expected(&w, &cells));
+     let credential = id_of(&w.ask(json!({ "type": "credential", "title": "C", "body": "cb", "envVar": " TOKEN_X " })).await);
+     assert_eq!(full_row(&w, &credential).await, expected(&w, &[(3, "credential"), (4, "C"), (5, "cb"), (12, "TOKEN_X")]));
+Diff in <home>/loom-judge/01f6bce7-fmt-16487/crates/loom-mcp/src/question_ask/tests.rs:473:
+ async fn a_null_for_an_optional_argument_is_a_schema_error_and_files_nothing_while_an_unknown_value_is_still_kept() {
+     let w = world().await;
+     let optional = [
+-        "type", "body", "detail", "options", "recommendation", "taskId", "action", "scope", "expiresAt", "envVar", "supersedes", "provisionTo",
+-        "fulfillmentTarget", "attachments",
++        "type",
++        "body",
++        "detail",
++        "options",
++        "recommendation",
++        "taskId",
++        "action",
++        "scope",
++        "expiresAt",
++        "envVar",
++        "supersedes",
++        "provisionTo",
++        "fulfillmentTarget",
++        "attachments",
+     ];
+     for field in optional {
+         let mut args = json!({ "title": "T", "body": "b" });
+EXIT-fmt=1
+EXIT=1

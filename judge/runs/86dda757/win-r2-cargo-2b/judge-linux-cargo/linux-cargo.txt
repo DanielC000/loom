@@ -1,0 +1,680 @@
+RAM-GATE MemAvailable=14673076KB min=2621440KB waited=0s at 2026-12-16T21:28:28.205Z
+    Updating crates.io index
+ Downloading crates ...
+  Downloaded block-buffer v0.10.4
+  Downloaded displaydoc v0.2.7
+  Downloaded cfg_aliases v0.1.1
+  Downloaded block-buffer v0.12.1
+  Downloaded atomic-waker v1.1.2
+  Downloaded cfg-if v1.0.5
+  Downloaded cpufeatures v0.2.17
+  Downloaded base64 v0.22.1
+  Downloaded opaque-debug v0.3.1
+  Downloaded async-trait v0.1.92
+  Downloaded axum-core v0.5.6
+  Downloaded aead v0.5.2
+  Downloaded autocfg v1.5.1
+  Downloaded fallible-streaming-iterator v0.1.9
+  Downloaded sha2 v0.11.1
+  Downloaded anyhow v1.0.104
+  Downloaded chacha20 v0.10.2
+  Downloaded futures-macro v0.3.34
+  Downloaded bitflags v2.13.2
+  Downloaded log v0.4.35
+  Downloaded futures-task v0.3.34
+  Downloaded base64 v0.23.1
+  Downloaded bytes v1.12.1
+  Downloaded aes v0.8.4
+  Downloaded once_cell v1.21.4
+  Downloaded aho-corasick v1.1.5
+  Downloaded cc v1.11.2
+  Downloaded aes-gcm v0.10.3
+  Downloaded axum v0.8.9
+  Downloaded downcast-rs v1.2.1
+  Downloaded form_urlencoded v1.2.2
+  Downloaded generic-array v0.14.7
+  Downloaded rustls-pki-types v1.16.0
+  Downloaded serde_core v1.0.229
+  Downloaded matchers v0.2.0
+  Downloaded crypto-common v0.1.7
+  Downloaded equivalent v1.0.3
+  Downloaded fallible-iterator v0.3.0
+  Downloaded filedescriptor v0.8.3
+  Downloaded cipher v0.4.4
+  Downloaded futures-executor v0.3.34
+  Downloaded hybrid-array v0.4.15
+  Downloaded serde v1.0.229
+  Downloaded http-body v1.1.0
+  Downloaded itoa v1.0.19
+  Downloaded mime v0.3.18
+  Downloaded iana-time-zone v0.1.65
+  Downloaded pkg-config v0.3.34
+  Downloaded httparse v1.10.1
+  Downloaded data-encoding v2.11.1
+  Downloaded find-msvc-tools v0.1.15
+  Downloaded futures-core v0.3.34
+  Downloaded potential_utf v0.1.6
+  Downloaded cpufeatures v0.3.1
+  Downloaded icu_locale_core v2.4.0
+  Downloaded pastey v0.2.3
+  Downloaded chrono v0.4.45
+  Downloaded errno v0.3.15
+  Downloaded futures-sink v0.3.34
+  Downloaded digest v0.11.3
+  Downloaded futures-io v0.3.34
+  Downloaded foldhash v0.2.0
+  Downloaded icu_collections v2.4.0
+  Downloaded sha1 v0.10.7
+  Downloaded shell-words v1.1.1
+  Downloaded thiserror-impl v1.0.69
+  Downloaded ctr v0.9.2
+  Downloaded ghash v0.5.1
+  Downloaded crypto-common v0.2.2
+  Downloaded serde_path_to_error v0.1.20
+  Downloaded futures-channel v0.3.34
+  Downloaded lazy_static v1.5.1
+  Downloaded quote v1.0.47
+  Downloaded rand_chacha v0.9.0
+  Downloaded sse-stream v0.2.6
+  Downloaded dyn-clone v1.0.20
+  Downloaded pin-project-lite v0.2.17
+  Downloaded proc-macro2 v1.0.107
+  Downloaded ryu v1.0.23
+  Downloaded icu_provider v2.4.0
+  Downloaded percent-encoding v2.3.2
+  Downloaded ref-cast-impl v1.0.27
+  Downloaded getrandom v0.4.3
+  Downloaded hashlink v0.12.2
+  Downloaded http-body-util v0.1.5
+  Downloaded litemap v0.8.3
+  Downloaded schemars_derive v1.2.3
+  Downloaded http v1.5.0
+  Downloaded getrandom v0.2.17
+  Downloaded getrandom v0.3.4
+  Downloaded zerotrie v0.2.5
+  Downloaded polyval v0.6.2
+  Downloaded digest v0.10.7
+  Downloaded num-traits v0.2.19
+  Downloaded futures v0.3.34
+  Downloaded inout v0.1.4
+  Downloaded portable-pty v0.9.0
+  Downloaded icu_normalizer_data v2.4.0
+  Downloaded icu_properties_data v2.4.0
+  Downloaded matchit v0.8.4
+  Downloaded memchr v2.8.3
+  Downloaded const-oid v0.10.3
+  Downloaded nu-ansi-term v0.50.3
+  Downloaded indexmap v2.14.2
+  Downloaded mio v1.2.5
+  Downloaded hyper-util v0.1.21
+  Downloaded idna_adapter v1.2.2
+  Downloaded hyper v1.12.0
+  Downloaded futures-util v0.3.34
+  Downloaded icu_properties v2.4.0
+  Downloaded rusqlite v0.43.0
+  Downloaded nix v0.28.0
+  Downloaded rand_core v0.9.5
+  Downloaded icu_normalizer v2.4.0
+  Downloaded rustls-webpki v0.103.17
+  Downloaded serde_derive_internals v0.30.0
+  Downloaded idna v1.1.0
+  Downloaded tower-layer v0.3.3
+  Downloaded ref-cast v1.0.27
+  Downloaded slab v0.4.12
+  Downloaded subtle v2.6.1
+  Downloaded sharded-slab v0.1.7
+  Downloaded httpdate v1.0.3
+  Downloaded libc v0.2.191
+  Downloaded regex-syntax v0.8.11
+  Downloaded tinystr v0.8.5
+  Downloaded synstructure v0.14.0
+  Downloaded tracing v0.1.44
+  Downloaded serde_json v1.0.154
+  Downloaded serde_derive v1.0.229
+  Downloaded sync_wrapper v1.0.2
+  Downloaded tokio-macros v2.7.2
+  Downloaded tokio-rustls v0.26.6
+  Downloaded utf8_iter v1.1.0
+  Downloaded rand_core v0.10.1
+  Downloaded thiserror v1.0.69
+  Downloaded yoke v0.8.4
+  Downloaded shlex v2.0.1
+  Downloaded tungstenite v0.29.0
+  Downloaded url v2.5.8
+  Downloaded rand v0.9.5
+  Downloaded libsqlite3-sys v0.40.0
+  Downloaded tokio-util v0.7.20
+  Downloaded rand v0.10.4
+  Downloaded stable_deref_trait v1.2.1
+  Downloaded zerovec v0.11.9
+  Downloaded zeroize v1.9.2
+  Downloaded unicode-general-category v1.1.0
+  Downloaded zerofrom-derive v0.1.8
+  Downloaded serde_urlencoded v0.7.1
+  Downloaded signal-hook-registry v1.4.8
+  Downloaded thread_local v1.1.10
+  Downloaded tracing-subscriber v0.3.23
+  Downloaded smallvec v1.16.5
+  Downloaded syn v2.0.119
+  Downloaded thiserror-impl v2.0.21
+  Downloaded tinyvec v1.13.3
+  Downloaded untrusted v0.9.0
+  Downloaded zmij v1.0.23
+  Downloaded tracing-log v0.2.0
+  Downloaded tracing-attributes v0.1.31
+  Downloaded ring v0.17.14
+  Downloaded version_check v0.9.5
+  Downloaded socket2 v0.6.5
+  Downloaded rustls v0.23.47
+  Downloaded writeable v0.6.4
+  Downloaded tower v0.5.3
+  Downloaded tower-service v0.3.3
+  Downloaded tokio-tungstenite v0.29.0
+  Downloaded typenum v1.20.1
+  Downloaded zerofrom v0.1.8
+  Downloaded vcpkg v0.2.15
+  Downloaded tokio v1.54.1
+  Downloaded syn v3.0.10
+  Downloaded tracing-core v0.1.36
+  Downloaded schemars v1.2.3
+  Downloaded universal-hash v0.5.1
+  Downloaded serial2 v0.2.39
+  Downloaded uuid v1.29.2
+  Downloaded zerocopy v0.8.66
+  Downloaded utf_types v1.0.0
+  Downloaded thiserror v2.0.21
+  Downloaded ppv-lite86 v0.2.21
+  Downloaded tokio-stream v0.1.19
+  Downloaded unicode-ident v1.0.27
+  Downloaded unicode-normalization v0.1.24
+  Downloaded rmcp v3.10.0
+  Downloaded zerovec-derive v0.11.7
+  Downloaded regex-automata v0.4.18
+  Downloaded yoke-derive v0.8.4
+  Downloaded sysinfo v0.40.5
+  Downloaded hashbrown v0.17.1
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling libc v0.2.191
+   Compiling cfg-if v1.0.5
+   Compiling pin-project-lite v0.2.17
+   Compiling itoa v1.0.19
+   Compiling bytes v1.12.1
+   Compiling stable_deref_trait v1.2.1
+   Compiling memchr v2.8.3
+   Compiling serde_core v1.0.229
+   Compiling smallvec v1.16.5
+   Compiling syn v3.0.10
+   Compiling syn v2.0.119
+   Compiling errno v0.3.15
+   Compiling typenum v1.20.1
+   Compiling signal-hook-registry v1.4.8
+   Compiling socket2 v0.6.5
+   Compiling mio v1.2.5
+   Compiling foldhash v0.2.0
+   Compiling once_cell v1.21.4
+   Compiling hashbrown v0.17.1
+   Compiling litemap v0.8.3
+   Compiling utf_types v1.0.0
+   Compiling serde v1.0.229
+   Compiling find-msvc-tools v0.1.15
+   Compiling shlex v2.0.1
+   Compiling writeable v0.6.4
+   Compiling cc v1.11.2
+   Compiling utf8_iter v1.1.0
+   Compiling autocfg v1.5.1
+   Compiling icu_normalizer_data v2.4.0
+   Compiling icu_properties_data v2.4.0
+   Compiling synstructure v0.14.0
+   Compiling zmij v1.0.23
+   Compiling num-traits v0.2.19
+   Compiling tracing-core v0.1.36
+   Compiling serde_json v1.0.154
+   Compiling equivalent v1.0.3
+   Compiling thiserror v2.0.21
+   Compiling indexmap v2.14.2
+   Compiling tracing-attributes v0.1.31
+   Compiling zerofrom-derive v0.1.8
+   Compiling yoke-derive v0.8.4
+   Compiling zerovec-derive v0.11.7
+   Compiling displaydoc v0.2.7
+   Compiling tokio-macros v2.7.2
+   Compiling serde_derive v1.0.229
+   Compiling zerofrom v0.1.8
+   Compiling yoke v0.8.4
+   Compiling thiserror-impl v2.0.21
+   Compiling zerovec v0.11.9
+   Compiling tokio v1.54.1
+   Compiling tinystr v0.8.5
+   Compiling icu_locale_core v2.4.0
+   Compiling potential_utf v0.1.6
+   Compiling zerotrie v0.2.5
+   Compiling icu_collections v2.4.0
+   Compiling icu_provider v2.4.0
+   Compiling version_check v0.9.5
+   Compiling percent-encoding v2.3.2
+   Compiling generic-array v0.14.7
+   Compiling form_urlencoded v1.2.2
+   Compiling icu_normalizer v2.4.0
+   Compiling icu_properties v2.4.0
+   Compiling tracing v0.1.44
+   Compiling iana-time-zone v0.1.65
+   Compiling idna_adapter v1.2.2
+   Compiling chrono v0.4.45
+   Compiling unicode-general-category v1.1.0
+   Compiling idna v1.1.0
+   Compiling getrandom v0.4.3
+   Compiling bitflags v2.13.2
+   Compiling rand_core v0.10.1
+   Compiling tinyvec v1.13.3
+   Compiling url v2.5.8
+   Compiling unicode-normalization v0.1.24
+   Compiling loom-fspath v0.0.0 (<home>/work/loom/loom/crates/loom-fspath)
+   Compiling loom-contract v0.0.0 (<home>/work/loom/loom/crates/loom-contract)
+   Compiling pkg-config v0.3.34
+   Compiling vcpkg v0.2.15
+   Compiling futures-core v0.3.34
+   Compiling crypto-common v0.1.7
+   Compiling uuid v1.29.2
+   Compiling libsqlite3-sys v0.40.0
+   Compiling hashlink v0.12.2
+   Compiling serde_path_to_error v0.1.20
+   Compiling fallible-streaming-iterator v0.1.9
+   Compiling fallible-iterator v0.3.0
+   Compiling http v1.5.0
+   Compiling futures-sink v0.3.34
+   Compiling futures-channel v0.3.34
+   Compiling futures-macro v0.3.34
+   Compiling futures-task v0.3.34
+   Compiling slab v0.4.12
+   Compiling cpufeatures v0.2.17
+   Compiling futures-io v0.3.34
+   Compiling getrandom v0.3.4
+   Compiling futures-util v0.3.34
+   Compiling log v0.4.35
+   Compiling http-body v1.1.0
+   Compiling hybrid-array v0.4.15
+   Compiling subtle v2.6.1
+   Compiling zerocopy v0.8.66
+   Compiling zeroize v1.9.2
+   Compiling httparse v1.10.1
+   Compiling cfg_aliases v0.1.1
+   Compiling thiserror v1.0.69
+   Compiling cpufeatures v0.3.1
+   Compiling nix v0.28.0
+   Compiling crypto-common v0.2.2
+   Compiling block-buffer v0.12.1
+   Compiling inout v0.1.4
+   Compiling thiserror-impl v1.0.69
+   Compiling ring v0.17.14
+   Compiling anyhow v1.0.104
+   Compiling tower-service v0.3.3
+   Compiling const-oid v0.10.3
+   Compiling digest v0.11.3
+   Compiling cipher v0.4.4
+   Compiling universal-hash v0.5.1
+   Compiling http-body-util v0.1.5
+   Compiling rand_core v0.9.5
+   Compiling block-buffer v0.10.4
+   Compiling opaque-debug v0.3.1
+   Compiling ref-cast v1.0.27
+   Compiling ppv-lite86 v0.2.21
+   Compiling polyval v0.6.2
+   Compiling digest v0.10.7
+   Compiling rand_chacha v0.9.0
+   Compiling sha2 v0.11.1
+   Compiling filedescriptor v0.8.3
+   Compiling ref-cast-impl v1.0.27
+   Compiling serde_derive_internals v0.30.0
+   Compiling serial2 v0.2.39
+   Compiling getrandom v0.2.17
+   Compiling base64 v0.23.1
+   Compiling shell-words v1.1.1
+   Compiling downcast-rs v1.2.1
+   Compiling untrusted v0.9.0
+   Compiling portable-pty v0.9.0
+   Compiling schemars_derive v1.2.3
+   Compiling rand v0.9.5
+   Compiling sha1 v0.10.7
+   Compiling ghash v0.5.1
+   Compiling aes v0.8.4
+   Compiling ctr v0.9.2
+   Compiling futures-executor v0.3.34
+   Compiling chacha20 v0.10.2
+   Compiling rustls-pki-types v1.16.0
+   Compiling aead v0.5.2
+   Compiling rustls v0.23.47
+   Compiling rmcp v3.10.0
+   Compiling atomic-waker v1.1.2
+   Compiling sync_wrapper v1.0.2
+   Compiling dyn-clone v1.0.20
+   Compiling httpdate v1.0.3
+   Compiling data-encoding v2.11.1
+   Compiling tower-layer v0.3.3
+   Compiling tungstenite v0.29.0
+   Compiling hyper v1.12.0
+   Compiling schemars v1.2.3
+   Compiling aes-gcm v0.10.3
+   Compiling rand v0.10.4
+   Compiling futures v0.3.34
+   Compiling loom-pty v0.0.0 (<home>/work/loom/loom/crates/loom-pty)
+   Compiling sse-stream v0.2.6
+   Compiling tokio-util v0.7.20
+   Compiling tokio-stream v0.1.19
+   Compiling async-trait v0.1.92
+   Compiling ryu v1.0.23
+   Compiling regex-syntax v0.8.11
+   Compiling mime v0.3.18
+   Compiling pastey v0.2.3
+   Compiling regex-automata v0.4.18
+   Compiling axum-core v0.5.6
+   Compiling serde_urlencoded v0.7.1
+   Compiling loom-keys v0.0.0 (<home>/work/loom/loom/crates/loom-keys)
+   Compiling hyper-util v0.1.21
+   Compiling tokio-tungstenite v0.29.0
+   Compiling tower v0.5.3
+   Compiling loom-skills v0.0.0 (<home>/work/loom/loom/crates/loom-skills)
+   Compiling loom-setup-host v0.0.0 (<home>/work/loom/loom/crates/loom-setup-host)
+   Compiling lazy_static v1.5.1
+   Compiling base64 v0.22.1
+   Compiling matchit v0.8.4
+   Compiling axum v0.8.9
+   Compiling sharded-slab v0.1.7
+   Compiling matchers v0.2.0
+   Compiling loom-engine v0.0.0 (<home>/work/loom/loom/crates/loom-engine)
+   Compiling tracing-log v0.2.0
+   Compiling thread_local v1.1.10
+   Compiling loom-authz v0.0.0 (<home>/work/loom/loom/crates/loom-authz)
+   Compiling loom v0.0.0 (<home>/work/loom/loom/crates/loom)
+   Compiling nu-ansi-term v0.50.3
+   Compiling tracing-subscriber v0.3.23
+   Compiling loom-session v0.0.0 (<home>/work/loom/loom/crates/loom-session)
+   Compiling sysinfo v0.40.5
+   Compiling rusqlite v0.43.0
+   Compiling loom-store v0.0.0 (<home>/work/loom/loom/crates/loom-store)
+   Compiling rustls-webpki v0.103.17
+   Compiling tokio-rustls v0.26.6
+   Compiling loom-mcp v0.0.0 (<home>/work/loom/loom/crates/loom-mcp)
+   Compiling loom-gateway v0.0.0 (<home>/work/loom/loom/crates/loom-gateway)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1m 14s
+     Running unittests src/lib.rs (target/debug/deps/loom-021aabcd4deeebb1)
+
+running 87 tests
+test boot::pin_tests::a_held_lock_moved_along_with_a_retargeted_home_is_refused_by_the_pin_alone ... ok
+test boot::pin_tests::a_lock_file_swapped_for_a_link_to_the_protected_lock_is_refused_before_the_skill_seed ... ok
+test boot::pin_tests::a_stop_between_two_stages_after_a_swap_writes_no_marker_into_the_swapped_home ... ok
+test boot::pin_tests::a_stop_after_a_pin_refusal_writes_no_marker ... ok
+test boot::pin_tests::a_stop_between_two_stages_of_an_unswapped_boot_writes_the_marker ... ok
+test boot::pin_tests::a_swap_that_stays_in_place_through_the_db_open_is_refused_before_any_statement ... ok
+test boot::pin_tests::a_swap_to_another_plain_home_is_refused_by_the_pin_before_the_skill_seed ... ok
+test boot::pin_tests::a_swap_to_another_plain_home_is_refused_by_the_pin_after_the_db_open ... ok
+test boot::pin_tests::a_swap_to_the_protected_home_after_the_db_open_is_refused_before_any_statement ... ok
+test boot::pin_tests::a_swap_to_the_protected_home_after_the_backup_source_opens_is_refused ... ok
+test boot::pin_tests::a_swap_to_the_protected_home_before_ensure_dirs_is_refused ... ok
+test boot::pin_tests::a_swap_to_the_protected_home_before_the_db_open_is_refused ... ok
+test boot::pin_tests::a_swap_to_the_protected_home_before_the_backup_is_refused ... ok
+test boot::pin_tests::the_claim_checks_and_the_pin_are_one_awaited_job ... ok
+test boot::tests::a_held_job_keeps_the_home_claimed_after_its_caller_is_gone_until_it_returns ... ok
+test boot::pin_tests::a_swap_to_the_protected_home_before_the_skill_seed_is_refused ... ok
+test boot::tests::a_home_swapped_for_a_link_between_the_check_and_the_claim_is_refused_before_any_store_opens ... ok
+test boot::tests::a_lock_file_replaced_by_a_link_after_the_claim_is_refused ... ok
+test boot::tests::a_lock_file_that_is_a_hard_link_to_a_protected_lock_is_refused ... ok
+test boot::tests::a_lock_file_that_is_a_link_to_a_protected_lock_is_refused_at_the_claim ... ok
+test boot::pin_tests::a_boot_with_no_swap_asserts_at_every_stage_in_order ... ok
+test boot::pin_tests::a_stop_after_a_clean_boot_writes_the_marker ... ok
+test boot::tests::a_swap_in_and_out_around_the_claim_that_leaves_another_lock_file_is_refused ... ok
+test boot::tests::a_swap_in_and_out_around_the_claim_that_leaves_no_lock_file_is_refused ... ok
+test real_home::identity::tests::a_local_path_and_its_unc_alias_are_one_directory_on_windows_though_their_devices_differ ... ok
+test real_home::identity::tests::a_missing_path_keeps_its_existing_ancestor_and_the_missing_tail ... ok
+test real_home::identity::tests::a_path_below_a_file_cannot_be_resolved ... ok
+test real_home::identity::tests::a_tail_that_differs_only_in_case_is_another_directory_on_posix ... ok
+test real_home::identity::tests::another_index_or_another_tail_is_another_directory ... ok
+test real_home::identity::tests::only_unc_spellings_are_unc ... ok
+test real_home::identity::tests::the_production_rule_on_posix_compares_devices_strictly ... ok
+test real_home::identity::tests::two_directories_have_two_indexes ... ok
+test real_home::identity::tests::windows_compares_devices_only_when_both_are_comparable ... ok
+test real_home::tests::a_custom_home_is_refused_only_when_it_is_the_stamped_daemon_home ... ok
+test real_home::tests::a_different_directory_is_not_the_real_home ... ok
+test real_home::tests::a_dotted_spelling_is_the_same_home ... ok
+test real_home::tests::a_failed_account_lookup_keeps_protecting_the_env_derived_home ... ok
+test real_home::tests::a_home_that_does_not_exist_yet_under_a_linked_ancestor_is_still_the_real_home ... ok
+test real_home::tests::a_link_to_the_real_home_is_refused_by_identity_when_the_string_compare_misses_it ... ok
+test real_home::tests::a_link_to_the_real_home_is_the_real_home ... ok
+test real_home::tests::a_lower_case_opt_in_name_does_not_opt_in_on_posix ... ok
+test real_home::tests::a_marker_name_in_another_case_is_no_marker_on_posix ... ok
+test real_home::tests::a_real_home_that_does_not_exist_yet_is_refused_through_its_existing_ancestor ... ok
+test real_home::tests::a_relative_spelling_of_the_real_home_is_the_real_home ... ok
+test real_home::tests::a_trailing_separator_spelling_of_the_real_home_is_the_real_home ... ok
+test real_home::tests::an_ambiguous_home_is_refused_with_the_ts_second_message ... ok
+test real_home::tests::an_empty_stamp_is_no_stamp ... ok
+test real_home::tests::check_is_the_refusal_with_the_real_canonicaliser ... ok
+test real_home::tests::each_marker_alone_refuses_the_default_real_home ... ok
+test real_home::tests::no_marker_or_an_empty_marker_goes_on ... ok
+test real_home::tests::only_the_literal_one_opts_in ... ok
+test real_home::tests::physical::posix::a_dotdot_in_the_missing_tail_is_refused ... ok
+test real_home::tests::physical::posix::a_home_the_kernel_cannot_resolve_is_refused_not_compared_as_a_string ... ok
+test real_home::tests::physical::posix::a_home_under_an_unreadable_directory_is_refused ... ok
+test real_home::tests::physical::posix::a_symlink_dotdot_spelling_contends_with_the_plain_home_it_names_lexically ... ok
+test real_home::tests::physical::posix::a_symlink_then_dotdot_spelling_of_the_real_home_is_ambiguous_under_a_marker ... ok
+test real_home::tests::physical::posix::an_ambiguous_home_is_refused_though_it_names_no_protected_home ... ok
+test real_home::tests::physical::posix::an_injected_canonicaliser_cannot_hide_a_mismatch ... ok
+test real_home::tests::physical::posix::plain_spellings_keep_their_verdicts ... ok
+test real_home::tests::physical::posix::the_canonical_form_is_the_directory_the_daemon_locks_and_puts_its_database_in ... ok
+test real_home::tests::physical::posix::the_check_reads_the_raw_default_home_and_a_relative_spelling ... ok
+test real_home::tests::physical::posix::the_walk_resolves_the_existing_prefix_and_folds_the_missing_tail ... ok
+test real_home::tests::the_account_home_is_protected_when_home_is_overridden_and_the_stamp_names_another_home ... ok
+test real_home::tests::the_env_derived_home_is_not_protected_when_the_account_home_is_known ... ok
+test real_home::tests::the_message_names_the_marker_the_home_and_the_opt_in ... ok
+test real_home::tests::the_whole_message_is_the_ts_template ... ok
+test stopping::tests::a_boot_that_finishes_is_handed_back ... ok
+test stopping::tests::a_gateway_that_ends_by_itself_still_records_what_was_asked_before_it_ended ... ok
+test stopping::tests::a_request_that_arrives_during_a_write_is_recorded_after_it ... ok
+test stopping::tests::a_request_that_arrives_during_the_final_write_is_recorded_after_it ... ok
+test stopping::tests::a_route_a_signal_and_a_later_signal_leave_the_later_signals_marker ... ok
+test stopping::tests::a_route_stop_leaves_an_intentional_marker_and_a_signal_after_it_ends_the_wait_with_its_own_record ... ok
+test stopping::tests::a_second_route_stop_is_recorded_and_the_wait_goes_on ... ok
+test stopping::tests::a_signal_during_a_pending_boot_after_the_lock_ends_it_with_a_signal_marker ... ok
+test stopping::tests::a_signal_during_a_pending_boot_before_the_lock_writes_nothing ... ok
+test stopping::tests::a_signal_during_the_recheck_window_writes_no_marker ... ok
+test stopping::tests::a_write_stuck_on_the_blocking_pool_is_bounded_and_the_stop_still_goes_through ... ok
+test stopping::tests::requests_queued_while_the_stop_is_held_up_leave_the_newest_and_write_only_it ... ok
+test boot::tests::a_plain_home_boots_through_the_lock_identity_check ... ok
+test stopping::tests::the_marker_is_on_disk_before_the_drain_begins ... ok
+test stopping::tests::the_wait_for_a_signal_leaves_the_marker_of_the_signal_that_ended_it ... ok
+test stopping::tests::the_wait_for_a_signal_records_every_request_it_takes_and_only_a_signal_ends_it ... ok
+test stopping::tests::the_writer_records_the_reason_this_process_and_a_stamp_from_the_stop ... ok
+test stopping::tests::two_signals_queued_at_once_leave_the_marker_of_the_last_one ... ok
+test boot::tests::a_home_reached_through_a_link_that_stays_boots ... ok
+test boot::tests::a_missing_home_created_between_the_check_and_the_claim_still_boots ... ok
+test stopping::tests::requests_that_keep_arriving_cannot_keep_the_final_flush_going ... ok
+
+test result: ok. 87 passed; 0 failed; 0 ignored; 0 measured; 1055 filtered out; finished in 0.52s
+
+     Running unittests src/main.rs (target/debug/deps/loom-bdc5df925cb1f315)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/boot_order.rs (target/debug/deps/boot_order-2e6192a3b7f967dd)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 60 filtered out; finished in 0.00s
+
+     Running tests/build_script.rs (target/debug/deps/build_script-5a389bdb67ade8d8)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s
+
+     Running tests/cap_drain_registry.rs (target/debug/deps/cap_drain_registry-d23fd52bab90b2a2)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+     Running tests/claim_builder.rs (target/debug/deps/claim_builder-6ee0cb0d729078e6)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 21 filtered out; finished in 0.00s
+
+     Running tests/close_releases_home.rs (target/debug/deps/close_releases_home-5e1e1c4c92f53ba4)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running tests/crash_surface.rs (target/debug/deps/crash_surface-e720515fa302ff69)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+     Running tests/env_manifest.rs (target/debug/deps/env_manifest-bb5c0f2d27a2345e)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s
+
+     Running tests/failed_boot_release.rs (target/debug/deps/failed_boot_release-ba78357a1a54cfba)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running tests/fleet_signals.rs (target/debug/deps/fleet_signals-7bb189c8bddc18e9)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+     Running tests/gitignore.rs (target/debug/deps/gitignore-898101902acf788e)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+
+     Running tests/home_normalised_once.rs (target/debug/deps/home_normalised_once-9d5eda1d8c836593)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s
+
+     Running tests/real_home_precheck.rs (target/debug/deps/real_home_precheck-520c27b84c91ea1c)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+
+     Running tests/recycle_carry.rs (target/debug/deps/recycle_carry-81a124c98c5539d6)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 17 filtered out; finished in 0.00s
+
+     Running tests/recycle_late.rs (target/debug/deps/recycle_late-7a6083a8891dcf74)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 30 filtered out; finished in 0.00s
+
+     Running tests/resolve_spawn.rs (target/debug/deps/resolve_spawn-57e73341da45d407)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s
+
+     Running tests/scheduler_surface.rs (target/debug/deps/scheduler_surface-7de6bdd3e4126c16)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running tests/session_recorder.rs (target/debug/deps/session_recorder-fafe0f5e8b7e824d)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 17 filtered out; finished in 0.00s
+
+     Running tests/skill_warning.rs (target/debug/deps/skill_warning-5d007389d7781027)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s
+
+     Running tests/spawn_world.rs (target/debug/deps/spawn_world-4653807eae55abeb)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/loom_store-c236f6fc66562a0f)
+
+running 18 tests
+test backup::tests::a_failed_copy_leaves_no_partial_and_no_snapshot ... ok
+test backup::tests::a_fresh_install_has_nothing_to_back_up_and_makes_no_directory ... ok
+test backup::tests::a_keep_of_zero_or_less_retains_everything ... ok
+test backup::tests::a_partial_file_never_counts_toward_keep ... ok
+test backup::tests::a_destination_that_cannot_be_made_does_not_fail_and_leaves_the_source_intact ... ok
+test backup::tests::a_crash_image_with_data_only_in_the_log_is_snapshotted_whole ... ok
+test backup::tests::a_snapshot_completes_while_a_writer_holds_a_transaction_open ... ok
+test backup::tests::equal_modified_times_keep_the_larger_names ... ok
+test backup::tests::only_an_abandoned_partial_is_swept ... ok
+test backup::tests::rotation_keeps_the_newest_by_modified_time_and_touches_nothing_else ... ok
+test backup::tests::the_async_entry_takes_a_snapshot_and_rotates ... ok
+test backup::tests::the_auto_directory_sits_under_the_backups_directory_of_the_home ... ok
+test backup::tests::the_file_name_has_no_colon ... ok
+test backup::tests::the_planted_name_that_sorts_last_but_is_oldest_is_pruned_first ... ok
+test backup::tests::the_pre_purge_snapshot_prunes_nothing_and_a_missing_database_is_none ... ok
+test backup::tests::a_backup_job_that_does_not_return_is_abandoned_at_the_limit ... ok
+test backup::tests::an_abandoned_snapshot_keeps_the_ticker_busy_until_its_job_returns ... ok
+test backup::tests::a_snapshot_is_never_visible_under_its_final_name_before_it_is_complete ... ok
+
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 1192 filtered out; finished in 0.16s
+
+     Running tests/home_lock_fork.rs (target/debug/deps/home_lock_fork-de5f2012d6c2ad16)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running tests/home_reclaim.rs (target/debug/deps/home_reclaim-6aa61fd1d915377b)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.00s
+
+     Running tests/question_api_names.rs (target/debug/deps/question_api_names-01cf9594f2acbf42)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running tests/question_inbox_api_names.rs (target/debug/deps/question_inbox_api_names-379bc20882b8b1e7)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running tests/two_process.rs (target/debug/deps/two_process-d8f207a19ca0ee4b)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+   Doc-tests loom
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests loom_store
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+EXIT=0

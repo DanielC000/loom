@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m6499-the-batch-pin-follows-the-live-checkout-instead-of-the-watermark",
+  "firstPass": "killed",
+  "scenario": "merge-batch-refuses-a-divert-that-predates-the-batch-and-names-the-watermarks-branch-as-expected",
+  "check": "the batch is refused as a branch divert, landing nothing and starting no fallback -- expected [false,true,[],true] got [true,null,[{\"workerSessionId\":\"bc547435-ec80-42f9-b4e9-e47eccde5f74\",\"taskId\":\"cffec6a7-2a2a-49c5-a20c-05ea70cd0886\",\"branch\":\"loom/b51d68dd89ed\",\"sha\":\"5626892bcb75",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the batch is refused as a branch divert, landing nothing and starting no fallback -- expected [false,true,[],true] got [true,null,[{\"workerSessionId\":\"1065fe1d-337f-4312-a522-4ce5c34c645a\",\"taskId\":\"271694cc-91ec-4d7d-97df-4e2ee21c6863\",\"branch\":\"loom/1258eaf2ada3\",\"sha\":\"93bb662e2955",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the batch is refused as a branch divert, landing nothing and starting no fallback -- expected [false,true,[],true] got [true,null,[{\"workerSessionId\":\"8e694a8d-b099-422e-87fa-eba4394717a4\",\"taskId\":\"812534d6-3aaa-4159-96a6-64f30fd64b3c\",\"branch\":\"loom/28c87ae92e43\",\"sha\":\"6ee3d68b2586",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "7f91f35fc27cacbef0ab52dff2ef9398dac3aa9c",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-08T14:08:33.178Z"
+ }
+]

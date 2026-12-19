@@ -1,0 +1,13 @@
+diff --git a/crates/loom/src/shutdown_marker.rs b/crates/loom/src/shutdown_marker.rs
+index 2298884c3..0845009bf 100644
+--- a/crates/loom/src/shutdown_marker.rs
++++ b/crates/loom/src/shutdown_marker.rs
+@@ -132,7 +132,7 @@ fn store(home: &Path, ticket: u64, text: &str, detail: &str, guard: &Guard) {
+     // fail, and the marker is then not written (fail-safe), never written through the link.
+     let replaced = std::fs::create_dir_all(home).and_then(|()| {
+         let temp = home.join(format!("{FILE_NAME}.{}.{ticket}.tmp", std::process::id()));
+-        let mut file = std::fs::OpenOptions::new().write(true).create_new(true).open(&temp)?;
++        let mut file = std::fs::OpenOptions::new().write(true).create(true).truncate(true).open(&temp)?;
+         let renamed = file.write_all(text.as_bytes());
+         drop(file);
+         let renamed = renamed.and_then(|()| std::fs::rename(&temp, &path));

@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=9203912KB min=2621440KB waited=0s at 2026-12-17T10:04:15.736Z
+OK   m8058-remote-listener-drops-websocket-upgrades  exit=1  killed (rule-3 confirmed) by rest-remote-listener-is-a-separate-tls-server-whose-every-request-is-remote-class: x (A) a WebSocket upgrade to /ws/fleet on the remote port with the token switches protocols -- expected 101 got 404  21s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

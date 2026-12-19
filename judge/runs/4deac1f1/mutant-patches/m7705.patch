@@ -1,0 +1,13 @@
+diff --git a/crates/loom/src/rate_limit/clear.rs b/crates/loom/src/rate_limit/clear.rs
+index 446347d50..6d294a44f 100644
+--- a/crates/loom/src/rate_limit/clear.rs
++++ b/crates/loom/src/rate_limit/clear.rs
+@@ -112,7 +112,7 @@ impl<H: RateLimitHost + 'static> Inner<H> {
+                 }
+             }
+         }
+-        if had_latch {
++        if had_latch && resumed > 0 {
+             self.note("", "usage_latch_cleared", "manual_clear_hold").await;
+         }
+         Ok(HoldCleared { resumed })

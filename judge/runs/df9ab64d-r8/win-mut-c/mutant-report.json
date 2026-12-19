@@ -1,0 +1,178 @@
+[
+ {
+  "id": "m3014-released-file-diff-serves-any-path",
+  "firstPass": "killed",
+  "scenario": "rest-released-skills-list-diff-and-readopt-a-hand-edited-doctrine-copy-and-refuse-a-stale-fingerprint-a-tracked-or-unverifiable-copy-and-a-junction-escape",
+  "check": "(5) a traversal path and an untracked file are each a 404 with the not-tracked message -- expected [[404,{\"error\":\"not a tracked file of this released skill\"}],[404,{\"error\":\"not a tracked file of thi",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(5) a traversal path and an untracked file are each a 404 with the not-tracked message -- expected [[404,{\"error\":\"not a tracked file of this released skill\"}],[404,{\"error\":\"not a tracked file of thi",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(5) a traversal path and an untracked file are each a 404 with the not-tracked message -- expected [[404,{\"error\":\"not a tracked file of this released skill\"}],[404,{\"error\":\"not a tracked file of thi",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "2bfdf504d1e69e2f5bbea6cb7f723c1f1592f0fc",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-27T14:12:42.641Z"
+ },
+ {
+  "id": "m3015-released-routes-follow-a-claude-junction-out",
+  "firstPass": "killed",
+  "scenario": "rest-released-skills-list-diff-and-readopt-a-hand-edited-doctrine-copy-and-refuse-a-stale-fingerprint-a-tracked-or-unverifiable-copy-and-a-junction-escape",
+  "check": "(10) a .claude junction out of the working directory lists nothing, diffs as a 404 and is refused with a 500 naming the escape -- expected [200,{\"released\":[]},404,{\"error\":\"this skill is not currentl",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(10) a .claude junction out of the working directory lists nothing, diffs as a 404 and is refused with a 500 naming the escape -- expected [200,{\"released\":[]},404,{\"error\":\"this skill is not currentl",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(10) a .claude junction out of the working directory lists nothing, diffs as a 404 and is refused with a 500 naming the escape -- expected [200,{\"released\":[]},404,{\"error\":\"this skill is not currentl",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "2bfdf504d1e69e2f5bbea6cb7f723c1f1592f0fc",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-27T14:12:42.641Z"
+ },
+ {
+  "id": "m3016-released-readopt-leaves-the-skill-listed",
+  "firstPass": "killed",
+  "scenario": "rest-released-skills-list-diff-and-readopt-a-hand-edited-doctrine-copy-and-refuse-a-stale-fingerprint-a-tracked-or-unverifiable-copy-and-a-junction-escape",
+  "check": "(7) the skill is no longer listed -- expected {\"released\":[]} got {\"released\":[{\"name\":\"orchestrate\",\"reason\":\"modified\",\"firstSeenAt\":1795794622867,\"tracked\":\"untracked\"}]}",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(7) the skill is no longer listed -- expected {\"released\":[]} got {\"released\":[{\"name\":\"orchestrate\",\"reason\":\"modified\",\"firstSeenAt\":1795794666245,\"tracked\":\"untracked\"}]}",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(7) the skill is no longer listed -- expected {\"released\":[]} got {\"released\":[{\"name\":\"orchestrate\",\"reason\":\"modified\",\"firstSeenAt\":1795794709269,\"tracked\":\"untracked\"}]}",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "2bfdf504d1e69e2f5bbea6cb7f723c1f1592f0fc",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-27T14:12:42.641Z"
+ },
+ {
+  "id": "m3017-released-readopt-never-copies-the-store-text",
+  "firstPass": "killed",
+  "scenario": "rest-released-skills-list-diff-and-readopt-a-hand-edited-doctrine-copy-and-refuse-a-stale-fingerprint-a-tracked-or-unverifiable-copy-and-a-junction-escape",
+  "check": "(7) the right fingerprint answers 200 and the disk now holds the store copy -- expected [200,{\"ok\":true},\"---\\nname: orchestrate\\ndescription: The operating doctrine for a Loom lead / orchestrator (ma",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(7) the right fingerprint answers 200 and the disk now holds the store copy -- expected [200,{\"ok\":true},\"---\\nname: orchestrate\\ndescription: The operating doctrine for a Loom lead / orchestrator (ma",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(7) the right fingerprint answers 200 and the disk now holds the store copy -- expected [200,{\"ok\":true},\"---\\nname: orchestrate\\ndescription: The operating doctrine for a Loom lead / orchestrator (ma",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "2bfdf504d1e69e2f5bbea6cb7f723c1f1592f0fc",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-27T14:12:42.641Z"
+ }
+]

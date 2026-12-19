@@ -1,0 +1,18 @@
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+FAIL  rest-mainline-watermark-reset-clears-audits-and-adopts-the-live-head  the human watermark reset deletes the stored watermark and an undelivered alert marker and files one human-reset event carrying what it erased (a high severity one when an alert was discarded, a bounded raw excerpt for an unparseable row), is a clean no-op with nothing stored, is a 404 for an unknown project or repo key, resets only the named key, and on a git repo adopts the checked-out head as watermark and trust, names it in the response and on the event, and refuses a displayed head that is not the live one  (22 checks, 15873ms)
+        x (I) a displayed branch that differs from the live checkout is a 409 -- expected [409,{"error":"The checked-out branch changed since you loaded this page; reload and check again before re-adopting."}] got [200,{"reset":true,"adopted":{"branch":"master","sha":"3c22ba35ea7563c9aeee8d783fc8ca842e1dbc00"}}]
+        x (I) a displayed tip that differs from the live checkout is a 409 -- expected [409,{"error":"The checked-out branch changed since you loaded this page; reload and check again before re-adopting."}] got [200,{"reset":true,"adopted":{"branch":"master","sha":"3c22ba35ea7563c9aeee8d783fc8ca842e1dbc00"}}]
+        x (I) none of the refusals wrote the watermark, the trust record or an event -- expected ["{\"branch\":\"sentinel\",\"sha\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\"}","3c22ba35ea7563c9aeee8d783fc8ca842e1dbc00",1] got ["{\"branch\":\"master\",\"sha\":\"3c22ba35ea7563c9aeee8d783fc8ca842e1dbc00\"}","3c22ba35ea7563c9aeee8d783fc8ca842e1dbc00",3]
+        x (I) a displayed head while the checkout is detached is a 409 and the watermark is untouched -- expected [409,{"error":"The checked-out branch changed since you loaded this page; reload and check again before re-adopting."},{"branch":"master","sha":"3c22ba35ea7563c9aeee8d783fc8ca842e1dbc00"}] got [200,{"reset":true},null]
+        x (I) a reset with no displayed head on a detached checkout adopts nothing and purges the watermark -- expected [200,{"reset":true},null] got [200,{"reset":false},null]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 22 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:7300) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] rest-mainline-watermark-reset-clears-audits-and-adopts-the-live-head: kept <home>\AppData\Local\Temp\judge-failures\rest-mainline-watermark-reset-clears-audits-and-adopts-the-live-head-1796411644353.log
+
+EXIT=1

@@ -1,0 +1,15 @@
+RAM-GATE FreePhysicalMemory=3630012KB min=2621440KB waited=0s at 2026-12-10T10:22:52.132Z
+(node:21676) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+judge: target=unset elements=2 daemon=C:\Program Files\nodejs\node.exe <home>\.loom-worktrees\c36e8691-44d8-44ae-91ed-1bae3c632b33\rust-port\79193176150c\packages\daemon\dist\index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+        > callSettled b1-fsgit-r30-batch-retry.mjs:88<-runner.mjs:281 merge_batch: answered 10333ms
+PASS  merge-batch-retry-keeps-its-gate-slot-so-a-merge-queued-from-another-project-waits-behind-it  with one gate slot, a merge from a second project that queues while the batch's first gate run holds the slot is not admitted into the gap before the batch's retry: the retry runs first and the batch lands  (9 checks, 89192ms)
+[diag] boot-sweep-keeps-a-second-worker-read-against-main-after-another-project-read-the-same-repository-against-the-checked-out-branch: kept <home>\AppData\Local\Temp\judge-failures\boot-sweep-keeps-a-second-worker-read-against-main-after-another-project-read-th-1796898262037.log
+FAIL  boot-sweep-keeps-a-second-worker-read-against-main-after-another-project-read-the-same-repository-against-the-checked-out-branch  after a restart, two projects on one repository path and three stray-landed workers visited as project 1's, project 2's, project 1's again, the repeat read against main still keeps project 1's second worker (TS L258, L259)  (0 checks, 16ms)
+        ! TypeError: sc.run is not a function |     at runScenarios (file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/79193176150c/judge/lib/runner.mjs:281:18) |     at process.processTicksAndRejections (node:internal/process/task_queues:105:5) |     at async file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/79193176150c/judge/run.mjs:81:17
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+1/2 scenarios green, 9 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+EXIT=1

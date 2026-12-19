@@ -1,0 +1,4 @@
+OK   m3180-a-gate-failure-notice-targets-the-originating-worker-after-a-recycle  exit=1  killed (rule-3 confirmed) by db-a-gate-failure-notice-after-a-mid-gate-worker-recycle-lands-on-the-successor-and-reaps-only-its-fallback-wake: x the failure notice reached the successor exactly once, no completion notice reached it, and the retired worker got neither -- expected [{"done":0,"f  391s
+OK   m3181-a-delivered-gate-failure-notice-never-reaps-the-fallback-wake  exit=1  killed (rule-3 confirmed) by db-a-gate-failure-notice-after-a-mid-gate-worker-recycle-lands-on-the-successor-and-reaps-only-its-fallback-wake: x only the wake set before the gate started is left, on the successor -- expected [["wake before the gate"],[]] got [["fallback wake for the gate","wa  183s
+
+2/2 mutants killed (rule-3 confirmed) [2 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)

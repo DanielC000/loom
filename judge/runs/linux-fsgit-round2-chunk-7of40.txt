@@ -1,0 +1,33 @@
+chunk 7/40: 13 of 523 scenarios
+schedule-cron-preview
+db-legacy-companion-messages-gain-conversations-at-boot
+db-delivered-message-index-is-recreated-at-boot-once
+merge-confirm-retry-after-a-landing-is-already-merged-and-an-ungated-landing-warns
+mcp-authenticated-request-redacts-the-secret-in-every-echoed-encoding
+platform-lead-recycle-guards-lineage-and-chain
+rest-sessionenv-claude-config-dir-and-dotted-keys-are-refused
+session-spawn-disallowed-tools-per-role
+contract-tools-list-plain
+e2e-terminal-pinned-geometry
+merge-quarantine-corrupt-latch-still-refuses-after-a-restart
+platform-cross-project-reads
+session-fork-resumes-a-copy
+
+(node:14283) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  schedule-cron-preview  preview answers valid with a summary and the next three fire times for a good cron, and valid:false (not an error) for an empty or bad one  (7 checks, 970ms)
+PASS  db-legacy-companion-messages-gain-conversations-at-boot  companion messages written before conversations existed get conversation 1 at boot: the column and its index are added back, every old row reads 1, and one open conversation per session starts at that session's earliest message  (4 checks, 10942ms)
+PASS  db-delivered-message-index-is-recreated-at-boot-once  the partial index over delivered message ids exists on a fresh DB, comes back at the next boot after it was dropped, and a further boot does not duplicate it  (3 checks, 3072ms)
+PASS  merge-confirm-retry-after-a-landing-is-already-merged-and-an-ungated-landing-warns  a second confirm of a worker whose first confirm landed and retired its worktree reports merged with ALREADY_MERGED, no reason, its own op id, no new commit and no second manager nudge, while a landing with no gate command carries an unverified warning and a gated landing carries none  (11 checks, 48236ms)
+PASS  mcp-authenticated-request-redacts-the-secret-in-every-echoed-encoding  authenticated_request redacts the injected secret from the body, a header and a redirect location whatever encoding the upstream echoes it in (percent, html, json, base64 and an embedded basic header), for an api-key, a custom-header and a bearer connection, while unrelated text, a different case and near misses are left alone  (75 checks, 50935ms)
+PASS  platform-lead-recycle-guards-lineage-and-chain  recycle_me refuses a blank continuation without tearing anything down, a second recycle of the same Lead, hands over a gen+1 successor that inherits the warm-up and the handoff, chains to gen+2, and a second Lead cannot be spawned beside the successor  (17 checks, 18405ms)
+PASS  rest-sessionenv-claude-config-dir-and-dotted-keys-are-refused  a sessionEnv key named CLAUDE_CONFIG_DIR or containing a dot, or an own __proto__ key, fails the whole config PATCH with a 400 naming the key and the reason, and nothing of that write is stored  (20 checks, 533ms)
+PASS  session-spawn-disallowed-tools-per-role  every role spawns with exactly its own --disallowedTools list in a fixed order placed before --strict-mcp-config, and a resumed session keeps it  (15 checks, 23658ms)
+PASS  contract-tools-list-plain  a plain session's loom-tasks tools/list is pinned in full  (4 checks, 4368ms)
+PASS  e2e-terminal-pinned-geometry  a viewer attached to a session is told the project's resolved pty grid, and a project override changes what the next attach is told  (4 checks, 8918ms)
+PASS  merge-quarantine-corrupt-latch-still-refuses-after-a-restart  a latch file truncated to zero bytes while the daemon is down still quarantines that repo at the next boot (fail closed), and a human clear lifts it  (4 checks, 56620ms)
+PASS  platform-cross-project-reads  list_all_schedules, events_search, agent_prompt_search, project_memory_search and gate_queue read across projects with their filters and refusals  (22 checks, 10358ms)
+PASS  session-fork-resumes-a-copy  fork starts a second session for the same agent that resumes the source's engine conversation  (5 checks, 4656ms)
+
+13/13 scenarios green, 191 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+CHUNK 7/40 EXIT=0

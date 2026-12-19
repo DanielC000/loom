@@ -1,0 +1,15 @@
+diff --git a/crates/loom-gateway/src/remote_tier.rs b/crates/loom-gateway/src/remote_tier.rs
+index e409dec38..c0f3747d5 100644
+--- a/crates/loom-gateway/src/remote_tier.rs
++++ b/crates/loom-gateway/src/remote_tier.rs
+@@ -249,8 +249,8 @@ mod tests {
+         unported: &[(&'static str, &'static str)],
+         registered: &BTreeSet<(&str, &str)>,
+     ) -> Vec<(&'static str, &'static str)> {
+-        let wild: BTreeSet<(&str, String)> = registered.iter().map(|(m, p)| (*m, wildcarded(p))).collect();
+-        unported.iter().copied().filter(|(m, p)| wild.contains(&(*m, wildcarded(p)))).collect()
++        let wild: BTreeSet<(&str, String)> = registered.iter().map(|(m, p)| (*m, (*p).to_owned())).collect();
++        unported.iter().copied().filter(|(m, p)| wild.contains(&(*m, (*p).to_owned()))).collect()
+     }
+ 
+     fn gateway() -> Gateway {

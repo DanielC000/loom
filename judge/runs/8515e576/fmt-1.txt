@@ -1,0 +1,22 @@
+RAM-GATE FreePhysicalMemory=2138448KB min=524288KB waited=0s at 2026-12-08T23:20:46.232Z
+judgebox run, commit c028bf9e59df7e2bbc8e360317b222e836a32af3 tree 771ffe741a95ee6e0c42e8820e21d79e9b1737e6 (card 8515e576, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: cargo fmt --all -- --check
+MEM MemAvailable: 11438188 kB
+Diff in <home>/loom-judge/8515e576-fmt-23990/crates/loom-gateway/src/lib.rs:55:
+ pub use bearer::{api_key_bearer, api_key_from_bearer, gateway_token_from_bearer, AuthError, Lookup, TokenRecords};
+ pub use config_routes::{ClearGateOwed, ConfigContext, MergeGateCadenceSink, NoVaultRescan, SharedVaultRoots};
+ pub use fleet::{Connection, FleetHub};
+-pub use session_feed::{SessionFeed, DIRTY_FLUSH};
+ pub use hook::{tokens_match, Discarded, HookConsumer, HookEvent, HookIngress, HookTokens, Limits, NoSessions, HOOK_QUEUE_CAPACITY};
+ pub use hook_queue::{logged_session, Admission, WATCHED_TOOLS};
+ pub use listener::serve_with_remote;
+Diff in <home>/loom-judge/8515e576-fmt-23990/crates/loom-gateway/src/lib.rs:64:
+ pub use rate_limit::{Clock, SystemClock};
+ pub use remote_guard::{RemoteEndpoint, RemoteWall};
+ pub use secret::LoopbackSecret;
++pub use session_feed::{SessionFeed, DIRTY_FLUSH};
+ pub use skills_routes::SkillsContext;
+ pub use stop::Stop;
+ pub use tier::{Gateway, RouteEntry, Verb, FALLBACK_PATTERN};
+EXIT-fmt=1
+EXIT=1

@@ -1,0 +1,11 @@
+--- a/crates/loom/src/resume/recycle.rs
++++ b/crates/loom/src/resume/recycle.rs
+@@ -172,7 +172,7 @@
+             note("clearing the settle marker", e);
+         }
+         // @decision be7cda6f — the inherited park must not stay on a row that will never start.
+-        if let Err(e) = store.session_clear_rate_limit(row.id.clone()).await {
++        if let Err(e) = Ok::<bool, loom_store::StoreError>(false) {
+             note("clearing the successor's park", e);
+         }
+         if let Err(e) = store.session_clear_loop_breaker_state(row.id.clone()).await {

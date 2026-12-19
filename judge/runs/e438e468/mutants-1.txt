@@ -1,0 +1,196 @@
+RAM-GATE FreePhysicalMemory=8464492KB min=524288KB waited=0s at 2026-12-12T06:07:51.504Z
+judgebox run, commit abc940629ca07d6eedaf201078b05d2864cdd651 tree 5ee4a0cd2139f9b27f0953d46a90b9ee4332051d (card e438e468, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/e438e468/mutants.json m7031 m7032 m7033 m7034 m7035 m7036 m7037 m7038 m7039 m7040 m7041 m7042 m7043 m7044 m7045 m7046 m7047 m7048 m7049 m7050 m7051
+MEM MemAvailable: 11143352 kB
+== control (unmutated): loom-engine lib cmd_exe_scan::tests::  ran=21 failed=0
+== m7031 cmd-exe-gate-never-matches-a-cmd-or-bat-program  file=crates/loom-engine/src/cmd_exe_scan.rs  filter=cmd_exe_scan::tests::
+-  lower.ends_with(".cmd") || lower.ends_with(".bat")
++  false
+m7031 KILLED ran=21 failed=5
+test cmd_exe_scan::tests::a_real_argv_with_a_hostile_model_is_refused_on_a_cmd_and_not_on_an_exe ... FAILED
+test cmd_exe_scan::tests::only_a_cmd_or_bat_program_is_run_by_cmd_exe_in_any_case ... FAILED
+test cmd_exe_scan::tests::the_hit_carries_no_argument_text_and_the_message_never_echoes_a_value ... FAILED
+thread 'cmd_exe_scan::tests::a_real_argv_with_a_hostile_model_is_refused_on_a_cmd_and_not_on_an_exe' (951475) panicked at crates/loom-engine/src/cmd_exe_scan/tests.rs:170:5:
+thread 'cmd_exe_scan::tests::only_a_cmd_or_bat_program_is_run_by_cmd_exe_in_any_case' (951483) panicked at crates/loom-engine/src/cmd_exe_scan/tests.rs:25:9:
+thread 'cmd_exe_scan::tests::the_hit_carries_no_argument_text_and_the_message_never_echoes_a_value' (951486) panicked at crates/loom-engine/src/cmd_exe_scan/tests.rs:148:62:
+thread 'cmd_exe_scan::tests::the_inline_mcp_config_json_is_refused_on_a_cmd_and_fine_on_an_exe' (951487) panicked at crates/loom-engine/src/cmd_exe_scan/tests.rs:192:5:
+== control (unmutated): loom-engine lib cmd_exe_scan::tests::only_a_cmd_or_bat  ran=1 failed=0
+== m7032 cmd-exe-gate-is-case-sensitive  file=crates/loom-engine/src/cmd_exe_scan.rs  filter=cmd_exe_scan::tests::only_a_cmd_or_bat
+-  let lower = bin.to_ascii_lowercase();
++  let lower = bin.to_owned();
+m7032 KILLED ran=1 failed=1
+test cmd_exe_scan::tests::only_a_cmd_or_bat_program_is_run_by_cmd_exe_in_any_case ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 451 filtered out; finished in 0.00s
+thread 'cmd_exe_scan::tests::only_a_cmd_or_bat_program_is_run_by_cmd_exe_in_any_case' (952078) panicked at crates/loom-engine/src/cmd_exe_scan/tests.rs:25:9:
+== m7033 cmd-exe-scan-allows-a-double-quote-in-a-value  file=crates/loom-engine/src/cmd_exe_scan.rs  filter=cmd_exe_scan::tests::
+-  if arg.contains('"') {
++  if false {
+m7033 KILLED ran=21 failed=4
+test cmd_exe_scan::tests::a_quote_a_percent_and_a_line_break_are_refused_anywhere_in_a_value ... FAILED
+test cmd_exe_scan::tests::a_spaced_path_holding_a_percent_or_a_quote_is_still_refused ... FAILED
+test cmd_exe_scan::tests::the_quote_state_carries_across_arguments ... FAILED
+thread 'cmd_exe_scan::tests::a_quote_a_percent_and_a_line_break_are_refused_anywhere_in_a_value' (952381) panicked at crates/loom-engine/src/cmd_exe_scan/tests.rs:19:61:
+thread 'cmd_exe_scan::tests::a_spaced_path_holding_a_percent_or_a_quote_is_still_refused' (952383) panicked at crates/loom-engine/src/cmd_exe_scan/tests.rs:78:5:
+thread 'cmd_exe_scan::tests::the_quote_state_carries_across_arguments' (952396) panicked at crates/loom-engine/src/cmd_exe_scan/tests.rs:93:5:
+thread 'cmd_exe_scan::tests::the_inline_mcp_config_json_is_refused_on_a_cmd_and_fine_on_an_exe' (952394) panicked at crates/loom-engine/src/cmd_exe_scan/tests.rs:192:5:
+== m7034 cmd-exe-scan-allows-a-percent-sign  file=crates/loom-engine/src/cmd_exe_scan.rs  filter=cmd_exe_scan::tests::
+-  if arg.contains('%') {
++  if false {
+m7034 KILLED ran=21 failed=3
+test cmd_exe_scan::tests::a_later_variadic_value_a_boolean_flag_and_an_unknown_token_name_no_flag ... FAILED
+test cmd_exe_scan::tests::a_quote_a_percent_and_a_line_break_are_refused_anywhere_in_a_value ... FAILED
+test cmd_exe_scan::tests::a_spaced_path_holding_a_percent_or_a_quote_is_still_refused ... FAILED
+thread 'cmd_exe_scan::tests::a_later_variadic_value_a_boolean_flag_and_an_unknown_token_name_no_flag' (952696) panicked at crates/loom-engine/src/cmd_exe_scan/tests.rs:19:61:
+thread 'cmd_exe_scan::tests::a_quote_a_percent_and_a_line_break_are_refused_anywhere_in_a_value' (952699) panicked at crates/loom-engine/src/cmd_exe_scan/tests.rs:19:61:
+thread 'cmd_exe_scan::tests::a_spaced_path_holding_a_percent_or_a_quote_is_still_refused' (952701) panicked at crates/loom-engine/src/cmd_exe_scan/tests.rs:77:5:
+== m7035 cmd-exe-scan-allows-a-line-break  file=crates/loom-engine/src/cmd_exe_scan.rs  filter=cmd_exe_scan::tests::
+-  if arg.contains(['\r', '\n']) {
++  if false {
+m7035 KILLED ran=21 failed=1
+test cmd_exe_scan::tests::a_quote_a_percent_and_a_line_break_are_refused_anywhere_in_a_value ... FAILED
+test result: FAILED. 20 passed; 1 failed; 0 ignored; 0 measured; 431 filtered out; finished in 0.02s
+thread 'cmd_exe_scan::tests::a_quote_a_percent_and_a_line_break_are_refused_anywhere_in_a_value' (953017) panicked at crates/loom-engine/src/cmd_exe_scan/tests.rs:19:61:
+== m7036 cmd-exe-scan-allows-an-ampersand-outside-quotes  file=crates/loom-engine/src/cmd_exe_scan.rs  filter=cmd_exe_scan::tests::
+-  const OPERATORS: &str = "&|<>^()";
++  const OPERATORS: &str = "|<>^()";
+m7036 KILLED ran=21 failed=11
+test cmd_exe_scan::tests::a_later_variadic_value_a_boolean_flag_and_an_unknown_token_name_no_flag ... FAILED
+test cmd_exe_scan::tests::a_spaced_program_path_does_not_disturb_the_scan ... FAILED
+test cmd_exe_scan::tests::a_value_taking_flag_directly_before_the_argument_is_named ... FAILED
+thread 'cmd_exe_scan::tests::a_later_variadic_value_a_boolean_flag_and_an_unknown_token_name_no_flag' (953332) panicked at crates/loom-engine/src/cmd_exe_scan/tests.rs:19:61:
+thread 'cmd_exe_scan::tests::a_spaced_program_path_does_not_disturb_the_scan' (953338) panicked at crates/loom-engine/src/cmd_exe_scan/tests.rs:109:5:
+thread 'cmd_exe_scan::tests::a_value_taking_flag_directly_before_the_argument_is_named' (953340) panicked at crates/loom-engine/src/cmd_exe_scan/tests.rs:19:61:
+thread 'cmd_exe_scan::tests::an_empty_argument_does_not_unbalance_the_quote_state' (953341) panicked at crates/loom-engine/src/cmd_exe_scan/tests.rs:83:5:
+== m7037 cmd-exe-scan-allows-a-pipe-outside-quotes  file=crates/loom-engine/src/cmd_exe_scan.rs  filter=cmd_exe_scan::tests::
+-  const OPERATORS: &str = "&|<>^()";
++  const OPERATORS: &str = "&<>^()";
+m7037 KILLED ran=21 failed=2
+test cmd_exe_scan::tests::a_spaced_value_keeps_its_operators_inert_and_an_unspaced_one_does_not ... FAILED
+test cmd_exe_scan::tests::each_operator_outside_quotes_is_refused_with_its_class ... FAILED
+test result: FAILED. 19 passed; 2 failed; 0 ignored; 0 measured; 431 filtered out; finished in 0.02s
+thread 'cmd_exe_scan::tests::a_spaced_value_keeps_its_operators_inert_and_an_unspaced_one_does_not' (953657) panicked at crates/loom-engine/src/cmd_exe_scan/tests.rs:71:9:
+thread 'cmd_exe_scan::tests::each_operator_outside_quotes_is_refused_with_its_class' (953661) panicked at crates/loom-engine/src/cmd_exe_scan/tests.rs:19:61:
+== m7038 cmd-exe-scan-allows-a-less-than-outside-quotes  file=crates/loom-engine/src/cmd_exe_scan.rs  filter=cmd_exe_scan::tests::
+-  const OPERATORS: &str = "&|<>^()";
++  const OPERATORS: &str = "&|>^()";
+m7038 KILLED ran=21 failed=2
+test cmd_exe_scan::tests::a_spaced_value_keeps_its_operators_inert_and_an_unspaced_one_does_not ... FAILED
+test cmd_exe_scan::tests::each_operator_outside_quotes_is_refused_with_its_class ... FAILED
+test result: FAILED. 19 passed; 2 failed; 0 ignored; 0 measured; 431 filtered out; finished in 0.02s
+thread 'cmd_exe_scan::tests::a_spaced_value_keeps_its_operators_inert_and_an_unspaced_one_does_not' (953975) panicked at crates/loom-engine/src/cmd_exe_scan/tests.rs:71:9:
+thread 'cmd_exe_scan::tests::each_operator_outside_quotes_is_refused_with_its_class' (953979) panicked at crates/loom-engine/src/cmd_exe_scan/tests.rs:19:61:
+== m7039 cmd-exe-scan-allows-a-greater-than-outside-quotes  file=crates/loom-engine/src/cmd_exe_scan.rs  filter=cmd_exe_scan::tests::
+-  const OPERATORS: &str = "&|<>^()";
++  const OPERATORS: &str = "&|<^()";
+m7039 KILLED ran=21 failed=2
+test cmd_exe_scan::tests::a_spaced_value_keeps_its_operators_inert_and_an_unspaced_one_does_not ... FAILED
+test cmd_exe_scan::tests::each_operator_outside_quotes_is_refused_with_its_class ... FAILED
+test result: FAILED. 19 passed; 2 failed; 0 ignored; 0 measured; 431 filtered out; finished in 0.02s
+thread 'cmd_exe_scan::tests::a_spaced_value_keeps_its_operators_inert_and_an_unspaced_one_does_not' (954293) panicked at crates/loom-engine/src/cmd_exe_scan/tests.rs:71:9:
+thread 'cmd_exe_scan::tests::each_operator_outside_quotes_is_refused_with_its_class' (954297) panicked at crates/loom-engine/src/cmd_exe_scan/tests.rs:19:61:
+== m7040 cmd-exe-scan-allows-a-caret-outside-quotes  file=crates/loom-engine/src/cmd_exe_scan.rs  filter=cmd_exe_scan::tests::
+-  const OPERATORS: &str = "&|<>^()";
++  const OPERATORS: &str = "&|<>()";
+m7040 KILLED ran=21 failed=2
+test cmd_exe_scan::tests::a_spaced_value_keeps_its_operators_inert_and_an_unspaced_one_does_not ... FAILED
+test cmd_exe_scan::tests::each_operator_outside_quotes_is_refused_with_its_class ... FAILED
+test result: FAILED. 19 passed; 2 failed; 0 ignored; 0 measured; 431 filtered out; finished in 0.02s
+thread 'cmd_exe_scan::tests::a_spaced_value_keeps_its_operators_inert_and_an_unspaced_one_does_not' (954611) panicked at crates/loom-engine/src/cmd_exe_scan/tests.rs:71:9:
+thread 'cmd_exe_scan::tests::each_operator_outside_quotes_is_refused_with_its_class' (954615) panicked at crates/loom-engine/src/cmd_exe_scan/tests.rs:19:61:
+== m7041 cmd-exe-scan-allows-an-open-paren-outside-quotes  file=crates/loom-engine/src/cmd_exe_scan.rs  filter=cmd_exe_scan::tests::
+-  const OPERATORS: &str = "&|<>^()";
++  const OPERATORS: &str = "&|<>^)";
+m7041 KILLED ran=21 failed=2
+test cmd_exe_scan::tests::a_pnpm_shaped_payload_is_refused_as_the_last_argument_and_passes_when_spaced ... FAILED
+test cmd_exe_scan::tests::each_operator_outside_quotes_is_refused_with_its_class ... FAILED
+test result: FAILED. 19 passed; 2 failed; 0 ignored; 0 measured; 431 filtered out; finished in 0.02s
+thread 'cmd_exe_scan::tests::a_pnpm_shaped_payload_is_refused_as_the_last_argument_and_passes_when_spaced' (954916) panicked at crates/loom-engine/src/cmd_exe_scan/tests.rs:101:5:
+thread 'cmd_exe_scan::tests::each_operator_outside_quotes_is_refused_with_its_class' (954926) panicked at crates/loom-engine/src/cmd_exe_scan/tests.rs:19:61:
+== m7042 cmd-exe-scan-allows-a-close-paren-outside-quotes  file=crates/loom-engine/src/cmd_exe_scan.rs  filter=cmd_exe_scan::tests::
+-  const OPERATORS: &str = "&|<>^()";
++  const OPERATORS: &str = "&|<>^(";
+m7042 KILLED ran=21 failed=3
+test cmd_exe_scan::tests::a_pnpm_shaped_payload_is_refused_as_the_last_argument_and_passes_when_spaced ... FAILED
+test cmd_exe_scan::tests::a_spaced_program_path_does_not_disturb_the_scan ... FAILED
+test cmd_exe_scan::tests::each_operator_outside_quotes_is_refused_with_its_class ... FAILED
+thread 'cmd_exe_scan::tests::a_pnpm_shaped_payload_is_refused_as_the_last_argument_and_passes_when_spaced' (955234) panicked at crates/loom-engine/src/cmd_exe_scan/tests.rs:100:5:
+thread 'cmd_exe_scan::tests::a_spaced_program_path_does_not_disturb_the_scan' (955239) panicked at crates/loom-engine/src/cmd_exe_scan/tests.rs:111:5:
+thread 'cmd_exe_scan::tests::each_operator_outside_quotes_is_refused_with_its_class' (955244) panicked at crates/loom-engine/src/cmd_exe_scan/tests.rs:19:61:
+== m7043 cmd-exe-scan-never-enters-a-quoted-region  file=crates/loom-engine/src/cmd_exe_scan.rs  filter=cmd_exe_scan::tests::
+-  in_quote = !in_quote;
++  in_quote = false;
+m7043 KILLED ran=21 failed=5
+test cmd_exe_scan::tests::a_pnpm_shaped_payload_is_refused_as_the_last_argument_and_passes_when_spaced ... FAILED
+test cmd_exe_scan::tests::a_spaced_program_path_does_not_disturb_the_scan ... FAILED
+test cmd_exe_scan::tests::a_spaced_value_keeps_its_operators_inert_and_an_unspaced_one_does_not ... FAILED
+thread 'cmd_exe_scan::tests::a_pnpm_shaped_payload_is_refused_as_the_last_argument_and_passes_when_spaced' (955552) panicked at crates/loom-engine/src/cmd_exe_scan/tests.rs:99:5:
+thread 'cmd_exe_scan::tests::a_spaced_program_path_does_not_disturb_the_scan' (955557) panicked at crates/loom-engine/src/cmd_exe_scan/tests.rs:110:5:
+  left: Some(CmdExeHit { index: 2, flag: Some("--settings"), class: "a cmd.exe operator (one of & | < > ^ ( )) outside quotes" })
+ right: None
+== m7044 cmd-exe-scan-also-scans-the-program-path  file=crates/loom-engine/src/cmd_exe_scan.rs  filter=cmd_exe_scan::tests::
+-  if in_quote || !OPERATORS.contains(c) || offset < bin_end {
++  if in_quote || !OPERATORS.contains(c) {
+m7044 KILLED ran=21 failed=1
+test cmd_exe_scan::tests::a_program_path_with_an_operator_is_never_scanned ... FAILED
+test result: FAILED. 20 passed; 1 failed; 0 ignored; 0 measured; 431 filtered out; finished in 0.02s
+thread 'cmd_exe_scan::tests::a_program_path_with_an_operator_is_never_scanned' (955871) panicked at crates/loom-engine/src/cmd_exe_scan/tests.rs:116:5:
+  left: Some(CmdExeHit { index: 1, flag: None, class: "a cmd.exe operator (one of & | < > ^ ( )) outside quotes" })
+ right: None
+== m7045 cmd-exe-scan-refuses-a-bang  file=crates/loom-engine/src/cmd_exe_scan.rs  filter=cmd_exe_scan::tests::
+-  const OPERATORS: &str = "&|<>^()";
++  const OPERATORS: &str = "&|<>^()!";
+m7045 KILLED ran=21 failed=1
+test cmd_exe_scan::tests::a_bang_is_never_refused_because_delayed_expansion_substitutes_and_never_executes ... FAILED
+test result: FAILED. 20 passed; 1 failed; 0 ignored; 0 measured; 431 filtered out; finished in 0.02s
+thread 'cmd_exe_scan::tests::a_bang_is_never_refused_because_delayed_expansion_substitutes_and_never_executes' (956185) panicked at crates/loom-engine/src/cmd_exe_scan/tests.rs:58:5:
+== m7046 cmd-exe-refusal-names-a-boolean-flag-as-a-value-flag  file=crates/loom-engine/src/cmd_exe_scan.rs  filter=cmd_exe_scan::tests::
+-  const VALUE_FLAGS: [&str; 9] = [
++  const VALUE_FLAGS: [&str; 10] = [
+    "--strict-mcp-config",
+m7046 KILLED ran=21 failed=1
+test cmd_exe_scan::tests::a_later_variadic_value_a_boolean_flag_and_an_unknown_token_name_no_flag ... FAILED
+test result: FAILED. 20 passed; 1 failed; 0 ignored; 0 measured; 431 filtered out; finished in 0.02s
+thread 'cmd_exe_scan::tests::a_later_variadic_value_a_boolean_flag_and_an_unknown_token_name_no_flag' (956505) panicked at crates/loom-engine/src/cmd_exe_scan/tests.rs:139:5:
+  left: Some("--strict-mcp-config")
+ right: None
+== control (unmutated): loom-contract lib profile::validate::tests::  ran=17 failed=0
+== m7047 profile-model-charset-admits-a-space-and-an-ampersand  file=crates/loom-contract/src/profile/validate.rs  filter=profile::validate::tests::
+-  const MODEL_PUNCTUATION: &str = "._:/@+[]-";
++  const MODEL_PUNCTUATION: &str = "._:/@+[]- &";
+m7047 KILLED ran=17 failed=1
+test profile::validate::tests::a_model_with_a_space_a_quote_a_shell_character_or_a_non_ascii_letter_is_refused ... FAILED
+test result: FAILED. 16 passed; 1 failed; 0 ignored; 0 measured; 382 filtered out; finished in 0.00s
+thread 'profile::validate::tests::a_model_with_a_space_a_quote_a_shell_character_or_a_non_ascii_letter_is_refused' (957501) panicked at crates/loom-contract/src/profile/validate/tests.rs:259:9:
+== m7048 profile-model-has-no-length-cap  file=crates/loom-contract/src/profile/validate.rs  filter=profile::validate::tests::
+-  model.chars().count() <= MODEL_MAX_CHARS
++  true
+m7048 KILLED ran=17 failed=1
+test profile::validate::tests::the_model_length_boundary_is_200_accepted_and_201_refused ... FAILED
+test result: FAILED. 16 passed; 1 failed; 0 ignored; 0 measured; 382 filtered out; finished in 0.00s
+thread 'profile::validate::tests::the_model_length_boundary_is_200_accepted_and_201_refused' (957832) panicked at crates/loom-contract/src/profile/validate/tests.rs:220:5:
+== m7049 profile-model-may-start-with-punctuation  file=crates/loom-contract/src/profile/validate.rs  filter=profile::validate::tests::
+-  first.is_ascii_alphanumeric()
++  true
+m7049 KILLED ran=17 failed=2
+test profile::validate::tests::a_model_with_a_space_a_quote_a_shell_character_or_a_non_ascii_letter_is_refused ... FAILED
+test profile::validate::tests::each_allowed_punctuation_character_is_refused_first_and_accepted_after_it ... FAILED
+test result: FAILED. 15 passed; 2 failed; 0 ignored; 0 measured; 382 filtered out; finished in 0.00s
+thread 'profile::validate::tests::a_model_with_a_space_a_quote_a_shell_character_or_a_non_ascii_letter_is_refused' (958136) panicked at crates/loom-contract/src/profile/validate/tests.rs:259:9:
+thread 'profile::validate::tests::each_allowed_punctuation_character_is_refused_first_and_accepted_after_it' (958143) panicked at crates/loom-contract/src/profile/validate/tests.rs:228:9:
+== m7050 profile-model-field-has-no-check  file=crates/loom-contract/src/profile/validate.rs  filter=profile::validate::tests::
+-  schema::check_str_with(|_, m| is_profile_model(m), MODEL_MESSAGE)
++  schema::check_str_with(|_, _| true, MODEL_MESSAGE)
+m7050 KILLED ran=17 failed=1
+test profile::validate::tests::a_model_with_a_space_a_quote_a_shell_character_or_a_non_ascii_letter_is_refused ... FAILED
+test result: FAILED. 16 passed; 1 failed; 0 ignored; 0 measured; 382 filtered out; finished in 0.00s
+thread 'profile::validate::tests::a_model_with_a_space_a_quote_a_shell_character_or_a_non_ascii_letter_is_refused' (958450) panicked at crates/loom-contract/src/profile/validate/tests.rs:259:9:
+== control (unmutated): loom lib spawn::prepare::tests::a_cmd_claude_with_a_cmd_exe_operator  ran=1 failed=0
+== m7051 preflight-never-calls-the-cmd-exe-scan  file=crates/loom-engine/src/cmdline.rs  filter=spawn::prepare::tests::a_cmd_claude_with_a_cmd_exe_operator
+-  if is_cmd_exe_script(bin) {
++  if false {
+m7051 KILLED ran=1 failed=1
+test spawn::prepare::tests::a_cmd_claude_with_a_cmd_exe_operator_in_its_model_is_refused_by_name_and_removes_its_files ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 632 filtered out; finished in 0.00s
+thread 'spawn::prepare::tests::a_cmd_claude_with_a_cmd_exe_operator_in_its_model_is_refused_by_name_and_removes_its_files' (963778) panicked at crates/loom/src/spawn/prepare/tests.rs:496:9:
+EXIT-mutants=0
+EXIT=0

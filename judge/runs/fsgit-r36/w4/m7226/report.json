@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7226-live-claim-never-marks-delivered-r36",
+  "firstPass": "killed",
+  "scenario": "boot-filed-first-sight-defer-notice-reaches-a-manager-that-is-live-at-boot-without-any-mcp-call-and-only-once",
+  "check": "the third deferred boot filed one boot-sourced marker for this notice and it is claimed -- expected [\"3\",[\"first-sight-resolve-deferred\"],\"boot\",\"string\"] got [\"3\",[\"first-sight-resolve-deferred\"],\"boot\",\"object\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the third deferred boot filed one boot-sourced marker for this notice and it is claimed -- expected [\"3\",[\"first-sight-resolve-deferred\"],\"boot\",\"string\"] got [\"3\",[\"first-sight-resolve-deferred\"],\"boot\",\"object\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the third deferred boot filed one boot-sourced marker for this notice and it is claimed -- expected [\"3\",[\"first-sight-resolve-deferred\"],\"boot\",\"string\"] got [\"3\",[\"first-sight-resolve-deferred\"],\"boot\",\"object\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "190162cfa5113ab2d2fcf752acd0b6b5f6e08b33",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-13T02:29:58.105Z"
+ }
+]

@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7610-own-row-cleanup-only-path-passes-no-expected-branch-tip-r41",
+  "firstPass": "killed",
+  "scenario": "boot-removes-the-worktree-and-deletes-the-branch-of-a-worker-whose-landing-is-already-recorded-when-nothing-retains-them",
+  "check": "the branch is deleted -- expected \"\" got \"loom/9354859c64e3\"",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the branch is deleted -- expected \"\" got \"loom/58285dcd72df\"",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the branch is deleted -- expected \"\" got \"loom/ab3baad59d83\"",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "830abe340086b10b4f675d640efc631ecb275ccd",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-16T21:36:55.842Z"
+ }
+]

@@ -1,0 +1,25 @@
+{
+  "mode": "cargo",
+  "oses": ["windows", "linux"],
+  "packages": ["loom-store", "loom-engine", "loom-contract"],
+  "testFilter": [
+    "session_parked::tests::",
+    "a_secret_is_any_truthy_value",
+    "the_secrets_to_redact_are",
+    "truthiness_follows_javascript"
+  ],
+  "expectTests": [
+    "session_parked::tests::a_worker_whose_latest_park_is_unanswered_holds_the_task",
+    "session_parked::tests::an_unpark_after_the_park_releases_the_task_and_a_later_park_takes_it_again",
+    "session_parked::tests::a_retirement_after_the_park_ends_the_epoch_for_good_even_once_it_is_lifted",
+    "session_parked::tests::a_recycled_worker_is_never_parked_again",
+    "session_parked::tests::only_a_resumable_unarchived_exited_worker_of_this_task_counts",
+    "session_parked::tests::the_excluded_session_is_skipped_and_the_next_parked_one_is_named",
+    "session_parked::tests::the_store_method_reads_the_same_answer",
+    "settings::tests::a_secret_is_any_truthy_value_not_only_a_string",
+    "settings::tests::the_secrets_to_redact_are_every_non_empty_string_in_each_servers_env_then_headers",
+    "js_json::tests::truthiness_follows_javascript"
+  ],
+  "tag": "cargo",
+  "retention_days": 7
+}

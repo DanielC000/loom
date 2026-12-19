@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m766-daemon-env-token-not-scrubbed",
+  "firstPass": "killed",
+  "scenario": "mcp-daemon-env-token-does-not-reach-a-spawned-engine",
+  "check": "and the daemon's inherited value is absent from the engine's own environment -- \"stray-inherited-from-daemon-own-env\"",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "and the daemon's inherited value is absent from the engine's own environment -- \"stray-inherited-from-daemon-own-env\"",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "and the daemon's inherited value is absent from the engine's own environment -- \"stray-inherited-from-daemon-own-env\"",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "ee3611d263644912e9799a0a36bb614ac5633e46",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-13T21:36:13.303Z"
+ }
+]

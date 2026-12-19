@@ -1,0 +1,3 @@
+OK   m2958-end-me-files-no-complete-event  exit=1  killed (rule-3 confirmed) by mcp-end-me-refuses-while-an-inbound-message-is-queued-or-a-worker-is-live-and-records-each-outcome: x (4) and files end_me_complete -- expected 1 got 0  253s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)

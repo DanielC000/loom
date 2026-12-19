@@ -1,0 +1,78 @@
+RAM-GATE FreePhysicalMemory=3987192KB min=524288KB waited=0s at 2026-12-16T17:04:04.693Z
+# MemAvailable=11084856kB min=6815744kB
+# source sha (git get-tar-commit-id of the uploaded archive): 3ed9cb9dd2e707260585c35fa6618d7a64c49f0c
+# leg: fmt  args: 
+# rustc 1.99.0 (b940084d7 2026-09-28)
++ cargo fmt --all --check
+Diff in <home>/loom-judge/r-43808cfa-r2/tree/crates/loom/src/rate_limit/bail.rs:38:
+     };
+     let parent = store.session_get(session_id.to_owned()).await?.and_then(|session| session.parent_session_id);
+     if let Some(parent) = parent {
+-        host.enqueue_stdin(&parent, &format!("[loom:{tag}] session {session_id} hit {mechanism} — auto-resume has been abandoned; see its lastError."));
++        host.enqueue_stdin(
++            &parent,
++            &format!("[loom:{tag}] session {session_id} hit {mechanism} — auto-resume has been abandoned; see its lastError."),
++        );
+     }
+     Ok(())
+ }
+Diff in <home>/loom-judge/r-43808cfa-r2/tree/crates/loom/src/rate_limit/tests.rs:318:
+     assert_eq!(report, TickReport { recovered: vec!["idle".to_owned()], ..TickReport::default() });
+     let idle = row(&fx.store, "idle").await;
+     assert_eq!(idle.rate_limit_deadline, None, "the episode ends");
+-    assert_eq!(fx.store.session_loop_breaker_state("idle".to_owned()).await.unwrap().unwrap().recap_count, 0, "and its re-cap count with it");
++    assert_eq!(
++        fx.store.session_loop_breaker_state("idle".to_owned()).await.unwrap().unwrap().recap_count,
++        0,
++        "and its re-cap count with it"
++    );
+     assert_eq!(row(&fx.store, "busy").await.rate_limit_deadline.as_deref(), Some(FUTURE), "a busy session is still recovering");
+     let recovered = events(&fx.store, "rate_limit_recovered").await;
+     assert_eq!(recovered.len(), 1);
+Diff in <home>/loom-judge/r-43808cfa-r2/tree/crates/loom/src/rate_limit/tests.rs:341:
+     Seed::live("w1", Some(PAST), Some(FUTURE)).plant(&fx.store).await;
+     Seed { state: "exited", ..Seed::live("w2", Some(PAST), Some(FUTURE)) }.plant(&fx.store).await;
+     fx.host.live(&["w2"]);
+-    assert_eq!(fx.watcher().tick(NOW_MS).await.unwrap(), TickReport::default(), "w1: the store says live but the process is gone; w2: not live");
++    assert_eq!(
++        fx.watcher().tick(NOW_MS).await.unwrap(),
++        TickReport::default(),
++        "w1: the store says live but the process is gone; w2: not live"
++    );
+     assert!(fx.host.resumed.lock().unwrap().is_empty());
+     assert_eq!(row(&fx.store, "w1").await.rate_limited_until.as_deref(), Some(PAST));
+ }
+Diff in <home>/loom-judge/r-43808cfa-r2/tree/crates/loom/src/rate_limit/tests.rs:362:
+     let fx = Fixture::new("breaker").await;
+     Seed::live("w1", Some(PAST), Some(FUTURE)).plant(&fx.store).await;
+     let detail = serde_json::Map::from_iter([("reason".to_owned(), json!("loop_breaker"))]);
+-    bail_episode(&fx.store, &Handle(Arc::clone(&fx.host)), "w1", "usage-limit loop breaker: 3 consecutive quick re-caps — auto-resume abandoned", detail)
+-        .await
+-        .unwrap();
++    bail_episode(
++        &fx.store,
++        &Handle(Arc::clone(&fx.host)),
++        "w1",
++        "usage-limit loop breaker: 3 consecutive quick re-caps — auto-resume abandoned",
++        detail,
++    )
++    .await
++    .unwrap();
+     assert_eq!(
+         fx.host.nudges.lock().unwrap()[0].1,
+         "[loom:rate-limit-loop-breaker] session w1 hit the usage-limit loop breaker — auto-resume has been abandoned; see its lastError."
+Diff in <home>/loom-judge/r-43808cfa-r2/tree/crates/loom/src/rate_limit/watcher.rs:105:
+ 
+     async fn bail(&self, id: &str, deadline: Option<&str>) -> Result<(), StoreError> {
+         let deadline = deadline.unwrap_or_default();
+-        let detail = Map::from_iter([("deadline".to_owned(), Value::from(deadline)), ("reason".to_owned(), Value::from("watcher_deadline"))]);
+-        bail_episode(&self.store, &self.host, id, &format!("usage limit not cleared by {deadline} — auto-resume abandoned"), detail).await?;
++        let detail =
++            Map::from_iter([("deadline".to_owned(), Value::from(deadline)), ("reason".to_owned(), Value::from("watcher_deadline"))]);
++        bail_episode(&self.store, &self.host, id, &format!("usage limit not cleared by {deadline} — auto-resume abandoned"), detail)
++            .await?;
+         tracing::info!("[rate-limit-watcher] {id} bail deadline={deadline}");
+         Ok(())
+     }
+EXIT=1
+EXIT=0

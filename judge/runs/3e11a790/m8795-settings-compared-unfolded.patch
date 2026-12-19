@@ -1,0 +1,13 @@
+diff --git a/crates/loom-engine/src/deny_rules.rs b/crates/loom-engine/src/deny_rules.rs
+index 8f8869070..b1b28e8af 100644
+--- a/crates/loom-engine/src/deny_rules.rs
++++ b/crates/loom-engine/src/deny_rules.rs
+@@ -104,7 +104,7 @@ pub fn settings_dir_read_deny_rules(
+         allow_unsafe,
+     )?;
+     let mut rules = claude_absolute_rules(RuleTool::Read, &text(settings_dir), "/**", platform);
+-    let slashed = |dir: &Path| comparison_key(&text(dir).replace('\\', "/"), platform);
++    let slashed = |dir: &Path| comparison_key(&text(dir), platform);
+     if slashed(settings_dir_real) != slashed(settings_dir) {
+         rules.extend(claude_absolute_rules(RuleTool::Read, &text(settings_dir_real), "/**", platform));
+     }

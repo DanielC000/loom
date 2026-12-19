@@ -1,0 +1,17 @@
+sourceTree=173967a80d60c255f98fd7bdf0885d4728db7f2c
+snapshotTree=bc82b5a6891b57c334ae3de61979d79da9d721a3
+jobsPlanned=1
+mode=cargo
+tag=home-refusal-7dcabe6d-d
+oses=windows
+packages=loom
+locked=true
+testFilter=a_windows_home_or_work_root,a_refused_windows_home
+expectTests=env::tests::a_windows_home_or_work_root_with_a_segment_ending_in_a_dot_or_space_is_refused,a_refused_windows_home_never_creates_a_directory
+expectOses=windows
+coverage=PARTIAL, the listed packages or filter only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+windows-cargo	EXIT=101	tests=0 passed, 2 failed, 0 ignored	failedTests=env::tests::a_windows_home_or_work_root_with_a_segment_ending_in_a_dot_or_space_is_refused,a_refused_windows_home_never_creates_a_directory	fileSymlink=ok	dirSymlink=ok	junction=ok	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=8132734b398c5b0b089e62554e556b8a2a55a7b6	run=49669815386.1

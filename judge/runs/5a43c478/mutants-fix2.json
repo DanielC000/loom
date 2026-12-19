@@ -1,0 +1,7 @@
+[
+  {"id":"m7379","name":"shallow-file-hidden-from-the-staleness-reads","file":"crates/loom/src/deploy_staleness/git.rs","old":"self.sentinel_dir.clone(), None).honouring_shallow();","new":"self.sentinel_dir.clone(), None);","crate":"loom","filter":"a_shallow_checkout_whose_head_is_the_build"},
+  {"id":"m7380","name":"branch-reflog-not-watched","file":"crates/loom/build.rs","old":"paths.extend(path_of(&format!(\"logs/{reference}\")));","new":"","crate":"loom","test":"build_script","filter":"a_branch_moved_from_another_worktree"},
+  {"id":"m7381","name":"relative-configured-root-kept","file":"crates/loom/src/deploy_staleness/source.rs","old":"let root = std::path::absolute(root).ok()?;","new":"let root = root.to_path_buf();","crate":"loom","filter":"a_configured_root_is_made_absolute"},
+  {"id":"m7386","name":"canonical-default-honours-the-shallow-file","file":"crates/loom/src/canonical_git/env.rs","old":"build_env(base, repo, sentinel_dir, windows, false)","new":"build_env(base, repo, sentinel_dir, windows, true)","crate":"loom","filter":"_hides_"},
+  {"id":"m7404","name":"lexical-parent-fold-removed","file":"crates/loom/src/deploy_staleness/source.rs","old":"folded.pop();","new":"","crate":"loom","filter":"a_configured_root_has_its_dots_folded"}
+]

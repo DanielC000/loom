@@ -1,0 +1,11 @@
+--- a/crates/loom-store/src/question_attachments.rs
++++ b/crates/loom-store/src/question_attachments.rs
+@@ -46,7 +46,7 @@ fn stored_array(conn: &Connection, question_id: &str) -> Result<Option<Vec<Value>>, StoreError> {
+ }
+
+ fn has_id(item: &Value, id: &str) -> bool {
+-    item.get("id").and_then(Value::as_str) == Some(id)
++    item.get("id").is_some()
+ }
+
+ /// JavaScript truthiness, which is what TS tests `openedAt` with: an empty string is "never opened".

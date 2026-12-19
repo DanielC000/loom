@@ -1,0 +1,201 @@
+RAM-GATE FreePhysicalMemory=4996920KB min=524288KB waited=0s at 2026-12-16T21:27:57.825Z
+# MemAvailable=11361216kB min=6815744kB
+# source sha (git get-tar-commit-id of the uploaded archive): cd9cd4b69dc687d52d2c2c1370662ffae6fbd318
+# leg: mutant  args: 
+# rustc 1.99.0 (b940084d7 2026-09-28)
+TREE BEFORE
+tree-hash-1 (sha1 of git ls-files -s): ad951c98c63fdfba45f3a1d40f0a6dd7a7ed11ac
+tree-hash-2 (sha256 of sorted per-file sha256 of crates/**/*.rs): f08e12b0183e7b38a68e691988b1234f7fe6d79983fe0e8af68f2819a20dc3aa
++ git apply --check <home>/loom-judge/r-c075805d-r3/m17-watcher-ignores-cap-instant.patch
++ git apply <home>/loom-judge/r-c075805d-r3/m17-watcher-ignores-cap-instant.patch
+ crates/loom/src/rate_limit/watcher.rs | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
++ nice -n 10 cargo test -j 4 --locked -p loom --no-fail-fast -- --test-threads=4 rate_limit::
+   Compiling loom v0.0.0 (<home>/loom-judge/r-c075805d-r3/tree/crates/loom)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 8.73s
+     Running unittests src/lib.rs (target/debug/deps/loom-9574401243ffe6d6)
+
+running 21 tests
+test rate_limit::tests::a_parked_session_before_its_reset_waits ... ok
+test rate_limit::tests::a_loop_breaker_bail_names_its_own_mechanism_and_a_session_with_no_parent_is_not_nudged ... ok
+test rate_limit::tests::a_parked_session_past_its_deadline_is_abandoned_not_resumed_and_the_latch_stays ... ok
+test rate_limit::tests::a_parked_session_whose_reset_has_passed_is_resumed_and_the_global_latch_dropped ... ok
+test rate_limit::tests::a_recovering_busy_session_past_its_deadline_is_abandoned ... ok
+test rate_limit::tests::a_pass_that_panics_does_not_end_the_ticker ... ok
+test rate_limit::tests::a_recovering_idle_session_ends_its_episode_and_a_busy_one_waits ... ok
+test rate_limit::tests::a_no_reset_hit_merged_under_an_earlier_reset_is_held_until_its_own_window_ends ... FAILED
+test rate_limit::tests::a_reset_exactly_now_is_due ... ok
+test rate_limit::tests::a_resume_still_happens_when_the_usage_record_is_held ... ok
+test rate_limit::tests::a_session_with_no_live_process_is_left_alone_even_when_due ... ok
+test rate_limit::tests::a_resumed_manager_drains_its_own_cap_queue_and_a_worker_does_not ... ok
+test rate_limit::tests::a_stop_during_a_pass_starts_no_further_session_and_lets_the_one_in_flight_finish ... ok
+test rate_limit::tests::a_stop_aborts_a_pass_that_is_hung_in_the_host_once_the_grace_is_over ... ok
+test rate_limit::tests::a_stop_lets_a_pass_that_is_slow_but_finishing_complete_within_the_grace ... ok
+test rate_limit::tests::a_time_that_does_not_parse_never_comes_due ... ok
+test rate_limit::tests::another_sessions_later_reset_survives_this_sessions_resume_and_files_no_latch_cleared ... ok
+test rate_limit::tests::the_own_hit_slack_is_inclusive_at_five_seconds ... FAILED
+test rate_limit::tests::the_park_is_cleared_and_the_latch_dropped_before_the_turn_is_resubmitted ... ok
+test rate_limit::tests::another_sessions_newer_no_reset_hit_survives_and_the_sessions_own_hit_is_cleared ... FAILED
+test rate_limit::tests::the_first_pass_comes_one_interval_after_the_start_the_rest_no_sooner_and_a_cancel_ends_it ... ok
+
+failures:
+
+---- rate_limit::tests::a_no_reset_hit_merged_under_an_earlier_reset_is_held_until_its_own_window_ends stdout ----
+
+thread 'rate_limit::tests::a_no_reset_hit_merged_under_an_earlier_reset_is_held_until_its_own_window_ends' (3172012) panicked at crates/loom/src/rate_limit/tests.rs:389:5:
+the hit's OWN session clears it once the reset has passed
+
+---- rate_limit::tests::the_own_hit_slack_is_inclusive_at_five_seconds stdout ----
+
+thread 'rate_limit::tests::the_own_hit_slack_is_inclusive_at_five_seconds' (3172074) panicked at crates/loom/src/rate_limit/tests.rs:356:5:
+a hit exactly 5s after the cap is still the session's own
+
+---- rate_limit::tests::another_sessions_newer_no_reset_hit_survives_and_the_sessions_own_hit_is_cleared stdout ----
+
+thread 'rate_limit::tests::another_sessions_newer_no_reset_hit_survives_and_the_sessions_own_hit_is_cleared' (3172068) panicked at crates/loom/src/rate_limit/tests.rs:344:5:
+POSITIVE CONTROL: the session's own hit, stamped at its cap instant, is cleared
+
+
+failures:
+    rate_limit::tests::a_no_reset_hit_merged_under_an_earlier_reset_is_held_until_its_own_window_ends
+    rate_limit::tests::another_sessions_newer_no_reset_hit_survives_and_the_sessions_own_hit_is_cleared
+    rate_limit::tests::the_own_hit_slack_is_inclusive_at_five_seconds
+
+test result: FAILED. 18 passed; 3 failed; 0 ignored; 0 measured; 1108 filtered out; finished in 1.91s
+
+error: test failed, to rerun pass `-p loom --lib`
+     Running unittests src/main.rs (target/debug/deps/loom-9d27f2d4b73a7dfc)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/boot_order.rs (target/debug/deps/boot_order-6ccc0bf1469a935d)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 60 filtered out; finished in 0.00s
+
+     Running tests/build_script.rs (target/debug/deps/build_script-4aef3b6931208e34)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s
+
+     Running tests/cap_drain_registry.rs (target/debug/deps/cap_drain_registry-9a77594fdc329cc6)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+     Running tests/claim_builder.rs (target/debug/deps/claim_builder-eb5a662eb9510931)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 21 filtered out; finished in 0.00s
+
+     Running tests/close_releases_home.rs (target/debug/deps/close_releases_home-b7402239d85aa374)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running tests/crash_surface.rs (target/debug/deps/crash_surface-c3c170c80aed5073)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+     Running tests/env_manifest.rs (target/debug/deps/env_manifest-bceea7952c0cfc0d)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s
+
+     Running tests/failed_boot_release.rs (target/debug/deps/failed_boot_release-352ad2def4253bbb)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running tests/fleet_signals.rs (target/debug/deps/fleet_signals-3262a801f31a8bb7)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+     Running tests/gitignore.rs (target/debug/deps/gitignore-093d69c6a2ee9db9)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+
+     Running tests/home_normalised_once.rs (target/debug/deps/home_normalised_once-436de64ec0704996)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s
+
+     Running tests/real_home_precheck.rs (target/debug/deps/real_home_precheck-5216592bea0aa5d9)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+
+     Running tests/recycle_carry.rs (target/debug/deps/recycle_carry-c3a8577c4575260a)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 17 filtered out; finished in 0.00s
+
+     Running tests/recycle_late.rs (target/debug/deps/recycle_late-7dcc8b386c0d33ba)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 30 filtered out; finished in 0.00s
+
+     Running tests/resolve_spawn.rs (target/debug/deps/resolve_spawn-3194b8ce2145c389)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s
+
+     Running tests/scheduler_surface.rs (target/debug/deps/scheduler_surface-0a6a51b91d524bb1)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running tests/session_recorder.rs (target/debug/deps/session_recorder-2366eadc2a9edddf)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 17 filtered out; finished in 0.00s
+
+     Running tests/skill_warning.rs (target/debug/deps/skill_warning-e2a6aef22c7c3e07)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s
+
+     Running tests/spawn_world.rs (target/debug/deps/spawn_world-43da5e581063d092)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 0.00s
+
+   Doc-tests loom
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: 1 target failed:
+    `-p loom --lib`
+EXIT=101
++ git checkout -- .
+TREE AFTER
+tree-hash-1 (sha1 of git ls-files -s): ad951c98c63fdfba45f3a1d40f0a6dd7a7ed11ac
+tree-hash-2 (sha256 of sorted per-file sha256 of crates/**/*.rs): f08e12b0183e7b38a68e691988b1234f7fe6d79983fe0e8af68f2819a20dc3aa
+GIT-DIFF-LINES=0
+EXIT=0

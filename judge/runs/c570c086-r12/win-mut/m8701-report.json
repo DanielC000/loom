@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m8701-broken-spawn-holdoff-always-elapsed",
+  "firstPass": "killed",
+  "scenario": "mcp-worker-idle-at-turn-zero-draws-no-broken-spawn-notice-inside-the-holdoff-and-one-past-it",
+  "check": "(4) that notice reports at least the 60 s holdoff since the pty last started -- [loom:worker-spawn-broken] worker cbdaa9b0-95cc-4157-aef5-023e917fda8f (task ea3de71c-de6b-44e5-b4cb-ce31eed174e2) went idle WITHOUT ever starting a turn (~22s",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(4) that notice reports at least the 60 s holdoff since the pty last started -- [loom:worker-spawn-broken] worker b2a75f56-48ca-400f-95f7-319b87f543be (task f75de397-a7da-4902-b383-55c5f3a8f27e) went idle WITHOUT ever starting a turn (~22s",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(4) that notice reports at least the 60 s holdoff since the pty last started -- [loom:worker-spawn-broken] worker 4626d0b5-a6e4-45de-82c4-51876ea76526 (task 013d96e5-0707-413e-9971-d7fb17b8422c) went idle WITHOUT ever starting a turn (~22s",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "a4a3ef072d7d188746d13d11abf0120e7b8fd14c",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-19T09:07:36.548Z"
+ }
+]

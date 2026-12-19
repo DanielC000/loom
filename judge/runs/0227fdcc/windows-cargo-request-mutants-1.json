@@ -1,0 +1,28 @@
+{
+  "mode": "cargo",
+  "oses": ["windows"],
+  "packages": ["loom-contract", "loom-skills", "loom-store", "loom-gateway", "loom"],
+  "testFilter": [
+    "worktree_identity",
+    "inject::target::tests",
+    "seed::tests::a_bundled",
+    "commondir::tests",
+    "vault_guard::tests",
+    "discover::tests",
+    "deploy_staleness::tests::a_configured_root"
+  ],
+  "expectTests": [
+    "worktree_identity::tests::windows::a_trailing_dot_or_space_segment_is_part_of_the_key_as_in_node",
+    "inject::target::tests::a_trailing_dot_or_space_segment_is_a_different_directory_as_in_node",
+    "seed::tests::a_bundled_directory_ending_in_a_dot_reads_as_missing_though_win32_would_open_the_stripped_one",
+    "commondir::tests::a_windows_path_with_a_dotted_segment_keys_as_node_path_win32_resolve_does",
+    "vault_guard::tests::a_vault_root_or_a_segment_ending_in_a_dot_or_space_names_nothing_though_win32_would_open_the_stripped_one",
+    "vault_guard::tests::a_final_segment_ending_in_a_dot_or_space_names_nothing_though_win32_would_open_the_stripped_one",
+    "vault_guard::tests::an_empty_vault_root_serves_nothing",
+    "discover::tests::a_web_root_ending_in_a_dot_or_space_has_no_shell_though_win32_would_open_the_stripped_one",
+    "deploy_staleness::tests::a_configured_root_ending_in_a_dot_or_space_is_not_a_checkout_though_win32_would_open_the_stripped_one"
+  ],
+  "expectOses": ["windows"],
+  "tag": "alias-mutants-1-r3-0227fdcc",
+  "retention_days": 7
+}

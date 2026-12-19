@@ -1,0 +1,15 @@
+sourceTree=69ae6f3abcc2c892b19ffc5fcd5a8b7e74fd9422
+snapshotTree=ac55f9b4fc6cb47d3a60638f8afa72ba78fae349
+jobsPlanned=2
+mode=scenarios
+tag=s11-scn
+oses=windows,linux
+target=ts
+scenarios=contract-responses-orchestration-project,contract-tools-list-assistant,contract-tools-list-auditor,contract-tools-list-manager,contract-tools-list-manager-linked,contract-tools-list-manager-supervised,contract-tools-list-plain,contract-tools-list-platform,contract-tools-list-platform-dev,contract-tools-list-setup,contract-tools-list-worker,contract-tools-list-workspace-auditor,boot-reconcile-keeps-a-clean-worktree-whose-dirty-tree-read-hangs-or-cannot-be-read
+coverage=PARTIAL, the listed scenarios only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+linux-scenarios	EXIT=0	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=5781c143f10045031d0e10d9138f6522ab6a3b45	run=50452571848.1
+windows-scenarios	EXIT=0	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=5781c143f10045031d0e10d9138f6522ab6a3b45	run=50452571848.1

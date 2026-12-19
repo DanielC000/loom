@@ -1,0 +1,71 @@
+RAM-GATE FreePhysicalMemory=1366796KB min=524288KB waited=12s at 2026-12-06T13:58:39.932Z
+judgebox run, commit e2a5845ead5e7e62ae61d2d6e730881a5ada1443 tree b091c55ec8ead778a0d9c4340749608e64897a7e (card eb30b066, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 11476316 kB
+== control (unmutated): loom-gateway lib agent_routes::tests::an_overflowing_number_in_an_io_schema  ran=1 failed=0
+== m5620 agent-edit-stores-the-stand-in-in-its-io-schema  file=crates/loom-gateway/src/agent_routes.rs  filter=agent_routes::tests::an_overflowing_number_in_an_io_schema
+-          infinities.under("ioSchema").null_out(schema);
++          let _ = (&infinities, schema);
+m5620 KILLED ran=1 failed=1
+test agent_routes::tests::an_overflowing_number_in_an_io_schema_is_stored_and_answered_as_null ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 586 filtered out; finished in 0.02s
+thread 'agent_routes::tests::an_overflowing_number_in_an_io_schema_is_stored_and_answered_as_null' (2110678) panicked at crates/loom-gateway/src/agent_routes/tests.rs:214:5:
+  left: (200, Object {"maximum": Number(1.7976931348623157e+308), "minimum": Number(-1.7976931348623157e+308), "list": Array [Number(1), Number(1.7976931348623157e+308)], "keep": Number(1.5)})
+ right: (200, Object {"maximum": Null, "minimum": Null, "list": Array [Number(1), Null], "keep": Number(1.5)})
+== control (unmutated): loom-contract lib number::tests  ran=14 failed=0
+== m5621 null-out-writes-the-stand-in-instead-of-null  file=crates/loom-contract/src/number.rs  filter=number::tests
+-          self.write(root, |_| serde_json::Value::Null);
++          self.write(root, |sign| serde_json::Value::from(if sign == Sign::Positive { f64::MAX } else { f64::MIN }));
+m5621 KILLED ran=14 failed=1
+test number::tests::null_out_writes_null_at_each_recorded_path_and_at_the_root_when_the_root_is_one ... FAILED
+test result: FAILED. 13 passed; 1 failed; 0 ignored; 0 measured; 261 filtered out; finished in 0.00s
+thread 'number::tests::null_out_writes_null_at_each_recorded_path_and_at_the_root_when_the_root_is_one' (2111803) panicked at crates/loom-contract/src/number.rs:444:9:
+  left: Object {"maximum": Number(1.7976931348623157e+308), "other": Number(2), "list": Array [Number(3), Number(-1.7976931348623157e+308)]}
+ right: Object {"maximum": Null, "other": Number(2), "list": Array [Number(3), Null]}
+== control (unmutated): loom-gateway lib agent_routes::tests::a_start_up_prompt_of_an_overflowing_number  ran=1 failed=0
+== m5622 the-typed-body-keeps-the-null-for-a-start-up-prompt  file=crates/loom-gateway/src/api.rs  filter=agent_routes::tests::a_start_up_prompt_of_an_overflowing_number
+-          infinities.stand_in(value);
++          let _ = (&infinities, value);
+m5622 KILLED ran=1 failed=1
+test agent_routes::tests::a_start_up_prompt_of_an_overflowing_number_is_the_same_500_as_any_other_number ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 586 filtered out; finished in 0.02s
+thread 'agent_routes::tests::a_start_up_prompt_of_an_overflowing_number_is_the_same_500_as_any_other_number' (2113487) panicked at crates/loom-gateway/src/agent_routes/tests.rs:185:5:
+  left: (201, Object {"id": String("696f646f-879e-4a82-ad89-726143c32009"), "projectId": String("p"), "name": String("A"), "startupPrompt": String(""), "position": Number(0), "profileId": Null, "endpoint": Bool(false), "ioSchema": Null, "connections": Array [], "capabilities": Array []})
+ right: (500, Object {"statusCode": Number(500), "error": String("Internal Server Error"), "message": String("text.replace is not a function")})
+== control (unmutated): loom-gateway lib agent_routes::tests::a_profile_id_of_an_overflowing_number  ran=1 failed=0
+== m5623 the-typed-body-keeps-the-null-for-a-profile-id  file=crates/loom-gateway/src/api.rs  filter=agent_routes::tests::a_profile_id_of_an_overflowing_number
+-          infinities.stand_in(value);
++          let _ = (&infinities, value);
+m5623 KILLED ran=1 failed=1
+test agent_routes::tests::a_profile_id_of_an_overflowing_number_is_refused_and_does_not_clear_the_binding ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 586 filtered out; finished in 0.03s
+thread 'agent_routes::tests::a_profile_id_of_an_overflowing_number_is_refused_and_does_not_clear_the_binding' (2114138) panicked at crates/loom-gateway/src/agent_routes/tests.rs:203:5:
+  left: (200, Object {"id": String("09f0ceaf-cd1e-4655-a398-c0416cb6eddd"), "projectId": String("p"), "name": String("Scout"), "startupPrompt": String(""), "position": Number(0), "profileId": Null, "endpoint": Bool(false), "ioSchema": Null, "connections": Array [], "capabilities": Array [], "rebindR
+ right: (400, Object {"error": String("profileId must be a string or null")})
+== control (unmutated): loom-gateway lib preset_routes::tests::a_suggestion_rationale_of_an_overflowing_number  ran=1 failed=0
+== m5624 the-typed-body-keeps-the-null-for-a-suggestion-rationale  file=crates/loom-gateway/src/api.rs  filter=preset_routes::tests::a_suggestion_rationale_of_an_overflowing_number
+-          infinities.stand_in(value);
++          let _ = (&infinities, value);
+m5624 KILLED ran=1 failed=1
+test preset_routes::tests::a_suggestion_rationale_of_an_overflowing_number_is_refused ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 586 filtered out; finished in 0.02s
+thread 'preset_routes::tests::a_suggestion_rationale_of_an_overflowing_number_is_refused' (2114782) panicked at crates/loom-gateway/src/preset_routes/tests.rs:7:46:
+== m5626 the-record-matches-a-path-by-its-prefix  file=crates/loom-contract/src/number.rs  filter=number::tests
+-          self.0.get(&key).copied()
++          self.0.iter().find(|(p, _)| key.starts_with(p)).map(|(_, sign)| *sign)
+m5626 KILLED ran=14 failed=1
+test number::tests::infinities_are_found_by_exact_path_and_a_member_is_read_as_one_number ... FAILED
+test result: FAILED. 13 passed; 1 failed; 0 ignored; 0 measured; 261 filtered out; finished in 0.00s
+thread 'number::tests::infinities_are_found_by_exact_path_and_a_member_is_read_as_one_number' (2115097) panicked at crates/loom-contract/src/number.rs:407:13:
+  left: Some(Positive)
+ right: None
+== m5627 under-keeps-the-whole-path-instead-of-the-path-below-the-key  file=crates/loom-contract/src/number.rs  filter=number::tests
+-  .map(|(p, s)| (p[1..].to_vec(), *s)).collect())
++  .map(|(p, s)| (p.clone(), *s)).collect())
+m5627 KILLED ran=14 failed=1
+test number::tests::infinities_are_found_by_exact_path_and_a_member_is_read_as_one_number ... FAILED
+test result: FAILED. 13 passed; 1 failed; 0 ignored; 0 measured; 261 filtered out; finished in 0.00s
+thread 'number::tests::infinities_are_found_by_exact_path_and_a_member_is_read_as_one_number' (2115408) panicked at crates/loom-contract/src/number.rs:421:9:
+  left: (None, Some(Positive), true)
+ right: (Some(Positive), None, true)
+EXIT-mutants=0
+EXIT=0

@@ -1,0 +1,18 @@
+{
+  "mode": "cargo",
+  "oses": ["windows"],
+  "packages": ["loom-setup-host"],
+  "testFilter": ["project_validate::probe::tests"],
+  "expectTests": [
+    "project_validate::probe::tests::a_verbatim_drive_path_that_folds_is_the_real_repo",
+    "project_validate::probe::tests::a_verbatim_unc_path_that_folds_is_the_real_repo",
+    "project_validate::probe::tests::a_plain_path_with_a_drive_in_a_middle_segment_is_missing_not_the_drive_relative_directory",
+    "project_validate::probe::tests::realpath_resolves_what_exists_and_has_no_verbatim_prefix",
+    "project_validate::probe::tests::a_windows_alias_of_a_real_repo_is_a_missing_path_to_every_probe_walk",
+    "project_validate::probe::tests::a_dotted_segment_that_folds_away_does_not_make_a_real_repo_an_alias",
+    "project_validate::probe::tests::the_alias_rule_follows_node_per_prefix_kind"
+  ],
+  "expectOses": ["windows"],
+  "tag": "verbatim-fold-r3-6a7ca130",
+  "retention_days": 7
+}

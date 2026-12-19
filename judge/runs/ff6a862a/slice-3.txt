@@ -1,0 +1,312 @@
+RAM-GATE FreePhysicalMemory=3262548KB min=524288KB waited=0s at 2026-12-06T05:22:00.720Z
+judgebox run, commit 4425d6a8a6fe67a5da6d9de197426728246d8c41 tree 7218fc937847f2906a04ad199dfe40a104e9547d (card ff6a862a, leg slice, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 10618432 kB
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling libc v0.2.191
+   Compiling cfg-if v1.0.5
+   Compiling typenum v1.20.1
+   Compiling pin-project-lite v0.2.17
+   Compiling itoa v1.0.19
+   Compiling version_check v0.9.5
+   Compiling generic-array v0.14.7
+   Compiling syn v3.0.10
+   Compiling stable_deref_trait v1.2.1
+   Compiling bytes v1.12.1
+   Compiling serde_core v1.0.229
+   Compiling memchr v2.8.3
+   Compiling futures-core v0.3.34
+   Compiling crypto-common v0.1.7
+   Compiling find-msvc-tools v0.1.15
+   Compiling shlex v2.0.1
+   Compiling smallvec v1.16.5
+   Compiling cc v1.11.2
+   Compiling errno v0.3.15
+   Compiling foldhash v0.2.0
+   Compiling hashbrown v0.17.1
+   Compiling signal-hook-registry v1.4.8
+   Compiling socket2 v0.6.5
+   Compiling mio v1.2.5
+   Compiling serde v1.0.229
+   Compiling writeable v0.6.4
+   Compiling litemap v0.8.3
+   Compiling utf_types v1.0.0
+   Compiling http v1.5.0
+   Compiling futures-sink v0.3.34
+   Compiling icu_properties_data v2.4.0
+   Compiling utf8_iter v1.1.0
+   Compiling icu_normalizer_data v2.4.0
+   Compiling synstructure v0.14.0
+   Compiling once_cell v1.21.4
+   Compiling zmij v1.0.23
+   Compiling futures-channel v0.3.34
+   Compiling equivalent v1.0.3
+   Compiling futures-io v0.3.34
+   Compiling serde_json v1.0.154
+   Compiling futures-task v0.3.34
+   Compiling slab v0.4.12
+   Compiling indexmap v2.14.2
+   Compiling thiserror v2.0.21
+   Compiling percent-encoding v2.3.2
+   Compiling cpufeatures v0.2.17
+   Compiling getrandom v0.3.4
+   Compiling form_urlencoded v1.2.2
+   Compiling http-body v1.1.0
+   Compiling tracing-core v0.1.36
+   Compiling hybrid-array v0.4.15
+   Compiling zerofrom-derive v0.1.8
+   Compiling yoke-derive v0.8.4
+   Compiling zerovec-derive v0.11.7
+   Compiling zerofrom v0.1.8
+   Compiling displaydoc v0.2.7
+   Compiling yoke v0.8.4
+   Compiling tokio-macros v2.7.2
+   Compiling serde_derive v1.0.229
+   Compiling zerovec v0.11.9
+   Compiling zerotrie v0.2.5
+   Compiling tokio v1.54.1
+   Compiling futures-macro v0.3.34
+   Compiling tinystr v0.8.5
+   Compiling icu_locale_core v2.4.0
+   Compiling potential_utf v0.1.6
+   Compiling icu_collections v2.4.0
+   Compiling icu_provider v2.4.0
+   Compiling futures-util v0.3.34
+   Compiling icu_normalizer v2.4.0
+   Compiling icu_properties v2.4.0
+   Compiling thiserror-impl v2.0.21
+   Compiling syn v2.0.119
+   Compiling getrandom v0.4.3
+   Compiling zerocopy v0.8.66
+   Compiling rand_core v0.10.1
+   Compiling subtle v2.6.1
+   Compiling idna_adapter v1.2.2
+   Compiling httparse v1.10.1
+   Compiling cpufeatures v0.3.1
+   Compiling autocfg v1.5.1
+   Compiling zeroize v1.9.2
+   Compiling idna v1.1.0
+   Compiling num-traits v0.2.19
+   Compiling crypto-common v0.2.2
+   Compiling block-buffer v0.12.1
+   Compiling ring v0.17.14
+   Compiling const-oid v0.10.3
+   Compiling vcpkg v0.2.15
+   Compiling tower-service v0.3.3
+   Compiling pkg-config v0.3.34
+   Compiling digest v0.11.3
+   Compiling libsqlite3-sys v0.40.0
+   Compiling url v2.5.8
+   Compiling tracing-attributes v0.1.31
+   Compiling rand_core v0.9.5
+   Compiling http-body-util v0.1.5
+   Compiling tracing v0.1.44
+   Compiling ppv-lite86 v0.2.21
+   Compiling inout v0.1.4
+   Compiling block-buffer v0.10.4
+   Compiling log v0.4.35
+   Compiling ref-cast v1.0.27
+   Compiling digest v0.10.7
+   Compiling rand_chacha v0.9.0
+   Compiling cipher v0.4.4
+   Compiling loom-contract v0.0.0 (<home>/loom-judge/ff6a862a-slice-853/crates/loom-contract)
+   Compiling sha2 v0.11.1
+   Compiling uuid v1.29.2
+   Compiling universal-hash v0.5.1
+   Compiling ref-cast-impl v1.0.27
+   Compiling serde_derive_internals v0.30.0
+   Compiling getrandom v0.2.17
+   Compiling untrusted v0.9.0
+   Compiling opaque-debug v0.3.1
+   Compiling unicode-general-category v1.1.0
+   Compiling schemars_derive v1.2.3
+   Compiling polyval v0.6.2
+   Compiling chrono v0.4.45
+   Compiling rand v0.9.5
+   Compiling sha1 v0.10.7
+   Compiling rustls-pki-types v1.16.0
+   Compiling chacha20 v0.10.2
+   Compiling futures-executor v0.3.34
+   Compiling serde_path_to_error v0.1.20
+   Compiling hashlink v0.12.2
+   Compiling rmcp v3.10.0
+   Compiling httpdate v1.0.3
+   Compiling data-encoding v2.11.1
+   Compiling tower-layer v0.3.3
+   Compiling fallible-iterator v0.3.0
+   Compiling dyn-clone v1.0.20
+   Compiling base64 v0.23.1
+   Compiling atomic-waker v1.1.2
+   Compiling bitflags v2.13.2
+   Compiling rustls v0.23.47
+   Compiling fallible-streaming-iterator v0.1.9
+   Compiling sync_wrapper v1.0.2
+   Compiling hyper v1.12.0
+   Compiling tungstenite v0.29.0
+   Compiling schemars v1.2.3
+   Compiling rustls-webpki v0.103.17
+   Compiling futures v0.3.34
+   Compiling rand v0.10.4
+   Compiling ghash v0.5.1
+   Compiling aes v0.8.4
+   Compiling ctr v0.9.2
+   Compiling sse-stream v0.2.6
+   Compiling tokio-util v0.7.20
+   Compiling tokio-stream v0.1.19
+   Compiling async-trait v0.1.92
+   Compiling rusqlite v0.43.0
+   Compiling aead v0.5.2
+   Compiling ryu v1.0.23
+   Compiling mime v0.3.18
+   Compiling pastey v0.2.3
+   Compiling regex-syntax v0.8.11
+   Compiling axum-core v0.5.6
+   Compiling loom-store v0.0.0 (<home>/loom-judge/ff6a862a-slice-853/crates/loom-store)
+   Compiling regex-automata v0.4.18
+   Compiling serde_urlencoded v0.7.1
+   Compiling aes-gcm v0.10.3
+   Compiling hyper-util v0.1.21
+   Compiling tokio-tungstenite v0.29.0
+   Compiling tower v0.5.3
+   Compiling base64 v0.22.1
+   Compiling anyhow v1.0.104
+   Compiling lazy_static v1.5.1
+   Compiling matchit v0.8.4
+   Compiling axum v0.8.9
+   Compiling sharded-slab v0.1.7
+   Compiling tokio-rustls v0.26.6
+   Compiling matchers v0.2.0
+   Compiling loom-keys v0.0.0 (<home>/loom-judge/ff6a862a-slice-853/crates/loom-keys)
+   Compiling loom-skills v0.0.0 (<home>/loom-judge/ff6a862a-slice-853/crates/loom-skills)
+   Compiling tracing-log v0.2.0
+   Compiling thread_local v1.1.10
+   Compiling loom-authz v0.0.0 (<home>/loom-judge/ff6a862a-slice-853/crates/loom-authz)
+   Compiling nu-ansi-term v0.50.3
+   Compiling tracing-subscriber v0.3.23
+   Compiling loom-mcp v0.0.0 (<home>/loom-judge/ff6a862a-slice-853/crates/loom-mcp)
+   Compiling loom-gateway v0.0.0 (<home>/loom-judge/ff6a862a-slice-853/crates/loom-gateway)
+   Compiling loom v0.0.0 (<home>/loom-judge/ff6a862a-slice-853/crates/loom)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 52.99s
+Scope: all 4 workspace projects
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +433
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 433, reused 433, downloaded 0, added 433, done
+
+devDependencies:
++ @modelcontextprotocol/conformance 0.1.16
++ @types/node 22.19.19
++ turbo 2.9.14
++ typescript 5.9.3
+
+╭ Warning ─────────────────────────────────────────────────────────────────────╮│                                                                              ││   Ignored build scripts: cpu-features, ssh2.                                 ││   Run "pnpm approve-builds" to pick which dependencies should be allowed     ││   to run scripts.                                                            ││                                                                              │╰──────────────────────────────────────────────────────────────────────────────╯
+
+Done in 1.9s using pnpm v10.6.4
+
+> @loom/shared@0.0.0 build <home>/loom-judge/ff6a862a-slice-853/packages/shared
+> node -e "require('fs').rmSync('tsconfig.tsbuildinfo',{force:true})" && node ../../scripts/prune-orphan-dist.mjs . && tsc -p tsconfig.json
+
+[prune-orphan-dist] <home>/loom-judge/ff6a862a-slice-853/packages/shared: 0 files pruned (no dist/)
+
+> @loom/daemon@0.0.0 build <home>/loom-judge/ff6a862a-slice-853/packages/daemon
+> node -e "require('fs').rmSync('tsconfig.tsbuildinfo',{force:true})" && node ../../scripts/prune-orphan-dist.mjs . && tsc -p tsconfig.json && node ../../scripts/sync-claude-skills.mjs
+
+[prune-orphan-dist] <home>/loom-judge/ff6a862a-slice-853/packages/daemon: 0 files pruned (no dist/)
+[sync-claude-skills] refreshed 15 skill(s) → .claude/skills
+reference argv: ["node","index.js"]
+candidate argv: ["loom"]
+EXPECTED-DIFF rows (card eb30b066): 1, each differs: true
+  reference EXPECTED-DIFF POST connection, projectId 1e400 -> 400 {"error":"projectId, when given, must be an existing project's id"}
+  candidate EXPECTED-DIFF POST connection, projectId 1e400 -> 201 {"id":"ab434c64-5289-4af5-b2c4-a6a5d7be2bd0","name":"big","host":"api.example.com","authScheme":"api-key","projectId":null,"createdAt":"<now>"}
+RAW-EQUAL   GET connections (empty) -> 200
+RAW-EQUAL   POST refused: non-string fields -> 400
+RAW-EQUAL   POST refused: unknown scheme -> 400
+RAW-EQUAL   POST refused: ssh scheme -> 400
+RAW-EQUAL   POST refused: unknown project -> 400
+RAW-EQUAL   POST refused: project not a string -> 400
+RAW-EQUAL   POST refused: blank name -> 400
+RAW-EQUAL   POST refused: long name -> 400
+RAW-EQUAL   POST refused: header on bearer -> 400
+RAW-EQUAL   POST refused: forbidden header -> 400
+RAW-EQUAL   POST refused: forbidden prefix -> 400
+RAW-EQUAL   POST refused: header not a string -> 400
+RAW-EQUAL   POST refused: bad header chars -> 400
+RAW-EQUAL   POST refused: plain flag not a boolean -> 400
+RAW-EQUAL   POST refused: url host -> 400
+RAW-EQUAL   POST refused: host with a path -> 400
+RAW-EQUAL   POST refused: host with :443 -> 400
+RAW-EQUAL   POST refused: host with a bad port -> 400
+RAW-EQUAL   POST refused: unbracketed v6 -> 400
+RAW-EQUAL   POST refused: uppercase host -> 201
+RAW-EQUAL   POST refused: non-ascii host -> 400
+RAW-EQUAL   POST refused: blank secret -> 400
+RAW-EQUAL   POST refused: long secret -> 400
+RAW-EQUAL   POST refused: plain http, public ip -> 400
+RAW-EQUAL   POST refused: plain http, own port -> 400
+RAW-EQUAL   POST refused: plain http, :80 -> 400
+RAW-EQUAL   GET connections (nothing stored by the refusals) -> 200
+RAW-EQUAL   POST api-key, trimmed fields and a header -> 201
+RAW-EQUAL   POST bearer -> 201
+RAW-EQUAL   POST api-key scoped to a project -> 201
+RAW-EQUAL   POST api-key, project null and a blank header -> 201
+RAW-EQUAL   POST plain http on a LAN address -> 201
+RAW-EQUAL   POST duplicate name -> 409
+RAW-EQUAL   GET connections (all created) -> 200
+RAW-EQUAL   GET connections without the token (reads are open on loopback) -> 200
+RAW-EQUAL   HEAD connections -> 200
+RAW-EQUAL   PATCH unknown connection -> 404
+RAW-EQUAL   PATCH refused: blank name -> 400
+RAW-EQUAL   PATCH refused: name not a string -> 400
+RAW-EQUAL   PATCH refused: duplicate name -> 409
+RAW-EQUAL   PATCH refused: unknown scheme -> 400
+RAW-EQUAL   PATCH refused: plain flag not a boolean -> 400
+RAW-EQUAL   PATCH refused: secret not a string -> 400
+RAW-EQUAL   PATCH refused: secret too long -> 400
+RAW-EQUAL   PATCH refused: host with a scheme -> 400
+RAW-EQUAL   PATCH refused: host not a string -> 400
+RAW-EQUAL   PATCH refused: blank host -> 400
+RAW-EQUAL   PATCH refused: forbidden header -> 400
+RAW-EQUAL   PATCH refused: header not a string -> 400
+RAW-EQUAL   PATCH refused: immutable provider -> 400
+RAW-EQUAL   PATCH refused: immutable clientId -> 400
+RAW-EQUAL   PATCH refused: unknown key -> 400
+RAW-EQUAL   PATCH refused: another project's id -> 400
+RAW-EQUAL   PATCH refused: plain http on a public host -> 400
+RAW-EQUAL   PATCH refused: header on a bearer -> 400
+RAW-EQUAL   PATCH scoped, own project id echoed -> 400
+RAW-EQUAL   PATCH scoped, null project id -> 200
+RAW-EQUAL   PATCH empty patch -> 200
+RAW-EQUAL   PATCH repeating the stored values -> 409
+RAW-EQUAL   PATCH rename and host -> 200
+RAW-EQUAL   PATCH secret only -> 200
+RAW-EQUAL   PATCH swap to bearer drops the header -> 200
+RAW-EQUAL   PATCH swap back and set a header -> 200
+RAW-EQUAL   PATCH clear the header -> 200
+RAW-EQUAL   PATCH plain http on, valid LAN host -> 200
+RAW-EQUAL   PATCH plain http off, stored host kept (refused: not https-valid) -> 200
+RAW-EQUAL   PATCH rename onto a name held by itself -> 409
+RAW-EQUAL   PATCH without the token -> 401
+RAW-EQUAL   GET connections (after the edits) -> 200
+RAW-EQUAL   POST /api/connections, malformed JSON -> 400
+RAW-EQUAL   POST /api/connections, empty JSON body -> 400
+RAW-EQUAL   POST /api/connections, text/xml -> 415
+RAW-EQUAL   POST /api/connections, array body -> 400
+RAW-EQUAL   PATCH /api/connections/<conn>, malformed JSON -> 400
+RAW-EQUAL   PATCH /api/connections/<conn>, empty JSON body -> 400
+RAW-EQUAL   PATCH /api/connections/<conn>, text/xml -> 415
+RAW-EQUAL   PATCH /api/connections/<conn>, array body -> 400
+RAW-EQUAL   DELETE /api/connections/<conn>, malformed JSON -> 400
+RAW-EQUAL   DELETE /api/connections/<conn>, empty JSON body -> 400
+RAW-EQUAL   DELETE /api/connections/<conn>, text/xml -> 415
+RAW-EQUAL   DELETE /api/connections/<conn>, array body -> 200
+RAW-EQUAL   DELETE without the token -> 401
+RAW-EQUAL   DELETE connection -> 200
+RAW-EQUAL   DELETE connection again -> 200
+RAW-EQUAL   DELETE unknown connection -> 200
+RAW-EQUAL   GET connections (after the delete) -> 200
+compared 86 rows (reference TS daemon vs candidate, same fixture DB): all equal
+PERTURBED-CONTROL exit=1 (must be 1)
+EXIT-slice=0
+EXIT=0

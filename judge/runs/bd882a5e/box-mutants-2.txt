@@ -1,0 +1,10 @@
+RAM-GATE FreePhysicalMemory=4903808KB min=524288KB waited=0s at 2026-12-13T03:58:15.231Z
+judgebox run, commit 9f23d478d1671b6bf1ae0b5247f4dad02e3e6336 tree 33db76761c35485a38b6cd2ad5e087311915bbea (card bd882a5e, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/bd882a5e/mutants.json m7253 m7254 m7255 m7256
+MEM MemAvailable: 11151416 kB
+== control (unmutated): loom lib a_successor_whose_start_is_in_progress_is_alive  ran=1 failed=0
+== m7253 a successor whose start is in progress is read as dead  file=crates/loom/src/recycle/settle.rs  filter=a_successor_whose_start_is_in_progress_is_alive
+-  None => self.registry.is_live_or_starting(id),
++  None => false,
+EXIT-mutants=124
+EXIT=124

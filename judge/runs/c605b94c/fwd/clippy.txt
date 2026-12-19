@@ -1,0 +1,36 @@
+RAM-GATE FreePhysicalMemory=2365832KB min=524288KB waited=0s at 2026-12-05T23:29:29.542Z
+tip=45b6de967e9525f01e4bc8427da15b962b0f57c8 (git archive HEAD, LF); commands: cargo fmt --check; nice cargo clippy --workspace --all-targets -j 4 -- -D warnings
+cargo 1.99.0 (5f94df478 2026-08-27)
+FMT-EXIT=0
+   Compiling thiserror-impl v1.0.69
+    Checking thread_local v1.1.10
+    Checking loom-authz v0.0.0 (<home>/loom-judge/r-c605b94c-e1/src/crates/loom-authz)
+    Checking nu-ansi-term v0.50.3
+    Checking tracing-subscriber v0.3.23
+    Checking filedescriptor v0.8.3
+    Checking serial2 v0.2.39
+    Checking shell-words v1.1.1
+    Checking downcast-rs v1.2.1
+    Checking sysinfo v0.40.5
+    Checking portable-pty v0.9.0
+    Checking loom-pty v0.0.0 (<home>/loom-judge/r-c605b94c-e1/src/crates/loom-pty)
+    Checking time-core v0.1.9
+    Checking num-conv v0.2.2
+    Checking deranged v0.5.9
+    Checking powerfmt v0.2.1
+    Checking winnow v1.0.5
+    Checking pem v4.0.0
+    Checking toml_datetime v1.1.3+spec-1.1.0
+    Checking toml_parser v1.1.7+spec-1.1.0
+    Checking serde_spanned v1.1.3
+    Checking toml v1.2.3+spec-1.1.0
+    Checking time v0.3.55
+    Checking xtask v0.0.0 (<home>/loom-judge/r-c605b94c-e1/src/xtask)
+    Checking yasna v0.6.0
+    Checking loom-mcp v0.0.0 (<home>/loom-judge/r-c605b94c-e1/src/crates/loom-mcp)
+    Checking rcgen v0.14.11
+    Checking loom-gateway v0.0.0 (<home>/loom-judge/r-c605b94c-e1/src/crates/loom-gateway)
+    Checking loom v0.0.0 (<home>/loom-judge/r-c605b94c-e1/src/crates/loom)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 25.94s
+CLIPPY-EXIT=0
+EXIT=0

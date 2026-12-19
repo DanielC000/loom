@@ -1,0 +1,376 @@
+RAM-GATE FreePhysicalMemory=3030960KB min=524288KB waited=0s at 2026-12-06T05:43:08.937Z
+judgebox run, commit e86df739ea900d3fc7973bd9a7edc8e5ef05687c tree 39ce8c83c028401d7f0dcdcc5e767054d2942ba8 (card ff6a862a, leg routes, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 11489704 kB
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling libc v0.2.191
+   Compiling cfg-if v1.0.5
+   Compiling itoa v1.0.19
+   Compiling stable_deref_trait v1.2.1
+   Compiling pin-project-lite v0.2.17
+   Compiling memchr v2.8.3
+   Compiling serde_core v1.0.229
+   Compiling typenum v1.20.1
+   Compiling syn v3.0.10
+   Compiling smallvec v1.16.5
+   Compiling foldhash v0.2.0
+   Compiling bytes v1.12.1
+   Compiling hashbrown v0.17.1
+   Compiling litemap v0.8.3
+   Compiling utf_types v1.0.0
+   Compiling serde v1.0.229
+   Compiling writeable v0.6.4
+   Compiling utf8_iter v1.1.0
+   Compiling zmij v1.0.23
+   Compiling icu_properties_data v2.4.0
+   Compiling icu_normalizer_data v2.4.0
+   Compiling find-msvc-tools v0.1.15
+   Compiling equivalent v1.0.3
+   Compiling shlex v2.0.1
+   Compiling serde_json v1.0.154
+   Compiling cc v1.11.2
+   Compiling indexmap v2.14.2
+   Compiling version_check v0.9.5
+   Compiling percent-encoding v2.3.2
+   Compiling generic-array v0.14.7
+   Compiling form_urlencoded v1.2.2
+   Compiling errno v0.3.15
+   Compiling signal-hook-registry v1.4.8
+   Compiling mio v1.2.5
+   Compiling socket2 v0.6.5
+   Compiling synstructure v0.14.0
+   Compiling once_cell v1.21.4
+   Compiling futures-core v0.3.34
+   Compiling thiserror v2.0.21
+   Compiling tracing-core v0.1.36
+   Compiling crypto-common v0.1.7
+   Compiling getrandom v0.4.3
+   Compiling rand_core v0.10.1
+   Compiling syn v2.0.119
+   Compiling pkg-config v0.3.34
+   Compiling vcpkg v0.2.15
+   Compiling http v1.5.0
+   Compiling zerofrom-derive v0.1.8
+   Compiling yoke-derive v0.8.4
+   Compiling zerovec-derive v0.11.7
+   Compiling displaydoc v0.2.7
+   Compiling zerofrom v0.1.8
+   Compiling yoke v0.8.4
+   Compiling serde_derive v1.0.229
+   Compiling zerotrie v0.2.5
+   Compiling tokio-macros v2.7.2
+   Compiling zerovec v0.11.9
+   Compiling tokio v1.54.1
+   Compiling tinystr v0.8.5
+   Compiling icu_locale_core v2.4.0
+   Compiling potential_utf v0.1.6
+   Compiling icu_collections v2.4.0
+   Compiling icu_provider v2.4.0
+   Compiling icu_normalizer v2.4.0
+   Compiling icu_properties v2.4.0
+   Compiling thiserror-impl v2.0.21
+   Compiling tracing-attributes v0.1.31
+   Compiling idna_adapter v1.2.2
+   Compiling idna v1.1.0
+   Compiling libsqlite3-sys v0.40.0
+   Compiling tracing v0.1.44
+   Compiling futures-sink v0.3.34
+   Compiling url v2.5.8
+   Compiling futures-channel v0.3.34
+   Compiling loom-contract v0.0.0 (<home>/loom-judge/ff6a862a-routes-2940/crates/loom-contract)
+   Compiling futures-macro v0.3.34
+   Compiling uuid v1.29.2
+   Compiling slab v0.4.12
+   Compiling unicode-general-category v1.1.0
+   Compiling futures-io v0.3.34
+   Compiling futures-task v0.3.34
+   Compiling futures-util v0.3.34
+   Compiling serde_path_to_error v0.1.20
+   Compiling hashlink v0.12.2
+   Compiling getrandom v0.3.4
+   Compiling fallible-iterator v0.3.0
+   Compiling fallible-streaming-iterator v0.1.9
+   Compiling bitflags v2.13.2
+   Compiling cpufeatures v0.2.17
+   Compiling http-body v1.1.0
+   Compiling hybrid-array v0.4.15
+   Compiling zerocopy v0.8.66
+   Compiling subtle v2.6.1
+   Compiling zeroize v1.9.2
+   Compiling ring v0.17.14
+   Compiling httparse v1.10.1
+   Compiling cpufeatures v0.3.1
+   Compiling autocfg v1.5.1
+   Compiling num-traits v0.2.19
+   Compiling crypto-common v0.2.2
+   Compiling block-buffer v0.12.1
+   Compiling const-oid v0.10.3
+   Compiling tower-service v0.3.3
+   Compiling digest v0.11.3
+   Compiling rand_core v0.9.5
+   Compiling http-body-util v0.1.5
+   Compiling inout v0.1.4
+   Compiling block-buffer v0.10.4
+   Compiling getrandom v0.2.17
+   Compiling ref-cast v1.0.27
+   Compiling log v0.4.35
+   Compiling base64 v0.23.1
+   Compiling untrusted v0.9.0
+   Compiling rusqlite v0.43.0
+   Compiling digest v0.10.7
+   Compiling cipher v0.4.4
+   Compiling loom-store v0.0.0 (<home>/loom-judge/ff6a862a-routes-2940/crates/loom-store)
+   Compiling ppv-lite86 v0.2.21
+   Compiling sha2 v0.11.1
+   Compiling rand_chacha v0.9.0
+   Compiling rustls-pki-types v1.16.0
+   Compiling universal-hash v0.5.1
+   Compiling ref-cast-impl v1.0.27
+   Compiling serde_derive_internals v0.30.0
+   Compiling opaque-debug v0.3.1
+   Compiling polyval v0.6.2
+   Compiling rand v0.9.5
+   Compiling chrono v0.4.45
+   Compiling sha1 v0.10.7
+   Compiling schemars_derive v1.2.3
+   Compiling chacha20 v0.10.2
+   Compiling futures-executor v0.3.34
+   Compiling dyn-clone v1.0.20
+   Compiling atomic-waker v1.1.2
+   Compiling sync_wrapper v1.0.2
+   Compiling data-encoding v2.11.1
+   Compiling httpdate v1.0.3
+   Compiling rmcp v3.10.0
+   Compiling tower-layer v0.3.3
+   Compiling rustls v0.23.47
+   Compiling tungstenite v0.29.0
+   Compiling hyper v1.12.0
+   Compiling schemars v1.2.3
+   Compiling futures v0.3.34
+   Compiling rand v0.10.4
+   Compiling ghash v0.5.1
+   Compiling rustls-webpki v0.103.17
+   Compiling aes v0.8.4
+   Compiling ctr v0.9.2
+   Compiling sse-stream v0.2.6
+   Compiling tokio-util v0.7.20
+   Compiling tokio-stream v0.1.19
+   Compiling async-trait v0.1.92
+   Compiling aead v0.5.2
+   Compiling time-core v0.1.9
+   Compiling mime v0.3.18
+   Compiling num-conv v0.2.2
+   Compiling pastey v0.2.3
+   Compiling deranged v0.5.9
+   Compiling ryu v1.0.23
+   Compiling powerfmt v0.2.1
+   Compiling serde_urlencoded v0.7.1
+   Compiling axum-core v0.5.6
+   Compiling time v0.3.55
+   Compiling aes-gcm v0.10.3
+   Compiling hyper-util v0.1.21
+   Compiling tokio-tungstenite v0.29.0
+   Compiling tower v0.5.3
+   Compiling matchit v0.8.4
+   Compiling lazy_static v1.5.1
+   Compiling base64 v0.22.1
+   Compiling axum v0.8.9
+   Compiling sharded-slab v0.1.7
+   Compiling loom-keys v0.0.0 (<home>/loom-judge/ff6a862a-routes-2940/crates/loom-keys)
+   Compiling yasna v0.6.0
+   Compiling tokio-rustls v0.26.6
+   Compiling loom-skills v0.0.0 (<home>/loom-judge/ff6a862a-routes-2940/crates/loom-skills)
+   Compiling pem v4.0.0
+   Compiling tracing-log v0.2.0
+   Compiling thread_local v1.1.10
+   Compiling nu-ansi-term v0.50.3
+   Compiling loom-authz v0.0.0 (<home>/loom-judge/ff6a862a-routes-2940/crates/loom-authz)
+   Compiling rcgen v0.14.11
+   Compiling tracing-subscriber v0.3.23
+   Compiling loom-mcp v0.0.0 (<home>/loom-judge/ff6a862a-routes-2940/crates/loom-mcp)
+   Compiling loom-gateway v0.0.0 (<home>/loom-judge/ff6a862a-routes-2940/crates/loom-gateway)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 49.51s
+     Running unittests src/lib.rs (target/debug/deps/loom_contract-55be4b8e81ab199b)
+
+running 39 tests
+test connection::edit::tests::a_failed_read_or_encryption_is_a_fault_not_a_refusal ... ok
+test connection::edit::tests::a_legacy_invalid_host_may_be_resent_unchanged_unless_the_flag_flips ... ok
+test connection::edit::tests::a_change_names_its_fields_in_order_and_a_rotation_is_flagged_without_the_value ... ok
+test connection::edit::tests::a_rename_onto_another_connections_name_is_a_409_and_onto_its_own_is_fine ... ok
+test connection::edit::tests::a_host_change_that_breaks_a_codex_provider_binding_is_refused_with_a_409 ... ok
+test connection::edit::tests::a_secret_only_edit_still_writes_and_is_audited ... ok
+test connection::edit::tests::an_oauth2_row_takes_name_and_host_only ... ok
+test connection::edit::tests::an_empty_patch_or_one_that_repeats_the_stored_values_writes_nothing ... ok
+test connection::edit::tests::a_scoped_connection_accepts_only_its_own_project_id_echoed_back ... ok
+test connection::edit::tests::flipping_the_plain_http_flag_revalidates_the_stored_host_under_the_new_form ... ok
+test connection::edit::tests::the_audit_detail_names_fields_only_and_a_no_op_has_none ... ok
+test connection::edit::tests::the_api_key_header_is_set_cleared_and_dropped_with_a_swap_to_bearer ... ok
+test connection::header::tests::a_header_name_is_trimmed_and_a_forbidden_one_is_refused_whatever_its_case ... ok
+test connection::header::tests::the_refusals_come_in_the_reference_order_and_never_echo_the_name ... ok
+test connection::host::tests::a_missing_or_over_long_host_is_the_length_refusal_and_length_counts_utf16_units ... ok
+test connection::edit::tests::the_refusals_come_in_the_reference_order ... ok
+test connection::host::tests::a_host_that_the_url_parser_would_rewrite_is_refused_as_non_canonical ... ok
+test connection::host::tests::every_refusal_has_its_reference_text_in_the_reference_order ... ok
+test connection::lan::tests::a_host_the_url_parser_refuses_is_not_valid_for_plain_http ... ok
+test connection::lan::tests::addresses_are_classified_numerically_and_a_mapped_v6_is_its_embedded_v4 ... ok
+test connection::host::tests::the_plain_http_form_adds_the_lan_rules_and_the_https_form_does_not ... ok
+test connection::host::tests::a_valid_host_passes_in_each_form ... ok
+test connection::lan::tests::a_plain_http_host_is_refused_for_a_public_ip_or_the_daemons_own_port_only ... ok
+test connection::new::tests::a_null_or_blank_header_is_none_a_non_string_one_is_refused_and_only_api_key_may_carry_one ... ok
+test connection::new::tests::a_valid_create_is_stored_trimmed ... ok
+test connection::new::tests::a_new_create_never_prints_its_secret ... ok
+test connection::new::tests::allow_plain_http_must_be_a_boolean_even_null_and_it_selects_the_host_form ... ok
+test connection::new::tests::the_refusals_come_in_the_reference_order ... ok
+test connection::view::tests::an_api_key_view_is_the_six_base_keys_and_never_the_secret ... ok
+test connection::view::tests::a_header_and_the_plain_http_flag_show_only_on_the_schemes_that_use_them ... ok
+test connection::view::tests::a_stored_host_is_judged_under_the_connections_own_form ... ok
+test connection::view::tests::an_ssh_view_adds_its_usage_config_and_omits_what_is_unset ... ok
+test connection::view::tests::the_flagged_view_puts_auto_provisioned_last ... ok
+test profile::agent_guard::tests::a_grant_bound_to_an_oauth2_or_ssh_connection_is_refused_and_an_api_key_passes ... ok
+test profile::codex_provider::tests::the_binding_names_a_connection_only_when_both_fields_are_set ... ok
+test connection::view::tests::an_oauth2_view_adds_its_non_secret_state ... ok
+test profile::codex_provider::tests::the_binding_refuses_a_missing_wrong_scheme_or_other_host_connection ... ok
+test connection::view::tests::the_optional_flags_are_present_only_when_set_and_in_the_reference_order ... ok
+test profile::validate::tests::a_validated_provider_serializes_in_id_base_url_connection_order_whatever_order_it_arrived_in ... ok
+
+test result: ok. 39 passed; 0 failed; 0 ignored; 0 measured; 148 filtered out; finished in 0.00s
+
+     Running tests/config_tiers.rs (target/debug/deps/config_tiers-0edcc5d87e1beaa9)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 11 filtered out; finished in 0.00s
+
+     Running tests/config_vectors.rs (target/debug/deps/config_vectors-1c1fadc5cfaf147e)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s
+
+     Running tests/validator_vectors.rs (target/debug/deps/validator_vectors-7b9bd7ea2d4f0831)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/loom_gateway-91532813df7e6dee)
+
+running 56 tests
+test api::tests::a_body_that_cannot_be_read_closes_the_connection_and_a_content_type_refusal_does_not ... ok
+test connection_routes::tests::a_stored_host_the_validator_now_refuses_is_flagged_on_the_list_and_never_fixed ... ok
+test connection_routes::tests::a_plain_http_host_on_the_remote_access_proxy_port_is_refused_like_the_daemons_own ... ok
+test connection_routes::tests::a_plain_http_connection_is_judged_by_the_lan_rules_and_the_daemons_own_port ... ok
+test connection_routes::tests::a_remote_caller_holding_a_valid_token_is_refused_all_four_routes_and_the_head_of_the_list ... ok
+test connection_routes::tests::a_connection_is_created_listed_edited_and_deleted_and_no_answer_carries_the_secret ... ok
+test connection_routes::tests::a_create_is_refused_in_the_reference_order_with_the_reference_text ... ok
+test connection_routes::tests::a_key_file_that_cannot_be_used_answers_the_fixed_500_and_neither_the_answer_nor_the_log_names_its_path ... ok
+test connection_routes::tests::a_failed_audit_append_saves_nothing_and_answers_the_fixed_500 ... ok
+test connection_routes::tests::a_bad_body_is_the_frameworks_answer_on_every_write ... ok
+test fleet::tests::a_connection_over_the_cap_is_closed_with_1013_and_is_never_greeted ... ok
+test connection_routes::tests::a_host_change_that_would_break_a_profiles_codex_provider_is_a_409_and_changes_nothing ... ok
+test fleet::tests::the_65th_connection_is_refused_until_one_disconnects ... ok
+test listener::drain::tests::dropping_a_connection_returns_at_once_and_leaves_the_drain_to_a_detached_task ... ok
+test listener::drain::tests::over_the_cap_a_dropped_connection_is_closed_at_once_without_a_drain ... ok
+test connection_routes::tests::a_duplicate_name_is_a_409_on_create_and_on_rename ... ok
+test connection_routes::tests::a_create_has_no_auto_provisioned_member_and_a_list_row_is_flagged_by_a_provisioning_question ... ok
+test listener::drain::tests::a_dropped_connection_ends_its_write_side_then_is_let_go_at_the_grace ... ok
+test listener::tests::a_header_block_finished_in_time_is_served_and_the_connection_then_idles_out_after_5_seconds ... ok
+test listener::tests::a_request_body_the_handler_never_read_closes_the_connection_at_once ... ok
+test fleet::tests::an_upgrade_with_a_bad_key_or_version_is_a_400_in_html_that_closes_the_connection ... ok
+test listener::tests::a_second_request_on_a_kept_alive_connection_gets_its_own_30_seconds ... ok
+test remote_guard::tests::a_forwarded_request_refused_at_tier_zero_gets_the_proxy_header_body ... ok
+test remote_guard::tests::a_tier_one_route_needs_a_valid_gateway_token_and_every_failure_is_the_same_401 ... ok
+test listener::tests::a_stalled_handshake_does_not_hold_up_the_next_connection ... ok
+test remote_guard::tests::a_route_not_on_the_remote_tier_list_is_refused_before_any_token_is_read_whatever_its_loopback_tier ... ok
+test remote_guard::tests::a_head_never_inherits_its_gets_remote_tier ... ok
+test remote_tier::tests::a_registered_route_under_another_parameter_name_is_still_the_unported_row ... ok
+test remote_guard::tests::a_tier_one_write_passes_a_remote_caller_with_a_token_and_needs_the_loopback_secret_otherwise ... ok
+test connection_routes::tests::an_overflowing_project_id_number_reads_as_null_today_so_the_connection_is_global_card_eb30b066 ... ok
+test listener::tests::close_ends_every_connection_and_frees_the_port ... ok
+test remote_guard::tests::with_the_trust_tier_wall_off_every_remote_class_request_is_refused_even_through_a_wall_and_with_a_valid_token ... ok
+test remote_tier::tests::the_matched_pattern_decides_never_the_request_path_and_the_wall_routes_are_websockets ... ok
+test fleet::tests::a_frame_over_the_payload_ceiling_ends_the_connection ... ok
+test tier::tests::a_flag_gated_get_lists_its_head_and_both_are_refused_at_its_tier ... ok
+test remote_tier::tests::every_registered_row_is_tier_zero_remotely_unless_listed_and_a_head_never_inherits_its_gets_tier ... ok
+test skills_routes::tests::the_twelve_routes_have_the_reference_tiers_five_public_reads_and_seven_human_writes ... ok
+test tier::tests::a_head_probe_of_a_human_get_is_refused_like_the_get_and_a_public_head_answers ... ok
+test remote_tier::tests::the_config_gets_are_public_on_loopback_and_refused_remotely_and_only_two_heads_are_admitted ... ok
+test tier::tests::a_public_api_write_cannot_be_registered - should panic ... ok
+test remote_guard::tests::the_proxy_listener_checks_its_own_host_and_origin_and_refuses_funnel_and_tier_zero ... ok
+test remote_tier::tests::every_tier_one_row_is_a_registered_route_or_a_named_unported_one_and_never_both ... ok
+test tier::tests::every_non_get_api_row_is_human_tier_except_the_references_key_authed_run_writes ... ok
+test tier::tests::the_scan_flags_a_direct_registration_and_ignores_the_tier_module ... ok
+test tier::tests::every_internal_route_but_the_hook_relay_is_human_tier_and_no_row_repeats ... ok
+test tier::tests::an_unlisted_path_under_the_daemons_prefixes_is_a_json_404_with_no_credential ... ok
+test connection_routes::tests::an_edit_and_its_audit_event_commit_together_and_the_event_names_fields_only ... ok
+test connection_routes::tests::an_array_or_text_body_has_the_own_key_zero_which_no_edit_may_name ... ok
+test tier::tests::a_method_a_route_does_not_answer_is_the_apps_json_404_and_is_never_guarded_first ... ok
+test tier::tests::json_answers_carry_the_charset_the_reference_sends ... ok
+test tier::tests::the_table_is_exactly_the_routes_registered_and_the_test_routes_exist_only_when_asked_for ... ok
+test connection_routes::tests::the_list_shows_every_stored_scheme_with_its_non_secret_state_and_never_a_secret ... ok
+test connection_routes::tests::an_edit_is_refused_in_the_reference_order_and_a_missing_connection_is_a_404 ... ok
+test tier::tests::every_row_answers_what_its_tier_promises_to_a_caller_with_no_credential ... ok
+test tier::tests::no_source_file_registers_a_route_outside_the_tier_module ... ok
+test fleet::tests::a_client_that_never_reads_is_dropped_from_the_registry_and_its_connection_ends ... ok
+
+test result: ok. 56 passed; 0 failed; 0 ignored; 0 measured; 450 filtered out; finished in 0.33s
+
+     Running tests/gateway.rs (target/debug/deps/gateway-997eb7d78a98cce0)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 15 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/loom_store-df722ddf44e5c3f9)
+
+running 20 tests
+test connections::tests::an_ssh_row_keeps_its_own_fields ... ok
+test connections::tests::an_edit_writes_the_patch_and_its_audit_event_together_and_returns_the_row_after ... ok
+test agents::tests::add_connection_is_idempotent_repairs_a_non_array_column_and_reports_a_missing_agent ... ok
+test connections::tests::codex_users_are_the_profiles_and_the_live_unarchived_sessions_pinned_to_the_connection ... ok
+test connections::tests::a_created_row_has_the_stored_defaults_and_reads_back ... ok
+test connections::tests::a_plan_without_a_patch_still_audits_and_one_without_an_event_does_not ... ok
+test connections::tests::auto_provisioned_ids_are_the_distinct_provisioned_connection_ids ... ok
+test connections::tests::a_formatted_row_request_or_patch_never_contains_the_secret_bytes ... ok
+test connections::tests::a_refused_plan_writes_neither_the_row_nor_an_event ... ok
+test connections::tests::a_failing_event_append_rolls_the_patch_back ... ok
+test db_thread::tests::the_connection_is_read_only ... ok
+test agents::tests::racing_connection_adds_lose_nothing_and_have_one_winner_per_id ... ok
+test connections::tests::a_taken_name_is_refused_before_the_seal_runs_and_a_seal_fault_stores_nothing ... ok
+test connections::tests::only_an_explicit_zero_is_read_write_and_only_an_explicit_one_allows_plain_http ... ok
+test connections::tests::name_lookup_is_exact_case_sensitive_and_takes_the_oldest_row ... ok
+test connections::tests::the_planner_sees_a_missing_row_and_looks_names_up_inside_the_transaction ... ok
+test connections::tests::the_owner_edit_writes_named_fields_only_and_null_resets_the_header ... ok
+test connections::tests::token_updates_clear_the_reauth_flag_and_a_secret_rotation_leaves_the_oauth_columns ... ok
+test connections::tests::concurrent_creates_of_one_name_make_one_row_because_the_check_and_the_insert_are_one_transaction ... ok
+test db_thread::tests::the_lock_outlives_the_last_handle_until_the_thread_closes_the_connection ... ok
+
+test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 558 filtered out; finished in 1.11s
+
+     Running tests/two_process.rs (target/debug/deps/two_process-c542a6ed114316af)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+   Doc-tests loom_contract
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests loom_gateway
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests loom_store
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+EXIT-routes=0
+EXIT=0

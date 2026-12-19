@@ -1,0 +1,43 @@
+chunk 15/24: 17 of 403 scenarios
+mainline-watermark-reset-and-commondir-repin
+db-legacy-project-memory-columns-migrate-in-place
+merge-solo-confirm-does-not-count-the-daemons-own-main-union-as-unreviewed-work
+mcp-gate-status-redacts-another-projects-settled-op
+mcp-startup-mode-cycles-is-human-only-and-bounded
+orch-escalation-appends-links-and-never-clobbers
+orch-worker-message-delivery-itself-arms-busy
+companion-prompt-skills-memory-reminders
+contract-tools-list-plain
+e2e-fleet-requests-signal-push
+requests-acknowledge-read-and-notices
+merge-quarantine-auto-clears-when-the-held-process-dies
+merge-gate-interval-and-ungated-landing-check
+platform-cross-project-reads
+rest-orchestration-status
+session-input-busy-cycle
+mcp-agent-surfaces-omit-human-only-tools
+
+(node:44361) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  mainline-watermark-reset-and-commondir-repin  the watermark reset answers reset:true, repin refuses a toplevel that is not the live one by naming it, and accepts the live one  (10 checks, 1330ms)
+PASS  db-legacy-project-memory-columns-migrate-in-place  a project memory table without version, request_ids, trigger_glob and expires_at opens in place: old notes read version 1 and no links, predicate or expiry, keep their text, pin and tags, gate edits by version, take the new fields, and an expired migrated note stops riding kickoffs but stays readable  (13 checks, 51739ms)
+FAIL  merge-solo-confirm-does-not-count-the-daemons-own-main-union-as-unreviewed-work  when main moves after the review the confirm unions main into the worker's branch itself and still lands, keeping the commit main gained  (2 checks, 25041ms)
+        x a daemon-only advance is not refused: the confirm lands -- expected [true,true] got [false,false]
+PASS  mcp-gate-status-redacts-another-projects-settled-op  gate_status answers a manager of another project for a settled op with its outcome only: steps, gateDetail, reason and validatedHead stay with the owning project, and an op that never existed reads the same to both  (12 checks, 28484ms)
+PASS  mcp-startup-mode-cycles-is-human-only-and-bounded  permission.startupModeCycles is bounded 0..20 on the human route and refused on every agent route (a manager's project_update, the Setup Assistant's configure and update, the Lead's set), and the Lead may not unset it by key, by prefix or by replace  (33 checks, 14229ms)
+PASS  orch-escalation-appends-links-and-never-clobbers  a re-escalation appends dated detail beside the original and a Lead's triage note, a retitled follow-up links both ways when exactly one card is open and lists candidates when several are, and a severity bump appends its payload  (15 checks, 5120ms)
+PASS  orch-worker-message-delivery-itself-arms-busy  a worker_message that starts a long turn makes the very next worker_message queue at position 1, with no separate REST turn in between  (2 checks, 22672ms)
+PASS  companion-prompt-skills-memory-reminders  a companion's prompt is editable with a length cap and the base brief shown, and its skills, memory and reminders list empty with 404 for a name that is not there  (16 checks, 4588ms)
+PASS  contract-tools-list-plain  a plain session's loom-tasks tools/list is pinned in full  (4 checks, 4670ms)
+PASS  e2e-fleet-requests-signal-push  /ws/fleet pushes a contentless {t:questions} frame on a new Request and again when it is answered  (7 checks, 6835ms)
+PASS  requests-acknowledge-read-and-notices  a pending request can be snoozed and un-snoozed, marked read in a batch, and a notice is terminal until the human dismisses it  (19 checks, 5054ms)
+PASS  merge-quarantine-auto-clears-when-the-held-process-dies  in the process that raised it, a latch lifts itself once the unconfirmed git process is gone, with no human clear, and the merge then goes through  (5 checks, 62537ms)
+PASS  merge-gate-interval-and-ungated-landing-check  with a merge-gate interval N the first N landings skip the gate and the next runs it; the ungated-landing safety net can refuse an ungated landing without spending its turn  (9 checks, 65712ms)
+PASS  platform-cross-project-reads  list_all_schedules, events_search, agent_prompt_search, project_memory_search and gate_queue read across projects with their filters and refusals  (22 checks, 10811ms)
+PASS  rest-orchestration-status  orchestration status and gate queue report an idle fresh daemon  (3 checks, 18ms)
+PASS  session-input-busy-cycle  composer input reaches the engine and the hook-driven busy flag cycles true -> false  (4 checks, 5027ms)
+PASS  mcp-agent-surfaces-omit-human-only-tools  no agent-tier surface registers trigger/grant/lead-mode/link/configure tools, and workers get no delete tools  (9 checks, 15898ms)
+
+16/17 scenarios green, 185 checks, 0 skipped
+CHUNK 15/24 EXIT=1
+SCRIPT_EXIT=1

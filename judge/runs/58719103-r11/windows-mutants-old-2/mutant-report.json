@@ -1,0 +1,1146 @@
+[
+ {
+  "id": "m1692-a-held-report-is-stored-from-the-system",
+  "firstPass": "killed",
+  "scenario": "db-a-report-held-behind-a-busy-manager-is-stored-and-redriven-after-a-crash",
+  "check": "it is agent-kind, from the reporting worker, and carries the report event's id -- expected [\"agent\",\"2fd68fe4-39ab-4456-825e-281cc602d464\",\"d020ae98-8893-4f5d-88ad-143fa7da0db4\",\"30cdd4f9-65d1-4c87-aa",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "it is agent-kind, from the reporting worker, and carries the report event's id -- expected [\"agent\",\"51d54e8e-d5cf-4be9-8d76-aab2748a7000\",\"bd5bc0fb-4702-477e-be6e-68f4a59cbfcc\",\"79bb5617-04fa-40d6-92",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "it is agent-kind, from the reporting worker, and carries the report event's id -- expected [\"agent\",\"9c8f66ff-2110-44a9-97f8-affb690761e6\",\"40ac30e0-e7b8-4154-bd0e-238ae8fc2dcc\",\"db99e4a6-cfa3-41fb-99",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "c0f6dab9910904b301b38872126ad7bc9f1bbff5",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T16:24:04.224Z"
+ },
+ {
+  "id": "m1693-the-stored-report-loses-its-report-event-id",
+  "firstPass": "killed",
+  "scenario": "db-a-report-held-behind-a-busy-manager-is-stored-and-redriven-after-a-crash",
+  "check": "it is agent-kind, from the reporting worker, and carries the report event's id -- expected [\"agent\",\"31c0a6fc-3154-4b59-bca9-582b50206301\",\"98a2e2a5-9d32-4add-9788-829fff6e7544\",\"53be27a6-f6b7-4c42-8e",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "it is agent-kind, from the reporting worker, and carries the report event's id -- expected [\"agent\",\"5155d7d3-9c1f-4f59-836e-4f5434ea9d56\",\"b8fec5b5-a43b-41c6-9df8-299e6192c26d\",\"ec409f0f-ce50-46d4-a6",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "it is agent-kind, from the reporting worker, and carries the report event's id -- expected [\"agent\",\"092b7e6d-e88a-45a5-ae9c-85cc74dfc133\",\"c429a837-8563-49f0-a7b1-88f0bbfb9598\",\"83fc49c8-e09a-4550-a3",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "c0f6dab9910904b301b38872126ad7bc9f1bbff5",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T16:24:04.224Z"
+ },
+ {
+  "id": "m1694-a-stored-queued-message-is-never-redriven",
+  "firstPass": "killed",
+  "scenario": "db-a-report-held-behind-a-busy-manager-is-stored-and-redriven-after-a-crash",
+  "check": "after the crash the manager receives the report exactly once -- expected 1 got 0",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "after the crash the manager receives the report exactly once -- expected 1 got 0",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "after the crash the manager receives the report exactly once -- expected 1 got 0",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "c0f6dab9910904b301b38872126ad7bc9f1bbff5",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T16:24:04.224Z"
+ },
+ {
+  "id": "m2081-a-manager-recycle-leaves-its-cap-queued-spawn-behind",
+  "firstPass": "killed",
+  "scenario": "db-a-manager-recycle-moves-its-wake-targets-and-its-cap-queued-spawn-onto-the-successor",
+  "check": "the successor lists worker A as its own and the queued spawn for task B -- expected [true,true] got [true,false]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the successor lists worker A as its own and the queued spawn for task B -- expected [true,true] got [true,false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the successor lists worker A as its own and the queued spawn for task B -- expected [true,true] got [true,false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "c0f6dab9910904b301b38872126ad7bc9f1bbff5",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T16:24:04.224Z"
+ },
+ {
+  "id": "m2082-a-manager-recycle-leaves-its-poll-job-on-the-predecessor",
+  "firstPass": "killed",
+  "scenario": "db-a-manager-recycle-moves-its-wake-targets-and-its-cap-queued-spawn-onto-the-successor",
+  "check": "the poll job, the trigger and the webhook now target the successor -- expected {\"poll\":\"bf869c43-3b43-4eb9-b276-aedfc07c2435\",\"trigger\":\"bf869c43-3b43-4eb9-b276-aedfc07c2435\",\"webhook\":\"bf869c43-3b43-",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the poll job, the trigger and the webhook now target the successor -- expected {\"poll\":\"0265cab7-aeb6-409f-83e7-8ca3911b6658\",\"trigger\":\"0265cab7-aeb6-409f-83e7-8ca3911b6658\",\"webhook\":\"0265cab7-aeb6-",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the poll job, the trigger and the webhook now target the successor -- expected {\"poll\":\"404dbbfc-b6a9-48bd-8aff-a57c1e67f6b9\",\"trigger\":\"404dbbfc-b6a9-48bd-8aff-a57c1e67f6b9\",\"webhook\":\"404dbbfc-b6a9-",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "c0f6dab9910904b301b38872126ad7bc9f1bbff5",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T16:24:04.224Z"
+ },
+ {
+  "id": "m2083-a-worker-recycle-leaves-its-webhook-on-the-predecessor",
+  "firstPass": "killed",
+  "scenario": "db-a-worker-recycle-moves-its-wake-targets-and-keeps-its-cut-base",
+  "check": "the poll job, the trigger and the webhook now target the successor -- expected {\"poll\":\"ab37010e-9bee-4451-8f08-96a5cf4f5156\",\"trigger\":\"ab37010e-9bee-4451-8f08-96a5cf4f5156\",\"webhook\":\"ab37010e-9bee-",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the poll job, the trigger and the webhook now target the successor -- expected {\"poll\":\"383c4609-5030-40b5-8448-632479425733\",\"trigger\":\"383c4609-5030-40b5-8448-632479425733\",\"webhook\":\"383c4609-5030-",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the poll job, the trigger and the webhook now target the successor -- expected {\"poll\":\"4f853c3b-cbb4-4626-b73f-fea7c17f8db4\",\"trigger\":\"4f853c3b-cbb4-4626-b73f-fea7c17f8db4\",\"webhook\":\"4f853c3b-cbb4-",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "c0f6dab9910904b301b38872126ad7bc9f1bbff5",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T16:24:04.224Z"
+ },
+ {
+  "id": "m2084-a-worker-recycle-drops-the-cut-base",
+  "firstPass": "killed",
+  "scenario": "db-a-worker-recycle-moves-its-wake-targets-and-keeps-its-cut-base",
+  "check": "the successor carries the predecessor's cut base, in its stored row too -- expected [\"4a057857556a5bdf5f4f93ed1606950398b23687\"] got [null]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the successor carries the predecessor's cut base, in its stored row too -- expected [\"a3b121dc1a915e792e14077624725922a8d80f53\"] got [null]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the successor carries the predecessor's cut base, in its stored row too -- expected [\"7a99e28582819eb209957bafdf5922a97ea78948\"] got [null]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "c0f6dab9910904b301b38872126ad7bc9f1bbff5",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T16:24:04.224Z"
+ },
+ {
+  "id": "m2085-a-worker-recycle-invents-a-cut-base-for-a-legacy-worker",
+  "firstPass": "killed",
+  "scenario": "db-a-worker-recycle-moves-its-wake-targets-and-keeps-its-cut-base",
+  "check": "its successor's row exists and its cut base is null too, never a value made up -- expected [true,null] got [true,\"1111111111111111111111111111111111111111\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "its successor's row exists and its cut base is null too, never a value made up -- expected [true,null] got [true,\"1111111111111111111111111111111111111111\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "its successor's row exists and its cut base is null too, never a value made up -- expected [true,null] got [true,\"1111111111111111111111111111111111111111\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "c0f6dab9910904b301b38872126ad7bc9f1bbff5",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T16:24:04.224Z"
+ },
+ {
+  "id": "m2086-a-lead-recycle-leaves-its-event-trigger-on-the-predecessor",
+  "firstPass": "killed",
+  "scenario": "db-a-platform-lead-recycle-keeps-its-question-and-wake-targets-with-the-successor",
+  "check": "the poll job, the trigger and the webhook now target the successor -- expected {\"poll\":\"71d0449d-5b4a-447f-9845-48eef659bb6e\",\"trigger\":\"71d0449d-5b4a-447f-9845-48eef659bb6e\",\"webhook\":\"71d0449d-5b4a-",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the poll job, the trigger and the webhook now target the successor -- expected {\"poll\":\"7aa5b7b4-03f5-4470-ae65-53ad04a4d66a\",\"trigger\":\"7aa5b7b4-03f5-4470-ae65-53ad04a4d66a\",\"webhook\":\"7aa5b7b4-03f5-",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the poll job, the trigger and the webhook now target the successor -- expected {\"poll\":\"6d798f65-31be-4357-8705-ceeb12147ec9\",\"trigger\":\"6d798f65-31be-4357-8705-ceeb12147ec9\",\"webhook\":\"6d798f65-31be-",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "c0f6dab9910904b301b38872126ad7bc9f1bbff5",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T16:24:04.224Z"
+ },
+ {
+  "id": "m2087-a-lead-recycle-leaves-its-question-with-the-predecessor",
+  "firstPass": "killed",
+  "scenario": "db-a-platform-lead-recycle-keeps-its-question-and-wake-targets-with-the-successor",
+  "check": "the question now belongs to the successor and is still pending -- expected [\"5bc8c41d-20e7-46b5-8e90-db7a7e7341e2\",\"pending\"] got [\"0c920512-9da8-4a01-83fd-da7eff87c8a1\",\"pending\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the question now belongs to the successor and is still pending -- expected [\"a8350299-5fd9-49d8-ab55-0eeeb1889b26\",\"pending\"] got [\"0b3f7d3a-4141-4059-be69-fc1405cde51b\",\"pending\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the question now belongs to the successor and is still pending -- expected [\"5b1764bd-e2be-493d-b138-05eb44069448\",\"pending\"] got [\"3c7695c1-03ff-44b8-805a-f651636789bd\",\"pending\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "c0f6dab9910904b301b38872126ad7bc9f1bbff5",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T16:24:04.224Z"
+ },
+ {
+  "id": "m2088-an-inherited-peer-message-is-carried-bare",
+  "firstPass": "killed",
+  "scenario": "db-a-peer-message-held-for-a-recycled-manager-reaches-the-successor-labelled-as-inherited",
+  "check": "the successor's copy starts with the inherited label naming the predecessor and keeps the sender -- expected [1,true,\"22debcbb-c1b2-4529-85cc-d650fd74b270\"] got [1,false,\"22debcbb-c1b2-4529-85cc-d650f",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the successor's copy starts with the inherited label naming the predecessor and keeps the sender -- expected [1,true,\"8469590c-bcd5-414a-b2cc-f4340691d9b4\"] got [1,false,\"8469590c-bcd5-414a-b2cc-f4340",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the successor's copy starts with the inherited label naming the predecessor and keeps the sender -- expected [1,true,\"e999c2f3-9c86-47e8-b329-7c1d1a3c3b5f\"] got [1,false,\"e999c2f3-9c86-47e8-b329-7c1d1",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "c0f6dab9910904b301b38872126ad7bc9f1bbff5",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T16:24:04.224Z"
+ },
+ {
+  "id": "m2089-every-carried-message-is-labelled-as-an-inherited-peer-message",
+  "firstPass": "killed",
+  "scenario": "db-a-peer-message-held-for-a-recycled-manager-reaches-the-successor-labelled-as-inherited",
+  "check": "the worker's successor holds the direction without an inherited label -- expected [1,false,true] got [1,true,true]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the worker's successor holds the direction without an inherited label -- expected [1,false,true] got [1,true,true]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the worker's successor holds the direction without an inherited label -- expected [1,false,true] got [1,true,true]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "c0f6dab9910904b301b38872126ad7bc9f1bbff5",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T16:24:04.224Z"
+ },
+ {
+  "id": "m2090-a-carried-warning-is-stored-again-without-its-kind",
+  "firstPass": "killed",
+  "scenario": "db-a-held-warning-message-keeps-its-kind-and-its-give-up-lineage-across-a-manager-recycle",
+  "check": "the successor holds one copy, still warning-kind, with its root id and chain depth as planted -- expected [1,\"warning\",\"root-planted\",2] got [1,\"agent\",\"root-planted\",2]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the successor holds one copy, still warning-kind, with its root id and chain depth as planted -- expected [1,\"warning\",\"root-planted\",2] got [1,\"agent\",\"root-planted\",2]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the successor holds one copy, still warning-kind, with its root id and chain depth as planted -- expected [1,\"warning\",\"root-planted\",2] got [1,\"agent\",\"root-planted\",2]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "c0f6dab9910904b301b38872126ad7bc9f1bbff5",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T16:24:04.224Z"
+ },
+ {
+  "id": "m2091-a-carried-message-loses-its-give-up-chain-depth",
+  "firstPass": "killed",
+  "scenario": "db-a-held-warning-message-keeps-its-kind-and-its-give-up-lineage-across-a-manager-recycle",
+  "check": "the successor holds one copy, still warning-kind, with its root id and chain depth as planted -- expected [1,\"warning\",\"root-planted\",2] got [1,\"warning\",\"root-planted\",0]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the successor holds one copy, still warning-kind, with its root id and chain depth as planted -- expected [1,\"warning\",\"root-planted\",2] got [1,\"warning\",\"root-planted\",0]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the successor holds one copy, still warning-kind, with its root id and chain depth as planted -- expected [1,\"warning\",\"root-planted\",2] got [1,\"warning\",\"root-planted\",0]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "c0f6dab9910904b301b38872126ad7bc9f1bbff5",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T16:24:04.224Z"
+ },
+ {
+  "id": "m2280-a-resume-of-a-live-session-answers-a-row-without-its-cut-base",
+  "firstPass": "killed",
+  "scenario": "db-a-worker-recycle-moves-its-wake-targets-and-keeps-its-cut-base",
+  "check": "a resume of the live successor answers the same row and leaves its cut base alone -- expected [200,\"08268aee-def3-4dcf-94ac-cf833a284988\",\"95c2bc66d4a75a638dc2f802f38a3b4dd781365b\",\"95c2bc66d4a75a638d",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a resume of the live successor answers the same row and leaves its cut base alone -- expected [200,\"c803210e-a1be-41d3-9286-55bfc62fc37f\",\"390041e890459b4fbf880dc86c037e3c5397ac09\",\"390041e890459b4fbf",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a resume of the live successor answers the same row and leaves its cut base alone -- expected [200,\"4790c296-475b-44fe-b6b7-47d4ab9fd607\",\"bf93787a22fb46fa64b23cd20a85ac0561fd4e93\",\"bf93787a22fb46fa64",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "c0f6dab9910904b301b38872126ad7bc9f1bbff5",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T16:24:04.224Z"
+ },
+ {
+  "id": "m2281-a-resume-of-a-live-session-clears-its-stored-cut-base",
+  "firstPass": "killed",
+  "scenario": "db-a-worker-recycle-moves-its-wake-targets-and-keeps-its-cut-base",
+  "check": "a resume of the live successor answers the same row and leaves its cut base alone -- expected [200,\"183a74e0-06a8-4a25-889a-1585a4867f88\",\"ab39f7df9d2a25c9479e540ccf4e6db193b73965\",\"ab39f7df9d2a25c947",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a resume of the live successor answers the same row and leaves its cut base alone -- expected [200,\"8898d97b-3dbb-40f1-9080-2f1e234d80d3\",\"da4dfb6c80841beba53f85b2c8bc9b47f5eeb722\",\"da4dfb6c80841beba5",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a resume of the live successor answers the same row and leaves its cut base alone -- expected [200,\"92c4c59a-ff99-4889-947f-6c1a9b59b29d\",\"2a06f145aa8e92f68bd0acb3fa8495998acc8640\",\"2a06f145aa8e92f68b",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "c0f6dab9910904b301b38872126ad7bc9f1bbff5",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T16:24:04.224Z"
+ },
+ {
+  "id": "m2282-a-resume-of-a-live-session-answers-another-row",
+  "firstPass": "killed",
+  "scenario": "db-a-worker-recycle-moves-its-wake-targets-and-keeps-its-cut-base",
+  "check": "a resume of the live successor answers the same row and leaves its cut base alone -- expected [200,\"34c089d1-fff5-482a-94cd-e69f7395de61\",\"081d3ec53bf331d65b9c17913bba87bc5e314ec2\",\"081d3ec53bf331d65b",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a resume of the live successor answers the same row and leaves its cut base alone -- expected [200,\"1812205d-c588-4245-a695-8d349e4254d1\",\"3c620d1114202a0573172b75eba39263616718ff\",\"3c620d1114202a0573",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a resume of the live successor answers the same row and leaves its cut base alone -- expected [200,\"16faba25-d739-4113-8f9c-dbf232d4d2c2\",\"5d4c60b2ea16bf265781d51963186b934be18259\",\"5d4c60b2ea16bf2657",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "c0f6dab9910904b301b38872126ad7bc9f1bbff5",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T16:24:04.224Z"
+ },
+ {
+  "id": "m2317-a-gate-notice-handed-over-at-once-leaves-the-fallback-wake-pending",
+  "firstPass": "killed",
+  "scenario": "db-a-a-gate-completion-notice-handed-over-at-once-cancels-the-fallback-wake-set-while-the-gate-ran",
+  "check": "only the wake set before the gate started is left -- expected [\"wake before the gate\"] got [\"fallback wake for the gate\",\"wake before the gate\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "only the wake set before the gate started is left -- expected [\"wake before the gate\"] got [\"fallback wake for the gate\",\"wake before the gate\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "only the wake set before the gate started is left -- expected [\"wake before the gate\"] got [\"fallback wake for the gate\",\"wake before the gate\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "c0f6dab9910904b301b38872126ad7bc9f1bbff5",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T16:24:04.224Z"
+ },
+ {
+  "id": "m2298-a-held-gate-notice-leaves-the-fallback-wake-pending",
+  "firstPass": "killed",
+  "scenario": "db-a-a-gate-completion-notice-held-for-a-busy-worker-also-cancels-the-fallback-wake",
+  "check": "only the wake set before the gate started is left -- expected [\"wake before the gate\"] got [\"fallback wake for the gate\",\"wake before the gate\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "only the wake set before the gate started is left -- expected [\"wake before the gate\"] got [\"fallback wake for the gate\",\"wake before the gate\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "only the wake set before the gate started is left -- expected [\"wake before the gate\"] got [\"fallback wake for the gate\",\"wake before the gate\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "c0f6dab9910904b301b38872126ad7bc9f1bbff5",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T16:24:04.224Z"
+ },
+ {
+  "id": "m2299-a-gate-notice-never-cancels-the-fallback-wake",
+  "firstPass": "killed",
+  "scenario": "db-a-a-gate-completion-notice-handed-over-at-once-cancels-the-fallback-wake-set-while-the-gate-ran",
+  "check": "only the wake set before the gate started is left -- expected [\"wake before the gate\"] got [\"fallback wake for the gate\",\"wake before the gate\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "only the wake set before the gate started is left -- expected [\"wake before the gate\"] got [\"fallback wake for the gate\",\"wake before the gate\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "only the wake set before the gate started is left -- expected [\"wake before the gate\"] got [\"fallback wake for the gate\",\"wake before the gate\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "c0f6dab9910904b301b38872126ad7bc9f1bbff5",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T16:24:04.224Z"
+ },
+ {
+  "id": "m2300-a-gate-notice-cancels-every-wake-of-the-worker",
+  "firstPass": "killed",
+  "scenario": "db-a-a-gate-completion-notice-handed-over-at-once-cancels-the-fallback-wake-set-while-the-gate-ran",
+  "check": "only the wake set before the gate started is left -- expected [\"wake before the gate\"] got []",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "only the wake set before the gate started is left -- expected [\"wake before the gate\"] got []",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "only the wake set before the gate started is left -- expected [\"wake before the gate\"] got []",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "c0f6dab9910904b301b38872126ad7bc9f1bbff5",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T16:24:04.224Z"
+ },
+ {
+  "id": "m2301-a-gate-notice-cancels-only-the-wakes-set-before-the-gate",
+  "firstPass": "killed",
+  "scenario": "db-a-a-gate-completion-notice-held-for-a-busy-worker-also-cancels-the-fallback-wake",
+  "check": "only the wake set before the gate started is left -- expected [\"wake before the gate\"] got [\"fallback wake for the gate\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "only the wake set before the gate started is left -- expected [\"wake before the gate\"] got [\"fallback wake for the gate\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "only the wake set before the gate started is left -- expected [\"wake before the gate\"] got [\"fallback wake for the gate\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "c0f6dab9910904b301b38872126ad7bc9f1bbff5",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T16:24:04.224Z"
+ },
+ {
+  "id": "m2870-recycle-drops-every-queued-entry-as-a-stale-context-nudge",
+  "firstPass": "killed",
+  "scenario": "pty-worker-report-held-behind-a-recycling-manager-reaches-its-successor-once-after-the-successors-kickoff-turn-ends-and-the-retired-manager-never",
+  "check": "the non-durable composer line (no delivery callback, carried by the flushed-entry loop) reached the successor exactly once -- expected 1 got 0",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the non-durable composer line (no delivery callback, carried by the flushed-entry loop) reached the successor exactly once -- expected 1 got 0",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the non-durable composer line (no delivery callback, carried by the flushed-entry loop) reached the successor exactly once -- expected 1 got 0",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "c0f6dab9910904b301b38872126ad7bc9f1bbff5",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T16:24:04.224Z"
+ },
+ {
+  "id": "m2871-recycle-skips-the-queue-carry",
+  "firstPass": "killed",
+  "scenario": "pty-worker-report-held-behind-a-recycling-manager-reaches-its-successor-once-after-the-successors-kickoff-turn-ends-and-the-retired-manager-never",
+  "check": "the non-durable composer line (no delivery callback, carried by the flushed-entry loop) reached the successor exactly once -- expected 1 got 0",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the non-durable composer line (no delivery callback, carried by the flushed-entry loop) reached the successor exactly once -- expected 1 got 0",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the non-durable composer line (no delivery callback, carried by the flushed-entry loop) reached the successor exactly once -- expected 1 got 0",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "c0f6dab9910904b301b38872126ad7bc9f1bbff5",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T16:24:04.224Z"
+ },
+ {
+  "id": "m2872-recycle-re-mints-each-durable-record-twice",
+  "firstPass": "killed",
+  "scenario": "pty-worker-report-held-behind-a-recycling-manager-reaches-its-successor-once-after-the-successors-kickoff-turn-ends-and-the-retired-manager-never",
+  "check": "the report reached the successor exactly once -- expected 1 got 2",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the report reached the successor exactly once -- expected 1 got 2",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the report reached the successor exactly once -- expected 1 got 2",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "c0f6dab9910904b301b38872126ad7bc9f1bbff5",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T16:24:04.224Z"
+ },
+ {
+  "id": "m2878-recycle-carries-each-flushed-live-entry-twice",
+  "firstPass": "killed",
+  "scenario": "pty-worker-report-held-behind-a-recycling-manager-reaches-its-successor-once-after-the-successors-kickoff-turn-ends-and-the-retired-manager-never",
+  "check": "the non-durable composer line (no delivery callback, carried by the flushed-entry loop) reached the successor exactly once -- expected 1 got 2",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the non-durable composer line (no delivery callback, carried by the flushed-entry loop) reached the successor exactly once -- expected 1 got 2",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the non-durable composer line (no delivery callback, carried by the flushed-entry loop) reached the successor exactly once -- expected 1 got 2",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "c0f6dab9910904b301b38872126ad7bc9f1bbff5",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T16:24:04.224Z"
+ }
+]

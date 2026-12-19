@@ -1,0 +1,13 @@
+diff --git a/crates/loom/src/real_home.rs b/crates/loom/src/real_home.rs
+index de87e2259..8b3a8b7bc 100644
+--- a/crates/loom/src/real_home.rs
++++ b/crates/loom/src/real_home.rs
+@@ -175,7 +175,7 @@ pub fn lock_is_at_home(lock: &HomeLock, env: &Env) -> Result<(), RealHomeRefused
+         return Err(refused(LockProblem::Link));
+     }
+     let Ok(held) = lock.held_stat(handle_stat) else { return Err(refused(LockProblem::Elsewhere)) };
+-    if held.nlink > 1 {
++    if held.nlink > 1 && false {
+         return Err(refused(LockProblem::OtherLinks));
+     }
+     match file_stat(&path) {

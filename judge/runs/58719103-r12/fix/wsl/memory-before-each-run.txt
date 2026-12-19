@@ -1,0 +1,9 @@
+Windows FreePhysicalMemory (raw KB) read immediately before each WSL run (gate 2621440):
+scenarios 3765808
+a (m3511-m3513) 3914284
+b (m2062, m3096) 3900048
+c (m3095, m2298, m2301) 5008668
+d (m3408-m3412) 5569088
+e (m3413-m3416) 4155924
+f (m3417-m3420) 3882428
+g (m3421-m3424) 3972092

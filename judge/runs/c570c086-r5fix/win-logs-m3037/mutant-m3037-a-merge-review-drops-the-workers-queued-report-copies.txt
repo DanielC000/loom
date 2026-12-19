@@ -1,0 +1,16 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  worker-merge-review-alone-does-not-drop-the-report-copy-a-busy-manager-holds  a worker's done report held behind a sleeping manager stays queued, and stays unhandled in its stored message, through the manager's worker_merge review and reaches the manager when it wakes  (6 checks, 120437ms)
+        x (a) the report copy is still queued after the review -- expected 1 got 0
+        x (a) its stored message is not marked handed off -- expected 0 got 1
+        ! Error: timed out waiting for the held report reaching the woken manager |     at waitFor (file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/039f51dfe346/judge/lib/client.mjs:30:9) |     at async receivedThrough (file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/039f51dfe346/judge/scenarios/b1-idle-r5-purge.mjs:24:3) |     at async S.own [as run] (file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/039f51dfe346/judge/scenarios/b1-idle-r5-purge.mjs:139:18)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 6 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:21628) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] worker-merge-review-alone-does-not-drop-the-report-copy-a-busy-manager-holds: kept <home>\AppData\Local\Temp\judge-failures\worker-merge-review-alone-does-not-drop-the-report-copy-a-busy-manager-holds-1795844069929.log
+
+EXIT=1

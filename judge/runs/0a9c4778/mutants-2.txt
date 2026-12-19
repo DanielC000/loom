@@ -1,0 +1,81 @@
+RAM-GATE FreePhysicalMemory=2401812KB min=524288KB waited=0s at 2026-12-10T05:43:31.294Z
+judgebox run, commit 11009ef493624dd158b45842341264db13d3398d tree 0e47c273b839029952d1bcafc039c683cbb388fc (card 0a9c4778, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/0a9c4778/mutants.json 
+MEM MemAvailable: 10929776 kB
+== control (unmutated): loom boot_order a_boot_marks_the_sessions_the_last_run_left_live_exited  ran=1 failed=0
+== m6734 the-boot-does-not-recover-stale-sessions  file=crates/loom/src/boot.rs  filter=a_boot_marks_the_sessions_the_last_run_left_live_exited
+-  let recovered = store.session_recover_stale().await.context("marking the previous run's sessions exited")?;
++  let recovered = Vec::new();
+m6734 KILLED ran=1 failed=1
+test a_boot_marks_the_sessions_the_last_run_left_live_exited_and_returns_them ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 35 filtered out; finished in 0.28s
+thread 'a_boot_marks_the_sessions_the_last_run_left_live_exited_and_returns_them' (1824049) panicked at crates/loom/tests/boot_order.rs:343:5:
+  left: []
+ right: [("s-live", "live", true), ("s-start", "starting", false)]
+== control (unmutated): loom boot_order the_stale_session_reconcile_runs  ran=1 failed=0
+== m6735 the-reconcile-step-is-not-ported  file=crates/loom/src/boot.rs  filter=the_stale_session_reconcile_runs
+-  (Step::ReconcileSessions, Port::Ported),
++  (Step::ReconcileSessions, Port::Later("P8-5")),
+m6735 KILLED ran=1 failed=1
+test the_stale_session_reconcile_runs_after_the_config_and_before_the_marker_and_the_bind ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 35 filtered out; finished in 0.00s
+thread 'the_stale_session_reconcile_runs_after_the_config_and_before_the_marker_and_the_bind' (1825979) panicked at crates/loom/tests/boot_order.rs:320:5:
+  left: Some(Later("P8-5"))
+ right: Some(Ported)
+== control (unmutated): loom-session lib wait_released_returns_when_the_exit_write  ran=1 failed=0
+== m6736 a-release-does-not-wake-the-waiter  file=crates/loom-session/src/registry.rs  filter=wait_released_returns_when_the_exit_write
+-          self.released.notify_waiters();
++          let _ = &self.released;
+m6736 KILLED ran=1 failed=1
+test tests_exit_write::wait_released_returns_when_the_exit_write_has_ended_and_not_before ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 174 filtered out; finished in 0.00s
+thread 'tests_exit_write::wait_released_returns_when_the_exit_write_has_ended_and_not_before' (1828341) panicked at crates/loom-session/src/tests_exit_write.rs:139:66:
+== control (unmutated): loom lib the_retry_stops_at_the_attempt_limit  ran=1 failed=0
+== m6737 one-retry-too-many  file=crates/loom/src/resume/fleet.rs  filter=the_retry_stops_at_the_attempt_limit
+-  if attempt >= policy.attempts {
++  if attempt > policy.attempts {
+m6737 KILLED ran=1 failed=1
+test resume::tests::fleet::the_retry_stops_at_the_attempt_limit_and_the_entry_is_failed ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 408 filtered out; finished in 0.00s
+thread 'resume::tests::fleet::the_retry_stops_at_the_attempt_limit_and_the_entry_is_failed' (1830835) panicked at crates/loom/src/resume/tests/fleet.rs:34:63:
+== control (unmutated): loom lib the_retry_stops_at_the_wall_clock_deadline  ran=1 failed=0
+== m6738 the-wait-ignores-the-deadline  file=crates/loom/src/resume/fleet.rs  filter=the_retry_stops_at_the_wall_clock_deadline
+-  tokio::time::timeout_at(deadline, resumer.wait_released(&entry.session_id))
++  tokio::time::timeout_at(deadline + Duration::from_secs(3600), resumer.wait_released(&entry.session_id))
+m6738 KILLED ran=1 failed=1
+test resume::tests::fleet::the_retry_stops_at_the_wall_clock_deadline_when_the_id_is_never_released ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 408 filtered out; finished in 0.00s
+thread 'resume::tests::fleet::the_retry_stops_at_the_wall_clock_deadline_when_the_id_is_never_released' (1831864) panicked at crates/loom/src/resume/tests/fleet.rs:88:5:
+  left: 3610s
+ right: 10s
+== control (unmutated): loom lib a_worker_refused_by_the_task_claim_is_skipped  ran=1 failed=0
+== m6739 the-skip-ignores-the-role  file=crates/loom/src/resume/fleet.rs  filter=a_worker_refused_by_the_task_claim_is_skipped
+-  is_task_claim_skip(worker, &reason)
++  is_task_claim_skip(true, &reason)
+m6739 KILLED ran=1 failed=1
+test resume::tests::fleet::a_worker_refused_by_the_task_claim_is_skipped_never_failed_and_any_other_role_is_a_failure ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 408 filtered out; finished in 0.00s
+thread 'resume::tests::fleet::a_worker_refused_by_the_task_claim_is_skipped_never_failed_and_any_other_role_is_a_failure' (1832733) panicked at crates/loom/src/resume/tests/fleet.rs:159:5:
+  left: [Skipped { session_id: "w1", reason: "cannot resume this worker: its task already has a live worker (w9); stop or recycle it before resuming" }, Skipped { session_id: "m1", reason: "cannot resume this worker: its task already has a live worker (w9); stop or recycle it before resuming" }]
+ right: [Skipped { session_id: "w1", reason: "cannot resume this worker: its task already has a live worker (w9); stop or recycle it before resuming" }]
+== m6740 a-skip-is-counted-a-failure  file=crates/loom/src/resume/fleet.rs  filter=a_worker_refused_by_the_task_claim_is_skipped
+-  { Outcome::Skipped(reason) }
++  { Outcome::Failed(reason) }
+m6740 KILLED ran=1 failed=1
+test resume::tests::fleet::a_worker_refused_by_the_task_claim_is_skipped_never_failed_and_any_other_role_is_a_failure ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 408 filtered out; finished in 0.00s
+thread 'resume::tests::fleet::a_worker_refused_by_the_task_claim_is_skipped_never_failed_and_any_other_role_is_a_failure' (1833560) panicked at crates/loom/src/resume/tests/fleet.rs:159:5:
+  left: []
+ right: [Skipped { session_id: "w1", reason: "cannot resume this worker: its task already has a live worker (w9); stop or recycle it before resuming" }]
+== control (unmutated): loom lib a_stop_during_the_wait_interrupts_the_entry  ran=1 failed=0
+== m6741 a-stop-does-not-end-the-wait  file=crates/loom/src/resume/fleet.rs  filter=a_stop_during_the_wait_interrupts_the_entry
+-  () = cancel.cancelled() => return Outcome::Interrupted,
++  () = std::future::pending::<()>() => return Outcome::Interrupted,
+m6741 KILLED ran=1 failed=1
+test resume::tests::fleet::a_stop_during_the_wait_interrupts_the_entry_and_it_is_not_a_failure ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 408 filtered out; finished in 0.00s
+thread 'resume::tests::fleet::a_stop_during_the_wait_interrupts_the_entry_and_it_is_not_a_failure' (1834255) panicked at crates/loom/src/resume/tests/fleet.rs:104:5:
+  left: ["w2"]
+ right: ["w1", "w2"]
+EXIT-mutants=0
+EXIT=0

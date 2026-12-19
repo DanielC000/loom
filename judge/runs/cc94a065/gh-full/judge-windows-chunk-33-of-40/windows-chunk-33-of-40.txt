@@ -1,0 +1,80 @@
+RAM-GATE FreePhysicalMemory=13612752KB min=2621440KB waited=2s at 2026-12-10T07:00:24.064Z
+chunk 33/40: 31 of 1272 scenarios
+orch-board-column-delete-refuses-to-empty-the-board
+db-platform-home-archived-home-without-a-marker-counts-as-seeded-and-no-live-twin-is-minted
+db-mainline-boot-pass-skips-a-repo-with-no-branch-head-without-a-store-or-an-event-and-still-stores-the-keys-after-it
+db-event-triggers-keep-their-scope-and-target-and-list-edit-and-delete-them
+db-a-blank-handoff-refuses-a-recycle-before-anything-is-torn-down
+db-a-a-gate-completion-notice-held-for-a-busy-worker-also-cancels-the-fallback-wake
+merge-quarantine-clear-sweeps-a-temp-file-that-only-repeats-the-cleared-tokens-when-no-folder-shares-the-key
+manager-checkout-after-a-reset-made-while-main-is-detached-refuses-the-same-tip-again-and-files-a-fresh-alert
+merge-quarantine-clear-by-project-of-the-last-of-3-missing-folders-sharing-torn-json-latch-files-keeps-them-and-all-return-on-a-restart
+git-writer-commit-during-a-merge-queues-behind-it-and-finds-nothing-staged-to-steal
+boot-sweep-finalizes-a-worker-landed-on-main-when-no-watermark-row-exists
+merge-quarantine-boot-unites-latches-of-two-subfolder-projects-of-one-repository-keeping-the-earlier-raise
+merge-quarantine-boot-diverts-a-corrupt-safety-copy-at-an-unregistered-repository-s-key-to-each-of-its-two-missing-registered-folders-and-writes-nothing
+report-nudge-held-for-a-busy-manager-is-dropped-for-each-worker-a-batch-landing-lands-and-not-for-another-worker
+mcp-refused-done-report-previews-queued-direction-as-a-marked-fragment-without-the-delivery-header-and-leaves-the-queue-untouched
+mcp-scoped-connections-reach-only-their-own-project
+mcp-card-repo-key-retarget-is-refused-while-a-stopped-worker-keeps-its-worktree-or-branch-and-allowed-once-both-are-gone
+session-kickoff-once-never-on-resume-and-handoff-on-recycle
+a-parked-worker-whose-engine-transcript-is-gone-is-dead-and-no-longer-holds-its-task-so-a-spawn-on-it-is-accepted
+pty-kickoff-memory-pinned-notes-come-newest-first-and-rotate-until-every-note-was-delivered
+pty-failing-gate-notes-carry-a-trigger-line-for-a-card-watching-the-failing-test-file-and-no-line-where-none-watches
+platform-cross-project-task-unknown-column-unknown-project-and-prefix
+ws-fleet-refuses-a-connection-past-the-cap
+ws-term-closes-a-viewer-that-stops-reading-and-leaves-the-session-and-other-viewers-alone
+rest-manager-agent-update-applies-the-rename-checks-to-the-whole-patch
+setup-templates-bind-bundled-profiles-and-gate-collisions
+contract-manager-startup-text
+e2e-settings-project-config-merge-unset-mask
+merge-quarantine-batch-raise
+platform-git-checkout-refuses-unsafe-names
+queue-agent-entries-are-read-only
+
+(node:7996) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  orch-board-column-delete-refuses-to-empty-the-board  board_column_delete on a project's only lane is refused by the at-least-one-column floor, naming that rule, and leaves the lane and its card in place  (7 checks, 7336ms)
+PASS  db-platform-home-archived-home-without-a-marker-counts-as-seeded-and-no-live-twin-is-minted  on a dev install a Loom Platform home stored archived and without its id marker is found by name on the next boot: the marker is stamped onto it and no second, live platform home is minted  (2 checks, 2160ms)
+PASS  db-mainline-boot-pass-skips-a-repo-with-no-branch-head-without-a-store-or-an-event-and-still-stores-the-keys-after-it  at boot a repo whose HEAD is detached keeps its watermark and files nothing while the next repo key is still stored, so the trailing-key wait alone proves nothing about the key before it, and the next boot with the branch back moves the watermark to the tip, and so does a check whose ancestry read fails  (11 checks, 10238ms)
+PASS  db-event-triggers-keep-their-scope-and-target-and-list-edit-and-delete-them  an event trigger's accepted event kinds are listed by the refusal of an unknown one (non-empty, no duplicates, no card-lifecycle kind, the abandoned-recovery failure in and its sibling mechanics out); a wake trigger keeps its project scope and target session, a spawn trigger with no project keeps a null scope and its agent, a disabled one is still listed, an edit flips enabled, switches to a spawn shape and clears the project scope, and a delete removes it from the list  (18 checks, 8382ms)
+PASS  db-a-blank-handoff-refuses-a-recycle-before-anything-is-torn-down  a worker recycle with a blank or whitespace-only handoff summary and a manager recycle with a blank or whitespace-only continuation prompt are refused with the reason, leave the predecessor live with no successor and file no recycle_begin event  (4 checks, 25936ms)
+PASS  db-a-a-gate-completion-notice-held-for-a-busy-worker-also-cancels-the-fallback-wake  a worker's gate that settles while the worker is mid-turn holds the completion notice and still cancels the wake the worker set after the gate started, while the wake set before it started stays pending  (9 checks, 78607ms)
+PASS  merge-quarantine-clear-sweeps-a-temp-file-that-only-repeats-the-cleared-tokens-when-no-folder-shares-the-key  a clear by path of a repository R that no other registered folder shares the key of lifts its latch and sweeps a temp file beside it whose tokens R's latch already held, so no file is left and nothing is held  (3 checks, 2077ms)
+PASS  manager-checkout-after-a-reset-made-while-main-is-detached-refuses-the-same-tip-again-and-files-a-fresh-alert  when the owner's reset runs while canonical is on a detached HEAD it adopts nothing, so after a hand commit on main and a reset the same switch to main is refused again with a message that the alert was just filed, and a second HIGH alert with the same from and to is on file  (7 checks, 29797ms)
+PASS  merge-quarantine-clear-by-project-of-the-last-of-3-missing-folders-sharing-torn-json-latch-files-keeps-them-and-all-return-on-a-restart  a clear by project of the last of 3 missing folders sharing torn json latch file(s) keeps every file, lists only that folder as lifted and all return after a restart  (8 checks, 3495ms)
+PASS  git-writer-commit-during-a-merge-queues-behind-it-and-finds-nothing-staged-to-steal  a REST git commit sent while a solo merge's own commit is held in a pre-commit hook answers only after the merge landed, with nothing to commit, and no stray commit lands  (4 checks, 33255ms)
+PASS  boot-sweep-finalizes-a-worker-landed-on-main-when-no-watermark-row-exists  after a restart over a daemon database whose watermark row for the project was removed while it was stopped, a worker whose trailer commit is on main is finalized and no withheld event is filed  (5 checks, 102144ms)
+PASS  merge-quarantine-boot-unites-latches-of-two-subfolder-projects-of-one-repository-keeping-the-earlier-raise  two valid latches filed for two subfolder-bound projects of one repository are read at boot as one quarantine of that repository carrying the earlier latch's branch, reason and time, never the later one's  (2 checks, 2238ms)
+PASS  merge-quarantine-boot-diverts-a-corrupt-safety-copy-at-an-unregistered-repository-s-key-to-each-of-its-two-missing-registered-folders-and-writes-nothing  a corrupt safety copy named at the key of a real repository Y that is not registered, whose two registered folders a and b are both missing, is attributed at boot to each of them as a placeholder that is not armed under any walked-up key, and nothing else is written to the directory  (3 checks, 2320ms)
+        > callSettled b1-idle-r5-purge.mjs:182<-runner.mjs:281 merge_batch: answered 4804ms
+PASS  report-nudge-held-for-a-busy-manager-is-dropped-for-each-worker-a-batch-landing-lands-and-not-for-another-worker  a manager asleep holds the done-report copies of two workers landed together by merge_batch and of a third worker left unlanded; once the batch has landed both, their copies are gone and their stored messages marked handed off, while the third worker's copy stays and reaches the manager when it wakes  (13 checks, 139829ms)
+PASS  mcp-refused-done-report-previews-queued-direction-as-a-marked-fragment-without-the-delivery-header-and-leaves-the-queue-untouched  a done report refused while manager direction is queued previews each queued instruction marked as a preview only, cut with an ellipsis, without the manager frame header and with the instruction's own words, names the live queue depth beside the manager-authored count, words the same unchanged set again as refused again and a changed set as a new refusal, and leaves the queued entries byte for byte as they were and still framed  (19 checks, 16653ms)
+PASS  mcp-scoped-connections-reach-only-their-own-project  a project-scoped connection can be granted and used only by agents of its own project (by id and by name), a global one by any, a foreign project's agent cannot be granted it, and asking for it by name is refused exactly like a name that never existed  (18 checks, 12476ms)
+PASS  mcp-card-repo-key-retarget-is-refused-while-a-stopped-worker-keeps-its-worktree-or-branch-and-allowed-once-both-are-gone  on a two-repo project tasks_update and the human route refuse to retarget a card's repoKey while any session bound to it (even a stopped one) still holds its worktree on disk or its branch in the old repo, the refusal leaves the key unchanged, the retarget succeeds only once both are gone, and an unrelated card with no session retargets freely  (17 checks, 11474ms)
+PASS  session-kickoff-once-never-on-resume-and-handoff-on-recycle  a worker's kickoff reaches its engine exactly once, a resume delivers nothing new, and a recycled manager's successor receives its continuation exactly once  (8 checks, 49080ms)
+PASS  a-parked-worker-whose-engine-transcript-is-gone-is-dead-and-no-longer-holds-its-task-so-a-spawn-on-it-is-accepted  PLANTED: while a worker is parked a spawn on its task is refused naming it; after the scenario deletes the parked worker's engine transcript (no product route removes it) a human resume fails on it and marks the row resumability dead, the park no longer holds the task and the same spawn is accepted  (6 checks, 27731ms)
+PASS  pty-kickoff-memory-pinned-notes-come-newest-first-and-rotate-until-every-note-was-delivered  with a budget that fits some but not all equal-size pinned notes the first kickoff takes the newest notes and drops the oldest, successive kickoffs rotate so that every note is delivered at least once, and a dropped note is marked as never delivered exactly while no earlier kickoff carried it  (12 checks, 60403ms)
+PASS  pty-failing-gate-notes-carry-a-trigger-line-for-a-card-watching-the-failing-test-file-and-no-line-where-none-watches  a merge whose gate fails naming widget.spec.js sends the manager a rejection note carrying one deferred-trigger line naming that file and the card watching it, with the pointer and retention wording, a worker's self-check that fails late the same way sends the worker a gate-failed note carrying that line too, and the same failure in a project where no card watches it carries no trigger line  (18 checks, 87579ms)
+PASS  platform-cross-project-task-unknown-column-unknown-project-and-prefix  the Lead's project_task_update refuses an unknown column and leaves the card, the task tools refuse an unknown project, and a project id prefix resolves  (20 checks, 6753ms)
+PASS  ws-fleet-refuses-a-connection-past-the-cap  the 65th simultaneous /ws/fleet connection is closed 1013 with 'too many fleet connections' and never receives hello, existing sockets keep working, and a freed slot admits a new one  (6 checks, 4962ms)
+PASS  ws-term-closes-a-viewer-that-stops-reading-and-leaves-the-session-and-other-viewers-alone  a /ws/term viewer whose client stops reading while the engine writes far more than the daemon will buffer is closed 1013, a healthy viewer on the same session under the same output is not closed and receives all of it, the engine is neither restarted nor disturbed, and later output still reaches the remaining viewer  (10 checks, 9664ms)
+PASS  rest-manager-agent-update-applies-the-rename-checks-to-the-whole-patch  a manager's agent_update refuses an empty name, a duplicate name and a duplicate slug with an agent_update-prefixed error and writes nothing of the patch, and a clean rename lands trimmed  (7 checks, 5900ms)
+PASS  setup-templates-bind-bundled-profiles-and-gate-collisions  applied template agents are bound to the existing bundled profiles with their roles, a human apply is allowed a field-carrying profile collision but never an elevated role, and a refused apply writes nothing  (13 checks, 1502ms)
+PASS  contract-manager-startup-text  the startup prompt a manager's engine receives when its session starts is pinned in full  (1 checks, 11413ms)
+PASS  e2e-settings-project-config-merge-unset-mask  project config PATCH: deep merge by default, unset/replace grammar, blank clears, sessionEnv masked on read with untouched secrets kept, collisions refused  (40 checks, 334ms)
+        > callSettled merge-quarantine.mjs:353<-runner.mjs:281 merge_batch: went pending (op 91d19c61-f9f0-4fe4-9617-ee3c78a07902) 13354ms
+        > merge-quarantine-batch-raise: the batch merge_batch call went pending (op 91d19c61-f9f0-4fe4-9617-ee3c78a07902): read from gate_status and the manager's settle note
+        > callSettled merge-quarantine.mjs:380<-runner.mjs:281 merge_batch: answered 760ms
+        > callSettled merge-quarantine.mjs:382<-runner.mjs:281 merge_batch: answered 922ms
+        > callSettled merge-quarantine.mjs:389<-runner.mjs:281 merge_batch: answered 1087ms
+        > callSettled merge-quarantine.mjs:394<-runner.mjs:281 merge_batch: answered 7753ms
+PASS  merge-quarantine-batch-raise  an unconfirmed kill of the batch fast-forward latches the repo: the batch says main may have landed and keeps every worker, the same set asked again gets that batch's own verdict, a different set and a solo confirm are refused, and after a clear the same batch is a real attempt that lands  (21 checks, 116997ms)
+PASS  platform-git-checkout-refuses-unsafe-names  the Platform Lead's git_checkout refuses option-like, reflog and ref-path branch names itself and leaves HEAD where it was  (5 checks, 6226ms)
+PASS  queue-agent-entries-are-read-only  a manager's queued direction cannot be edited, reordered or deleted by the human  (5 checks, 25453ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+31/31 scenarios green, 322 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+CHUNK 33/40 EXIT=0
+EXIT=0

@@ -1,0 +1,12 @@
+diff --git a/crates/loom-store/src/session_exit.rs b/crates/loom-store/src/session_exit.rs
+index bdfafddf9..ee4cc2c7c 100644
+--- a/crates/loom-store/src/session_exit.rs
++++ b/crates/loom-store/src/session_exit.rs
+@@ -43,7 +43,6 @@ fn write_exit_rows(tx: &Connection, id: &str, failure: Option<&SpawnFailureWrite
+         &[&"exited", &iso_now(), &id],
+     )?;
+     changed(tx, "UPDATE sessions SET busy = ?, last_activity = ? WHERE id = ?", rusqlite::params![flag(false), iso_now(), id])?;
+-    clear_usage_limit_episode(tx, id)?;
+     if let Some(failure) = failure {
+         write_spawn_failure(tx, id, failure)?;
+     }

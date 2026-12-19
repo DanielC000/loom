@@ -1,0 +1,18 @@
+sourceTree=5dfdef7b97efa504166b50059c78765d391d26c8
+snapshotTree=b97e24d4ed701c37250b2d3f0e8eed9212598c5a
+jobsPlanned=2
+mode=cargo
+tag=582f6763-cargo-2
+oses=windows,linux
+packages=loom,loom-gateway
+locked=true
+testFilter=usage::tests::,orchestration_routes::tests::,pause_latch::tests::,wake::tests::an_unknown_recency_window,a_due_wake_waits_while_the_real_usage_record
+expectTests=pause_latch::tests::frames_leave_in_the_order_the_changes_were_made_when_a_second_writer_runs_while_the_first_is_in_its_listener,orchestration_routes::tests::a_pause_and_a_resume_broadcast_the_status_frame_to_every_fleet_socket,wake::tests::an_unknown_recency_window_skips_the_whole_pass_and_claims_nothing,usage::tests::an_unreadable_window_holds_the_gate_closed_even_with_no_record,usage::tests::the_gate_reads_tmp_claude_usage_json_under_the_home_it_was_given,orchestration_routes::tests::pause_and_resume_need_the_loopback_secret_and_a_refused_call_changes_nothing
+expectOses=windows,linux
+coverage=PARTIAL, the listed packages or filter only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+linux-cargo	EXIT=0	tests=38 passed, 0 failed, 0 ignored	fileSymlink=ok	dirSymlink=ok	junction=ok	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=937e0f46bcad4da815a5a1f9b650cf47c41b1939	run=49711434673.1
+windows-cargo	EXIT=0	tests=38 passed, 0 failed, 0 ignored	fileSymlink=ok	dirSymlink=ok	junction=ok	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=937e0f46bcad4da815a5a1f9b650cf47c41b1939	run=49711434673.1

@@ -1,0 +1,14 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  db-mainline-boot-clean-boot-moves-the-watermark-and-the-next-landing-freezes-trust-once-and-a-move-made-while-down-is-alerted-once-and-re-detected-by-the-next-landing  a human commit made while the daemon is down is silent at boot and moves the watermark, the next landing files one trust-freeze event and one nudge, a move of main made while down files one boot event whose nudge reaches the live manager and leaves the watermark, the next landing re-detects it with one more event and nudge, and a further boot and landing add nothing  (18 checks, 147849ms)
+        x a human commit made while down files nothing at boot and the watermark moves to it -- expected [0,"01695ab9f68e4c96a7cb2c7501799d7c7fd9c38a"] got [0,"863e192c426f570f51eb6752dfb18dd218e5eb6b"]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 18 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:21164) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] db-mainline-boot-clean-boot-moves-the-watermark-and-the-next-landing-freezes-trust-once-and-a-move-made-while-down-is-alerted-once-and-re-detected-by-the-next-landing: kept <home>\AppData\Local\Temp\judge-failures\db-mainline-boot-clean-boot-moves-the-watermark-and-the-next-landing-freezes-tru-1796049590633.log
+
+EXIT=1

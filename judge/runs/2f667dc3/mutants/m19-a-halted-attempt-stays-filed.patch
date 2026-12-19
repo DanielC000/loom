@@ -1,0 +1,13 @@
+diff --git a/crates/loom/src/crash_watch.rs b/crates/loom/src/crash_watch.rs
+index 369b56326..276b95c75 100644
+--- a/crates/loom/src/crash_watch.rs
++++ b/crates/loom/src/crash_watch.rs
+@@ -200,7 +200,7 @@ impl<S: WatchStore, R: Recoverer> CrashWatcher<S, R> {
+         let outcome = if started {
+             "started".to_owned()
+         } else if skipped {
+-            match self.store.unfile_attempt(&session.id, episode.last_seq).await {
++            match Ok::<bool, String>(false) {
+                 Ok(_) => {}
+                 Err(error) => {
+                     tracing::warn!("[crash-recovery-watcher] {} the skipped attempt could not be taken back: {error}", short(&session.id))

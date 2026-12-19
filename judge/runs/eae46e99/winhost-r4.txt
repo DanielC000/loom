@@ -1,0 +1,14 @@
+RAM-GATE FreePhysicalMemory=3609304KB min=2621440KB waited=0s at 2026-12-10T10:40:29.987Z
+provenance: commit 3f3adec9755fef54b5f9e404bec31c91b9624e6f tree d1aafe3052f632c05bbb937952a867f483158fea clean=0
+   Compiling loom v0.0.0 (<home>\.loom-worktrees\c36e8691-44d8-44ae-91ed-1bae3c632b33\rust-port\a417a08efe19\crates\loom)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 9.99s
+     Running unittests src\lib.rs (target\debug\deps\loom-ebeba4236a317a3e.exe)
+
+running 1 test
+exercised .gitignore: a file with a read-deny ACE, git exited Some(1) saying "warning: unable to access '.gitignore': Permission denied"
+exercised .git/info/exclude: a file with a read-deny ACE, git exited Some(128) saying "warning: unable to access '.git/info/exclude': Permission denied"
+test current_plan::tests::a_rule_source_git_cannot_read_makes_the_plan_unreadable_never_not_ignored ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 453 filtered out; finished in 1.27s
+
+EXIT=0

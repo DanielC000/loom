@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=5174512KB min=2621440KB waited=0s at 2026-12-14T04:34:29.463Z
+OK   m7480-switch-back-answers-no-previous-branch  exit=1  killed (rule-3 confirmed) by manager-checkout-refuses-a-branch-name-that-collides-by-case-or-directory: x setup: the switch back answers master at its checked-out tip, with feat as the previous branch -- expected [false,"master","69c81479a03066c4d3c95ee9  206s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

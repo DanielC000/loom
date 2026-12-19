@@ -1,0 +1,23 @@
+node measure-node-resolve.mjs, Windows 11, node v22 (run by the d19b16a8 worker; scratch dir removed, its path not printed). Rows 10-13 were added in round 2.
+
+== path.win32.resolve ==
+1 | C:\x\D:\repo | C:\x\D:\repo
+2 | C:\x\D:repo | C:\x\D:repo
+3 | C:\x\a\..\D:\repo | C:\x\D:\repo
+4 | \\?\C:\x\D:\repo | \\?\C:\x\D:\repo
+5 | \\?\C:\fake\x./../repo | \\?\C:\fake\repo
+6 | \\?\C:\fake\repo/. | \\?\C:\fake\repo
+7 | \\?\C:\fake\repo/./ | \\?\C:\fake\repo
+8 | \\?\UNC\srv\share\x./../repo | \\?\UNC\srv\share\repo
+9 | \\?\UNC\srv\share\repo/. | \\?\UNC\srv\share\repo
+10 | \\?\C:/../x | \\?\C:\x
+11 | \\?\C:\a/../../x | \\?\C:\x
+12 | \\?\UNC\srv\share/../x | \\?\UNC\srv\x
+13 | \\?\UNC\srv\share\a/../../x | \\?\UNC\srv\x
+== existsSync against a scratch dir holding repo ==
+plain base\x\D:\repo | false
+plain base\D:\repo | false
+verbatim base\x./../repo | true
+verbatim base\repo/. | true
+verbatim base\repo/./ | true
+verbatim base\repo | true

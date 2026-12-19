@@ -1,0 +1,97 @@
+RAM-GATE FreePhysicalMemory=29764248KB min=524288KB waited=0s at 2026-12-19T13:01:40.657Z
+# source sha (git get-tar-commit-id of the uploaded archive): 9e6d2396467b0f7e34979738e0b7c7c920758e73
+# leg: tests-gateway  args: project_patch project_validate
+DISK-FREE-KB 74297960
+MEM MemAvailable: 11287756 kB
+   Compiling tokio v1.54.1
+   Compiling loom-fspath v0.0.0 (<home>/loom-judge/86cf53d9-r9/tree-tests-gateway/crates/loom-fspath)
+   Compiling time-core v0.1.9
+   Compiling num-conv v0.2.2
+   Compiling deranged v0.5.9
+   Compiling powerfmt v0.2.1
+   Compiling loom-contract v0.0.0 (<home>/loom-judge/86cf53d9-r9/tree-tests-gateway/crates/loom-contract)
+   Compiling time v0.3.55
+   Compiling loom-sqlite-handle v0.0.0 (<home>/loom-judge/86cf53d9-r9/tree-tests-gateway/crates/loom-sqlite-handle)
+   Compiling pem v4.0.0
+   Compiling yasna v0.6.0
+   Compiling tracing-subscriber v0.3.23
+   Compiling rcgen v0.14.11
+   Compiling loom-authz v0.0.0 (<home>/loom-judge/86cf53d9-r9/tree-tests-gateway/crates/loom-authz)
+   Compiling tokio-util v0.7.20
+   Compiling hyper v1.12.0
+   Compiling tokio-stream v0.1.19
+   Compiling hyper-util v0.1.21
+   Compiling tower v0.5.3
+   Compiling loom-pty v0.0.0 (<home>/loom-judge/86cf53d9-r9/tree-tests-gateway/crates/loom-pty)
+   Compiling rmcp v3.10.0
+   Compiling tokio-tungstenite v0.29.0
+   Compiling loom-skills v0.0.0 (<home>/loom-judge/86cf53d9-r9/tree-tests-gateway/crates/loom-skills)
+   Compiling loom-setup-host v0.0.0 (<home>/loom-judge/86cf53d9-r9/tree-tests-gateway/crates/loom-setup-host)
+   Compiling loom-store v0.0.0 (<home>/loom-judge/86cf53d9-r9/tree-tests-gateway/crates/loom-store)
+   Compiling loom-keys v0.0.0 (<home>/loom-judge/86cf53d9-r9/tree-tests-gateway/crates/loom-keys)
+   Compiling axum v0.8.9
+   Compiling loom-engine v0.0.0 (<home>/loom-judge/86cf53d9-r9/tree-tests-gateway/crates/loom-engine)
+   Compiling tokio-rustls v0.26.6
+   Compiling loom-mcp v0.0.0 (<home>/loom-judge/86cf53d9-r9/tree-tests-gateway/crates/loom-mcp)
+   Compiling loom-gateway v0.0.0 (<home>/loom-judge/86cf53d9-r9/tree-tests-gateway/crates/loom-gateway)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1m 33s
+     Running unittests src/lib.rs (<home>/loom-judge/86cf53d9-target/debug/deps/loom_gateway-93aacef642e2f71f)
+
+running 51 tests
+test project_patch::tests::a_dotted_session_env_key_is_new_only_when_it_is_not_already_stored ... ok
+test project_patch::tests::a_session_env_key_naming_a_human_only_opt_in_is_refused_even_when_stored_before ... ok
+test project_patch::tests::a_bare_body_is_the_config_and_a_wrapped_one_carries_it_in_config ... ok
+test project_patch::tests::a_session_env_rotation_merges_over_the_stored_value ... ok
+test project_patch::tests::a_write_and_an_unset_of_the_same_path_are_refused_whichever_order ... ok
+test project_validate::create::tests::a_null_field_is_present_and_refused_not_defaulted ... ok
+test project_patch::tests::the_advisory_covers_what_this_patch_wrote_and_a_newly_enabled_codescape ... ok
+test project_validate::create::tests::a_registry_is_validated_against_the_new_project_and_its_warnings_are_joined ... ok
+test project_validate::create::tests::a_session_env_key_naming_a_human_only_opt_in_refuses_the_create ... ok
+test project_validate::create::tests::an_empty_create_takes_the_defaults ... ok
+test project_validate::create::tests::the_chain_refuses_in_the_reference_order_one_fault_at_a_time ... ok
+test project_validate::create::tests::only_a_literal_true_sets_no_gate_by_design ... ok
+test project_validate::create::tests::the_config_error_is_prefixed_and_a_card_policy_id_that_matches_no_card_is_refused ... ok
+test project_validate::create::tests::the_triple_check_runs_last_with_the_foreign_context ... ok
+test project_validate::lists::tests::a_blank_deny_glob_refuses_the_whole_array_and_an_empty_array_is_the_opt_out ... ok
+test project_validate::lists::tests::a_reference_repo_is_expanded_absolute_and_a_git_repository_and_the_first_bad_entry_is_named ... ok
+test project_validate::lists::tests::another_users_tilde_is_left_as_typed_and_so_refused_as_not_absolute ... ok
+test project_validate::lists::tests::deny_globs_are_stored_exactly_as_given_not_trimmed ... ok
+test project_validate::lists::tests::deny_globs_must_be_an_array_of_strings ... ok
+test project_validate::lists::tests::reference_repos_must_be_an_array_of_strings ... ok
+test project_validate::prompt_lint::tests::a_name_segment_overlapping_an_earlier_non_segment_match_is_still_found ... ok
+test project_validate::prompt_lint::tests::a_path_matches_as_a_substring_with_either_slash_style ... ok
+test project_validate::prompt_lint::tests::a_name_counts_as_a_whole_path_segment_or_a_pickup_argument_never_a_bare_substring ... ok
+test project_validate::prompt_lint::tests::a_pickup_name_ending_in_a_non_word_character_needs_a_word_character_after_it ... ok
+test project_validate::prompt_lint::tests::only_a_field_that_really_changed_from_a_non_empty_value_is_linted ... ok
+test project_validate::prompt_lint::tests::every_agent_with_a_stale_prompt_is_named_in_order_and_an_empty_prompt_is_skipped ... ok
+test project_validate::prompt_lint::tests::the_name_match_is_case_sensitive_and_a_regex_character_in_it_is_literal ... ok
+test project_validate::rebind::tests::a_live_worktree_session_blocks_a_rebind_with_the_rebind_text ... ok
+test project_validate::rebind::tests::a_reserved_project_is_barred_whatever_its_path ... ok
+test project_validate::rebind::tests::a_reserved_project_is_refused_unless_a_human_asked ... ok
+test project_validate::rebind::tests::a_target_a_manager_may_never_start_in_is_refused_while_a_manager_lives ... ok
+test project_validate::rebind::tests::an_alias_of_the_home_through_a_link_is_barred ... ok
+test project_validate::rebind::tests::an_unknown_project_skips_the_project_gates_but_not_the_repository_check ... ok
+test project_validate::rebind::tests::any_live_worktree_session_blocks_and_is_named_in_the_text_and_the_body ... ok
+test project_validate::rebind::tests::the_filesystem_root_is_an_ancestor_of_the_home ... ok
+test project_validate::rebind::tests::the_daemon_home_and_its_ancestors_are_barred_and_an_unrelated_directory_is_not ... ok
+test project_validate::rebind::tests::the_target_must_be_an_existing_git_repository ... ok
+test project_validate::repos::tests::a_key_must_be_a_non_blank_string ... ok
+test project_validate::repos::tests::a_diff_lists_added_removed_and_changed_keys_sorted_as_javascript_sorts ... ok
+test project_validate::repos::tests::a_gate_command_is_a_non_blank_string_with_a_step_and_a_state_only_step_draws_a_warning ... ok
+test project_validate::repos::tests::a_path_is_expanded_and_stored_in_its_canonical_form_with_the_key_trimmed ... ok
+test project_validate::repos::tests::a_key_that_is_reserved_or_not_a_path_segment_is_refused ... ok
+test project_validate::repos::tests::a_key_shaped_like_a_stale_leftover_or_a_task_worktree_is_refused_unless_it_is_already_stored ... ok
+test project_validate::repos::tests::a_registry_path_is_stored_and_compared_in_its_real_form ... ok
+test project_validate::repos::tests::a_path_must_be_non_blank_absolute_an_existing_repo_and_distinct ... ok
+test project_validate::repos::tests::keys_must_be_unique_and_not_differ_only_by_case ... ok
+test project_validate::repos::tests::the_nudge_names_what_changed_and_a_lead_also_names_the_project ... ok
+test project_validate::repos::tests::the_landing_check_command_has_its_own_refusals_and_warning_and_comes_after_no_gate_by_design ... ok
+test project_validate::repos::tests::the_registry_must_be_an_array_of_objects ... ok
+test project_validate::repos::tests::the_stored_entry_keeps_the_reference_key_order_and_drops_unknown_fields ... ok
+test config_routes::tests::two_project_patches_of_different_keys_both_survive ... ok
+
+test result: ok. 51 passed; 0 failed; 0 ignored; 0 measured; 682 filtered out; finished in 4.58s
+
+EXIT-tests-gateway=0
+EXIT=0
+EXIT=0

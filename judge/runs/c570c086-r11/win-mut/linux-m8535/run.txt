@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=14817712KB min=2621440KB waited=0s at 2026-12-18T02:58:39.574Z
+OK   m8535-stale-request-refires-every-pass  exit=1  killed (rule-3 confirmed) by stale-requests-of-a-busy-asker-escalate-as-one-event-each-in-one-pass-once-only-and-a-cancelled-one-never: x (2) after a later pass escalated the marker, each earlier Request still has exactly one event -- expected [1,1,1] got [2,2,2]  105s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

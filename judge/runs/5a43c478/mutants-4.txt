@@ -1,0 +1,28 @@
+RAM-GATE FreePhysicalMemory=3129920KB min=524288KB waited=0s at 2026-12-13T10:23:55.810Z
+judgebox run, commit 521786fe5cc61e256c44439643060a52aa53e792 tree ecce50ef10f71f705c1e1d21b7ffec17b54ee95f (card 5a43c478, leg mutants-fix2, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/5a43c478/mutants-fix2.json 
+MEM MemAvailable: 11083540 kB
+== control (unmutated): loom lib a_shallow_checkout_whose_head_is_the_build  ran=1 failed=0
+== m7379 shallow-file-hidden-from-the-staleness-reads  file=crates/loom/src/deploy_staleness/git.rs  filter=a_shallow_checkout_whose_head_is_the_build
+-  self.sentinel_dir.clone(), None).honouring_shallow();
++  self.sentinel_dir.clone(), None);
+m7379 KILLED ran=1 failed=1
+test deploy_staleness::tests::a_shallow_checkout_whose_head_is_the_build_reads_current_and_never_could_not_measure ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 833 filtered out; finished in 2.48s
+thread 'deploy_staleness::tests::a_shallow_checkout_whose_head_is_the_build_reads_current_and_never_could_not_measure' (1586341) panicked at crates/loom/src/deploy_staleness/tests.rs:71:18:
+== control (unmutated): loom build_script a_branch_moved_from_another_worktree  ran=1 failed=0
+== m7380 branch-reflog-not-watched  file=crates/loom/build.rs  filter=a_branch_moved_from_another_worktree
+-          paths.extend(path_of(&format!("logs/{reference}")));
+
++  
+m7380 BAD-SPEC old occurs 0 times
+== control (unmutated): loom lib a_configured_root_is_made_absolute  ran=1 failed=0
+== m7381 relative-configured-root-kept  file=crates/loom/src/deploy_staleness/source.rs  filter=a_configured_root_is_made_absolute
+-  let root = std::path::absolute(root).ok()?;
++  let root = root.to_path_buf();
+m7381 KILLED ran=1 failed=1
+test deploy_staleness::tests::a_configured_root_is_made_absolute_so_the_discovery_ceiling_is_never_relative ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 833 filtered out; finished in 0.00s
+thread 'deploy_staleness::tests::a_configured_root_is_made_absolute_so_the_discovery_ceiling_is_never_relative' (1593281) panicked at crates/loom/src/deploy_staleness/tests.rs:581:5:
+EXIT-mutants-fix2=0
+EXIT=0

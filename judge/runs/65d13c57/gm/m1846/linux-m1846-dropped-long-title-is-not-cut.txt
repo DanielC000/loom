@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=14995812KB min=2621440KB waited=0s at 2026-12-18T12:55:01.611Z
+OK   m1846-dropped-long-title-is-not-cut  exit=1  killed (rule-3 confirmed) by pty-kickoff-memory-drop-line-names-each-dropped-note-with-its-title-and-warns-about-a-cited-one: x a dropped note with a long title has the title cut with an ellipsis -- note-n6 — A very long title A very long title A very long title A very long t  71s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

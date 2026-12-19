@@ -1,0 +1,12 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  db-first-boot-without-the-dev-flag-seeds-the-platform-lead-profile-but-no-platform-home-or-auditor  a daemon booted with LOOM_DEV unset seeds every core profile and the platform-lead profile with role platform, does not seed the Platform-audit profile and has no dev Loom Platform home, and a second boot changes none of that  (9 checks, 3274ms)
+        x first boot: the Platform-audit profile is not seeded -- expected false got true
+        x second boot: the Platform-audit profile is not seeded -- expected false got true
+
+0/1 scenarios green (stopped at first red: --bail), 9 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+
+--- stderr ---
+(node:22640) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

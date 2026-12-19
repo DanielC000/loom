@@ -1,0 +1,20 @@
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+FAIL  mcp-lead-host-create-refuses-key-material-and-creates-nothing  the Lead's host_create refuses a privateKey or a passphrase argument as an unknown key before anything runs and creates no host and no connection, while the same call without one registers the host and answers only the public key line  (8 checks, 7820ms)
+        x (privateKey) the whole refusal -- expected {"isError":true,"data":"MCP error -32602: Input validation error: Invalid arguments for tool host_create: [\n  {\n    \"code\": \"unrecognized_keys\",\n    \"keys\": [\n      \"privateKey\"\n    ],\n    \"path\": [],\n    \"message\": \"Unrecognized param(s): privateKey. Valid params: name, address, got {"isError":false,"data":{"host":{"id":"2206f892-a6e2-488b-ac55-5050aa943943","kind":"ssh","connectionId":"ad5a97bd-db85-4c4a-a81a-1af8bf098122","createdAt":"2026-12-04T21:45:43.025Z","updatedAt":"2026-12-04T21:45:43.025Z","name":"host-7564-mx9ij0h2-1","osFamily":"linux","lanes":1,"ramFloorMb":2048,"
+        x (passphrase) the whole refusal -- expected {"isError":true,"data":"MCP error -32602: Input validation error: Invalid arguments for tool host_create: [\n  {\n    \"code\": \"unrecognized_keys\",\n    \"keys\": [\n      \"passphrase\"\n    ],\n    \"path\": [],\n    \"message\": \"Unrecognized param(s): passphrase. Valid params: name, address, got {"isError":false,"data":{"error":"a host named \"host-7564-mx9ij0h2-1\" already exists"}}
+        x (refused) host_list is unchanged -- expected [] got [{"id":"2206f892-a6e2-488b-ac55-5050aa943943","name":"host-7564-mx9ij0h2-1","kind":"ssh","connectionId":"ad5a97bd-db85-4c4a-a81a-1af8bf098122","osFamily":"linux","lanes":1,"ramFloorMb":2048,"workDir":null,"pathPrefix":null,"createdAt":"2026-12-04T21:45:43.025Z","updatedAt":"2026-12-04T21:45:43.025Z"
+        x (refused) no connection was created -- expected [] got [{"id":"ad5a97bd-db85-4c4a-a81a-1af8bf098122","name":"host:host-7564-mx9ij0h2-1","host":"192.0.2.1","authScheme":"ssh","projectId":null,"createdAt":"2026-12-04T21:45:43.024Z","port":22,"user":"judge","hostKeyFingerprint":"SHA256:XvMHQ3ElVPDSdcyJgK9eAZicW7bSCNGf53Nuh6TzYUs","readOnly":true,"shellSynt
+        x (control) the same call without a key registers the host -- {"error":"a host named \"host-7564-mx9ij0h2-1\" already exists"}
+        x (control) it answers the public key line and no private key material -- {"error":"a host named \"host-7564-mx9ij0h2-1\" already exists"}
+        ! TypeError: Cannot read properties of undefined (reading 'id') |     at Object.run (file:///D:/a/loom/loom/judge/scenarios/b1-reach.mjs:290:94) |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5) |     at async runScenarios (file:///D:/a/loom/loom/judge/lib/runner.mjs:280:9)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 8 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:7564) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] mcp-lead-host-create-refuses-key-material-and-creates-nothing: kept <home>\AppData\Local\Temp\judge-failures\mcp-lead-host-create-refuses-key-material-and-creates-nothing-1796420743149.log
+
+EXIT=1

@@ -1,0 +1,16 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  merge-quarantine-boot-keeps-a-contaminated-latch-and-a-genuine-latch-of-two-registered-repositories-apart-when-the-contaminated-one-is-read-first  a latch that names another registered repository's key in its list field is read BEFORE that repository's own genuine latch: at boot each stays armed at its own key alone, neither carries the other's token, a clear of the genuine one frees only it and the other stays held  (7 checks, 4191ms)
+        x (boot) both repositories are listed once, F armed at its own key alone and Y at its own key alone -- expected [["<home>\\AppData\\Local\\Temp\\ljr-YsTBfn","<home>\\AppData\\Local\\Temp\\ljr-sORPwz"],["909e243fb7a4c84ffa429b21"],["15923473ccafaae6afc313b1"]] got [["<home>\\AppData\\Local\\Temp\\ljr-sORPwz"],["15923473ccafaae6afc313b1","909e243fb7a4c84ffa429b21"],[]]
+        x (clear F) Y is still held, listed at its own key, and its file still holds its token -- expected [["<home>\\AppData\\Local\\Temp\\ljr-YsTBfn"],["15923473ccafaae6afc313b1"],["tok-y"]] got [[],[],null]
+        x (clear Y) clearing Y lifts it and no latch file is left -- expected [true,["<home>\\AppData\\Local\\Temp\\ljr-YsTBfn"],[]] got [true,[],[]]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 7 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:9276) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] merge-quarantine-boot-keeps-a-contaminated-latch-and-a-genuine-latch-of-two-registered-repositories-apart-when-the-contaminated-one-is-read-first: kept <home>\AppData\Local\Temp\judge-failures\merge-quarantine-boot-keeps-a-contaminated-latch-and-a-genuine-latch-of-two-regi-1795869964862.log
+
+EXIT=1

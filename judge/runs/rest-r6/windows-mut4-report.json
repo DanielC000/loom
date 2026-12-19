@@ -1,0 +1,266 @@
+[
+ {
+  "id": "m2545-a-delivered-chat-reply-leaves-the-alert-armed",
+  "firstPass": "killed",
+  "scenario": "rest-companion-status-flips-to-alerting-after-twenty-turns-without-a-reply-records-one-event-and-a-landed-reply-clears-it",
+  "check": "(7) a landed chat_reply clears the flag and the alert turn -- expected [false,null] got [true,21]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(7) a landed chat_reply clears the flag and the alert turn -- expected [false,null] got [true,21]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(7) a landed chat_reply clears the flag and the alert turn -- expected [false,null] got [true,21]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "754c9495e7e504d3e732f6ab23e087ed1ab34958",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-24T05:34:35.462Z"
+ },
+ {
+  "id": "m2546-usage-counts-a-repeated-message-id-twice",
+  "firstPass": "killed",
+  "scenario": "rest-usage-sessions-history-aggregates-the-exit-samples-by-project-agent-day-and-session-and-clamps-its-window",
+  "check": "(1) the totals carry the token sums with the repeated message id counted once, the priced cost and the cache hit ratio -- expected {\"samples\":3,\"inputTokens\":13400,\"outputTokens\":3600,\"cacheCreationTo",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) the totals carry the token sums with the repeated message id counted once, the priced cost and the cache hit ratio -- expected {\"samples\":3,\"inputTokens\":13400,\"outputTokens\":3600,\"cacheCreationTo",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) the totals carry the token sums with the repeated message id counted once, the priced cost and the cache hit ratio -- expected {\"samples\":3,\"inputTokens\":13400,\"outputTokens\":3600,\"cacheCreationTo",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "754c9495e7e504d3e732f6ab23e087ed1ab34958",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-24T05:34:35.462Z"
+ },
+ {
+  "id": "m2547-usage-by-project-ranks-cheapest-first",
+  "firstPass": "killed",
+  "scenario": "rest-usage-sessions-history-aggregates-the-exit-samples-by-project-agent-day-and-session-and-clamps-its-window",
+  "check": "(1) byProject lists the dearer project first with its name and the same measures -- expected [{\"projectId\":\"d7e90adb-1a95-49b3-a36b-4f92e17b33e7\",\"projectName\":\"usage-b-23656-mwud1o23-2\",\"samples\":1,\"",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) byProject lists the dearer project first with its name and the same measures -- expected [{\"projectId\":\"844475af-27e5-4455-8f6c-3390917fa16d\",\"projectName\":\"usage-b-17952-mwud20ub-2\",\"samples\":1,\"",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) byProject lists the dearer project first with its name and the same measures -- expected [{\"projectId\":\"fcca05d9-2695-490b-bc05-70e0ad10ae40\",\"projectName\":\"usage-b-11192-mwud2dii-2\",\"samples\":1,\"",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "754c9495e7e504d3e732f6ab23e087ed1ab34958",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-24T05:34:35.462Z"
+ },
+ {
+  "id": "m2548-usage-since-is-not-floored-at-a-year",
+  "firstPass": "killed",
+  "scenario": "rest-usage-sessions-history-aggregates-the-exit-samples-by-project-agent-day-and-session-and-clamps-its-window",
+  "check": "(5) a since older than a year is floored at about a year back -- expected true got false",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(5) a since older than a year is floored at about a year back -- expected true got false",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(5) a since older than a year is floored at about a year back -- expected true got false",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "754c9495e7e504d3e732f6ab23e087ed1ab34958",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-24T05:34:35.462Z"
+ },
+ {
+  "id": "m2549-usage-task-partition-without-a-project-filter",
+  "firstPass": "killed",
+  "scenario": "rest-usage-sessions-history-aggregates-the-exit-samples-by-project-agent-day-and-session-and-clamps-its-window",
+  "check": "(3) the task partition is not added without a project filter -- expected [false,false] got [true,true]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(3) the task partition is not added without a project filter -- expected [false,false] got [true,true]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(3) the task partition is not added without a project filter -- expected [false,false] got [true,true]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "754c9495e7e504d3e732f6ab23e087ed1ab34958",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-24T05:34:35.462Z"
+ },
+ {
+  "id": "m2550-usage-project-filter-is-ignored",
+  "firstPass": "killed",
+  "scenario": "rest-usage-sessions-history-aggregates-the-exit-samples-by-project-agent-day-and-session-and-clamps-its-window",
+  "check": "(2) a project filter narrows the totals and every breakdown to that project and echoes it -- expected [\"6dd049ce-d82c-4996-af09-b2de78d3095b\",{\"samples\":2,\"inputTokens\":3400,\"outputTokens\":1600,\"cache",
+  "error": "TypeError: Cannot read properties of undefined (reading 'costUsd') |     at money (fil<repo>/judge/scenarios/b1-rest-r6-usage.mjs:9:51) |     at Object.run (fil<repo>/judge/scenarios/b1-rest-r6-usage.",
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(2) a project filter narrows the totals and every breakdown to that project and echoes it -- expected [\"e20f4a65-8e07-4315-a4b6-383c831e83e6\",{\"samples\":2,\"inputTokens\":3400,\"outputTokens\":1600,\"cache",
+     "error": "TypeError: Cannot read properties of undefined (reading 'costUsd') |     at money (fil<repo>/judge/scenarios/b1-rest-r6-usage.mjs:9:51) |     at Object.run (fil<repo>/judge/scenarios/b1-rest-r6-usage."
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(2) a project filter narrows the totals and every breakdown to that project and echoes it -- expected [\"0bc16c4c-68d6-4e76-ade7-c346b4fb9903\",{\"samples\":2,\"inputTokens\":3400,\"outputTokens\":1600,\"cache",
+     "error": "TypeError: Cannot read properties of undefined (reading 'costUsd') |     at money (fil<repo>/judge/scenarios/b1-rest-r6-usage.mjs:9:51) |     at Object.run (fil<repo>/judge/scenarios/b1-rest-r6-usage."
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "754c9495e7e504d3e732f6ab23e087ed1ab34958",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-24T05:34:35.462Z"
+ }
+]

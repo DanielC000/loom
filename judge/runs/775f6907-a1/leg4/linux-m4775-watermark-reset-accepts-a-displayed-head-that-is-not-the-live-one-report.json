@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m4775-watermark-reset-accepts-a-displayed-head-that-is-not-the-live-one",
+  "firstPass": "killed",
+  "scenario": "rest-mainline-watermark-reset-clears-audits-and-adopts-the-live-head",
+  "check": "(I) a displayed branch that differs from the live checkout is a 409 -- expected [409,{\"error\":\"The checked-out branch changed since you loaded this page; reload and check again before re-adopting.\"}] got [200,{\"reset\":true,\"adopted\":{\"branch\":\"master\",\"sha\":\"022a5ca8e9ff",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(I) a displayed branch that differs from the live checkout is a 409 -- expected [409,{\"error\":\"The checked-out branch changed since you loaded this page; reload and check again before re-adopting.\"}] got [200,{\"reset\":true,\"adopted\":{\"branch\":\"master\",\"sha\":\"25c1e4a46df8",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(I) a displayed branch that differs from the live checkout is a 409 -- expected [409,{\"error\":\"The checked-out branch changed since you loaded this page; reload and check again before re-adopting.\"}] got [200,{\"reset\":true,\"adopted\":{\"branch\":\"master\",\"sha\":\"a2b07703cb5e",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "79548f9142fb8f5ee2da151007e0d9e2f1f59798",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-04T19:42:18.273Z"
+ }
+]

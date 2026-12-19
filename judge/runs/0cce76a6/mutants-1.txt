@@ -1,0 +1,36 @@
+RAM-GATE FreePhysicalMemory=4330180KB min=524288KB waited=1s at 2026-12-16T09:46:45.781Z
+judgebox run, commit 43932fe1168434500cf7bb01c85343382b8466d8 tree bcf23434baf7dc58d4da9d7d7076ad4bbb887d9d (card 0cce76a6, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 8634400 kB
+== control (unmutated): loom lib orchestration::tests::an_enabled_runner  ran=1 failed=0
+== w01 scheduler-started-without-the-gates  file=crates/loom/src/orchestration.rs  filter=orchestration::tests::an_enabled_runner
+-  scheduler::boot(settings, store.clone(), schedule_host, next_fire, Some(gates), draining.child_token());
++  { drop(gates); scheduler::boot(settings, store.clone(), schedule_host, next_fire, None, draining.child_token()) };
+w01 KILLED ran=1 failed=1
+test orchestration::tests::an_enabled_runner_with_the_gates_starts_fires_a_due_schedule_and_the_status_says_so ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1085 filtered out; finished in 30.28s
+thread 'orchestration::tests::an_enabled_runner_with_the_gates_starts_fires_a_due_schedule_and_the_status_says_so' (776139) panicked at crates/loom/src/orchestration/tests.rs:195:13:
+== control (unmutated): loom lib orchestration::tests::a_due_wake_resumes  ran=1 failed=0
+== w02 wake-ticker-never-runs  file=crates/loom/src/orchestration.rs  filter=orchestration::tests::a_due_wake_resumes
+-  wakes.run(every).await;
++  drop((wakes, every));
+w02 KILLED ran=1 failed=1
+test orchestration::tests::a_due_wake_resumes_its_session_and_is_delivered_through_the_wiring ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1085 filtered out; finished in 30.25s
+thread 'orchestration::tests::a_due_wake_resumes_its_session_and_is_delivered_through_the_wiring' (777154) panicked at crates/loom/src/orchestration/tests.rs:81:76:
+== control (unmutated): loom lib orchestration::tests::a_disabled_runner  ran=1 failed=0
+== w03 status-says-running-whatever-the-runner  file=crates/loom/src/orchestration.rs  filter=orchestration::tests::a_disabled_runner
+-  matches!(self.scheduler, Booted::Running(_))
++  true
+w03 KILLED ran=1 failed=1
+test orchestration::tests::a_disabled_runner_starts_nothing_while_the_wake_ticker_still_runs_and_the_status_says_so ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1085 filtered out; finished in 0.17s
+thread 'orchestration::tests::a_disabled_runner_starts_nothing_while_the_wake_ticker_still_runs_and_the_status_says_so' (780463) panicked at crates/loom/src/orchestration/tests.rs:282:5:
+== w04 status-says-not-running-whatever-the-runner  file=crates/loom/src/orchestration.rs  filter=orchestration::tests::an_enabled_runner
+-  OrchestrationContext { pause: self.pause(), scheduler_enabled: tickers.scheduler_running() }
++  OrchestrationContext { pause: self.pause(), scheduler_enabled: { let _ = tickers; false } }
+w04 KILLED ran=1 failed=1
+test orchestration::tests::an_enabled_runner_with_the_gates_starts_fires_a_due_schedule_and_the_status_says_so ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1085 filtered out; finished in 0.32s
+thread 'orchestration::tests::an_enabled_runner_with_the_gates_starts_fires_a_due_schedule_and_the_status_says_so' (780895) panicked at crates/loom/src/orchestration/tests.rs:265:5:
+EXIT-mutants=0
+EXIT=0

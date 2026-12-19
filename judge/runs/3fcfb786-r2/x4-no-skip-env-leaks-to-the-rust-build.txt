@@ -1,0 +1,98 @@
+RAM-GATE FreePhysicalMemory=3989020KB min=2621440KB waited=1s at 2026-12-05T15:07:48.714Z
+PASS request: a valid cargo request is accepted
+PASS request: a valid workspace cargo request is accepted
+PASS request: a valid scenarios request is accepted
+PASS request: cargo with neither packages nor workspace refused
+PASS request: cargo with both packages and workspace refused
+PASS request: workspace false refused
+PASS request: a crate name with a shell metacharacter refused
+PASS request: an uppercase crate name refused
+PASS request: a repeated crate refused
+PASS request: an empty package list refused
+PASS request: 17 packages refused
+PASS request: a test filter that is an option refused
+PASS request: a test filter with a space refused
+PASS request: an expectTests name with a slash refused
+PASS request: shards in cargo mode refused
+PASS request: mutants in cargo mode refused
+PASS request: scenarios in cargo mode refused
+PASS request: a cargo-only key in scenarios mode refused (packages)
+PASS request: a cargo-only key in scenarios mode refused (expectTests)
+PASS request: a cargo-only key in full mode refused
+PASS request: target in cargo mode refused
+PASS request: scenarios without a target refused
+PASS request: an unknown target refused
+PASS request: scenarios mode without ids refused
+PASS request: a scenario id that is an option refused
+PASS request: 65 scenario ids refused
+PASS request: shards in scenarios mode refused
+PASS request: wholeControl in scenarios mode refused
+PASS request: an unknown mode names the modes
+PASS request: the existing full and mutants requests are still accepted
+PASS plan: cargo plans one job per os, named by os and mode only
+PASS plan: cargo jobs run on the pinned runners and carry a timeout
+PASS plan: a workspace job carries workspace and no packages
+PASS plan: scenarios plans one job per os, named by os and mode only
+PASS plan: scenarios jobs carry the target and the exact ids
+PASS plan: no job name carries a crate, a filter or a scenario id
+PASS plan: a single-os cargo request plans one job
+PASS steps: a cargo job is one step into <name>.txt
+PASS steps: cargo test always carries --locked
+PASS steps: the packages become -p flags in request order
+PASS steps: a package job has no --workspace
+PASS steps: a workspace job passes --workspace and no -p
+PASS steps: the test filter comes after a lone -- and every cargo flag before it
+PASS steps: a cargo job runs with LOOM_TEST_NO_SKIP=1
+FAIL steps: no other job gets LOOM_TEST_NO_SKIP 
+PASS steps: no filter, no --
+PASS steps: cargo output is colourless and progress-free so no escape code hides a path from the scrubber
+PASS steps: the cargo test cap is under the job's timeout
+PASS steps: a target-rust scenarios job builds first, then judges
+PASS steps: a failed Rust build stops the job before the judge
+PASS steps: the judge gets the exact ids and one shard process
+PASS steps: a target-rust judge step sets JUDGE_TARGET=rust
+PASS steps: JUDGE_DAEMON_CMD is a JSON array naming the built binary
+PASS steps: the binary is loom.exe on win32 and loom elsewhere
+PASS steps: a target-ts scenarios job is one judge step with no Rust env and no cargo
+PASS steps: the box's target-less scenarios job is the same as target ts
+PASS cargo-log: a run with passing tests and no expectation is clean
+PASS cargo-log: totals are summed over every test result line
+PASS cargo-log: a log with no test result line is refused
+PASS cargo-log: 0 tests run is refused
+PASS cargo-log: an expected test that ran ok is accepted
+PASS cargo-log: an expected test that never ran is refused by name
+PASS cargo-log: an expected test that is ignored is refused and says ignored
+PASS cargo-log: a red run is not a problem: an expected test that FAILED is a verdict, not a refusal
+PASS cargo-log: the failed test names are listed in full
+PASS cargo-log: a log with CRLF line ends is read the same
+PASS cargo-log: a test with ignored in its name that ran ok is not ignored
+PASS make-snapshot: a cargo and a scenarios request each make a snapshot
+PASS collect: a complete cargo run is collected
+PASS collect: SUMMARY names the cargo scope
+PASS collect: SUMMARY gives each cargo job's test counts
+PASS collect: SUMMARY gives each cargo job's recorded link capabilities
+PASS collect: every collected cargo path is far under the 200-character limit
+PASS collect: a cargo job that ran 0 tests is refused and writes nothing
+PASS collect: an expected test that never ran is refused
+PASS collect: an expected test that is ignored is refused and says so
+PASS collect: a red cargo job is collected, not refused, so a mutant's kill is citable
+PASS collect: SUMMARY gives the red job's EXIT and the full names of its failed tests
+PASS collect: a job the hard cap killed is collected for its log and flagged incomplete, never refused as a log with no test result
+PASS collect: a cargo log with no test result line is refused
+PASS collect: a complete Rust scenarios run is collected
+PASS collect: SUMMARY names the scenarios scope
+PASS collect: a Rust scenarios job without its cargo build log is refused
+PASS collect: a cargo build log with no EXIT= line is refused
+PASS privacy: a cargo-shaped line under the runner's home keeps its path tail, loses the home and the user name
+PASS privacy: a bare user name that survives scrubbing refuses the leg (exit 211) and leaves it out of the log
+PASS hard cap: gated-run --run-s kills a hung command and still writes its log with RUN-TIMEOUT and EXIT=124
+PASS hard cap: on Windows the whole process tree is killed, a grandchild included
+PASS links: the probe answers ok or failed for each link kind
+PASS links: the probe leaves nothing behind
+PASS links: an unusable scratch base is reported unavailable, never thrown
+PASS links: provenance records the file symlink and junction outcome and the Rust toolchain versions
+PASS workflow: the job timeout comes from the matrix with the old 350 as the default
+PASS workflow: the Rust toolchain is pinned once and installed for cargo and Rust-scenarios jobs only
+PASS workflow: a cargo job skips the pnpm install and build, every other job runs them
+modes-selftest: 1 FAILED
+EXIT=1

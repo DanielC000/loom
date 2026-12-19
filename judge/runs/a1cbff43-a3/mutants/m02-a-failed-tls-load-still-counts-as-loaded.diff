@@ -1,0 +1,13 @@
+diff --git a/crates/loom-gateway/src/listener/mod.rs b/crates/loom-gateway/src/listener/mod.rs
+index 339e3db78..8dda9de7a 100644
+--- a/crates/loom-gateway/src/listener/mod.rs
++++ b/crates/loom-gateway/src/listener/mod.rs
+@@ -94,7 +94,7 @@ pub async fn bind_remote(cfg: &RemoteAccessConfig, token_exists: bool, loopback_
+         None => None,
+     };
+     let https_active = acceptor.is_some();
+-    let mut reasons = remote_listener_refusal_reasons(cfg, token_exists, https_active);
++    let mut reasons = remote_listener_refusal_reasons(cfg, token_exists, true);
+     let port = resolve_remote_port(cfg, loopback_port);
+     match port {
+         Some(port) if port == loopback_port => {

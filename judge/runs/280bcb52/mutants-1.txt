@@ -1,0 +1,61 @@
+RAM-GATE FreePhysicalMemory=4931428KB min=524288KB waited=0s at 2026-12-10T08:47:42.825Z
+judgebox run, commit 75548689504bc1c404a211fae306101952aacec0 tree d2541d2ba49957aad56f22f3a54ccda16d250625 (card 280bcb52, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3400 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/280bcb52/mutants.json m6746 m6747 m6748 m6749 m6750 m6751
+MEM MemAvailable: 10725032 kB
+== control (unmutated): loom-keys lib encrypt_refuses_to_create_a_key_while_rows_are_sealed  ran=1 failed=0
+== m6746 encrypt-never-asks-whether-rows-are-sealed  file=crates/loom-keys/src/envelope.rs  filter=encrypt_refuses_to_create_a_key_while_rows_are_sealed
+-      if sealed.has_sealed_secret_rows().map_err(|_| KeysError::ProbeFailed)? {
++      if false && sealed.has_sealed_secret_rows().map_err(|_| KeysError::ProbeFailed)? {
+m6746 KILLED ran=1 failed=1
+test envelope::tests::encrypt_refuses_to_create_a_key_while_rows_are_sealed_and_creates_no_file_or_directory ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 69 filtered out; finished in 1.68s
+thread 'envelope::tests::encrypt_refuses_to_create_a_key_while_rows_are_sealed_and_creates_no_file_or_directory' (2531111) panicked at crates/loom-keys/src/envelope.rs:565:13:
+  left: Ok("v1:1BZbak/jbuCXO28f:EbFWyGAkEDSHwj2xlPeuug==:HrKFWNn8")
+ right: Err(EncryptRefused)
+== control (unmutated): loom-keys lib encrypt_with_no_sealed_rows_creates_the_key_as_before  ran=1 failed=0
+== m6747 the-sealed-row-answer-is-inverted  file=crates/loom-keys/src/envelope.rs  filter=encrypt_with_no_sealed_rows_creates_the_key_as_before
+-      if sealed.has_sealed_secret_rows().map_err(|_| KeysError::ProbeFailed)? {
++      if !sealed.has_sealed_secret_rows().map_err(|_| KeysError::ProbeFailed)? {
+m6747 KILLED ran=1 failed=1
+test envelope::tests::encrypt_with_no_sealed_rows_creates_the_key_as_before ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 69 filtered out; finished in 0.45s
+thread 'envelope::tests::encrypt_with_no_sealed_rows_creates_the_key_as_before' (2533048) panicked at crates/loom-keys/src/envelope.rs:573:9:
+== control (unmutated): loom-keys lib encrypt_with_an_existing_key_never_asks_the_probe  ran=1 failed=0
+== m6748 the-probe-is-asked-before-an-existing-key-is-read  file=crates/loom-keys/src/envelope.rs  filter=encrypt_with_an_existing_key_never_asks_the_probe
+-      if let Some(existing) = read_key_if_present(path)? {
++      if sealed.has_sealed_secret_rows().is_err() {
+        return Err(KeysError::ProbeFailed);
+    }
+    if let Some(existing) = read_key_if_present(path)? {
+m6748 KILLED ran=1 failed=1
+test envelope::tests::encrypt_with_an_existing_key_never_asks_the_probe ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 69 filtered out; finished in 0.01s
+thread 'envelope::tests::encrypt_with_an_existing_key_never_asks_the_probe' (2534917) panicked at crates/loom-keys/src/envelope.rs:554:13:
+== control (unmutated): loom-store lib each_of_the_five_columns_alone_counts  ran=1 failed=0
+== m6749 a-tokenless-companion-counts-as-sealed  file=crates/loom-store/src/sealed.rs  filter=each_of_the_five_columns_alone_counts
+-  OR EXISTS(SELECT 1 FROM companion_config WHERE bot_token_blob IS NOT NULL AND bot_token_blob != '')
++  OR EXISTS(SELECT 1 FROM companion_config WHERE bot_token_blob IS NOT NULL)
+m6749 KILLED ran=1 failed=1
+test sealed::tests::each_of_the_five_columns_alone_counts_and_empty_or_null_does_not ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 923 filtered out; finished in 0.25s
+thread 'sealed::tests::each_of_the_five_columns_alone_counts_and_empty_or_null_does_not' (2543448) panicked at crates/loom-store/src/sealed.rs:65:17:
+  left: true
+ right: false
+== control (unmutated): loom-keys lib a_key_path_that_is_a_directory_is_a_path_free_read_failure  ran=1 failed=0
+== m6750 the-os-error-code-is-dropped-from-the-key-file-message  file=crates/loom-keys/src/error.rs  filter=a_key_path_that_is_a_directory_is_a_path_free_read_failure
+-  code.map(|c| format!(" (os error {c})")).unwrap_or_default()
++  { let _ = code; String::new() }
+m6750 KILLED ran=1 failed=1
+test envelope::tests::a_key_path_that_is_a_directory_is_a_path_free_read_failure_keeping_kind_and_os_code ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 69 filtered out; finished in 0.00s
+thread 'envelope::tests::a_key_path_that_is_a_directory_is_a_path_free_read_failure_keeping_kind_and_os_code' (2544455) panicked at crates/loom-keys/src/envelope.rs:635:9:
+== control (unmutated): loom-keys lib a_key_directory_that_cannot_be_written_is_a_path_free_unwritable_refusal  ran=1 failed=0
+== m6751 a-failed-key-write-is-reported-as-a-failed-read  file=crates/loom-keys/src/envelope.rs  filter=a_key_directory_that_cannot_be_written_is_a_path_free_unwritable_refusal
+-  KeysError::key_file_io(KeyFileOp::Write, error)
++  KeysError::key_file_io(KeyFileOp::Read, error)
+m6751 KILLED ran=1 failed=1
+test envelope::tests::a_key_directory_that_cannot_be_written_is_a_path_free_unwritable_refusal_and_leaves_nothing ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 69 filtered out; finished in 0.00s
+thread 'envelope::tests::a_key_directory_that_cannot_be_written_is_a_path_free_unwritable_refusal_and_leaves_nothing' (2544914) panicked at crates/loom-keys/src/envelope.rs:674:9:
+EXIT-mutants=0
+EXIT=0

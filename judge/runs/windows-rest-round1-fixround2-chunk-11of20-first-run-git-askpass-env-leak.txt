@@ -1,0 +1,47 @@
+chunk 11/20: 19 of 389 scenarios
+audit-and-card-policy-reads
+companion-session-state-scope-and-order
+db-legacy-config-history-masks-cleartext-secrets
+mcp-connection-plain-http-opt-in-is-for-private-hosts-only
+orch-manager-writes-stay-inside-its-own-project
+companion-write-routes-refuse-a-non-assistant-session
+cli-stop-identifies-a-daemon-launched-through-a-cmd-shim
+setup-templates-bind-bundled-profiles-and-gate-collisions
+ws-companion-in-app-chat
+contract-manager-continuation-text
+e2e-board-stale-save-and-defer-release
+e2e-settings-project-repos-and-reference-repos
+mcp-auth-required
+merge-quarantine-batch-candidate-commit-raise
+orch-worker-self-check-gate
+platform-project-init-archive-and-templates
+rest-skills-seeded
+session-archive-list-restore-and-delete
+surfaces-reserved-home-and-elevated-rig-asymmetry
+
+(node:24880) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  audit-and-card-policy-reads  audit timelines and card-policy views answer 404 for unknown ids and an empty shape for a card with no policy, and waivers validate their body  (13 checks, 2039ms)
+PASS  companion-session-state-scope-and-order  sessions_status state live equals the default, exited and all stay inside the granted project, and an exited page is capped newest first with a true total  (15 checks, 29599ms)
+PASS  db-legacy-config-history-masks-cleartext-secrets  config history rows written before masking existed have their sessionEnv values and alert-webhook url masked in place at boot, in the route and in the stored bytes, siblings and row counts untouched, and a second boot changes nothing  (42 checks, 5173ms)
+PASS  mcp-connection-plain-http-opt-in-is-for-private-hosts-only  a connection's plain-http opt-in defaults off, is accepted only for a private or loopback host form without a default port or a scheme, rejects a public literal or a non-boolean on create and on edit, and no agent tool surface can manage connections  (17 checks, 17472ms)
+PASS  orch-manager-writes-stay-inside-its-own-project  a manager's agent, schedule and profile writes refuse a foreign project's agent or schedule, name the blocking foreign or archived reference on profile_delete, and leave the foreign state untouched  (25 checks, 8510ms)
+PASS  companion-write-routes-refuse-a-non-assistant-session  the companion bindings, allowed-senders and pairing writes refuse a worker session with 400 and an unknown session with 404, write nothing, and still accept an assistant session  (10 checks, 7382ms)
+PASS  cli-stop-identifies-a-daemon-launched-through-a-cmd-shim  on Windows a stand-in daemon launched through a hand-written .cmd shim whose directory prefix doubles the path separator in its live command line, with its own PID record and a shutdown hook that always answers 401, is identified by loom stop, reported as refused with 401, ended by the signal fallback and exit 0  (7 checks, 1253ms)
+PASS  setup-templates-bind-bundled-profiles-and-gate-collisions  applied template agents are bound to the existing bundled profiles with their roles, a human apply is allowed a field-carrying profile collision but never an elevated role, and a refused apply writes nothing  (13 checks, 2551ms)
+PASS  ws-companion-in-app-chat  an authenticated in-app chat socket records a user message in the companion log, and an unauthenticated upgrade is refused  (3 checks, 535ms)
+PASS  contract-manager-continuation-text  the continuation a recycled manager's successor receives is pinned in full  (4 checks, 25660ms)
+PASS  e2e-board-stale-save-and-defer-release  a title/body save with a stale baseVersion is a 409 carrying the current row; hold/defer state persists and releases  (15 checks, 281ms)
+PASS  e2e-settings-project-repos-and-reference-repos  project PATCH validates reference repos and registered repos; create refuses a bad reference repo by name  (22 checks, 1058ms)
+PASS  mcp-auth-required  an MCP mount refuses missing, wrong and cross-session tokens  (5 checks, 9955ms)
+FAIL  merge-quarantine-batch-candidate-commit-raise  an unconfirmed kill of a batch candidate's commit aborts the whole batch before any gate runs and latches the repo; main does not move, and after a clear the same batch lands both branches and runs its gate  (7 checks, 88457ms)
+        x the held batch's own verdict lands nothing and names the commit that could not be confirmed dead -- {"error":"canonical repo is QUARANTINED after an earlier operation's git process tree could not be confirmed dead (blocking repo '<home>\\AppData\\Local\\Temp\\ljr-KfvMPx', latch id '69f56c86f8b75dc1a3d03ddd', branch 'loom/fcb12c569249', entered 2026-11-17T16:58:12.698Z): commit landing 50350d2 could not be confirmed dead after a kill — on Windows this commonly happens with an ordinary sh-based hook (husky/lefthook/pre-commit) whose MSYS child process can't be confirmed dead; before clearing, check that no git/sh/hook process is still running for this repo (Git-for-Windows' bundled `usr/bin/ps.exe -W`, or Task Manager filtered by the hook's own tool name), then POST /internal/merge-quarantine/clear — refusing further canonical-repo mutations here until that kill is confirmed dead (auto-clears, same process only) or a human clears it: POST /internal/merge-quarantine/clear-by-path with {\"repoPath\":\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-KfvMPx\"} or {\"id\":\"69f56c86f8b75dc1a3d03ddd\"} (the project-resolved POST /internal/merge-quarantine/clear works only if a registered project's repo resolves to this entry)."}
+        ! TypeError: Cannot read properties of undefined (reading 'map') |     at Object.run (file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/5bd5c5582621/judge/scenarios/merge-quarantine.mjs:342:85) |     at process.processTicksAndRejections (node:internal/process/task_queues:105:5) |     at async runScenarios (file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/5bd5c5582621/judge/lib/runner.mjs:202:9)
+PASS  orch-worker-self-check-gate  run_gate runs the project's gate command in the worker's worktree and records it; without a gate command it says nothing ran; gate_status, gate_history, gate_queue and gate_cancel read it back  (19 checks, 49398ms)
+PASS  platform-project-init-archive-and-templates  project_init builds a project under the sanctioned base, project_archive soft-archives it and refuses the reserved home, template_apply stands up a template once  (24 checks, 7147ms)
+PASS  rest-skills-seeded  bundled skills are seeded and readable by name  (7 checks, 136ms)
+PASS  session-archive-list-restore-and-delete  a stopped session is archived, listed globally and per project with its snapshot flag, restorable, and only an archived one can be permanently deleted  (19 checks, 10268ms)
+PASS  surfaces-reserved-home-and-elevated-rig-asymmetry  the Platform Lead and the Setup Assistant share writers but not guards: each surface's refusal of the reserved home, elevated rigs and forbidden spawns is asserted on its own  (29 checks, 11839ms)
+
+18/19 scenarios green, 296 checks, 0 skipped
+CHUNK 11/20 EXIT=1

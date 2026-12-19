@@ -1,0 +1,14 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  mcp-worker-merge-gives-a-taskless-worker-no-retracted-premise-warning-and-composes-it-with-the-deny-glob-warning  worker_merge on a worker with no card answers no warning and no subject preview, and on a card with a standalone won't-do line whose branch adds a mockup answers the retracted-premise and the deny-glob warnings in one string, with the merge request event counting one denied add  (5 checks, 48258ms)
+        x (D) the deny-glob and the retracted-premise warnings are one string, in that order -- expected "DENY-GLOB: branch adds 1 file(s) under a project-configured deny path (mockups/**): mockups/direction-1.html. This commonly means a mockup or other deliverable landed in the code repo instead of the vault. Not a hard block — confirming will merge it as-is; verify that's intended before proceeding.  got "RETRACTED-PREMISE: this card's body carries a retraction marker (\"won't-do\") but its title still claims `fix(…)` — retitle before confirming (title = squash subject). DENY-GLOB: branch adds 1 file(s) under a project-configured deny path (mockups/**): mockups/direction-1.html. This commonly means 
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 5 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:8484) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] mcp-worker-merge-gives-a-taskless-worker-no-retracted-premise-warning-and-composes-it-with-the-deny-glob-warning: kept <home>\AppData\Local\Temp\judge-failures\mcp-worker-merge-gives-a-taskless-worker-no-retracted-premise-warning-and-compos-1796220197687.log
+
+EXIT=1

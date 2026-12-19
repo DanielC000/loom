@@ -1,0 +1,29 @@
+freeRAM_KB=5713740 forced-pending dist, 5 args
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+[shard 0] (node:30396) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+[shard 0] (Use `node --trace-warnings ...` to show where the warning was created)
+[shard 1] (node:18696) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+[shard 1] (Use `node --trace-warnings ...` to show where the warning was created)
+[shard 1]         > callSettled b1-fsgit-r5-forkbatch.mjs:26<-runner.mjs:280 merge_batch: went pending (op 8ce9e5bb-785e-4f4f-9742-fdc025028311) 453ms
+[shard 0]         > callSettled b1-fsgit-r1-refusals.mjs:94<-runner.mjs:280 merge_batch: went pending (op a9b6e9a6-e1ca-4696-a519-c2c422db9091) 607ms
+[shard 1] [diag] merge-batch-drops-a-candidate-cut-from-another-lineage-and-lands-the-rest: kept <home>\AppData\Local\Temp\judge-failures\merge-batch-drops-a-candidate-cut-from-another-lineage-and-lands-the-rest-1796116905711.log
+[shard 0] [diag] merge-batch-assembles-only-reviewed-unmoved-and-never-reviewed-branches: kept <home>\AppData\Local\Temp\judge-failures\merge-batch-assembles-only-reviewed-unmoved-and-never-reviewed-branches-1796116906550.log
+[shard 1] FAIL  merge-batch-drops-a-candidate-cut-from-another-lineage-and-lands-the-rest  a merge_batch of one worker cut from the mainline and one cut from an unrelated branch the mainline never incorporated lands the first and drops the second naming the fork-point divergence, that recycling cannot clear it and that a fresh worker is the remedy, without aborting the batch or touching the checkout  (5 checks, 76607ms)
+[shard 1]         x (D) the stray is left to its own confirm with a reason naming the divergence, that recycling cannot clear it, and a fresh worker -- [{"workerSessionId":"6ec85995-7c7c-401a-b0a7-63de0e924da1","reason":"this worker's branch was cut from cc5b39f8, which is not an ancestor of the current mainline target (68adb1c5) — this cannot be cleared by recycling or rebasing this worker; switch the canonical checkout back to the bran…. [build: current (running code built 2026-12-01T04:30:33.246Z)]","started":true}]
+[shard 0] FAIL  merge-batch-assembles-only-reviewed-unmoved-and-never-reviewed-branches  merge_batch does not assemble a branch that gained a commit after its review, reports it started:false with the re-review message and both tips, never confirms it on its own and keeps its branch, commit and card, while a reviewed unmoved branch and a never reviewed one land  (8 checks, 77443ms)
+[shard 0]         x A's reason says to re-review with worker_merge and names both tips -- loom/6343cbbeb03e advanced after your last worker_merge review (reviewed 1b6ec267, now c21d6d83: c21d6d83 is not a merge of main (1 parent(s)) — a commit made after the review) — the new content could not be verified as …. [build: current (running code built 2026-12-01T04:30:33.246Z)]
+[shard 0]         > callSettled b1-merge.mjs:110<-runner.mjs:280 worker_merge_confirm: went pending (op 5fcb580a-aa81-44e7-94f5-948eeb60b679) 95ms
+[shard 0]         > callSettled b1-merge.mjs:112<-runner.mjs:280 merge_batch: went pending (op c2c6486e-51da-44b6-99a5-a3c1a0ed2efd) 369ms
+[shard 1] PASS  pty-merge-gate-rejection-carries-phase-step-failing-test-output-and-steps-in-the-sync-result-and-the-manager-note  a merge whose gate fails with one FAIL line is refused with the bare reason build gate failed and a gateDetail naming the failed step, the failing test, a count of one, the stderr tail, exit code 1, no signal and no timeout, and the manager's one rejection note carries the step, the failing test, the output tail and the steps line without a multi-match caveat; a gate with no recognisable marker names no failing test and says why; a gate with two FAIL lines names the last one and says one of two matching lines  (13 checks, 78421ms)
+[shard 0] [diag] batch-merge-red-gate-conflict-drop-order-and-authorship: kept <home>\AppData\Local\Temp\judge-failures\batch-merge-red-gate-conflict-drop-order-and-authorship-1796116987063.log
+[shard 1] pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+[shard 0] FAIL  batch-merge-red-gate-conflict-drop-order-and-authorship  merge_batch lands several branches in order without squashing, keeps each author and commit subject, drops a conflicting branch, and a red gate leaves main untouched  (3 checks, 80484ms)
+[shard 0]         ! Error: merge_batch op c2c6486e-51da-44b6-99a5-a3c1a0ed2efd row (settled as merge-batch-done): this site reads "workerSessionId", which the settle note does not carry; it needs batchResultOfLanded |     at Object.get (file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/60911988f416/judge/lib/settle-note.mjs:24:13) |     at file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/60911988f416/judge/scenarios/b1-merge.mjs:115:108 |     at Array.some (<anonymous>)
+[shard 0] pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+1/4 scenarios green, 29 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries (2 shards)
+
+(node:19232) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

@@ -1,0 +1,7 @@
+RAM-GATE MemAvailable=7460864KB min=2621440KB waited=0s at 2026-12-01T14:13:53.060Z
+OK   m3803-the-halted-watch-alert-calls-the-predecessor-not-live  exit=1  killed (rule-3 confirmed) by db-halted-recycle-a-halted-successor-that-reaches-ready-after-the-unresolved-alert-resolves-it-and-the-fleet-stays-split: x (setup) one unresolved alert names the silent successor, the live predecessor and the timeout, halted -- expected [1,{"deadSuccessorId":"1c699bab-14  71s
+OK   m3804-the-halted-watch-files-its-resolved-event-under-another-kind  exit=1  killed (rule-3 confirmed) by db-halted-recycle-a-halted-successor-that-reaches-ready-after-the-unresolved-alert-resolves-it-and-the-fleet-stays-split: x exactly one resolved event is filed under the predecessor naming the successor -- expected [1,{"successorId":"bf2f822a-f567-4743-b1d7-82db7917af7a"}  121s
+OK   m3805-the-halted-watch-nudge-goes-to-the-successor  exit=1  killed (rule-3 confirmed) by db-halted-recycle-a-halted-successor-that-reaches-ready-after-the-unresolved-alert-resolves-it-and-the-fleet-stays-split: x (setup) the predecessor was told, in full, that the successor's fate is unknown (a message may carry other text with it)  122s
+
+3/3 mutants killed (rule-3 confirmed) [3 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

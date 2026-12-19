@@ -1,0 +1,83 @@
+RAM-GATE FreePhysicalMemory=28843248KB min=524288KB waited=0s at 2026-12-19T04:36:18.645Z
+judgebox run, commit 0b6a505ab026e6130a2c3ac21f9c2b83748c571b tree 6a70a92b8b6a177e4476a1ad7c7388ef801c45eb (card 2ed7a0d0, leg test-store, fresh git archive via box-cargo-leg.sh, --locked, nice 10)
+DISK-FREE-KB 143196540
+MEM MemAvailable: 10767892 kB
+   Compiling stable_deref_trait v1.2.1
+   Compiling libc v0.2.191
+   Compiling writeable v0.6.4
+   Compiling syn v3.0.10
+   Compiling utf_types v1.0.0
+   Compiling litemap v0.8.3
+   Compiling utf8_iter v1.1.0
+   Compiling smallvec v1.16.5
+   Compiling foldhash v0.2.0
+   Compiling serde_core v1.0.229
+   Compiling hashbrown v0.17.1
+   Compiling icu_normalizer_data v2.4.0
+   Compiling icu_properties_data v2.4.0
+   Compiling synstructure v0.14.0
+   Compiling serde_json v1.0.154
+   Compiling getrandom v0.4.3
+   Compiling percent-encoding v2.3.2
+   Compiling serde v1.0.229
+   Compiling zerofrom-derive v0.1.8
+   Compiling yoke-derive v0.8.4
+   Compiling zerovec-derive v0.11.7
+   Compiling displaydoc v0.2.7
+   Compiling equivalent v1.0.3
+   Compiling itoa v1.0.19
+   Compiling indexmap v2.14.2
+   Compiling serde_derive v1.0.229
+   Compiling form_urlencoded v1.2.2
+   Compiling errno v0.3.15
+   Compiling libsqlite3-sys v0.40.0
+   Compiling zerofrom v0.1.8
+   Compiling yoke v0.8.4
+   Compiling num-traits v0.2.19
+   Compiling zerovec v0.11.9
+   Compiling zerotrie v0.2.5
+   Compiling tinystr v0.8.5
+   Compiling potential_utf v0.1.6
+   Compiling zmij v1.0.23
+   Compiling icu_collections v2.4.0
+   Compiling icu_locale_core v2.4.0
+   Compiling hashlink v0.12.2
+   Compiling syn v2.0.119
+   Compiling memchr v2.8.3
+   Compiling icu_provider v2.4.0
+   Compiling bitflags v2.13.2
+   Compiling icu_properties v2.4.0
+   Compiling icu_normalizer v2.4.0
+   Compiling once_cell v1.21.4
+   Compiling iana-time-zone v0.1.65
+   Compiling tinyvec v1.13.3
+   Compiling cfg-if v1.0.5
+   Compiling fallible-streaming-iterator v0.1.9
+   Compiling pin-project-lite v0.2.17
+   Compiling fallible-iterator v0.3.0
+   Compiling unicode-normalization v0.1.24
+   Compiling idna_adapter v1.2.2
+   Compiling idna v1.1.0
+   Compiling url v2.5.8
+   Compiling rusqlite v0.43.0
+   Compiling chrono v0.4.45
+   Compiling tracing-core v0.1.36
+   Compiling tracing-attributes v0.1.31
+   Compiling signal-hook-registry v1.4.8
+   Compiling unicode-general-category v1.1.0
+   Compiling thiserror-impl v2.0.21
+   Compiling tokio-macros v2.7.2
+   Compiling mio v1.2.5
+   Compiling socket2 v0.6.5
+   Compiling bytes v1.12.1
+   Compiling loom-fspath v0.0.0 (<home>/loom-judge/2ed7a0d0-test-store-29202/crates/loom-fspath)
+   Compiling loom-contract v0.0.0 (<home>/loom-judge/2ed7a0d0-test-store-29202/crates/loom-contract)
+   Compiling thiserror v2.0.21
+   Compiling tracing v0.1.44
+   Compiling loom-sqlite-handle v0.0.0 (<home>/loom-judge/2ed7a0d0-test-store-29202/crates/loom-sqlite-handle)
+   Compiling uuid v1.29.2
+   Compiling tokio v1.54.1
+   Compiling serde_path_to_error v0.1.20
+   Compiling loom-store v0.0.0 (<home>/loom-judge/2ed7a0d0-test-store-29202/crates/loom-store)
+RUN-TIMEOUT after 570000ms
+EXIT=124

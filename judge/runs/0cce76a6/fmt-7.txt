@@ -1,0 +1,15 @@
+RAM-GATE FreePhysicalMemory=5438896KB min=524288KB waited=0s at 2026-12-16T19:12:30.503Z
+judgebox run, commit 9b05337476afd829ebe14dd17062dd74afdc5bff tree 6d85abf161d4a395f289a597c526f59df4ec6f93 (card 0cce76a6, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 10278384 kB
+Diff in <home>/loom-judge/0cce76a6-fmt-8793/crates/loom/src/main.rs:5:
+ use std::time::{Duration, Instant};
+ 
+ use anyhow::{Context, Result};
+-use loom::cap_queue::CapQueue;
+ use loom::background::{stop_in_order, Background};
++use loom::cap_queue::CapQueue;
+ use loom::crash_watch::{self, CrashWatcher, StoreWorld, TellOnStake};
+ use loom::current_plan::PlanEnv;
+ use loom::deploy_staleness::{CanonicalReader, GitStalenessSource, StalenessSource};
+EXIT-fmt=1
+EXIT=1

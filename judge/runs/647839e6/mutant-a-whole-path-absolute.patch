@@ -1,0 +1,11 @@
+--- a/crates/loom-setup-host/src/project_validate/paths.rs
++++ b/crates/loom-setup-host/src/project_validate/paths.rs
+@@ -8,7 +8,7 @@
+ /// `path.resolve(raw)` as a string: `loom_fspath::resolve`, the one implementation (it keeps a trailing dot or space, as Node does).
+ pub fn resolve(raw: &str) -> String {
+     let path = if raw.is_empty() { std::env::current_dir().unwrap_or_default() } else { PathBuf::from(raw) };
+-    loom_fspath::resolve(&path).to_string_lossy().into_owned()
++    std::path::absolute(&path).unwrap_or(path).to_string_lossy().into_owned()
+ }
+
+ /// Whether Windows would address a different directory than Node does for `raw`: the resolved path has a segment ending in `.` or a

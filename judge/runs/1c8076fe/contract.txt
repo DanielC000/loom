@@ -1,0 +1,62 @@
+RAM-GATE FreePhysicalMemory=3245340KB min=524288KB waited=1s at 2026-12-08T04:39:11.523Z
+judgebox run, commit 17b6db86590a98b2452ddcc4f5e8e16bf5d2759d tree 2a3fbc22c1fbb4adf0281ee9761edd04b30be34f (card 1c8076fe, leg contract, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: LOOM_TEST_NO_SKIP=1 nice -n 10 cargo test -p loom-contract --lib --locked -j 4 --no-fail-fast usage::
+MEM MemAvailable: 11132736 kB
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling stable_deref_trait v1.2.1
+   Compiling litemap v0.8.3
+   Compiling writeable v0.6.4
+   Compiling utf_types v1.0.0
+   Compiling icu_normalizer_data v2.4.0
+   Compiling icu_properties_data v2.4.0
+   Compiling utf8_iter v1.1.0
+   Compiling smallvec v1.16.5
+   Compiling serde_core v1.0.229
+   Compiling zmij v1.0.23
+   Compiling serde_json v1.0.154
+   Compiling hashbrown v0.17.1
+   Compiling equivalent v1.0.3
+   Compiling syn v3.0.10
+   Compiling percent-encoding v2.3.2
+   Compiling serde v1.0.229
+   Compiling indexmap v2.14.2
+   Compiling form_urlencoded v1.2.2
+   Compiling memchr v2.8.3
+   Compiling itoa v1.0.19
+   Compiling foldhash v0.2.0
+   Compiling synstructure v0.14.0
+   Compiling zerofrom-derive v0.1.8
+   Compiling yoke-derive v0.8.4
+   Compiling zerovec-derive v0.11.7
+   Compiling displaydoc v0.2.7
+   Compiling zerofrom v0.1.8
+   Compiling yoke v0.8.4
+   Compiling serde_derive v1.0.229
+   Compiling zerovec v0.11.9
+   Compiling zerotrie v0.2.5
+   Compiling tinystr v0.8.5
+   Compiling potential_utf v0.1.6
+   Compiling icu_collections v2.4.0
+   Compiling icu_locale_core v2.4.0
+   Compiling icu_provider v2.4.0
+   Compiling icu_normalizer v2.4.0
+   Compiling icu_properties v2.4.0
+   Compiling idna_adapter v1.2.2
+   Compiling idna v1.1.0
+   Compiling url v2.5.8
+   Compiling loom-contract v0.0.0 (<home>/loom-judge/1c8076fe-contract-19543/crates/loom-contract)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 10.72s
+     Running unittests src/lib.rs (target/debug/deps/loom_contract-f8b4bf3d13ef0ac3)
+
+running 4 tests
+test usage::tests::the_ratio_is_none_unless_the_denominator_is_positive ... ok
+test usage::tests::the_task_members_are_left_out_when_not_asked_for ... ok
+test usage::tests::a_breakdown_row_lists_its_own_members_before_the_measures ... ok
+test usage::tests::a_whole_sum_prints_without_a_fraction_and_a_ratio_of_one_prints_one ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 319 filtered out; finished in 0.00s
+
+EXIT-contract=0
+EXIT=0

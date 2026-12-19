@@ -1,0 +1,3 @@
+Round 2 of card 1fea9e90: NUL-stripped grep of `git diff <round-1 tip>..HEAD` plus the commit messages of every commit since.
+Categories only, matching lines in the diff body and messages: windows-user-path 0, unix-home-path 0, email 0, ipv4-address 0, private-key-block 0, owner-name 0.
+No Claude-Session trailer on any commit.

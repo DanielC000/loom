@@ -1,0 +1,15 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-fc2f59ce5988d6215b47a5032357e0540ff07323-24dd4bcb-lane2/packages/daemon/.judge-mutant-m1803-spawn-env-session-env-never-wins-over-the-pager/index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+FAIL  pty-spawn-env-carries-the-safety-recipe-and-a-project-override-wins  an engine started by a daemon whose own environment carries GIT_PAGER and PAGER set to less, a corporate NO_PROXY, an HTTP proxy, OpenAI keys, CLAUDECODE, a CLAUDE_CODE_ variable and a polluted LOOM_PROJECT_WORK_DIR gets GIT_PAGER, PAGER, GIT_TERMINAL_PROMPT, the UTF-8 Python variables and LOOM_WORKTREE set to its own working directory, the loopback hosts appended to NO_PROXY after the inherited ones, the proxy and OpenAI variables passed through unchanged, CLAUDECODE and the other CLAUDE_CODE_ variables dropped and the project's own work directory in place of the polluted one; a project sessionEnv then overrides PAGER, the terminal prompt, the Python variables and LOOM_WORKTREE but never GIT_PAGER, and its NO_PROXY replaces the inherited one before the loopback hosts are appended; a worker's LOOM_WORKTREE is its own worktree  (12 checks, 5894ms)
+        x the sessionEnv values win for the variables it names -- expected [["more"],"1","/overridden","cp1252","0"] got [["cat"],"1","/overridden","cp1252","0"]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 12 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:2989336) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] pty-spawn-env-carries-the-safety-recipe-and-a-project-override-wins: kept <home>/loom-judge/r-fc2f59ce5988d6215b47a5032357e0540ff07323-24dd4bcb/out-kept-failures/pty-spawn-env-carries-the-safety-recipe-and-a-project-override-wins-1797197928371.log
+
+EXIT=1

@@ -1,0 +1,13 @@
+diff --git a/crates/loom-store/src/question_answer.rs b/crates/loom-store/src/question_answer.rs
+index 8922b654a..2056cdf95 100644
+--- a/crates/loom-store/src/question_answer.rs
++++ b/crates/loom-store/src/question_answer.rs
+@@ -57,7 +57,7 @@ pub struct Answer {
+ pub(crate) fn answer(conn: &Connection, id: &str, a: &Answer) -> Result<Option<QuestionRow>, StoreError> {
+     let changed = conn.execute(
+         "UPDATE questions SET state = 'answered', chosen_option = ?, note = ?, answered_at = ?, decided_scope = ?, decided_expires_at = ?, answered_via = ?
+-         WHERE id = ? AND state = 'pending' AND type != 'credential'",
++         WHERE id = ? AND type != 'credential'",
+         params![a.chosen_option, a.note, a.answered_at, a.decided_scope, a.decided_expires_at, a.answered_via, id],
+     )?;
+     if changed == 0 {

@@ -1,0 +1,19 @@
+RAM-GATE FreePhysicalMemory=3920632KB min=2621440KB waited=0s at 2026-12-04T07:44:30.898Z
+# card ef086d57 round 2 windows host leg, commit 6679f13b8fe543a0ddf9df2e7ce0009954bb5ad0 tree 53050f7507bf2fd7e137aa23c7ab159ccdf5fa9c
+test result: ok. 25 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.43s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.24s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test tier::tests::the_scan_flags_a_direct_registration_and_ignores_the_tier_module ... FAILED
+test web::tests::a_request_path_that_could_leave_the_dist_or_names_a_dotfile_names_no_file ... ok
+test web::tests::no_path_shape_reaches_a_file_outside_the_dist_or_a_dotfile ... ok
+8.3 name under test: ENV~1
+SKIPPED the file-symlink half of a_link_that_leaves_the_dist_is_not_followed: Dem Client fehlt ein erforderliches Recht. (os error 1314)
+SKIPPED the file-symlink half of a_link_inside_the_dist_to_a_dotfile: Dem Client fehlt ein erforderliches Recht. (os error 1314)
+test web::tests::a_link_inside_the_dist_to_a_dotfile_or_a_dot_directory_is_not_served ... ok
+test web::tests::a_windows_short_name_does_not_reach_a_dotfile ... ok
+test result: FAILED. 32 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
+error: test failed, to rerun pass `-p loom-gateway --lib`
+WIN-DONE
+EXIT=0

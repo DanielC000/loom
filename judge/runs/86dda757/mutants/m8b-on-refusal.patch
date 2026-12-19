@@ -1,0 +1,17 @@
+diff --git a/crates/loom/src/real_home.rs b/crates/loom/src/real_home.rs
+index 04d22ed89..341b6758b 100644
+--- a/crates/loom/src/real_home.rs
++++ b/crates/loom/src/real_home.rs
+@@ -244,11 +244,7 @@ impl HomePin {
+ 
+     /// Blocking, like `check`: the boot runs it first thing inside the blocking job of the write it guards.
+     pub fn assert(&self, stage: &'static str) -> Result<(), RealHomeRefused> {
+-        let verdict = self.verdict(stage);
+-        if verdict.is_err() {
+-            (self.on_refusal)();
+-        }
+-        verdict
++        self.verdict(stage)
+     }
+ 
+     fn verdict(&self, stage: &'static str) -> Result<(), RealHomeRefused> {

@@ -1,0 +1,6 @@
+[
+  {"id":"m6627","name":"mounts-task-mcp-is-true-for-a-run-session","file":"crates/loom-contract/src/enums.rs","old":"role != Some(&SessionRole::Run)","new":"role != Some(&SessionRole::Setup)","crate":"loom-contract","filter":"only_a_run_session_mounts_no_task_tools"},
+  {"id":"m6628","name":"an-empty-repository-path-passes-the-codescape-gate","file":"crates/loom/src/spawn/mcp_servers.rs","old":"let repo = non_empty(gate.repo_path).filter(|_| gate.enabled)?;","new":"let repo = gate.repo_path.filter(|_| gate.enabled)?;","crate":"loom","filter":"an_empty_repository_path_is_no_repository"},
+  {"id":"m6629","name":"a-mount-with-no-command-is-emitted-unwrapped","file":"crates/loom/src/spawn/mcp_servers.rs","old":"let real_command = mount.get(\"command\").and_then(Value::as_str).map(str::to_owned).ok_or_else(|| malformed(key))?;","new":"let Some(real_command) = mount.get(\"command\").and_then(Value::as_str).map(str::to_owned) else { return Ok(()) };","crate":"loom","filter":"a_subprocess_mount_with_no_command_string_is_refused"},
+  {"id":"m6630","name":"a-reserved-pass-through-name-is-not-dropped","file":"crates/loom/src/spawn/mcp_servers.rs","old":".filter(|name| pass_env_is_allowed(session_id, name))","new":".filter(|_| true)","crate":"loom","filter":"a_pass_through_name_that_is_reserved_is_dropped"}
+]

@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=1139844KB min=524288KB waited=1s at 2026-12-13T12:05:00.612Z
+collected 11 files into <home>\.loom\tmp\scratch\67ac4a50-53d9-440b-99a8-9869702b1a92/col-ma
+linux-m00-control-identity	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=ebe7da9fed383d210e031d1ad133dd2ca31df0a2	run=unset.unset
+linux-m7383-every-mainline-git-read-is-bounded-at-1-ms-r39	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=ebe7da9fed383d210e031d1ad133dd2ca31df0a2	run=unset.unset
+EXIT=0

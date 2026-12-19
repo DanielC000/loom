@@ -1,0 +1,142 @@
+RAM-GATE FreePhysicalMemory=1510484KB min=524288KB waited=0s at 2026-12-06T10:42:58.901Z
+# MemAvailable=11538428kB min=6815744kB
+# source sha (git get-tar-commit-id of the uploaded archive): dd2069f8c445863d6814e0d995c5fdc96284401c
+# leg: mutants  args: 
+# rustc 1.99.0 (b940084d7 2026-09-28)
+TREE BEFORE
+tree-hash-1 (sha1 of git ls-files -s): 2d940994423f4f0a40bb21a8cf9b0251d58ae863
+tree-hash-2 (sha256 of sorted per-file sha256 of crates/**/*.rs): c4d27badc16c620c3819404b1334733ee46b506ba515ed97ebade28e71a1a9b1
+== control (unmutated): loom-skills agent_guard::  ran=8 failed=0
+== m5568 an-unreadable-asset-directory-reads-as-an-empty-set  file=crates/loom-skills/src/tracked.rs  filter=agent_guard::
+-  let entries = fs::read_dir(self.assets_dir()).map_err(|_| BundledSetUnreadable)?;
++  let Ok(entries) = fs::read_dir(self.assets_dir()) else { return Ok(BTreeSet::new()) };
+m5568 KILLED ran=8 failed=4
+test agent_guard::tests::a_missing_asset_directory_refuses_every_name_and_never_reads_as_nothing_bundled ... FAILED
+test agent_guard::tests::a_directory_the_process_cannot_list_refuses ... FAILED
+test agent_guard::tests::a_refused_check_writes_nothing_and_the_human_write_stays_open_while_the_set_is_unreadable ... FAILED
+test agent_guard::tests::an_asset_path_that_is_a_file_refuses ... FAILED
+test result: FAILED. 4 passed; 4 failed; 0 ignored; 0 measured; 244 filtered out; finished in 0.00s
+thread 'agent_guard::tests::a_missing_asset_directory_refuses_every_name_and_never_reads_as_nothing_bundled' (1772021) panicked at crates/loom-skills/src/agent_guard/tests.rs:16:9:
+  left: Ok(())
+ right: Err(BundledUnreadable)
+thread 'agent_guard::tests::a_directory_the_process_cannot_list_refuses' (1772020) panicked at crates/loom-skills/src/agent_guard/tests.rs:43:9:
+  left: Ok(())
+ right: Err(BundledUnreadable)
+thread 'agent_guard::tests::a_refused_check_writes_nothing_and_the_human_write_stays_open_while_the_set_is_unreadable' (1772023) panicked at crates/loom-skills/src/agent_guard/tests.rs:87:5:
+thread 'agent_guard::tests::an_asset_path_that_is_a_file_refuses' (1772025) panicked at crates/loom-skills/src/agent_guard/tests.rs:25:5:
+  left: Ok(())
+ right: Err(BundledUnreadable)
+== control (unmutated): loom-skills tracked::  ran=12 failed=0
+== m5569 an-entry-that-cannot-be-listed-is-skipped  file=crates/loom-skills/src/tracked.rs  filter=tracked::
+-  let (name, is_dir) = entry.map_err(|_| BundledSetUnreadable)?;
++  let Ok((name, is_dir)) = entry else { continue };
+m5569 KILLED ran=12 failed=1
+test tracked::tests::one_entry_that_cannot_be_listed_makes_the_whole_set_unknown ... FAILED
+test result: FAILED. 11 passed; 1 failed; 0 ignored; 0 measured; 240 filtered out; finished in 0.00s
+thread 'tracked::tests::one_entry_that_cannot_be_listed_makes_the_whole_set_unknown' (1772633) panicked at crates/loom-skills/src/tracked/tests.rs:37:5:
+  left: Ok({"a", "b"})
+ right: Err(BundledSetUnreadable)
+== m5570 a-bundled-name-passes-the-guard  file=crates/loom-skills/src/agent_guard.rs  filter=agent_guard::
+-  Ok(bundled) if bundled.contains(name) =>
++  Ok(bundled) if bundled.contains(name) && false =>
+m5570 KILLED ran=8 failed=1
+test agent_guard::tests::a_bundled_name_is_refused_by_name_and_any_other_name_passes ... FAILED
+test result: FAILED. 7 passed; 1 failed; 0 ignored; 0 measured; 244 filtered out; finished in 0.00s
+thread 'agent_guard::tests::a_bundled_name_is_refused_by_name_and_any_other_name_passes' (1772935) panicked at crates/loom-skills/src/agent_guard/tests.rs:54:5:
+  left: Ok(())
+ right: Err(Bundled("worker"))
+== m5571 an-unreadable-set-passes-the-guard  file=crates/loom-skills/src/agent_guard.rs  filter=agent_guard::
+-  Err(_) => Err(AgentWriteRefusal::BundledUnreadable),
++  Err(_) => Ok(()),
+m5571 KILLED ran=8 failed=4
+test agent_guard::tests::a_missing_asset_directory_refuses_every_name_and_never_reads_as_nothing_bundled ... FAILED
+test agent_guard::tests::a_directory_the_process_cannot_list_refuses ... FAILED
+test agent_guard::tests::a_refused_check_writes_nothing_and_the_human_write_stays_open_while_the_set_is_unreadable ... FAILED
+test agent_guard::tests::an_asset_path_that_is_a_file_refuses ... FAILED
+test result: FAILED. 4 passed; 4 failed; 0 ignored; 0 measured; 244 filtered out; finished in 0.00s
+thread 'agent_guard::tests::a_missing_asset_directory_refuses_every_name_and_never_reads_as_nothing_bundled' (1773242) panicked at crates/loom-skills/src/agent_guard/tests.rs:16:9:
+  left: Ok(())
+ right: Err(BundledUnreadable)
+thread 'agent_guard::tests::a_directory_the_process_cannot_list_refuses' (1773241) panicked at crates/loom-skills/src/agent_guard/tests.rs:43:9:
+  left: Ok(())
+ right: Err(BundledUnreadable)
+thread 'agent_guard::tests::a_refused_check_writes_nothing_and_the_human_write_stays_open_while_the_set_is_unreadable' (1773244) panicked at crates/loom-skills/src/agent_guard/tests.rs:87:5:
+thread 'agent_guard::tests::an_asset_path_that_is_a_file_refuses' (1773246) panicked at crates/loom-skills/src/agent_guard/tests.rs:25:5:
+  left: Ok(())
+ right: Err(BundledUnreadable)
+== m5572 a-name-with-a-base-snapshot-reads-as-bundled  file=crates/loom-skills/src/agent_guard.rs  filter=agent_guard::
+-              Ok(_) => Ok(()),
++              Ok(_) if self.base_file(name).exists() => Err(AgentWriteRefusal::Bundled(name.to_owned())),
+            Ok(_) => Ok(()),
+m5572 KILLED ran=8 failed=1
+test agent_guard::tests::a_store_name_with_a_base_snapshot_or_agent_stamp_is_not_bundled_unless_the_asset_set_says_so ... FAILED
+test result: FAILED. 7 passed; 1 failed; 0 ignored; 0 measured; 244 filtered out; finished in 0.00s
+thread 'agent_guard::tests::a_store_name_with_a_base_snapshot_or_agent_stamp_is_not_bundled_unless_the_asset_set_says_so' (1773544) panicked at crates/loom-skills/src/agent_guard/tests.rs:71:5:
+  left: Err(Bundled("retired"))
+ right: Ok(())
+== m5573 an-empty-readable-set-is-refused  file=crates/loom-skills/src/agent_guard.rs  filter=agent_guard::
+-  Ok(bundled) if bundled.contains(name) =>
++  Ok(bundled) if bundled.contains(name) || bundled.is_empty() =>
+m5573 KILLED ran=8 failed=2
+test agent_guard::tests::a_readable_empty_asset_directory_means_nothing_is_bundled ... FAILED
+test agent_guard::tests::a_store_name_with_a_base_snapshot_or_agent_stamp_is_not_bundled_unless_the_asset_set_says_so ... FAILED
+test result: FAILED. 6 passed; 2 failed; 0 ignored; 0 measured; 244 filtered out; finished in 0.00s
+thread 'agent_guard::tests::a_readable_empty_asset_directory_means_nothing_is_bundled' (1773847) panicked at crates/loom-skills/src/agent_guard/tests.rs:62:5:
+  left: Err(Bundled("worker"))
+ right: Ok(())
+thread 'agent_guard::tests::a_store_name_with_a_base_snapshot_or_agent_stamp_is_not_bundled_unless_the_asset_set_says_so' (1773849) panicked at crates/loom-skills/src/agent_guard/tests.rs:71:5:
+  left: Err(Bundled("retired"))
+ right: Ok(())
+== control (unmutated): loom-skills seed::  ran=20 failed=0
+== m5574 the-retire-reads-an-unreadable-set-as-empty  file=crates/loom-skills/src/seed.rs  filter=seed::
+-  let Ok(bundled) = self.try_bundled_names() else {
++  let Ok(bundled) = Ok::<_, ()>(self.bundled_names()) else {
+m5574 KILLED ran=20 failed=1
+test seed::tests::an_unreadable_bundled_set_retires_nothing_while_a_readable_one_retires_the_same_pristine_copy ... FAILED
+test result: FAILED. 19 passed; 1 failed; 0 ignored; 0 measured; 232 filtered out; finished in 0.01s
+thread 'seed::tests::an_unreadable_bundled_set_retires_nothing_while_a_readable_one_retires_the_same_pristine_copy' (1774473) panicked at crates/loom-skills/src/seed/tests.rs:172:5:
+== m5575 the-unreadable-refusal-text-drops-the-remedy  file=crates/loom-skills/src/agent_guard.rs  filter=agent_guard::
+-   — set LOOM_ASSET_SKILLS to a readable directory
++  
+m5575 KILLED ran=8 failed=1
+test agent_guard::tests::the_refusal_texts_are_pinned ... FAILED
+test result: FAILED. 7 passed; 1 failed; 0 ignored; 0 measured; 244 filtered out; finished in 0.00s
+thread 'agent_guard::tests::the_refusal_texts_are_pinned' (1774783) panicked at crates/loom-skills/src/agent_guard/tests.rs:76:5:
+  left: "skill writes are refused: the bundled skill set could not be read, so the skill cannot be checked against it"
+ right: "skill writes are refused: the bundled skill set could not be read, so the skill cannot be checked against it — set LOOM_ASSET_SKILLS to a readable directory"
+== m5576 the-bundled-refusal-text-changes  file=crates/loom-skills/src/agent_guard.rs  filter=agent_guard::
+-  is a bundled skill and cannot be written by an agent
++  is a bundled skill
+m5576 KILLED ran=8 failed=1
+test agent_guard::tests::the_refusal_texts_are_pinned ... FAILED
+test result: FAILED. 7 passed; 1 failed; 0 ignored; 0 measured; 244 filtered out; finished in 0.00s
+thread 'agent_guard::tests::the_refusal_texts_are_pinned' (1775088) panicked at crates/loom-skills/src/agent_guard/tests.rs:80:5:
+  left: "'worker' is a bundled skill"
+ right: "'worker' is a bundled skill and cannot be written by an agent"
+== m5577 a-file-in-the-asset-directory-counts-as-bundled  file=crates/loom-skills/src/tracked.rs  filter=tracked::
+-  if let (true, Some(name)) = (is_dir, name.to_str()) {
++  if let (_, Some(name)) = (is_dir, name.to_str()) {
+m5577 KILLED ran=12 failed=2
+test tracked::tests::one_entry_that_cannot_be_listed_makes_the_whole_set_unknown ... FAILED
+test tracked::tests::the_bundled_set_is_the_asset_directories_only_and_an_unreadable_one_is_an_error_not_an_empty_set ... FAILED
+test result: FAILED. 10 passed; 2 failed; 0 ignored; 0 measured; 240 filtered out; finished in 0.00s
+thread 'tracked::tests::one_entry_that_cannot_be_listed_makes_the_whole_set_unknown' (1775393) panicked at crates/loom-skills/src/tracked/tests.rs:36:5:
+  left: ["a", "f"]
+ right: ["a"]
+thread 'tracked::tests::the_bundled_set_is_the_asset_directories_only_and_an_unreadable_one_is_an_error_not_an_empty_set' (1775395) panicked at crates/loom-skills/src/tracked/tests.rs:25:5:
+  left: ["a", "a-file", "b"]
+ right: ["a", "b"]
+== m5578 the-human-write-is-refused-while-the-set-is-unreadable  file=crates/loom-skills/src/store.rs  filter=agent_guard::
+-          if provenance == Some(Provenance::Agent) && !self.stamp_skill_provenance_agent(name) {
++          if provenance == Some(Provenance::Human) && self.agent_write_guard(name).is_err() {
+            return Ok(false);
+        }
+        if provenance == Some(Provenance::Agent) && !self.stamp_skill_provenance_agent(name) {
+m5578 KILLED ran=8 failed=1
+test agent_guard::tests::a_refused_check_writes_nothing_and_the_human_write_stays_open_while_the_set_is_unreadable ... FAILED
+test result: FAILED. 7 passed; 1 failed; 0 ignored; 0 measured; 244 filtered out; finished in 0.00s
+thread 'agent_guard::tests::a_refused_check_writes_nothing_and_the_human_write_stays_open_while_the_set_is_unreadable' (1775692) panicked at crates/loom-skills/src/agent_guard/tests.rs:90:5:
+TREE AFTER
+tree-hash-1 (sha1 of git ls-files -s): 2d940994423f4f0a40bb21a8cf9b0251d58ae863
+tree-hash-2 (sha256 of sorted per-file sha256 of crates/**/*.rs): c4d27badc16c620c3819404b1334733ee46b506ba515ed97ebade28e71a1a9b1
+EXIT=0

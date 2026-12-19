@@ -1,0 +1,81 @@
+RAM-GATE FreePhysicalMemory=2848824KB min=524288KB waited=0s at 2026-12-06T12:32:33.691Z
+judgebox run, commit 6f99065607e487b8769100bf632e7194c405bf89 tree d644bf66c74d20ada25db72a02c1eb4027278c05 (card eb30b066, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 11472468 kB
+Diff in <home>/loom-judge/eb30b066-fmt-872/crates/loom-contract/src/config/schema.rs:375:
+     (issues.len() == before).then_some(Value::Array(out))
+ }
+ 
+-fn check_object(fields: &[Field], v: &Value, env: &Env, inf: &Infinities, path: &mut Vec<String>, issues: &mut Vec<Issue>) -> Option<Value> {
++fn check_object(
++    fields: &[Field],
++    v: &Value,
++    env: &Env,
++    inf: &Infinities,
++    path: &mut Vec<String>,
++    issues: &mut Vec<Issue>,
++) -> Option<Value> {
+     let Some(map) = v.as_object() else {
+         wrong_type("object", v, path, issues);
+         return None;
+Diff in <home>/loom-judge/eb30b066-fmt-872/crates/loom-contract/src/number.rs:392:
+         assert_eq!(JsNum::of(&finite, &inf, &["caps", "b"]), Some(JsNum::Finite(2.5)));
+         assert_eq!(JsNum::of(&json!("2"), &inf, &["x"]), None);
+         assert!(!JsNum::Infinite(Sign::Negative).is_finite() && JsNum::Finite(1.0).is_finite());
+-        assert_eq!((JsNum::Infinite(Sign::Positive).text(), JsNum::Infinite(Sign::Negative).text()), ("Infinity".into(), "-Infinity".into()));
++        assert_eq!(
++            (JsNum::Infinite(Sign::Positive).text(), JsNum::Infinite(Sign::Negative).text()),
++            ("Infinity".into(), "-Infinity".into())
++        );
+         assert_eq!(JsNum::Finite(1e21).text(), "1e+21");
+         let inner = inf.under("caps");
+         assert_eq!((inner.at(&["a"]), inner.at(&["caps", "a"]), inf.under("none").is_empty()), (Some(Sign::Positive), None, true));
+Diff in <home>/loom-judge/eb30b066-fmt-872/crates/loom-gateway/src/config_routes.rs:125:
+             "human".into(),
+             move |tx, before| -> Result<_, Refusal> {
+                 let task_ids = loom_store::project_task_ids(tx, &card_project).map_err(|e| Refusal::Fault(e.to_string()))?;
+-                let Plan { next, advisory } = plan(body.as_ref(), &infinities, &before.config, &task_ids, &env).map_err(Refusal::Invalid)?;
++                let Plan { next, advisory } =
++                    plan(body.as_ref(), &infinities, &before.config, &task_ids, &env).map_err(Refusal::Invalid)?;
+                 Ok((next, advisory))
+             },
+             move |tx, before, next, advisory| -> Result<ProjectReply, StoreError> {
+Diff in <home>/loom-judge/eb30b066-fmt-872/crates/loom-gateway/src/fastify_json.rs:217:
+         let parsed = parse_with_infinities(text.as_bytes()).expect("well-formed");
+         assert_eq!(parsed.value["b"], json!("loom-infinity-0000000000000000+"));
+         assert_eq!(parsed.value["d"], json!(["loom-infinity-ffffffffffffffff-"]));
+-        assert_eq!((parsed.infinities.at(&["a"]), parsed.infinities.at(&["b"]), parsed.infinities.at(&["d", "0"])), (Some(Sign::Positive), None, None));
++        assert_eq!(
++            (parsed.infinities.at(&["a"]), parsed.infinities.at(&["b"]), parsed.infinities.at(&["d", "0"])),
++            (Some(Sign::Positive), None, None)
++        );
+         assert_eq!(parsed.value["a"], Value::Null);
+     }
+ 
+Diff in <home>/loom-judge/eb30b066-fmt-872/crates/loom-gateway/src/hook.rs:597:
+         ] {
+             assert_eq!(post(&router, body, Some(LOOPBACK)).await, forbidden, "{body}");
+         }
+-        for body in [
+-            r#"{"sessionId":0,"token":"tok1","hook":{"hook_event_name":"Stop"}}"#,
+-            r#"{"sessionId":"s1","token":"tok1","hook":0}"#,
+-        ] {
++        for body in [r#"{"sessionId":0,"token":"tok1","hook":{"hook_event_name":"Stop"}}"#, r#"{"sessionId":"s1","token":"tok1","hook":0}"#]
++        {
+             assert_eq!(post(&router, body, Some(LOOPBACK)).await, (StatusCode::OK, OK.to_owned()), "{body}");
+         }
+         assert_eq!(tokens.asked.load(Ordering::SeqCst), 0, "none of those named a string session and token");
+Diff in <home>/loom-judge/eb30b066-fmt-872/crates/loom-gateway/src/project_patch.rs:108:
+         assert_eq!(next(json!({"unset": ["pty.cols"]}), json!({"pty": {"cols": 9}, "docLint": true})), r#"{"docLint":true}"#);
+         assert_eq!(next(json!({"replace": true, "config": {"docLint": true}}), json!({"pty": {"cols": 9}})), r#"{"docLint":true}"#);
+         let none = Infinities::default();
+-        assert_eq!(plan(None, &none, &json!({"docLint": true}), &[], &env()).unwrap().next, json!({"docLint": true}), "no body is an empty patch");
++        assert_eq!(
++            plan(None, &none, &json!({"docLint": true}), &[], &env()).unwrap().next,
++            json!({"docLint": true}),
++            "no body is an empty patch"
++        );
+         assert!(plan(Some(&json!("text")), &none, &json!({}), &[], &env()).unwrap_err().starts_with("invalid config: "));
+     }
+ 
+EXIT-fmt=1
+EXIT=1

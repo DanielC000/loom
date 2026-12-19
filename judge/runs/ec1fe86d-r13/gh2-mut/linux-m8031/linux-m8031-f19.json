@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m8031-a-chain-with-no-moot-reason-is-never-recorded-as-parked",
+  "firstPass": "killed",
+  "scenario": "pty-wedged-message-superseded-by-a-newer-directive-parks-without-a-notice-while-the-newer-one-still-gets-its-own",
+  "check": "each directive has a parked event of its own root, two in all, on two different roots -- expected [true,true,2,true] got [true,false,1,true]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "each directive has a parked event of its own root, two in all, on two different roots -- expected [true,true,2,true] got [true,false,1,true]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "each directive has a parked event of its own root, two in all, on two different roots -- expected [true,true,2,true] got [true,false,1,true]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "d0314f8e94ee5cf4b58eff69f2ac59c84b95fcf9",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-17T12:59:45.275Z"
+ }
+]

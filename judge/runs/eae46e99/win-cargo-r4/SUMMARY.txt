@@ -1,0 +1,7 @@
+sourceTree=40dbfb361916e682d3b06d51154505938c9934fd
+completeness=UNCHECKED, a --tree run has no request to plan from
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+linux-cargo	EXIT=0	tests=6 passed, 0 failed, 0 ignored	fileSymlink=ok	dirSymlink=ok	junction=ok	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=62121ad0e989c16ed634e0d8e302c0b733c6b458	run=48529776216.1
+windows-cargo	EXIT=0	tests=6 passed, 0 failed, 0 ignored	fileSymlink=ok	dirSymlink=ok	junction=ok	image=win25-vs2026/20261129.326.1	git version 2.56.1.windows.1	node v22.23.5	pnpm 10.6.4	sourceTip=62121ad0e989c16ed634e0d8e302c0b733c6b458	run=48529776216.1

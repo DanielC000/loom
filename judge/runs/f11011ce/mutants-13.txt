@@ -1,0 +1,16 @@
+RAM-GATE FreePhysicalMemory=2329388KB min=524288KB waited=0s at 2026-12-08T20:49:25.822Z
+judgebox run, commit eead8b4d307bc8b378ec4367ab5f3614d1b56770 tree fe8f4ef3d1f81df03a766163e3a2c99da5d05999 (card f11011ce, leg mutants-fix2, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3400 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/f11011ce/mutants-fix2.json m6580
+MEM MemAvailable: 10848416 kB
+== control (unmutated): loom lib a_skill_md_that_is_a_symlink_loop  ran=1 failed=0
+== m6580 missing-is-any-error-with-a-code-not-exactly-enoent  file=crates/loom/src/spawn/skill_scan.rs  filter=a_skill_md_that_is_a_symlink_loop
+-  if is_enoent(errno.as_deref()) {
++  if errno.is_some() {
+m6580 KILLED ran=1 failed=1
+test spawn::skill_scan::tests::a_skill_md_that_is_a_symlink_loop_is_incomplete_with_eloop_and_not_missing ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 252 filtered out; finished in 0.00s
+thread 'spawn::skill_scan::tests::a_skill_md_that_is_a_symlink_loop_is_incomplete_with_eloop_and_not_missing' (734578) panicked at crates/loom/src/spawn/skill_scan/tests.rs:228:5:
+  left: []
+ right: [IncompleteEntry { name: Some("loop"), errno: Some("ELOOP") }]
+EXIT-mutants-fix2=0
+EXIT=0

@@ -1,0 +1,33 @@
+{
+  "mode": "cargo",
+  "oses": ["windows", "linux"],
+  "packages": ["loom"],
+  "testFilter": [
+    "spawn::grants::tests::",
+    "spawn::skill_scan::tests::",
+    "spawn::spawn_log::tests::",
+    "spawn::prepare::tests::a_world_read",
+    "spawn::canonical_root::tests::a_byte_order",
+    "spawn::canonical_root::tests::a_next_line"
+  ],
+  "expectTests": [
+    "spawn::grants::tests::a_codex_provider_on_the_bound_profile_is_invisible_to_the_check_as_in_the_reference",
+    "spawn::grants::tests::a_forced_plain_or_profileless_spawn_reads_a_default_profile_and_only_the_agents_own_grants",
+    "spawn::skill_scan::tests::a_clean_skill_and_a_missing_directory_report_nothing",
+    "spawn::skill_scan::tests::a_skill_with_a_permission_field_is_a_finding_with_the_hash_of_the_text_scanned",
+    "spawn::skill_scan::tests::a_claimed_skill_is_trusted_only_while_its_content_still_matches_the_fingerprint_recorded_at_placement",
+    "spawn::skill_scan::tests::a_directory_past_the_entry_cap_reports_what_it_skipped_and_the_true_count",
+    "spawn::skill_scan::tests::a_frontmatter_block_that_does_not_close_within_the_read_is_a_truncation_but_a_long_body_is_not",
+    "spawn::skill_scan::tests::a_skill_directory_with_no_skill_file_is_silent_and_an_unreadable_one_makes_the_scan_incomplete",
+    "spawn::skill_scan::tests::only_a_loom_driven_role_is_scanned",
+    "spawn::skill_scan::tests::the_log_lines_carry_the_reference_text_and_never_a_files_content",
+    "spawn::spawn_log::tests::the_settings_path_and_a_file_mcp_config_path_never_print",
+    "spawn::spawn_log::tests::every_literal_occurrence_of_a_secret_is_redacted_in_every_argument",
+    "spawn::prepare::tests::a_world_read_for_another_project_is_refused_before_anything_is_written",
+    "spawn::prepare::tests::a_world_read_for_the_spawns_own_project_is_accepted",
+    "spawn::canonical_root::tests::a_byte_order_mark_around_the_common_dir_is_trimmed_as_javascript_trims_it",
+    "spawn::canonical_root::tests::a_next_line_character_after_the_common_dir_is_kept_as_javascript_keeps_it"
+  ],
+  "tag": "cargo",
+  "retention_days": 7
+}

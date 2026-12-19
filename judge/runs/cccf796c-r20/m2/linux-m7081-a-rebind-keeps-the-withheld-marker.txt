@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=10306272KB min=2621440KB waited=0s at 2026-12-12T08:43:00.081Z
+OK   m7081-a-rebind-keeps-the-withheld-marker  exit=1  killed (rule-3 confirmed) by db-finalize-withheld-marker-is-cleared-by-the-watermark-reset-route-a-repo-path-rebind-and-a-project-delete-and-only-for-that-project: x a rebind of the repo path clears that project's marker and no other -- expected [true,false,false,true] got [true,false,true,true]  7s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

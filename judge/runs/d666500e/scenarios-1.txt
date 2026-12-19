@@ -1,0 +1,297 @@
+RAM-GATE FreePhysicalMemory=3420796KB min=524288KB waited=0s at 2026-12-06T02:09:18.770Z
+judgebox run, commit 9247c8d752d3f11f8b9677847a2a210a7ea4413a tree e38183423eb82b23b91a4a96dc4674071f0df108 (card d666500e, leg scenarios, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 11347844 kB
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling libc v0.2.191
+   Compiling cfg-if v1.0.5
+   Compiling typenum v1.20.1
+   Compiling pin-project-lite v0.2.17
+   Compiling version_check v0.9.5
+   Compiling generic-array v0.14.7
+   Compiling itoa v1.0.19
+   Compiling syn v3.0.10
+   Compiling bytes v1.12.1
+   Compiling stable_deref_trait v1.2.1
+   Compiling futures-core v0.3.34
+   Compiling serde_core v1.0.229
+   Compiling memchr v2.8.3
+   Compiling crypto-common v0.1.7
+   Compiling find-msvc-tools v0.1.15
+   Compiling shlex v2.0.1
+   Compiling cc v1.11.2
+   Compiling errno v0.3.15
+   Compiling smallvec v1.16.5
+   Compiling signal-hook-registry v1.4.8
+   Compiling socket2 v0.6.5
+   Compiling mio v1.2.5
+   Compiling foldhash v0.2.0
+   Compiling http v1.5.0
+   Compiling hashbrown v0.17.1
+   Compiling futures-sink v0.3.34
+   Compiling litemap v0.8.3
+   Compiling serde v1.0.229
+   Compiling utf_types v1.0.0
+   Compiling writeable v0.6.4
+   Compiling utf8_iter v1.1.0
+   Compiling synstructure v0.14.0
+   Compiling futures-channel v0.3.34
+   Compiling once_cell v1.21.4
+   Compiling futures-io v0.3.34
+   Compiling futures-task v0.3.34
+   Compiling icu_properties_data v2.4.0
+   Compiling icu_normalizer_data v2.4.0
+   Compiling slab v0.4.12
+   Compiling zmij v1.0.23
+   Compiling thiserror v2.0.21
+   Compiling cpufeatures v0.2.17
+   Compiling equivalent v1.0.3
+   Compiling getrandom v0.3.4
+   Compiling serde_json v1.0.154
+   Compiling indexmap v2.14.2
+   Compiling http-body v1.1.0
+   Compiling percent-encoding v2.3.2
+   Compiling getrandom v0.4.3
+   Compiling subtle v2.6.1
+   Compiling rand_core v0.10.1
+   Compiling zerocopy v0.8.66
+   Compiling form_urlencoded v1.2.2
+   Compiling tracing-core v0.1.36
+   Compiling zerofrom-derive v0.1.8
+   Compiling yoke-derive v0.8.4
+   Compiling zerovec-derive v0.11.7
+   Compiling displaydoc v0.2.7
+   Compiling zerofrom v0.1.8
+   Compiling yoke v0.8.4
+   Compiling tokio-macros v2.7.2
+   Compiling futures-macro v0.3.34
+   Compiling zerovec v0.11.9
+   Compiling zerotrie v0.2.5
+   Compiling serde_derive v1.0.229
+   Compiling tokio v1.54.1
+   Compiling futures-util v0.3.34
+   Compiling tinystr v0.8.5
+   Compiling icu_locale_core v2.4.0
+   Compiling potential_utf v0.1.6
+   Compiling icu_collections v2.4.0
+   Compiling icu_provider v2.4.0
+   Compiling thiserror-impl v2.0.21
+   Compiling icu_normalizer v2.4.0
+   Compiling icu_properties v2.4.0
+   Compiling hybrid-array v0.4.15
+   Compiling syn v2.0.119
+   Compiling httparse v1.10.1
+   Compiling autocfg v1.5.1
+   Compiling zeroize v1.9.2
+   Compiling idna_adapter v1.2.2
+   Compiling num-traits v0.2.19
+   Compiling ring v0.17.14
+   Compiling pkg-config v0.3.34
+   Compiling vcpkg v0.2.15
+   Compiling tower-service v0.3.3
+   Compiling cpufeatures v0.3.1
+   Compiling libsqlite3-sys v0.40.0
+   Compiling idna v1.1.0
+   Compiling crypto-common v0.2.2
+   Compiling tracing-attributes v0.1.31
+   Compiling block-buffer v0.12.1
+   Compiling rand_core v0.9.5
+   Compiling http-body-util v0.1.5
+   Compiling inout v0.1.4
+   Compiling block-buffer v0.10.4
+   Compiling ppv-lite86 v0.2.21
+   Compiling const-oid v0.10.3
+   Compiling ref-cast v1.0.27
+   Compiling log v0.4.35
+   Compiling rand_chacha v0.9.0
+   Compiling digest v0.11.3
+   Compiling digest v0.10.7
+   Compiling cipher v0.4.4
+   Compiling url v2.5.8
+   Compiling tracing v0.1.44
+   Compiling uuid v1.29.2
+   Compiling ref-cast-impl v1.0.27
+   Compiling universal-hash v0.5.1
+   Compiling serde_derive_internals v0.30.0
+   Compiling getrandom v0.2.17
+   Compiling unicode-general-category v1.1.0
+   Compiling opaque-debug v0.3.1
+   Compiling untrusted v0.9.0
+   Compiling polyval v0.6.2
+   Compiling schemars_derive v1.2.3
+   Compiling chrono v0.4.45
+   Compiling loom-contract v0.0.0 (<home>/loom-judge/d666500e-scenarios-5623/crates/loom-contract)
+   Compiling rand v0.9.5
+   Compiling sha1 v0.10.7
+   Compiling sha2 v0.11.1
+   Compiling chacha20 v0.10.2
+   Compiling rustls-pki-types v1.16.0
+   Compiling futures-executor v0.3.34
+   Compiling hashlink v0.12.2
+   Compiling serde_path_to_error v0.1.20
+   Compiling bitflags v2.13.2
+   Compiling fallible-streaming-iterator v0.1.9
+   Compiling rmcp v3.10.0
+   Compiling httpdate v1.0.3
+   Compiling tower-layer v0.3.3
+   Compiling rustls v0.23.47
+   Compiling dyn-clone v1.0.20
+   Compiling fallible-iterator v0.3.0
+   Compiling atomic-waker v1.1.2
+   Compiling sync_wrapper v1.0.2
+   Compiling base64 v0.23.1
+   Compiling data-encoding v2.11.1
+   Compiling hyper v1.12.0
+   Compiling tungstenite v0.29.0
+   Compiling schemars v1.2.3
+   Compiling futures v0.3.34
+   Compiling rustls-webpki v0.103.17
+   Compiling rand v0.10.4
+   Compiling ghash v0.5.1
+   Compiling aes v0.8.4
+   Compiling ctr v0.9.2
+   Compiling sse-stream v0.2.6
+   Compiling tokio-util v0.7.20
+   Compiling tokio-stream v0.1.19
+   Compiling async-trait v0.1.92
+   Compiling aead v0.5.2
+   Compiling mime v0.3.18
+   Compiling rusqlite v0.43.0
+   Compiling pastey v0.2.3
+   Compiling regex-syntax v0.8.11
+   Compiling ryu v1.0.23
+   Compiling serde_urlencoded v0.7.1
+   Compiling axum-core v0.5.6
+   Compiling regex-automata v0.4.18
+   Compiling loom-store v0.0.0 (<home>/loom-judge/d666500e-scenarios-5623/crates/loom-store)
+   Compiling aes-gcm v0.10.3
+   Compiling tokio-tungstenite v0.29.0
+   Compiling hyper-util v0.1.21
+   Compiling tower v0.5.3
+   Compiling base64 v0.22.1
+   Compiling lazy_static v1.5.1
+   Compiling anyhow v1.0.104
+   Compiling matchit v0.8.4
+   Compiling axum v0.8.9
+   Compiling tokio-rustls v0.26.6
+   Compiling sharded-slab v0.1.7
+   Compiling matchers v0.2.0
+   Compiling loom-keys v0.0.0 (<home>/loom-judge/d666500e-scenarios-5623/crates/loom-keys)
+   Compiling tracing-log v0.2.0
+   Compiling thread_local v1.1.10
+   Compiling nu-ansi-term v0.50.3
+   Compiling loom-authz v0.0.0 (<home>/loom-judge/d666500e-scenarios-5623/crates/loom-authz)
+   Compiling tracing-subscriber v0.3.23
+   Compiling loom-mcp v0.0.0 (<home>/loom-judge/d666500e-scenarios-5623/crates/loom-mcp)
+   Compiling loom-gateway v0.0.0 (<home>/loom-judge/d666500e-scenarios-5623/crates/loom-gateway)
+   Compiling loom v0.0.0 (<home>/loom-judge/d666500e-scenarios-5623/crates/loom)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 32.14s
+PASS  real tree: round files load without error
+PASS  real tree: every round row is already in b1-tests.tsv
+PASS  real tree: round rows are numerous enough to be the real corpus
+PASS  a tampered round note is reported as drift on exactly that test
+PASS  the later round of the same family wins, with its own row content
+PASS  the superseded earlier row is listed with old and new status and round
+PASS  a test whose rows disagree across two families is an error
+PASS  a later round number in another family does not override: it is still an error
+PASS  a b1-review row for a test a round owns is reported as shadowed
+PASS  real tree: no b1-review row is shadowed by a round
+PASS  control: matching prompts by pid alone gives B the earlier engine's three prompts too
+PASS  a reused pid counts only the prompts after its own boot
+PASS  the earlier session keeps its own three prompts
+PASS  a resume of one session, a second boot under another pid, counts both engines in order
+PASS  a session with no boot has no prompts
+PASS  control: events matched by pid alone hand B the earlier engine's sleep and result
+PASS  eventsOfBoot gives B only its own result, and no sleep
+PASS  eventsOfBoot of A stops at the boot that reused its pid
+PASS  eventsOfSession keeps log order and each session's own events only
+PASS  a resumed session's events from both engines come back in order
+PASS  a boot the log does not hold, or none, has no events
+PASS  isBootOf is false for a non-boot record naming the id
+PASS  bareEscapes: an ESC alone in its chunk is bare even when the next chunk opens with [
+PASS  bareEscapes: an ESC followed by [ inside one chunk is a key sequence, not bare
+PASS  bareEscapes: a chunk-final ESC that shares its chunk and is followed by [ in the next chunk is a split key sequence
+PASS  bareEscapes: two ESC in two chunks count two, and a chunk with none counts none
+PASS  arrivedBefore: a needle that arrived before the event is true, and one that arrived after, absent or with the event absent is false
+PASS  rawInputOf: the stdin chunks are joined in arrival order, whatever other events sit between them
+PASS  rawInputOf: a needle split across two chunks is whole in the joined text
+PASS  rawInputOf: only stdin-raw events count, so a log with none, or none at all, is the empty string
+PASS  rawInputOf: the chunks are not reordered or deduplicated
+PASS  rawArrivalIndex: a needle whole inside one chunk is found at that chunk
+PASS  rawArrivalIndex: a needle split across two chunks, inside its first eight characters, is found where it starts
+PASS  rawArrivalIndex: a needle split across three chunks is found where it starts
+PASS  rawArrivalIndex: a needle split after its eighth character is found where it starts
+PASS  rawArrivalIndex: a tag sharing the needle's first eight characters that arrives first is not the needle
+PASS  rawArrivalIndex: a sharing tag alone, or only the needle's head, is absent
+PASS  rawArrivalIndex: an absent needle, and a log with no stdin, is -1
+PASS  rawArrivalIndex: the index counts every event, not only stdin chunks
+PASS  rawArrivalIndex: an empty needle is -1
+PASS  rawArrivalIndex: a repeated needle gives its first arrival
+PASS  arrivedBefore: a sharing tag that arrived before the event does not stand in for the needle that arrived after it
+PASS  arrivedBefore: a needle split across chunks that starts before the event and completes after it counts as arrived before
+PASS  sleeping: no sleep-start is false
+PASS  sleeping: a sleep-start with no sleep-end is true
+PASS  sleeping: a sleep-start followed by its sleep-end is false
+PASS  sleeping: a second sleep-start after an ended sleep is true again
+PASS  sleeping: an empty log is false
+PASS  typedLinesOf: text and Enter in separate chunks, merged into one chunk, or two lines merged all give the same lines
+PASS  typedLinesOf: bracketed-paste markers around each line, in their own chunks, are not part of the lines
+engine-events selftest: all checks passed
+ok   every hostile key is removed
+ok   every benign key survives
+ok   the input env is not mutated
+ok   the TS strip-list parity keys are removed
+skip win32 case-insensitive key check (not win32)
+ok   the daemon child keeps a scenario's explicit GIT_DIR / GIT_CONFIG_COUNT
+ok   the daemon child drops the host's copies of every other hostile key, incl. GIT_CONFIG_GLOBAL
+ok   the daemon child keeps benign host env
+ok   the daemon child drops the host's NODE_ENV but keeps a scenario's explicit one
+ok   control: a hostile GIT_DIR really redirects an unscrubbed git call
+ok   scrubProcessGitEnv removes them from process.env
+ok   a git call after the scrub targets its own cwd repo
+ok   the global gitconfig is pinned to an empty judge-owned file
+ok   a matching call is recorded as held
+ok   a call the rule does not match passes straight through while the held one waits
+ok   after the release file appears the held call runs the real git and exits 0
+ok   the held call was released by the file, not by its expiry
+ok   a once rule is consumed: the next matching call is not held
+ok   the shim is disarmed after its only rule was consumed
+
+all ok
+ok   two notes of one tag joined in one turn count two, where counting turns would say one
+ok   each note runs from its own tag onwards
+ok   a note of a different tag between them is not counted, and rides inside the first note
+ok   notes spread over separate turns count the same as when coalesced
+ok   a turn without the tag counts nothing
+ok   an empty list counts nothing
+ok   a duplicated note in one turn is counted twice
+ok   a message duplicated into one turn counts two by occurrence, where counting turns says one
+ok   occurrences add up across turns and a text that is absent counts nothing
+node:internal/modules/cjs/loader:1430
+  const err = new Error(message);
+              ^
+
+Error: Cannot find module 'node-pty'
+Require stack:
+- <home>/loom-judge/d666500e-scenarios-5623/packages/daemon/package.json
+    at Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)
+    at defaultResolveImpl (node:internal/modules/cjs/loader:1040:19)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1045:22)
+    at Function._load (node:internal/modules/cjs/loader:1216:25)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Module.require (node:internal/modules/cjs/loader:1527:12)
+    at require (node:internal/modules/helpers:147:16)
+    at file://<home>/loom-judge/d666500e-scenarios-5623/judge/tools/fake-claude-stdin-selftest.mjs:11:93
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26) {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [
+    '<home>/loom-judge/d666500e-scenarios-5623/packages/daemon/package.json'
+  ]
+}
+
+Node.js v22.23.5
+fake-claude-stdin-selftest.mjs failed (exit 1): no scenario was run
+EXIT-scenarios=1
+EXIT=1

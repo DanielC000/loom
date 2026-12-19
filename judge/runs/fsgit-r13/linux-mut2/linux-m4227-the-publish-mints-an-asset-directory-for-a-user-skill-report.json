@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m4227-the-publish-mints-an-asset-directory-for-a-user-skill",
+  "firstPass": "killed",
+  "scenario": "skill-publish-writes-the-store-text-over-a-bundled-asset-only-and-publish-and-reset-clear-the-drift-flag",
+  "check": "(local) publishing it answers 404 no bundled version and mints no asset directory -- expected [404,{\"error\":\"no bundled version for this skill\"},false] got [200,{\"ok\":true},true]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(local) publishing it answers 404 no bundled version and mints no asset directory -- expected [404,{\"error\":\"no bundled version for this skill\"},false] got [200,{\"ok\":true},true]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(local) publishing it answers 404 no bundled version and mints no asset directory -- expected [404,{\"error\":\"no bundled version for this skill\"},false] got [200,{\"ok\":true},true]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-03T01:02:51.900Z"
+ }
+]

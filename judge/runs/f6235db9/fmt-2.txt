@@ -1,0 +1,56 @@
+RAM-GATE FreePhysicalMemory=2899708KB min=524288KB waited=1s at 2026-12-08T04:41:33.635Z
+judgebox run, commit a8c6c5d091cbc0733340e4466d5250a752ded915 tree 5be95f19e86762f46e818cbb31f3fffc191405af (card f6235db9, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: cargo fmt --all -- --check
+MEM MemAvailable: 11151760 kB
+Diff in <home>/loom-judge/f6235db9-fmt-20161/crates/loom-session/src/claim.rs:125:
+         let task = self.task_id.as_deref().unwrap_or("");
+         let resume = self.mode == ClaimMode::Resume;
+         let again = if resume { "resume" } else { "re-spawn" };
+-        let tail =
+-            match &self.kind {
+-                ClaimRefusal::CapFull { cap } => return format!("concurrency cap reached ({cap})"),
+-                ClaimRefusal::SpawnInFlight => match self.mode {
+-                    ClaimMode::Spawn => return format!(
++        let tail = match &self.kind {
++            ClaimRefusal::CapFull { cap } => return format!("concurrency cap reached ({cap})"),
++            ClaimRefusal::SpawnInFlight => match self.mode {
++                ClaimMode::Spawn => {
++                    return format!(
+                         "worker_spawn taskId '{task}' already has a spawn or recycle in flight; wait for it to finish before re-spawning"
+-                    ),
+-                    ClaimMode::Recycle => {
+-                        return format!("worker_recycle: taskId '{task}' already has a spawn or recycle in flight; retry once it settles")
+-                    }
+-                    ClaimMode::Resume | ClaimMode::Plain => "has a spawn or recycle in flight; resume after it settles".to_owned(),
+-                },
+-                ClaimRefusal::LiveWorker => format!(
+-                    "already has a live worker ({}); stop or recycle it before {}",
+-                    self.holder.as_deref().unwrap_or(""),
+-                    if resume { "resuming" } else { "re-spawning" }
+-                ),
+-                ClaimRefusal::MergeInFlight { op } => format!("has a merge for this task in flight [op {op}]; {again} after it settles"),
+-                ClaimRefusal::Parked => {
+-                    format!("has a PARKED worker ({}); worker_unpark or worker_stop it first", self.holder.as_deref().unwrap_or(""))
++                    )
+                 }
+-            };
++                ClaimMode::Recycle => {
++                    return format!("worker_recycle: taskId '{task}' already has a spawn or recycle in flight; retry once it settles")
++                }
++                ClaimMode::Resume | ClaimMode::Plain => "has a spawn or recycle in flight; resume after it settles".to_owned(),
++            },
++            ClaimRefusal::LiveWorker => format!(
++                "already has a live worker ({}); stop or recycle it before {}",
++                self.holder.as_deref().unwrap_or(""),
++                if resume { "resuming" } else { "re-spawning" }
++            ),
++            ClaimRefusal::MergeInFlight { op } => format!("has a merge for this task in flight [op {op}]; {again} after it settles"),
++            ClaimRefusal::Parked => {
++                format!("has a PARKED worker ({}); worker_unpark or worker_stop it first", self.holder.as_deref().unwrap_or(""))
++            }
++        };
+         match self.mode {
+             ClaimMode::Resume => format!("{TASK_CLAIM_RESUME_REFUSAL_PREFIX} {tail}"),
+             ClaimMode::Spawn => format!("worker_spawn taskId '{task}' {tail}"),
+EXIT-fmt=1
+EXIT=1

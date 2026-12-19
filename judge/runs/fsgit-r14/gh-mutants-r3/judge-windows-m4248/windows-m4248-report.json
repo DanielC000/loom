@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m4248-pass-a-does-not-record-its-own-merge-done-in-the-boot-lookup",
+  "firstPass": "killed",
+  "scenario": "db-reconcile-a-landing-found-for-one-row-in-a-boot-is-not-finished-again-for-a-second-row-sharing-its-branch",
+  "check": "(Pass A) exactly one merge_done is filed for the two rows, and it is the first-visited row's (the one active last) -- expected [1,\"349da9cd-0c37-4957-8c0a-7968739d0951\"] got [2,\"349da9cd-0c37-4957-8c0a-7968739d0951-second\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(Pass A) exactly one merge_done is filed for the two rows, and it is the first-visited row's (the one active last) -- expected [1,\"3467e54e-d97c-4448-a97b-a99b79d1fcc4\"] got [2,\"3467e54e-d97c-4448-a97b-a99b79d1fcc4-second\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(Pass A) exactly one merge_done is filed for the two rows, and it is the first-visited row's (the one active last) -- expected [1,\"4aa7f75c-6af2-43dd-b683-fb6e695af530\"] got [2,\"4aa7f75c-6af2-43dd-b683-fb6e695af530-second\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "262c4f91d6b078621b0d36cd2b4a1b03a65af57d",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-03T08:10:32.423Z"
+ }
+]

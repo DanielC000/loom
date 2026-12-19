@@ -1,0 +1,34 @@
+{
+  "mode": "cargo",
+  "oses": ["windows", "linux"],
+  "packages": ["loom-keys", "loom-store", "loom-gateway", "loom"],
+  "testFilter": [
+    "health::tests::",
+    "status::tests::",
+    "envelope::tests::a_fresh_key",
+    "credential_env::tests::",
+    "sealed::tests::",
+    "secret_key_routes::tests::",
+    "start_env::tests::a_lost_key"
+  ],
+  "expectTests": [
+    "health::tests::a_missing_key_over_sealed_rows_raises_once_and_keeps_its_onset",
+    "health::tests::an_unreadable_key_keeps_the_episode_open_and_changes_nothing",
+    "health::tests::the_original_key_coming_back_clears_the_episode_and_the_rows_open_again",
+    "status::tests::a_fresh_key_keeps_every_row_stamps_only_its_own_meta_and_flags_the_dead_ones",
+    "status::tests::the_json_has_the_reference_keys_in_the_reference_order",
+    "envelope::tests::a_fresh_key_is_created_once_and_never_overwrites_an_existing_file",
+    "credential_env::tests::a_missing_key_never_marks_a_row_or_creates_a_key",
+    "credential_env::tests::the_dropped_rows_line_is_due_once_per_episode_and_project",
+    "sealed::tests::the_list_has_the_reference_order_names_and_never_lists_one_secret_twice",
+    "sealed::tests::the_effective_delivered_row_is_the_newest_live_one_of_its_project_and_variable",
+    "sealed::tests::the_job_runs_the_closure_over_the_real_store_in_one_call",
+    "secret_key_routes::tests::a_fresh_key_keeps_the_row_flags_it_for_re_entry_and_is_refused_a_second_time",
+    "secret_key_routes::tests::every_observation_is_one_store_job_so_two_observers_cannot_both_raise",
+    "secret_key_routes::tests::concurrent_observers_raise_one_episode_with_one_onset",
+    "spawn::start_env::tests::a_lost_key_raises_one_episode_through_the_real_resolver_logs_the_drop_once_and_a_restored_key_clears_it"
+  ],
+  "expectOses": ["windows", "linux"],
+  "tag": "cargo",
+  "retention_days": 7
+}

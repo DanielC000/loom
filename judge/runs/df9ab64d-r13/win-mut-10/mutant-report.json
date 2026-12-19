@@ -1,0 +1,102 @@
+[
+ {
+  "id": "m3990-recycles-are-not-serialized",
+  "firstPass": "killed",
+  "scenario": "rest-companion-recycle-of-an-exhausted-companion-posted-twice-together-recycles-once-and-refuses-the-second-as-not-exhausted",
+  "check": "(1) one of the two is a 200 for the companion's session and the other the whole 409 not-exhausted text -- expected [[200,409],\"1c576c55-006a-4c43-93df-d51fbb2fbb97\",{\"error\":\"this companion's context is not exhausted — recycle is only available to recover an exhausted companion (nothing was changed)\"}] go",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) one of the two is a 200 for the companion's session and the other the whole 409 not-exhausted text -- expected [[200,409],\"25e20c34-3dba-497a-bc01-ee5d033b913e\",{\"error\":\"this companion's context is not exhausted — recycle is only available to recover an exhausted companion (nothing was changed)\"}] go",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) one of the two is a 200 for the companion's session and the other the whole 409 not-exhausted text -- expected [[200,409],\"b3e48431-2fee-444b-8bcb-275bf3f20551\",{\"error\":\"this companion's context is not exhausted — recycle is only available to recover an exhausted companion (nothing was changed)\"}] go",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "e87cc4c701bebcb890c52dfd7b9e5b0498dbc076",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T01:31:47.671Z"
+ },
+ {
+  "id": "m3991-win32-path-key-is-not-case-folded",
+  "firstPass": "survived",
+  "scenario": null,
+  "check": null,
+  "error": null,
+  "confirmation": null,
+  "judgeSha": "e87cc4c701bebcb890c52dfd7b9e5b0498dbc076",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T01:31:47.671Z"
+ },
+ {
+  "id": "m3992-term-stdin-reaches-a-companion",
+  "firstPass": "killed",
+  "scenario": "ws-term-stdin-at-a-companion-session-is-refused-and-the-repaint-behind-it-is-honoured-while-a-manager-session-is-written",
+  "check": "(1) the stdin frame itself never reached the companion's engine, and its socket is still open -- expected [0,null] got [1,null]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) the stdin frame itself never reached the companion's engine, and its socket is still open -- expected [0,null] got [1,null]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) the stdin frame itself never reached the companion's engine, and its socket is still open -- expected [0,null] got [1,null]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "e87cc4c701bebcb890c52dfd7b9e5b0498dbc076",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T01:31:47.671Z"
+ }
+]

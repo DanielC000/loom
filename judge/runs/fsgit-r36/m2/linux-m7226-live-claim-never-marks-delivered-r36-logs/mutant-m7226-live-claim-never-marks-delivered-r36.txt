@@ -1,0 +1,15 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-24809c290cd11ecaf3b515d6f0118774a2f928ae-a12694a4-lane2/packages/daemon/.judge-mutant-m7226-live-claim-never-marks-delivered-r36/index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+FAIL  boot-filed-first-sight-defer-notice-reaches-a-manager-that-is-live-at-boot-without-any-mcp-call-and-only-once  the third deferred boot, a restart-intent boot that resumes the manager while the boot check's origin/HEAD read is held, delivers the notice to the live manager at once  (7 checks, 72894ms)
+        x the third deferred boot filed one boot-sourced marker for this notice and it is claimed -- expected ["3",["first-sight-resolve-deferred"],"boot","string"] got ["3",["first-sight-resolve-deferred"],"boot","object"]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 7 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:4164995) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] boot-filed-first-sight-defer-notice-reaches-a-manager-that-is-live-at-boot-without-any-mcp-call-and-only-once: kept <home>/loom-judge/r-24809c290cd11ecaf3b515d6f0118774a2f928ae-a12694a4/out-kept-failures/boot-filed-first-sight-defer-notice-reaches-a-manager-that-is-live-at-boot-witho-1797126667751.log
+
+EXIT=1

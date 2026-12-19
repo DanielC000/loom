@@ -1,0 +1,13 @@
+diff --git a/crates/loom-skills/src/inject/place.rs b/crates/loom-skills/src/inject/place.rs
+index ef7844ede..da1b5064e 100644
+--- a/crates/loom-skills/src/inject/place.rs
++++ b/crates/loom-skills/src/inject/place.rs
+@@ -191,7 +191,7 @@ fn unpredictable_suffix() -> String {
+ 
+ impl Drop for Probe {
+     fn drop(&mut self) {
+-        let _ = remove_tree(&self.root, &[PROBE_AREA, &self.name]);
++        let _ = fs::remove_dir_all(&self.dir);
+     }
+ }
+ 

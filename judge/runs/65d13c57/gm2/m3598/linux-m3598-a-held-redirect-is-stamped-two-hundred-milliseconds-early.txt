@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=14872788KB min=2621440KB waited=0s at 2026-12-19T04:14:05.279Z
+OK   m3598-a-held-redirect-is-stamped-two-hundred-milliseconds-early  exit=1  killed (rule-3 confirmed) by pty-message-delivered-on-its-own-first-write-carries-no-late-delivery-stamp-and-one-held-behind-two-turns-carries-the-time-it-was-sent: x the redirect's stamp is a whole ISO time no earlier than the daemon's last event before the call and no later than its own -- 2026-12-19T04:15:09.01  443s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

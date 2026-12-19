@@ -1,0 +1,139 @@
+RAM-GATE FreePhysicalMemory=6732244KB min=524288KB waited=1s at 2026-12-17T06:14:59.964Z
+judgebox run, commit cf3a059617102f267541e112616295f26c1b05e7 tree 866a7466704e66b419b2dc77e2f896a98c27d7e3 (card f7c02809, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+/dev/nvme0n1p2  468G  304G  141G  69% /
+DISK-FREE-KB 146928692
+MEM MemAvailable: 10443644 kB
+Diff in <home>/loom-judge/f7c02809-fmt-26153/crates/loom/src/backup.rs:5:
+ 
+ use loom_contract::config::{resolve_config, BackupConfig};
+ use loom_store::{
+-    auto_backup_dir, take_backup_guarded, take_backup_holding, BackupWatcher, BootGuard, GuardRefused, HomeLock, OpenedCheck, Ticker, WatcherConfig,
+-    DB_FILE,
++    auto_backup_dir, take_backup_guarded, take_backup_holding, BackupWatcher, BootGuard, GuardRefused, HomeLock, OpenedCheck, Ticker,
++    WatcherConfig, DB_FILE,
+ };
+ 
+ use crate::env::Env;
+Diff in <home>/loom-judge/f7c02809-fmt-26153/crates/loom/src/boot/pin_tests.rs:749:
+     });
+     let lock = HomeLock::acquire(&scene.env.home).await.unwrap_or_else(|e| unreachable!("{e}"));
+     let store = Store::boot_locked_guarded(lock, guard, Arc::new(|| true), opened).await.unwrap_or_else(|e| unreachable!("{e}"));
+-    assert!(aba.away.load(Ordering::SeqCst) && aba.back.load(Ordering::SeqCst), "the link did not go away and back: this test proved nothing");
++    assert!(
++        aba.away.load(Ordering::SeqCst) && aba.back.load(Ordering::SeqCst),
++        "the link did not go away and back: this test proved nothing"
++    );
+     assert!(in_other.load(Ordering::SeqCst), "the database was not opened in the other home");
+     assert!(!in_claimed.load(Ordering::SeqCst), "the database was opened in the claimed home: the refusal tests prove nothing");
+     store.close().await;
+Diff in <home>/loom-judge/f7c02809-fmt-26153/crates/loom/src/boot/pin_tests.rs:777:
+         Ok(())
+     });
+     let home_dir = &scene.env.home;
+-    let taken = loom_store::take_backup_guarded(home_dir.join("loom.db"), home_dir.join("backups").join("auto"), 48, "boot", (), guard, opened).await;
+-    assert!(aba.away.load(Ordering::SeqCst) && aba.back.load(Ordering::SeqCst), "the link did not go away and back: this test proved nothing");
++    let taken =
++        loom_store::take_backup_guarded(home_dir.join("loom.db"), home_dir.join("backups").join("auto"), 48, "boot", (), guard, opened)
++            .await;
++    assert!(
++        aba.away.load(Ordering::SeqCst) && aba.back.load(Ordering::SeqCst),
++        "the link did not go away and back: this test proved nothing"
++    );
+     assert!(in_other.load(Ordering::SeqCst), "the source was not opened in the other home");
+     assert!(!in_claimed.load(Ordering::SeqCst), "the source was opened in the claimed home: the refusal test proves nothing");
+     assert!(taken.is_ok_and(|taken| taken.is_some()), "the accepted snapshot was not taken: the control does not show the hole");
+Diff in <home>/loom-judge/f7c02809-fmt-26153/crates/loom-sqlite-handle/src/lib.rs:25:
+ impl<'conn> OpenedDb<'conn> {
+     pub fn of(conn: &'conn Connection) -> Self {
+         Self {
+-            path: conn.path().filter(|path| !path.is_empty()).map(std::path::PathBuf::from).ok_or_else(|| "SQLite reports no path".to_string()),
++            path: conn
++                .path()
++                .filter(|path| !path.is_empty())
++                .map(std::path::PathBuf::from)
++                .ok_or_else(|| "SQLite reports no path".to_string()),
+             #[cfg(windows)]
+             file: win_handle::main_file(conn),
+             connection: PhantomData,
+Diff in <home>/loom-judge/f7c02809-fmt-26153/crates/loom-sqlite-handle/src/lib.rs:53:
+         let conn = Connection::open_in_memory().unwrap();
+         assert!(OpenedDb::of(&conn).path().is_err());
+     }
+-
+ }
+ 
+Diff in <home>/loom-judge/f7c02809-fmt-26153/crates/loom-sqlite-handle/src/win_handle.rs:17:
+     let db = unsafe { conn.handle() };
+     // SAFETY: `db` is valid (above); "main" is a NUL-terminated literal; for this opcode SQLite writes one `HANDLE` (a pointer-sized value) through
+     // the argument, which is the address of `raw`, a pointer-sized local that outlives the call.
+-    let rc = unsafe { ffi::sqlite3_file_control(db, c"main".as_ptr(), ffi::SQLITE_FCNTL_WIN32_GET_HANDLE, (&raw mut raw).cast::<c_void>()) };
++    let rc =
++        unsafe { ffi::sqlite3_file_control(db, c"main".as_ptr(), ffi::SQLITE_FCNTL_WIN32_GET_HANDLE, (&raw mut raw).cast::<c_void>()) };
+     if rc != ffi::SQLITE_OK || raw.is_null() || raw as isize == INVALID_HANDLE_VALUE {
+         return Err(format!("SQLite gave no file handle (result code {rc})"));
+     }
+Diff in <home>/loom-judge/f7c02809-fmt-26153/crates/loom-store/src/backup.rs:87:
+     let iso = iso_now();
+     let refusal = Arc::new(Mutex::new(None));
+     let stash = refusal.clone();
+-    let taken = bounded(reason, BACKUP_TIMEOUT, hold, move || match snapshot_guarded(&src, &dest_dir, keep, reason, &iso, &*guard, &*opened) {
+-        Ok(path) => path,
+-        Err(refused) => {
+-            *stash.lock().unwrap_or_else(PoisonError::into_inner) = Some(refused);
+-            None
+-        }
+-    })
+-    .await;
++    let taken =
++        bounded(reason, BACKUP_TIMEOUT, hold, move || match snapshot_guarded(&src, &dest_dir, keep, reason, &iso, &*guard, &*opened) {
++            Ok(path) => path,
++            Err(refused) => {
++                *stash.lock().unwrap_or_else(PoisonError::into_inner) = Some(refused);
++                None
++            }
++        })
++        .await;
+     let refused = refusal.lock().unwrap_or_else(PoisonError::into_inner).take();
+     match refused {
+         Some(refused) => Err(refused),
+Diff in <home>/loom-judge/f7c02809-fmt-26153/crates/loom-store/src/lib.rs:131:
+ pub use db_thread::DB_FILE;
+ pub use delivered_credentials::{DeliveredCredentialSummary, Revoked};
+ pub use error::{no_opened_check, BootGuard, ClosePermit, GuardRefused, OpenedCheck, StoreError};
+-pub use loom_sqlite_handle::OpenedDb;
+ pub use escalations::{TriageLink, TriagedEscalation};
+ pub use event_reads::{presence_key, seq_map_key, WorkerEventPresence};
+ pub use events::EventInput;
+Diff in <home>/loom-judge/f7c02809-fmt-26153/crates/loom-store/src/lib.rs:143:
+     open_unresolved_fleet_alert, replacement_of,
+ };
+ pub use lockout::LockoutPolicy;
++pub use loom_sqlite_handle::OpenedDb;
+ pub use mainline::{project_has_repo_key, LedgerRow, OwnedLandedCommit, Watermark};
+ pub use mcp_calls::NewMcpCall;
+ pub use memory::{ControlCharRejection, MemoryInput, MemoryWrite};
+Diff in <home>/loom-judge/f7c02809-fmt-26153/xtask/src/unsafe_code.rs:53:
+ fn manifest_relaxations(package: &str, manifest: &toml::Table) -> Vec<String> {
+     let mut found = Vec::new();
+     relaxed_keys(&toml::Value::Table(manifest.clone()), &mut found);
+-    found.into_iter().map(|l| format!("{package}: Cargo.toml relaxes {LINT} (`{l}`); only loom-pty, loom-git and loom-sqlite-handle may")).collect()
++    found
++        .into_iter()
++        .map(|l| format!("{package}: Cargo.toml relaxes {LINT} (`{l}`); only loom-pty, loom-git and loom-sqlite-handle may"))
++        .collect()
+ }
+ 
+ fn relaxed_keys(value: &toml::Value, out: &mut Vec<String>) {
+Diff in <home>/loom-judge/f7c02809-fmt-26153/xtask/src/unsafe_code.rs:82:
+     for (line, body) in attributes(&code) {
+         for level in levels_of(body, LINT) {
+             if level != "deny" && level != "forbid" {
+-                found.push(format!("{package}: {label}:{line} relaxes {LINT} with `{level}`; only loom-pty, loom-git and loom-sqlite-handle may"));
++                found.push(format!(
++                    "{package}: {label}:{line} relaxes {LINT} with `{level}`; only loom-pty, loom-git and loom-sqlite-handle may"
++                ));
+             }
+         }
+     }
+EXIT-fmt=1
+EXIT=1

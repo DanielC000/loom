@@ -1,0 +1,11 @@
+--- a/crates/loom-store/src/question_inbox.rs
++++ b/crates/loom-store/src/question_inbox.rs
+@@ -113,7 +113,7 @@ fn inbox_item(r: &Row<'_>) -> rusqlite::Result<QuestionInboxItem> {
+         agent_name: r.get::<_, Option<String>>("agent_name")?.unwrap_or_else(|| "?".to_owned()),
+         project_name: r.get::<_, Option<String>>("project_name")?.unwrap_or_else(|| "?".to_owned()),
+         session_live: is_live(process_state.as_deref()),
+-        session_orphaned: process_state.is_none() || resumability.as_deref() == Some("dead"),
++        session_orphaned: resumability.as_deref() == Some("dead"),
+         linked_task_column_key: r.get("linked_task_column_key")?,
+         linked_task_title: r.get("linked_task_title")?,
+     })

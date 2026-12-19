@@ -1,0 +1,17 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  pty-session-message-to-a-live-session-that-has-a-successor-is-dropped-naming-it-and-nothing-is-delivered-redirected-or-boarded-for-the-lead-and-the-companion  session_message to a session still live but already recycled answers dropped with replacedBy, files one audit event naming the successor, and delivers, redirects and boards nothing, from the Lead and from the companion; a dead successor's own address boards  (13 checks, 41287ms)
+        x the Lead's message to the live-but-recycled session is dropped, names the successor and carries nothing else -- expected {"deliveryStatus":"dropped","replacedBy":"6184b3cf-96aa-4daa-8b8c-53d052fd2c4e"} got {"deliveryStatus":"delivered-live"}
+        x one session_message event was filed on the predecessor, by the Lead's session, naming the successor -- expected [["6184b3cf-96aa-4daa-8b8c-53d052fd2c4e"],["15150cf0-c58a-41d8-843a-00cb101f917c"]] got [[null],[""]]
+        x a live-but-recycled session whose successor is dead is dropped naming that dead successor -- expected {"deliveryStatus":"dropped","replacedBy":"a21fa0e0-f04f-4897-82f0-f57e0df8cd1f"} got {"deliveryStatus":"delivered-live"}
+        x no dropped or boarded text reached any predecessor's or successor's engine, read after the later control message arrived -- expected [0,0,0,0,0] got [1,0,1,0,0]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 13 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:407) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] pty-session-message-to-a-live-session-that-has-a-successor-is-dropped-naming-it-and-nothing-is-delivered-redirected-or-boarded-for-the-lead-and-the-companion: kept /tmp/judge-failures/pty-session-message-to-a-live-session-that-has-a-successor-is-dropped-naming-it--1796209005857.log
+
+EXIT=1

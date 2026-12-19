@@ -1,0 +1,32 @@
+RAM-GATE FreePhysicalMemory=7229812KB min=524288KB waited=0s at 2026-12-17T06:20:16.008Z
+judgebox run, commit cf3a059617102f267541e112616295f26c1b05e7 tree 866a7466704e66b419b2dc77e2f896a98c27d7e3 (card f7c02809, leg handle, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+/dev/nvme0n1p2  468G  310G  135G  70% /
+DISK-FREE-KB 141504868
+MEM MemAvailable: 10160692 kB
+   Compiling smallvec v1.16.5
+   Compiling rusqlite v0.43.0
+   Compiling loom-sqlite-handle v0.0.0 (<home>/loom-judge/f7c02809-handle-26313/crates/loom-sqlite-handle)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 12.42s
+     Running unittests src/lib.rs (<home>/loom-judge/f7c02809-target/debug/deps/loom_sqlite_handle-ae13975cb25ecb9c)
+
+running 1 test
+test tests::an_in_memory_database_has_no_path ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/opened.rs (<home>/loom-judge/f7c02809-target/debug/deps/opened-146a67df0a939809)
+
+running 2 tests
+test a_file_database_reports_the_file_it_opened ... ok
+test the_path_is_canonical_through_a_link_in_the_directory ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.61s
+
+   Doc-tests loom_sqlite_handle
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+EXIT-handle=0
+EXIT=0

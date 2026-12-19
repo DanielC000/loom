@@ -1,0 +1,16 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  merge-quarantine-solo-transient  a squash commit and then its cleanup reset that hang and are killed (confirmed) end as a transient refusal, not a quarantine: no latch, the squash residue is named, a re-confirm is refused on that residue, and the confirm lands once the canonical tree is clean  (8 checks, 91320ms)
+        x the confirm was rejected as a transient squash failure -- expected ["c9868f60-564a-4397-94f4-cc8764dd3c0b","solo_merge_transient"] got ["c9868f60-564a-4397-94f4-cc8764dd3c0b","merge_failed"]
+        x the confirm's own verdict is transient, never a quarantine -- expected [false,true,null] got [false,null,null]
+        x it says the cleanup failed after a confirmed-killed retry and names the staged residue -- expected "squash commit failed: git commit (canonical, squash-merge) exceeded 15000ms (git child killed): Abort signal received (reset --hard (commit-failure cleanup) failed after a confirmed-killed retry — canonical repo may have STAGED residue; run `git diff --cached` in the canonical checkout to inspect i got "squash commit failed: git commit (canonical, squash-merge) exceeded 15000ms (git child killed): Abort signal received (reset --hard (commit-failure cleanup) failed — canonical repo may have residue: git reset --hard (canonical, commit-failure cleanup, retry) exceeded 15000ms (git child killed): Abo
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 8 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:32000) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] merge-quarantine-solo-transient: kept <home>\AppData\Local\Temp\judge-failures\merge-quarantine-solo-transient-1795975976059.log
+
+EXIT=1

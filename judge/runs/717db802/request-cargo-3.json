@@ -1,0 +1,38 @@
+{
+  "mode": "cargo",
+  "oses": [
+    "windows",
+    "linux"
+  ],
+  "packages": [
+    "loom",
+    "loom-store",
+    "loom-gateway"
+  ],
+  "testFilter": [
+    "recovery::the_archive_backstop",
+    "recovery::a_codex_worker",
+    "session_parked::tests::",
+    "archive_routes::tests::",
+    "agent_routes::tests::a_snapshot_directory_that_links_outside"
+  ],
+  "expectTests": [
+    "recovery::the_archive_backstop_refreshes_an_older_snapshot_and_leaves_a_newer_one",
+    "recovery::the_archive_backstop_snapshots_each_recovered_transcript_a_parked_worker_included_and_a_failed_copy_aborts_nothing",
+    "recovery::the_archive_backstop_spares_a_parked_worker_and_a_run_and_the_backfill_never_touches_a_session_about_to_be_recovered",
+    "session_parked::tests::a_worker_whose_latest_park_is_unanswered_holds_the_task",
+    "session_parked::tests::an_unpark_after_the_park_releases_the_task_and_a_later_park_takes_it_again",
+    "session_parked::tests::a_retirement_after_the_park_ends_the_epoch_for_good_even_once_it_is_lifted",
+    "session_parked::tests::a_recycled_worker_is_never_parked_again",
+    "session_parked::tests::only_a_resumable_unarchived_exited_worker_of_this_task_counts",
+    "session_parked::tests::the_excluded_session_is_skipped_and_the_next_parked_one_is_named",
+    "session_parked::tests::a_worker_is_parked_by_its_latest_park_whatever_its_state_or_task",
+    "session_parked::tests::an_unpark_or_a_retirement_after_the_park_ends_it_and_a_fresh_park_starts_it_again",
+    "session_parked::tests::a_worker_with_a_recycle_successor_is_never_parked",
+    "archive_routes::tests::one_archived_session_is_its_row_then_snapshot_exists_then_the_dispatcher",
+    "archive_routes::tests::a_snapshot_directory_linked_out_of_the_root_does_not_count_for_the_single_read",
+    "archive_routes::tests::a_session_id_with_a_separator_has_no_snapshot_even_when_its_path_stays_inside_the_root"
+  ],
+  "tag": "cargo",
+  "retention_days": 7
+}

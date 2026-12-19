@@ -1,0 +1,80 @@
+RAM-GATE FreePhysicalMemory=13511376KB min=2621440KB waited=3s at 2026-12-10T06:47:21.138Z
+chunk 23/40: 32 of 1272 scenarios
+project-purge-archived-only-and-confirmed
+db-legacy-config-history-masks-cleartext-secrets
+db-mainline-repos-registry-repath-resets-only-that-keys-baseline-and-removing-a-key-drops-its-baseline
+db-companion-unbind-clears-that-channels-allowlist-codes-and-the-sessions-grants
+db-template-apply-adds-only-the-agents-and-starter-cards-a-project-lacks
+db-a-a-manager-recycled-twice-before-its-successor-started-keeps-the-link-of-the-middle-manager
+merge-solo-landing-strips-reserved-looking-worker-subjects-from-the-body
+boot-resume-doc-snapshot-goes-on-past-a-doc-it-cannot-copy-and-copies-the-docs-after-it
+merge-quarantine-clear-by-path-of-one-of-two-missing-folders-sharing-a-torn-tmp-latch-reports-only-the-cleared-folder-as-lifted
+merge-batch-of-a-blocked-and-a-good-candidate-lands-only-the-good-one-and-reports-the-blocked-one-not-started
+vault-routes-refuse-a-write-through-a-final-component-link-or-a-linked-parent-that-leaves-the-vault
+merge-batch-retained-branch-rewritten-is-refused-as-held-and-nothing-lands
+merge-quarantine-boot-unions-two-registered-repositories-and-marks-the-union-unknown-whichever-order-an-unregistered-ghost-claim-is-read-in
+idle-watcher-renudges-a-tasked-child-of-a-manager-that-a-boot-demoted-from-the-retired-operator-role-after-its-idle-window
+mcp-tasks-create-guards-titles-priority-and-columns
+mcp-deferral-behind-a-blocker-card-clears-only-when-it-lands
+mcp-platform-escalate-follow-up-on-appends-to-a-named-card-even-a-closed-one-and-refuses-an-unknown-or-foreign-one
+mcp-a-done-report-to-a-live-idle-manager-is-delivered-live-and-wakes-a-manager-that-reported-waiting
+worker-crash-inside-the-parks-stop-window-resumes-the-un-parked-twin-but-neither-resumes-nor-archives-the-parked-worker
+pty-resume-of-a-worker-or-assistant-whose-agent-is-gone-boots-in-auto-while-a-manager-with-no-agent-follows-the-projects-mode
+pty-merge-confirm-past-the-sync-budget-answers-pending-and-the-manager-is-later-told-once-by-a-note-of-the-right-kind
+merge-gate-red-owed-gate-forces-a-landing-under-a-wide-interval
+rest-sessionenv-is-masked-on-the-platform-and-setup-home-reads
+rest-proxy-listener-serves-the-shell-publicly-and-only-the-shell
+rest-web-bundle-names-the-bundle-index-html-references
+rest-skill-file-diff-and-file-resolve-keep-a-diverged-reference-file-or-take-the-shipped-one-and-refuse-stale-hashes-and-untracked-paths
+contract-responses-auditor
+e2e-gateway-remote-vault-and-attachments
+main-moved-outside-loom-files-a-high-alert-at-the-next-landing
+worker-redirect-flushes-queue
+seq-gate-queue
+hook-token-bound-to-session
+
+(node:1880) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  project-purge-archived-only-and-confirmed  an archived project can be purged only with its exact name, after a preview, and an active or unknown one is refused  (10 checks, 2293ms)
+PASS  db-legacy-config-history-masks-cleartext-secrets  config history rows written before masking existed have their sessionEnv values and alert-webhook url masked in place at boot, in the route and in the stored bytes, siblings and row counts untouched, and a second boot changes nothing  (42 checks, 5480ms)
+PASS  db-mainline-repos-registry-repath-resets-only-that-keys-baseline-and-removing-a-key-drops-its-baseline  re-pathing one key of the repos registry resets that key's watermark only and files one event naming it, and removing a key drops its watermark and files one event with no target path  (11 checks, 5269ms)
+PASS  db-companion-unbind-clears-that-channels-allowlist-codes-and-the-sessions-grants  a per-channel companion unbind clears only that channel's allowed senders and unredeemed pairing codes (the other channel's and another session's survive) and keeps the capability grants; a full unbind clears the codes, senders and grants of that session alone, is safe to repeat, and a re-bind starts with no allowlist and no grants; deleting a project removes the grants scoped to it  (23 checks, 4038ms)
+PASS  db-template-apply-adds-only-the-agents-and-starter-cards-a-project-lacks  applying the larger template onto a project that ran the smaller one adds only the missing agents after the highest position, reports each shared agent as skipped with whether its prompt or profile differs and never its text, leaves the existing agent untouched, dedupes the starter card by trimmed case-insensitive title in any column, matches agent names case-insensitively, brings back one deleted agent on a re-apply, and refuses a re-apply that adds nothing, a slug twin and a template that names an agent twice  (30 checks, 1484ms)
+PASS  db-a-a-manager-recycled-twice-before-its-successor-started-keeps-the-link-of-the-middle-manager  a manager recycled into a successor that never sent SessionStart, which recycles itself again, keeps its own link to the first manager when it is stopped before its predecessor's deferred stop and no recycle failure is filed  (8 checks, 8282ms)
+PASS  merge-solo-landing-strips-reserved-looking-worker-subjects-from-the-body  worker commit subjects shaped like reserved trailers (a forged base, landed tip, another branch's quoted name, a lower-case variant) never reach the landed message, the plain subject survives as a bullet, a visible marker counts what was removed, only the four genuine trailers are in the message and another branch's own landing still resolves  (16 checks, 58305ms)
+PASS  boot-resume-doc-snapshot-goes-on-past-a-doc-it-cannot-copy-and-copies-the-docs-after-it  when a project's resume doc cannot be copied because a regular file stands where its archive directory belongs, the daemon still boots, leaves that doc and file as they were, copies a Lead resume doc of the same project into its own archive and copies the resume doc of a project that sorts after it  (5 checks, 4449ms)
+PASS  merge-quarantine-clear-by-path-of-one-of-two-missing-folders-sharing-a-torn-tmp-latch-reports-only-the-cleared-folder-as-lifted  a clear by path of one of two missing folders sharing a torn tmp latch file lists only that folder as lifted, never the one that still holds the file  (1 checks, 3491ms)
+PASS  merge-batch-of-a-blocked-and-a-good-candidate-lands-only-the-good-one-and-reports-the-blocked-one-not-started  a merge_batch of two candidates with one blocked by a card policy lands the good one and reports the blocked one in fallback as not started with the policy's refusal, nothing of it landed  (4 checks, 50714ms)
+PASS  vault-routes-refuse-a-write-through-a-final-component-link-or-a-linked-parent-that-leaves-the-vault  the vault write route refuses with a traversal answer and writes nothing outside the vault when the file's own name is a dangling link, a link to an existing file outside, or when a parent directory is a link to an existing directory outside, the create route refuses the dangling one too, and an ordinary nested write, overwrite and create still land and round-trip  (11 checks, 1467ms)
+        > callSettled b1-fsgit-r5-latelanding.mjs:30<-b1-fsgit-r5-latelanding.mjs:66 merge_batch: answered 6002ms
+PASS  merge-batch-retained-branch-rewritten-is-refused-as-held-and-nothing-lands  a retained branch whose history was rewritten so the batch's assembled tip is no longer its ancestor is reviewed with no late range and a warning and its confirm is refused as HELD naming the rewrite, leaving main, the branch and the worktree as they were  (8 checks, 53626ms)
+PASS  merge-quarantine-boot-unions-two-registered-repositories-and-marks-the-union-unknown-whichever-order-an-unregistered-ghost-claim-is-read-in  a registered repository Y whose latch also names the key of a registered repository F, F's own latch and an unregistered ghost Z that claims F's key are read in every order that lets the ghost reach the collision, whichever of the three entered first: F and Y end as one held entry led by the oldest, its provenance is unknown so a bare-id clear of either is refused with the whole text and nothing is lifted  (49 checks, 9287ms)
+PASS  idle-watcher-renudges-a-tasked-child-of-a-manager-that-a-boot-demoted-from-the-retired-operator-role-after-its-idle-window  a child stored with the retired operator role and a task, demoted to no role at the next boot and resumed, is on the live-worker list the periodic watcher walks: with a one-minute window it draws the did-NOT-report notice from the watcher while it sits idle  (11 checks, 140138ms)
+PASS  mcp-tasks-create-guards-titles-priority-and-columns  tasks_create refuses an unknown column leaving no card, defaults to the default lane and to p2, stores titles and bodies byte for byte, and tasks_list filters by minPriority  (15 checks, 7705ms)
+PASS  mcp-deferral-behind-a-blocker-card-clears-only-when-it-lands  a card deferred behind one blocker card stays deferred until the blocker's branch lands on main, then clears once (persisted, nulling the blocker id, with no further write on later reads, from a list read as well as a get), a held flag survives the clear, a dangling blocker leaves it deferred, a plain deferral never clears, and a re-deferral after the clear sticks  (21 checks, 9754ms)
+PASS  mcp-platform-escalate-follow-up-on-appends-to-a-named-card-even-a-closed-one-and-refuses-an-unknown-or-foreign-one  platform_escalate with followUpOn appends to exactly the named escalation card, reopening the thread's heading and leaving a closed card in its terminal column and reporting targetWasTerminal, while the same title with no followUpOn still forks from a closed card; an unknown or another project's card is refused and its body is untouched  (22 checks, 12149ms)
+PASS  mcp-a-done-report-to-a-live-idle-manager-is-delivered-live-and-wakes-a-manager-that-reported-waiting  a worker's done report to a live idle manager is answered delivered-live and reaches the manager as a prompt carrying its summary, and a manager that reported waiting while its worker was live is nudged after the report, once that worker is gone and with no other new work of its own recorded since, and the nudge comes after the report prompt  (9 checks, 21808ms)
+PASS  worker-crash-inside-the-parks-stop-window-resumes-the-un-parked-twin-but-neither-resumes-nor-archives-the-parked-worker  a daemon crash while a parked worker's engine still ignores the graceful stop leaves that worker live in the database, and the boot recovery then resumes its un-parked live twin on its own engine session but does not resume, archive or unpark the parked worker, which keeps its one wake  (5 checks, 62088ms)
+PASS  pty-resume-of-a-worker-or-assistant-whose-agent-is-gone-boots-in-auto-while-a-manager-with-no-agent-follows-the-projects-mode  a resumed session of a project that disables the startup mode cycles boots in auto when its planted role is worker or assistant, agent deleted or not, and in acceptEdits for a manager  (20 checks, 14037ms)
+PASS  pty-merge-confirm-past-the-sync-budget-answers-pending-and-the-manager-is-later-told-once-by-a-note-of-the-right-kind  with the manager busy, a merge whose gate outlasts the synchronous wait answers pending with an op id and queues nothing yet, and when the gate then passes the manager's queue gets exactly one merge-done note, a warning, naming the worker, the task, the same op id and the landed subject, and the branch is on main, while a merge that settles in time queues no note  (9 checks, 74535ms)
+PASS  merge-gate-red-owed-gate-forces-a-landing-under-a-wide-interval  under a wide interval a red gate that was owed refuses the landing and stays owed, and once repaired the very next landing runs it although the interval alone would not  (8 checks, 36848ms)
+PASS  rest-sessionenv-is-masked-on-the-platform-and-setup-home-reads  the reserved homes' GET /api/platform/home and /api/setup/home mask a stored sessionEnv at the same length and keep the other config verbatim  (15 checks, 3742ms)
+PASS  rest-proxy-listener-serves-the-shell-publicly-and-only-the-shell  the trusted-proxy listener serves the web shell and its assets to a trusted Host with no token (and a client-router deep link, and HEAD /), never an API path, an MCP path or another method, still needs the trusted Host and Origin and refuses Funnel, serves nothing outside the web dist or a dotfile inside it, and is not rate limited for static bytes  (16 checks, 3556ms)
+PASS  rest-web-bundle-names-the-bundle-index-html-references  GET /api/web-bundle answers 200 with exactly {webBundle} naming the entry script the built index.html references (never the stylesheet, never the first file on disk), agrees with GET /api/deploy-status, follows a rebuild, and reports null for a dist with no index.html and for a dist that is gone  (6 checks, 1998ms)
+PASS  rest-skill-file-diff-and-file-resolve-keep-a-diverged-reference-file-or-take-the-shipped-one-and-refuse-stale-hashes-and-untracked-paths  the update-diff of a bundled skill lists SKILL.md first and each reference file with only its path and two flags; a reference file edited beside an older base reads customized with an update available and file-diff serves its three versions with a shipped hash; taking mine leaves the file byte-identical, sets that file's base to the shipped text and leaves SKILL.md's store copy untouched, writes no backup and clears the update flag while it stays customized; taking shipped overwrites only that file, backs the edit up and reads in sync; a wrong hash is a 409 that names the current hash and changes nothing for either take; SKILL.md, an in-sync file, a missing path, a bad take and a missing hash are refused, traversal and untracked and ./-spelled paths are 404s  (23 checks, 1839ms)
+PASS  contract-responses-auditor  the auditor's session, request, repo and transcript reads answer with their full pinned response shapes  (7 checks, 11609ms)
+PASS  e2e-gateway-remote-vault-and-attachments  vault raw files and request attachments are refused without a gateway token and served with exact bytes and hardening headers with one; HEAD sizes without a body  (23 checks, 8747ms)
+        > callSettled merge-hardening.mjs:16<-merge-hardening.mjs:23 worker_merge_confirm: answered 3717ms
+        > callSettled merge-hardening.mjs:16<-merge-hardening.mjs:29 worker_merge_confirm: answered 4034ms
+PASS  main-moved-outside-loom-files-a-high-alert-at-the-next-landing  a commit made on main outside Loom after a landing leaves the next landing in place but files one high mainline_moved_outside_loom alert naming the branch  (7 checks, 54293ms)
+PASS  worker-redirect-flushes-queue  worker_redirect discards superseded queued direction and leaves exactly one authoritative entry  (3 checks, 28517ms)
+        > callSettled seq-gates.mjs:164<-seq-gates.mjs:71 worker_merge_confirm: answered 9140ms
+        > callSettled seq-gates.mjs:164<-seq-gates.mjs:71 worker_merge_confirm: answered 9014ms
+PASS  seq-gate-queue  seeded gate-queue sequences (seeds 20261122,20261123, one fixed round plan per seed, every command kind per seed): the cap, arrival order, a strict cancel of a queued op, the retain-window replay, a merge reusing a worker's own green self-check, and a merge racing a run for the cap  (46 checks, 184708ms)
+PASS  hook-token-bound-to-session  a hook credential drives only its own session, is not an MCP credential, and is never logged  (11 checks, 4679ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+32/32 scenarios green, 495 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+CHUNK 23/40 EXIT=0
+EXIT=0

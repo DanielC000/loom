@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m4932-a-park-wake-checks-the-global-pause-and-not-the-managers-own",
+  "firstPass": "killed",
+  "scenario": "worker-park-wake-is-deferred-by-a-latched-global-pause-and-by-the-managers-own-pause-and-released-by-unpausing",
+  "check": "under the manager's own pause the due park wake is deferred too -- expected [\"exited\",true,false,1,0,0,[\"04e9e2f6-898e-41c7-922c-6e2bf245c96e\"]] got [\"live\",false,false,2,1,0,[]]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "under the manager's own pause the due park wake is deferred too -- expected [\"exited\",true,false,1,0,0,[\"06caeba0-7fb7-4702-b8c6-62f9d4698709\"]] got [\"live\",false,false,2,1,0,[]]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "under the manager's own pause the due park wake is deferred too -- expected [\"exited\",true,false,1,0,0,[\"71f11f1f-d309-42fd-b097-7e575e8bfc06\"]] got [\"live\",false,false,2,1,0,[]]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "1ced14dd26dd95bfc46d4bffa095c69e0c02380b",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-05T23:49:04.672Z"
+ }
+]

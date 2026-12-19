@@ -1,0 +1,6 @@
+OK   m1400-taskless-guard-matches-case-sensitively  exit=1  killed by merge-taskless-guarded-paths-refuse-a-taskless-landing-only: x (B3) the guard Secret/** matches secret/b3.md case-insensitively -- expected [false,"taskless-guarded-paths",false] got [true,null,true]  125s
+OK   m1401-taskless-guard-refuses-every-path  exit=1  killed by merge-taskless-guarded-paths-refuse-a-taskless-landing-only: x (B2) an unguarded taskless path lands -- expected [true,true] got [false,false]  66s
+OK   m1402-taskless-guard-also-covers-carded-workers  exit=1  killed by merge-taskless-guarded-paths-refuse-a-taskless-landing-only: x (B7) a worker WITH a card touching the guarded path is not refused by this guard -- expected [true,true] got [false,false]  115s
+OK   m1403-taskless-refusal-loses-the-card-remedy  exit=1  killed by merge-taskless-guarded-paths-refuse-a-taskless-landing-only: x (B1) the reason names the matched path and the re-spawn-on-a-card remedy -- Taskless landing refused: this worker has no card, and this project guar  120s
+
+4/4 mutants killed; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)

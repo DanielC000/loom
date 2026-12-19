@@ -1,0 +1,28 @@
+sourceTree=a5a5c04ed7b1202997db0a6f80026a70a536f47b
+snapshotTree=e8a6adbe0a9ff5efbdb56ea1bb353df60d130d95
+jobsPlanned=16
+mode=mutants
+tag=finds-repin-1
+oses=windows
+mutantsRun=m00-control-identity,m1191-hard-stop-kills-only-the-root-pid,m2101-a-resume-of-a-worker-without-a-project-lifts-the-retirement,m765-minted-token-not-assigned-to-the-engine-env,m1190-hard-stop-never-kills-the-engine,m1455-checkout-dedupe-ignores-the-owners-reset,m1495-a-card-with-a-live-worker-is-claimed-again-by-an-id-prefix,m1646-an-exited-manager-is-never-archived,m1803-spawn-env-session-env-never-wins-over-the-pager,m1806-spawn-env-forwards-claudecode,m1884-exited-worker-note-is-sent-twice,m189-worker-gate-result-drops-duration,m1942-exited-worker-is-never-archived-on-exit,m1979-a-role-less-session-no-longer-has-its-busy-flag-written,m2026-done-card-never-backfills,m207-connection-secret-stored-in-plaintext
+coverage=PARTIAL, the listed mutants only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+windows-m00-control-identity	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=9c5f96ea488e49f5cea0de3acc9bc0135099298d	run=49174486275.1
+windows-m1190-hard-stop-never-kills-the-engine	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=9c5f96ea488e49f5cea0de3acc9bc0135099298d	run=49174486275.1
+windows-m1191-hard-stop-kills-only-the-root-pid	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=9c5f96ea488e49f5cea0de3acc9bc0135099298d	run=49174486275.1
+windows-m1455-checkout-dedupe-ignores-the-owners-reset	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=9c5f96ea488e49f5cea0de3acc9bc0135099298d	run=49174486275.1
+windows-m1495-a-card-with-a-live-worker-is-claimed-again-by-an-id-prefix	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=9c5f96ea488e49f5cea0de3acc9bc0135099298d	run=49174486275.1
+windows-m1646-an-exited-manager-is-never-archived	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=9c5f96ea488e49f5cea0de3acc9bc0135099298d	run=49174486275.1
+windows-m1803-spawn-env-session-env-never-wins-over-the-pager	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=9c5f96ea488e49f5cea0de3acc9bc0135099298d	run=49174486275.1
+windows-m1806-spawn-env-forwards-claudecode	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=9c5f96ea488e49f5cea0de3acc9bc0135099298d	run=49174486275.1
+windows-m1884-exited-worker-note-is-sent-twice	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=9c5f96ea488e49f5cea0de3acc9bc0135099298d	run=49174486275.1
+windows-m189-worker-gate-result-drops-duration	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=9c5f96ea488e49f5cea0de3acc9bc0135099298d	run=49174486275.1
+windows-m1942-exited-worker-is-never-archived-on-exit	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=9c5f96ea488e49f5cea0de3acc9bc0135099298d	run=49174486275.1
+windows-m1979-a-role-less-session-no-longer-has-its-busy-flag-written	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=9c5f96ea488e49f5cea0de3acc9bc0135099298d	run=49174486275.1
+windows-m2026-done-card-never-backfills	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=9c5f96ea488e49f5cea0de3acc9bc0135099298d	run=49174486275.1
+windows-m207-connection-secret-stored-in-plaintext	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=9c5f96ea488e49f5cea0de3acc9bc0135099298d	run=49174486275.1
+windows-m2101-a-resume-of-a-worker-without-a-project-lifts-the-retirement	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=9c5f96ea488e49f5cea0de3acc9bc0135099298d	run=49174486275.1
+windows-m765-minted-token-not-assigned-to-the-engine-env	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=9c5f96ea488e49f5cea0de3acc9bc0135099298d	run=49174486275.1

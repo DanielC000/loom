@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=11398104KB min=2621440KB waited=0s at 2026-12-10T12:43:47.102Z
+OK   m6709-the-first-sight-defer-event-fires-one-boot-early-r33  exit=1  killed (rule-3 confirmed) by boot-first-sight-defer-files-its-one-event-at-the-third-consecutive-deferred-boot-and-not-before-or-after: x no event after completed boots one and two (the streak row had reached 1 and 2 first) -- expected [[1,0],[2,0]] got [[1,0],[2,1]]  36s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

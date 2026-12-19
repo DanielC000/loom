@@ -1,0 +1,15 @@
+judge: target=unset elements=2 daemon=C:\hostedtoolcache\windows\node\22.24.0\x64\node.exe D:\a\loom\loom\packages\daemon\.judge-mutant-m8502-identity-clear-never-reports-a-kept-latch\index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+FAIL  merge-quarantine-identity-clear-of-a-latch-strands-the-foreign-orphan-holding-its-token-and-says-so-and-clearing-the-orphan-directly-lifts-it  a clear by path of A lifts A, reports the latch kept and names the foreign orphan O and the clear-by-path route in its reason, leaves O held with both tokens (also after a restart), and a clear by path of O then lifts it  (7 checks, 5537ms)
+        x (1) the clear lifts A and reports the latch kept -- expected [true,true,["<home>\\AppData\\Local\\Temp\\ljr-7eFw2s"],true] got [true,true,["<home>\\AppData\\Local\\Temp\\ljr-7eFw2s"],null]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 7 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:1476) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] merge-quarantine-identity-clear-of-a-latch-strands-the-foreign-orphan-holding-its-token-and-says-so-and-clearing-the-orphan-directly-lifts-it: kept D:\a\loom\loom\out-kept-failures-windows-m8502-identity-clear-never-reports-a-kept-latch\merge-quarantine-identity-clear-of-a-latch-strands-the-foreign-orphan-holding-it-1797560054748.log
+
+EXIT=1

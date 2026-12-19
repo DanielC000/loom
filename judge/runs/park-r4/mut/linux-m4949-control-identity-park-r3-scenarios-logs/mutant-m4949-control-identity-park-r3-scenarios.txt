@@ -1,0 +1,21 @@
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+PASS  worker-crash-inside-the-parks-stop-window-resumes-the-un-parked-twin-but-neither-resumes-nor-archives-the-parked-worker  a daemon crash while a parked worker's engine still ignores the graceful stop leaves that worker live in the database, and the boot recovery then resumes its un-parked live twin on its own engine session but does not resume, archive or unpark the parked worker, which keeps its one wake  (5 checks, 57800ms)
+PASS  worker-stop-of-a-parked-worker-ends-the-park-and-after-worker-resume-a-later-park-really-parks  worker_stop of a parked worker retires it, ends the park and cancels its wake, worker_resume brings it back live and not parked, and a later worker_park parks it again with a new wake and a second worker_parked event  (4 checks, 25167ms)
+PASS  worker-park-without-a-window-files-the-bounded-day-wake-the-row-reports-the-parks-own-wake-and-a-human-resume-deletes-only-that-wake  worker_park with no window files a wake just under 24 hours out, worker_list parkedWakeAt is that wake and not the earlier wake_me the worker filed, and the human POST resume of the parked worker unparks it, deletes the park's wake and leaves the wake_me  (6 checks, 25012ms)
+PASS  worker-resume-called-concurrently-on-one-stopped-worker-resumes-it-once-and-refuses-the-rest-already-live  five concurrent worker_resume calls on the same stopped worker answer resumed exactly once and refuse the other four already-live, whole, boot one engine and deliver exactly one resume nudge  (2 checks, 34220ms)
+PASS  worker-park-me-at-the-pending-wake-maximum-is-refused-too-many-wakes-and-schedules-nothing  a worker's park_me while it holds ten pending wakes is refused too-many-wakes, whole, and files no wake, no park and no event, and with one wake cancelled the same park_me schedules its park  (13 checks, 24871ms)
+PASS  worker-park-wake-that-cannot-resume-is-dropped-with-a-manager-notice-and-the-worker-stays-parked  PLANTED: after the parked worker's worktree directory is deleted its due wake is dropped (one wake_dropped event, the wake gone) and the manager receives one park-wake-dropped notice naming the worker and its task, while the worker stays parked, exited and unarchived  (5 checks, 86108ms)
+PASS  worker-park-wake-is-deferred-by-a-latched-global-pause-and-by-the-managers-own-pause-and-released-by-unpausing  a due park wake under a global pause and then under the parent manager's own pause stays deferred (kept as the same wake, worker parked, exited and not booted, no wake dropped) across a later tick, and unpausing lets the next tick resume the same engine session  (11 checks, 136050ms)
+PASS  worker-kill-route-retires-a-parked-worker-cancels-its-wake-and-no-later-unpause-or-tick-resumes-it  POST /api/orchestration/kill answers the number of live workers it stopped, retires the parked worker too (one worker_retired event, its wake cancelled) and after the pause is lifted and a later tick has run the parked worker is still not booted  (6 checks, 100949ms)
+PASS  worker-wake-filed-inside-a-stop-window-is-refused-at-its-due-time-because-the-worker-is-retired  a wake filed through the worker's own wake_me while its engine still ignores the graceful stop survives the stop's wake cancellation, and when it falls due the retired worker is not resumed: one wake_dropped event, the wake gone, no engine boot  (7 checks, 100952ms)
+PASS  worker-park-wake-is-deferred-while-the-parked-workers-merge-is-in-flight-and-nothing-is-dropped  while worker_merge_confirm of a parked worker holds its gate, the worker's due park wake is deferred: the same wake is kept, the worker stays parked, exited and not booted, and no wake is dropped  (6 checks, 136025ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+10/10 scenarios green, 65 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:2692245) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=0

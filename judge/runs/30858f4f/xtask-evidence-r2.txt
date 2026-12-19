@@ -1,0 +1,192 @@
+source tip 015ec525ab0335a3fce635db1e323eec9869c1c0, round 2 (empty listing refused). Linux, judgebox, each leg through judge/tools/gated-run.mjs --remote judgebox, nice, box MemAvailable 11533932 kB before the first leg (floor 6815744).
+Setup: git archive --format=tar 015ec525ab03 | ssh judgebox 'mkdir ~/loom-judge/r-30858f4f-<rand> && tar -x -C <dir>'; then in the dir: git init -q && git add -A  (tracked files: 15505; git add -A is required, an empty index is refused).
+Rust env in every leg: export RUSTUP_HOME=~/loom-judge/tools/rustup CARGO_HOME=~/loom-judge/tools/cargo PATH=~/loom-judge/tools/cargo/bin:$PATH
+Dir deleted afterwards. The RAM-GATE lines are this host's own reading (--remote gate), not the box's.
+
+## leg a: nice cargo --locked test -p xtask (59 passed)
+RAM-GATE FreePhysicalMemory=2218988KB min=524288KB waited=1s at 2026-12-04T16:18:05.643Z
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.76s
+     Running unittests src/main.rs (target/debug/deps/xtask-efbe6a20081350a1)
+
+running 59 tests
+test authz::tests::a_default_feature_that_mints_is_refused ... ok
+test authz::tests::a_dependents_own_feature_table_cannot_enable_a_mint_feature ... ok
+test authz::tests::a_receiver_is_allowed_only_in_the_witnesss_owner ... ok
+test authz::tests::a_renamed_dependency_is_caught_through_its_alias ... ok
+test authz::tests::a_store_feature_that_reaches_test_hooks_is_refused_and_so_is_enabling_it ... ok
+test authz::tests::an_optional_marker_and_a_renamed_dependency_do_not_hide_a_table_enable ... ok
+test authz::tests::comments_strings_and_longer_identifiers_are_not_mint_tokens ... ok
+test authz::tests::aliasing_or_redefining_a_witness_name_is_found_and_ordinary_uses_pass ... ok
+test authz::tests::dependents_are_the_members_that_name_loom_authz ... ok
+test authz::tests::loom_mcp_minting_a_human_is_refused ... ok
+test authz::tests::store_test_hooks_pass_only_from_a_dev_dependency ... ok
+test authz::tests::testing_in_a_release_dependency_is_refused ... ok
+test authz::tests::every_spelling_of_a_mint_token_is_found_with_its_receiver ... ok
+test authz::tests::testing_through_a_feature_table_is_refused ... ok
+test authz::tests::the_gateway_minting_an_agent_is_refused ... ok
+test authz::tests::the_owners_and_dev_testing_pass ... ok
+test cargo_runs::tests::a_clippy_config_warning_is_found_and_an_ordinary_line_is_not ... ok
+test includes::tests::a_path_attribute_names_its_own_line ... ok
+test includes::tests::a_path_field_inside_another_attribute_passes ... ok
+test includes::tests::lookalikes_comments_and_strings_pass ... ok
+test layers::tests::a_restricted_crate_outside_its_owner_is_refused ... ok
+test layers::tests::an_unknown_crate_and_a_dependency_on_the_tool_are_refused ... ok
+test layers::tests::an_unlisted_same_layer_edge_is_refused_and_a_listed_one_is_not ... ok
+test layers::tests::an_upward_dependency_is_refused ... ok
+test layers::tests::the_clean_workspace_passes ... ok
+test includes::tests::path_attributes_and_include_are_found_wherever_they_hide ... ok
+test layers::tests::the_listed_same_layer_edges_of_the_store_consumers_pass ... ok
+test authz::tests::the_scan_refuses_every_mint_token_outside_an_owned_witness_path ... ok
+test layers::tests::windows_sys_is_allowed_in_pty_and_git_only ... ok
+test paths::tests::a_path_of_exactly_the_limit_passes_and_one_character_more_is_named ... ok
+test layers::tests::windows_sys_needs_a_target_that_only_windows_satisfies_for_every_dependency_kind ... ok
+test paths::tests::an_empty_listing_is_refused_not_passed ... ok
+test paths::tests::length_counts_characters_not_bytes ... ok
+test clippy_conf::tests::only_the_root_and_xtask_configs_pass ... ok
+test source::tests::a_multi_line_string_cannot_fake_a_manifest_section ... ok
+test source::tests::an_escaped_quote_char_does_not_open_a_string ... ok
+test source::tests::comments_and_strings_are_blanked_and_code_stays ... ok
+test source::tests::every_char_literal_spelling_is_blanked_whole ... ok
+test source::tests::lifetimes_next_to_char_literals_stay ... ok
+test source::tests::raw_strings_of_every_prefix_are_blanked ... ok
+test source::tests::a_symlink_is_refused_not_followed_even_when_it_loops ... ok
+test source::tests::the_chain_from_a_member_to_the_root_includes_both_ends ... ok
+test source::tests::words_and_attributes_carry_their_lines ... ok
+test source::tests::a_target_dir_inside_the_root_is_skipped_and_one_outside_is_ignored ... ok
+test tests::the_job_limit_is_a_positive_number_after_j ... ok
+test unsafe_code::tests::a_relaxation_names_its_line ... ok
+test unsafe_code::tests::deny_forbid_comments_strings_and_unrelated_attributes_pass ... ok
+test targets::tests::a_missing_target_and_a_member_outside_the_root_are_refused ... ok
+test targets::tests::a_target_reached_through_a_symlink_that_leaves_the_member_is_refused ... ok
+test unsafe_code::tests::every_spelling_of_a_relaxation_is_flagged ... ok
+test targets::tests::a_target_inside_the_member_passes_and_one_outside_it_is_refused ... ok
+test unsafe_code::tests::cargo_config_flags_that_lower_lints_are_found ... ok
+test unsafe_code::tests::the_manifest_must_inherit_the_workspace_lints ... ok
+test unsafe_code::tests::the_workspace_must_say_deny_under_workspace_lints_rust ... ok
+test unsafe_code::tests::a_seeded_scratch_workspace_is_scanned_end_to_end ... ok
+test unsafe_code::tests::an_env_table_in_an_intermediate_cargo_config_is_found ... ok
+test targets::tests::a_target_under_a_skipped_directory_is_refused ... ok
+test source::tests::only_the_roots_own_target_and_the_tool_fixtures_are_skipped ... ok
+test clippy_conf::tests::a_config_in_any_directory_between_a_member_and_the_root_is_found ... ok
+
+test result: ok. 59 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+EXIT=0
+
+## leg b: nice cargo fmt --all --check
+RAM-GATE FreePhysicalMemory=1975348KB min=524288KB waited=1s at 2026-12-04T16:18:09.795Z
+EXIT=0
+
+## leg c: nice cargo clippy -p xtask --all-targets -- -D warnings
+RAM-GATE FreePhysicalMemory=1948116KB min=524288KB waited=1s at 2026-12-04T16:18:11.534Z
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.83s
+EXIT=0
+
+## leg d: nice cargo xtask check (15505 tracked files)
+RAM-GATE FreePhysicalMemory=1803112KB min=524288KB waited=1s at 2026-12-04T16:18:14.834Z
+xtask check: ok
+EXIT=0
+
+## negative control: the Err seeded off (if false && listing.is_empty()), file copied into the box tree, nice cargo --locked test -p xtask: RED
+RAM-GATE FreePhysicalMemory=1766564KB min=524288KB waited=1s at 2026-12-04T16:18:35.170Z
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.23s
+     Running unittests src/main.rs (target/debug/deps/xtask-efbe6a20081350a1)
+
+running 59 tests
+test authz::tests::a_default_feature_that_mints_is_refused ... ok
+test authz::tests::a_receiver_is_allowed_only_in_the_witnesss_owner ... ok
+test authz::tests::a_dependents_own_feature_table_cannot_enable_a_mint_feature ... ok
+test authz::tests::a_renamed_dependency_is_caught_through_its_alias ... ok
+test authz::tests::a_store_feature_that_reaches_test_hooks_is_refused_and_so_is_enabling_it ... ok
+test authz::tests::an_optional_marker_and_a_renamed_dependency_do_not_hide_a_table_enable ... ok
+test authz::tests::aliasing_or_redefining_a_witness_name_is_found_and_ordinary_uses_pass ... ok
+test authz::tests::comments_strings_and_longer_identifiers_are_not_mint_tokens ... ok
+test authz::tests::dependents_are_the_members_that_name_loom_authz ... ok
+test authz::tests::loom_mcp_minting_a_human_is_refused ... ok
+test authz::tests::testing_in_a_release_dependency_is_refused ... ok
+test authz::tests::store_test_hooks_pass_only_from_a_dev_dependency ... ok
+test authz::tests::every_spelling_of_a_mint_token_is_found_with_its_receiver ... ok
+test authz::tests::testing_through_a_feature_table_is_refused ... ok
+test authz::tests::the_gateway_minting_an_agent_is_refused ... ok
+test authz::tests::the_owners_and_dev_testing_pass ... ok
+test cargo_runs::tests::a_clippy_config_warning_is_found_and_an_ordinary_line_is_not ... ok
+test includes::tests::a_path_attribute_names_its_own_line ... ok
+test includes::tests::lookalikes_comments_and_strings_pass ... ok
+test includes::tests::a_path_field_inside_another_attribute_passes ... ok
+test layers::tests::an_unlisted_same_layer_edge_is_refused_and_a_listed_one_is_not ... ok
+test layers::tests::a_restricted_crate_outside_its_owner_is_refused ... ok
+test includes::tests::path_attributes_and_include_are_found_wherever_they_hide ... ok
+test layers::tests::the_clean_workspace_passes ... ok
+test layers::tests::an_unknown_crate_and_a_dependency_on_the_tool_are_refused ... ok
+test layers::tests::windows_sys_is_allowed_in_pty_and_git_only ... ok
+test layers::tests::the_listed_same_layer_edges_of_the_store_consumers_pass ... ok
+test layers::tests::an_upward_dependency_is_refused ... ok
+test paths::tests::an_empty_listing_is_refused_not_passed ... FAILED
+test layers::tests::windows_sys_needs_a_target_that_only_windows_satisfies_for_every_dependency_kind ... ok
+test paths::tests::length_counts_characters_not_bytes ... ok
+test paths::tests::a_path_of_exactly_the_limit_passes_and_one_character_more_is_named ... ok
+test source::tests::a_multi_line_string_cannot_fake_a_manifest_section ... ok
+test clippy_conf::tests::only_the_root_and_xtask_configs_pass ... ok
+test authz::tests::the_scan_refuses_every_mint_token_outside_an_owned_witness_path ... ok
+test source::tests::comments_and_strings_are_blanked_and_code_stays ... ok
+test source::tests::an_escaped_quote_char_does_not_open_a_string ... ok
+test source::tests::lifetimes_next_to_char_literals_stay ... ok
+test source::tests::every_char_literal_spelling_is_blanked_whole ... ok
+test source::tests::raw_strings_of_every_prefix_are_blanked ... ok
+test source::tests::words_and_attributes_carry_their_lines ... ok
+test source::tests::the_chain_from_a_member_to_the_root_includes_both_ends ... ok
+test source::tests::a_target_dir_inside_the_root_is_skipped_and_one_outside_is_ignored ... ok
+test tests::the_job_limit_is_a_positive_number_after_j ... ok
+test unsafe_code::tests::a_relaxation_names_its_line ... ok
+test unsafe_code::tests::deny_forbid_comments_strings_and_unrelated_attributes_pass ... ok
+test unsafe_code::tests::every_spelling_of_a_relaxation_is_flagged ... ok
+test source::tests::a_symlink_is_refused_not_followed_even_when_it_loops ... ok
+test unsafe_code::tests::cargo_config_flags_that_lower_lints_are_found ... ok
+test targets::tests::a_target_reached_through_a_symlink_that_leaves_the_member_is_refused ... ok
+test unsafe_code::tests::the_manifest_must_inherit_the_workspace_lints ... ok
+test targets::tests::a_missing_target_and_a_member_outside_the_root_are_refused ... ok
+test targets::tests::a_target_inside_the_member_passes_and_one_outside_it_is_refused ... ok
+test unsafe_code::tests::the_workspace_must_say_deny_under_workspace_lints_rust ... ok
+test unsafe_code::tests::an_env_table_in_an_intermediate_cargo_config_is_found ... ok
+test unsafe_code::tests::a_seeded_scratch_workspace_is_scanned_end_to_end ... ok
+test targets::tests::a_target_under_a_skipped_directory_is_refused ... ok
+test source::tests::only_the_roots_own_target_and_the_tool_fixtures_are_skipped ... ok
+test clippy_conf::tests::a_config_in_any_directory_between_a_member_and_the_root_is_found ... ok
+
+failures:
+
+---- paths::tests::an_empty_listing_is_refused_not_passed stdout ----
+
+thread 'paths::tests::an_empty_listing_is_refused_not_passed' (716657) panicked at xtask/src/paths.rs:49:32:
+called `Result::unwrap_err()` on an `Ok` value: []
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    paths::tests::an_empty_listing_is_refused_not_passed
+
+test result: FAILED. 58 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+error: test failed, to rerun pass `-p xtask --bin xtask`
+EXIT=101
+
+## restored (committed file copied back), nice cargo --locked test -p xtask paths: GREEN
+RAM-GATE FreePhysicalMemory=1738532KB min=524288KB waited=1s at 2026-12-04T16:18:37.142Z
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.23s
+     Running unittests src/main.rs (target/debug/deps/xtask-efbe6a20081350a1)
+
+running 3 tests
+test paths::tests::an_empty_listing_is_refused_not_passed ... ok
+test paths::tests::a_path_of_exactly_the_limit_passes_and_one_character_more_is_named ... ok
+test paths::tests::length_counts_characters_not_bytes ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 56 filtered out; finished in 0.00s
+
+EXIT=0
+
+## end to end: git rm -r --cached -q . (empty index), nice cargo --locked xtask check: refused, exit 1
+RAM-GATE FreePhysicalMemory=1494016KB min=524288KB waited=1s at 2026-12-04T16:18:44.721Z
+tracked=0
+no tracked files: run xtask from a git checkout with the tree added (`git add -A`)
+xtask-exit=1
+EXIT=0

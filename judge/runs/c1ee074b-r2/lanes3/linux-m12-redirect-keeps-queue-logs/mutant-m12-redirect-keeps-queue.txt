@@ -1,0 +1,16 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  worker-redirect-flushes-queue  worker_redirect discards superseded queued direction and leaves exactly one authoritative entry  (3 checks, 31415ms)
+        x the redirect reports it interrupted and discarded the two queued messages -- expected [true,2,true] got [true,0,true]
+        x exactly one entry remains, the redirect -- expected ["[loom:from-manager:redirect]\nauthoritative-plan"] got ["[loom:from-manager]\nstale-plan-a","[loom:from-manager]\nstale-plan-b","[loom:from-manager:redirect]\nauthoritative-plan"]
+        x the superseded direction was never delivered
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 3 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:2280609) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] worker-redirect-flushes-queue: kept <home>/loom-judge/r-1514592b484e750b57f342f7e77bbc8cc5048294-c6881163/t/judge-failures/worker-redirect-flushes-queue-1796359910849.log
+
+EXIT=1

@@ -1,0 +1,7 @@
+--- a/crates/loom-session/src/actor.rs
++++ b/crates/loom-session/src/actor.rs
+@@ -383,3 +383,3 @@
+                 Some(last) => self.replay_killed_turn(last),
+-                None => self.send_no_replay_note(),
++                None => {}
+             }

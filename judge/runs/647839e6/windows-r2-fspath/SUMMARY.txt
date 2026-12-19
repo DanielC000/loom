@@ -1,0 +1,17 @@
+sourceTree=a19c589fee06be85490ae9c125fd75c77ecb883a
+snapshotTree=03f5e56fdb818c725e88955c7d4be1c37656c06e
+jobsPlanned=1
+mode=cargo
+tag=fspath-split-windows-647839e6
+oses=windows
+packages=loom-fspath,loom-engine
+locked=true
+testFilter=a_windows_
+expectTests=tests::a_windows_path_keeps_the_trailing_dots_and_spaces_of_its_segments_as_node_does,tests::a_windows_path_folds_and_keys_with_forward_slashes_keeping_the_drive_letters_case,fspath::tests::a_windows_join_reads_drives_and_unc_shares_and_treats_both_slashes_as_separators
+expectOses=windows
+coverage=PARTIAL, the listed packages or filter only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+windows-cargo	EXIT=0	tests=5 passed, 0 failed, 0 ignored	fileSymlink=ok	dirSymlink=ok	junction=ok	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=f98ebc5b8040ae5cbe50a5e77ae44a3d77e04536	run=49679015017.1

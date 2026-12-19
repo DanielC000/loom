@@ -1,0 +1,43 @@
+chunk 8/16: 19 of 303 scenarios
+platform-housekeeping-routes
+audit-suggest-preset-and-end-me
+orch-gate-history-fields-opid-scope-and-surface
+requests-amend-successor-lineage-and-empty-patch
+setup-templates-roster-board-seed-and-apply-effects
+companion-capability-grants
+contract-rest-project-reads
+contract-tools-list-run
+e2e-gateway-remote-vault-and-attachments
+requests-input-and-note-only-answers
+mcp-project-scoping
+merge-quarantine-leaked-index-lock-removed-and-retried
+orch-companion-chat-reply-and-notify-lead
+orchestration-pause-resume-kill
+platform-skill-tools
+rest-preset-prompts-crud
+queue-agent-entries-are-read-only
+setup-project-create-init-and-reads
+rest-write-tier-sweep
+
+PASS  platform-housekeeping-routes  clearing the usage hold, the provisioning retries and the worktree reclaimers answer their documented shapes on an empty host  (10 checks, 1994ms)
+PASS  audit-suggest-preset-and-end-me  preset_suggestion_suggest files a pending suggestion once and dedupes against suggestions and presets, and end_me stops the auditor's own session  (8 checks, 8986ms)
+PASS  orch-gate-history-fields-opid-scope-and-surface  gate_history rows carry duration, cap, concurrency, the op id that gate_status resolves and gateRan, are scoped to the caller's own project, and the tool is absent from a worker's surface  (12 checks, 74725ms)
+PASS  requests-amend-successor-lineage-and-empty-patch  a second session of the same agent can amend the ask the first filed, and an amend naming no field is refused  (4 checks, 12449ms)
+PASS  setup-templates-roster-board-seed-and-apply-effects  the bundled presets have exactly their documented names, rosters and starter card, apply creates those agents and that card, and a refused apply writes nothing  (13 checks, 196ms)
+PASS  companion-capability-grants  grants are per capability and project, validate the capability, mode and project, warn when co-granted risky levers, update only what exists, and delete by capability  (17 checks, 5372ms)
+PASS  contract-rest-project-reads  one project's REST reads (board, tasks, a task, agents, memory, config history, merge gate, git log, an agent's sessions, a session transcript) answer with their full pinned shapes  (10 checks, 5277ms)
+PASS  contract-tools-list-run  a run session's loom-run mount is pinned in full  (9 checks, 1090ms)
+PASS  e2e-gateway-remote-vault-and-attachments  vault raw files and request attachments are refused without a gateway token and served with exact bytes and hardening headers with one; HEAD sizes without a body  (21 checks, 10328ms)
+PASS  requests-input-and-note-only-answers  an input ask takes a free-text note, a decision with options also accepts a note alone, and an option on an option-less ask is refused  (7 checks, 6045ms)
+PASS  mcp-project-scoping  a session's MCP tools only ever see its own project's board  (4 checks, 9834ms)
+PASS  merge-quarantine-leaked-index-lock-removed-and-retried  a cleanup reset that hangs, is killed and leaves its index.lock behind has that lock removed and is retried once, so the merge fails as an ordinary squash-commit failure with a clean canonical tree  (7 checks, 82459ms)
+PASS  orch-companion-chat-reply-and-notify-lead  chat_reply reaches a connected in-app chat and says so when nobody is listening; notify_lead files a durable message for the lead  (7 checks, 9665ms)
+PASS  orchestration-pause-resume-kill  pause blocks worker spawns fleet-wide, resume reopens them, kill stops every live worker  (7 checks, 8901ms)
+PASS  platform-skill-tools  skill_list, skill_write and skill_edit manage user skills behind the confirm gate and refuse bundled skills on a non-dev install  (22 checks, 7601ms)
+PASS  rest-preset-prompts-crud  preset prompt create/list/delete  (6 checks, 19ms)
+PASS  queue-agent-entries-are-read-only  a manager's queued direction cannot be edited, reordered or deleted by the human  (5 checks, 25134ms)
+PASS  setup-project-create-init-and-reads  project_create and project_init bind a project through the agent validator and refuse bad paths and human-only config; project_get and list_all_projects read it back  (18 checks, 5808ms)
+PASS  rest-write-tier-sweep  every REST write route in the reference inventory is default-denied without the loopback secret  (6 checks, 5164ms)
+
+19/19 scenarios green, 193 checks, 0 skipped
+CHUNK 8/16 EXIT=0

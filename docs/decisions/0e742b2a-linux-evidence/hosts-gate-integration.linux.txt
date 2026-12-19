@@ -1,0 +1,35 @@
+PASS  (A) offloaded self-check settled green
+PASS  (A) the LOCAL gate seam was never called (it ran on the host)
+PASS  (A) the result is stamped where:host:<id>
+PASS  (A) the worker_gate verdict row carries where + hostOutcome pass
+PASS  (A) per-host lanes are idle again after the run (gate_queue.hosts omits idle hosts)
+[gate:repo-guard] add repoPath=<tmp>/repo-off opId=e7c1dbf1-cd18-4891-a23f-29b9a9838926 site=admit t=3881.816 iso=2026-12-02T23:57:15.963Z
+[gate:repo-guard] add repoPath=<tmp>/repo-off opId=e7c1dbf1-cd18-4891-a23f-29b9a9838926 site=beginSquash t=4037.373 iso=2026-12-02T23:57:16.119Z
+[gate:repo-guard] delete repoPath=<tmp>/repo-off opId=e7c1dbf1-cd18-4891-a23f-29b9a9838926 site=releaseMergeRepoGuard t=4430.769 iso=2026-12-02T23:57:16.512Z
+PASS  (B) a remote self-check pass is NOT reused: the local gate ran for real
+PASS  (B) the landing still succeeded through the LOCAL gate
+PASS  (B) build_gate names why: reuseRefusalReasons includes last-check-remote
+[gate:repo-guard] add repoPath=<tmp>/repo-adv opId=470aad30-875b-4ec0-a1d6-6bf84a85f999 site=admit t=7104.137 iso=2026-12-02T23:57:19.186Z
+[gate:repo-guard] add repoPath=<tmp>/repo-adv opId=470aad30-875b-4ec0-a1d6-6bf84a85f999 site=beginSquash t=7258.510 iso=2026-12-02T23:57:19.340Z
+[gate:repo-guard] delete repoPath=<tmp>/repo-adv opId=470aad30-875b-4ec0-a1d6-6bf84a85f999 site=releaseMergeRepoGuard t=7645.983 iso=2026-12-02T23:57:19.728Z
+PASS  (C) advisory leg: the remote leg failed (exit 7) yet the landing was decided by the LOCAL gate and merged
+PASS  (C) advisory leg: exactly one host_gate event, where host:<id>, passed:false, outcome fail
+PASS  (C) advisory leg is reported on the result and is not a pass
+PASS  (C) the remote leg is NOT in gate_history (a remote verdict never sits beside a local one)
+PASS  (C) REQUIRED leg that fails refuses the landing, local gate never spawned
+PASS  (C) nothing landed on main
+PASS  (C) REQUIRED leg + killed link = host-lost = NOT a pass: the landing is refused
+
+ALL PASS
+
+---time
+[merge] loom/65d0ec3ed3a3: no recorded cut base (legacy worker) — landing without the fork-point ancestry check
+[git] resolveMainlineBranch failed for <tmp>/repo-off: fatal: ref refs/remotes/origin/HEAD is not a symbolic ref
+
+[merge] loom/ef50d14cc5c5: no recorded cut base (legacy worker) — landing without the fork-point ancestry check
+[git] resolveMainlineBranch failed for <tmp>/repo-adv: fatal: ref refs/remotes/origin/HEAD is not a symbolic ref
+
+[give-up] this.pty does not implement hasAmbiguousMatch — auto-join (card 4a0af485, Requirement A) is DISABLED for every dispatch from this process; a manual resend after a give-up/PARKED notice can now duplicate. Expected only in a test harness using a hermetic PtyStub, never in production (this.pty is statically typed as the concrete PtyHost).
+[nudge] enqueue into manager hgi-req-mgr-1796255832464-fzmw0 THREW (TypeError) — the nudge was NOT delivered
+[nudge] enqueue into manager hgi-lost-mgr-1796255832464-fzmw0 THREW (TypeError) — the nudge was NOT delivered
+hosts-gate-integration 12.67s

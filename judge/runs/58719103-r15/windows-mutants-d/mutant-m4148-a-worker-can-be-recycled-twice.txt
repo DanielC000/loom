@@ -1,0 +1,14 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  mcp-a-second-worker-recycle-of-the-same-worker-is-refused-and-spawns-nothing  worker_recycle on a worker already recycled answers the already-recycled refusal, whole, creates no second successor, and leaves the first as the one session recycled from it  (4 checks, 28841ms)
+        x (2) the second recycle is refused with the already-recycled reason, whole -- expected "this worker has already been recycled — its successor is live" got "worker_recycle: taskId '128ff3c6-ad81-4d7b-a774-e1b7ab3a2a78' already has a live worker (b6065267-e256-4475-b352-e7f7d63ad4ea); stop or recycle it before re-spawning"
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 4 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:36512) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] mcp-a-second-worker-recycle-of-the-same-worker-is-refused-and-spawns-nothing: kept <home>\AppData\Local\Temp\judge-failures\mcp-a-second-worker-recycle-of-the-same-worker-is-refused-and-spawns-nothing-1796221680691.log
+
+EXIT=1

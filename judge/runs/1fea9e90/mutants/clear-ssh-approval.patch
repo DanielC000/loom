@@ -1,0 +1,13 @@
+diff --git a/crates/loom-store/src/question_answer.rs b/crates/loom-store/src/question_answer.rs
+index 8922b654a..46056fe4b 100644
+--- a/crates/loom-store/src/question_answer.rs
++++ b/crates/loom-store/src/question_answer.rs
+@@ -31,7 +31,7 @@ pub(crate) fn claim_approved(conn: &Connection, id: &str, authorize_option: &str
+ pub(crate) fn clear_ssh_approval(conn: &Connection, id: &str, cleared_at: &str) -> Result<bool, StoreError> {
+     Ok(conn.execute(
+         "UPDATE questions SET state = 'cancelled', cancelled_reason = 'cleared by owner', cancelled_by = 'human', cancelled_at = ?
+-         WHERE id = ? AND type = 'permission' AND state IN ('answered', 'consumed') AND substr(permission_action, 1, ?) = ?",
++         WHERE id = ? AND type = 'permission' AND substr(permission_action, 1, ?) = ?",
+         params![cleared_at, id, i64::try_from(SSH_APPROVAL_ACTION_PREFIX.len()).unwrap_or(i64::MAX), SSH_APPROVAL_ACTION_PREFIX],
+     )? == 1)
+ }

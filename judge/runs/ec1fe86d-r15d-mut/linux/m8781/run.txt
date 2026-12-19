@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=15118912KB min=2621440KB waited=0s at 2026-12-19T14:53:52.812Z
+OK   m8781-the-settle-notice-goes-to-the-session-that-started-the-op-rejected-only  exit=1  killed (rule-3 confirmed) by pty-merge-rejected-notice-of-a-confirm-pending-when-the-manager-recycled-reaches-the-successor-and-never-the-predecessor: x the successor is handed [loom:merge-rejected] once and no other settle notice, and none is recorded as queued for the dead predecessor -- expected [  465s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

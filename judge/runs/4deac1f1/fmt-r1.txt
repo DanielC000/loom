@@ -1,0 +1,72 @@
+RAM-GATE FreePhysicalMemory=4652200KB min=524288KB waited=1s at 2026-12-17T00:23:29.675Z
+# MemAvailable=11076504kB min=6815744kB
+# source sha (git get-tar-commit-id of the uploaded archive): 710071d53b8246acc659112acb49b53d08b35f2c
+# leg: fmt  args: 
+# rustc 1.99.0 (b940084d7 2026-09-28)
++ cargo fmt --all --check
+Diff in <home>/loom-judge/r-4deac1f1-r1/tree/crates/loom/src/rate_limit/decide/tests.rs:49:
+ fn a_billing_error_is_never_a_rate_limit_and_the_error_text_is_a_backstop() {
+     assert!(!detect_usage_limit(&stop_failure("billing_error")).limited);
+     assert!(!detect_usage_limit(&stop_failure("authentication_failed")).limited);
+-    for text in ["Too Many Requests", "HTTP 429", "overloaded_error", "Usage limit reached", "exceeded your limit", "out of extra usage", "ratelimit", "rate-limit", "rate limit"] {
++    for text in [
++        "Too Many Requests",
++        "HTTP 429",
++        "overloaded_error",
++        "Usage limit reached",
++        "exceeded your limit",
++        "out of extra usage",
++        "ratelimit",
++        "rate-limit",
++        "rate limit",
++    ] {
+         assert!(detect_usage_limit(&stop_failure(text)).limited, "{text}");
+     }
+     for text in ["rate\nlimit", "usage\nlimit", "exceeded\nthe limit", "rat limit", "rate  limit"] {
+Diff in <home>/loom-judge/r-4deac1f1-r1/tree/crates/loom/src/rate_limit/decide/tests.rs:145:
+     let window = cfg().recency_window_ms.0;
+     assert_eq!(decide(Some(sec(at(window - 1000.0))), None, 0, None).global_resets_at_seconds, None);
+     assert_eq!(decide(Some(sec(at(window))), None, 0, None).global_resets_at_seconds, Some(sec(at(window))));
+-    assert_eq!(decide(Some(sec(at(MAX_PLAUSIBLE_RESET_MS))), None, 0, None).global_resets_at_seconds, Some(sec(at(MAX_PLAUSIBLE_RESET_MS))));
++    assert_eq!(
++        decide(Some(sec(at(MAX_PLAUSIBLE_RESET_MS))), None, 0, None).global_resets_at_seconds,
++        Some(sec(at(MAX_PLAUSIBLE_RESET_MS)))
++    );
+     assert_eq!(decide(Some(sec(at(MAX_PLAUSIBLE_RESET_MS + 1000.0))), None, 0, None).global_resets_at_seconds, None);
+ }
+ 
+Diff in <home>/loom-judge/r-4deac1f1-r1/tree/crates/loom/src/rate_limit/decide.rs:38:
+     };
+     let rate_then_limit = text.match_indices("rate").any(|(at, _)| {
+         let rest = &text[at + 4..];
+-        rest.starts_with("limit") || rest.chars().next().is_some_and(|c| !matches!(c, '\n' | '\r' | '\u{2028}' | '\u{2029}') && rest[c.len_utf8()..].starts_with("limit"))
++        rest.starts_with("limit")
++            || rest
++                .chars()
++                .next()
++                .is_some_and(|c| !matches!(c, '\n' | '\r' | '\u{2028}' | '\u{2029}') && rest[c.len_utf8()..].starts_with("limit"))
+     });
+     rate_then_limit
+         || text.contains("too many requests")
+Diff in <home>/loom-judge/r-4deac1f1-r1/tree/crates/loom/src/rate_limit/decide.rs:156:
+     now_ms: f64,
+     exhausted_threshold_pct: f64,
+ ) -> (Option<f64>, ResetSource) {
+-    let plausible = |seconds: &f64| *seconds <= now_ms / 1000.0 + MAX_PLAUSIBLE_RESET_MS / 1000.0 && (seconds * 1000.0).abs() <= MAX_TIME_MS;
++    let plausible =
++        |seconds: &f64| *seconds <= now_ms / 1000.0 + MAX_PLAUSIBLE_RESET_MS / 1000.0 && (seconds * 1000.0).abs() <= MAX_TIME_MS;
+     let hook = hook_seconds.filter(plausible);
+     let seven_day = if hook.is_some() { FULLY_EXHAUSTED_THRESHOLD_PCT } else { exhausted_threshold_pct };
+     let from_status = reset_from_status(status, now_ms, exhausted_threshold_pct, seven_day);
+Diff in <home>/loom-judge/r-4deac1f1-r1/tree/crates/loom/src/rate_limit/decide.rs:216:
+     if recaps as f64 >= cfg.loop_breaker_max_recaps.0 {
+         return (recaps, None, true);
+     }
+-    let backoff = (cfg.loop_breaker_backoff_base_ms.0 * 2f64.powi(i32::try_from(recaps - 1).unwrap_or(i32::MAX))).min(cfg.loop_breaker_backoff_ceiling_ms.0);
++    let backoff = (cfg.loop_breaker_backoff_base_ms.0 * 2f64.powi(i32::try_from(recaps - 1).unwrap_or(i32::MAX)))
++        .min(cfg.loop_breaker_backoff_ceiling_ms.0);
+     (recaps, Some(backoff), false)
+ }
+ 
+EXIT=1
+EXIT=0

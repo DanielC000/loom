@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=11223932KB min=2621440KB waited=0s at 2026-12-16T23:34:57.065Z
+OK   m7619-ledger-row-membership-never-accepts-an-intermediate-r23  exit=1  killed (rule-3 confirmed) by db-a-two-candidate-batch-writes-one-ledger-row-and-both-candidates-still-read-as-landed-once-their-branches-are-gone: x a confirm on candidate a (not the batch's last commit) answers from the recorded landing -- expected [true,null] got [false,null]  317s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

@@ -1,0 +1,136 @@
+PASS  an unknown flag exits 2 with the usage on stderr
+PASS  an unknown flag runs nothing
+PASS  --help prints the usage on stdout and exits 0
+PASS  --only with no value is an error
+PASS  the known flags parse
+PASS  --confirm defaults on; =off turns it off; a bad value is an error; --report takes a value
+PASS  --confirm on / off (space form) parses like =on / =off, and a missing or bad value is an error
+PASS  --confirm=off still prints its banner only on a non-dry run: --check-finds output is unchanged
+PASS  a mutant without platforms runs everywhere
+PASS  a platforms-marked mutant runs only on a listed platform
+PASS  m1191- is marked win32-only with a reason
+PASS  m765- is marked win32-only with a reason
+PASS  m1062- is marked win32-only with a reason
+PASS  m766- is marked linux,darwin-only with a reason
+PASS  a run that ran nothing exits 3, distinct from all-green (0) and a bad mutant (1)
+PASS  a mutant whose id contains "control" is counted, and only a control-flagged row is the control
+PASS  a run with no control-flagged row reads NOT green / not run, even when an id says control
+PASS  an empty selection exits 3 with a NOTHING RAN message and a '0 skipped (platform)' summary
+PASS  the usage documents exit 3
+PASS  a requirement is met by a newer or equal git and unmet by an older one
+PASS  a mutant without requires has none unmet
+PASS  a malformed requirement is a problem, a well-formed one and none are not
+PASS  every mutant in the real corpus has a well-formed requirement
+PASS  the host git is read from `git --version` output
+PASS  JUDGE_HOST_GIT replaces the probe and is flagged as a simulation
+PASS  a failed probe throws instead of reading as no git
+PASS  unparseable probe output throws
+PASS  an empty or unparseable JUDGE_HOST_GIT throws
+PASS  m188- requires git >=2.38
+PASS  m242- requires git >=2.38
+PASS  m245- requires git >=2.38
+PASS  m252- requires git >=2.38
+PASS  m316- requires git >=2.38
+PASS  m317- requires git >=2.38
+PASS  m1232- requires git >=2.41
+PASS  m1242- requires git >=2.38
+PASS  m1372- requires git >=2.38
+PASS  the candidates refuted by reading their scenarios carry no requirement
+PASS  the fixture is a real duplicate: the old first-match check (includes) accepts it, two sites match
+PASS  a find matching twice is a problem naming the mutant and the count
+PASS  a find anchored to its function matches once and is no problem
+PASS  a find that matches nothing is a problem with count 0
+PASS  each edit of a multi-edit mutant is checked: the one that matches twice is named by its index
+PASS  a later edit sees the text an earlier edit produced, so an earlier edit can make a later find unique
+PASS  a control mutant has no find to check
+PASS  every registered mutant's find matches exactly once in the built dist
+PASS  --check-finds exits 0 on the corpus and runs no judge
+PASS  overlapping matches are counted: "aa" occurs twice in "aaa"
+PASS  a duplicated find is refused on unscoped: exit 2, NON-UNIQUE FIND naming the mutant and count, nothing copied or run
+PASS  a duplicated find is refused on --only: exit 2, NON-UNIQUE FIND naming the mutant and count, nothing copied or run
+PASS  a duplicated find is refused on --check-finds: exit 2, NON-UNIQUE FIND naming the mutant and count, nothing copied or run
+PASS  a unique find passes --check-finds with exit 0
+PASS  a multi-edit mutant whose every find is unique passes --check-finds with exit 0
+PASS  a multi-edit mutant with one duplicated edit is refused naming the edit index
+PASS  a mutant of a fixture other than fake-claude.mjs is refused with exit 2 naming it, nothing copied or run
+PASS  the same refusal applies to one edit of a multi-edit mutant
+PASS  control: a mutant of fixtures/fake-claude.mjs is not refused (--check-finds passes)
+PASS  on an old git the requirement-marked mutants read SKIPPED (requirement), run nothing, and exit 3
+PASS  a simulated host that would run a real mutant exits 2 naming it, runs and copies nothing
+PASS  an empty JUDGE_HOST_GIT exits 2 before any mutant runs
+PASS  an unparseable JUDGE_HOST_GIT exits 2 before any mutant runs
+PASS  a real host with no runnable git exits 2 instead of skipping
+PASS  scrubbed: spelling #0 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #0
+PASS  scrubbed: spelling #1 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #1
+PASS  scrubbed: spelling #2 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #2
+PASS  scrubbed: spelling #3 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #3
+PASS  scrubbed: spelling #4 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #4
+PASS  scrubbed: spelling #5 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #5
+PASS  scrubbed: spelling #6 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #6
+PASS  scrubbed: spelling #7 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #7
+PASS  scrubbed: spelling #8 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #8
+PASS  scrubbed: spelling #9 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #9
+PASS  scrubbed: spelling #10 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #10
+PASS  scrubbed: spelling #11 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #11
+PASS  a POSIX home given as the home dir is scrubbed
+PASS  the placeholder replaces only the path
+PASS  text without the path is unchanged
+PASS  a longer user name sharing the prefix is not partly scrubbed
+PASS  a path at the end of a sentence still scrubs
+PASS  a differently cased spelling is scrubbed when case-insensitive
+PASS  a differently cased spelling is left alone when case-sensitive
+PASS  a regex metacharacter in the name is matched literally
+PASS  an empty home and user scrub nothing
+PASS  a short-name profile path is scrubbed (native)
+PASS  a short-name profile path is scrubbed (lower case, forward slash, ~12)
+PASS  a short-name profile path is scrubbed (escaped, MSYS, WSL, URL-encoded)
+PASS  a short name is left alone off Windows
+PASS  another profile's short name is left alone
+PASS  an 8.3-safe name gets no short form
+PASS  a short name followed by a name character is not scrubbed
+PASS  control: a per-chunk scrub leaks a path split across chunk boundaries
+PASS  a path split across chunk boundaries is scrubbed, because lines are re-assembled first
+PASS  run.mjs: ran to its normal end with real scrubbing
+PASS  run.mjs: no spelling of the home path survives
+PASS  run.mjs: a placeholder stands in for the path
+PASS  control (run.mjs): with the scrubber stubbed out the same run leaks, so the clean result above could have failed
+PASS  run-chunk.mjs: ran to its normal end with real scrubbing
+PASS  run-chunk.mjs: no spelling of the home path survives
+PASS  run-chunk.mjs: a placeholder stands in for the path
+PASS  control (run-chunk.mjs): with the scrubber stubbed out the same run leaks, so the clean result above could have failed
+PASS  a synchronous throw: ran to its normal end with real scrubbing
+PASS  a synchronous throw: no spelling of the home path survives
+PASS  a synchronous throw: a placeholder stands in for the path
+PASS  control (a synchronous throw): with the scrubber stubbed out the same run leaks, so the clean result above could have failed
+PASS  an unhandled rejection: ran to its normal end with real scrubbing
+PASS  an unhandled rejection: no spelling of the home path survives
+PASS  an unhandled rejection: a placeholder stands in for the path
+PASS  control (an unhandled rejection): with the scrubber stubbed out the same run leaks, so the clean result above could have failed
+PASS  run-mutants.mjs (stdout): ran to its normal end with real scrubbing
+PASS  run-mutants.mjs (stdout): no spelling of the home path survives
+PASS  run-mutants.mjs (stdout): a placeholder stands in for the path
+PASS  control (run-mutants.mjs (stdout)): with the scrubber stubbed out the same run leaks, so the clean result above could have failed
+PASS  run-mutants.mjs (log file): ran to its normal end with real scrubbing
+PASS  run-mutants.mjs (log file): no spelling of the home path survives
+PASS  run-mutants.mjs (log file): a placeholder stands in for the path
+PASS  control (run-mutants.mjs (log file)): with the scrubber stubbed out the same run leaks, so the clean result above could have failed
+PASS  scrubOwnOutput called twice prints a fatal trace once
+PASS  a Buffer write passes through byte-exact and unscrubbed
+PASS  every leaked line keeps its marker and tail after scrubbing (run.mjs)
+PASS  a golden recorded from home-path-bearing values holds no spelling of the home path
+PASS  a golden shows the placeholder where the home path was
+PASS  control (golden): with the scrubber stubbed out the same write leaks
+PASS  the mcp-conformance log is written through scrubHome (source check, not a run)
+scrub selftest ok

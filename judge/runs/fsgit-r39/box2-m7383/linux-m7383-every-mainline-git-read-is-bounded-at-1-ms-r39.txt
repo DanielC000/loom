@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=11160476KB min=2621440KB waited=0s at 2026-12-13T13:44:54.997Z
+OK   m7383-every-mainline-git-read-is-bounded-at-1-ms-r39  exit=1  killed (rule-3 confirmed) by boot-files-nothing-off-the-old-watermark-when-a-human-reset-is-answered-during-its-held-head-read: x (setup) the boot's mainline pass reached the project's trailing repo key (a read cut off by the bound leaves it unwritten) -- expected true got fals  134s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

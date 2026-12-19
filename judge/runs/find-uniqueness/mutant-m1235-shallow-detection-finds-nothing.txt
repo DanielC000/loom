@@ -1,0 +1,13 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  merge-confirm-refuses-a-shallow-canonical-repo-before-the-gate-and-lands-on-a-full-clone  a confirm on a project whose repo is a depth-limited clone refuses before the gate with a shallow reason that names git fetch --unshallow and changes nothing, while the same confirm on a full clone lands  (8 checks, 63355ms)
+        x (SOLO) the confirm is refused and flagged canonicalRepoShallow -- expected [false,true] got [false,null]
+        x (SOLO) the reason names the shallow state and git fetch --unshallow -- orphaned work: assigned branch 'loom/bb3c9d44613a' is 0 commits ahead of main but the worker reported done — the committed work is not on the branch (likely committed straight to main); recover the commit onto 'loom/bb3c9d44613a' before merging
+        x (SOLO) the gate never ran -- expected false got true
+
+0/1 scenarios green (stopped at first red: --bail), 8 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+
+--- stderr ---
+(node:7272) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

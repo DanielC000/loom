@@ -1,0 +1,17 @@
+sourceTree=a37712c35befcabc820b245f52334cd235c52e68
+snapshotTree=e1f95ea646773a7a84c50e46c5964ceec6e13ecb
+jobsPlanned=1
+mode=cargo
+tag=44f067d2-clean-a
+oses=windows
+packages=loom
+locked=true
+testFilter=real_home::tests::
+expectTests=real_home::tests::unc::unc_localhost_alias_of_the_account_home_is_refused,real_home::tests::unc::unc_127_0_0_1_alias_of_the_account_home_is_refused,real_home::tests::unc::unc_extended_prefix_alias_of_the_account_home_is_refused,real_home::tests::unc::unc_aliases_of_the_stamped_daemon_home_are_refused,real_home::tests::unc::unc_alias_of_a_real_home_that_does_not_exist_yet_is_refused,real_home::tests::unc::unc_alias_of_a_different_directory_passes,real_home::tests::unc::a_unc_alias_with_no_marker_or_with_the_opt_in_passes,real_home::tests::unc::a_unc_share_that_does_not_exist_is_refused_as_unresolvable,real_home::tests::unc::measurement_a_path_and_its_unc_alias_have_one_file_index,real_home::tests::a_link_to_the_real_home_is_refused_by_identity_when_the_string_compare_misses_it,real_home::tests::a_different_directory_is_not_the_real_home,real_home::tests::an_ambiguous_home_is_refused_with_the_ts_second_message,real_home::tests::a_real_home_that_does_not_exist_yet_is_refused_through_its_existing_ancestor
+expectOses=windows
+coverage=PARTIAL, the listed packages or filter only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+windows-cargo	EXIT=0	tests=33 passed, 0 failed, 0 ignored	fileSymlink=ok	dirSymlink=ok	junction=ok	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=e245e5b77eb478f0ae8a3e5153597987ee6e7cc5	run=49662645135.1

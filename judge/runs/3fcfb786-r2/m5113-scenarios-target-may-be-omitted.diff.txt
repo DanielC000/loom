@@ -1,0 +1,11 @@
+--- a/judge/ci/request.mjs
++++ b/judge/ci/request.mjs
+@@ -55,7 +55,7 @@
+     if (req.expectTests !== undefined && !distinctStrings(req.expectTests, TEST_NAME, 16)) p.push("expectTests must be 1-16 distinct names of [A-Za-z0-9_:]");
+   } else if (req.mode === "scenarios") {
+     if (!distinctStrings(req.scenarios, SCENARIO_ID, 64)) p.push("scenarios mode needs scenarios, 1-64 distinct exact scenario ids");
+-    if (!["rust", "ts"].includes(req.target)) p.push('scenarios mode needs target "rust" or "ts"');
++    if (req.target !== undefined && !["rust", "ts"].includes(req.target)) p.push('scenarios mode needs target "rust" or "ts"');
+   }
+   return p;
+ }

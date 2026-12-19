@@ -1,0 +1,50 @@
+RAM-GATE FreePhysicalMemory=2293492KB min=524288KB waited=0s at 2026-12-06T04:15:12.007Z
+# MemAvailable=11200276kB min=6815744kB
+# source sha (git get-tar-commit-id of the uploaded archive): 88bcb844a33b8c0bfe76a6fa2c62662b25576074
+# leg: mutants  args: 
+# rustc 1.99.0 (b940084d7 2026-09-28)
+TREE BEFORE
+tree-hash-1 (sha1 of git ls-files -s): 0f1150310bc0db0efbfde96b9360483dfc9f0404
+tree-hash-2 (sha256 of sorted per-file sha256 of crates/**/*.rs): ff679b01ac74c113cc4f375e2d166b54d19ebfe02322a624bd53febe663c2913
+== control (unmutated): loom-skills store::tests::concurrent_human_writes  ran=1 failed=0
+== sk46 the-store-lock-is-not-taken  file=crates/loom-skills/src/paths.rs  filter=store::tests::concurrent_human_writes
+-  let _held = self.0.lock().unwrap_or_else(PoisonError::into_inner);
+        job()
++  job()
+sk46 KILLED ran=1 failed=1
+test store::tests::concurrent_human_writes_under_the_store_lock_all_end_stamped_human ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 92 filtered out; finished in 0.01s
+thread 'store::tests::concurrent_human_writes_under_the_store_lock_all_end_stamped_human' (4008917) panicked at crates/loom-skills/src/store/tests.rs:148:9:
+  left: None
+ right: Some(Human)
+== control (unmutated): loom-gateway skills_routes::tests::concurrent_puts  ran=0 failed=0
+   Compiling tokio-tungstenite v0.29.0
+   Compiling tower v0.5.3
+   Compiling axum v0.8.9
+   Compiling tokio-rustls v0.26.6
+   Compiling loom-mcp v0.0.0 (<home>/loom-judge/r-2d868448-r17/tree/crates/loom-mcp)
+   Compiling loom-gateway v0.0.0 (<home>/loom-judge/r-2d868448-r17/tree/crates/loom-gateway)
+error[E0716]: temporary value dropped while borrowed
+   --> crates/loom-gateway/src/skills_routes/tests.rs:250:51
+    |
+250 |     let put = r.call("PUT", "/api/skills/waits", &json!({ "content": md("waits", "x") }).to_string());
+    |                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - temporary value is freed at the end of this statement
+    |                                                   |
+    |                                                   creates a temporary value which is freed while still in use
+251 |     tokio::pin!(put);
+    |     ---------------- borrow later used here
+    |
+help: consider using a `let` binding to create a longer lived value
+    |
+250 ~     let binding = json!({ "content": md("waits", "x") }).to_string();
+251 ~     let put = r.call("PUT", "/api/skills/waits", &binding);
+    |
+
+For more information about this error, try `rustc --explain E0716`.
+error: could not compile `loom-gateway` (lib test) due to 1 previous error
+
+CONTROL-FAILED
+TREE AFTER
+tree-hash-1 (sha1 of git ls-files -s): 0f1150310bc0db0efbfde96b9360483dfc9f0404
+tree-hash-2 (sha256 of sorted per-file sha256 of crates/**/*.rs): ff679b01ac74c113cc4f375e2d166b54d19ebfe02322a624bd53febe663c2913
+EXIT=0

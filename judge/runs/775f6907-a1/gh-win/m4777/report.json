@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m4777-watermark-reset-adopt-leaves-the-watermark-purged",
+  "firstPass": "killed",
+  "scenario": "rest-mainline-watermark-reset-clears-audits-and-adopts-the-live-head",
+  "check": "(E2) a registered repo's own key resets only that key, adopts that repo's head and leaves the primary row alone -- expected [{\"reset\":true,\"adopted\":{\"branch\":\"master\",\"sha\":\"ad9bd960b4d1f940dfe878907e2c59a82e674bca\"}},{\"branch\":\"master\",\"sha\":\"ad9bd960b4d1f940dfe878907e2c59a82e674bca\"},true] got [{\"reset\":true,\"a",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(E2) a registered repo's own key resets only that key, adopts that repo's head and leaves the primary row alone -- expected [{\"reset\":true,\"adopted\":{\"branch\":\"master\",\"sha\":\"447780b0e5920d7df6e62e442d57ab0c5e9a1e8d\"}},{\"branch\":\"master\",\"sha\":\"447780b0e5920d7df6e62e442d57ab0c5e9a1e8d\"},true] got [{\"reset\":true,\"a",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(E2) a registered repo's own key resets only that key, adopts that repo's head and leaves the primary row alone -- expected [{\"reset\":true,\"adopted\":{\"branch\":\"master\",\"sha\":\"d6352530870fef881667e561aa6c199d21e3f2f6\"}},{\"branch\":\"master\",\"sha\":\"d6352530870fef881667e561aa6c199d21e3f2f6\"},true] got [{\"reset\":true,\"a",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "75057086587f883943b04680c64d92ba3eda3dc9",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-04T19:13:10.237Z"
+ }
+]

@@ -1,0 +1,310 @@
+tip 2a501a0d, Windows, free RAM KB 2716152, measuring chunk 0/6
+PASS  real tree: round files load without error
+PASS  real tree: every round row is already in b1-tests.tsv
+PASS  real tree: round rows are numerous enough to be the real corpus
+PASS  a tampered round note is reported as drift on exactly that test
+PASS  the later round of the same family wins, with its own row content
+PASS  the superseded earlier row is listed with old and new status and round
+PASS  a test whose rows disagree across two families is an error
+PASS  a later round number in another family does not override: it is still an error
+PASS  a b1-review row for a test a round owns is reported as shadowed
+PASS  real tree: no b1-review row is shadowed by a round
+PASS  control: matching prompts by pid alone gives B the earlier engine's three prompts too
+PASS  a reused pid counts only the prompts after its own boot
+PASS  the earlier session keeps its own three prompts
+PASS  a resume of one session, a second boot under another pid, counts both engines in order
+PASS  a session with no boot has no prompts
+PASS  control: events matched by pid alone hand B the earlier engine's sleep and result
+PASS  eventsOfBoot gives B only its own result, and no sleep
+PASS  eventsOfBoot of A stops at the boot that reused its pid
+PASS  eventsOfSession keeps log order and each session's own events only
+PASS  a resumed session's events from both engines come back in order
+PASS  a boot the log does not hold, or none, has no events
+PASS  isBootOf is false for a non-boot record naming the id
+PASS  bareEscapes: an ESC alone in its chunk is bare even when the next chunk opens with [
+PASS  bareEscapes: an ESC followed by [ inside one chunk is a key sequence, not bare
+PASS  bareEscapes: a chunk-final ESC that shares its chunk and is followed by [ in the next chunk is a split key sequence
+PASS  bareEscapes: two ESC in two chunks count two, and a chunk with none counts none
+PASS  arrivedBefore: a needle that arrived before the event is true, and one that arrived after, absent or with the event absent is false
+PASS  rawArrivalIndex: a needle whole inside one chunk is found at that chunk
+PASS  rawArrivalIndex: a needle split across two chunks, inside its first eight characters, is found where it starts
+PASS  rawArrivalIndex: a needle split across three chunks is found where it starts
+PASS  rawArrivalIndex: a needle split after its eighth character is found where it starts
+PASS  rawArrivalIndex: a tag sharing the needle's first eight characters that arrives first is not the needle
+PASS  rawArrivalIndex: a sharing tag alone, or only the needle's head, is absent
+PASS  rawArrivalIndex: an absent needle, and a log with no stdin, is -1
+PASS  rawArrivalIndex: the index counts every event, not only stdin chunks
+PASS  rawArrivalIndex: an empty needle is -1
+PASS  rawArrivalIndex: a repeated needle gives its first arrival
+PASS  arrivedBefore: a sharing tag that arrived before the event does not stand in for the needle that arrived after it
+PASS  arrivedBefore: a needle split across chunks that starts before the event and completes after it counts as arrived before
+PASS  sleeping: no sleep-start is false
+PASS  sleeping: a sleep-start with no sleep-end is true
+PASS  sleeping: a sleep-start followed by its sleep-end is false
+PASS  sleeping: a second sleep-start after an ended sleep is true again
+PASS  sleeping: an empty log is false
+engine-events selftest: all checks passed
+ok   every hostile key is removed
+ok   every benign key survives
+ok   the input env is not mutated
+ok   the TS strip-list parity keys are removed
+ok   win32: a differently-cased key (Git_Dir) is removed
+ok   the daemon child keeps a scenario's explicit GIT_DIR / GIT_CONFIG_COUNT
+ok   the daemon child drops the host's copies of every other hostile key, incl. GIT_CONFIG_GLOBAL
+ok   the daemon child keeps benign host env
+ok   the daemon child drops the host's NODE_ENV but keeps a scenario's explicit one
+ok   control: a hostile GIT_DIR really redirects an unscrubbed git call
+ok   scrubProcessGitEnv removes them from process.env
+ok   a git call after the scrub targets its own cwd repo
+ok   the global gitconfig is pinned to an empty judge-owned file
+ok   two notes of one tag joined in one turn count two, where counting turns would say one
+ok   each note runs from its own tag onwards
+ok   a note of a different tag between them is not counted, and rides inside the first note
+ok   notes spread over separate turns count the same as when coalesced
+ok   a turn without the tag counts nothing
+ok   an empty list counts nothing
+ok   a duplicated note in one turn is counted twice
+ok   a message duplicated into one turn counts two by occurrence, where counting turns says one
+ok   occurrences add up across turns and a text that is absent counts nothing
+ok   a line of 9000 characters arrives whole
+ok   a written 0x7f (read by the fake as BS) erases one character each
+ok   a written 0x08 (read by the fake as DEL) erases one character each
+ok   Ctrl-U kills the line
+ok   an erase never reaches into a previous prompt
+ok   (setup) a turn that ignores SIGINT
+ok   an ignored Ctrl-C clears what was typed before it, and the text after it submits
+ok   one Ctrl-C byte is one interrupt
+ok   two Ctrl-C bytes in one chunk are two interrupts, the text between them is cleared
+ok   two Ctrl-C bytes in one chunk interrupt twice
+all fake-claude stdin checks passed
+start-retries selftest: ok
+PASS  scrubbed: spelling #0 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #0
+PASS  scrubbed: spelling #1 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #1
+PASS  scrubbed: spelling #2 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #2
+PASS  scrubbed: spelling #3 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #3
+PASS  scrubbed: spelling #4 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #4
+PASS  scrubbed: spelling #5 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #5
+PASS  scrubbed: spelling #6 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #6
+PASS  scrubbed: spelling #7 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #7
+PASS  scrubbed: spelling #8 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #8
+PASS  scrubbed: spelling #9 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #9
+PASS  scrubbed: spelling #10 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #10
+PASS  scrubbed: spelling #11 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #11
+PASS  a POSIX home given as the home dir is scrubbed
+PASS  the placeholder replaces only the path
+PASS  text without the path is unchanged
+PASS  a longer user name sharing the prefix is not partly scrubbed
+PASS  a path at the end of a sentence still scrubs
+PASS  a differently cased spelling is scrubbed when case-insensitive
+PASS  a differently cased spelling is left alone when case-sensitive
+PASS  a regex metacharacter in the name is matched literally
+PASS  an empty home and user scrub nothing
+PASS  a short-name profile path is scrubbed (native)
+PASS  a short-name profile path is scrubbed (lower case, forward slash, ~12)
+PASS  a short-name profile path is scrubbed (escaped, MSYS, WSL, URL-encoded)
+PASS  a short name is left alone off Windows
+PASS  another profile's short name is left alone
+PASS  an 8.3-safe name gets no short form
+PASS  a short name followed by a name character is not scrubbed
+PASS  control: a per-chunk scrub leaks a path split across chunk boundaries
+PASS  a path split across chunk boundaries is scrubbed, because lines are re-assembled first
+PASS  run.mjs: ran to its normal end with real scrubbing
+PASS  run.mjs: no spelling of the home path survives
+PASS  run.mjs: a placeholder stands in for the path
+PASS  control (run.mjs): with the scrubber stubbed out the same run leaks, so the clean result above could have failed
+PASS  run-chunk.mjs: ran to its normal end with real scrubbing
+PASS  run-chunk.mjs: no spelling of the home path survives
+PASS  run-chunk.mjs: a placeholder stands in for the path
+PASS  control (run-chunk.mjs): with the scrubber stubbed out the same run leaks, so the clean result above could have failed
+PASS  a synchronous throw: ran to its normal end with real scrubbing
+PASS  a synchronous throw: no spelling of the home path survives
+PASS  a synchronous throw: a placeholder stands in for the path
+PASS  control (a synchronous throw): with the scrubber stubbed out the same run leaks, so the clean result above could have failed
+PASS  an unhandled rejection: ran to its normal end with real scrubbing
+PASS  an unhandled rejection: no spelling of the home path survives
+PASS  an unhandled rejection: a placeholder stands in for the path
+PASS  control (an unhandled rejection): with the scrubber stubbed out the same run leaks, so the clean result above could have failed
+PASS  run-mutants.mjs (stdout): ran to its normal end with real scrubbing
+PASS  run-mutants.mjs (stdout): no spelling of the home path survives
+PASS  run-mutants.mjs (stdout): a placeholder stands in for the path
+PASS  control (run-mutants.mjs (stdout)): with the scrubber stubbed out the same run leaks, so the clean result above could have failed
+PASS  run-mutants.mjs (log file): ran to its normal end with real scrubbing
+PASS  run-mutants.mjs (log file): no spelling of the home path survives
+PASS  run-mutants.mjs (log file): a placeholder stands in for the path
+PASS  control (run-mutants.mjs (log file)): with the scrubber stubbed out the same run leaks, so the clean result above could have failed
+PASS  scrubOwnOutput called twice prints a fatal trace once
+PASS  a Buffer write passes through byte-exact and unscrubbed
+PASS  every leaked line keeps its marker and tail after scrubbing (run.mjs)
+PASS  a golden recorded from home-path-bearing values holds no spelling of the home path
+PASS  a golden shows the placeholder where the home path was
+PASS  control (golden): with the scrubber stubbed out the same write leaks
+PASS  the mcp-conformance log is written through scrubHome (source check, not a run)
+scrub selftest ok
+PASS  the helpers satisfy every case
+PASS  a variant that calls the mutating tool again is caught (15 cases fail)
+PASS  a batch-only re-caller is caught by the batch cases alone
+PASS  a solo-only re-caller is caught by the solo cases alone
+PASS  a variant that ignores the op id gate_status names is caught
+PASS  synthetic: helper, wrapper and label-less sites; comment and helper bodies skipped
+PASS  synthetic: labels are the leading literal
+PASS  note grammar: asserted and not asserted ranges
+PASS  note grammar: a keyword that does not start a clause counts for nothing
+PASS  note grammar: unparseable range text is an error, not dropped
+PASS  note grammar: a nested parenthesis is dropped whole
+PASS  note grammar: a semicolon and a sentence stop inside a parenthesis do not split the clause
+PASS  note grammar: a semicolon after the closing parenthesis still splits
+PASS  note grammar: an unclosed parenthesis is a loud error
+PASS  note grammar: a stray closing parenthesis is a loud error
+PASS  note grammar: parentheses closed in the wrong order are a loud error
+PASS  a fully pinned row that lists a not-asserted line is a contradiction
+PASS  a pinned in part row may list not-asserted lines
+PASS  real worker-spawn-held-guard: its six sites are extracted
+PASS  real worker-spawn-held-guard: a note with the TS (4) site omitted is flagged at exactly that line (round 1 finding)
+PASS  real worker-spawn-held-guard: the accounted note is clean
+PASS  real worker-spawn-held-guard: a prose-only note is flagged on every site
+PASS  real worker-spawn-agent-name: the foreign-name (4') site left out is flagged (round 1 overclaim)
+PASS  real connections-redact-variants: the probe lines round 2 named are all extracted sites
+PASS  real connections-redact-variants: a note naming only the first sites flags the later probes (round 2 finding)
+PASS  real operational-home-manager-profile-guard: the ancestor (A1) and exact (A1-exact) sites are both extracted
+PASS  real operational-home-manager-profile-guard: leaving the ancestor case out of the note is flagged
+PASS  committed round 1 rows that carry accounting are clean
+PASS  per-family strict-from: mcp and db round 1 are info only, round 2 is strict
+PASS  per-family strict-from: rest round 1 and any unknown family are strict from round 1
+PASS  checkFiles defaults: the committed mcp and db round 1 rows are info only
+PASS  --strict-from override applies to every file
+PASS  over-wide Asserted range: endpoints that are not sites are errors
+PASS  over-wide Not asserted range is an error too
+PASS  a range covers only the sites inside it (L101-L107 leaves L113, L116, L122)
+PASS  a listed line that is not a site is an error
+PASS  a site on both lists is flagged
+PASS  zero-site row fails
+PASS  the failed++ counter shape extracts sites from workspace-trust-dialog-signature.mjs
+PASS  the failed++ counter shape extracts sites from powershell-env.mjs
+PASS  a wrapper with a prefixed label template is a helper: its calls are the sites
+PASS  real ws-fleet-questions-signal: the expectSignal calls are sites (L128-L142 included)
+PASS  a named node:assert import is a helper
+PASS  end to end: a strict row with no anchor exits 1 naming the re-anchor step
+PASS  end to end: --anchor records the sha and the clean row then exits 0
+PASS  end to end: an anchor at another reference sha is STALE and fails a strict row
+PASS  end to end: the same stale row is only information in a non-strict round
+PASS  end to end: an incomplete strict row exits 1 and names its unaccounted sites
+PASS  end to end: --strict-from NaN is a usage error
+PASS  end to end: a b1 tsv that is not a round file is named, not skipped silently
+check-row-notes self-test passed
+row notes: not row-disposition files, not checked: b1-followup.tsv, b1-review.tsv, b1-sample.tsv, b1-tests.tsv
+row notes: 655 pinned rows checked, 100 incomplete (0 in strict rounds)
+(node:51180) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+        > callSettled b1-db-r13-batch.mjs:9<-b1-db-r13-batch.mjs:29 merge_batch: went pending (op 66939c41-2881-4420-b770-70a0f849ddc3)
+        > callSettled b1-db-r13-batch.mjs:9<-b1-db-r13-batch.mjs:41 merge_batch: answered
+PASS  merge-batch-files-a-drop-event-per-dropped-candidate-with-its-own-reason-and-flags-a-conflict  merge_batch files one batch_merge_dropped event per dropped candidate carrying the batch op id, its branch and its own reason, even when nothing landed, and flags a candidate that conflicts with a landed one  (9 checks, 110928ms)
+        > callSettled b1-db-r13-batch.mjs:9<-b1-db-r13-batch.mjs:56 merge_batch: went pending (op 4fb08711-5d46-40db-839a-5557ffd8b3da)
+        > callSettled b1-db-r13-batch.mjs:9<-b1-db-r13-batch.mjs:62 merge_batch: answered
+PASS  merge-batch-called-twice-for-the-same-candidates-runs-one-batch-and-hands-both-callers-its-result  a second merge_batch for the same candidate set, fired while the first batch's gate is held, attaches to the first: the gate runs once and both callers get the same op id and the same landed commits  (8 checks, 65952ms)
+PASS  db-a-solo-merge-confirm-whose-manager-recycled-mid-gate-is-finished-under-the-successor  a solo worker_merge_confirm whose manager recycles while the gate runs still lands the branch, and the one merge_done event is attributed to the successor that now owns the worker, not to the retired manager  (5 checks, 41224ms)
+PASS  db-a-solo-merge-confirm-whose-worker-moved-to-an-unrelated-manager-mid-gate-keeps-the-confirming-manager  a solo worker_merge_confirm whose worker is reparented to an unrelated manager while the gate runs still lands the branch, and the merge_done event keeps the confirming manager and never adopts the unrelated one  (4 checks, 41349ms)
+        > callSettled b1-db-r15-ffunverified.mjs:19<-runner.mjs:278 merge_batch: answered
+        > callSettled b1-db-r15-ffunverified.mjs:28<-runner.mjs:278 merge_batch: answered
+PASS  db-mainline-landed-batch-with-a-lost-watermark-advance-reads-as-explained-and-a-bypass-in-the-same-window-alerts  a batch that landed while the stored watermark stayed at the pre-landing tip is read at the next boot as an explained move: no alert and the watermark catches up, and the same rewind with an untrailered raw write on top alerts with the raw-write evidence  (7 checks, 105923ms)
+        > callSettled fsgit.mjs:62<-b1-db-r15-ledger.mjs:36 worker_merge_confirm: answered
+PASS  db-mainline-ledger-worker-tip-columns-are-added-once-to-a-table-that-predates-both-and-a-landing-then-fills-them  a ledger table from before the worker tip and worker branch columns opens in place: both columns are added once, the old row keeps its commit ids with both null, a further boot changes nothing, and a real landing afterwards writes the squash commit, the worker's head and its branch  (5 checks, 36134ms)
+PASS  db-mainline-boot-alert-is-filed-once-per-move-across-restarts-and-a-different-move-files-again  a move of main outside Loom is alerted on at the next boot and not again at the next two boots while the watermark stays put, and a later different move files a second alert naming the new tip  (9 checks, 11463ms)
+PASS  db-mainline-boot-loom-tip-cap-skip-files-a-low-unverifiable-event-and-still-stores-the-watermark  a human commit on main with no more than the cap of loom branches at the new tip files nothing and moves the watermark, and the same commit with more than the cap of them files one low unverifiable event naming the skip and moves the watermark too  (8 checks, 7893ms)
+PASS  db-mainline-rebind-of-the-repo-path-resets-the-baseline-and-files-one-audit-event-and-a-no-op-rebind-does-not  a no-op repo path rebind or a rename keeps the watermark and files nothing, a rebind to another repo deletes the watermark and files one low rebind event naming both paths, the next boot re-seeds the new repo's tip without an alert, and a stale watermark read against the new repo is a loud alert  (14 checks, 7268ms)
+PASS  db-mainline-rebind-over-a-boot-alert-marker-carries-an-unread-one-in-a-high-event-and-keeps-a-delivered-one-low  a rebind over a boot alert marker nobody has been told about files a high rebind event that carries the discarded alert and says it was unread, a rebind over a delivered marker stays low with no discarded alert, and both delete the marker  (11 checks, 5615ms)
+PASS  db-mainline-repos-registry-repath-resets-only-that-keys-baseline-and-removing-a-key-drops-its-baseline  re-pathing one key of the repos registry resets that key's watermark only and files one event naming it, and removing a key drops its watermark and files one event with no target path  (10 checks, 4305ms)
+        > callSettled fsgit.mjs:62<-b1-db-r15-mainline.mjs:137 worker_merge_confirm: answered
+        > callSettled fsgit.mjs:62<-b1-db-r15-mainline.mjs:148 worker_merge_confirm: answered
+PASS  db-mainline-first-landing-on-a-stray-branch-seeds-the-watermark-and-files-one-low-event-and-one-nudge-once  a first landing that lands on a stray branch while the repo's default is another is not refused, seeds the watermark from the stray branch, files one low first-sight-seeded-stray event and one nudge to the manager naming both branches and the remedy, and a second first-sight landing onto the same stray branch seeds again without a second event  (13 checks, 57333ms)
+        > callSettled b1-db-r2-landing.mjs:29<-runner.mjs:278 worker_merge_confirm: answered
+        > callSettled b1-db-r2-landing.mjs:39<-runner.mjs:278 worker_merge_confirm: answered
+PASS  db-merged-card-lands-on-the-merge-landing-column-or-falls-back-to-done  a solo landing moves the card to the board's merge-landing column when the layout has one and to the terminal column when it does not, and removes the worker's worktree either way  (5 checks, 64412ms)
+        > callSettled b1-db-r2-landing.mjs:49<-runner.mjs:278 worker_merge_confirm: answered
+        > callSettled b1-db-r2-landing.mjs:61<-runner.mjs:278 worker_merge_confirm: answered
+        > callSettled b1-db-r2-landing.mjs:71<-runner.mjs:278 merge_batch: answered
+PASS  db-landing-writes-one-merge-landing-started-before-merge-done-and-none-when-refused  a solo landing writes exactly one merge_landing_started with no branch field before its one merge_done; a landing the gate refuses writes none; a batch landing writes one per landed worker, marked as a batch, before that worker's own merge_done  (11 checks, 100980ms)
+PASS  db-a-boot-that-demotes-a-retired-operator-profile-keeps-its-harness-and-binding  a profile that still carries the retired operator role, has a codex harness and is bound to an agent is demoted to no role by the next boot with its harness, name, description and agent binding untouched  (7 checks, 4923ms)
+PASS  db-a-recycle-retires-a-second-live-session-bound-to-the-same-task  with two live worker sessions on one task and worktree (a planted row, resumed by a boot) a worker recycle leaves exactly one live session for the task, the successor, and the sibling exited  (7 checks, 33002ms)
+        > callSettled b1-db-r6-killedit.mjs:95<-runner.mjs:278 worker_merge_confirm: answered
+PASS  db-a-landing-retires-a-second-live-session-bound-to-the-same-worktree  with two live worker sessions on one task and worktree a confirmed landing removes the worktree and leaves no live session bound to it: the landed worker and the sibling are both exited  (8 checks, 36882ms)
+PASS  db-a-worker-stop-on-a-live-row-with-no-process-reports-not-stopped-and-releases-the-task  a worker row written live into the running daemon's DB with no process behind it holds its task (worker_spawn on it is refused), worker_stop answers stopped false with a reason instead of a false success, the row becomes exited, and the task spawns again  (5 checks, 9239ms)
+PASS  db-a-resume-that-throws-keeps-an-unarchived-session-unarchived  a session that is exited and not archived (an archived one un-archived in the stopped DB) whose resume cannot start its engine answers 500 and stays exited and not archived with the failed-start error, and the next resume once the engine launches goes live  (6 checks, 11331ms)
+        > callSettled fsgit.mjs:62<-b1-db-r8-merge.mjs:11 worker_merge_confirm: answered
+        > callSettled fsgit.mjs:62<-b1-db-r8-merge.mjs:21 worker_merge_confirm: answered
+        > callSettled b1-db-r8-merge.mjs:25<-runner.mjs:278 worker_merge_confirm: answered
+PASS  db-a-a-landed-worker-confirmed-again-files-no-second-merge-done  a worker landed by worker_merge_confirm has exactly one merge_done event, and confirming it again, plainly after a daemon restart and then with forceRemoveWorktree, answers already merged and files no second one  (6 checks, 40308ms)
+        > callSettled b1-db-r8-merge.mjs:38<-runner.mjs:278 merge_batch: answered
+        > callSettled fsgit.mjs:62<-b1-db-r8-merge.mjs:45 worker_merge_confirm: answered
+PASS  db-a-a-batch-landing-files-one-merge-done-per-worker-and-confirming-a-landed-one-again-adds-none  workers landed together by merge_batch each have exactly one merge_done event naming the landed commit, and confirming one of them again answers already merged and adds none  (5 checks, 54589ms)
+        > callSettled fsgit.mjs:62<-b1-fsgit-r1-canonical.mjs:18 worker_merge_confirm: answered
+PASS  merge-canonical-unstaged-edit-on-a-branch-path-refuses-before-the-gate  a canonical file edited but not staged on a path the branch also changes refuses the confirm before the gate runs, with the file untouched, the branch kept and a merge_rejected event, and a reason that sends the manager to the Platform Lead rather than to a rebase  (8 checks, 30797ms)
+        > callSettled fsgit.mjs:62<-b1-fsgit-r1-canonical.mjs:39 worker_merge_confirm: answered
+        > callSettled fsgit.mjs:62<-b1-fsgit-r1-canonical.mjs:54 worker_merge_confirm: answered
+PASS  merge-canonical-edit-on-a-path-main-already-carries-does-not-refuse  when main already carries the branch's content at a path that is edited again in the canonical checkout, the confirm finishes without a gate as ALREADY_MERGED and keeps the newer edit, and with a late commit on a new path the real gate runs, the late content lands and the edit is still kept  (11 checks, 64734ms)
+        > callSettled fsgit.mjs:62<-b1-fsgit-r1-canonical.mjs:70 worker_merge_confirm: answered
+        > callSettled fsgit.mjs:62<-b1-fsgit-r1-canonical.mjs:83 worker_merge_confirm: answered
+        > callSettled fsgit.mjs:62<-b1-fsgit-r1-canonical.mjs:94 worker_merge_confirm: answered
+PASS  merge-canonical-staged-change-refuses-before-the-gate-and-unrelated-or-deleted-paths-do-not  any staged canonical change refuses the confirm before the gate runs and stays staged, while an unstaged edit on a path the branch does not change and an unstaged delete of a path it changes do not block the landing  (13 checks, 91106ms)
+        > callSettled fsgit.mjs:62<-b1-fsgit-r1-refusals.mjs:38 worker_merge_confirm: answered
+        > callSettled fsgit.mjs:62<-b1-fsgit-r1-refusals.mjs:44 worker_merge_confirm: answered
+        > callSettled fsgit.mjs:62<-b1-fsgit-r1-refusals.mjs:47 worker_merge_confirm: answered
+PASS  merge-solo-confirm-refuses-work-committed-after-the-review-until-it-is-re-reviewed  a worker commit made after the manager's worker_merge review makes the confirm refuse with a re-review message before the gate runs and land nothing, a repeat confirm is refused again, and a fresh review lets the same confirm land both commits  (7 checks, 38218ms)
+        > callSettled fsgit.mjs:62<-b1-fsgit-r1-refusals.mjs:61 worker_merge_confirm: answered
+        > callSettled fsgit.mjs:62<-b1-fsgit-r1-refusals.mjs:65 worker_merge_confirm: answered
+PASS  merge-solo-confirm-is-not-fooled-by-a-forged-tip-advance-ref-and-never-refuses-an-unreviewed-worker  a worker that writes a refs/loom/tip-advance ref naming its reviewed tip does not launder a later commit, which is still refused, while a worker that was never reviewed lands as before  (3 checks, 54844ms)
+        > callSettled fsgit.mjs:62<-b1-fsgit-r1-refusals.mjs:76 worker_merge_confirm: answered
+PASS  merge-solo-confirm-does-not-count-the-daemons-own-main-union-as-unreviewed-work  when main moves after the review the confirm unions main into the worker's branch itself and still lands, keeping the commit main gained  (4 checks, 35206ms)
+        > callSettled b1-fsgit-r1-refusals.mjs:93<-runner.mjs:278 merge_batch: answered
+PASS  merge-batch-assembles-only-reviewed-unmoved-and-never-reviewed-branches  merge_batch does not assemble a branch that gained a commit after its review, reports it started:false with the re-review message and both tips, never confirms it on its own and keeps its branch, commit and card, while a reviewed unmoved branch and a never reviewed one land  (8 checks, 74195ms)
+PASS  merge-forged-landing-with-the-right-trailer-and-the-wrong-content-is-not-read-as-merged  a commit on main that carries one card's Loom-Worker-Branch trailer but another branch's content leaves that card reading not merged while its branch is live, and a commit with the card's own content under its trailer reads merged by content  (6 checks, 47862ms)
+        > callSettled b1-fsgit-r1-refusals.mjs:146<-runner.mjs:278 merge_batch: answered
+PASS  merge-batch-retains-a-worktree-edited-during-the-gate-and-removes-a-clean-one  a merge_batch whose gate edits two candidates' worktrees without committing lands all three branches, keeps the two edited worktrees and their branches with the edited files listed on the landed rows, keeps the uncommitted files off main, and removes the clean third candidate's worktree and branch  (12 checks, 75974ms)
+        > callSettled b1-fsgit-r1-refusals.mjs:170<-runner.mjs:278 merge_batch: answered
+        > callSettled b1-fsgit-r1-refusals.mjs:178<-runner.mjs:278 merge_batch: answered
+PASS  merge-batch-of-one-already-landed-branch-finishes-through-the-fallback-without-a-new-commit-or-a-gate  a merge_batch naming one branch whose work main already carries routes it to the per-branch fallback as started, adds no commit and runs no gate, files exactly one merge_done and moves the card to done, and naming it again changes nothing  (7 checks, 34237ms)
+        > callSettled fsgit.mjs:62<-b1-fsgit-r1-refusals.mjs:189 worker_merge_confirm: answered
+        > callSettled fsgit.mjs:62<-b1-fsgit-r1-refusals.mjs:200 worker_merge_confirm: answered
+PASS  merge-confirm-refuses-a-shallow-canonical-repo-before-the-gate-and-lands-on-a-full-clone  a confirm on a project whose repo is a depth-limited clone refuses before the gate with a shallow reason that names git fetch --unshallow and changes nothing, while the same confirm on a full clone lands  (8 checks, 60966ms)
+        > callSettled b1-fsgit-r1-refusals.mjs:209<-runner.mjs:278 merge_batch: answered
+        > callSettled b1-fsgit-r1-refusals.mjs:222<-runner.mjs:278 merge_batch: answered
+PASS  merge-batch-refuses-a-shallow-canonical-repo-before-assembly-and-lands-on-a-full-clone  merge_batch on a depth-limited clone refuses before the gate with canonicalRepoShallow, no fallback attempt and nothing landed, while the same two-branch batch on a full clone lands both  (8 checks, 98697ms)
+        > callSettled fsgit.mjs:62<-b1-fsgit-r1-residue.mjs:31 worker_merge_confirm: answered
+        > callSettled fsgit.mjs:62<-b1-fsgit-r1-residue.mjs:46 worker_merge_confirm: answered
+        > callSettled fsgit.mjs:62<-b1-fsgit-r1-residue.mjs:53 worker_merge_confirm: answered
+PASS  merge-canonical-untracked-collision-refused-before-the-gate  a canonical file that is not tracked but sits on a path the branch adds refuses the confirm before the gate runs, whatever its content, with the file untouched, while an untracked file on another path does not block  (13 checks, 88282ms)
+        > callSettled fsgit.mjs:62<-b1-fsgit-r1-residue.mjs:66 worker_merge_confirm: answered
+        > callSettled fsgit.mjs:62<-b1-fsgit-r1-residue.mjs:77 worker_merge_confirm: answered
+PASS  merge-staged-residue-of-a-dead-squash-refuses-the-next-merge-until-a-human-clears-it  a squash of one branch left staged in the canonical checkout makes the next confirm refuse with a deliberate not-the-branch's-fault wording, leaves the residue and main as they were and lands nothing under the second branch, and the same confirm merges once the residue is reset  (10 checks, 54905ms)
+        > callSettled fsgit.mjs:62<-b1-fsgit-r1-residue.mjs:89 worker_merge_confirm: answered
+        > callSettled fsgit.mjs:62<-b1-fsgit-r1-residue.mjs:102 worker_merge_confirm: answered
+PASS  merge-leftover-merge-state-is-cleared-and-unstaged-work-is-never-touched  a merge left conflicted in the canonical checkout (with or without MERGE_HEAD) is cleared by the next confirm, which still lands its branch, while an unrelated unstaged edit survives untouched  (12 checks, 65637ms)
+        > callSettled fsgit.mjs:62<-b1-fsgit-r1-residue.mjs:117 worker_merge_confirm: answered
+        > callSettled fsgit.mjs:62<-b1-fsgit-r1-residue.mjs:134 worker_merge_confirm: answered
+        > callSettled fsgit.mjs:62<-b1-fsgit-r1-residue.mjs:147 worker_merge_confirm: answered
+        > callSettled fsgit.mjs:62<-b1-fsgit-r1-residue.mjs:159 worker_merge_confirm: answered
+        > callSettled fsgit.mjs:62<-b1-fsgit-r1-residue.mjs:180 worker_merge_confirm: answered
+PASS  merge-confirm-merges-first-call-despite-residue-and-classifies-an-empty-stage  a confirm merges a two-commit branch in one squash commit on its first call despite a stale MERGE_HEAD or unmerged entries without one, finishes a branch whose work main already carries as ALREADY_MERGED without a new commit, and refuses a branch whose only commit is empty as STAGE_EMPTY_RETRY with the worktree kept, as a soft no-diff refusal when its worker never reported and as the orphaned-work hard error when it reported done  (23 checks, 156107ms)
+        > callSettled fsgit.mjs:62<-b1-fsgit-r1-residue.mjs:194 worker_merge_confirm: answered
+        > callSettled fsgit.mjs:62<-b1-fsgit-r1-residue.mjs:217 worker_merge_confirm: answered
+        > callSettled fsgit.mjs:62<-b1-fsgit-r1-residue.mjs:227 worker_merge_confirm: answered
+        > callSettled fsgit.mjs:62<-b1-fsgit-r1-residue.mjs:230 worker_merge_confirm: answered
+        > callSettled fsgit.mjs:62<-b1-fsgit-r1-residue.mjs:251 worker_merge_confirm: answered
+PASS  merge-unstaged-edits-and-a-moved-submodule-never-block-a-landing-and-survive-a-conflict-cleanup  an unstaged edit to a tracked file and a submodule checked out ahead of its recorded commit do not block a landing and are left as they were, and a landing refused for a real conflict (before its squash phase), or because main gained a conflicting commit during the gate (a gate-base refusal before any write), leaves an unrelated unstaged edit untouched  (16 checks, 149720ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+38/38 scenarios green, 332 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+EXIT=0

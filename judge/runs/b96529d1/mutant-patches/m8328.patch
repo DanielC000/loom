@@ -1,0 +1,15 @@
+diff --git a/crates/loom-store/src/session_write.rs b/crates/loom-store/src/session_write.rs
+index dfdc2a09a..8789cd1fd 100644
+--- a/crates/loom-store/src/session_write.rs
++++ b/crates/loom-store/src/session_write.rs
+@@ -71,8 +71,8 @@ pub(crate) fn set_busy_edge(conn: &Connection, id: &str, busy: bool) -> Result<b
+     in_tx(conn, |tx| {
+         let rose = changed(
+             tx,
+-            "UPDATE sessions SET busy = 1, last_activity = ? WHERE id = ? AND process_state != 'exited'",
+-            params![iso_now(), id],
++            "UPDATE sessions SET busy = 1 WHERE id = ? AND process_state != 'exited'",
++            params![id],
+         )?;
+         if rose {
+             clear_context_exhausted_on_resume(tx, id)?;

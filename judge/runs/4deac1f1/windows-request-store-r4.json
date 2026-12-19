@@ -1,0 +1,12 @@
+{
+  "mode": "cargo",
+  "oses": ["windows"],
+  "packages": ["loom-store"],
+  "testFilter": ["session_exit::tests", "crash_recovery"],
+  "expectTests": [
+    "session_exit::tests::an_exit_clears_the_usage_limit_episode_and_keeps_the_last_error",
+    "session_exit::tests::an_unexpected_exit_files_its_death_in_the_transaction_of_the_exit_row"
+  ],
+  "tag": "4deac1f1-store-r4",
+  "retention_days": 7
+}

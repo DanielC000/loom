@@ -1,0 +1,5 @@
+OK   m3291-a-landing-writes-no-worker-tip  exit=1  killed (rule-3 confirmed) by db-mainline-ledger-worker-tip-columns-are-added-once-to-a-table-that-predates-both-and-a-landing-then-fills-them: x the landing wrote a row with the squash commit, the worker's head and its branch, and the old row is untouched -- expected [["aaaaaaaaaaaaaaaaaaaaaa  137s
+OK   m3292-a-landing-writes-the-mainline-branch-as-the-worker-branch  exit=1  killed (rule-3 confirmed) by db-mainline-ledger-worker-tip-columns-are-added-once-to-a-table-that-predates-both-and-a-landing-then-fills-them: x the landing wrote a row with the squash commit, the worker's head and its branch, and the old row is untouched -- expected [["aaaaaaaaaaaaaaaaaaaaaa  82s
+SKIP m3293-an-explained-move-is-an-alert  SKIPPED (requirement): needs git >=2.38, this host has 2.34
+
+2/2 mutants killed (rule-3 confirmed) [2 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 1 skipped (requirement)

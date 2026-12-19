@@ -1,0 +1,13 @@
+{
+  "mode": "cargo",
+  "oses": ["windows"],
+  "packages": ["loom-setup-host"],
+  "testFilter": ["a_verbatim_"],
+  "expectTests": [
+    "project_validate::probe::tests::a_verbatim_drive_path_that_folds_is_the_real_repo",
+    "project_validate::probe::tests::a_verbatim_unc_path_that_folds_is_the_real_repo"
+  ],
+  "expectOses": ["windows"],
+  "tag": "verbatim-fold-m2-r3-6a7ca130",
+  "retention_days": 7
+}

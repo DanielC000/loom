@@ -1,0 +1,22 @@
+RAM-GATE FreePhysicalMemory=2961160KB min=524288KB waited=0s at 2026-12-10T09:53:48.337Z
+judgebox run, commit dab24e5ec02e1c62f92a8e84503b89c513fefc3c tree 3a5f37d217d10bf1163fe6c0fd570997c2d33358 (card 717db802, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: cargo fmt --all -- --check
+MEM MemAvailable: 11310512 kB
+Diff in <home>/loom-judge/717db802-fmt-32048/crates/loom-gateway/src/lib.rs:54:
+ use loom_store::Store;
+ use tokio::net::TcpListener;
+ 
++pub use archive_routes::snapshots as archive_snapshots;
+ pub use bearer::{api_key_bearer, api_key_from_bearer, gateway_token_from_bearer, AuthError, Lookup, TokenRecords};
+ pub use config_routes::{ClearGateOwed, ConfigContext, MergeGateCadenceSink, NoVaultRescan, SharedVaultRoots};
+ pub use fleet::{Connection, FleetHub};
+Diff in <home>/loom-judge/717db802-fmt-32048/crates/loom-gateway/src/lib.rs:61:
+ pub use hook_queue::{logged_session, Admission, WATCHED_TOOLS};
+ pub use listener::serve_with_remote;
+ pub use loom_authz::Tier;
+-pub use archive_routes::snapshots as archive_snapshots;
+ pub use project_dirs::{GateProbe, NoGates, NoNotifier, ProjectContext, ProjectDirs, RegistryNotifier};
+ pub use rate_limit::{Clock, SystemClock};
+ pub use remote_guard::{RemoteEndpoint, RemoteWall};
+EXIT-fmt=1
+EXIT=1

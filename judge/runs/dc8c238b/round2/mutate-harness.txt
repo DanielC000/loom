@@ -1,0 +1,43 @@
+// Mutant harness of card dc8c238b (a .txt copy: run it as `node mutate-harness.mjs <repo root> [m4958 m4961 ...]`).
+// Each mutant is applied (find -> replace, on LF text) to a throwaway copy of judge/ and each test file named is run there; a mutant must make every named test FAIL.
+// m4953-m4957, m4968 and m4969 are defined inline in judge/tools/scrub-selftest.mjs (they mutate lib/scrub.mjs alone) and are not repeated here.
+import { spawnSync } from "node:child_process";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+
+const repo = process.argv[2];
+const judge = path.join(repo, "judge");
+const M = [
+  { id: "m4958-ssh-calls-lose-loglevel", file: "lib/ssh.mjs", find: '"-o", "LogLevel=ERROR", "-o", "BatchMode=yes"', replace: '"-o", "BatchMode=yes"', tests: ["ci/selftest.mjs", "tools/gated-run-selftest.mjs"] },
+  { id: "m4959-check-public-ignores-hosts", file: "ci/check-public.mjs", find: "if (hostRe && views.some((v) => hostRe.test(v)))", replace: "if (false && hostRe && views.some((v) => hostRe.test(v)))", tests: ["ci/selftest.mjs"] },
+  { id: "m4960-check-public-ignores-known-hosts-warning", file: "ci/check-public.mjs", find: "if (views.some((v) => KNOWN_HOSTS_WARNING.test(v)))", replace: "if (false && views.some((v) => KNOWN_HOSTS_WARNING.test(v)))", tests: ["ci/selftest.mjs"] },
+  { id: "m4961-remote-env-drops-the-derived-hosts", file: "tools/gated-run.mjs", find: 'JUDGE_SCRUB_EXTRA_HOSTS: hosts.join(",")', replace: 'JUDGE_SCRUB_EXTRA_HOSTS: ""', tests: ["tools/gated-run-selftest.mjs"] },
+  { id: "m4962-collect-ignores-derived-hosts", file: "ci/collect.mjs", find: "publicProblems(src, undefined, hosts)", replace: "publicProblems(src)", tests: ["ci/selftest.mjs"] },
+  { id: "m4963-scrub-log-ignores-remote-hosts", file: "tools/scrub-log.mjs", find: "const hosts = remote ? remoteHosts(remote) : extraHosts();", replace: "const hosts = extraHosts();", tests: ["tools/scrub-selftest.mjs"] },
+  { id: "m4964-run-mutants-log-back-to-scrubhome", file: "mutants/run-mutants.mjs", find: "path.join(logDir, `mutant-${m.id}.txt`), scrubCapturedLog(", replace: "path.join(logDir, `mutant-${m.id}.txt`), scrubHome(", tests: ["tools/scrub-selftest.mjs"] },
+  { id: "m4965-derivation-failure-no-longer-refuses", file: "lib/ssh.mjs", find: 'named.state === "failed" ? null : [', replace: 'false ? null : [', tests: ["tools/gated-run-selftest.mjs"] },
+  { id: "m4966-ssh-run-drops-the-quiet-options", file: "ci/ssh-run.mjs", find: "...sshLead, ...SSH_QUIET_OPTS,", replace: '...sshLead, "-o", "BatchMode=yes",', tests: ["ci/selftest.mjs"] },
+  { id: "m4967-an-echoed-address-is-taken-for-an-alias", file: "lib/ssh.mjs", find: ' && net.isIP(host) === 0 && !host.includes(".")', replace: "", tests: ["tools/gated-run-selftest.mjs"] },
+];
+
+const only = process.argv.slice(3);
+for (const m of M.filter((x) => !only.length || only.includes(x.id.slice(0, 5)))) {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "ljmut-"));
+  try {
+    const copy = path.join(tmp, "judge");
+    fs.cpSync(judge, copy, { recursive: true, filter: (s) => !/[\\/](runs|slice-runs|goldens|conformance)$/.test(s) });
+    fs.cpSync(path.join(repo, "xtask", "src", "paths.rs"), path.join(tmp, "xtask", "src", "paths.rs"));
+    fs.cpSync(path.join(repo, ".github", "workflows"), path.join(tmp, ".github", "workflows"), { recursive: true });
+    const file = path.join(copy, m.file);
+    const src = fs.readFileSync(file, "utf8").replaceAll("\r\n", "\n");
+    if (!src.includes(m.find)) { console.log(`${m.id}: FIND NOT FOUND in ${m.file}`); continue; }
+    fs.writeFileSync(file, src.replace(m.find, m.replace));
+    for (const test of m.tests) {
+      const r = spawnSync(process.execPath, [path.join(copy, test)], { encoding: "utf8", cwd: tmp, timeout: 540000 });
+      const fails = `${r.stdout}${r.stderr}`.split("\n").filter((l) => /^FAIL/.test(l));
+      console.log(`${m.id} -> ${test}: exit ${r.status}, ${fails.length} FAIL line(s)${fails.length ? "" : "  <-- NOT RED"}`);
+      for (const f of fails.slice(0, 4)) console.log(`    ${f.slice(0, 200)}`);
+    }
+  } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
+}

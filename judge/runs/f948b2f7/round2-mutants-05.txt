@@ -1,0 +1,22 @@
+RAM-GATE FreePhysicalMemory=1567432KB min=524288KB waited=0s at 2026-12-15T15:20:03.875Z
+# MemAvailable=10829088kB min=6815744kB
+# source sha (git get-tar-commit-id of the uploaded archive): 25cd2fc3a5f6a86e8935bba2676ebe318c7a2b65
+# leg: mutants  args: 
+# rustc 1.99.0 (b940084d7 2026-09-28)
+TREE BEFORE
+tree-hash-1 (sha1 of git ls-files -s): da5ac46350c315d771260502664a2b3601eb451a
+tree-hash-2 (sha256 of sorted per-file sha256 of crates/**/*.rs): 529d087abeaffa9ca60f2df1aa3365730da0209a8eaf2dd816319eae1742a852
++ node judge/tools/scheduler-mutate.mjs host-falls-back-to-a-manager,start-not-pinned-scheduled,start-never-vouches-for-the-human,start-reads-its-own-staleness,prompt-drops-the-schedule-block,store-counts-an-answered-request,store-counts-any-projects-request
+RED       host-falls-back-to-a-manager  [predicted-killer-failed] <- resume::tests::scheduled::the_host_starts_managers_and_never_falls_back_to_one_for_an_auditor
+RED       start-not-pinned-scheduled  [predicted-killer-failed] <- resume::tests::scheduled::a_scheduled_start_pins_scheduled_spawn_and_carries_the_schedule_prompt_after_the_manager_block
+RED       start-never-vouches-for-the-human  [predicted-killer-failed] <- resume::tests::scheduled::only_a_schedule_a_human_created_carries_a_human_set_grant_onto_the_manager_role
+RED       start-reads-its-own-staleness  [predicted-killer-failed] <- resume::tests::scheduled::a_scheduled_start_pins_scheduled_spawn_and_carries_the_schedule_prompt_after_the_manager_block
+RED       prompt-drops-the-schedule-block  [predicted-killer-failed] <- start_prompt::tests::a_scheduled_prompt_follows_the_composed_one_under_its_heading_and_precedes_the_plan_and_the_memory
+RED       store-counts-an-answered-request  [predicted-killer-failed] <- questions::tests::a_project_has_a_pending_request_whether_or_not_a_card_is_linked_and_only_while_it_is_pending
+RED       store-counts-any-projects-request  [predicted-killer-failed] <- questions::tests::a_project_has_a_pending_request_whether_or_not_a_card_is_linked_and_only_while_it_is_pending
+EXIT=0
+TREE AFTER
+tree-hash-1 (sha1 of git ls-files -s): da5ac46350c315d771260502664a2b3601eb451a
+tree-hash-2 (sha256 of sorted per-file sha256 of crates/**/*.rs): 529d087abeaffa9ca60f2df1aa3365730da0209a8eaf2dd816319eae1742a852
+GIT-DIFF-LINES=0
+EXIT=0

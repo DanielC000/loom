@@ -1,0 +1,13 @@
+diff --git a/crates/loom-gateway/src/secret.rs b/crates/loom-gateway/src/secret.rs
+index e410a3332..fd4543bc2 100644
+--- a/crates/loom-gateway/src/secret.rs
++++ b/crates/loom-gateway/src/secret.rs
+@@ -98,7 +98,7 @@ fn replace_with(path: &Path, temp: &Path, secret: &str) -> io::Result<()> {
+ impl LoopbackSecret {
+     /// Reads the secret at `path`, or creates it (owner-only on Unix) when the file is absent or is not exactly a secret.
+     pub fn load_or_create(path: &Path) -> io::Result<Self> {
+-        if let Some(existing) = read_existing(path)? {
++        if let Some(existing) = read_existing(path)?.filter(|_| false) {
+             return Ok(Self(existing.into()));
+         }
+         if let Some(dir) = path.parent() {

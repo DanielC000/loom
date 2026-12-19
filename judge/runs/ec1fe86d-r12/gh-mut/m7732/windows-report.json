@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7732-new-types-the-persona-before-the-clear",
+  "firstPass": "killed",
+  "scenario": "pty-companion-new-clears-then-types-the-persona-again-and-starts-an-empty-history",
+  "check": "what was typed for the command is the clear and then the persona behind the reinject tag -- expected true got false",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "what was typed for the command is the clear and then the persona behind the reinject tag -- expected true got false",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "what was typed for the command is the clear and then the persona behind the reinject tag -- expected true got false",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "454441025cd9c7356b2fafa8c95caa6234412d23",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-17T05:32:01.607Z"
+ }
+]

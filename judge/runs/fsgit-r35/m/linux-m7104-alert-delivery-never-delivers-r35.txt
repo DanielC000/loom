@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=11129404KB min=2621440KB waited=0s at 2026-12-12T14:35:55.383Z
+OK   m7104-alert-delivery-never-delivers-r35  exit=1  killed (rule-3 confirmed) by boot-filed-first-sight-defer-notice-is-delivered-to-a-manager-on-its-first-mcp-call-and-only-once: x the first manager's first MCP call delivers exactly one notice, with its own wording and not the bypass framing -- expected [1,1,false,true] got [0,  275s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

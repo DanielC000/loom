@@ -1,0 +1,12 @@
+diff --git a/crates/loom/src/wiring.rs b/crates/loom/src/wiring.rs
+index 6934b7ab8..453014f03 100644
+--- a/crates/loom/src/wiring.rs
++++ b/crates/loom/src/wiring.rs
+@@ -41,7 +41,6 @@ pub struct Live {
+ pub fn app_state(env: &Env, store: Store, skills: SkillStore, secret: LoopbackSecret, stop: Stop, facts: Facts, live: Live) -> AppState {
+     let Facts { web, version, started } = facts;
+     let Live { hooks, fleet, control: sessions, recycler, tokens, liveness, mcp_seen, orchestration } = live;
+-    orchestration.broadcast_changes_to(fleet.clone());
+     let projects = ProjectDirs::under(&env.home, &env.project_work_root);
+     AppState {
+         skills: SkillsContext::new(skills, env.dev, projects.worktrees.clone()),

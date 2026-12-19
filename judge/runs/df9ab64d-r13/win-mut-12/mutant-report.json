@@ -1,0 +1,90 @@
+[
+ {
+  "id": "m3993-term-stdin-refused-for-managers-and-written-for-companions",
+  "firstPass": "killed",
+  "scenario": "ws-term-stdin-at-a-companion-session-is-refused-and-the-repaint-behind-it-is-honoured-while-a-manager-session-is-written",
+  "check": "(1) the stdin frame itself never reached the companion's engine, and its socket is still open -- expected [0,null] got [1,null]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) the stdin frame itself never reached the companion's engine, and its socket is still open -- expected [0,null] got [1,null]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) the stdin frame itself never reached the companion's engine, and its socket is still open -- expected [0,null] got [1,null]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "003bc1159011d05b95323ba76d4b2d352ab4150d",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T01:31:47.671Z"
+ },
+ {
+  "id": "m3994-term-repaint-dropped-for-a-companion",
+  "firstPass": "killed",
+  "scenario": "ws-term-stdin-at-a-companion-session-is-refused-and-the-repaint-behind-it-is-honoured-while-a-manager-session-is-written",
+  "check": "(1) the repaint sent behind the stdin frame reached the companion's engine as a form feed -- expected true got false",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) the repaint sent behind the stdin frame reached the companion's engine as a form feed -- expected true got false",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) the repaint sent behind the stdin frame reached the companion's engine as a form feed -- expected true got false",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "003bc1159011d05b95323ba76d4b2d352ab4150d",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T01:31:47.671Z"
+ }
+]

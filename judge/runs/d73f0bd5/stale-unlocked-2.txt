@@ -1,0 +1,28 @@
+RAM-GATE FreePhysicalMemory=4013540KB min=524288KB waited=0s at 2026-12-06T03:12:21.320Z
+# MemAvailable=11282928kB min=6815744kB
+# source sha (git get-tar-commit-id of the uploaded archive): 92f2e1a82025e524076abe4992a164f55f9e2999
+# leg: stale-unlocked-2
+# rustc 1.99.0 (b940084d7 2026-09-28)
++ nice -n 10 cargo build --locked -j 4 -p xtask
+   Compiling xtask v0.0.0 (<home>/loom-judge/r-d73f0bd5-r5/tree-stale-unlocked-2/xtask)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.70s
+# patched copy: --locked dropped from the workspace check only; xtask built on the fresh lock
+# patched copy: crates/loom-gateway/Cargo.toml gains itoa = "1"; Cargo.lock untouched (stale)
+# Cargo.lock sha256 at HEAD: 7e427a1997e982b40d950ea2a30f99476cd8051204c70a76a77e492b3ac4b85e
++ nice -n 10 <home>/loom-judge/r-d73f0bd5-r5/target/debug/xtask ci -j 4
+xtask check: ok
+xtask ci: cargo check --locked --workspace: ok
+xtask ci: cargo check -p loom-gateway alone: ok
+xtask ci cargo steps: ok
+    Checking tokio-rustls v0.26.6
+    Checking rcgen v0.14.11
+    Checking xtask v0.0.0 (<home>/loom-judge/r-d73f0bd5-r5/tree-stale-unlocked-2/xtask)
+    Checking loom-gateway v0.0.0 (<home>/loom-judge/r-d73f0bd5-r5/tree-stale-unlocked-2/crates/loom-gateway)
+    Checking loom v0.0.0 (<home>/loom-judge/r-d73f0bd5-r5/tree-stale-unlocked-2/crates/loom)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 6.52s
+a step of this run rewrote Cargo.lock: 68171 bytes before, 68180 after, first difference at byte 24190
+# Cargo.lock sha256 after the run: cdff74372e2d8bd8895628da20556107770b3b0e24efa15bbe6bd9db44925bcf
+# git status of the copy after the run:
+ M Cargo.lock
+EXIT=1
+EXIT=0

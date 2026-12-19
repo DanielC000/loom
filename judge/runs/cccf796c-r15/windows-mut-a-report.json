@@ -1,0 +1,90 @@
+[
+ {
+  "id": "m3180-a-gate-failure-notice-targets-the-originating-worker-after-a-recycle",
+  "firstPass": "killed",
+  "scenario": "db-a-gate-failure-notice-after-a-mid-gate-worker-recycle-lands-on-the-successor-and-reaps-only-its-fallback-wake",
+  "check": "the failure notice reached the successor exactly once, no completion notice reached it, and the retired worker got neither -- expected [{\"done\":0,\"failed\":1},{\"done\":0,\"failed\":0}] got [{\"done\":0,\"fai",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the failure notice reached the successor exactly once, no completion notice reached it, and the retired worker got neither -- expected [{\"done\":0,\"failed\":1},{\"done\":0,\"failed\":0}] got [{\"done\":0,\"fai",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the failure notice reached the successor exactly once, no completion notice reached it, and the retired worker got neither -- expected [{\"done\":0,\"failed\":1},{\"done\":0,\"failed\":0}] got [{\"done\":0,\"fai",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "e7f4c1c058b50be2119672fe5a2c137bbe043aa4",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T02:18:09.162Z"
+ },
+ {
+  "id": "m3181-a-delivered-gate-failure-notice-never-reaps-the-fallback-wake",
+  "firstPass": "killed",
+  "scenario": "db-a-gate-failure-notice-after-a-mid-gate-worker-recycle-lands-on-the-successor-and-reaps-only-its-fallback-wake",
+  "check": "only the wake set before the gate started is left, on the successor -- expected [[\"wake before the gate\"],[]] got [[\"fallback wake for the gate\",\"wake before the gate\"],[]]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "only the wake set before the gate started is left, on the successor -- expected [[\"wake before the gate\"],[]] got [[\"fallback wake for the gate\",\"wake before the gate\"],[]]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "only the wake set before the gate started is left, on the successor -- expected [[\"wake before the gate\"],[]] got [[\"fallback wake for the gate\",\"wake before the gate\"],[]]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "e7f4c1c058b50be2119672fe5a2c137bbe043aa4",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T02:18:09.162Z"
+ }
+]

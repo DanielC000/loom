@@ -1,0 +1,15 @@
+sourceTree=b75963d4e8f3414a9ceba395e935e67101d552a3
+snapshotTree=d762eed14f4b26e18955e2d2bf1ef5c6b6d24a74
+jobsPlanned=2
+mode=scenarios
+tag=r37f-scn
+oses=windows,linux
+target=ts
+scenarios=boot-filed-first-sight-defer-notice-reaches-a-manager-resumed-at-boot-on-its-first-engine-mcp-call-and-only-once,boot-first-sight-defer-event-fires-once-at-the-threshold-while-an-unrelated-undelivered-marker-holds-the-slot,boot-filed-first-sight-defer-notice-reaches-a-manager-that-is-live-at-boot-without-any-mcp-call-and-only-once
+coverage=PARTIAL, the listed scenarios only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+linux-scenarios	EXIT=0	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=3aeabbdcb52fd7a63748d7db9cf99eb58e20c1f7	run=49073652158.1
+windows-scenarios	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=3aeabbdcb52fd7a63748d7db9cf99eb58e20c1f7	run=49073652158.1

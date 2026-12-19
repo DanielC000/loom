@@ -1,0 +1,15 @@
+judge: target=unset elements=2 daemon=C:\Program Files\nodejs\node.exe <home>\.loom-worktrees\c36e8691-44d8-44ae-91ed-1bae3c632b33\rust-port\039f51dfe346\packages\daemon\.judge-mutant-m8701-broken-spawn-holdoff-always-elapsed\index.js
+reference TS contract: primary main 011789bcace073c480903e597e6c820d759b50d5 (fix(orchestration): keep the parked notice for a resent wedged message), fork point 934382b4
+FAIL  mcp-worker-idle-at-turn-zero-draws-no-broken-spawn-notice-inside-the-holdoff-and-one-past-it  a tasked worker with an established engine session and no completed turn that goes idle several times inside the first minute draws no never-started notice for those edges, and exactly one, reporting at least the 60 s holdoff, once an edge lands past it  (5 checks, 30145ms)
+        x (4) that notice reports at least the 60 s holdoff since the pty last started -- [loom:worker-spawn-broken] worker cbdaa9b0-95cc-4157-aef5-023e917fda8f (task ea3de71c-de6b-44e5-b4cb-ce31eed174e2) went idle WITHOUT ever starting a turn (~22s 
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 5 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries, 30 s wall
+
+--- stderr ---
+(node:17868) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] mcp-worker-idle-at-turn-zero-draws-no-broken-spawn-notice-inside-the-holdoff-and-one-past-it: kept <home>\AppData\Local\Temp\judge-failures\mcp-worker-idle-at-turn-zero-draws-no-broken-spawn-notice-inside-the-holdoff-and-1797676601130.log
+
+EXIT=1

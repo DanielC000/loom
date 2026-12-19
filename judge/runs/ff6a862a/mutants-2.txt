@@ -1,0 +1,42 @@
+RAM-GATE FreePhysicalMemory=2471664KB min=524288KB waited=0s at 2026-12-06T04:45:44.611Z
+judgebox run, commit 1478644fbf4f787c89baa7ec29768241156bb79d tree e42c047168b696b1cea6dcd9ec6ca8b8e3fa62f5 (card ff6a862a, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 10032728 kB
+== control (unmutated): loom-gateway connection_routes::tests  ran=15 failed=0
+== k23 auto-provisioned-is-always-false  file=crates/loom-contract/src/connection/view.rs  filter=connection_routes::tests
+-  put(&mut view, "autoProvisioned", auto_provisioned);
++  put(&mut view, "autoProvisioned", false);
+k23 KILLED ran=15 failed=1
+test connection_routes::tests::a_create_has_no_auto_provisioned_member_and_a_list_row_is_flagged_by_a_provisioning_question ... FAILED
+test result: FAILED. 14 passed; 1 failed; 0 ignored; 0 measured; 457 filtered out; finished in 0.19s
+thread 'connection_routes::tests::a_create_has_no_auto_provisioned_member_and_a_list_row_is_flagged_by_a_provisioning_question' (4160971) panicked at crates/loom-gateway/src/connection_routes/tests.rs:168:5:
+  left: Bool(false)
+ right: true
+== k30 the-connection-list-joins-the-remote-tier-one-list  file=crates/loom-gateway/src/remote_tier.rs  filter=connection_routes::tests
+-  const TIER_ONE: &[(&str, &str)] = &[
+
++  const TIER_ONE: &[(&str, &str)] = &[
+    ("GET", "/api/connections"),
+
+k30 KILLED ran=15 failed=1
+test connection_routes::tests::a_remote_caller_holding_a_valid_token_is_refused_all_four_routes_and_the_head_of_the_list ... FAILED
+test result: FAILED. 14 passed; 1 failed; 0 ignored; 0 measured; 457 filtered out; finished in 0.10s
+thread 'connection_routes::tests::a_remote_caller_holding_a_valid_token_is_refused_all_four_routes_and_the_head_of_the_list' (4162173) panicked at crates/loom-gateway/src/connection_routes/tests.rs:374:9:
+  left: One
+ right: Zero
+== control (unmutated): loom-contract connection::  ran=33 failed=0
+== k31 a-patch-echoing-another-scope-is-accepted  file=crates/loom-contract/src/connection/edit.rs  filter=connection::
+-              (Some(Value::String(sent)), Some(own)) => sent == own,
++              (Some(Value::String(_)), Some(_)) => true,
+k31 KILLED ran=33 failed=1
+test connection::edit::tests::a_scoped_connection_accepts_only_its_own_project_id_echoed_back ... FAILED
+test result: FAILED. 32 passed; 1 failed; 1 ignored; 0 measured; 95 filtered out; finished in 0.00s
+thread 'connection::edit::tests::a_scoped_connection_accepts_only_its_own_project_id_echoed_back' (4163320) panicked at crates/loom-contract/src/connection/edit/tests.rs:21:18:
+== k35 the-remote-access-proxy-port-is-not-reserved  file=crates/loom-gateway/src/connection_routes.rs  filter=connection_routes::tests
+-              ports.push(port as u16);
++              let _ = port;
+k35 KILLED ran=15 failed=1
+test connection_routes::tests::a_plain_http_host_on_the_remote_access_proxy_port_is_refused_like_the_daemons_own ... FAILED
+test result: FAILED. 14 passed; 1 failed; 0 ignored; 0 measured; 457 filtered out; finished in 0.12s
+thread 'connection_routes::tests::a_plain_http_host_on_the_remote_access_proxy_port_is_refused_like_the_daemons_own' (4164484) panicked at crates/loom-gateway/src/connection_routes/tests.rs:63:46:
+EXIT-mutants=0
+EXIT=0

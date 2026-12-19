@@ -1,0 +1,29 @@
+judge: target=unset elements=2 daemon=C:\Program Files\nodejs\node.exe <home>\.loom-worktrees\c36e8691-44d8-44ae-91ed-1bae3c632b33\rust-port\79193176150c\packages\daemon\.judge-mutant-m6333-control-identity-fsgit-r27-batch-and-landing-scenarios\index.js
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+        > callSettled b1-fsgit-r27-batch-identity.mjs:19<-runner.mjs:280 merge_batch: answered 6600ms
+PASS  merge-batch-with-no-git-identity-commits-under-the-fallback-identity-and-keeps-the-workers-author  a merge_batch on a host with no git identity lands the candidate's commit with the worker's own author and Loom's fallback identity as committer  (3 checks, 51725ms)
+        > callSettled b1-fsgit-r27-batch-identity.mjs:19<-runner.mjs:280 merge_batch: answered 6792ms
+PASS  merge-batch-keeps-a-repository-identity-as-the-committer  a merge_batch in a repository that has its own identity lands the commit with that identity as committer, never the fallback  (3 checks, 51810ms)
+        > callSettled b1-fsgit-r27-batch-identity.mjs:19<-runner.mjs:280 merge_batch: answered 6654ms
+PASS  merge-batch-keeps-a-configured-name-with-an-email-from-the-environment-as-the-committer  a merge_batch with the name in the repository config and the email only in the EMAIL variable lands the commit with that name and that address as committer  (3 checks, 51606ms)
+        > callSettled b1-fsgit-r27-batch-identity.mjs:19<-runner.mjs:280 merge_batch: answered 5992ms
+PASS  merge-batch-keeps-an-identity-given-only-by-the-git-variables-as-the-committer  a merge_batch with the identity only in the GIT_AUTHOR_* and GIT_COMMITTER_* variables lands the commit with the committer from them  (3 checks, 50620ms)
+        > callSettled b1-fsgit-r27-batch-policy.mjs:28<-runner.mjs:280 merge_batch: answered 6228ms
+PASS  merge-batch-lands-the-unblocked-candidates-and-reports-the-policy-blocked-one-not-started-until-its-policy-is-met  a merge_batch of three candidates with one blocked by a card policy lands the two others, reports the blocked one in fallback as not started with the policy's refusal and no landing of its own, and a later solo confirm after a waiver lands it, the refusal not cached  (7 checks, 77517ms)
+        > callSettled b1-fsgit-r27-batch-policy.mjs:43<-runner.mjs:280 merge_batch: answered 5372ms
+PASS  merge-batch-of-a-blocked-and-a-good-candidate-lands-only-the-good-one-and-reports-the-blocked-one-not-started  a merge_batch of two candidates with one blocked by a card policy lands the good one and reports the blocked one in fallback as not started with the policy's refusal, nothing of it landed  (4 checks, 51083ms)
+PASS  merge-confirm-of-an-already-merged-worker-whose-worktree-directory-lingers-reports-merged-without-a-second-gate-or-commit  after a worker's merge completed, a re-confirm while an (empty) worktree directory is back on disk reports merged true without running the gate again and without a new commit on main  (3 checks, 32413ms)
+PASS  merge-confirm-lands-the-workers-commit-when-a-tag-named-like-its-branch-points-at-an-unrelated-commit  a tag with the worker branch's exact name pointing at an unrelated commit does not change what a solo confirm lands: the worker's own file lands and the tag's file does not  (1 checks, 32075ms)
+PASS  merge-confirm-lands-the-workers-commit-when-a-tag-named-like-its-branch-points-at-main  a tag with the worker branch's exact name pointing at main's head, which would read as nothing to land, does not make a solo confirm a no-op: the worker's file lands  (1 checks, 32060ms)
+        > callSettled b1-fsgit-r27-tag-ambiguity.mjs:43<-runner.mjs:280 merge_batch: answered 6641ms
+PASS  merge-batch-lands-the-workers-commit-when-a-tag-named-like-its-branch-points-at-an-unrelated-commit  a tag with a candidate branch's exact name pointing at an unrelated commit does not change what merge_batch lands: the candidate's own file lands and the tag's file does not  (2 checks, 52788ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+10/10 scenarios green, 30 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:33920) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=0

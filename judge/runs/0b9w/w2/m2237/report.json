@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m2237-gate-stamp-drops-the-callers-own-env-override",
+  "firstPass": "killed",
+  "scenario": "pty-merge-gate-child-gets-its-own-op-id-the-test-lane-pin-the-project-work-dir-and-keeps-git-prompts-off",
+  "check": "the worker's self-check child saw the test-lane pin of three, git prompts off, the worker kind, its own op id and its own project's work directory -- expected [\"3\",\"0\",\"worker\",true,\"<home>/appdata/local/temp/lj-mcitsm/h-projects/05e40fce-2b83-4a9e-9b33-92532f46bb3f\"] got [null,\"0\",\"worker\",true,\"<home>/appdata/local/temp/lj-mcitsm/h-projects/05e40",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the worker's self-check child saw the test-lane pin of three, git prompts off, the worker kind, its own op id and its own project's work directory -- expected [\"3\",\"0\",\"worker\",true,\"<home>/appdata/local/temp/lj-um4gdv/h-projects/5ee7305c-4873-45ea-a278-716e984d9ab7\"] got [null,\"0\",\"worker\",true,\"<home>/appdata/local/temp/lj-um4gdv/h-projects/5ee73",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the worker's self-check child saw the test-lane pin of three, git prompts off, the worker kind, its own op id and its own project's work directory -- expected [\"3\",\"0\",\"worker\",true,\"<home>/appdata/local/temp/lj-4f9cc9/h-projects/035e0c3e-653b-49b4-be64-567deeed4063\"] got [null,\"0\",\"worker\",true,\"<home>/appdata/local/temp/lj-4f9cc9/h-projects/035e0",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "410cd36657e999907b59c29060956933d9323b04",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-13T22:59:41.523Z"
+ }
+]

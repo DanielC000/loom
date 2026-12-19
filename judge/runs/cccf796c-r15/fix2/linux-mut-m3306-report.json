@@ -1,0 +1,134 @@
+[
+ {
+  "id": "m3182-a-boot-alert-is-filed-again-at-every-boot",
+  "firstPass": "killed",
+  "scenario": "db-mainline-boot-alert-is-filed-once-per-move-across-restarts-and-a-different-move-files-again",
+  "check": "two further boots over the same move file nothing new -- expected 1 got 3",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "two further boots over the same move file nothing new -- expected 1 got 3",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "two further boots over the same move file nothing new -- expected 1 got 3",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "a9ff0405cfc73475edf396da591a940d3b718d81",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T15:57:21.217Z"
+ },
+ {
+  "id": "m3297-the-stray-branch-first-sight-notice-is-not-filed",
+  "firstPass": "killed",
+  "scenario": "db-mainline-first-landing-on-a-stray-branch-seeds-the-watermark-and-files-one-low-event-and-one-nudge-once",
+  "check": "one low first-sight-seeded-stray event names the stray branch and the expected one -- expected [1,\"low\",[\"first-sight-seeded-stray\"],\"judge-stray\",\"master\"] got [0,null,null,null,null]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "one low first-sight-seeded-stray event names the stray branch and the expected one -- expected [1,\"low\",[\"first-sight-seeded-stray\"],\"judge-stray\",\"master\"] got [0,null,null,null,null]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "one low first-sight-seeded-stray event names the stray branch and the expected one -- expected [1,\"low\",[\"first-sight-seeded-stray\"],\"judge-stray\",\"master\"] got [0,null,null,null,null]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "a9ff0405cfc73475edf396da591a940d3b718d81",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T15:57:21.217Z"
+ },
+ {
+  "id": "m3306-the-boot-pass-reads-a-projects-registry-keys-before-its-primary-repo",
+  "firstPass": "killed",
+  "scenario": "db-mainline-boot-alert-is-filed-once-per-move-across-restarts-and-a-different-move-files-again",
+  "check": "(setup) the pass read the project's primary repo before its registry key, the order every later boot read is anchored on -- expected [\"primary\",\"zz-tail\"] got [\"zz-tail\",\"primary\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(setup) the pass read the project's primary repo before its registry key, the order every later boot read is anchored on -- expected [\"primary\",\"zz-tail\"] got [\"zz-tail\",\"primary\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(setup) the pass read the project's primary repo before its registry key, the order every later boot read is anchored on -- expected [\"primary\",\"zz-tail\"] got [\"zz-tail\",\"primary\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "a9ff0405cfc73475edf396da591a940d3b718d81",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T15:57:21.217Z"
+ }
+]

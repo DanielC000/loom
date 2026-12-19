@@ -1,0 +1,20 @@
+sourceTree=0c344f34629052441d6c2c6de62f385327e37f02
+completeness=UNCHECKED, a --tree run has no request to plan from
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+linux-m00-control-identity	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=017ed3f5fc65f1df4af9a7372124e61e68d6520b	run=unset.unset
+linux-m3741-watcher-marks-any-busy-companion-exhausted	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=017ed3f5fc65f1df4af9a7372124e61e68d6520b	run=unset.unset
+linux-m8491-control-identity-rest-r17-scenarios	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=017ed3f5fc65f1df4af9a7372124e61e68d6520b	run=unset.unset
+linux-m8492-refused-start-detach-creates-a-log-dir-in-the-home	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=017ed3f5fc65f1df4af9a7372124e61e68d6520b	run=unset.unset
+linux-m8493-start-detach-refuses-whatever-guard-is-held-wide	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=017ed3f5fc65f1df4af9a7372124e61e68d6520b	run=unset.unset
+linux-m8494-commitless-repo-log-lists-a-phantom-commit	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=017ed3f5fc65f1df4af9a7372124e61e68d6520b	run=unset.unset
+linux-m8495-resolvable-head-is-taken-as-commitless	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=017ed3f5fc65f1df4af9a7372124e61e68d6520b	run=unset.unset
+linux-m8496-co-occupant-route-never-carries-the-latch-id	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=017ed3f5fc65f1df4af9a7372124e61e68d6520b	run=unset.unset
+linux-m8497-in-app-reply-is-never-proactive	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=017ed3f5fc65f1df4af9a7372124e61e68d6520b	run=unset.unset
+linux-m8498-in-app-frame-drops-the-proactive-tag	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=017ed3f5fc65f1df4af9a7372124e61e68d6520b	run=unset.unset
+linux-m8499-in-app-history-row-drops-the-proactive-tag	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=017ed3f5fc65f1df4af9a7372124e61e68d6520b	run=unset.unset
+linux-m8500-in-app-frame-tags-every-reply-proactive	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=017ed3f5fc65f1df4af9a7372124e61e68d6520b	run=unset.unset
+linux-m8501-in-app-history-row-tags-every-reply-proactive	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=017ed3f5fc65f1df4af9a7372124e61e68d6520b	run=unset.unset
+linux-m8502-identity-clear-never-reports-a-kept-latch	EXIT=1	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=017ed3f5fc65f1df4af9a7372124e61e68d6520b	run=unset.unset
+linux-m8503-every-clear-reports-a-kept-latch	EXIT=1	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=017ed3f5fc65f1df4af9a7372124e61e68d6520b	run=unset.unset

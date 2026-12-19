@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m3161-archived-role-filter-after-the-page",
+  "firstPass": "killed",
+  "scenario": "rest-archived-sessions-span-projects-newest-archived-first-with-names-pages-by-limit-and-offset-filters-by-role-and-resolves-by-id",
+  "check": "(I) the role filter applies before the page limit: role=manager&limit=1 still returns the manager, which is not the newest row -- expected [[\"517e3423-667a-4f79-a780-c9f57b6c0f0e\"],1,1] got [[],1,1]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(I) the role filter applies before the page limit: role=manager&limit=1 still returns the manager, which is not the newest row -- expected [[\"23e64a76-9473-483a-9ef3-c9ae8dd09409\"],1,1] got [[],1,1]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(I) the role filter applies before the page limit: role=manager&limit=1 still returns the manager, which is not the newest row -- expected [[\"60b73ee3-ac2d-41d2-8c70-aab7f3174f47\"],1,1] got [[],1,1]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "bd4b2651ebfeea0852c2d4e2cdd6a39c6c7d6449",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T12:20:04.196Z"
+ }
+]

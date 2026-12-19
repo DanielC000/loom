@@ -1,0 +1,14 @@
+RAM-GATE FreePhysicalMemory=5796780KB min=524288KB waited=0s at 2026-12-11T08:44:43.835Z
+judgebox run, commit 3e08c63b7597822f158991585898397d30839e1a tree ddc2f8fdab8a3c03cc9de1d775c34e584e5b5830 (card 3666fd82, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 7000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/3666fd82/mutants.json m7010
+MEM MemAvailable: 11497632 kB
+== control (unmutated): loom boot_order the_state_the_daemon_serves_refuses_a_session_with_a_row_and_no_process  ran=1 failed=0
+== m7010 app-state-serves-always-reachable  file=crates/loom/src/wiring.rs  filter=the_state_the_daemon_serves_refuses_a_session_with_a_row_and_no_process
+-          liveness,
++          liveness: Arc::new(loom_mcp::AlwaysReachable),
+m7010 KILLED ran=1 failed=1
+test the_state_the_daemon_serves_refuses_a_session_with_a_row_and_no_process ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 55 filtered out; finished in 0.23s
+thread 'the_state_the_daemon_serves_refuses_a_session_with_a_row_and_no_process' (3870060) panicked at crates/loom/tests/boot_order.rs:1907:5:
+EXIT-mutants=0
+EXIT=0

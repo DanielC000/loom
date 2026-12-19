@@ -1,0 +1,266 @@
+[
+ {
+  "id": "m3149-archived-list-oldest-first",
+  "firstPass": "killed",
+  "scenario": "rest-archived-sessions-span-projects-newest-archived-first-with-names-pages-by-limit-and-offset-filters-by-role-and-resolves-by-id",
+  "check": "(A) the cross-project list answers 200 with the four stopped sessions newest-archived first, a total of four, the default limit, and not the live one -- expected [200,[\"661dd0eb-6160-4994-9cef-e99378a",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(A) the cross-project list answers 200 with the four stopped sessions newest-archived first, a total of four, the default limit, and not the live one -- expected [200,[\"ffed31c2-4b07-48bf-abee-924866d",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(A) the cross-project list answers 200 with the four stopped sessions newest-archived first, a total of four, the default limit, and not the live one -- expected [200,[\"f63f284b-7cea-44a2-854d-cec31d6",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "bc16358f915325587ce32f795992739a202b2dbc",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T12:20:04.196Z"
+ },
+ {
+  "id": "m3150-archived-limit-zero-falls-back",
+  "firstPass": "killed",
+  "scenario": "rest-archived-sessions-span-projects-newest-archived-first-with-names-pages-by-limit-and-offset-filters-by-role-and-resolves-by-id",
+  "check": "(G) limit=0 is clamped up to one row and reports a limit of 1 -- expected [[\"73e0beee-8c76-45a5-8955-48721d7ee74b\"],4,1] got [[\"73e0beee-8c76-45a5-8955-48721d7ee74b\",\"3e4c1baa-9a0e-4e8a-9e97-c9d8d6564",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(G) limit=0 is clamped up to one row and reports a limit of 1 -- expected [[\"4f030685-209e-46c2-9347-fd15720dfa2c\"],4,1] got [[\"4f030685-209e-46c2-9347-fd15720dfa2c\",\"29c3b3da-7ecd-44ef-ab1a-de08a224a",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(G) limit=0 is clamped up to one row and reports a limit of 1 -- expected [[\"1593b2e7-0603-4394-b088-044534855439\"],4,1] got [[\"1593b2e7-0603-4394-b088-044534855439\",\"213cc3ad-915c-4edf-909b-08aa7984b",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "bc16358f915325587ce32f795992739a202b2dbc",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T12:20:04.196Z"
+ },
+ {
+  "id": "m3151-archived-role-filter-dropped",
+  "firstPass": "killed",
+  "scenario": "rest-archived-sessions-span-projects-newest-archived-first-with-names-pages-by-limit-and-offset-filters-by-role-and-resolves-by-id",
+  "check": "(I) role=manager returns only the archived manager with a role-scoped total -- expected [[\"5b0c882f-6eaf-481e-80e6-0d68222d2a0a\"],1] got [[\"56d2f99d-9aa5-474b-9166-31f52208b8e6\",\"5b0c882f-6eaf-481e-80",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(I) role=manager returns only the archived manager with a role-scoped total -- expected [[\"0d5127bd-e11b-49f5-a4ea-a0262fd8acaf\"],1] got [[\"321cbb11-80ff-4b2d-80b1-6e850fc2f3ab\",\"0d5127bd-e11b-49f5-a4",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(I) role=manager returns only the archived manager with a role-scoped total -- expected [[\"8d29aafe-c50a-4340-9508-0d2a1e9f0936\"],1] got [[\"3e3665d5-f93e-48b8-8803-9a8013cb5c8a\",\"8d29aafe-c50a-4340-95",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "bc16358f915325587ce32f795992739a202b2dbc",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T12:20:04.196Z"
+ },
+ {
+  "id": "m3152-archived-unknown-role-filters",
+  "firstPass": "killed",
+  "scenario": "rest-archived-sessions-span-projects-newest-archived-first-with-names-pages-by-limit-and-offset-filters-by-role-and-resolves-by-id",
+  "check": "(I) an unknown role is ignored rather than refused -- expected [200,[\"73016f1c-27d7-42d9-ae18-9265a7d20f03\",\"84d398a4-a989-4ed2-a35a-40bb6c51a286\",\"dc32a9d0-c03e-4711-b347-d8d84e2a62c2\",\"2e97d5d1-f98f",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(I) an unknown role is ignored rather than refused -- expected [200,[\"bda113c3-a13b-4027-9539-5848a991dcaf\",\"fe45e03b-7ab2-4ff4-af7c-497d20d06857\",\"95e36189-8808-41e0-b129-a50400fce948\",\"8e69d0e1-36b6",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(I) an unknown role is ignored rather than refused -- expected [200,[\"5dd3e944-51a2-4701-863f-3e6bc5d9781d\",\"6fc74bb8-cbe7-4b03-bb69-394de41d2237\",\"88cfeaf3-c8dd-419d-921b-c8bc729212cb\",\"660599c7-65c5",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "bc16358f915325587ce32f795992739a202b2dbc",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T12:20:04.196Z"
+ },
+ {
+  "id": "m3153-archived-default-limit-is-fifty",
+  "firstPass": "killed",
+  "scenario": "rest-archived-sessions-span-projects-newest-archived-first-with-names-pages-by-limit-and-offset-filters-by-role-and-resolves-by-id",
+  "check": "(A) the cross-project list answers 200 with the four stopped sessions newest-archived first, a total of four, the default limit, and not the live one -- expected [200,[\"5b0d3aa0-c5fd-40b2-95e4-3f19e3e",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(A) the cross-project list answers 200 with the four stopped sessions newest-archived first, a total of four, the default limit, and not the live one -- expected [200,[\"5d56ec47-285b-46af-8c09-e12dfeb",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(A) the cross-project list answers 200 with the four stopped sessions newest-archived first, a total of four, the default limit, and not the live one -- expected [200,[\"e84407fe-afae-4d9b-8251-79aadce",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "bc16358f915325587ce32f795992739a202b2dbc",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T12:20:04.196Z"
+ },
+ {
+  "id": "m3154-by-id-read-serves-a-live-session",
+  "firstPass": "killed",
+  "scenario": "rest-archived-sessions-span-projects-newest-archived-first-with-names-pages-by-limit-and-offset-filters-by-role-and-resolves-by-id",
+  "check": "(F) a live session is not an archived one: its by-id read is a 404 -- expected 404 got 200",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(F) a live session is not an archived one: its by-id read is a 404 -- expected 404 got 200",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(F) a live session is not an archived one: its by-id read is a 404 -- expected 404 got 200",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "bc16358f915325587ce32f795992739a202b2dbc",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T12:20:04.196Z"
+ }
+]

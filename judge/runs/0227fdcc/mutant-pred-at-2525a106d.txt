@@ -1,0 +1,43 @@
+RAM-GATE FreePhysicalMemory=7635840KB min=524288KB waited=0s at 2026-12-16T04:15:07.512Z
+judgebox run, commit 2525a106d1f7c625c2f0f5c2385901329707923c tree 75a3ab71b6f44786d1cad7da1c56b08b94eb0e3e (card 0227fdcc, leg mutant, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 11206404 kB
+patching file crates/loom-fspath/src/lib.rs
+   Compiling loom-fspath v0.0.0 (<home>/loom-judge/0227fdcc-mutant-4074/crates/loom-fspath)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.88s
+     Running unittests src/lib.rs (target/debug/deps/loom_fspath-67d89838ac267f47)
+
+running 8 tests
+test tests::a_path_that_is_not_unicode_keeps_its_bytes_through_the_prefix_strip_and_without_a_prefix ... ok
+test tests::a_path_that_is_not_utf8_has_no_key_rather_than_a_lossy_one ... ok
+test tests::a_relative_path_resolves_against_the_working_directory ... ok
+test tests::a_trailing_dot_or_space_is_an_ordinary_name_off_windows ... FAILED
+test tests::dot_dot_and_dot_fold_away_and_the_root_is_never_climbed_past ... ok
+test tests::the_verbatim_prefix_is_stripped_for_a_drive_and_for_a_unc_path_and_nothing_else_changes ... ok
+test tests::an_existing_path_canonicalizes_to_a_stable_real_dir_and_a_missing_one_keeps_its_resolved_spelling ... ok
+test tests::a_symlink_alias_canonicalizes_to_its_target ... ok
+
+failures:
+
+---- tests::a_trailing_dot_or_space_is_an_ordinary_name_off_windows stdout ----
+
+thread 'tests::a_trailing_dot_or_space_is_an_ordinary_name_off_windows' (3468254) panicked at crates/loom-fspath/src/lib.rs:272:9:
+assertion failed: !aliases_on_windows("/work/repo.")
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    tests::a_trailing_dot_or_space_is_an_ordinary_name_off_windows
+
+test result: FAILED. 7 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p loom-fspath --lib`
+   Doc-tests loom_fspath
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+error: 1 target failed:
+    `-p loom-fspath --lib`
+MUTANT mutant-pred-ignores-the-platform.patch killed
+EXIT=0

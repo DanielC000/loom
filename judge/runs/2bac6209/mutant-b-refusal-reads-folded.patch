@@ -1,0 +1,11 @@
+--- a/crates/loom/src/real_home.rs
++++ b/crates/loom/src/real_home.rs
+@@ -37,7 +37,7 @@
+     let marker = AGENT_SESSION_ENV_MARKERS.into_iter().find(|name| marker_is_set(env, name))?;
+     let protected = account.or(env.user_home.as_deref()).map(|home| home.join(".loom")).into_iter().chain(env.daemon_home_stamp.clone());
+     let protected: Vec<PathBuf> = protected.map(|home| canonical(&home)).collect();
+-    protected.contains(&canonical(&env.home_raw)).then(|| RealHomeRefused { marker, home: env.home_raw.to_string_lossy().into_owned() })
++    protected.contains(&canonical(&env.home)).then(|| RealHomeRefused { marker, home: env.home.to_string_lossy().into_owned() })
+ }
+
+ fn marker_is_set(env: &Env, name: &str) -> bool {

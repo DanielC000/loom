@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m1191-hard-stop-kills-only-the-root-pid",
+  "firstPass": "killed",
+  "scenario": "rest-hard-stop-kills-the-engine",
+  "check": "the engine process is gone and the daemon reports the session not live within 30000ms of the hard stop -- pid 9400 running: true",
+  "error": "scenario left 1 fake engine process(es) alive after teardown: 9400 [pid 9400 image=node.exe ppid=8052 created=2026-12-13T22:48:25.626Z engineBoot=2026-12-13T22:48:25.720Z cmd=\"node\"   \"<home>\\AppData\\",
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the engine process is gone and the daemon reports the session not live within 30000ms of the hard stop -- pid 10112 running: true",
+     "error": "scenario left 1 fake engine process(es) alive after teardown: 10112 [pid 10112 image=node.exe ppid=4376 created=2026-12-13T22:49:33.790Z engineBoot=2026-12-13T22:49:33.864Z cmd=\"node\"   \"<home>\\AppDat"
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the engine process is gone and the daemon reports the session not live within 30000ms of the hard stop -- pid 9208 running: true",
+     "error": "scenario left 1 fake engine process(es) alive after teardown: 9208 [pid 9208 image=node.exe ppid=4832 created=2026-12-13T22:50:41.737Z engineBoot=2026-12-13T22:50:41.809Z cmd=\"node\"   \"<home>\\AppData\\"
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "7cd63fa033230093ab19c11edc05e34a3851d9f0",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-13T22:47:56.015Z"
+ }
+]

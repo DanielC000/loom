@@ -1,0 +1,42 @@
+RAM-GATE FreePhysicalMemory=1707884KB min=524288KB waited=1s at 2026-12-05T14:42:31.023Z
+== pnpm install
+
+Done in 1.1s using pnpm v10.6.4
+install exit=0
+== pnpm build
+Cached:    0 cached, 7 total
+  Time:    27.827s 
+
+build exit=0
+== cargo build -p loom
+   Compiling loom v0.0.0 (<home>/loom-judge/r-be6d735f-q1485729369/crates/loom)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 15.20s
+cargo exit=0
+== scenarios (JUDGE_TARGET=rust)
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+(node:2128864) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  rest-web-shell-is-served-with-an-spa-fallback-and-api-misses-stay-json  with a built web dist the daemon serves its index shell at the root, a built asset with the javascript content type and its exact bytes, the shell again for an unknown client route and a nested deep link, a JSON 404 (never the shell) for an unknown /api path, and a registered API route still answers beside it  (10 checks, 351ms)
+PASS  rest-daemon-without-a-web-dist-still-serves-its-api  pointed at a web dist directory that does not exist the daemon still boots and answers its API, and the root is a plain 404 that is not a shell  (3 checks, 324ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+2/2 scenarios green, 13 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+scenarios exit=0
+== slice compare
+reference argv: ["node","index.js"]
+candidate argv: ["loom"]
+(node:2128904) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+compared 135 rows (reference TS daemon vs candidate, same fixture DB): all equal
+slice exit=0
+== slice compare, rows counted
+135
+== body-only control (--perturb-body, must exit 1)
+reference argv: ["node","index.js"]
+candidate argv: ["loom"]
+RAW-DIFFER  GET project-links (fresh) -> 200
+compared 135 rows (reference TS daemon vs candidate, same fixture DB): a difference
+control exit=1
+DONE
+EXIT=0

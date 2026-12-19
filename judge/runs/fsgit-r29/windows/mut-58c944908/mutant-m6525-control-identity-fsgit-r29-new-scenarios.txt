@@ -1,0 +1,42 @@
+judge: target=unset elements=2 daemon=C:\Program Files\nodejs\node.exe <home>\.loom-worktrees\c36e8691-44d8-44ae-91ed-1bae3c632b33\rust-port\79193176150c\packages\daemon\.judge-mutant-m6525-control-identity-fsgit-r29-new-scenarios\index.js
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+        > callSettled b1-fsgit-r29-batch-assembly.mjs:42<-runner.mjs:280 merge_batch: answered 10637ms
+PASS  merge-batch-drops-a-multi-commit-branch-whole-when-one-of-its-commits-is-already-in-the-batch-tree  a branch whose second commit repeats a file another branch already landed is dropped whole at assembly with an empty-commit reason, and its first commit does not reach the batch  (4 checks, 82812ms)
+        > callSettled b1-fsgit-r29-batch-assembly.mjs:60<-runner.mjs:280 merge_batch: answered 9136ms
+PASS  merge-batch-drops-a-stale-branch-whose-content-main-already-holds-and-leaves-the-new-branch-untouched  a branch whose content main already holds under other commits, batched after a branch cut once main held it, is dropped at assembly with an empty-commit reason and the new branch's commit keeps its own trailer  (4 checks, 55414ms)
+        > callSettled b1-fsgit-r29-batch-assembly.mjs:81<-runner.mjs:280 merge_batch: answered 10406ms
+PASS  merge-batch-lands-each-branchs-own-commits-contiguously-in-order-of-the-earliest-author-date  three branches handed to merge_batch latest first land in order of each branch's earliest author date, a two-commit branch's commits stay together, and only its last commit carries its branch trailer  (4 checks, 75911ms)
+        > callSettled b1-fsgit-r29-batch-retry.mjs:38<-runner.mjs:280 merge_batch: answered 7457ms
+PASS  merge-batch-lands-both-branches-after-a-passing-single-file-retry-and-says-it-was-a-weaker-pass  a batch gate that fails once on one named test file is retried for that file alone with --only=, passes, lands both branches and records the retry as a weaker pass for the batch  (8 checks, 54830ms)
+        > callSettled b1-fsgit-r29-batch-retry.mjs:59<-runner.mjs:280 merge_batch: answered 10390ms
+PASS  merge-batch-refuses-and-gates-each-branch-alone-when-its-single-file-retry-fails-too  a batch gate that fails on one named test file whose retry fails too lands nothing as a batch, records the retry as failed with the first failure kept, and gates each branch alone  (5 checks, 57232ms)
+        > callSettled b1-fsgit-r29-batch-retry.mjs:76<-runner.mjs:280 merge_batch: answered 11906ms
+PASS  merge-batch-never-retries-a-failure-whose-name-cannot-be-a-test-file-and-records-why  a batch gate failing on a name that is a path, not a bare file name, is never retried, and the history row records that the name could not be parsed  (2 checks, 58515ms)
+        > callSettled b1-fsgit-r29-batch-retry.mjs:89<-runner.mjs:280 merge_batch: answered 7287ms
+PASS  merge-batch-resumes-only-the-steps-its-failed-chain-never-ran-after-a-passing-retry-and-lands-both  a three-step gate failing on its second step is retried for that file, then the third step alone is run, and only then are both branches landed  (5 checks, 53955ms)
+        > callSettled b1-fsgit-r29-batch-retry.mjs:108<-runner.mjs:280 merge_batch: answered 11207ms
+PASS  merge-batch-lands-nothing-when-the-step-resumed-after-a-passing-retry-fails  a three-step gate whose retry passes but whose resumed third step fails refuses the batch with the rescued-then-rejected warning and lands nothing  (5 checks, 57681ms)
+        > callSettled b1-fsgit-r29-batch-retry.mjs:124<-runner.mjs:280 merge_batch: went pending (op c9f988d6-a350-4f1a-a67a-1c010aff7ead) 12338ms
+PASS  merge-batch-forfeits-a-passing-retry-when-main-advanced-during-the-gate-and-claims-no-landing  a batch whose gate failed once and passed on retry, with main advanced by someone else meanwhile, lands nothing and its warning carries no batch clause  (5 checks, 62304ms)
+        > callSettled b1-fsgit-r29-batch-retry.mjs:145<-runner.mjs:280 merge_batch: went pending (op a2665e0e-eff9-4882-9db9-25decafdd9ac) 12351ms
+PASS  merge-batch-forfeits-a-clean-gate-when-main-advanced-during-it-and-keeps-the-batch-count  a batch whose gate passed at once, with main advanced by someone else during it, lands nothing, and the settled op keeps its branch count and has no retry warning  (4 checks, 60871ms)
+PASS  boot-sweep-finalizes-a-worker-landed-on-the-mainline-branch-and-keeps-one-landed-only-on-the-branch-the-checkout-was-diverted-to  after a restart, a worker whose trailer commit is on the mainline branch is finalized, while one whose trailer commit is only on a stray branch the canonical checkout sits on keeps its worktree and card and has no merge done event  (5 checks, 75195ms)
+PASS  respawn-onto-a-branch-with-unmerged-work-keeps-it-when-a-tag-named-like-the-branch-points-at-main  a worker respawned on a card whose branch holds an unmerged commit keeps that commit and its file in the reused worktree even though a tag named like the branch points at the repository's tip  (4 checks, 10502ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+12/12 scenarios green, 55 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:31880) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+warning: in the working copy of 'mc-mixed-new.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'mc-mixed-new.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'mc-shared.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'sort-c.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'sort-a1.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'sort-a1.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'sort-a2.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'sort-b.txt', LF will be replaced by CRLF the next time Git touches it
+
+EXIT=0

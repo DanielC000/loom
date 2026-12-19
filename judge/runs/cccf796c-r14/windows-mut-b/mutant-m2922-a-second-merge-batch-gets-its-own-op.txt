@@ -1,0 +1,18 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  merge-batch-called-twice-for-the-same-candidates-runs-one-batch-and-hands-both-callers-its-result  a second merge_batch for the same candidate set, fired while the first batch's gate is held, attaches to the first: the gate runs once and both callers get the same op id and the same landed commits  (8 checks, 72994ms)
+        x (held) a raw second call answers pending under the in-flight op's id, the one merge op row is that op and still unsettled, and the gate has run once -- expected ["pending","string",[[true,true]],1] got ["pending","string",[[false,true],[true,true],[false,true]],1]
+        x (held) the op the raw call attached to while the gate was held is the one both callers' verdict carries -- expected [true,true] got [false,false]
+        x both callers see an ok batch that landed both branches -- expected [true,true,2,2] got [false,false,0,0]
+        x both callers got the same op id and the same landed commits -- expected ["string",true,true] got ["string",false,true]
+        x exactly one merge op row exists for the project, it is the batch both callers saw, and it is settled -- expected [[true,"settled"]] got [[false,"settled"],[false,"settled"],[true,"settled"],[false,"settled"],[false,"settled"],[false,"settled"]]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 8 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:33036) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] merge-batch-called-twice-for-the-same-candidates-runs-one-batch-and-hands-both-callers-its-result: kept <home>\AppData\Local\Temp\judge-failures\merge-batch-called-twice-for-the-same-candidates-runs-one-batch-and-hands-both-c-1795882603164.log
+
+EXIT=1

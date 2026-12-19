@@ -1,0 +1,222 @@
+RAM-GATE FreePhysicalMemory=5098660KB min=524288KB waited=0s at 2026-12-06T03:43:09.898Z
+judgebox run, commit f74b692ad703c008a88ed8c99adb34b4202ab20d tree 8fae606aae73c2f916312f33623842c11720c36a (card 77a5b637, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 11049092 kB
+== control (unmutated): loom-contract profile::  ran=51 failed=0
+== c01 agent-key-guard-accepts-vault-write  file=crates/loom-contract/src/profile/agent_guard.rs  filter=profile::
+-  .find(|key| members.contains_key(*key))
++  .find(|key| members.contains_key(*key) && *key != "vaultWrite")
+c01 KILLED ran=51 failed=1
+test profile::agent_guard::tests::each_forbidden_key_is_refused_with_its_own_reason_and_the_first_in_key_order_wins ... FAILED
+test result: FAILED. 50 passed; 1 failed; 0 ignored; 0 measured; 93 filtered out; finished in 0.00s
+thread 'profile::agent_guard::tests::each_forbidden_key_is_refused_with_its_own_reason_and_the_first_in_key_order_wins' (3834370) panicked at crates/loom-contract/src/profile/agent_guard/tests.rs:46:9:
+  left: None
+ right: Some("vaultWrite may not be set via an agent MCP tool — it grants write access into a human-reviewed vault corpus (human-only, via the Profiles UI / REST)")
+== c02 forbidden-key-list-drops-codex-provider  file=crates/loom-contract/src/profile/agent_guard.rs  filter=profile::
+-  "allowDelta", "codexProvider"];
++  "allowDelta", "allowDelta"];
+c02 KILLED ran=51 failed=4
+test profile::agent_guard::tests::each_forbidden_key_is_refused_with_its_own_reason_and_the_first_in_key_order_wins ... FAILED
+test profile::grant_reach::tests::a_second_allow_entry_or_a_repointed_provider_is_a_new_grant_but_a_dropped_one_is_not ... FAILED
+test profile::grant_reach::tests::each_grant_key_is_reported_when_it_is_newly_granted ... FAILED
+thread 'profile::agent_guard::tests::each_forbidden_key_is_refused_with_its_own_reason_and_the_first_in_key_order_wins' (3834789) panicked at crates/loom-contract/src/profile/agent_guard/tests.rs:46:9:
+  left: None
+ right: Some("codexProvider may not be set via an agent MCP tool — it points the codex harness at a model endpoint billed to a stored Connection's API key — a spend surface (human-only, via the Profiles UI / REST)")
+thread 'profile::grant_reach::tests::a_second_allow_entry_or_a_repointed_provider_is_a_new_grant_but_a_dropped_one_is_not' (3834809) panicked at crates/loom-contract/src/profile/grant_reach/tests.rs:81:5:
+== control (unmutated): loom-gateway profile_routes::tests  ran=16 failed=0
+== c03 delete-reach-is-read-after-the-delete  file=crates/loom-gateway/src/profile_routes.rs  filter=profile_routes::tests
+-  if let Some(existing) = existing.as_ref().filter(|p| profile_delete_widens(p)) {
++  if let Some(existing) = existing.as_ref().filter(|p| profile_delete_widens(p)) { let _ = state.store.profile_delete(id.clone()).await;
+c03 KILLED ran=16 failed=1
+test profile_routes::tests::a_fault_reading_the_agents_aborts_the_delete_before_the_row_is_gone ... FAILED
+test result: FAILED. 15 passed; 1 failed; 0 ignored; 0 measured; 444 filtered out; finished in 0.20s
+thread 'profile_routes::tests::a_fault_reading_the_agents_aborts_the_delete_before_the_row_is_gone' (3848586) panicked at crates/loom-gateway/src/profile_routes/tests.rs:440:5:
+  left: 404
+ right: 200
+== c04 put-omits-the-reach-on-a-widening-save  file=crates/loom-gateway/src/profile_routes.rs  filter=profile_routes::tests
+-  let reach = profile_grant_reach(&id, &GrantFields::from(&existing), &GrantFields::from(&valid), &agents);
++  let reach: Option<ProfileGrantReach> = None;
+c04 KILLED ran=16 failed=4
+test profile_routes::tests::a_failed_audit_write_never_fails_a_save_that_is_already_persisted ... FAILED
+test profile_routes::tests::a_role_change_and_a_relaxed_restriction_are_reported_with_their_detail ... FAILED
+test profile_routes::tests::a_widening_edit_reports_who_it_reaches_and_files_one_event_after_the_save ... FAILED
+thread 'profile_routes::tests::a_failed_audit_write_never_fails_a_save_that_is_already_persisted' (3849290) panicked at crates/loom-gateway/src/profile_routes/tests.rs:388:5:
+  left: Null
+ right: Array [String("vaultWrite")]
+thread 'profile_routes::tests::a_role_change_and_a_relaxed_restriction_are_reported_with_their_detail' (3849310) panicked at crates/loom-gateway/src/profile_routes/tests.rs:375:5:
+== c05 put-never-files-the-reach-event  file=crates/loom-gateway/src/profile_routes.rs  filter=profile_routes::tests
+-  file_reach_event(&state, &id, &valid.name, reach).await;
++  let _ = reach;
+c05 KILLED ran=16 failed=2
+test profile_routes::tests::a_role_change_and_a_relaxed_restriction_are_reported_with_their_detail ... FAILED
+test profile_routes::tests::a_widening_edit_reports_who_it_reaches_and_files_one_event_after_the_save ... FAILED
+test result: FAILED. 14 passed; 2 failed; 0 ignored; 0 measured; 444 filtered out; finished in 0.17s
+thread 'profile_routes::tests::a_role_change_and_a_relaxed_restriction_are_reported_with_their_detail' (3850395) panicked at crates/loom-gateway/src/profile_routes/tests.rs:377:5:
+  left: 0
+ right: 1
+thread 'profile_routes::tests::a_widening_edit_reports_who_it_reaches_and_files_one_event_after_the_save' (3850404) panicked at crates/loom-gateway/src/profile_routes/tests.rs:335:5:
+== c06 delete-never-files-the-reach-event  file=crates/loom-gateway/src/profile_routes.rs  filter=profile_routes::tests
+-  file_reach_event(&state, &id, &existing.name, &reach).await;
++  let _ = (&existing, &reach);
+c06 KILLED ran=16 failed=1
+test profile_routes::tests::deleting_a_restricted_profile_reports_the_reach_and_files_the_event_after_the_delete ... FAILED
+test result: FAILED. 15 passed; 1 failed; 0 ignored; 0 measured; 444 filtered out; finished in 0.14s
+thread 'profile_routes::tests::deleting_a_restricted_profile_reports_the_reach_and_files_the_event_after_the_delete' (3851350) panicked at crates/loom-gateway/src/profile_routes/tests.rs:417:5:
+  left: 0
+ right: 1
+== c07 auditor-roles-are-not-carry-forward-only  file=crates/loom-contract/src/profile/validate.rs  filter=profile::
+-  (touches && resolved != previous)
++  (touches && false)
+c07 KILLED ran=51 failed=1
+test profile::validate::tests::the_auditor_roles_are_carry_forward_only ... FAILED
+test result: FAILED. 50 passed; 1 failed; 0 ignored; 0 measured; 93 filtered out; finished in 0.00s
+thread 'profile::validate::tests::the_auditor_roles_are_carry_forward_only' (3851820) panicked at crates/loom-contract/src/profile/validate/tests.rs:85:9:
+  left: "accepted"
+ right: "role \"auditor\" may not be set here — \"auditor\"/\"workspace-auditor\" are caller-set only via their dedicated start* path, never conferred by a profile write. An existing profile already carrying one of these roles may still be edited (other fields), just not have its role reassigned int
+== c08 assistant-restates-restricted-tools-on-every-edit  file=crates/loom-contract/src/profile/validate.rs  filter=profile::
+-  if resolved != Some("assistant") || previous == Some("assistant") {
++  if resolved != Some("assistant") {
+c08 KILLED ran=51 failed=1
+test profile::validate::tests::an_assistant_must_state_restricted_tools_when_it_becomes_one ... FAILED
+test result: FAILED. 50 passed; 1 failed; 0 ignored; 0 measured; 93 filtered out; finished in 0.00s
+thread 'profile::validate::tests::an_assistant_must_state_restricted_tools_when_it_becomes_one' (3852267) panicked at crates/loom-contract/src/profile/validate/tests.rs:100:5:
+== c09 retired-credential-keys-are-not-refused-first  file=crates/loom-contract/src/profile/validate.rs  filter=profile::
+-  (!hit.is_empty()).then(|| {
++  (false && !hit.is_empty()).then(|| {
+c09 KILLED ran=51 failed=1
+test profile::validate::tests::the_retired_credential_keys_are_refused_before_the_schema_runs ... FAILED
+test result: FAILED. 50 passed; 1 failed; 0 ignored; 0 measured; 93 filtered out; finished in 0.00s
+thread 'profile::validate::tests::the_retired_credential_keys_are_refused_before_the_schema_runs' (3852783) panicked at crates/loom-contract/src/profile/validate/tests.rs:49:5:
+  left: "(root): Unrecognized key: \"connections\""
+ right: "connections are no longer profile fields — credential grants are per-AGENT now: set them on the agent via POST /api/agents/:id (human-only, in the agent editor), not on the profile"
+== c10 codex-accepts-restricted-tools  file=crates/loom-contract/src/profile/validate.rs  filter=profile::
+-  if d.restricted_tools {
++  if false && d.restricted_tools {
+c10 KILLED ran=51 failed=1
+test profile::validate::tests::codex_refuses_restricted_tools_first_then_the_stdio_flags_then_the_role ... FAILED
+test result: FAILED. 50 passed; 1 failed; 0 ignored; 0 measured; 93 filtered out; finished in 0.00s
+thread 'profile::validate::tests::codex_refuses_restricted_tools_first_then_the_stdio_flags_then_the_role' (3853248) panicked at crates/loom-contract/src/profile/validate/tests.rs:122:5:
+  left: "browserTesting is not supported on harness \"codex\" — this resolves to a stdio MCP server (Playwright/markitdown/any registry capability), and codex can only mount {type:\"http\"} servers, so this combination cannot be honoured. Leave browserTesting unset/false/empty for a codex profile, o
+ right: "restrictedTools is not supported on harness \"codex\" — codex has no per-native-tool disallow mechanism (only coarse sandbox_mode/approval_policy session-wide levers), so this combination cannot be honoured. Leave restrictedTools unset/false for a codex profile, or use harness \"claude\"."
+== c11 codex-accepts-the-manager-role  file=crates/loom-contract/src/profile/validate.rs  filter=profile::
+-  .filter(|r| is_transcript_root_deny_role(r))
++  .filter(|r| is_transcript_root_deny_role(r) && *r != "manager")
+c11 KILLED ran=51 failed=1
+test profile::validate::tests::codex_refuses_restricted_tools_first_then_the_stdio_flags_then_the_role ... FAILED
+test result: FAILED. 50 passed; 1 failed; 0 ignored; 0 measured; 93 filtered out; finished in 0.00s
+thread 'profile::validate::tests::codex_refuses_restricted_tools_first_then_the_stdio_flags_then_the_role' (3853636) panicked at crates/loom-contract/src/profile/validate/tests.rs:131:9:
+  left: "accepted"
+ right: "harness \"codex\" is not supported for role \"manager\" — this role gets claude's blanket cross-project transcript-root read-deny (card ac90ca8e: denies reading every OTHER project's and session's Claude Code transcript files, so this role can never read them), and codex has no equivalent e
+== c12 provider-url-accepts-plain-http-anywhere  file=crates/loom-contract/src/profile/codex_provider.rs  filter=profile::
+-  "http" if is_loopback_hostname(&host) => None,
++  "http" => None,
+c12 KILLED ran=51 failed=2
+test profile::codex_provider::tests::plain_http_is_allowed_only_to_a_loopback_host ... FAILED
+test profile::validate::tests::a_provider_needs_the_codex_harness_and_a_well_formed_shape ... FAILED
+test result: FAILED. 49 passed; 2 failed; 0 ignored; 0 measured; 93 filtered out; finished in 0.00s
+thread 'profile::codex_provider::tests::plain_http_is_allowed_only_to_a_loopback_host' (3854114) panicked at crates/loom-contract/src/profile/codex_provider/tests.rs:94:9:
+  left: None
+ right: Some("codexProvider.baseUrl must be https:// (plain http:// is allowed only to a loopback host)")
+thread 'profile::validate::tests::a_provider_needs_the_codex_harness_and_a_well_formed_shape' (3854136) panicked at crates/loom-contract/src/profile/validate/tests.rs:158:5:
+== c13 provider-url-allows-percent-and-caret  file=crates/loom-contract/src/profile/codex_provider.rs  filter=profile::
+-  if raw.contains(['%', '^']) {
++  if false && raw.contains(['%', '^']) {
+c13 KILLED ran=51 failed=1
+test profile::codex_provider::tests::the_url_rules_run_in_order ... FAILED
+test result: FAILED. 50 passed; 1 failed; 0 ignored; 0 measured; 93 filtered out; finished in 0.00s
+thread 'profile::codex_provider::tests::the_url_rules_run_in_order' (3854658) panicked at crates/loom-contract/src/profile/codex_provider/tests.rs:68:9:
+== c14 provider-binding-drops-the-host-equality  file=crates/loom-contract/src/profile/codex_provider.rs  filter=profile::
+-  (Some(w), Some(h)) if w == h => None,
++  (Some(_), Some(_)) => None,
+c14 KILLED ran=51 failed=1
+test profile::codex_provider::tests::the_binding_refuses_a_missing_wrong_scheme_or_other_host_connection ... FAILED
+test result: FAILED. 50 passed; 1 failed; 0 ignored; 0 measured; 93 filtered out; finished in 0.00s
+thread 'profile::codex_provider::tests::the_binding_refuses_a_missing_wrong_scheme_or_other_host_connection' (3855055) panicked at crates/loom-contract/src/profile/codex_provider/tests.rs:126:5:
+  left: None
+ right: Some("codexProvider.baseUrl host (api.acme.test) must equal the Connection's host (other.test) — the key may only be sent to the host it was stored for")
+== c15 provider-binding-accepts-an-oauth2-connection  file=crates/loom-contract/src/profile/codex_provider.rs  filter=profile::
+-  if conn.auth_scheme != "api-key" && conn.auth_scheme != "bearer" {
++  if conn.auth_scheme != "api-key" && conn.auth_scheme != "bearer" && conn.auth_scheme != "oauth2" {
+c15 KILLED ran=51 failed=1
+test profile::codex_provider::tests::the_binding_refuses_a_missing_wrong_scheme_or_other_host_connection ... FAILED
+test result: FAILED. 50 passed; 1 failed; 0 ignored; 0 measured; 93 filtered out; finished in 0.00s
+thread 'profile::codex_provider::tests::the_binding_refuses_a_missing_wrong_scheme_or_other_host_connection' (3855422) panicked at crates/loom-contract/src/profile/codex_provider/tests.rs:121:9:
+  left: None
+ right: Some("codexProvider.connectionId must name an api-key or bearer Connection (this one is \"oauth2\")")
+== c16 builtin-provider-accepts-a-base-url  file=crates/loom-contract/src/profile/codex_provider.rs  filter=profile::
+-  if p.base_url.is_some() || p.connection_id.is_some() {
++  if p.connection_id.is_some() {
+c16 KILLED ran=51 failed=1
+test profile::codex_provider::tests::a_builtin_provider_takes_nothing_and_a_present_empty_value_still_counts ... FAILED
+test result: FAILED. 50 passed; 1 failed; 0 ignored; 0 measured; 93 filtered out; finished in 0.00s
+thread 'profile::codex_provider::tests::a_builtin_provider_takes_nothing_and_a_present_empty_value_still_counts' (3855842) panicked at crates/loom-contract/src/profile/codex_provider/tests.rs:35:5:
+  left: None
+ right: Some("codexProvider \"ollama\" is a codex built-in local provider: it takes no baseUrl and no connectionId")
+== c17 reach-agent-list-is-not-capped  file=crates/loom-contract/src/profile/grant_reach.rs  filter=profile::
+-  agents: bound.into_iter().take(GRANT_REACH_AGENTS_CAP).collect(),
++  agents: bound.into_iter().collect(),
+c17 KILLED ran=51 failed=1
+test profile::grant_reach::tests::the_agent_list_is_capped_at_fifty_but_the_count_stays_exact ... FAILED
+test result: FAILED. 50 passed; 1 failed; 0 ignored; 0 measured; 93 filtered out; finished in 0.00s
+thread 'profile::grant_reach::tests::the_agent_list_is_capped_at_fifty_but_the_count_stays_exact' (3856534) panicked at crates/loom-contract/src/profile/grant_reach/tests.rs:133:5:
+  left: (51, 51, Some(true))
+ right: (51, 50, Some(true))
+== c18 reach-count-is-the-capped-length  file=crates/loom-contract/src/profile/grant_reach.rs  filter=profile::
+-  agent_count: bound.len(),
++  agent_count: bound.len().min(GRANT_REACH_AGENTS_CAP),
+c18 KILLED ran=51 failed=1
+test profile::grant_reach::tests::the_agent_list_is_capped_at_fifty_but_the_count_stays_exact ... FAILED
+test result: FAILED. 50 passed; 1 failed; 0 ignored; 0 measured; 93 filtered out; finished in 0.00s
+thread 'profile::grant_reach::tests::the_agent_list_is_capped_at_fifty_but_the_count_stays_exact' (3857173) panicked at crates/loom-contract/src/profile/grant_reach/tests.rs:133:5:
+  left: (50, 50, Some(true))
+ right: (51, 50, Some(true))
+== c19 restricted-tools-is-reported-in-the-narrowing-direction  file=crates/loom-contract/src/profile/grant_reach.rs  filter=profile::
+-  if before.restricted_tools && !after.restricted_tools {
++  if !before.restricted_tools && after.restricted_tools {
+c19 KILLED ran=51 failed=4
+test profile::grant_reach::tests::a_role_change_in_either_direction_is_reported_and_restricted_tools_only_when_relaxed ... FAILED
+test profile::grant_reach::tests::a_valid_profile_and_a_stored_one_read_the_same_fields ... FAILED
+test profile::grant_reach::tests::deleting_a_restricted_or_roled_profile_widens_but_deleting_a_grant_does_not ... FAILED
+thread 'profile::grant_reach::tests::a_role_change_in_either_direction_is_reported_and_restricted_tools_only_when_relaxed' (3857691) panicked at crates/loom-contract/src/profile/grant_reach/tests.rs:100:5:
+  left: []
+ right: ["restrictedTools"]
+thread 'profile::grant_reach::tests::a_valid_profile_and_a_stored_one_read_the_same_fields' (3857694) panicked at crates/loom-contract/src/profile/grant_reach/tests.rs:237:5:
+== c20 an-unchanged-provider-is-reported-as-a-grant  file=crates/loom-contract/src/profile/grant_reach.rs  filter=profile::
+-  && provider_key(before.codex_provider.as_ref()) != provider_key(after.codex_provider.as_ref())
++  && true
+c20 KILLED ran=51 failed=2
+test profile::grant_reach::tests::a_second_allow_entry_or_a_repointed_provider_is_a_new_grant_but_a_dropped_one_is_not ... FAILED
+test profile::grant_reach::tests::each_grant_key_is_reported_when_it_is_newly_granted ... FAILED
+test result: FAILED. 49 passed; 2 failed; 0 ignored; 0 measured; 93 filtered out; finished in 0.00s
+thread 'profile::grant_reach::tests::a_second_allow_entry_or_a_repointed_provider_is_a_new_grant_but_a_dropped_one_is_not' (3858158) panicked at crates/loom-contract/src/profile/grant_reach/tests.rs:89:5:
+thread 'profile::grant_reach::tests::each_grant_key_is_reported_when_it_is_newly_granted' (3858163) panicked at crates/loom-contract/src/profile/grant_reach/tests.rs:40:9:
+  left: ["codexProvider"]
+ right: []
+== c21 put-keeps-the-computed-keys-in-the-patch  file=crates/loom-gateway/src/profile_routes.rs  filter=profile_routes::tests
+-  members.into_iter().filter(|(key, _)| !COMPUTED_KEYS.contains(&key.as_str())).collect()
++  members.into_iter().collect()
+c21 KILLED ran=16 failed=1
+test profile_routes::tests::an_edit_of_an_unknown_profile_is_404_and_a_read_row_can_be_sent_straight_back ... FAILED
+test result: FAILED. 15 passed; 1 failed; 0 ignored; 0 measured; 444 filtered out; finished in 0.24s
+thread 'profile_routes::tests::an_edit_of_an_unknown_profile_is_404_and_a_read_row_can_be_sent_straight_back' (3862183) panicked at crates/loom-gateway/src/profile_routes/tests.rs:225:5:
+  left: 400
+ right: 200
+== c22 put-ignores-the-patch-when-merging  file=crates/loom-gateway/src/profile_routes.rs  filter=profile_routes::tests
+-  merged.extend(patch.clone());
++  let _ = patch.clone();
+c22 KILLED ran=16 failed=7
+test profile_routes::tests::a_failed_audit_write_never_fails_a_save_that_is_already_persisted ... FAILED
+test profile_routes::tests::a_role_change_and_a_relaxed_restriction_are_reported_with_their_detail ... FAILED
+test profile_routes::tests::a_widening_edit_reports_who_it_reaches_and_files_one_event_after_the_save ... FAILED
+thread 'profile_routes::tests::a_failed_audit_write_never_fails_a_save_that_is_already_persisted' (3864146) panicked at crates/loom-gateway/src/profile_routes/tests.rs:388:5:
+  left: Null
+ right: Array [String("vaultWrite")]
+thread 'profile_routes::tests::a_role_change_and_a_relaxed_restriction_are_reported_with_their_detail' (3864182) panicked at crates/loom-gateway/src/profile_routes/tests.rs:375:5:
+== c23 put-skips-the-codex-flip-refusal  file=crates/loom-gateway/src/profile_routes.rs  filter=profile_routes::tests
+-  if let Some(error) = bound_agent_capabilities_codex_flip_error(&agents, &id, existing.harness.as_ref(), valid.harness.as_ref()) {
++  if let Some(error) = None::<String> {
+c23 KILLED ran=16 failed=1
+test profile_routes::tests::an_edit_is_refused_by_the_role_rules_the_codex_rules_and_a_bound_agent ... FAILED
+test result: FAILED. 15 passed; 1 failed; 0 ignored; 0 measured; 444 filtered out; finished in 0.23s
+thread 'profile_routes::tests::an_edit_is_refused_by_the_role_rules_the_codex_rules_and_a_bound_agent' (3866078) panicked at crates/loom-gateway/src/profile_routes/tests.rs:17:46:
+EXIT-mutants=0
+EXIT=0

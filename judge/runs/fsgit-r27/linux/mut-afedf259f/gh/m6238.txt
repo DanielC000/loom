@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=10695076KB min=2621440KB waited=0s at 2026-12-08T08:14:11.941Z
+OK   m6238-the-owed-landing-commit-has-its-parents-swapped  exit=1  killed (rule-3 confirmed) by merge-main-into-the-worktree-of-a-held-branch-with-no-git-identity-commits-under-the-fallback-identity: x the worktree's head is a merge commit whose parents are the branch tip and main's head -- expected ["e707a2fab8e2c441f7d8fd718af6089ded213aba","074c  220s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

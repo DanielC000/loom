@@ -1,0 +1,48 @@
+RAM-GATE FreePhysicalMemory=3555896KB min=524288KB waited=0s at 2026-12-08T09:02:36.738Z
+judgebox run, commit 8979881e85b42cd370ab1746f1a311025243c957 tree 407dae3e354830cd87c3107c4c02cf85fcbd7e92 (card f6235db9, leg mutants4, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/f6235db9/mutants-r4.json 
+MEM MemAvailable: 10173872 kB
+== control (unmutated): loom-session start_with _  ran=17 failed=0
+== m6359 a-recycle-does-not-see-its-predecessors-start-in-flight  file=crates/loom-session/src/registry.rs  filter=_
+-          sessions
+            .values()
+            .any(|slot| matches!(slot, Slot::Starting { held, .. } if held.task_id.as_deref() == Some(task)))
++          others()
+            .any(|(_, slot)| matches!(slot, Slot::Starting { held, .. } if held.task_id.as_deref() == Some(task)))
+m6359 BAD-SPEC old occurs 0 times
+== control (unmutated): loom-session lib tests  ran=164 failed=0
+== m6360 a-managers-resume-merge-refusal-uses-the-spawn-wording  file=crates/loom-session/src/claim.rs  filter=tests
+-  ClaimRefusal::MergeInFlight { .. } if self.mode == ClaimMode::WorkerResume => {
++  ClaimRefusal::MergeInFlight { .. } if false => {
+m6360 KILLED ran=164 failed=1
+test claim::tests::every_refusal_carries_the_reference_wording_for_its_path ... FAILED
+test result: FAILED. 163 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+thread 'claim::tests::every_refusal_carries_the_reference_wording_for_its_path' (2724668) panicked at crates/loom-session/src/claim.rs:304:13:
+  left: "that worker's task has a merge for this task in flight [op op9]; resume after it settles"
+ right: "a merge or gate for that worker's task is in flight; retry after it settles"
+== m6361 a-recycle-naming-its-own-id-takes-over-its-own-seat  file=crates/loom-session/src/registry.rs  filter=_
+-  claim.mode == ClaimMode::Recycle && old != session_id
++  claim.mode == ClaimMode::Recycle
+m6361 KILLED ran=17 failed=1
+test a_recycle_naming_its_own_id_holds_a_cap_seat_of_its_own ... FAILED
+test result: FAILED. 16 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+thread 'a_recycle_naming_its_own_id_holds_a_cap_seat_of_its_own' (2725336) panicked at crates/loom-session/tests/start_with.rs:125:18:
+== m6362 a-recycle-may-carry-a-cap  file=crates/loom-session/src/claim.rs  filter=tests
+-  debug_assert!(self.mode != ClaimMode::Recycle,
++  debug_assert!(true || self.mode != ClaimMode::Recycle,
+m6362 KILLED ran=164 failed=1
+test claim::tests::a_recycle_claim_cannot_carry_a_cap - should panic ... FAILED
+test result: FAILED. 163 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+== m6273 a-start-in-progress-is-not-seen-by-the-in-flight-check  file=crates/loom-session/src/registry.rs  filter=_
+-  .any(|slot| matches!(slot, Slot::Starting { held, .. } if held.task_id.as_deref() == Some(task)))
++  .any(|_| false)
+m6273 KILLED ran=17 failed=5
+test a_recycle_is_refused_while_its_predecessor_is_being_resumed ... FAILED
+test a_recycle_with_a_start_in_flight_and_another_live_holder_names_the_live_holder ... FAILED
+test a_resume_is_refused_for_a_spawn_in_flight_and_then_for_the_live_holder ... FAILED
+thread 'a_recycle_is_refused_while_its_predecessor_is_being_resumed' (2726417) panicked at crates/loom-session/tests/start_with.rs:125:18:
+thread 'a_recycle_with_a_start_in_flight_and_another_live_holder_names_the_live_holder' (2726424) panicked at crates/loom-session/tests/start_with.rs:457:5:
+  left: LiveWorker
+ right: SpawnInFlight
+EXIT-mutants4=0
+EXIT=0

@@ -1,0 +1,13 @@
+diff --git a/crates/loom/src/resume.rs b/crates/loom/src/resume.rs
+index 186f05709..a90ba80ec 100644
+--- a/crates/loom/src/resume.rs
++++ b/crates/loom/src/resume.rs
+@@ -430,7 +430,7 @@ impl ResumeService {
+     /// The live-flip, the unarchive and the start, in the reference's order (decision 5e4b0230), with the rollback of every failure.
+     async fn flip_live_and_start(&self, session: &Session, start: crate::start::ResolvedStart) -> Result<(), ResumeError> {
+         let store = &self.inner.store;
+-        store.session_flip_fresh_live(session.id.clone()).await?;
++        store.session_set_process_state(session.id.clone(), "live".to_owned()).await?;
+         if let Err(error) = store.session_restore(session.id.clone()).await {
+             let error = ResumeError::Store(error);
+             self.roll_back(session, &error, Door::Resume).await;

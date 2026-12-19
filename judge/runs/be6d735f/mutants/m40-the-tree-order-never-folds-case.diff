@@ -1,0 +1,14 @@
+# test: -p loom-gateway --lib vault_guard::
+diff --git a/a/crates/loom-gateway/src/vault_guard.rs b/b/crates/loom-gateway/src/vault_guard.rs
+index c9caa14..4843d6d 100644
+--- a/a/crates/loom-gateway/src/vault_guard.rs
++++ b/b/crates/loom-gateway/src/vault_guard.rs
+@@ -75,7 +75,7 @@ pub(crate) fn tree(vault: &Path) -> Vec<Value> {
+ /// elsewhere it is the raw name bytes, as libuv sorts. An approximation: a character whose uppercase is several characters (`ß` is `SS`) stays as it is,
+ /// as NTFS maps one UTF-16 unit to one.
+ fn order_key(name: &std::ffi::OsStr, case_insensitive: bool) -> (std::ffi::OsString, std::ffi::OsString) {
+-    let folded = if case_insensitive { name.to_string_lossy().chars().map(fold_upper).collect::<String>().into() } else { name.to_owned() };
++    let folded = if false && case_insensitive { name.to_string_lossy().chars().map(fold_upper).collect::<String>().into() } else { name.to_owned() };
+     (folded, name.to_owned())
+ }
+ 

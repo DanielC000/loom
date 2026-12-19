@@ -1,0 +1,16 @@
+RAM-GATE FreePhysicalMemory=4938128KB min=524288KB waited=0s at 2026-12-13T10:31:58.754Z
+judgebox run, commit 626b0fc76e291136d753d1987b94939fda995a66 tree 624453def5a64cb5d873382d91231e31fcc6857b (card 5a43c478, leg mutants-fix2, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/5a43c478/mutants-fix2.json m7380
+MEM MemAvailable: 10791092 kB
+== control (unmutated): loom build_script a_branch_moved_from_another_worktree  ran=1 failed=0
+== m7380 branch-reflog-not-watched  file=crates/loom/build.rs  filter=a_branch_moved_from_another_worktree
+-  paths.extend(path_of(&format!("logs/{reference}")));
++  
+m7380 KILLED ran=1 failed=1
+test build_script::a_branch_moved_from_another_worktree_after_pack_refs_changes_a_file_the_script_watched ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 6 filtered out; finished in 0.74s
+thread 'build_script::a_branch_moved_from_another_worktree_after_pack_refs_changes_a_file_the_script_watched' (1622436) panicked at crates/loom/tests/build_script.rs:184:9:
+  left: [Some((2964, SystemTime { tv_sec: 1797158076, tv_nsec: 294421006 })), Some((24, SystemTime { tv_sec: 1797158080, tv_nsec: 431001868 })), Some((163, SystemTime { tv_sec: 1797158080, tv_nsec: 856343511 })), Some((236, SystemTime { tv_sec: 1797158080, tv_nsec: 658630681 }))]
+ right: [Some((2964, SystemTime { tv_sec: 1797158076, tv_nsec: 294421006 })), Some((24, SystemTime { tv_sec: 1797158080, tv_nsec: 431001868 })), Some((163, SystemTime { tv_sec: 1797158080, tv_nsec: 856343511 })), Some((236, SystemTime { tv_sec: 1797158080, tv_nsec: 658630681 }))]
+EXIT-mutants-fix2=0
+EXIT=0

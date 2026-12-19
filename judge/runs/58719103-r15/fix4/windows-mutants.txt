@@ -1,0 +1,10 @@
+RAM-GATE FreePhysicalMemory=2689232KB min=2621440KB waited=226s at 2026-12-02T19:40:23.123Z
+OK   m4152-a-no-options-diffbranch-leaves-out-the-patch  exit=1  killed (rule-3 confirmed) by mcp-worker-merge-with-fulldiff-inlines-the-patch-of-a-small-branch: x (4) PLANTED state: the diff route of a worker with no worktree answers the branch diff: totals, stat rows, the whole patch, no uncommitted flag -- e  162s
+OK   m4155-a-hung-numstat-call-degrades-to-an-empty-stat  exit=1  killed (rule-3 confirmed) by mcp-worker-merge-review-is-bounded-when-a-git-call-it-makes-hangs: x (e) a hung numstat call is intercepted exactly once and the review answers the numstat bound error whole, not a stat -- expected [1,"git diff --nums  385s
+OK   m4161-a-hung-name-status-call-fails-the-review  exit=1  killed (rule-3 confirmed) by mcp-worker-merge-review-is-bounded-when-a-git-call-it-makes-hangs: x (d) one name-status call hangs (the second one runs unhindered) and the review stays whole: the stat row with its counts, no file status -- expected  229s
+OK   m4162-a-hung-patch-call-degrades-to-an-empty-patch  exit=1  killed (rule-3 confirmed) by mcp-worker-merge-review-is-bounded-when-a-git-call-it-makes-hangs: x (c) a hung patch call is intercepted once and the fullDiff review answers the patch bound error whole, with no stat -- expected [1,"git diff (diffBr  230s
+OK   m4164-the-git-bound-floor-is-forty-seconds  exit=1  killed (rule-3 confirmed) by mcp-worker-merge-review-is-bounded-when-a-git-call-it-makes-hangs: x (e) a hung numstat call is intercepted exactly once and the review answers the numstat bound error whole, not a stat -- expected [1,"git diff --nums  457s
+OK   m4150-control-identity-mcp-r15-scenarios  exit=0  (control: must be green)  288s
+
+5/5 mutants killed (rule-3 confirmed) [5 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control green; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

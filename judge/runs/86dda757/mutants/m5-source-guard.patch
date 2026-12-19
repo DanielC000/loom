@@ -1,0 +1,12 @@
+diff --git a/crates/loom-store/src/backup.rs b/crates/loom-store/src/backup.rs
+index c08d9ac87..a258b7f6b 100644
+--- a/crates/loom-store/src/backup.rs
++++ b/crates/loom-store/src/backup.rs
+@@ -166,7 +166,6 @@ fn snapshot_guarded(
+ 
+ fn copy_online(src: &Path, dest: &Path, guard: &BootGuard) -> Result<(), StoreError> {
+     let source = ManuallyDrop::new(Connection::open_with_flags(src, OpenFlags::SQLITE_OPEN_READ_ONLY | OpenFlags::SQLITE_OPEN_NO_MUTEX)?);
+-    guard("the backup source")?;
+     let source = ManuallyDrop::into_inner(source);
+     let mut target = Connection::open(dest)?;
+     let backup = Backup::new(&source, &mut target)?;

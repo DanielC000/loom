@@ -1,0 +1,19 @@
+RED M1 no whole-token lookahead on the fn name: 1 failing case(s) e.g. rust: the prefix trap — naming `foo_ba` when only `foo_bar` exists is refused 
+RED M2a the test attribute is not required: 2 failing case(s) e.g. rust: a fn with no #[test] above it is refused 
+RED M2b the file-level #![cfg(test)] exemption dropped: 1 failing case(s) e.g. rust: #![cfg(test)] file is accepted Rust clause: crates/x/src/innertest.rs::t: the 
+RED M3 #[ignore] accepted: 1 failing case(s) e.g. rust: an #[ignore]d test is refused 
+RED M4 fn existence not checked: 1 failing case(s) e.g. rust: a nonexistent test fn is refused, and the error names the missing fn 
+RED M5 cfg_attr accepted: 1 failing case(s) e.g. rust: a #[cfg_attr(..)] test is refused 
+RED M6a crate roots dropped (every integration test refused): 17 failing case(s) e.g. rust: a valid clause naming a real test accounts for its lines (positive control) Ru
+RED M6b the module tree never walked: 7 failing case(s) e.g. rust: a file its parent declares under #[cfg(windows)] mod is refused 
+RED M7 cfg(any(test, ..)) refused: 1 failing case(s) e.g. rust: cfg(any(test, ..)) is accepted; cfg(all(test, ..)) and cfg(not(test)) are refu
+RED M8 comment and blank lines stop the attribute scan: 3 failing case(s) e.g. rust: async fn, #[tokio::test(args)] and attributes and doc comments between are acc
+RED M9 raw identifiers not read in a mod declaration: 1 failing case(s) e.g. rust: mod r#type; reaches type.rs (accepted) Rust clause: crates/x/src/type.rs::t: t
+RED M10 a declaration in an inline mod counts: 1 failing case(s) e.g. rust: a `mod x;` indented inside an inline mod does not declare src/x.rs 
+RED M11 greedy test-attribute args: 1 failing case(s) e.g. rust: a one-line #[tokio::test(..)] #[cfg(windows)] is refused 
+RED M12 tests/ at any depth is a root: 2 failing case(s) e.g. rust: a tests/ directory under src/ is an ordinary module dir: an orphan there is re
+RED M13 a gated `mod x;` in the parent is not seen: 3 failing case(s) e.g. rust: a file its parent declares under #[cfg(windows)] mod is refused 
+RED M14 a covered-by-crate row needs no clause: 2 failing case(s) e.g. rust: a covered-by-crate row with no Rust clause is refused 
+RED M15 a Rust error is hard only in a strict round: 2 failing case(s) e.g. rust: a bad Rust clause fails the run (exit 1) in a NON-strict round too 0 row notes
+RED M16 a non-pinned row's Rust refs are not checked: 1 failing case(s) e.g. rust: a NON-pinned row with a bogus Rust clause is refused 
+restored: selftest exit 0

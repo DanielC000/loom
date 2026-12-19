@@ -1,0 +1,19 @@
+sourceTree=6f41112ce86971c021046d0ec7c9e34964671833
+snapshotTree=1b5a99de8f86fd5dc6c97e63f721b2ecaabb42ad
+jobsPlanned=7
+mode=mutants
+tag=r25g-mut
+oses=windows
+mutantsRun=m00-control-identity,m8151-usage-zero-change-tick-writes-a-row-r25,m8153-usage-reset-does-not-clear-the-samples-r25,m8154-usage-reset-keeps-the-backfill-marker-r25,m8155-usage-reset-never-stamps-its-marker-r25,m8156-usage-backfill-seeds-a-zero-usage-session-r25,m8157-usage-backfill-never-stamps-its-marker-r25
+coverage=PARTIAL, the listed mutants only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+windows-m00-control-identity	EXIT=0	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=854f82d5eca8f95ae5b32e3aa2b0960eb765fcd9	run=50184735935.1
+windows-m8151-usage-zero-change-tick-writes-a-row-r25	EXIT=0	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=854f82d5eca8f95ae5b32e3aa2b0960eb765fcd9	run=50184735935.1
+windows-m8153-usage-reset-does-not-clear-the-samples-r25	EXIT=0	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=854f82d5eca8f95ae5b32e3aa2b0960eb765fcd9	run=50184735935.1
+windows-m8154-usage-reset-keeps-the-backfill-marker-r25	EXIT=0	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=854f82d5eca8f95ae5b32e3aa2b0960eb765fcd9	run=50184735935.1
+windows-m8155-usage-reset-never-stamps-its-marker-r25	EXIT=0	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=854f82d5eca8f95ae5b32e3aa2b0960eb765fcd9	run=50184735935.1
+windows-m8156-usage-backfill-seeds-a-zero-usage-session-r25	EXIT=0	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=854f82d5eca8f95ae5b32e3aa2b0960eb765fcd9	run=50184735935.1
+windows-m8157-usage-backfill-never-stamps-its-marker-r25	EXIT=0	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=854f82d5eca8f95ae5b32e3aa2b0960eb765fcd9	run=50184735935.1

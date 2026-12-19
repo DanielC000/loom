@@ -1,0 +1,57 @@
+chunk 9/20: 25 of 500 scenarios
+merge-gate-status-and-gate-next
+companion-auto-recycle-flag-rules
+db-legacy-capability-rows-are-rewritten-only-when-pristine
+db-delivered-credentials-outlive-their-asking-session-and-agent-but-not-their-project
+db-binding-a-project-pins-its-repo-and-deleting-it-retires-the-pin
+merge-solo-landing-strip-is-surfaced-when-the-forgery-is-first-sole-all-or-the-title
+mcp-operator-masked-echo-is-refused-and-configure-responses-never-echo-secrets
+mcp-lead-git-writes-refuse-a-project-whose-repo-is-the-operational-home
+merge-gate-interval-counter-resets-after-a-green-periodic-gate
+merge-gate-skips-a-docs-only-landing-but-not-a-code-one
+rest-profile-roles-workspace-auditor-and-auditor-are-not-mintable
+rest-task-save-is-compare-and-swap-on-a-supplied-version-and-a-position-must-be-finite
+rest-proxy-listener-serves-the-shell-publicly-and-only-the-shell
+board-column-layout-contract
+contract-responses-platform
+contract-tools-list-manager-supervised
+e2e-fleet-status-push
+requests-permission-and-credential-answers
+mcp-platform-surface
+orch-schedule-tools
+worker-merge-subject-is-coerced
+platform-skill-tools
+rest-vault-write-read
+session-kickoff-delivered-after-ready
+tasks-authenticated-request
+
+(node:3442) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  merge-gate-status-and-gate-next  the merge-gate status reports cadence and counters, gate-next marks the next landing as gated, and unknown projects or repos are 404  (9 checks, 989ms)
+PASS  companion-auto-recycle-flag-rules  the auto-recycle flag defaults off, persists both ways, refuses non-booleans, unknown, non-companion and unconfigured targets, and the ordinary config PUT can neither set nor clear it  (18 checks, 4709ms)
+PASS  db-legacy-capability-rows-are-rewritten-only-when-pristine  at boot a github capability row still on the old npx shape moves to the managed binary, an image-gen row on the old npx shape moves to the pinned npm install, a hand-customised or differently-kinded row is left byte for byte as it was, and a second boot changes nothing  (7 checks, 4335ms)
+PASS  db-delivered-credentials-outlive-their-asking-session-and-agent-but-not-their-project  a delivered credential keeps delivering, unrevoked and byte-for-byte the same sealed value, after the session or the agent that asked for it is deleted (its Request goes, the delivery stays); deleting the whole project removes it  (13 checks, 15283ms)
+PASS  db-binding-a-project-pins-its-repo-and-deleting-it-retires-the-pin  creating a project pins the real top level of its primary repo and of each extra repo at bind time, without a pin for a repo that is not bound, and deleting the project retires its own pins and no other project's  (7 checks, 1215ms)
+PASS  merge-solo-landing-strip-is-surfaced-when-the-forgery-is-first-sole-all-or-the-title  a reserved-looking subject is stripped and counted whether it is the branch's first commit, its only one, all of them, or the sibling of a plain subject that merely repeats the squash title, and the body never degrades to a bare title  (13 checks, 81906ms)
+PASS  mcp-operator-masked-echo-is-refused-and-configure-responses-never-echo-secrets  project_configure answers with sessionEnvKeys lengths (no value-shaped sessionEnv) and a masked webhook, and feeding a masked read back in as a write is refused with the echo wording on merge and replace while the real secret survives  (19 checks, 9887ms)
+PASS  mcp-lead-git-writes-refuse-a-project-whose-repo-is-the-operational-home  the Lead's git_checkout, git_create_branch, git_commit and git_push refuse a project whose repo path is the operational home or a folder inside it, before git runs (no branch, no commit, the new file left untracked), while the same tools work on an ordinary repo  (19 checks, 5987ms)
+PASS  merge-gate-interval-counter-resets-after-a-green-periodic-gate  with interval 2 the first two landings are ungated, the third runs the real gate, and the counter then restarts so the fourth is ungated again  (1 checks, 81964ms)
+PASS  merge-gate-skips-a-docs-only-landing-but-not-a-code-one  under a red gate command a landing that changes only files under docs/ is let through without running the gate, while a landing that changes code is refused  (3 checks, 43225ms)
+PASS  rest-profile-roles-workspace-auditor-and-auditor-are-not-mintable  a REST profile with role workspace-auditor or auditor is refused 400 while manager, worker, platform, setup and a null role are accepted, and the Setup Assistant's profile_create refuses workspace-auditor, auditor, platform and setup but allows manager and worker  (16 checks, 5554ms)
+PASS  rest-task-save-is-compare-and-swap-on-a-supplied-version-and-a-position-must-be-finite  a human title/body save holding a stale baseVersion is a 409 conflict carrying the current card and changing nothing, a current one, an omitted one and a field-only move with a bogus one are accepted, and a non-finite or non-numeric position is a 400 that writes nothing from the same patch  (51 checks, 4783ms)
+PASS  rest-proxy-listener-serves-the-shell-publicly-and-only-the-shell  the trusted-proxy listener serves the web shell and its assets to a trusted Host with no token (and a client-router deep link, and HEAD /), never an API path, an MCP path or another method, still needs the trusted Host and Origin and refuses Funnel, serves nothing outside the web dist or a dotfile inside it, and is not rate limited for static bytes  (16 checks, 2596ms)
+PASS  board-column-layout-contract  PUT columns validates the layout, rejects a stale editor with 409 and the current layout, and applies a rename  (9 checks, 35ms)
+PASS  contract-responses-platform  the platform lead's list, project, task, template, skill and config tools answer with their full pinned response shapes  (14 checks, 5652ms)
+PASS  contract-tools-list-manager-supervised  a manager's loom-orchestration tools/list on a supervised daemon (LOOM_SUPERVISED=1), with daemon_restart, is pinned in full  (7 checks, 5975ms)
+PASS  e2e-fleet-status-push  /ws/fleet pushes a status frame on each pause/resume that equals GET /api/orchestration/status  (7 checks, 1185ms)
+PASS  requests-permission-and-credential-answers  a permission answer is validated and records scope and expiry, and a credential answer is acknowledged without ever echoing the secret  (15 checks, 4863ms)
+PASS  mcp-platform-surface  a platform session mounts loom-platform with its documented tool set  (4 checks, 4554ms)
+PASS  orch-schedule-tools  schedule_create validates its cron, and get/update/list round-trip the same schedule  (11 checks, 4956ms)
+PASS  worker-merge-subject-is-coerced  a card title that is not a conventional commit is coerced to chore: and the review says so  (3 checks, 23847ms)
+PASS  platform-skill-tools  skill_list, skill_write and skill_edit manage user skills behind the confirm gate and refuse bundled skills on a non-dev install  (22 checks, 5926ms)
+PASS  rest-vault-write-read  vault file write/read/list round trip within the project vault  (4 checks, 153ms)
+PASS  session-kickoff-delivered-after-ready  a worker's kickoff reaches the engine as its first prompt after the SessionStart hook, never on argv  (6 checks, 22360ms)
+PASS  tasks-authenticated-request  authenticated_request calls a granted connection with the secret injected server-side, refuses caller auth headers, bad paths, ungranted connections and redirects, and never echoes the secret  (12 checks, 8909ms)
+
+25/25 scenarios green, 306 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+CHUNK 9/20 EXIT=0

@@ -1,0 +1,30 @@
+RAM-GATE FreePhysicalMemory=2688888KB min=524288KB waited=0s at 2026-12-08T12:08:36.863Z
+judgebox run, commit 3baae3da19d92e879f29f1f6402cd8f500f54d4f tree aedef207c423018f8ba325b0f5342a83654d784e (card fa1ec761, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: cargo fmt --all -- --check
+MEM MemAvailable: 10604188 kB
+Diff in <home>/loom-judge/fa1ec761-fmt-14631/crates/loom-engine/src/deny_rules/tests.rs:272:
+     let posix_home = Path::new("/Real/.loom");
+     let posix_rebound = PlatformHomePaths { repo_paths: vec![PathBuf::from("/real/.loom")], vault_path: None };
+     let posix = loom_home_write_deny_rules(posix_home, Some(&worker), Some(&posix_rebound), &identity, POSIX);
+-    assert!(posix.len() > loom_home_write_deny_rules(posix_home, Some(&worker), None, &identity, POSIX).len(), "a POSIX path is case-sensitive");
++    assert!(
++        posix.len() > loom_home_write_deny_rules(posix_home, Some(&worker), None, &identity, POSIX).len(),
++        "a POSIX path is case-sensitive"
++    );
+ }
+ 
+ // the composition
+Diff in <home>/loom-judge/fa1ec761-fmt-14631/crates/loom-engine/src/fspath.rs:203:
+             PathBuf::from(std::ffi::OsString::from_wide(&units))
+         };
+         let stripped = without_verbatim_prefix(wide(r"\\?\C:\x", &[0xD800]));
+-        assert_eq!(stripped.as_os_str().encode_wide().collect::<Vec<u16>>(), wide(r"C:\x", &[0xD800]).as_os_str().encode_wide().collect::<Vec<u16>>());
++        assert_eq!(
++            stripped.as_os_str().encode_wide().collect::<Vec<u16>>(),
++            wide(r"C:\x", &[0xD800]).as_os_str().encode_wide().collect::<Vec<u16>>()
++        );
+     }
+ 
+     #[test]
+EXIT-fmt=1
+EXIT=1

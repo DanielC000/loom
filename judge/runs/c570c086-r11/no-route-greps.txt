@@ -1,0 +1,23 @@
+# c570c086 round 11, row pty-handlebusyedge-db-failure-notify: the grep that backs the REASONED (not built) verdict. Coverage: gateway/, mcp/, sessions/, pty/, orchestration/, db.ts, paths.ts.
+## pattern A (a product route or env knob that makes a DB write fail): LOOM_[A-Z_]*(FAIL|FAULT|INJECT|BREAK|THROW)
+pty/host.ts:5605:const REAP_TEST_GUARD_ENUMERATION_FAILURE_CODE = "LOOM_REAP_TEST_GUARD_ENUMERATION_FAILED";
+orchestration/gate-runner.ts:1149:export const GATE_TIMEOUT_BREAKER_THRESHOLD = Number(process.env.LOOM_GATE_TIMEOUT_BREAKER_THRESHOLD) || 3;
+(end of pattern A hits)
+## pattern B (the busy write itself): setBusy(
+sessions/service.ts:5434:    this.db.setBusy(session.id, false);
+sessions/service.ts:5939:    this.bestEffortPostSpawn("clearing busy", sessionId, () => this.db.setBusy(sessionId, false));
+sessions/service.ts:8949:   * catch a resume's direct setBusy(false)):
+sessions/service.ts:10194:    this.db.setBusy(sessionId, false);
+sessions/service.ts:17405:        this.db.setBusy(workerSessionId, false);
+sessions/service.ts:17474:   *     • RATE-LIMIT GUARD (CR blocker) — a usage-capped worker goes `busy=false` (setBusy(false) fires
+sessions/service.ts:17892:      this.db.setBusy(sessionId, busy);
+sessions/service.ts:17903:      console.error(`[busy] ${sessionId} db.setBusy(${busy}) failed — the busy DB column may now be stale (PtyHost.reconcile() heals
+## control (known-present knob, same coverage set): LOOM_GIVE_UP_HOLD_MS
+912:export const GIVE_UP_HOLD_MS = Number(process.env.LOOM_GIVE_UP_HOLD_MS) || 20_000;
+## control for pattern A's shape on the SAME coverage set (a knob-name pattern with a known-present hit): LOOM_[A-Z_]*(HOLD|LIMIT)
+sessions/service.ts:2461:const GIVE_UP_REMINT_LIMIT = Number(process.env.LOOM_GIVE_UP_REMINT_LIMIT) || 1;
+pty/host.ts:864:export const GIVE_UP_REQUEUE_LIMIT = Number(process.env.LOOM_GIVE_UP_REQUEUE_LIMIT) || 1;
+pty/host.ts:873:export const GIVE_UP_RECOVERY_ALARM_THRESHOLD = Number(process.env.LOOM_GIVE_UP_RECOVERY_ALARM_THRESHOLD) || 3;
+pty/host.ts:912:export const GIVE_UP_HOLD_MS = Number(process.env.LOOM_GIVE_UP_HOLD_MS) || 20_000;
+## second control (the same pattern run on the one file that holds the busy write, expected hit): pattern B
+10

@@ -1,0 +1,33 @@
+chunk 3/40: 13 of 523 scenarios
+setup-home-templates-and-init
+db-legacy-schedules-created-by-reads-null-not-human
+db-fork-of-a-session-whose-working-directory-is-gone-is-refused
+merge-a-landed-card-reads-pathset-verified-after-its-branch-is-deleted-and-a-forged-one-does-not
+mcp-lead-cannot-set-or-clear-the-human-only-harness-default
+orch-worker-advisories-short-hold-redirect-count-and-idle
+hook-instructions-loaded-files-one-event-per-distinct-load
+ws-term-resizes-a-host-shell-for-well-formed-sizes-only
+contract-worker-kickoff-full-text
+e2e-settings-platform-bounds-and-merge
+merge-quarantine-leaked-index-lock-removed-and-retried
+platform-lead-manages-projects-agents-and-cards
+queue-human-entries-edit-reorder-delete
+
+(node:4404) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  setup-home-templates-and-init  the setup home is the reserved project, templates list their agents and board seed, init creates a project under the workspace, and apply seeds a project  (20 checks, 1834ms)
+PASS  db-legacy-schedules-created-by-reads-null-not-human  a schedules table without created_by opens in place: the old schedule keeps its name, cron, kind and enabled flag, its author reads null and is never invented, and a schedule created afterwards records its author  (7 checks, 4837ms)
+PASS  db-fork-of-a-session-whose-working-directory-is-gone-is-refused  forking a stopped session whose working directory no longer exists is refused with a conflict that names the missing worktree, creates no session and starts no engine, while forking one whose directory exists succeeds  (4 checks, 11841ms)
+PASS  merge-a-landed-card-reads-pathset-verified-after-its-branch-is-deleted-and-a-forged-one-does-not  a commit landed by hand with a card's branch trailer and the digest of that branch's changed paths reads the card merged with the pathset verification after the branch is deleted and git has garbage-collected it, the same trailers over another branch's content read not merged, a missing base trailer still verifies, and a branch-trailer-only commit reads trailer-only  (9 checks, 104692ms)
+PASS  mcp-lead-cannot-set-or-clear-the-human-only-harness-default  the Lead's project_configure refuses to set the top-level harness key and refuses every unset spelling, descendant path and replace that would drop a stored one, leaves a string-prefix sibling alone, and the Setup Assistant's config tools have no unset parameter  (28 checks, 10082ms)
+PASS  orch-worker-advisories-short-hold-redirect-count-and-idle  worker_message carries no advisory on an idle delivery or a short hold, and worker_redirect's advisory names the exact discarded count and the re-send remedy only when something was discarded  (8 checks, 26673ms)
+PASS  hook-instructions-loaded-files-one-event-per-distinct-load  an InstructionsLoaded hook files one instructions_loaded event naming the session, its manager and card with exactly the loaded file's fields, a repeat of the same file, memory type and reason files nothing, a different reason or file files another, optional fields the hook omits are absent, and a parentless session is its own manager  (22 checks, 20968ms)
+PASS  ws-term-resizes-a-host-shell-for-well-formed-sizes-only  a /ws/term resize frame with whole positive columns and rows inside the bounds resizes a host shell terminal (read back from the shell itself), while a string, negative, zero, huge, fractional or null dimension leaves the size as it was and the socket open, and a valid resize after them still works  (11 checks, 6245ms)
+PASS  contract-worker-kickoff-full-text  the kickoff of a worker whose agent has a startupPrompt, on a project with a reference repo, a registered second repo and a pinned memory note, is pinned in full  (8 checks, 29556ms)
+PASS  e2e-settings-platform-bounds-and-merge  platform config PATCH: bounds in raw ms, whole-ms integers, sibling preservation, group clear, mutes, clamped resolve  (45 checks, 1725ms)
+PASS  merge-quarantine-leaked-index-lock-removed-and-retried  a cleanup reset that hangs, is killed and leaves its index.lock behind has that lock removed and is retried once, so the merge fails as an ordinary squash-commit failure with a clean canonical tree  (7 checks, 73688ms)
+PASS  platform-lead-manages-projects-agents-and-cards  the Platform Lead creates and edits projects, agents, cards, profiles and schedules over MCP and REST sees every change  (47 checks, 6849ms)
+PASS  queue-human-entries-edit-reorder-delete  the human's queued composer messages can be edited, reordered and deleted while the session is busy, and edits of missing things say so  (19 checks, 45053ms)
+
+13/13 scenarios green, 235 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+CHUNK 3/40 EXIT=0

@@ -1,0 +1,3 @@
+[
+  {"id":"m6603","name":"a-forced-plain-spawn-still-looks-up-the-profile","file":"crates/loom/src/spawn/resolve.rs","old":"agent.profile_id.as_deref().filter(|_| !force_plain)","new":"agent.profile_id.as_deref()","crate":"loom","test":"resolve_spawn","filter":"a_profile_read_that_fails"}
+]

@@ -1,0 +1,18 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  pty-event-trigger-wakes-or-spawns-with-the-matched-events-whole-once-for-a-burst-and-skips-another-project-a-disabled-trigger-an-unrelated-kind-and-history  an event trigger on worker_report whose project is the manager's wakes that manager once, without restarting it, with a [loom:trigger] block that is exactly the three worker_report events reported after the trigger was made, in order and with their own detail, and neither the report made before it nor the wake_me of the same worker; a null-project trigger made after it wakes its target the same way; a spawn trigger starts a fresh session of its agent whose first prompt is that block; a trigger of another project and a disabled trigger wake their targets not at all, and the firing triggers have moved their watermarks and been stamped fired  (16 checks, 348122ms)
+        x the manager was woken once, the null-project trigger's target once, and one session of the spawn trigger's agent was started with one such prompt -- expected [1,1,1,1] got [0,0,1,0]
+        x the manager's block holds exactly the three worker_report events made after the trigger, in order, each with its own status and summary -- expected [["worker_report","609c3824-75f6-43b2-88d6-b91495a6f6b1","fd46ed37-8f7e-40d1-8f44-450bac135868","progress","TRIG-47892-MX4S4U4O-7 one"],["worker_report","609c3824-75f6-43b2-88d6-b91495a6f6b1","fd46ed37-8f7e-40d1-8f44-450bac135868","progress","TRIG-47892-MX4S4U4O-7 two"],["worker_report","609c3824-75 got []
+        x the null-project trigger's block and the spawned session's first prompt hold the same three -- expected [[["worker_report","609c3824-75f6-43b2-88d6-b91495a6f6b1","fd46ed37-8f7e-40d1-8f44-450bac135868","progress","TRIG-47892-MX4S4U4O-7 one"],["worker_report","609c3824-75f6-43b2-88d6-b91495a6f6b1","fd46ed37-8f7e-40d1-8f44-450bac135868","progress","TRIG-47892-MX4S4U4O-7 two"],["worker_report","609c3824-7 got [[],[]]
+        x each of the three is exactly the trusted block, the count and kind line, a json fence of the events and nothing else -- expected [true,true,true] got [false,false,false]
+        x none of the three carries the poll framing's data-not-instructions caveat -- expected [false,false,false] got [null,null,null]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 16 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:47892) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] pty-event-trigger-wakes-or-spawns-with-the-matched-events-whole-once-for-a-burst-and-skips-another-project-a-disabled-trigger-an-unrelated-kind-and-history: kept <home>\AppData\Local\Temp\judge-failures\pty-event-trigger-wakes-or-spawns-with-the-matched-events-whole-once-for-a-burst-1796134847036.log
+
+EXIT=1

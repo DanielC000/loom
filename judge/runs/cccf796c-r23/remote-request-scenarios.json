@@ -1,0 +1,14 @@
+{
+  "mode": "scenarios",
+  "oses": ["windows", "linux"],
+  "target": "ts",
+  "scenarios": [
+    "db-a-two-candidate-batch-writes-one-ledger-row-and-both-candidates-still-read-as-landed-once-their-branches-are-gone",
+    "db-platform-prompt-migration-refreshes-an-unedited-prior-prompt-leaves-an-edited-one-and-never-runs-twice",
+    "db-platform-prompt-migration-leaves-no-mark-when-the-install-has-no-platform-home",
+    "db-the-legacy-global-companion-home-is-backfilled-onto-the-only-companion-and-dropped-when-there-are-none-two-or-an-unreadable-blob-and-the-migration-runs-once",
+    "db-context-watcher-stamps-and-counts-a-nudge-held-for-a-busy-manager-and-delivers-it-when-the-turn-ends"
+  ],
+  "tag": "r23d-scn",
+  "retention_days": 7
+}

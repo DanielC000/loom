@@ -1,0 +1,13 @@
+diff --git a/crates/loom-gateway/src/bearer.rs b/crates/loom-gateway/src/bearer.rs
+index 70f72ffc2..941e3f1fe 100644
+--- a/crates/loom-gateway/src/bearer.rs
++++ b/crates/loom-gateway/src/bearer.rs
+@@ -58,7 +58,7 @@ impl AuthError {
+     /// The reply to an API-key caller: 401 `invalid API key` for `Invalid`, 403 naming the status for a deactivated key, 500 for a store fault.
+     pub fn api_key_response(&self) -> Response {
+         match self {
+-            Self::Invalid => (StatusCode::UNAUTHORIZED, Json(json!({ "error": "invalid API key" }))).into_response(),
++            Self::Invalid => (StatusCode::UNAUTHORIZED, Json(json!({ "error": "unknown API key" }))).into_response(),
+             Self::Inactive(why) => (StatusCode::FORBIDDEN, Json(json!({ "error": format!("API key {}", why.as_str()) }))).into_response(),
+             Self::Store(e) => ApiError::from_error(e).into_response(),
+         }

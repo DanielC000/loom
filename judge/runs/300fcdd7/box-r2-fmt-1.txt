@@ -1,0 +1,47 @@
+RAM-GATE FreePhysicalMemory=1810692KB min=524288KB waited=1s at 2026-12-17T12:14:08.521Z
+judgebox run, commit 00270b494539a3949fcfbb82b8b315aa2a009c12 tree b2defe826b3077263b82b083bb2eda1da5ab3b52 (card 300fcdd7, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+/dev/nvme0n1p2  468G  287G  158G  65% /
+DISK-FREE-KB 165156188
+MEM MemAvailable: 11006852 kB
+Diff in <home>/loom-judge/300fcdd7-fmt-43551/crates/loom-store/src/error.rs:71:
+ }
+ 
+ /// `home` as the `BootGuard` that `take_backup_guarded` and the store open take.
+-#[allow(clippy::disallowed_methods, reason = "blocking fs check: the BootGuard is called as the first statement inside the job's spawn_blocking")]
++#[allow(
++    clippy::disallowed_methods,
++    reason = "blocking fs check: the BootGuard is called as the first statement inside the job's spawn_blocking"
++)]
+ pub fn boot_guard_of(home: std::sync::Arc<dyn HomeAssert>) -> std::sync::Arc<BootGuard> {
+     std::sync::Arc::new(move |stage| home.assert(stage))
+ }
+Diff in <home>/loom-judge/300fcdd7-fmt-43551/crates/loom-store/src/error.rs:78:
+ 
+ /// `home` as the `OpenedCheck` that `take_backup_guarded` and the store open take.
+-#[allow(clippy::disallowed_methods, reason = "blocking fs check: the OpenedCheck is called right after the open, inside the job's spawn_blocking")]
++#[allow(
++    clippy::disallowed_methods,
++    reason = "blocking fs check: the OpenedCheck is called right after the open, inside the job's spawn_blocking"
++)]
+ pub fn opened_check_of(home: std::sync::Arc<dyn HomeAssert>) -> std::sync::Arc<OpenedCheck> {
+     std::sync::Arc::new(move |stage, opened| home.assert_opened(stage, opened))
+ }
+Diff in <home>/loom-judge/300fcdd7-fmt-43551/crates/loom-store/src/error.rs:138:
+         assert_eq!(verdict.map_err(|refused| refused.to_string()), Err("assert_opened at the DB opened".to_owned()));
+     }
+ }
+-
+ 
+Diff in <home>/loom-judge/300fcdd7-fmt-43551/crates/loom-store/src/lib.rs:130:
+ pub use db_thread::Store;
+ pub use db_thread::DB_FILE;
+ pub use delivered_credentials::{DeliveredCredentialSummary, Revoked};
+-pub use error::{boot_guard_of, no_opened_check, opened_check_of, BootGuard, ClosePermit, GuardRefused, HomeAssert, OpenedCheck, StoreError};
++pub use error::{
++    boot_guard_of, no_opened_check, opened_check_of, BootGuard, ClosePermit, GuardRefused, HomeAssert, OpenedCheck, StoreError,
++};
+ pub use escalations::{TriageLink, TriagedEscalation};
+ pub use event_reads::{presence_key, seq_map_key, WorkerEventPresence};
+ pub use events::EventInput;
+EXIT-fmt=1
+EXIT=1

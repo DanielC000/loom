@@ -1,0 +1,1 @@
+RAM-GATE FreePhysicalMemory=3209416KB min=524288KB waited=1s at 2026-12-17T02:09:53.944Z

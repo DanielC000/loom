@@ -1,0 +1,10 @@
+--- a/crates/loom/src/rate_limit/watcher.rs
++++ b/crates/loom/src/rate_limit/watcher.rs
+@@ -79,2 +79,3 @@
+     async fn resume(&self, id: &str, until: &str, role: Option<&str>) -> Result<(), StoreError> {
++        self.host.resume_after_rate_limit(id).await;
+         self.store.session_set_rate_limited_until(id.to_owned(), None, None).await?;
+@@ -87,3 +88,2 @@
+         }
+-        self.host.resume_after_rate_limit(id).await;
+         let at = iso_now();

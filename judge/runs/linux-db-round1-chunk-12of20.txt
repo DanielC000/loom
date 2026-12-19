@@ -1,0 +1,43 @@
+chunk 12/20: 18 of 356 scenarios
+delivered-credentials-views
+companion-session-state-an-archived-dead-session-leaves-the-exited-view
+db-legacy-questions-columns-migrate-in-place
+mcp-lead-reserved-home-refuses-a-manager-profile-on-every-route
+orch-worker-message-idle-delivers-and-busy-queues-at-position-one
+orch-worker-message-delivery-itself-arms-busy
+companion-media-and-git-levers
+contract-rest-global-reads
+e2e-archive-search-filters-server-side
+e2e-profile-grant-reach-and-role
+skills-user-skill-lifecycle
+merge-quarantine-auto-clears-when-the-held-process-dies
+orch-companion-memory
+persist-crash-recovers-in-flight-worker
+rest-agent-crud
+session-rest-merge-lands-worker-branch
+ws-fleet-deltas
+mcp-agent-surfaces-omit-human-only-tools
+
+(node:387) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  delivered-credentials-views  delivered credentials list empty for a project, an unknown project is 404, and revoking validates the reason and the id  (4 checks, 2251ms)
+PASS  companion-session-state-an-archived-dead-session-leaves-the-exited-view  a stopped worker whose worktree is gone is found dead when a resume is tried, and then drops out of the exited view while a resumable stopped session stays and the all view still lists it as dead  (6 checks, 28727ms)
+PASS  db-legacy-questions-columns-migrate-in-place  a questions table without read_at, acknowledged_until, type, filed_by_session_id or fulfillment_target opens in place: old rows keep their answers, new columns read null or the decision default, and the human writes and pulls work on them  (22 checks, 12017ms)
+PASS  mcp-lead-reserved-home-refuses-a-manager-profile-on-every-route  the Lead cannot put a manager-role agent in the reserved home by create, clone, agent_update, profile_assign, a profile role flip or a template, while worker-role and profile-less agents and ordinary projects still work, and a reserved project keeps its name  (29 checks, 5684ms)
+PASS  orch-worker-message-idle-delivers-and-busy-queues-at-position-one  a message to an idle worker is delivered at once, a message to a busy worker is queued at position 1  (2 checks, 23015ms)
+PASS  orch-worker-message-delivery-itself-arms-busy  a worker_message that starts a long turn makes the very next worker_message queue at position 1, with no separate REST turn in between  (2 checks, 22390ms)
+PASS  companion-media-and-git-levers  send_media delivers only files inside the configured roots, git_commit commits the granted repo with the owner's own message, and git_push confirms first and publishes the branch to its remote  (24 checks, 22488ms)
+PASS  contract-rest-global-reads  the workspace-wide REST reads (projects, profiles, skills, setup, platform, gates, events, schedules, version) answer with their full pinned shapes on a fresh daemon  (19 checks, 1178ms)
+PASS  e2e-archive-search-filters-server-side  GET /api/projects/:id/archive?q= filters by agent name and id case-insensitively, reports the filtered total, treats % and _ literally, and a blank q is no filter  (13 checks, 8753ms)
+PASS  e2e-profile-grant-reach-and-role  widening a profile's grants or role files one profile_grant_reach event naming the added keys, the bound agents and the role change; a non-widening edit files none; role clears back to null  (23 checks, 48ms)
+PASS  skills-user-skill-lifecycle  a user skill is created, read, edited and deleted, names are validated, and the bundled-only operations refuse it  (23 checks, 53ms)
+PASS  merge-quarantine-auto-clears-when-the-held-process-dies  in the process that raised it, a latch lifts itself once the unconfirmed git process is gone, with no human clear, and the merge then goes through  (5 checks, 61079ms)
+PASS  orch-companion-memory  a companion's durable memory writes, overwrites, lists, reads and removes entries in a store no other companion shares  (9 checks, 532ms)
+PASS  persist-crash-recovers-in-flight-worker  after a daemon crash the manager and its in-flight worker are resumed by boot reconcile and the worker is back in worker_list  (5 checks, 25914ms)
+PASS  rest-agent-crud  agent create/rename/duplicate-name/delete  (9 checks, 33ms)
+PASS  session-rest-merge-lands-worker-branch  the human merge route lands a worker's commit on the project repo, and refuses a session that is not a worker or does not exist  (6 checks, 10569ms)
+PASS  ws-fleet-deltas  /ws/fleet says hello then pushes session upserts as sessions start  (3 checks, 436ms)
+PASS  mcp-agent-surfaces-omit-human-only-tools  no agent-tier surface registers trigger/grant/lead-mode/link/configure tools, and workers get no delete tools  (9 checks, 14631ms)
+
+18/18 scenarios green, 213 checks, 0 skipped
+CHUNK 12/20 EXIT=0

@@ -1,0 +1,25 @@
+{
+  "mode": "cargo",
+  "oses": ["windows"],
+  "packages": ["loom", "loom-store"],
+  "testFilter": [
+    "session_lifecycle::tests::only_a_question_the_inbox_displays_counts_as_open_for_its_own_session",
+    "an_exit_that_moved_the_state_of_a_session_with_open_questions_signals_the_inbox_once_and_the_session_after_the_commit",
+    "an_exit_that_moved_nothing_signals_the_session_but_not_the_inbox",
+    "an_exit_of_a_session_with_no_row_still_signals_the_session_and_never_the_inbox",
+    "an_exit_that_moved_the_state_of_a_session_with_nothing_open_signals_no_inbox_frame",
+    "a_failed_open_questions_read_fails_the_record_after_the_row_moved_and_signals_nothing",
+    "a_failed_write_signals_nothing"
+  ],
+  "expectTests": [
+    "session_lifecycle::tests::only_a_question_the_inbox_displays_counts_as_open_for_its_own_session",
+    "an_exit_that_moved_the_state_of_a_session_with_open_questions_signals_the_inbox_once_and_the_session_after_the_commit",
+    "an_exit_that_moved_nothing_signals_the_session_but_not_the_inbox",
+    "an_exit_of_a_session_with_no_row_still_signals_the_session_and_never_the_inbox",
+    "an_exit_that_moved_the_state_of_a_session_with_nothing_open_signals_no_inbox_frame",
+    "a_failed_open_questions_read_fails_the_record_after_the_row_moved_and_signals_nothing",
+    "a_failed_write_signals_nothing"
+  ],
+  "tag": "9fdc5868",
+  "retention_days": 7
+}

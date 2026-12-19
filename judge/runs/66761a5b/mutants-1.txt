@@ -1,0 +1,57 @@
+RAM-GATE FreePhysicalMemory=5621512KB min=524288KB waited=0s at 2026-12-11T04:02:07.288Z
+judgebox run, commit d3f878da407c58d6034672adefe6105d32179112 tree 2958f64871e54f2cb7472f9e20b4af1d3c3f25f0 (card 66761a5b, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/66761a5b/mutants.json m6993 m6994 m6995 m6996 m6997 m6998
+MEM MemAvailable: 10670680 kB
+== control (unmutated): loom lib spawn::prepare::tests::a_windows_cmd_shim_is_spawned_as_node  ran=1 failed=0
+== m6993 cmd-shim-is-never-launched-directly  file=crates/loom/src/spawn/prepare.rs  filter=spawn::prepare::tests::a_windows_cmd_shim_is_spawned_as_node
+-  if !needs_windows_cmd_shim(&bin, platform) {
++  if true {
+m6993 KILLED ran=1 failed=1
+test spawn::prepare::tests::a_windows_cmd_shim_is_spawned_as_node_and_its_entry_with_the_argv_after_it ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 618 filtered out; finished in 0.09s
+thread 'spawn::prepare::tests::a_windows_cmd_shim_is_spawned_as_node_and_its_entry_with_the_argv_after_it' (3192600) panicked at crates/loom/src/spawn/prepare/tests.rs:503:5:
+  left: "<home>/loom-judge/66761a5b-tmp/spawn-prep-shim-3192599/claude.cmd"
+ right: "<home>/loom-judge/66761a5b-tmp/spawn-prep-shim-3192599/node.exe"
+== control (unmutated): loom lib spawn::cmd_shim::tests::an_entry_that_climbs  ran=1 failed=0
+== m6994 cmd-shim-entry-may-leave-its-directory  file=crates/loom/src/spawn/cmd_shim.rs  filter=spawn::cmd_shim::tests::an_entry_that_climbs
+-  if entry != dp0 && !entry.starts_with(&dp0) {
++  if false {
+m6994 KILLED ran=1 failed=1
+test spawn::cmd_shim::tests::an_entry_that_climbs_out_of_the_shim_directory_is_refused ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 618 filtered out; finished in 0.00s
+thread 'spawn::cmd_shim::tests::an_entry_that_climbs_out_of_the_shim_directory_is_refused' (3193655) panicked at crates/loom/src/spawn/cmd_shim/tests.rs:79:5:
+== control (unmutated): loom lib spawn::cmd_shim::tests::a_second_copy  ran=1 failed=0
+== m6995 cmd-shim-accepts-a-second-dispatch-block  file=crates/loom/src/spawn/cmd_shim.rs  filter=spawn::cmd_shim::tests::a_second_copy
+-  let [entry] = entries.as_slice() else {
++  let [entry, ..] = entries.as_slice() else {
+m6995 KILLED ran=1 failed=1
+test spawn::cmd_shim::tests::a_second_copy_of_the_block_is_refused_as_ambiguous ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 618 filtered out; finished in 0.00s
+thread 'spawn::cmd_shim::tests::a_second_copy_of_the_block_is_refused_as_ambiguous' (3194985) panicked at crates/loom/src/spawn/cmd_shim/tests.rs:57:58:
+== control (unmutated): loom lib spawn::cmd_shim::tests::only_a_windows_cmd_or_bat  ran=1 failed=0
+== m6996 bat-is-not-a-shim  file=crates/loom/src/spawn/cmd_shim.rs  filter=spawn::cmd_shim::tests::only_a_windows_cmd_or_bat
+-  || ext.eq_ignore_ascii_case("bat"))
++  || false)
+m6996 KILLED ran=1 failed=1
+test spawn::cmd_shim::tests::only_a_windows_cmd_or_bat_needs_the_shim_path ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 618 filtered out; finished in 0.00s
+thread 'spawn::cmd_shim::tests::only_a_windows_cmd_or_bat_needs_the_shim_path' (3195922) panicked at crates/loom/src/spawn/cmd_shim/tests.rs:94:5:
+== control (unmutated): loom lib spawn::cmd_shim::tests::a_node_exe_beside  ran=1 failed=0
+== m6997 cmd-shim-prefers-the-path-node-over-its-sibling  file=crates/loom/src/spawn/cmd_shim.rs  filter=spawn::cmd_shim::tests::a_node_exe_beside
+-  let node = sibling_node.or(fallback_node)
++  let node = fallback_node.or(sibling_node)
+m6997 KILLED ran=1 failed=1
+test spawn::cmd_shim::tests::a_node_exe_beside_the_shim_wins_over_the_fallback ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 618 filtered out; finished in 0.00s
+thread 'spawn::cmd_shim::tests::a_node_exe_beside_the_shim_wins_over_the_fallback' (3197535) panicked at crates/loom/src/spawn/cmd_shim/tests.rs:26:5:
+  left: "/bin/node"
+ right: "/npm/node.exe"
+== m6998 cmd-shim-launch-drops-the-argv  file=crates/loom/src/spawn/prepare.rs  filter=spawn::prepare::tests::a_windows_cmd_shim_is_spawned_as_node
+-  launched.extend(args);
++  drop(args);
+m6998 KILLED ran=1 failed=1
+test spawn::prepare::tests::a_windows_cmd_shim_is_spawned_as_node_and_its_entry_with_the_argv_after_it ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 618 filtered out; finished in 0.00s
+thread 'spawn::prepare::tests::a_windows_cmd_shim_is_spawned_as_node_and_its_entry_with_the_argv_after_it' (3198617) panicked at crates/loom/src/spawn/prepare/tests.rs:166:68:
+EXIT-mutants=0
+EXIT=0

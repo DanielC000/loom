@@ -1,0 +1,3 @@
+RAM-GATE FreePhysicalMemory=2962560KB min=2621440KB waited=0s at 2026-12-09T11:54:45.325Z
+teardown retry selftest green
+EXIT=0

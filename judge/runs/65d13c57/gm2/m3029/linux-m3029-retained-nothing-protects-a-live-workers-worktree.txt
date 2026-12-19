@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=14995900KB min=2621440KB waited=0s at 2026-12-19T04:10:19.041Z
+OK   m3029-retained-nothing-protects-a-live-workers-worktree  exit=1  killed (rule-3 confirmed) by rest-retained-worktrees-leave-out-a-live-worker-and-name-a-redirected-worktree-as-a-verification-refusal: x (b) only the two stopped workers are listed: the live worker's worktree is left out -- expected [2,["2298c88c-ef34-4f36-a13a-a354368f90c8","8955b7c0  125s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

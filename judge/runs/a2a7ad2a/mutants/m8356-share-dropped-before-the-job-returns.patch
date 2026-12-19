@@ -1,0 +1,15 @@
+diff --git a/crates/loom-store/src/home_job.rs b/crates/loom-store/src/home_job.rs
+index ed4753a87..3019c62de 100644
+--- a/crates/loom-store/src/home_job.rs
++++ b/crates/loom-store/src/home_job.rs
+@@ -39,9 +39,8 @@ pub async fn run_in_home<T: Send + 'static>(
+     stage: &'static str,
+     job: impl FnOnce(Arc<dyn HomeAssert>) -> T + Send + 'static,
+ ) -> Result<T, HomeJobError> {
+-    let share = home.claim();
++    drop(home.claim());
+     let run = move || {
+-        let _share = share;
+         home.assert(stage).map_err(HomeJobError::Refused)?;
+         Ok(job(home))
+     };

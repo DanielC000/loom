@@ -1,0 +1,17 @@
+sourceTree=08375e2fe9275c1215b36bd34f9a4e0741f73b35
+snapshotTree=d6d72a03e3ba2acf06f30702dcc1669896f126b0
+jobsPlanned=1
+mode=cargo
+tag=a2a7ad2a-r3-m8431
+oses=windows
+packages=loom
+locked=true
+testFilter=a_permanent_delete_over_a_swapped_home
+expectTests=a_permanent_delete_over_a_swapped_home_is_refused_by_the_boots_pin_and_deletes_nothing
+expectOses=windows
+coverage=PARTIAL, the listed packages or filter only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+windows-cargo	EXIT=101	tests=0 passed, 1 failed, 0 ignored	failedTests=a_permanent_delete_over_a_swapped_home_is_refused_by_the_boots_pin_and_deletes_nothing	fileSymlink=ok	dirSymlink=ok	junction=ok	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=7a3a47007add7e1bfd2d525ae4c29494b0801573	run=50173799928.1

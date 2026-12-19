@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7085-the-withheld-nudge-names-no-reset-route",
+  "firstPass": "killed",
+  "scenario": "db-boot-sweep-files-one-finalize-withheld-event-and-nudge-per-break-not-per-worker-or-boot-and-files-again-after-a-repair",
+  "check": "boot 1: ONE nudge to the live manager, naming the project, the unreadable record, the checkout-first order and the reset route -- expected [1,true,true,true,true] got [1,true,true,true,false]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "boot 1: ONE nudge to the live manager, naming the project, the unreadable record, the checkout-first order and the reset route -- expected [1,true,true,true,true] got [1,true,true,true,false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "boot 1: ONE nudge to the live manager, naming the project, the unreadable record, the checkout-first order and the reset route -- expected [1,true,true,true,true] got [1,true,true,true,false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "87b23935bd2a469eadcc2e27cf93d8fd189d8971",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-12T10:27:09.817Z"
+ }
+]

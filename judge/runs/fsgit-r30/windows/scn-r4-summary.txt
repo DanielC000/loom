@@ -1,0 +1,4 @@
+Copied by Write from the gated-run log of tip d3b12a0bf6c2329068246a95bb74f167aa986a3d (the full log stayed in scratch; the scenario file is unchanged since). Supersedes scn-r3-summary.txt, which ran the throwing waits. Command: node judge/run.mjs --filter boot-sweep-keeps-a-worker-landed-on-main,boot-sweep-finalizes-a-worker-landed-on-main-when-no-watermark
+RAM-GATE FreePhysicalMemory=6330712KB min=2621440KB waited=0s at 2026-12-09T03:07:25.575Z
+3/3 scenarios green, 20 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+EXIT=0

@@ -1,0 +1,29 @@
+// PROBE (never evidence): timeline of a held kickoff worker's busy/turnSeq/engineSessionId and the manager's notices.
+import { waitFor } from "../lib/client.mjs";
+import { events } from "../lib/fsgit.mjs";
+import { S } from "../lib/runner.mjs";
+
+const KICKOFF = `FAKE:HOLD_CONFIRM 400000 FAKE:LATE_TRANSCRIPT small kickoff`;
+const tags = (c, id) => c.promptsOf(id).flatMap((p) => [...p.matchAll(/\[loom:[a-z-]+\]/g)].map((m) => m[0]));
+
+export default [
+  S("probe-r12-holdoff-timeline", "probe", [], async (c) => {
+    const mgr = await c.manager(await c.project(c.uniq("hold"), { config: { orchestration: { maxConcurrentWorkers: 2 } } }));
+    const w = await c.worker(mgr, { title: "feat(judge): probe", kickoffPrompt: KICKOFF });
+    const t0 = Date.now();
+    const line = [];
+    let last = "";
+    for (let i = 0; i < 100; i++) {
+      const r = await c.sessionRow(w.id);
+      const evs = (await events(c, mgr, "session_message_gave_up")).filter((e) => e.workerSessionId === w.id).map((e) => e.detail?.outcome);
+      const cur = JSON.stringify({ busy: r?.busy, turn: r?.turnSeq, eng: !!r?.engineSessionId, mgr: tags(c, mgr.sess.id), wk: tags(c, w.id), evs });
+      if (cur !== last) { line.push(`${Math.round((Date.now() - t0) / 1000)}s ${cur}`); last = cur; }
+      await new Promise((res) => setTimeout(res, 2000));
+    }
+    const notices = c.promptsOf(mgr.sess.id).flatMap((p) => p.split("[loom:worker-spawn-broken]").slice(1).map((s) => s.slice(0, 420)));
+    const esc = (await events(c, mgr, "kickoff_confirm_escalated")).map((e) => `${e.ts} ${JSON.stringify(e.detail)}`);
+    c.check("probe timeline", false, line.join(" | "));
+    c.check("probe notices", false, JSON.stringify(notices));
+    c.check("probe escalations", false, JSON.stringify(esc));
+  }, { own: true, env: { LOOM_GIVE_UP_HOLD_MS: "3000", JUDGE_FAKE_NO_BOOT_TRANSCRIPT: "empty" } }),
+];

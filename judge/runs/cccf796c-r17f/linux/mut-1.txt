@@ -1,0 +1,6 @@
+RAM-GATE MemAvailable=7461708KB min=2621440KB waited=0s at 2026-12-01T14:07:58.617Z
+OK   m3801-a-halted-successor-that-reaches-ready-has-its-fleet-reclaimed  exit=1  killed (rule-3 confirmed) by db-halted-recycle-a-halted-successor-that-reaches-ready-after-the-unresolved-alert-resolves-it-and-the-fleet-stays-split: x exactly one resolved event is filed under the predecessor naming the successor -- expected [1,{"successorId":"726b10fc-0d0d-4692-941b-622c056a1891"}  150s
+OK   m3802-the-halted-watch-files-its-unresolved-alert-under-another-kind  exit=1  killed (rule-3 confirmed) by db-halted-recycle-a-halted-successor-that-reaches-ready-after-the-unresolved-alert-resolves-it-and-the-fleet-stays-split: x (setup) one unresolved alert names the silent successor, the live predecessor and the timeout, halted -- expected [1,{"deadSuccessorId":"27847e37-08  201s
+
+2/2 mutants killed (rule-3 confirmed) [2 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

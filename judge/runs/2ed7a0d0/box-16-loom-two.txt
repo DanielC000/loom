@@ -1,0 +1,30 @@
+RAM-GATE FreePhysicalMemory=32823264KB min=524288KB waited=0s at 2026-12-19T06:36:17.415Z
+judgebox run, commit 0b6a505ab026e6130a2c3ac21f9c2b83748c571b tree 6a70a92b8b6a177e4476a1ad7c7388ef801c45eb (card 2ed7a0d0, leg loom-two, fresh git archive via box-cargo-leg.sh, --locked, nice 10)
+DISK-FREE-KB 102799412
+MEM MemAvailable: 11076544 kB
+   Compiling loom-fspath v0.0.0 (<home>/loom-judge/2ed7a0d0-loom-two-0b6a505ab026/crates/loom-fspath)
+   Compiling loom-pty v0.0.0 (<home>/loom-judge/2ed7a0d0-loom-two-0b6a505ab026/crates/loom-pty)
+   Compiling loom-sqlite-handle v0.0.0 (<home>/loom-judge/2ed7a0d0-loom-two-0b6a505ab026/crates/loom-sqlite-handle)
+   Compiling loom-authz v0.0.0 (<home>/loom-judge/2ed7a0d0-loom-two-0b6a505ab026/crates/loom-authz)
+   Compiling loom-contract v0.0.0 (<home>/loom-judge/2ed7a0d0-loom-two-0b6a505ab026/crates/loom-contract)
+   Compiling loom v0.0.0 (<home>/loom-judge/2ed7a0d0-loom-two-0b6a505ab026/crates/loom)
+   Compiling loom-session v0.0.0 (<home>/loom-judge/2ed7a0d0-loom-two-0b6a505ab026/crates/loom-session)
+   Compiling loom-skills v0.0.0 (<home>/loom-judge/2ed7a0d0-loom-two-0b6a505ab026/crates/loom-skills)
+   Compiling loom-setup-host v0.0.0 (<home>/loom-judge/2ed7a0d0-loom-two-0b6a505ab026/crates/loom-setup-host)
+   Compiling loom-store v0.0.0 (<home>/loom-judge/2ed7a0d0-loom-two-0b6a505ab026/crates/loom-store)
+   Compiling loom-keys v0.0.0 (<home>/loom-judge/2ed7a0d0-loom-two-0b6a505ab026/crates/loom-keys)
+   Compiling loom-engine v0.0.0 (<home>/loom-judge/2ed7a0d0-loom-two-0b6a505ab026/crates/loom-engine)
+   Compiling loom-mcp v0.0.0 (<home>/loom-judge/2ed7a0d0-loom-two-0b6a505ab026/crates/loom-mcp)
+   Compiling loom-gateway v0.0.0 (<home>/loom-judge/2ed7a0d0-loom-two-0b6a505ab026/crates/loom-gateway)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2m 38s
+     Running unittests src/lib.rs (<home>/loom-judge/2ed7a0d0-target/debug/deps/loom-d4c6d81e9ff8f20a)
+
+running 2 tests
+test resume::tests::recycle_settle::halted::a_halted_successor_that_dies_before_ready_is_reclaimed_by_the_watch_and_the_predecessor_is_never_stopped ... ok
+test resume::tests::recycle_settle::halted::a_live_watch_files_nothing_more_once_a_reattempt_has_finished_the_hand_back ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 1319 filtered out; finished in 8.13s
+
+EXIT-loom-two=0
+EXIT-leg-loom-two=0
+EXIT=0

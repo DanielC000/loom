@@ -1,0 +1,17 @@
+diff --git a/crates/loom/src/rate_limit/clear.rs b/crates/loom/src/rate_limit/clear.rs
+index 446347d50..d9034f799 100644
+--- a/crates/loom/src/rate_limit/clear.rs
++++ b/crates/loom/src/rate_limit/clear.rs
+@@ -132,11 +132,11 @@ impl<H: RateLimitHost + 'static> Inner<H> {
+         let was_parked =
+             session.rate_limited_until.is_some() || session.rate_limit_deadline.is_some() || session.rate_limit_bailed_at.is_some();
+         let had_latch = self.had_hit().await;
++        self.lift_park(id).await.map_err(|error| error.to_string())?;
+         if let Err(message) = self.drop_record().await {
+             tracing::error!(session = id, %message, "[usage] the session's clear refused: the usage record could not be cleared, so its park was left as it was");
+             return Err(message);
+         }
+-        self.lift_park(id).await.map_err(|error| error.to_string())?;
+         self.resume(id, session.role.as_deref()).await.map_err(|error| error.to_string())?;
+         if was_parked {
+             self.note(id, "rate_limit_recovered", "manual_session_clear").await;

@@ -1,0 +1,70 @@
+[
+ {
+  "id": "m3663-the-idle-classifier-no-longer-leaves-a-usage-capped-worker-out-of-the-managers-unreported-count",
+  "firstPass": "crash-or-error-only",
+  "scenario": "manager-idle-message-names-a-usage-capped-worker-as-neither-unreported-nor-absent",
+  "check": null,
+  "error": "Error: timed out waiting for session d23e5ab1-3a28-4750-9fde-f4be0acf5386 calm |     at waitFor (fil<repo>/judge/lib/client.mjs:30:9) |     at async calm (fil<repo>/judge/lib/idle.mjs:10:3) |     at a",
+  "confirmation": null,
+  "judgeSha": "bb5fbeb5391dd87438863f85f88b345bfb97d1ac",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-01T02:20:23.591Z"
+ },
+ {
+  "id": "m3668-a-settled-merge-op-is-never-evicted-from-the-workers-row",
+  "firstPass": "crash-or-error-only",
+  "scenario": "idle-notice-for-a-worker-whose-merge-just-settled-or-was-evicted-is-the-did-not-report-copy-not-the-merge-parked-one",
+  "check": null,
+  "error": "Error: timed out waiting for the marker reaching the manager |     at waitFor (fil<repo>/judge/lib/client.mjs:30:9) |     at async drained (fil<repo>/judge/lib/idle.mjs:30:3) |     at async Object.run",
+  "confirmation": null,
+  "judgeSha": "bb5fbeb5391dd87438863f85f88b345bfb97d1ac",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-01T02:20:23.591Z"
+ },
+ {
+  "id": "m3669-a-landing-also-drops-a-queued-message-its-worker-sent-without-a-report-id",
+  "firstPass": "killed",
+  "scenario": "landing-a-worker-keeps-a-queued-message-it-sent-that-carries-no-report-id-and-drops-its-tagged-report-copy",
+  "check": "(a) the message the worker sent without a report id is still held, once -- expected 1 got 0",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(a) the message the worker sent without a report id is still held, once -- expected 1 got 0",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(a) the message the worker sent without a report id is still held, once -- expected 1 got 0",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "bb5fbeb5391dd87438863f85f88b345bfb97d1ac",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-01T02:20:23.591Z"
+ }
+]

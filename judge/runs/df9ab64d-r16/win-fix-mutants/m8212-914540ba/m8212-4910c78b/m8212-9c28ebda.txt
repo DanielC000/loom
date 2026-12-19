@@ -1,0 +1,42 @@
+judge: target=unset elements=2 daemon=C:\hostedtoolcache\windows\node\22.24.0\x64\node.exe D:\a\loom\loom\packages\daemon\.judge-mutant-m8212-shell-terminal-log-stream-has-no-error-listener\index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+FAIL  rest-a-host-shell-whose-log-cannot-be-opened-keeps-running-and-the-daemon-survives  when the daemon's logs directory is replaced by a file, a host shell started afterwards is still accepted and stays listed alive, the daemon stays up and answers, it reports the failed log, and a shell started with the logs directory back gets its log file (the shell leg of the TS test, which spawns a shell, where the agent scenario below drives an agent session)  (5 checks, 17102ms)
+        x (3) the shell is still listed alive after its log broke -- expected true got undefined
+        x (4) the daemon process is still the one that was running -- expected [null,8608] got [{"code":1,"sig":null},8608]
+        x (4) and it still answers -- expected 200 got 0
+        x (5, premise) the failure was induced: the daemon reports the shell's log stream error --  file or directory, open '<home>\AppData\Local\Temp\lj-ZookTQ\h\logs\acc93239-faf4-46ff-b9a1-36d6b34c14d6.log'] {
+  errno: -4058,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '<home>\\AppData\\Local\\Temp\\lj-ZookTQ\\h\\logs\\acc93239-faf4-46ff-b9a1-36d6b34c14d6.log'
+}
+
+        ! TypeError: fetch failed |     at node:internal/deps/undici/undici:15503:13 |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5) |     at async globalThis.fetch (file:///D:/a/loom/loom/judge/lib/coverage.mjs:34:17) | the daemon exited (code 1, signal null); stderr tail: ill not run again; add one under Settings if you use a shared vault
+[vault-versioner] project 4a0ba84c-937e-4a84-acb7-3fd33455b5db vault (<home>\AppData\Local\Temp\lj-ZookTQ\h) is an operational/daemon-home dir (loom.db/worktrees/LOOM_HOME) — skipping; not a docs vault.
+[crashlog] fatal uncaughtException: [Error: ENOENT: no such file or directory, open '<home>\AppData\Local\Temp\lj-ZookTQ\h\logs\acc93239-faf4-46ff-b9a1-36d6b34c14d6.log'] {
+  errno: -4058,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '<home>\\AppData\\Local\\Temp\\lj-ZookTQ\\h\\logs\\acc93239-faf4-46ff-b9a1-36d6b34c14d6.log'
+}
+
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 5 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:7216) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] rest-a-host-shell-whose-log-cannot-be-opened-keeps-running-and-the-daemon-survives: the daemon exited (code 1, signal null); stderr tail: ill not run again; add one under Settings if you use a shared vault
+[vault-versioner] project 4a0ba84c-937e-4a84-acb7-3fd33455b5db vault (<home>\AppData\Local\Temp\lj-ZookTQ\h) is an operational/daemon-home dir (loom.db/worktrees/LOOM_HOME) — skipping; not a docs vault.
+[crashlog] fatal uncaughtException: [Error: ENOENT: no such file or directory, open '<home>\AppData\Local\Temp\lj-ZookTQ\h\logs\acc93239-faf4-46ff-b9a1-36d6b34c14d6.log'] {
+  errno: -4058,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '<home>\\AppData\\Local\\Temp\\lj-ZookTQ\\h\\logs\\acc93239-faf4-46ff-b9a1-36d6b34c14d6.log'
+}
+
+[diag] rest-a-host-shell-whose-log-cannot-be-opened-keeps-running-and-the-daemon-survives: kept D:\a\loom\loom\out-kept-failures-windows-m8212-shell-terminal-log-stream-has-no-error-listener\rest-a-host-shell-whose-log-cannot-be-opened-keeps-running-and-the-daemon-surviv-1797512743666.log
+
+EXIT=1

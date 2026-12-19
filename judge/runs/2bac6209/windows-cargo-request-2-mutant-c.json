@@ -1,0 +1,13 @@
+{
+  "mode": "cargo",
+  "oses": ["windows"],
+  "packages": ["loom-engine", "loom"],
+  "testFilter": ["a_windows_path_keeps", "a_windows_home_keeps"],
+  "expectTests": [
+    "fspath::tests::a_windows_path_keeps_the_trailing_dots_and_spaces_of_its_segments_as_node_does",
+    "env::tests::a_windows_home_keeps_a_trailing_dot_or_space_in_its_name_and_its_sibling_dirs"
+  ],
+  "expectOses": ["windows"],
+  "tag": "home-normalised-once-r2-mutant-c",
+  "retention_days": 7
+}

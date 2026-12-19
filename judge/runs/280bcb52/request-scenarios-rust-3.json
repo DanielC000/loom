@@ -1,0 +1,10 @@
+{
+  "mode": "scenarios",
+  "oses": ["windows", "linux"],
+  "target": "rust",
+  "scenarios": [
+    "rest-connection-save-refuses-to-create-the-secret-key-over-a-sealed-row"
+  ],
+  "tag": "scenarios",
+  "retention_days": 7
+}

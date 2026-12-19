@@ -1,0 +1,6 @@
+diff --git a/judge/lib/runner.mjs b/judge/lib/runner.mjs
+--- a/judge/lib/runner.mjs
++++ b/judge/lib/runner.mjs
+@@ -283 +283 @@
+-        if (leaked) Object.assign(res, { ok: false, error: res.error ? `${res.error} | ${leaked}` : leaked, teardownFailure: null });
++        if (leaked) Object.assign(res, { ok: false, error: res.error ? `${res.error} | ${leaked}` : leaked });

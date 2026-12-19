@@ -1,0 +1,6 @@
+{
+  "mode": "mutants",
+  "oses": ["linux", "windows"],
+  "tag": "c570c086-r12c-mut",
+  "mutants": ["m8701*", "m8702*", "m8751*", "m8710*"]
+}

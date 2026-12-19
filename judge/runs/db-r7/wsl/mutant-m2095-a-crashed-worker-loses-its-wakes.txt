@@ -1,0 +1,14 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  db-a-ending-a-worker-on-purpose-cancels-its-wakes-and-a-crash-does-not  a worker stopped by its manager, a worker reported done with no changes and every worker stopped by the emergency kill each lose their pending wakes and get one worker_retired event with the reason and the count cancelled, while a worker whose engine crashes keeps its wake, files no worker_retired event and is resumed when the wake falls due  (9 checks, 180945ms)
+        x a crash: the wake is kept and no worker_retired event is filed -- expected [1,0] got [0,0]
+        ! Error: timed out waiting for a new engine boot of 9047204d-c79c-49a0-8f85-dcfcf508194e |     at waitFor (file://<home>/loom-rust/judge/lib/client.mjs:30:9) |     at async own.own [as run] (file://<home>/loom-rust/judge/scenarios/b1-db-r7-retire.mjs:42:5) |     at async runScenarios (file://<home>/loom-rust/judge/lib/runner.mjs:228:9)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 9 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+
+--- stderr ---
+(node:7131) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

@@ -1,0 +1,14 @@
+# test: -p loom-gateway --lib project_routes::
+diff --git a/a/crates/loom-gateway/src/project_routes.rs b/b/crates/loom-gateway/src/project_routes.rs
+index 81faea8..6d7b817 100644
+--- a/a/crates/loom-gateway/src/project_routes.rs
++++ b/b/crates/loom-gateway/src/project_routes.rs
+@@ -128,7 +128,7 @@ async fn backed_up_delete(state: &AppState, id: &str, action: ProjectAction, con
+     if deleted.questions_changed {
+         state.fleet.broadcast(&json!({ "t": "questions" }));
+     }
+-    for (root, what) in [(&dirs.archives, "archives"), (&dirs.work, "work")] {
++    for (root, what) in [(&dirs.archives, "archives"); 0] {
+         match remove_project_dir(root, id).await {
+             Removal::Removed => {}
+             other => tracing::warn!(project = id, what, outcome = ?other, "the project directory was left on disk"),

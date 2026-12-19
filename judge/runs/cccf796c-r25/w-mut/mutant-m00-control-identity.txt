@@ -1,0 +1,19 @@
+judge: target=unset elements=2 daemon=C:\hostedtoolcache\windows\node\22.24.0\x64\node.exe D:\a\loom\loom\packages\daemon\.judge-mutant-m00-control-identity\index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+PASS  db-platform-prompt-migration-refreshes-an-unedited-prior-prompt-leaves-an-edited-one-and-never-runs-twice  on a dev install the seeded platform prompts carry no phase-gated sentence and the one-shot marker is stamped; an unedited Lead holding the prior phase-NOTE text is refreshed to the seeded text while an edited Auditor is left alone and the marker is stamped; with the marker present a prior-text Lead is left as it is  (10 checks, 3205ms)
+PASS  db-a-merge-through-the-rest-route-leaves-one-settled-pass-row-for-the-workers-merge-key  a worker merged only through the REST merge route has no pending_gate_ops row before the call and exactly one settled row with a pass verdict under its merge key after it, and the merge landed  (3 checks, 29238ms)
+PASS  db-the-seeded-platform-prompts-refresh-to-the-current-text-from-every-earlier-shipped-value-and-an-edited-or-foreign-prompt-is-left-alone  on a dev install an agent holding any earlier shipped Lead or Auditor prompt is refreshed to the current text on the next boot, while an edited prompt, a from-scratch prompt and a same-named agent of another project stay as they are  (16 checks, 7304ms)
+PASS  db-a-database-with-the-old-topics-table-and-startup-prompt-column-opens-in-place-and-the-bundled-profiles-seed-once  a database holding only an old topics table and a profiles table with a startup_prompt column opens in place with the topic as an agent, the prompt as the profile's description and a null profile on the agent, a second boot changes nothing, and the bundled profiles carry their roles and opt-in flags without duplicates  (8 checks, 3086ms)
+PASS  db-a-worker-spawned-over-skills-with-permission-frontmatter-gets-one-warning-naming-exactly-those-skills-and-fields  a worker spawned in a repo with a clean skill and three skills carrying allowed-tools, hooks or both gets one skill_permission_frontmatter_warning event naming the three with exactly their fields and not the clean one, and the repo's manager gets none  (4 checks, 6332ms)
+PASS  db-companion-lang-and-voice-commands-write-the-per-route-preference-row-keep-each-others-field-and-answer-a-usage-line-when-malformed  the owner's /lang and /voice in the in-app chat answer an acknowledgement and write one preference row that the read route lists, a later command keeps the other field, a malformed command answers its usage line and writes nothing, and an unknown /word is still sent to the companion as a turn  (13 checks, 4672ms)
+PASS  db-the-memory-duplicate-ticker-files-one-card-updates-it-in-place-keeps-a-closed-pairs-reviewed-and-resurfaces-an-edited-pair  on a daemon with a short ticker interval a near-duplicate pair of project memory notes is reported on one board card, a second pair updates that same card, a card moved to the terminal column stays closed with no new card while no note changed, and an edited note brings its pair back on a new card  (6 checks, 11116ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+7/7 scenarios green, 60 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:6660) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=0

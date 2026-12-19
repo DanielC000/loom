@@ -1,0 +1,48 @@
+PASS  keygen: public line is a single ssh-ed25519 line
+PASS  keygen: the private key re-parses and is never part of the public line
+PASS  createHost: stored with its own dedicated connection
+PASS  createHost: private key is readable only through the key seam, never on the host view
+PASS  createHost: duplicate name refused
+PASS  createHost: a shell-metacharacter work dir is refused (and no row written)
+PASS  pass: outcome pass, where stamped host:<id>
+PASS  pass: the tracked file was extracted from the git archive
+PASS  pass: untracked .env never reached the host (test ! -e .env succeeded)
+PASS  pass: no home path, user, hostname, address or key text in the stored log or tail (corpus contained them) leaks=[]
+PASS  pass: the corpus really did print identity (placeholders present)
+PASS  slow-open: the archive still arrives when git exits before the ssh channel opens
+PASS  fail: non-zero exit is a fail with the status, never a pass
+PASS  host-lost: a killed ssh link yields host-lost, passed:false
+PASS  pin: a mismatching host key is refused, nothing executed
+PASS  host-busy: a RAM floor the host cannot meet yields host-busy and the command never ran
+PASS  refused: an unknown sha never leaves the machine
+PASS  refused: a ref name (not a full committed sha) is refused
+PASS  cancel: precondition — the run's sleep 62 is alive before the cancel
+PASS  cancel: outcome cancelled
+PASS  cancel: the run's OWN process group was killed (its sleep 62 is gone)
+PASS  cancel: an unrelated process (not in the run's group) is still alive after the kill
+PASS  timeout: a run whose command started and then outlived its timeout is a fail (timedOut), never a pass
+PASS  timeout: the run's group was killed (its sleep 64 is gone)
+PASS  drop-link: precondition — the command started (sleep 65 alive)
+PASS  drop-link: outcome host-lost, never a pass
+PASS  drop-link: the runner's hangup handler killed the run's group (sleep 65 is gone)
+PASS  kills: the unrelated process is STILL alive after the cancel, timeout and drop-link kills
+PASS  flock: precondition — the first client's command started and holds the only lane
+PASS  flock: a second client on the same single lane is host-busy, never run
+PASS  flock: the holder is still running (the refusal did not disturb it)
+PASS  flock: after the holder is cancelled its lane is free again
+PASS  flock: the freed lane admits the next client
+PASS  doctor: reachable + pin PASS, shell POSIX, work dir writable, ok overall
+PASS  doctor: every non-PASS check carries a fix
+PASS  doctor: a pin mismatch is a FAIL with a fix
+PASS  lanes: exactly the cap (2) of host A is running; the rest queue
+PASS  lanes: another host runs to completion while A's lanes are full
+PASS  lanes: snapshot shows per-host occupancy additively (2 running, 3 queued)
+PASS  lanes: a queued op is cancelled without ever starting
+PASS  lanes: releasing frees the next queued ops in FIFO order
+PASS  lanes: never more than the declared cap running on one host
+PASS  removeHost: host row and its dedicated connection are gone
+
+ALL PASS
+
+---time
+hosts-remote-run 38.62s

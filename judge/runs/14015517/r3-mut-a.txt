@@ -1,0 +1,23 @@
+RAM-GATE FreePhysicalMemory=2907720KB min=524288KB waited=0s at 2026-12-11T00:52:16.294Z
+judgebox run, commit 74a2144bf3f8ad51b019cb85644dfbba60e64c9b tree aa0958a20743700b032bcef242e1ce3c6ea99135 (card 14015517, leg mutants2, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 10175240 kB
+== control (unmutated): loom-contract lib every_code_point_is_stripped_and_projected  ran=1 failed=0
+== m6951 one-confusable-table-entry-is-dropped  file=crates/loom-contract/src/current_plan/neutralise.rs  filter=every_code_point_is_stripped_and_projected
+-      FRAME_CONFUSABLES.binary_search_by_key(&cp, |&(source, _)| source).ok().map(|at| FRAME_CONFUSABLES[at].1)
++      FRAME_CONFUSABLES.binary_search_by_key(&cp, |&(source, _)| source).ok().filter(|_| cp != 0x043e).map(|at| FRAME_CONFUSABLES[at].1)
+m6951 KILLED ran=1 failed=1
+test current_plan::neutralise::tests::every_code_point_is_stripped_and_projected_exactly_as_the_ts_function_does ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 388 filtered out; finished in 9.12s
+thread 'current_plan::neutralise::tests::every_code_point_is_stripped_and_projected_exactly_as_the_ts_function_does' (2157632) panicked at crates/loom-contract/src/current_plan/neutralise/tests.rs:376:5:
+== control (unmutated): loom-contract lib a_mark_of_every_kind  ran=1 failed=0
+== m6952 an-enclosing-and-a-spacing-mark-are-not-marks  file=crates/loom-contract/src/current_plan/neutralise.rs  filter=a_mark_of_every_kind
+-      matches!(get_general_category(c), NonspacingMark | SpacingMark | EnclosingMark)
++      matches!(get_general_category(c), NonspacingMark)
+m6952 KILLED ran=1 failed=1
+test current_plan::neutralise::tests::a_mark_of_every_kind_and_a_confusable_found_only_after_nfkd_are_seen_through ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 388 filtered out; finished in 0.00s
+thread 'current_plan::neutralise::tests::a_mark_of_every_kind_and_a_confusable_found_only_after_nfkd_are_seen_through' (2158348) panicked at crates/loom-contract/src/current_plan/neutralise/tests.rs:267:5:
+  left: "[\u{20dd}loom:x]"
+ right: "\\[\u{20dd}loom:x]"
+EXIT-mutants2=0
+EXIT=0

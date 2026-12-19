@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=13615408KB min=2621440KB waited=3s at 2026-12-04T19:31:31.466Z
+OK   m4803-fleet-upsert-drops-modal-hold-and-drain-block  exit=1  killed (rule-3 confirmed) by ws-fleet-deltas: x golden upsert-session-keys -- ws-fleet-deltas.upsert-session-keys.json  33s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

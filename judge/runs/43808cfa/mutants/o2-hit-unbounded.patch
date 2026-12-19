@@ -1,0 +1,13 @@
+diff --git a/crates/loom-engine/src/claude_usage.rs b/crates/loom-engine/src/claude_usage.rs
+index cf98ca5ac..2d98f6d23 100644
+--- a/crates/loom-engine/src/claude_usage.rs
++++ b/crates/loom-engine/src/claude_usage.rs
+@@ -119,7 +119,7 @@ impl ClaudeUsageFile {
+     /// ECMAScript time range is refused (`InvalidInput`), as `toISOString` throws on it; `now_ms` is bounded the same way. A record that exists but cannot be read, or is
+     /// a symlink, is refused and nothing is written: starting from empty would drop a known reset. A directory, FIFO or oversize file in the way is replaced (a directory fails to).
+     pub fn record(&self, now_ms: i64, resets_at_seconds: Option<f64>) -> io::Result<()> {
+-        let hit_at = iso_in_range(now_ms)?;
++        let hit_at = iso_from_millis(now_ms);
+         let resets_at = resets_at_seconds.filter(|seconds| seconds.is_finite()).map(reset_iso).transpose()?;
+         let _write = WRITE_LOCK.lock().unwrap_or_else(PoisonError::into_inner);
+         let mut state = base_record(self.read())?;

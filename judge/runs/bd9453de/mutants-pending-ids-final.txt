@@ -1,0 +1,215 @@
+RAM-GATE FreePhysicalMemory=3095996KB min=524288KB waited=0s at 2026-12-07T03:33:33.349Z
+judgebox run, commit 08f75594cbd5b97e90ad4664d22bd2e02b5751a0 tree 4edeb5e6ca8b115056b069dbc2b858ceb2bae974 (card bd9453de, leg pmutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/bd9453de/mutants-pending-ids.json 
+MEM MemAvailable: 11460108 kB
+== control (unmutated): loom-engine lib env::tests  ran=35 failed=0
+== m5917 claudecode-reaches-the-session  file=crates/loom-engine/src/env.rs  filter=env::tests
+-  key == "CLAUDECODE"
++  false
+m5917 KILLED ran=35 failed=1
+test env::tests::claude_code_vars_are_scrubbed_from_the_daemon_env_but_a_session_env_entry_re_adds_them ... FAILED
+test result: FAILED. 34 passed; 1 failed; 0 ignored; 0 measured; 43 filtered out; finished in 0.00s
+thread 'env::tests::claude_code_vars_are_scrubbed_from_the_daemon_env_but_a_session_env_entry_re_adds_them' (35645) panicked at crates/loom-engine/src/env/tests.rs:101:5:
+== m5918 the-claude-code-prefix-reaches-the-session  file=crates/loom-engine/src/env.rs  filter=env::tests
+-  key.starts_with("CLAUDE_CODE_")
++  false
+m5918 KILLED ran=35 failed=1
+test env::tests::claude_code_vars_are_scrubbed_from_the_daemon_env_but_a_session_env_entry_re_adds_them ... FAILED
+test result: FAILED. 34 passed; 1 failed; 0 ignored; 0 measured; 43 filtered out; finished in 0.00s
+thread 'env::tests::claude_code_vars_are_scrubbed_from_the_daemon_env_but_a_session_env_entry_re_adds_them' (35798) panicked at crates/loom-engine/src/env/tests.rs:102:5:
+== m5919 the-mcp-token-reaches-the-session  file=crates/loom-engine/src/env.rs  filter=env::tests
+-  || key == MCP_TOKEN_ENV_VAR
++  
+m5919 KILLED ran=35 failed=1
+test env::tests::the_daemon_only_vars_never_reach_a_session ... FAILED
+test result: FAILED. 34 passed; 1 failed; 0 ignored; 0 measured; 43 filtered out; finished in 0.00s
+thread 'env::tests::the_daemon_only_vars_never_reach_a_session' (35966) panicked at crates/loom-engine/src/env/tests.rs:131:9:
+== m5920 the-codex-provider-key-reaches-the-session  file=crates/loom-engine/src/env.rs  filter=env::tests
+-  || key == CODEX_PROVIDER_KEY_ENV_VAR
++  
+m5920 KILLED ran=35 failed=1
+test env::tests::the_daemon_only_vars_never_reach_a_session ... FAILED
+test result: FAILED. 34 passed; 1 failed; 0 ignored; 0 measured; 43 filtered out; finished in 0.00s
+thread 'env::tests::the_daemon_only_vars_never_reach_a_session' (36119) panicked at crates/loom-engine/src/env/tests.rs:131:9:
+== m5921 the-boot-only-vars-reach-the-session  file=crates/loom-engine/src/env.rs  filter=env::tests
+-  || BOOT_ONLY_ENV_VARS.contains(&key)
++  
+m5921 KILLED ran=35 failed=1
+test env::tests::the_daemon_only_vars_never_reach_a_session ... FAILED
+test result: FAILED. 34 passed; 1 failed; 0 ignored; 0 measured; 43 filtered out; finished in 0.00s
+thread 'env::tests::the_daemon_only_vars_never_reach_a_session' (36272) panicked at crates/loom-engine/src/env/tests.rs:131:9:
+== m5922 the-openai-pass-mode-scrubs  file=crates/loom-engine/src/env.rs  filter=env::tests
+-  if input.openai == OpenAiMode::Scrub {
++  if input.openai != OpenAiMode::Off {
+m5922 KILLED ran=35 failed=2
+test env::tests::the_openai_pass_mode_forwards_the_four_names ... FAILED
+test env::tests::the_openai_scrub_is_independent_of_the_anthropic_one ... FAILED
+test result: FAILED. 33 passed; 2 failed; 0 ignored; 0 measured; 43 filtered out; finished in 0.00s
+thread 'env::tests::the_openai_pass_mode_forwards_the_four_names' (36438) panicked at crates/loom-engine/src/env/tests.rs:300:9:
+thread 'env::tests::the_openai_scrub_is_independent_of_the_anthropic_one' (36440) panicked at crates/loom-engine/src/env/tests.rs:276:5:
+== m5923 the-posix-config-dir-match-is-case-insensitive  file=crates/loom-engine/src/env.rs  filter=env::tests
+-  EnvPlatform::Posix => key == "CLAUDE_CONFIG_DIR",
++  EnvPlatform::Posix => key.to_uppercase() == "CLAUDE_CONFIG_DIR",
+m5923 KILLED ran=35 failed=2
+test env::tests::on_posix_only_the_exact_case_is_dropped ... FAILED
+test env::tests::the_platform_rule_for_the_config_dir_key ... FAILED
+test result: FAILED. 33 passed; 2 failed; 0 ignored; 0 measured; 43 filtered out; finished in 0.00s
+thread 'env::tests::on_posix_only_the_exact_case_is_dropped' (36578) panicked at crates/loom-engine/src/env/tests.rs:373:5:
+  left: None
+ right: Some("/e2")
+thread 'env::tests::the_platform_rule_for_the_config_dir_key' (36594) panicked at crates/loom-engine/src/env/tests.rs:384:5:
+== control (unmutated): loom-engine lib argv::tests  ran=14 failed=0
+== m5924 the-system-prompt-flag-is-dropped  file=crates/loom-engine/src/argv.rs  filter=argv::tests
+-  push_flag(&mut args, "--append-system-prompt", LOOM_PASTED_CONTENT_SYSTEM_PROMPT);
++  
+m5924 KILLED ran=14 failed=3
+test argv::tests::a_fully_loaded_spawn_orders_every_flag ... FAILED
+test argv::tests::a_plain_spawn_is_settings_mode_system_prompt_then_the_strict_mcp_pair ... FAILED
+test argv::tests::the_system_prompt_is_the_one_ts_constant_on_every_spawn_kind ... FAILED
+thread 'argv::tests::a_fully_loaded_spawn_orders_every_flag' (36848) panicked at crates/loom-engine/src/argv/tests.rs:73:5:
+thread 'argv::tests::a_plain_spawn_is_settings_mode_system_prompt_then_the_strict_mcp_pair' (36850) panicked at crates/loom-engine/src/argv/tests.rs:31:5:
+  left: ["--settings", "/s/settings.json", "--permission-mode", "auto", "--strict-mcp-config", "--mcp-config", "{\"mcpServers\":{}}"]
+ right: ["--settings", "/s/settings.json", "--permission-mode", "auto", "--append-system-prompt", "Loom (your orchestration environment) delivers every turn of this session — kickoffs, handoffs, messages from other agents or chat, and system notices — as pasted text, so a user turn consisting solely
+== m5925 the-fork-session-flag-is-dropped  file=crates/loom-engine/src/argv.rs  filter=argv::tests
+-  args.push("--fork-session".to_owned());
++  
+m5925 KILLED ran=14 failed=2
+test argv::tests::a_fork_resumes_the_source_then_forks_with_a_pre_assigned_id ... FAILED
+test argv::tests::a_fork_without_a_new_id_has_no_session_id_flag ... FAILED
+test result: FAILED. 12 passed; 2 failed; 0 ignored; 0 measured; 64 filtered out; finished in 0.00s
+thread 'argv::tests::a_fork_resumes_the_source_then_forks_with_a_pre_assigned_id' (36985) panicked at crates/loom-engine/src/argv/tests.rs:102:5:
+  left: ["--resume", "src", "--session-id", "new", "--settings"]
+ right: ["--resume", "src", "--fork-session", "--session-id", "new"]
+thread 'argv::tests::a_fork_without_a_new_id_has_no_session_id_flag' (36986) panicked at crates/loom-engine/src/argv/tests.rs:112:5:
+== m5926 the-fork-session-id-is-dropped  file=crates/loom-engine/src/argv.rs  filter=argv::tests
+-  push_flag(&mut args, "--session-id", id);
++  
+m5926 KILLED ran=14 failed=1
+test argv::tests::a_fork_resumes_the_source_then_forks_with_a_pre_assigned_id ... FAILED
+test result: FAILED. 13 passed; 1 failed; 0 ignored; 0 measured; 64 filtered out; finished in 0.00s
+thread 'argv::tests::a_fork_resumes_the_source_then_forks_with_a_pre_assigned_id' (37117) panicked at crates/loom-engine/src/argv/tests.rs:102:5:
+  left: ["--resume", "src", "--fork-session", "--settings", "/s/settings.json"]
+ right: ["--resume", "src", "--fork-session", "--session-id", "new"]
+== control (unmutated): loom-engine lib cmdline::tests  ran=7 failed=0
+== m5927 the-preflight-refuses-at-the-limit  file=crates/loom-engine/src/cmdline.rs  filter=cmdline::tests
+-  if len > WINDOWS_COMMAND_LINE_LIMIT {
++  if len >= WINDOWS_COMMAND_LINE_LIMIT {
+m5927 KILLED ran=7 failed=2
+test cmdline::tests::a_non_bmp_argument_straddling_the_limit_is_accepted_at_it_and_refused_one_unit_over ... FAILED
+test cmdline::tests::a_line_of_exactly_the_limit_is_accepted_and_one_unit_more_is_refused ... FAILED
+test result: FAILED. 5 passed; 2 failed; 0 ignored; 0 measured; 71 filtered out; finished in 0.01s
+thread 'cmdline::tests::a_non_bmp_argument_straddling_the_limit_is_accepted_at_it_and_refused_one_unit_over' (37382) panicked at crates/loom-engine/src/cmdline.rs:99:9:
+  left: Err(CommandLineTooLong { len: 32766 })
+ right: Ok(())
+thread 'cmdline::tests::a_line_of_exactly_the_limit_is_accepted_and_one_unit_more_is_refused' (37381) panicked at crates/loom-engine/src/cmdline.rs:77:9:
+== control (unmutated): loom-engine lib modes::tests  ran=4 failed=0
+== m5928 the-default-alias-maps-to-accept-edits  file=crates/loom-engine/src/modes.rs  filter=modes::tests
+-  PermissionMode::Default => Self::Manual,
++  PermissionMode::Default => Self::AcceptEdits,
+m5928 KILLED ran=4 failed=1
+test modes::tests::a_config_mode_maps_to_the_cli_mode_and_default_is_manual ... FAILED
+test result: FAILED. 3 passed; 1 failed; 0 ignored; 0 measured; 74 filtered out; finished in 0.00s
+thread 'modes::tests::a_config_mode_maps_to_the_cli_mode_and_default_is_manual' (37628) panicked at crates/loom-engine/src/modes.rs:95:9:
+  left: AcceptEdits
+ right: Manual
+== control (unmutated): loom-engine lib boot_mode::tests  ran=10 failed=0
+== m5929 the-resume-target-no-longer-wins  file=crates/loom-engine/src/boot_mode.rs  filter=boot_mode::tests
+-  resume_target.or_else(|| {
++  None.or_else(|| {
+m5929 KILLED ran=10 failed=1
+test boot_mode::tests::a_resume_target_boots_directly_and_wins_over_the_cycle_count ... FAILED
+test result: FAILED. 9 passed; 1 failed; 0 ignored; 0 measured; 68 filtered out; finished in 0.00s
+thread 'boot_mode::tests::a_resume_target_boots_directly_and_wins_over_the_cycle_count' (37888) panicked at crates/loom-engine/src/boot_mode.rs:82:9:
+  left: AcceptEdits
+ right: Auto
+== m5930 a-negative-cycle-count-does-not-wrap  file=crates/loom-engine/src/boot_mode.rs  filter=boot_mode::tests
+-  ((cycles.trunc() % 4.0) + 4.0) % 4.0
++  cycles.trunc() % 4.0
+m5930 KILLED ran=10 failed=1
+test boot_mode::tests::cycles_walk_accept_edits_plan_auto_default_and_wrap ... FAILED
+test result: FAILED. 9 passed; 1 failed; 0 ignored; 0 measured; 68 filtered out; finished in 0.00s
+thread 'boot_mode::tests::cycles_walk_accept_edits_plan_auto_default_and_wrap' (38018) panicked at crates/loom-engine/src/boot_mode.rs:62:13:
+  left: AcceptEdits
+ right: Default
+== m5931 the-lowercase-no-proxy-is-not-written  file=crates/loom-engine/src/env.rs  filter=env::tests
+-  env.push(("no_proxy".to_owned(), value));
++  
+m5931 KILLED ran=35 failed=6
+test env::tests::a_host_already_present_is_not_repeated_whatever_its_case ... FAILED
+test env::tests::a_session_env_no_proxy_replaces_the_inherited_value_before_the_union ... FAILED
+test env::tests::an_absent_no_proxy_is_set_to_the_loopback_hosts_under_both_spellings ... FAILED
+thread 'env::tests::a_host_already_present_is_not_repeated_whatever_its_case' (38150) panicked at crates/loom-engine/src/env/tests.rs:421:5:
+  left: Some("localhost,127.0.0.1,::1")
+ right: None
+thread 'env::tests::a_session_env_no_proxy_replaces_the_inherited_value_before_the_union' (38157) panicked at crates/loom-engine/src/env/tests.rs:439:5:
+== m5932 the-other-no-proxy-variants-stay  file=crates/loom-engine/src/env.rs  filter=env::tests
+-  env.retain(|(k, _)| k.to_lowercase() != "no_proxy");
++  
+m5932 KILLED ran=35 failed=5
+test env::tests::a_host_already_present_is_not_repeated_whatever_its_case ... FAILED
+test env::tests::a_session_env_no_proxy_replaces_the_inherited_value_before_the_union ... FAILED
+test env::tests::any_other_case_variant_is_folded_in_and_removed ... FAILED
+thread 'env::tests::a_host_already_present_is_not_repeated_whatever_its_case' (38303) panicked at crates/loom-engine/src/env/tests.rs:420:5:
+  left: ["localhost", "127.0.0.1"]
+ right: ["localhost", "127.0.0.1", "::1"]
+thread 'env::tests::a_session_env_no_proxy_replaces_the_inherited_value_before_the_union' (38310) panicked at crates/loom-engine/src/env/tests.rs:438:5:
+== x17 git-terminal-prompt-is-not-set  file=crates/loom-engine/src/env.rs  filter=env::tests
+-  set(&mut env, "GIT_TERMINAL_PROMPT", "0");
++  
+x17 KILLED ran=35 failed=1
+test env::tests::the_git_safety_and_encoding_vars_are_set_and_an_inherited_pager_is_overridden ... FAILED
+test result: FAILED. 34 passed; 1 failed; 0 ignored; 0 measured; 43 filtered out; finished in 0.00s
+thread 'env::tests::the_git_safety_and_encoding_vars_are_set_and_an_inherited_pager_is_overridden' (38480) panicked at crates/loom-engine/src/env/tests.rs:52:5:
+  left: None
+ right: Some("0")
+== x18 the-name-flag-is-dropped  file=crates/loom-engine/src/argv.rs  filter=argv::tests
+-  push_flag(&mut args, "-n", name);
++  
+x18 KILLED ran=14 failed=1
+test argv::tests::a_fully_loaded_spawn_orders_every_flag ... FAILED
+test result: FAILED. 13 passed; 1 failed; 0 ignored; 0 measured; 64 filtered out; finished in 0.00s
+thread 'argv::tests::a_fully_loaded_spawn_orders_every_flag' (38616) panicked at crates/loom-engine/src/argv/tests.rs:77:5:
+  left: 13
+ right: 18446744073709551615
+== x19 the-model-flag-is-dropped  file=crates/loom-engine/src/argv.rs  filter=argv::tests
+-  push_flag(&mut args, "--model", model);
++  
+x19 KILLED ran=14 failed=2
+test argv::tests::a_model_is_one_flag_after_the_system_prompt ... FAILED
+test argv::tests::a_fully_loaded_spawn_orders_every_flag ... FAILED
+test result: FAILED. 12 passed; 2 failed; 0 ignored; 0 measured; 64 filtered out; finished in 0.00s
+thread 'argv::tests::a_model_is_one_flag_after_the_system_prompt' (38749) panicked at crates/loom-engine/src/argv/tests.rs:152:21:
+thread 'argv::tests::a_fully_loaded_spawn_orders_every_flag' (38748) panicked at crates/loom-engine/src/argv/tests.rs:74:21:
+== x20 an-empty-tool-list-emits-a-bare-flag  file=crates/loom-engine/src/argv.rs  filter=argv::tests
+-  if !req.disallowed_tools.is_empty() {
++  if true {
+x20 KILLED ran=14 failed=3
+test argv::tests::a_plain_spawn_is_settings_mode_system_prompt_then_the_strict_mcp_pair ... FAILED
+test argv::tests::a_worker_spawn_carries_its_ten_tools_in_order_ending_at_the_strict_flag ... FAILED
+test argv::tests::an_absent_or_empty_optional_is_byte_identical_to_leaving_it_out ... FAILED
+thread 'argv::tests::a_plain_spawn_is_settings_mode_system_prompt_then_the_strict_mcp_pair' (38882) panicked at crates/loom-engine/src/argv/tests.rs:31:5:
+  left: ["--settings", "/s/settings.json", "--permission-mode", "auto", "--append-system-prompt", "Loom (your orchestration environment) delivers every turn of this session — kickoffs, handoffs, messages from other agents or chat, and system notices — as pasted text, so a user turn consisting solely
+ right: ["--settings", "/s/settings.json", "--permission-mode", "auto", "--append-system-prompt", "Loom (your orchestration environment) delivers every turn of this session — kickoffs, handoffs, messages from other agents or chat, and system notices — as pasted text, so a user turn consisting solely
+thread 'argv::tests::a_worker_spawn_carries_its_ten_tools_in_order_ending_at_the_strict_flag' (38885) panicked at crates/loom-engine/src/argv/tests.rs:164:5:
+== x21 an-empty-resume-id-is-emitted  file=crates/loom-engine/src/argv.rs  filter=argv::tests
+-  Some(Resume::Same(id)) if !id.is_empty() => push_flag(&mut args, "--resume", id),
++  Some(Resume::Same(id)) => push_flag(&mut args, "--resume", id),
+x21 KILLED ran=14 failed=1
+test argv::tests::an_empty_resume_id_is_no_resume_and_so_no_fork ... FAILED
+test result: FAILED. 13 passed; 1 failed; 0 ignored; 0 measured; 64 filtered out; finished in 0.00s
+thread 'argv::tests::an_empty_resume_id_is_no_resume_and_so_no_fork' (39026) panicked at crates/loom-engine/src/argv/tests.rs:126:9:
+  left: ["--resume", "", "--settings", "/s/settings.json", "--permission-mode", "auto", "--append-system-prompt", "Loom (your orchestration environment) delivers every turn of this session — kickoffs, handoffs, messages from other agents or chat, and system notices — as pasted text, so a user turn c
+ right: ["--settings", "/s/settings.json", "--permission-mode", "auto", "--append-system-prompt", "Loom (your orchestration environment) delivers every turn of this session — kickoffs, handoffs, messages from other agents or chat, and system notices — as pasted text, so a user turn consisting solely
+== x22 the-mode-flag-ignores-the-mode  file=crates/loom-engine/src/argv.rs  filter=argv::tests
+-  push_flag(&mut args, "--permission-mode", req.mode.as_str());
++  push_flag(&mut args, "--permission-mode", "acceptEdits");
+x22 KILLED ran=14 failed=2
+test argv::tests::a_plain_spawn_is_settings_mode_system_prompt_then_the_strict_mcp_pair ... FAILED
+test argv::tests::every_permission_mode_is_emitted_as_its_cli_literal ... FAILED
+test result: FAILED. 12 passed; 2 failed; 0 ignored; 0 measured; 64 filtered out; finished in 0.00s
+thread 'argv::tests::a_plain_spawn_is_settings_mode_system_prompt_then_the_strict_mcp_pair' (39153) panicked at crates/loom-engine/src/argv/tests.rs:31:5:
+  left: ["--settings", "/s/settings.json", "--permission-mode", "acceptEdits", "--append-system-prompt", "Loom (your orchestration environment) delivers every turn of this session — kickoffs, handoffs, messages from other agents or chat, and system notices — as pasted text, so a user turn consisting
+ right: ["--settings", "/s/settings.json", "--permission-mode", "auto", "--append-system-prompt", "Loom (your orchestration environment) delivers every turn of this session — kickoffs, handoffs, messages from other agents or chat, and system notices — as pasted text, so a user turn consisting solely
+thread 'argv::tests::every_permission_mode_is_emitted_as_its_cli_literal' (39159) panicked at crates/loom-engine/src/argv/tests.rs:216:9:
+EXIT-pmutants=0
+EXIT=0

@@ -1,0 +1,53 @@
+RAM-GATE FreePhysicalMemory=3043880KB min=524288KB waited=1s at 2026-12-09T10:13:48.206Z
+judgebox run, commit 7058a1342ad79b3ead156c01adaf459fcbd159b0 tree 1d04e75db4fb331be10944cc206e927d7188ef63 (card 5e4b0230, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout -k 30 7200 nice -n 10 node judge/runs/5e4b0230/mutate.mjs judge/runs/5e4b0230/mutants.json m6656 m6657 m6658 m6659 m6660
+MEM MemAvailable: 11023280 kB
+== control (unmutated): loom a_failed_spawn_of_a_session_that_was_not_archived_does_not_archive_it  ran=1 failed=0
+== m6656 a-failed-resume-archives-a-row-that-was-never-archived  file=crates/loom/src/resume.rs  filter=a_failed_spawn_of_a_session_that_was_not_archived_does_not_archive_it
+-  if session.archived_at.is_some() {
++  if true {
+m6656 KILLED ran=1 failed=1
+test resume::tests::a_failed_spawn_of_a_session_that_was_not_archived_does_not_archive_it ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 366 filtered out; finished in 0.32s
+thread 'resume::tests::a_failed_spawn_of_a_session_that_was_not_archived_does_not_archive_it' (2999849) panicked at crates/loom/src/resume/tests.rs:436:5:
+  left: Some("2026-12-09T10:15:22.459Z")
+ right: None
+== control (unmutated): loom a_resume_flips_the_row_live_spawns_with_the_engine_id_and_clears_what_it_must  ran=1 failed=0
+== m6657 the-row-is-never-flipped-live  file=crates/loom/src/resume.rs  filter=a_resume_flips_the_row_live_spawns_with_the_engine_id_and_clears_what_it_must
+-  store.session_set_process_state(session.id.clone(), "live".to_owned()).await?;
++  
+m6657 KILLED ran=1 failed=1
+test resume::tests::a_resume_flips_the_row_live_spawns_with_the_engine_id_and_clears_what_it_must ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 366 filtered out; finished in 0.30s
+thread 'resume::tests::a_resume_flips_the_row_live_spawns_with_the_engine_id_and_clears_what_it_must' (3000472) panicked at crates/loom/src/resume/tests.rs:203:5:
+  left: ("exited", false, None, "resumable")
+ right: ("live", false, None, "resumable")
+== control (unmutated): loom a_retired_worker_needs_a_human_who_then_files_the_lift_only_after_the_spawn  ran=1 failed=0
+== m6658 the-retirement-lift-is-never-filed  file=crates/loom/src/resume.rs  filter=a_retired_worker_needs_a_human_who_then_files_the_lift_only_after_the_spawn
+-  if lift_retirement {
++  if false {
+m6658 KILLED ran=1 failed=1
+test resume::tests::a_retired_worker_needs_a_human_who_then_files_the_lift_only_after_the_spawn ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 366 filtered out; finished in 0.36s
+thread 'resume::tests::a_retired_worker_needs_a_human_who_then_files_the_lift_only_after_the_spawn' (3001095) panicked at crates/loom/src/resume/tests.rs:304:5:
+  left: 0
+ right: 1
+== control (unmutated): loom the_halted_partner_of_a_recycle_may_run_beside_its_predecessor_but_not_a_third_manager  ran=1 failed=0
+== m6659 the-halted-partner-is-never-exempt  file=crates/loom/src/resume/checks.rs  filter=the_halted_partner_of_a_recycle_may_run_beside_its_predecessor_but_not_a_third_manager
+-  if !self.sanctioned_partner(session, &holder).await? {
++  if true {
+m6659 KILLED ran=1 failed=1
+test resume::tests::the_halted_partner_of_a_recycle_may_run_beside_its_predecessor_but_not_a_third_manager ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 366 filtered out; finished in 0.28s
+thread 'resume::tests::the_halted_partner_of_a_recycle_may_run_beside_its_predecessor_but_not_a_third_manager' (3001718) panicked at crates/loom/src/resume/tests.rs:348:40:
+== control (unmutated): loom a_start_task_that_fails_after_the_session_started_reports_it_started  ran=1 failed=0
+== m6660 a-join-error-after-started-reads-as-a-failed-start  file=crates/loom/src/start.rs  filter=a_start_task_that_fails_after_the_session_started_reports_it_started
+-  Err(error) => match self.registry.get(&session_id) {
++  Err(error) => match None::<SessionHandle> {
+m6660 KILLED ran=1 failed=1
+test start::tests::a_start_task_that_fails_after_the_session_started_reports_it_started ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 366 filtered out; finished in 0.14s
+thread 'start::tests::a_start_task_that_fails_after_the_session_started_reports_it_started' (3002341) panicked at crates/loom/src/start/tests.rs:327:5:
+thread 'start::tests::a_start_task_that_fails_after_the_session_started_reports_it_started' (3002341) panicked at crates/loom/src/start/tests.rs:335:83:
+EXIT-mutants=0
+EXIT=0

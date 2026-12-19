@@ -1,0 +1,15 @@
+judge: target=unset elements=2 daemon=/opt/hostedtoolcache/node/22.23.5/x64/bin/node <home>/work/loom/loom/packages/daemon/.judge-mutant-m3025-hook-session-start-repeat-of-the-same-id-rotates/index.js
+reference TS contract: primary main 011789bcace073c480903e597e6c820d759b50d5 (fix(orchestration): keep the parked notice for a resent wedged message), fork point 934382b4
+FAIL  hook-engine-session-rotation-moves-the-tracked-id-files-one-event-per-rotation-and-follows-the-new-transcript  a second SessionStart hook with a different engine session id moves the session's tracked engine session id, files exactly one engine_session_rotated event naming the old and new ids under the session as its own manager with no card, a repeat of the same id files none, a further rotation files another naming the previous one, and after a rotation the daemon measures context from the new engine session's transcript rather than the abandoned one  (13 checks, 7907ms)
+        x (5) the repeat filed nothing: the two events are first-to-second and second-to-third, in that order -- expected [{"previousEngineSessionId":"371c3a18-8e8d-4c85-9782-66945e735b5d","newEngineSessionId":"engine-b-3740-mxtwkigu-5","projectId":"b7543c9d-e7e3-47d4-8d78-14d462d9d2cc"},{"previousEngineSessionId":"engine-b-3740-mxtwkigu-5","newEngineSessionId":"engine-c-3740-mxtwkihd-7","projectId":"b7543c9d-e7e3-47d4 got [{"previousEngineSessionId":"371c3a18-8e8d-4c85-9782-66945e735b5d","newEngineSessionId":"engine-b-3740-mxtwkigu-5","projectId":"b7543c9d-e7e3-47d4-8d78-14d462d9d2cc"},{"previousEngineSessionId":"engine-b-3740-mxtwkigu-5","newEngineSessionId":"engine-b-3740-mxtwkigu-5","projectId":"b7543c9d-e7e3-47d4
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 13 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:3740) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] hook-engine-session-rotation-moves-the-tracked-id-files-one-event-per-rotation-and-follows-the-new-transcript: kept <home>/work/loom/loom/out-kept-failures-linux-m3025-hook-session-start-repeat-of-the-same-id-rotates/hook-engine-session-rotation-moves-the-tracked-id-files-one-event-per-rotation-a-1797653651098.log
+
+EXIT=1

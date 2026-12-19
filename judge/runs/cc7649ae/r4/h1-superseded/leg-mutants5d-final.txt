@@ -1,0 +1,39 @@
+RAM-GATE FreePhysicalMemory=2524988KB min=524288KB waited=0s at 2026-12-05T23:20:32.585Z
+# MemAvailable=10556132kB min=6815744kB
+# source sha (git get-tar-commit-id of the uploaded archive): 7324c2c8d3b5c2ca158443f449e1b49af0b5f615
+# leg: mutants5d  args: 
+# rustc 1.99.0 (b940084d7 2026-09-28)
+TREE BEFORE
+tree-hash-1 (sha1 of git ls-files -s): 41cbe22ab95530cd03098cc73b1b06363dde3f86
+tree-hash-2 (sha256 of sorted per-file sha256 of crates/**/*.rs): 8dc7ee4e786ea464c28df6316e49c9cd438ae26e47c197b68262000ee1d8d54d
+== control (unmutated): loom-gateway project_write_routes  ran=38 failed=1
+   Compiling rand v0.9.5
+   Compiling tungstenite v0.29.0
+   Compiling rustls-webpki v0.103.17
+   Compiling rand v0.10.4
+   Compiling tracing-attributes v0.1.31
+   Compiling rustls v0.23.47
+   Compiling rcgen v0.14.11
+   Compiling tracing v0.1.44
+   Compiling loom-keys v0.0.0 (<home>/loom-judge/r-cc7649ae-h1/tree/crates/loom-keys)
+   Compiling tokio-stream v0.1.19
+   Compiling hyper v1.12.0
+   Compiling tokio-util v0.7.20
+   Compiling rmcp v3.10.0
+   Compiling hyper-util v0.1.21
+   Compiling loom-store v0.0.0 (<home>/loom-judge/r-cc7649ae-h1/tree/crates/loom-store)
+   Compiling tokio-tungstenite v0.29.0
+   Compiling tower v0.5.3
+   Compiling axum v0.8.9
+   Compiling tokio-rustls v0.26.6
+   Compiling loom-mcp v0.0.0 (<home>/loom-judge/r-cc7649ae-h1/tree/crates/loom-mcp)
+   Compiling loom-gateway v0.0.0 (<home>/loom-judge/r-cc7649ae-h1/tree/crates/loom-gateway)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 24.20s
+     Running unittests src/lib.rs (target/debug/deps/loom_gateway-16d7e75c647a3f17)
+error: test failed, to rerun pass `-p loom-gateway --lib`
+
+CONTROL-FAILED
+TREE AFTER
+tree-hash-1 (sha1 of git ls-files -s): 41cbe22ab95530cd03098cc73b1b06363dde3f86
+tree-hash-2 (sha256 of sorted per-file sha256 of crates/**/*.rs): 8dc7ee4e786ea464c28df6316e49c9cd438ae26e47c197b68262000ee1d8d54d
+EXIT=0

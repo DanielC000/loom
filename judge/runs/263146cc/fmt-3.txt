@@ -1,0 +1,19 @@
+RAM-GATE FreePhysicalMemory=3449896KB min=524288KB waited=0s at 2026-12-08T11:27:20.163Z
+judgebox run, commit 123146d85bd42033fcbeecd11677631827083b0b tree f2b5d2003a520a33db14f0933a697b721431081c (card 263146cc, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: cargo fmt --all -- --check
+MEM MemAvailable: 11444504 kB
+Diff in <home>/loom-judge/263146cc-fmt-9696/crates/loom/src/cap_drain/tests.rs:142:
+     rig.script.paused.store(true, Ordering::SeqCst);
+     rig.drain.maybe_drain("m").await;
+     assert!(rig.script.spawned_ops().is_empty());
+-    assert_eq!(rig.queued("m"), std::slice::from_ref(&queued.op_id), "not popped and not dropped: an emergency stop must not eat the queue");
++    assert_eq!(
++        rig.queued("m"),
++        std::slice::from_ref(&queued.op_id),
++        "not popped and not dropped: an emergency stop must not eat the queue"
++    );
+     rig.script.paused.store(false, Ordering::SeqCst);
+     rig.drain.maybe_drain("m").await;
+     assert_eq!(rig.script.spawned_ops(), [queued.op_id]);
+EXIT-fmt=1
+EXIT=1

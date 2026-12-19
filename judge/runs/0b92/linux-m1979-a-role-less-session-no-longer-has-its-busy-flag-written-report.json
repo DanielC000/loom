@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m1979-a-role-less-session-no-longer-has-its-busy-flag-written",
+  "firstPass": "killed",
+  "scenario": "role-less-session-busy-flag-and-last-activity-follow-its-turns",
+  "check": "its row's busy flag is set while the turn runs -- expected true got null",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "its row's busy flag is set while the turn runs -- expected true got null",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "its row's busy flag is set while the turn runs -- expected true got null",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "ee3611d263644912e9799a0a36bb614ac5633e46",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-13T21:36:09.231Z"
+ }
+]

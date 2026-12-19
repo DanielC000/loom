@@ -1,0 +1,13 @@
+RAM-GATE FreePhysicalMemory=4021632KB min=524288KB waited=1s at 2026-12-16T17:53:30.684Z
+collect: 10 destination path(s) over 200 characters, which a GitHub Windows checkout cannot hold; collect outside the repository, then re-home the logs under a short folder (e.g. <run>/gh-win/m<num>/) with a mapping README:
+  judge/runs/0676103d/m1/linux-m7600-checkmainlinemove-does-not-wait-for-its-head-read-when-a-watermark-i-failure-boot-files-nothing-off-the-old-watermark-when-a-human-reset-is-answered-during-i-1797443367745.txt (210 characters)
+  judge/runs/0676103d/m1/linux-m7600-checkmainlinemove-does-not-wait-for-its-head-read-when-a-watermark-i-failure-boot-files-nothing-off-the-old-watermark-when-a-human-reset-is-answered-during-i-1797443410331.txt (210 characters)
+  judge/runs/0676103d/m1/linux-m7600-checkmainlinemove-does-not-wait-for-its-head-read-when-a-watermark-i-failure-boot-files-nothing-off-the-old-watermark-when-a-human-reset-is-answered-during-i-1797443452659.txt (210 characters)
+  judge/runs/0676103d/m1/linux-m7600-checkmainlinemove-does-not-wait-for-its-head-read-when-a-watermark-i-logs/mutant-m7600-checkmainlinemove-does-not-wait-for-its-head-read-when-a-watermark-is-stored-r40.txt (206 characters)
+  judge/runs/0676103d/m1/linux-m7601-first-sight-resolver-is-treated-as-failed-without-waiting-on-the-boo-failure-boot-first-sight-stores-nothing-when-the-repopath-is-rebound-during-its-held-res-1797443347160.txt (210 characters)
+  judge/runs/0676103d/m1/linux-m7601-first-sight-resolver-is-treated-as-failed-without-waiting-on-the-boo-failure-boot-first-sight-stores-nothing-when-the-repopath-is-rebound-during-its-held-res-1797443369781.txt (210 characters)
+  judge/runs/0676103d/m1/linux-m7601-first-sight-resolver-is-treated-as-failed-without-waiting-on-the-boo-failure-boot-first-sight-stores-nothing-when-the-repopath-is-rebound-during-its-held-res-1797443392682.txt (210 characters)
+  judge/runs/0676103d/m1/linux-m7602-first-sight-resolver-is-treated-as-failed-without-waiting-on-a-landi-failure-landing-keeps-a-concurrent-watermark-when-its-first-sight-resolver-read-is-held--1797443467464.txt (210 characters)
+  judge/runs/0676103d/m1/linux-m7602-first-sight-resolver-is-treated-as-failed-without-waiting-on-a-landi-failure-landing-keeps-a-concurrent-watermark-when-its-first-sight-resolver-read-is-held--1797443495411.txt (210 characters)
+  judge/runs/0676103d/m1/linux-m7602-first-sight-resolver-is-treated-as-failed-without-waiting-on-a-landi-failure-landing-keeps-a-concurrent-watermark-when-its-first-sight-resolver-read-is-held--1797443522907.txt (210 characters)
+EXIT=1

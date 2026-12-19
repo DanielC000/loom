@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7501-start-guard-key-ignores-the-home",
+  "firstPass": "killed",
+  "scenario": "cli-start-detach-refuses-while-another-launcher-holds-the-start-guard-for-the-same-home-and-port",
+  "check": "(1) with the guard held for this home and port, start --detach exits 0 with exactly the refusal line and nothing on stderr -- expected [false,0,\"loom: a start for this LOOM_HOME/port is already in progress.\",\"\"] got [false,1,\"\",\"loom: daemon entry not found at <home>/loom-judge/r-d2b06855ca2f0b88e96c1699bf1a07b0f6cc9e47-2fc1",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) with the guard held for this home and port, start --detach exits 0 with exactly the refusal line and nothing on stderr -- expected [false,0,\"loom: a start for this LOOM_HOME/port is already in progress.\",\"\"] got [false,1,\"\",\"loom: daemon entry not found at <home>/loom-judge/r-d2b06855ca2f0b88e96c1699bf1a07b0f6cc9e47-2fc1",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) with the guard held for this home and port, start --detach exits 0 with exactly the refusal line and nothing on stderr -- expected [false,0,\"loom: a start for this LOOM_HOME/port is already in progress.\",\"\"] got [false,1,\"\",\"loom: daemon entry not found at <home>/loom-judge/r-d2b06855ca2f0b88e96c1699bf1a07b0f6cc9e47-2fc1",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "315dd20f3b24b07f0f22eb3ae165195cdb7d121f",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-14T06:47:00.779Z"
+ }
+]

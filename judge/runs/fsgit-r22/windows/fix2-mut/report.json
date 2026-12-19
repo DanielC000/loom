@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m5820-a-torn-latch-shared-by-two-missing-folders-is-attributed-to-the-first-registered-only-order-b",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-boot-attributes-a-torn-latch-to-every-missing-folder-sharing-its-key-registered-first-or-second-order-b",
+  "check": "(boot, PLANTED) both missing folders of Y are listed once each, as registered placeholders; Y and the unrelated repository Z are not listed -- expected [[[true,true]],[[true,true]],[],[]] got [[],[[true,true]],[],[]]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(boot, PLANTED) both missing folders of Y are listed once each, as registered placeholders; Y and the unrelated repository Z are not listed -- expected [[[true,true]],[[true,true]],[],[]] got [[],[[true,true]],[],[]]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(boot, PLANTED) both missing folders of Y are listed once each, as registered placeholders; Y and the unrelated repository Z are not listed -- expected [[[true,true]],[[true,true]],[],[]] got [[],[[true,true]],[],[]]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "c9ffd02a2bb20af9653d56f207bf1655fcda109c",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-07T03:11:02.910Z"
+ }
+]

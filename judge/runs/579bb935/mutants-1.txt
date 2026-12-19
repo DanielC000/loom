@@ -1,0 +1,91 @@
+RAM-GATE FreePhysicalMemory=4862304KB min=524288KB waited=0s at 2026-12-10T10:42:01.287Z
+judgebox run, commit 1f8a957b2530c26e77afad8e529e641c78c8a91d tree ac5f9df618caac9f0c0f94bae91903e5daed5051 (card 579bb935, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/579bb935/mutants.json 
+MEM MemAvailable: 11405124 kB
+== control (unmutated): loom lib recover::task::tests::  ran=5 failed=0
+== m6808 a-stop-before-the-gateway-is-up-no-longer-ends-the-task  file=crates/loom/src/recover/task.rs  filter=recover::task::tests::
+-                  () = cancel.cancelled() => return,
++                  () = std::future::pending::<()>() => return,
+m6808 SURVIVED ran=5
+== control (unmutated): loom lib recover::execute::tests::  ran=18 failed=0
+== m6809 a-manager-usage-hold-is-ignored  file=crates/loom/src/recover/execute.rs  filter=recover::execute::tests::
+-      let manager_parked = manager.parked_at(plan.now_ms);
++      let manager_parked = false;
+m6809 KILLED ran=18 failed=2
+test recover::execute::tests::a_parked_manager_is_read_before_its_resume_gets_no_summary_and_has_its_failed_workers_filed ... FAILED
+test recover::execute::tests::the_park_is_read_before_the_resume_so_a_resume_that_clears_it_does_not_unpark_the_manager ... FAILED
+test result: FAILED. 16 passed; 2 failed; 0 ignored; 0 measured; 441 filtered out; finished in 0.00s
+thread 'recover::execute::tests::a_parked_manager_is_read_before_its_resume_gets_no_summary_and_has_its_failed_workers_filed' (3225974) panicked at crates/loom/src/recover/execute/tests.rs:247:5:
+thread 'recover::execute::tests::the_park_is_read_before_the_resume_so_a_resume_that_clears_it_does_not_unpark_the_manager' (3225983) panicked at crates/loom/src/recover/execute/tests.rs:270:5:
+== m6810 a-task-claim-skip-counts-as-a-failure  file=crates/loom/src/recover/execute.rs  filter=recover::execute::tests::
+-              Attempt::ClaimSkip => continue,
++              Attempt::ClaimSkip => { out.failed.push(id.to_owned()); tally.failed += 1; continue }
+m6810 KILLED ran=18 failed=1
+test recover::execute::tests::a_worker_refused_by_the_task_claim_is_counted_nowhere_and_a_real_failure_is_named ... FAILED
+test result: FAILED. 17 passed; 1 failed; 0 ignored; 0 measured; 441 filtered out; finished in 0.00s
+thread 'recover::execute::tests::a_worker_refused_by_the_task_claim_is_counted_nowhere_and_a_real_failure_is_named' (3226707) panicked at crates/loom/src/recover/execute/tests.rs:234:5:
+  left: (["w3"], ["w1", "w2"])
+ right: (["w3"], ["w2"])
+== m6811 a-parked-worker-is-nudged  file=crates/loom/src/recover/execute.rs  filter=recover::execute::tests::
+-          if worker_parked {
++          if false && worker_parked {
+m6811 KILLED ran=18 failed=1
+test recover::execute::tests::a_parked_worker_is_resumed_and_listed_but_never_nudged ... FAILED
+test result: FAILED. 17 passed; 1 failed; 0 ignored; 0 measured; 441 filtered out; finished in 0.00s
+thread 'recover::execute::tests::a_parked_worker_is_resumed_and_listed_but_never_nudged' (3227349) panicked at crates/loom/src/recover/execute/tests.rs:286:5:
+  left: (["w1", "w2"], [])
+ right: (["w1", "w2"], ["w1"])
+== m6812 a-done-report-awaiting-review-gets-the-continue-nudge  file=crates/loom/src/recover/execute.rs  filter=recover::execute::tests::
+-                  None // a done report awaits its manager: no continue-nudge (decision 959a5fb7)
++                  Some(worker_continue_nudge(plan.boot, &nul_clause))
+m6812 KILLED ran=18 failed=1
+test recover::execute::tests::a_done_report_awaiting_review_gets_no_continue_nudge_and_a_blocked_one_gets_its_own ... FAILED
+test result: FAILED. 17 passed; 1 failed; 0 ignored; 0 measured; 441 filtered out; finished in 0.01s
+thread 'recover::execute::tests::a_done_report_awaiting_review_gets_no_continue_nudge_and_a_blocked_one_gets_its_own' (3228622) panicked at crates/loom/src/recover/execute/tests.rs:329:5:
+  left: Some("[loom:crash-recovered] The daemon crashed and Loom auto-resumed you on relaunch — re-check your worktree's state, then continue your assigned task from where you left off. If you had already finished, call worker_report (done/blocked) so your manager isn't left waiting. Boot started 20
+ right: None
+== m6813 a-consolidated-manager-is-resumed  file=crates/loom/src/recover/execute.rs  filter=recover::execute::tests::
+-          if plan.consolidated.contains(manager) {
++          if false && plan.consolidated.contains(manager) {
+m6813 KILLED ran=18 failed=1
+test recover::execute::tests::a_retired_manager_is_never_resumed_and_a_consolidated_one_is_not_attempted_though_its_worker_failed ... FAILED
+test result: FAILED. 17 passed; 1 failed; 0 ignored; 0 measured; 441 filtered out; finished in 0.01s
+thread 'recover::execute::tests::a_retired_manager_is_never_resumed_and_a_consolidated_one_is_not_attempted_though_its_worker_failed' (3230238) panicked at crates/loom/src/recover/execute/tests.rs:311:5:
+== m6814 a-retired-manager-is-resumed  file=crates/loom/src/recover/execute.rs  filter=recover::execute::tests::
+-          if plan.retired.contains(manager) {
++          if false && plan.retired.contains(manager) {
+m6814 KILLED ran=18 failed=1
+test recover::execute::tests::a_retired_manager_is_never_resumed_and_a_consolidated_one_is_not_attempted_though_its_worker_failed ... FAILED
+test result: FAILED. 17 passed; 1 failed; 0 ignored; 0 measured; 441 filtered out; finished in 0.02s
+thread 'recover::execute::tests::a_retired_manager_is_never_resumed_and_a_consolidated_one_is_not_attempted_though_its_worker_failed' (3231676) panicked at crates/loom/src/recover/execute/tests.rs:311:5:
+== m6815 a-clean-stop-files-nul-findings  file=crates/loom/src/recover/execute.rs  filter=recover::execute::tests::
+-      if plan.boot.clean_stop {
++      if false && plan.boot.clean_stop {
+m6815 KILLED ran=18 failed=1
+test recover::execute::tests::a_clean_stop_neither_files_nor_names_a_nul_finding ... FAILED
+test result: FAILED. 17 passed; 1 failed; 0 ignored; 0 measured; 441 filtered out; finished in 0.00s
+thread 'recover::execute::tests::a_clean_stop_neither_files_nor_names_a_nul_finding' (3233008) panicked at crates/loom/src/recover/execute/tests.rs:382:5:
+== control (unmutated): loom lib a_codex_row_is_refused  ran=2 failed=0
+== m6816 a-codex-row-is-no-longer-refused-by-name  file=crates/loom/src/resume/fleet.rs  filter=a_codex_row_is_refused
+-          if error.is_codex_refusal() {
++          if false && error.is_codex_refusal() {
+m6816 KILLED ran=2 failed=2
+test resume::tests::fleet::a_codex_row_is_refused_by_name_never_retried_and_never_listed_as_a_plain_failure ... FAILED
+test recover::execute::tests::a_codex_row_is_refused_by_name_and_still_counted_as_not_resumed ... FAILED
+test result: FAILED. 0 passed; 2 failed; 0 ignored; 0 measured; 457 filtered out; finished in 0.00s
+thread 'resume::tests::fleet::a_codex_row_is_refused_by_name_never_retried_and_never_listed_as_a_plain_failure' (3234256) panicked at crates/loom/src/resume/tests/fleet.rs:202:5:
+  left: []
+ right: ["w1"]
+thread 'recover::execute::tests::a_codex_row_is_refused_by_name_and_still_counted_as_not_resumed' (3234255) panicked at crates/loom/src/recover/execute/tests.rs:344:5:
+== control (unmutated): loom lib reason  ran=4 failed=0
+== m6817 the-reason-allowlist-passes-everything  file=crates/loom/src/resume/error.rs  filter=reason
+-      if known.iter().any(|error| error.to_string() == reason) {
++      if true {
+m6817 KILLED ran=4 failed=1
+test resume::error::tests::only_the_identity_free_resume_refusals_survive_the_reason_redaction ... FAILED
+test result: FAILED. 3 passed; 1 failed; 0 ignored; 0 measured; 455 filtered out; finished in 0.00s
+thread 'resume::error::tests::only_the_identity_free_resume_refusals_survive_the_reason_redaction' (3236693) panicked at crates/loom/src/resume/error.rs:193:13:
+  left: "EPERM rename 'C:\\Users\\someone\\x'"
+ right: "unexpected error during resume"
+EXIT-mutants=0
+EXIT=0

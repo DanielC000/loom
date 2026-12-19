@@ -1,0 +1,71 @@
+RAM-GATE FreePhysicalMemory=2396916KB min=524288KB waited=0s at 2026-12-08T21:46:24.581Z
+judgebox run, commit d15a9c0ec7bd75a8c02aaf3dc955d70efd8fabad tree 8209b3b7df5b89ecc69a88d6adf4465f6d7c1e91 (card fc7cc11d, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/fc7cc11d/mutants.json m6607 m6608 m6609
+MEM MemAvailable: 11288480 kB
+== control (unmutated): loom-store lib a_failed_append_leaves_the_row_unmarked  ran=1 failed=0
+== m6607 the-undeliverable-stamp-and-its-event-commit-in-two-transactions  file=crates/loom-store/src/credential_sources.rs  filter=a_failed_append_leaves_the_row_unmarked
+-      in_tx(conn, |tx| {
+        let marked = tx.execute(
+            "UPDATE delivered_credentials SET undeliverable_notified_at = ? WHERE id = ? AND undeliverable_notified_at IS NULL",
+            rusqlite::params![iso_now(), id],
+        )? > 0;
+        if marked {
+            append(
+                tx,
+                &NewEvent {
+                    manager_session_id: "",
+                    kind: "credential_undeliverable",
+                    detail: json!({
+                        "deliveredCredentialId": id,
+                        "projectId": project_id,
+                        "credentialEnvVar": credential_env_var,
+                        "reason": "reserved-name",
+                    }),
+                    ..NewEvent::default()
+                },
+            )?;
+        }
+        Ok(marked)
+    })
+
++      let marked = in_tx(conn, |tx| {
+        Ok(tx.execute(
+            "UPDATE delivered_credentials SET undeliverable_notified_at = ? WHERE id = ? AND undeliverable_notified_at IS NULL",
+            rusqlite::params![iso_now(), id],
+        )? > 0)
+    })?;
+    if marked {
+        in_tx(conn, |tx| {
+            append(
+                tx,
+                &NewEvent {
+                    manager_session_id: "",
+                    kind: "credential_undeliverable",
+                    detail: json!({"deliveredCredentialId": id, "projectId": project_id, "credentialEnvVar": credential_env_var, "reason": "reserved-name"}),
+                    ..NewEvent::default()
+                },
+            )?;
+            Ok(())
+        })?;
+    }
+    Ok(marked)
+
+m6607 BAD-SPEC old occurs 0 times
+== control (unmutated): loom-store lib a_row_is_marked_once_and_files_exactly_one_event  ran=1 failed=0
+== m6608 the-undeliverable-stamp-drops-its-only-once-guard  file=crates/loom-store/src/credential_sources.rs  filter=a_row_is_marked_once_and_files_exactly_one_event
+-  WHERE id = ? AND undeliverable_notified_at IS NULL",
++  WHERE id = ?",
+m6608 KILLED ran=1 failed=1
+test credential_sources::tests::a_row_is_marked_once_and_files_exactly_one_event ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 910 filtered out; finished in 0.05s
+thread 'credential_sources::tests::a_row_is_marked_once_and_files_exactly_one_event' (977020) panicked at crates/loom-store/src/credential_sources/tests.rs:59:5:
+== control (unmutated): loom lib no_log_line_and_no_debug_carries_a_credential_value  ran=1 failed=0
+== m6609 a-delivered-credential-value-is-logged  file=crates/loom-keys/src/credential_env.rs  filter=no_log_line_and_no_debug_carries_a_credential_value
+-  env.insert(name.clone(), plain);
++  tracing::error!("delivered {name} = {}", plain.as_str()); env.insert(name.clone(), plain);
+m6609 KILLED ran=1 failed=1
+test spawn::start_env::tests::no_log_line_and_no_debug_carries_a_credential_value ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 258 filtered out; finished in 0.17s
+thread 'spawn::start_env::tests::no_log_line_and_no_debug_carries_a_credential_value' (983254) panicked at crates/loom/src/spawn/start_env/tests.rs:152:9:
+EXIT-mutants=0
+EXIT=0

@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=10248396KB min=2621440KB waited=0s at 2026-12-17T09:24:22.971Z
+OK   m8021-the-weekly-cap-sentinel-never-matches-the-engines-reply  exit=1  killed (rule-3 confirmed) by pty-weekly-usage-cap-reply-with-a-clean-stop-parks-the-session-and-holds-its-queue: x the session is parked and idle -- expected [true,false] got [false,false]  179s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

@@ -1,0 +1,14 @@
+diff --git a/crates/loom-skills/src/fs_guard.rs b/crates/loom-skills/src/fs_guard.rs
+index c4f8a6f70..fb7f0a662 100644
+--- a/crates/loom-skills/src/fs_guard.rs
++++ b/crates/loom-skills/src/fs_guard.rs
+@@ -187,6 +187,9 @@ impl Root for AssetRoot {
+     fn path(&self) -> &Path {
+         &self.0
+     }
++    fn admit(&self) -> Result<(), GuardError> {
++        Err(GuardError::BadComponent(String::new()))
++    }
+ }
+ 
+ impl std::ops::Deref for AssetRoot {

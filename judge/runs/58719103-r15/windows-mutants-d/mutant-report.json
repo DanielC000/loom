@@ -1,0 +1,90 @@
+[
+ {
+  "id": "m4148-a-worker-can-be-recycled-twice",
+  "firstPass": "killed",
+  "scenario": "mcp-a-second-worker-recycle-of-the-same-worker-is-refused-and-spawns-nothing",
+  "check": "(2) the second recycle is refused with the already-recycled reason, whole -- expected \"this worker has already been recycled — its successor is live\" got \"worker_recycle: taskId '128ff3c6-ad81-4d7b-a774-e1b7ab3a2a78' already has a live worker (b6065267-e256-4475-b352-e7f7d63ad",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(2) the second recycle is refused with the already-recycled reason, whole -- expected \"this worker has already been recycled — its successor is live\" got \"worker_recycle: taskId '15cf361a-53a6-409f-b0cf-c4aba9dd3ede' already has a live worker (f6c770e0-5845-4946-b2d1-733ccadf0",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(2) the second recycle is refused with the already-recycled reason, whole -- expected \"this worker has already been recycled — its successor is live\" got \"worker_recycle: taskId 'd1f4309c-2fe2-4511-87c0-7ab695b19826' already has a live worker (f20a68b3-99db-4a67-b080-20845cee9",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "fce33405a495fda056a5d0336d6917c256665bd0",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T13:16:37.058Z"
+ },
+ {
+  "id": "m4149-a-manager-can-be-recycled-twice",
+  "firstPass": "killed",
+  "scenario": "mcp-a-second-recycle-me-of-the-same-manager-is-refused-and-spawns-nothing",
+  "check": "(4) the second recycle_me is refused with the already-recycled reason, whole -- expected \"this manager has already been recycled — its successor is live\" got undefined",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(4) the second recycle_me is refused with the already-recycled reason, whole -- expected \"this manager has already been recycled — its successor is live\" got undefined",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(4) the second recycle_me is refused with the already-recycled reason, whole -- expected \"this manager has already been recycled — its successor is live\" got undefined",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "fce33405a495fda056a5d0336d6917c256665bd0",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T13:16:37.058Z"
+ }
+]

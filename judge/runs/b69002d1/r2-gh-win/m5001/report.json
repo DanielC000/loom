@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m5001-resuming-the-live-holder-is-not-a-no-op",
+  "firstPass": "killed",
+  "scenario": "db-task-claim-restore-and-resume-of-a-stopped-worker-are-refused-while-another-worker-holds-its-task-and-allowed-once-it-stops",
+  "check": "the no-op resume started no new engine for the holder, read after the later boots (m5001 kills it on Windows only) -- expected 1 got 2",
+  "error": "scenario left 1 fake engine process(es) alive after teardown: 8776 [pid 8776 image=node.exe ppid=1232 created=2026-12-05T13:02:07.218Z engineBoot=2026-12-05T13:02:07.300Z cmd=\"node\"   \"<home>\\AppData\\",
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the no-op resume started no new engine for the holder, read after the later boots (m5001 kills it on Windows only) -- expected 1 got 2",
+     "error": "scenario left 1 fake engine process(es) alive after teardown: 7432 [pid 7432 image=node.exe ppid=2524 created=2026-12-05T13:03:31.047Z engineBoot=2026-12-05T13:03:31.127Z cmd=\"node\"   \"<home>\\AppData\\"
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the no-op resume started no new engine for the holder, read after the later boots (m5001 kills it on Windows only) -- expected 1 got 2",
+     "error": "scenario left 1 fake engine process(es) alive after teardown: 508 [pid 508 image=node.exe ppid=9180 created=2026-12-05T13:04:54.856Z engineBoot=2026-12-05T13:04:54.933Z cmd=\"node\"   \"<home>\\AppData\\Lo"
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "923222532bd8f445597acf4db80e0cce320498bb",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-05T13:01:13.783Z"
+ }
+]

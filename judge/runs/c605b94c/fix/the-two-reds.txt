@@ -1,0 +1,7 @@
+RAM-GATE FreePhysicalMemory=1825196KB min=524288KB waited=1s at 2026-12-05T21:10:02.476Z
+the two Windows reds, tip 0f88405468cc97d1201a10780db96947827841ef
+test token_sockets::tests::a_rotation_in_the_same_millisecond_as_the_verified_one_is_still_seen ... ok
+test fleet::tests::a_frame_over_the_payload_ceiling_ends_the_connection ... ok
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 294 filtered out; finished in 0.03s
+CARGO-EXIT=0
+EXIT=0

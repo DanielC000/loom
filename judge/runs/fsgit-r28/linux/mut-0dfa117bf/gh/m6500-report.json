@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m6500-the-worktrees-folder-is-nested-inside-the-daemon-home",
+  "firstPass": "killed",
+  "scenario": "a-workers-worktree-is-cut-in-a-sibling-of-the-daemon-home-never-inside-the-home-s-own-git-repository",
+  "check": "(PLANTED git repository in the home) the worktree lies under the sibling folder named after the home and is not inside the home -- expected [true,false] got [false,true]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(PLANTED git repository in the home) the worktree lies under the sibling folder named after the home and is not inside the home -- expected [true,false] got [false,true]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(PLANTED git repository in the home) the worktree lies under the sibling folder named after the home and is not inside the home -- expected [true,false] got [false,true]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "7f91f35fc27cacbef0ab52dff2ef9398dac3aa9c",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-08T14:08:57.998Z"
+ }
+]

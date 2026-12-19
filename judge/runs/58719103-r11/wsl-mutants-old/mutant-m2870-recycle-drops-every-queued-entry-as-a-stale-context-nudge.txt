@@ -1,0 +1,17 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  pty-worker-report-held-behind-a-recycling-manager-reaches-its-successor-once-after-the-successors-kickoff-turn-ends-and-the-retired-manager-never  a worker report queued behind a busy manager that then recycles is delivered once to the successor, as its own turn after the successor's kickoff turn ended, together with a held human composer line (also once); the retired manager's prompts do not carry it once its engine exited (no mutant kills that last check)  (11 checks, 103336ms)
+        x the non-durable composer line (no delivery callback, carried by the flushed-entry loop) reached the successor exactly once -- expected 1 got 0
+        x that composer line is delivered whole -- expected ["COMPOSER-LINE-HELD-ACROSS-RECYCLE-JUDGE"] got []
+        x the report reached the successor exactly once -- expected 1 got 0
+        x the report is a turn of its own after the successor's kickoff turn ended, not part of the kickoff -- {"reportTurns":[],"first":"## Where things live (this project's absolute paths)\n- **Repo root (your cwd):** `/tmp/ljr-uxbks3`\n- **Project work dir (shared with workers/gates — survives any one session):** `/tmp/lj-8sNepI/h-proj"}
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 11 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:84214) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] pty-worker-report-held-behind-a-recycling-manager-reaches-its-successor-once-after-the-successors-kickoff-turn-ends-and-the-retired-manager-never: kept /tmp/judge-failures/pty-worker-report-held-behind-a-recycling-manager-reaches-its-successor-once-aft-1795914957938.log
+
+EXIT=1

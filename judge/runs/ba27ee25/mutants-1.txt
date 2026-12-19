@@ -1,0 +1,46 @@
+RAM-GATE FreePhysicalMemory=4217588KB min=524288KB waited=0s at 2026-12-12T20:55:30.127Z
+judgebox run, commit aed3e9bdfbd2b3d3455f553aeda8306d16ea87ad tree c0ca88d3d4c67422b8d7fb5f461957abd0284998 (card ba27ee25, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/ba27ee25/mutants.json 
+MEM MemAvailable: 10321828 kB
+== control (unmutated): loom-gateway lib event_routes::tests::the_kinds_filter_reads_across_every_manager  ran=1 failed=0
+== m7203 the-kinds-filter-reads-every-kind  file=crates/loom-gateway/src/event_routes.rs  filter=event_routes::tests::the_kinds_filter_reads_across_every_manager
+-  Read::Kinds(kinds) => state.store.events_recent_by_kinds(kinds, KINDS_READ_LIMIT).await,
++  Read::Kinds(_) => state.store.events_recent_by_kinds(ORCHESTRATION_EVENT_KINDS.iter().map(|kind| (*kind).to_owned()).collect(), KINDS_READ_LIMIT).await,
+m7203 KILLED ran=1 failed=1
+test event_routes::tests::the_kinds_filter_reads_across_every_manager_newest_first_and_only_the_named_kinds ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 654 filtered out; finished in 0.05s
+thread 'event_routes::tests::the_kinds_filter_reads_across_every_manager_newest_first_and_only_the_named_kinds' (3430542) panicked at crates/loom-gateway/src/event_routes/tests.rs:69:5:
+  left: ["e4", "e3", "e2", "e1", "da17607b-c8ac-4abc-a0f1-e8ffc4009861"]
+ right: ["e3", "e2"]
+== control (unmutated): loom-gateway lib event_routes::tests::a_session_with_no_wakes_and_an_unknown_session  ran=1 failed=0
+== m7204 the-wakes-route-returns-another-sessions-wakes  file=crates/loom-gateway/src/event_routes.rs  filter=event_routes::tests::a_session_with_no_wakes_and_an_unknown_session
+-  state.store.wake_list_for_session(id).await
++  state.store.wake_list_for_session("s1".to_owned()).await
+m7204 KILLED ran=1 failed=1
+test event_routes::tests::a_session_with_no_wakes_and_an_unknown_session_both_answer_an_empty_list ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 654 filtered out; finished in 0.10s
+thread 'event_routes::tests::a_session_with_no_wakes_and_an_unknown_session_both_answer_an_empty_list' (3433626) panicked at crates/loom-gateway/src/event_routes/tests.rs:45:9:
+  left: (200, "[{\"id\":\"soon\",\"sessionId\":\"s1\",\"wakeAt\":\"2026-12-02T00:00:00.000Z\",\"note\":\"sooner\",\"createdAt\":\"2026-12-01T00:00:00.000Z\",\"route\":{\"channel\":\"c\"}},{\"id\":\"late\",\"sessionId\":\"s1\",\"wakeAt\":\"2026-12-03T00:00:00.000Z\",\"note\":\"later\",\"createdAt\":\
+ right: (200, "[]")
+== control (unmutated): loom-store lib wakes::tests::the_wire_shape_is_camel_case_in_order  ran=1 failed=0
+== m7205 the-wake-wire-shape-swaps-two-fields  file=crates/loom-store/src/wakes.rs  filter=wakes::tests::the_wire_shape_is_camel_case_in_order
+-  "wakeAt": self.wake_at, "note": self.note,
++  "note": self.note, "wakeAt": self.wake_at,
+m7205 KILLED ran=1 failed=1
+test wakes::tests::the_wire_shape_is_camel_case_in_order_with_the_route_parsed_and_left_out_when_absent_or_empty ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 964 filtered out; finished in 0.00s
+thread 'wakes::tests::the_wire_shape_is_camel_case_in_order_with_the_route_parsed_and_left_out_when_absent_or_empty' (3437389) panicked at crates/loom-store/src/wakes/tests.rs:87:5:
+  left: "{\"id\":\"w1\",\"sessionId\":\"s1\",\"note\":\"note w1\",\"wakeAt\":\"2026-12-02T00:00:00.000Z\",\"createdAt\":\"2026-12-01T00:00:00.000Z\"}"
+ right: "{\"id\":\"w1\",\"sessionId\":\"s1\",\"wakeAt\":\"2026-12-02T00:00:00.000Z\",\"note\":\"note w1\",\"createdAt\":\"2026-12-01T00:00:00.000Z\"}"
+== control (unmutated): loom-gateway lib event_routes::tests::an_unfiltered_read_returns_nothing_by_construction  ran=1 failed=0
+== m7206 an-unfiltered-events-read-returns-every-event  file=crates/loom-gateway/src/event_routes.rs  filter=event_routes::tests::an_unfiltered_read_returns_nothing_by_construction
+-  param(query, "managerId").map_or(Read::Nothing, |id| Read::Manager(id.to_owned()))
++  param(query, "managerId").map_or(Read::Kinds(ORCHESTRATION_EVENT_KINDS.iter().map(|kind| (*kind).to_owned()).collect()), |id| Read::Manager(id.to_owned()))
+m7206 KILLED ran=1 failed=1
+test event_routes::tests::an_unfiltered_read_returns_nothing_by_construction_whatever_the_log_holds ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 654 filtered out; finished in 0.07s
+thread 'event_routes::tests::an_unfiltered_read_returns_nothing_by_construction_whatever_the_log_holds' (3439653) panicked at crates/loom-gateway/src/event_routes/tests.rs:96:9:
+  left: (200, "[{\"id\":\"e4\",\"ts\":\"2026-12-01T00:00:04.000Z\",\"managerSessionId\":\"m2\",\"workerSessionId\":null,\"taskId\":null,\"kind\":\"wake_fired\"},{\"id\":\"e3\",\"ts\":\"2026-12-01T00:00:03.000Z\",\"managerSessionId\":\"m2\",\"workerSessionId\":\"w2\",\"taskId\":null,\"kind\":\"worker
+ right: (200, "[]")
+EXIT-mutants=0
+EXIT=0

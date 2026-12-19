@@ -1,0 +1,757 @@
+RAM-GATE FreePhysicalMemory=2779076KB min=524288KB waited=1s at 2026-12-05T17:42:34.118Z
+# MemAvailable=10864124kB min=6815744kB
+# source sha (git get-tar-commit-id of the uploaded archive): 69cf400f43b72cedecea6eb195d9e1e7be8069f4
+# leg: clippy  args: 
+# rustc 1.99.0 (b940084d7 2026-09-28)
++ nice -n 10 cargo clippy -j 4 --locked --workspace --all-targets -- -D warnings
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling libc v0.2.191
+    Checking cfg-if v1.0.5
+    Checking pin-project-lite v0.2.17
+    Checking memchr v2.8.3
+    Checking itoa v1.0.19
+   Compiling serde_core v1.0.229
+    Checking bytes v1.12.1
+    Checking typenum v1.20.1
+   Compiling syn v3.0.10
+    Checking stable_deref_trait v1.2.1
+   Compiling syn v2.0.119
+    Checking errno v0.3.15
+    Checking signal-hook-registry v1.4.8
+    Checking socket2 v0.6.5
+    Checking mio v1.2.5
+    Checking foldhash v0.2.0
+    Checking hashbrown v0.17.1
+    Checking smallvec v1.16.5
+    Checking once_cell v1.21.4
+   Compiling version_check v0.9.5
+   Compiling thiserror v2.0.21
+   Compiling zmij v1.0.23
+   Compiling generic-array v0.14.7
+    Checking utf_types v1.0.0
+    Checking writeable v0.6.4
+   Compiling serde v1.0.229
+    Checking litemap v0.8.3
+    Checking equivalent v1.0.3
+   Compiling serde_json v1.0.154
+    Checking indexmap v2.14.2
+    Checking utf8_iter v1.1.0
+    Checking tracing-core v0.1.36
+   Compiling icu_properties_data v2.4.0
+   Compiling find-msvc-tools v0.1.15
+   Compiling icu_normalizer_data v2.4.0
+   Compiling shlex v2.0.1
+   Compiling cc v1.11.2
+   Compiling synstructure v0.14.0
+   Compiling zerofrom-derive v0.1.8
+   Compiling yoke-derive v0.8.4
+   Compiling zerovec-derive v0.11.7
+   Compiling displaydoc v0.2.7
+   Compiling tokio-macros v2.7.2
+   Compiling thiserror-impl v2.0.21
+    Checking zerofrom v0.1.8
+   Compiling serde_derive v1.0.229
+    Checking yoke v0.8.4
+    Checking tokio v1.54.1
+    Checking zerovec v0.11.9
+    Checking tinystr v0.8.5
+    Checking icu_locale_core v2.4.0
+    Checking potential_utf v0.1.6
+    Checking zerotrie v0.2.5
+    Checking icu_collections v2.4.0
+    Checking icu_provider v2.4.0
+   Compiling tracing-attributes v0.1.31
+    Checking percent-encoding v2.3.2
+    Checking futures-core v0.3.34
+    Checking form_urlencoded v1.2.2
+    Checking icu_normalizer v2.4.0
+    Checking icu_properties v2.4.0
+    Checking tracing v0.1.44
+    Checking bitflags v2.13.2
+    Checking crypto-common v0.1.7
+   Compiling getrandom v0.4.3
+    Checking log v0.4.35
+    Checking rand_core v0.10.1
+    Checking http v1.5.0
+    Checking futures-sink v0.3.34
+    Checking idna_adapter v1.2.2
+    Checking futures-channel v0.3.34
+    Checking idna v1.1.0
+   Compiling futures-macro v0.3.34
+    Checking url v2.5.8
+    Checking futures-task v0.3.34
+    Checking slab v0.4.12
+    Checking futures-io v0.3.34
+    Checking loom-contract v0.0.0 (<home>/loom-judge/r-cc7649ae-a1/tree/crates/loom-contract)
+   Compiling pkg-config v0.3.34
+    Checking subtle v2.6.1
+   Compiling vcpkg v0.2.15
+    Checking futures-util v0.3.34
+    Checking cpufeatures v0.2.17
+   Compiling getrandom v0.3.4
+    Checking http-body v1.1.0
+   Compiling libsqlite3-sys v0.40.0
+    Checking uuid v1.29.2
+    Checking hybrid-array v0.4.15
+    Checking zeroize v1.9.2
+   Compiling zerocopy v0.8.66
+    Checking cpufeatures v0.3.1
+   Compiling unicode-general-category v1.1.0
+   Compiling autocfg v1.5.1
+   Compiling num-traits v0.2.19
+    Checking crypto-common v0.2.2
+    Checking block-buffer v0.12.1
+   Compiling ring v0.17.14
+    Checking hashlink v0.12.2
+    Checking serde_path_to_error v0.1.20
+    Checking const-oid v0.10.3
+    Checking fallible-streaming-iterator v0.1.9
+   Compiling anyhow v1.0.104
+    Checking tower-service v0.3.3
+    Checking base64 v0.23.1
+    Checking fallible-iterator v0.3.0
+   Compiling httparse v1.10.1
+    Checking digest v0.11.3
+    Checking http-body-util v0.1.5
+    Checking inout v0.1.4
+   Compiling ref-cast v1.0.27
+    Checking cipher v0.4.4
+    Checking sha2 v0.11.1
+    Checking rand_core v0.9.5
+    Checking universal-hash v0.5.1
+   Compiling ref-cast-impl v1.0.27
+    Checking block-buffer v0.10.4
+   Compiling serde_derive_internals v0.30.0
+    Checking getrandom v0.2.17
+    Checking opaque-debug v0.3.1
+    Checking untrusted v0.9.0
+   Compiling schemars_derive v1.2.3
+    Checking ppv-lite86 v0.2.21
+    Checking polyval v0.6.2
+    Checking rand_chacha v0.9.0
+    Checking digest v0.10.7
+    Checking chrono v0.4.45
+    Checking futures-executor v0.3.34
+    Checking chacha20 v0.10.2
+    Checking rustls-pki-types v1.16.0
+    Checking dyn-clone v1.0.20
+   Compiling rmcp v3.10.0
+    Checking rand v0.10.4
+    Checking futures v0.3.34
+    Checking sha1 v0.10.7
+    Checking schemars v1.2.3
+    Checking rand v0.9.5
+    Checking ghash v0.5.1
+    Checking ctr v0.9.2
+    Checking aes v0.8.4
+    Checking sse-stream v0.2.6
+    Checking tokio-util v0.7.20
+    Checking tokio-stream v0.1.19
+    Checking aead v0.5.2
+   Compiling async-trait v0.1.92
+    Checking tower-layer v0.3.3
+   Compiling rustls v0.23.47
+    Checking data-encoding v2.11.1
+    Checking atomic-waker v1.1.2
+   Compiling pastey v0.2.3
+    Checking sync_wrapper v1.0.2
+    Checking httpdate v1.0.3
+    Checking hyper v1.12.0
+    Checking tungstenite v0.29.0
+    Checking rusqlite v0.43.0
+    Checking aes-gcm v0.10.3
+    Checking rustls-webpki v0.103.17
+    Checking ryu v1.0.23
+    Checking mime v0.3.18
+    Checking regex-syntax v0.8.11
+    Checking loom-store v0.0.0 (<home>/loom-judge/r-cc7649ae-a1/tree/crates/loom-store)
+    Checking regex-automata v0.4.18
+    Checking axum-core v0.5.6
+    Checking serde_urlencoded v0.7.1
+    Checking hyper-util v0.1.21
+    Checking tokio-tungstenite v0.29.0
+    Checking tower v0.5.3
+    Checking matchit v0.8.4
+   Compiling cfg_aliases v0.1.1
+    Checking lazy_static v1.5.1
+   Compiling thiserror v1.0.69
+    Checking base64 v0.22.1
+    Checking sharded-slab v0.1.7
+   Compiling nix v0.28.0
+    Checking axum v0.8.9
+    Checking tokio-rustls v0.26.6
+    Checking matchers v0.2.0
+    Checking loom-keys v0.0.0 (<home>/loom-judge/r-cc7649ae-a1/tree/crates/loom-keys)
+    Checking tracing-log v0.2.0
+   Compiling thiserror-impl v1.0.69
+    Checking thread_local v1.1.10
+    Checking loom-authz v0.0.0 (<home>/loom-judge/r-cc7649ae-a1/tree/crates/loom-authz)
+    Checking nu-ansi-term v0.50.3
+    Checking tracing-subscriber v0.3.23
+    Checking filedescriptor v0.8.3
+    Checking serial2 v0.2.39
+    Checking downcast-rs v1.2.1
+    Checking shell-words v1.1.1
+    Checking sysinfo v0.40.5
+    Checking portable-pty v0.9.0
+    Checking loom-pty v0.0.0 (<home>/loom-judge/r-cc7649ae-a1/tree/crates/loom-pty)
+    Checking time-core v0.1.9
+    Checking num-conv v0.2.2
+    Checking deranged v0.5.9
+    Checking powerfmt v0.2.1
+    Checking winnow v1.0.5
+    Checking pem v4.0.0
+    Checking toml_datetime v1.1.3+spec-1.1.0
+    Checking toml_parser v1.1.7+spec-1.1.0
+    Checking serde_spanned v1.1.3
+    Checking toml v1.2.3+spec-1.1.0
+    Checking time v0.3.55
+    Checking xtask v0.0.0 (<home>/loom-judge/r-cc7649ae-a1/tree/xtask)
+    Checking yasna v0.6.0
+    Checking rcgen v0.14.11
+    Checking loom-mcp v0.0.0 (<home>/loom-judge/r-cc7649ae-a1/tree/crates/loom-mcp)
+    Checking loom-gateway v0.0.0 (<home>/loom-judge/r-cc7649ae-a1/tree/crates/loom-gateway)
+error: struct `Host` is never constructed
+  --> crates/loom-gateway/src/project_validate/mod.rs:21:12
+   |
+21 | pub struct Host<'a> {
+   |            ^^^^
+   |
+   = note: `-D dead-code` implied by `-D warnings`
+   = help: to override `-D warnings` add `#[expect(dead_code)]` or `#[allow(dead_code)]`
+
+error: constant `WINDOWS` is never used
+  --> crates/loom-gateway/src/project_validate/mod.rs:25:18
+   |
+25 | pub(crate) const WINDOWS: bool = cfg!(windows);
+   |                  ^^^^^^^
+
+error: struct `CreateRaw` is never constructed
+  --> crates/loom-gateway/src/project_validate/create.rs:20:12
+   |
+20 | pub struct CreateRaw<'a> {
+   |            ^^^^^^^^^
+
+error: struct `CreateContext` is never constructed
+  --> crates/loom-gateway/src/project_validate/create.rs:29:12
+   |
+29 | pub struct CreateContext<'a> {
+   |            ^^^^^^^^^^^^^
+
+error: struct `Validated` is never constructed
+  --> crates/loom-gateway/src/project_validate/create.rs:39:12
+   |
+39 | pub struct Validated {
+   |            ^^^^^^^^^
+
+error: function `validate_project_create_input` is never used
+  --> crates/loom-gateway/src/project_validate/create.rs:48:8
+   |
+48 | pub fn validate_project_create_input(raw: &CreateRaw<'_>, ctx: &CreateContext<'_>, probe: &dyn PathProbe) -> Result<Validated, Strin...
+   |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: function `strings` is never used
+  --> crates/loom-gateway/src/project_validate/lists.rs:10:4
+   |
+10 | fn strings(input: &Value) -> Option<Vec<&str>> {
+   |    ^^^^^^^
+
+error: function `validate_reference_repos` is never used
+  --> crates/loom-gateway/src/project_validate/lists.rs:15:8
+   |
+15 | pub fn validate_reference_repos(input: &Value, host: Host<'_>, probe: &dyn PathProbe) -> Result<Vec<String>, String> {
+   |        ^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: function `validate_deny_globs` is never used
+  --> crates/loom-gateway/src/project_validate/lists.rs:30:8
+   |
+30 | pub fn validate_deny_globs(input: &Value) -> Result<Vec<String>, String> {
+   |        ^^^^^^^^^^^^^^^^^^^
+
+error: function `resolve` is never used
+ --> crates/loom-gateway/src/project_validate/paths.rs:9:8
+  |
+9 | pub fn resolve(raw: &str) -> String {
+  |        ^^^^^^^
+
+error: function `comparison_key` is never used
+  --> crates/loom-gateway/src/project_validate/paths.rs:29:8
+   |
+29 | pub fn comparison_key(canonical: &str) -> String {
+   |        ^^^^^^^^^^^^^^
+
+error: function `is_properly_under` is never used
+  --> crates/loom-gateway/src/project_validate/paths.rs:39:8
+   |
+39 | pub fn is_properly_under(child_key: &str, parent_key: &str) -> bool {
+   |        ^^^^^^^^^^^^^^^^^
+
+error: function `canonicalize_existing_path` is never used
+  --> crates/loom-gateway/src/project_validate/paths.rs:44:8
+   |
+44 | pub fn canonicalize_existing_path(probe: &dyn PathProbe, p: &str) -> String {
+   |        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: function `is_sep` is never used
+  --> crates/loom-gateway/src/project_validate/paths.rs:48:4
+   |
+48 | fn is_sep(c: u8) -> bool {
+   |    ^^^^^^
+
+error: function `is_unsafe_to_canonicalize` is never used
+  --> crates/loom-gateway/src/project_validate/paths.rs:53:8
+   |
+53 | pub fn is_unsafe_to_canonicalize(p: &str) -> bool {
+   |        ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: function `has_win32_unsafe_trailing_segment` is never used
+  --> crates/loom-gateway/src/project_validate/paths.rs:73:4
+   |
+73 | fn has_win32_unsafe_trailing_segment(p: &str) -> bool {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: function `canonicalize_for_containment` is never used
+  --> crates/loom-gateway/src/project_validate/paths.rs:79:8
+   |
+79 | pub fn canonicalize_for_containment(probe: &dyn PathProbe, raw: &str) -> Result<String, String> {
+   |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: function `paths_canonically_equal` is never used
+   --> crates/loom-gateway/src/project_validate/paths.rs:108:8
+    |
+108 | pub fn paths_canonically_equal(probe: &dyn PathProbe, a: &str, b: &str) -> Result<bool, String> {
+    |        ^^^^^^^^^^^^^^^^^^^^^^^
+
+error: function `canonically_paired` is never used
+   --> crates/loom-gateway/src/project_validate/paths.rs:115:8
+    |
+115 | pub fn canonically_paired(probe: &dyn PathProbe, a: &str, b: &str) -> bool {
+    |        ^^^^^^^^^^^^^^^^^^
+
+error: trait `PathProbe` is never used
+  --> crates/loom-gateway/src/project_validate/probe.rs:16:11
+   |
+16 | pub trait PathProbe {
+   |           ^^^^^^^^^
+
+error: constant `GIT_TIMEOUT` is never used
+  --> crates/loom-gateway/src/project_validate/probe.rs:27:7
+   |
+27 | const GIT_TIMEOUT: Duration = Duration::from_secs(15);
+   |       ^^^^^^^^^^^
+
+error: constant `POLL` is never used
+  --> crates/loom-gateway/src/project_validate/probe.rs:28:7
+   |
+28 | const POLL: Duration = Duration::from_millis(10);
+   |       ^^^^
+
+error: constant `SCRUBBED_GIT_ENV` is never used
+  --> crates/loom-gateway/src/project_validate/probe.rs:31:7
+   |
+31 | const SCRUBBED_GIT_ENV: [&str; 6] =
+   |       ^^^^^^^^^^^^^^^^
+
+error: struct `RealProbe` is never constructed
+  --> crates/loom-gateway/src/project_validate/probe.rs:34:12
+   |
+34 | pub struct RealProbe;
+   |            ^^^^^^^^^
+
+error: function `existing_dir` is never used
+  --> crates/loom-gateway/src/project_validate/probe.rs:36:4
+   |
+36 | fn existing_dir(path: &str) -> bool {
+   |    ^^^^^^^^^^^^
+
+error: function `kill_and_reap` is never used
+  --> crates/loom-gateway/src/project_validate/probe.rs:40:4
+   |
+40 | fn kill_and_reap(child: &mut Child) {
+   |    ^^^^^^^^^^^^^
+
+error: function `git_stdout` is never used
+  --> crates/loom-gateway/src/project_validate/probe.rs:46:4
+   |
+46 | fn git_stdout(dir: &str, args: &[&str]) -> Option<String> {
+   |    ^^^^^^^^^^
+
+error: function `strip_verbatim` is never used
+  --> crates/loom-gateway/src/project_validate/probe.rs:73:4
+   |
+73 | fn strip_verbatim(path: String) -> String {
+   |    ^^^^^^^^^^^^^^
+
+error: struct `ProjectChange` is never constructed
+  --> crates/loom-gateway/src/project_validate/prompt_lint.rs:11:12
+   |
+11 | pub struct ProjectChange<'a> {
+   |            ^^^^^^^^^^^^^
+
+error: enum `Field` is never used
+  --> crates/loom-gateway/src/project_validate/prompt_lint.rs:18:6
+   |
+18 | enum Field {
+   |      ^^^^^
+
+error: method `wire` is never used
+  --> crates/loom-gateway/src/project_validate/prompt_lint.rs:25:8
+   |
+24 | impl Field {
+   | ---------- method in this implementation
+25 |     fn wire(self) -> &'static str {
+   |        ^^^^
+
+error: struct `StalePromptWarning` is never constructed
+  --> crates/loom-gateway/src/project_validate/prompt_lint.rs:35:12
+   |
+35 | pub struct StalePromptWarning {
+   |            ^^^^^^^^^^^^^^^^^^
+
+error: method `to_json` is never used
+  --> crates/loom-gateway/src/project_validate/prompt_lint.rs:42:12
+   |
+41 | impl StalePromptWarning {
+   | ----------------------- method in this implementation
+42 |     pub fn to_json(&self) -> Value {
+   |            ^^^^^^^
+
+error: function `to_slashes` is never used
+  --> crates/loom-gateway/src/project_validate/prompt_lint.rs:47:4
+   |
+47 | fn to_slashes(s: &str) -> String {
+   |    ^^^^^^^^^^
+
+error: function `matches_stale_path` is never used
+  --> crates/loom-gateway/src/project_validate/prompt_lint.rs:52:4
+   |
+52 | fn matches_stale_path(prompt: &str, old_path: &str) -> bool {
+   |    ^^^^^^^^^^^^^^^^^^
+
+error: function `is_line_end` is never used
+  --> crates/loom-gateway/src/project_validate/prompt_lint.rs:56:4
+   |
+56 | fn is_line_end(c: char) -> bool {
+   |    ^^^^^^^^^^^
+
+error: function `is_word` is never used
+  --> crates/loom-gateway/src/project_validate/prompt_lint.rs:60:4
+   |
+60 | fn is_word(c: char) -> bool {
+   |    ^^^^^^^
+
+error: function `is_js_space` is never used
+  --> crates/loom-gateway/src/project_validate/prompt_lint.rs:65:4
+   |
+65 | fn is_js_space(c: char) -> bool {
+   |    ^^^^^^^^^^^
+
+error: function `is_path_segment` is never used
+  --> crates/loom-gateway/src/project_validate/prompt_lint.rs:70:4
+   |
+70 | fn is_path_segment(normalized: &str, name: &str) -> bool {
+   |    ^^^^^^^^^^^^^^^
+
+error: function `is_pickup_reference` is never used
+  --> crates/loom-gateway/src/project_validate/prompt_lint.rs:79:4
+   |
+79 | fn is_pickup_reference(prompt: &str, name: &str) -> bool {
+   |    ^^^^^^^^^^^^^^^^^^^
+
+error: function `matches_stale_name` is never used
+  --> crates/loom-gateway/src/project_validate/prompt_lint.rs:92:4
+   |
+92 | fn matches_stale_name(prompt: &str, old_name: &str) -> bool {
+   |    ^^^^^^^^^^^^^^^^^^
+
+error: function `changes` is never used
+  --> crates/loom-gateway/src/project_validate/prompt_lint.rs:97:4
+   |
+97 | fn changes(old: &Project, change: &ProjectChange<'_>) -> Vec<(Field, String)> {
+   |    ^^^^^^^
+
+error: function `lint_stale_prompts` is never used
+   --> crates/loom-gateway/src/project_validate/prompt_lint.rs:113:8
+    |
+113 | pub fn lint_stale_prompts(old: &Project, change: &ProjectChange<'_>, agents: &[Agent]) -> Vec<StalePromptWarning> {
+    |        ^^^^^^^^^^^^^^^^^^
+
+error: struct `LiveSession` is never constructed
+  --> crates/loom-gateway/src/project_validate/rebind.rs:13:12
+   |
+13 | pub struct LiveSession {
+   |            ^^^^^^^^^^^
+
+error: associated items `worktree`, `manager`, and `to_json` are never used
+  --> crates/loom-gateway/src/project_validate/rebind.rs:21:12
+   |
+19 | impl LiveSession {
+   | ---------------- associated items in this implementation
+20 |     /// A session that holds a worktree, named with its branch.
+21 |     pub fn worktree(s: &Session) -> Self {
+   |            ^^^^^^^^
+...
+26 |     pub fn manager(s: &Session) -> Self {
+   |            ^^^^^^^
+...
+30 |     pub fn to_json(&self) -> Value {
+   |            ^^^^^^^
+
+error: struct `Refusal` is never constructed
+  --> crates/loom-gateway/src/project_validate/rebind.rs:37:12
+   |
+37 | pub struct Refusal {
+   |            ^^^^^^^
+
+error: associated function `text` is never used
+  --> crates/loom-gateway/src/project_validate/rebind.rs:43:8
+   |
+42 | impl Refusal {
+   | ------------ associated function in this implementation
+43 |     fn text(error: impl Into<String>) -> Self {
+   |        ^^^^
+
+error: function `named` is never used
+  --> crates/loom-gateway/src/project_validate/rebind.rs:48:4
+   |
+48 | fn named(sessions: &[LiveSession]) -> String {
+   |    ^^^^^
+
+error: function `check_live_worktree_sessions` is never used
+  --> crates/loom-gateway/src/project_validate/rebind.rs:53:8
+   |
+53 | pub fn check_live_worktree_sessions(live: &[LiveSession]) -> Result<(), Refusal> {
+   |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: function `norm_loom_path` is never used
+  --> crates/loom-gateway/src/project_validate/rebind.rs:68:4
+   |
+68 | fn norm_loom_path(p: &str) -> String {
+   |    ^^^^^^^^^^^^^^
+
+error: function `real_or_resolved` is never used
+  --> crates/loom-gateway/src/project_validate/rebind.rs:78:4
+   |
+78 | fn real_or_resolved(probe: &dyn PathProbe, p: &str) -> String {
+   |    ^^^^^^^^^^^^^^^^
+
+error: function `is_loom_home_or_ancestor` is never used
+  --> crates/loom-gateway/src/project_validate/rebind.rs:83:8
+   |
+83 | pub fn is_loom_home_or_ancestor(probe: &dyn PathProbe, dir: &str, loom_home: &str, worktrees_dir: &str) -> bool {
+   |        ^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: struct `OperationalDirs` is never constructed
+  --> crates/loom-gateway/src/project_validate/rebind.rs:96:12
+   |
+96 | pub struct OperationalDirs<'a> {
+   |            ^^^^^^^^^^^^^^^
+
+error: function `manager_session_barred_from` is never used
+   --> crates/loom-gateway/src/project_validate/rebind.rs:102:8
+    |
+102 | pub fn manager_session_barred_from(probe: &dyn PathProbe, reserved: bool, repo_path: &str, dirs: OperationalDirs<'_>) -> bool {
+    |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: struct `RebindInput` is never constructed
+   --> crates/loom-gateway/src/project_validate/rebind.rs:107:12
+    |
+107 | pub struct RebindInput<'a> {
+    |            ^^^^^^^^^^^
+
+error: function `check_repo_rebind` is never used
+   --> crates/loom-gateway/src/project_validate/rebind.rs:117:8
+    |
+117 | pub fn check_repo_rebind(probe: &dyn PathProbe, repo_path: &str, input: &RebindInput<'_>) -> Result<(), Refusal> {
+    |        ^^^^^^^^^^^^^^^^^
+
+error: struct `Registry` is never constructed
+  --> crates/loom-gateway/src/project_validate/repos.rs:17:12
+   |
+17 | pub struct Registry {
+   |            ^^^^^^^^
+
+error: struct `RegistryContext` is never constructed
+  --> crates/loom-gateway/src/project_validate/repos.rs:23:12
+   |
+23 | pub struct RegistryContext<'a> {
+   |            ^^^^^^^^^^^^^^^
+
+error: function `field` is never used
+  --> crates/loom-gateway/src/project_validate/repos.rs:30:4
+   |
+30 | fn field<'a>(entry: &'a Value, name: &str) -> Option<&'a Value> {
+   |    ^^^^^
+
+error: function `non_blank` is never used
+  --> crates/loom-gateway/src/project_validate/repos.rs:34:4
+   |
+34 | fn non_blank(v: Option<&Value>) -> Option<&str> {
+   |    ^^^^^^^^^
+
+error: function `key_charset_ok` is never used
+  --> crates/loom-gateway/src/project_validate/repos.rs:38:4
+   |
+38 | fn key_charset_ok(key: &str) -> bool {
+   |    ^^^^^^^^^^^^^^
+
+error: function `command_field` is never used
+  --> crates/loom-gateway/src/project_validate/repos.rs:43:4
+   |
+43 | fn command_field(entry: &Value, key: &str, name: &str, what: &str, warnings: &mut Vec<String>) -> Result<Option<String>, String> {
+   |    ^^^^^^^^^^^^^
+
+error: function `checked_key` is never used
+  --> crates/loom-gateway/src/project_validate/repos.rs:60:4
+   |
+60 | fn checked_key(
+   |    ^^^^^^^^^^^
+
+error: function `validate_repo_registry` is never used
+  --> crates/loom-gateway/src/project_validate/repos.rs:98:8
+   |
+98 | pub fn validate_repo_registry(input: &Value, ctx: &RegistryContext<'_>, host: Host<'_>, probe: &dyn PathProbe) -> Result<Registry, S...
+   |        ^^^^^^^^^^^^^^^^^^^^^^
+
+error: struct `RegistryDiff` is never constructed
+   --> crates/loom-gateway/src/project_validate/repos.rs:158:12
+    |
+158 | pub struct RegistryDiff {
+    |            ^^^^^^^^^^^^
+
+error: function `by_key` is never used
+   --> crates/loom-gateway/src/project_validate/repos.rs:164:4
+    |
+164 | fn by_key(entries: &[Value]) -> Vec<(String, &Value)> {
+    |    ^^^^^^
+
+error: function `utf16_sorted` is never used
+   --> crates/loom-gateway/src/project_validate/repos.rs:176:4
+    |
+176 | fn utf16_sorted(mut keys: Vec<String>) -> Vec<String> {
+    |    ^^^^^^^^^^^^
+
+error: function `diff_repo_registry` is never used
+   --> crates/loom-gateway/src/project_validate/repos.rs:181:8
+    |
+181 | pub fn diff_repo_registry(before: &[Value], after: &[Value]) -> RegistryDiff {
+    |        ^^^^^^^^^^^^^^^^^^
+
+error: function `compose_repo_registry_change_note` is never used
+   --> crates/loom-gateway/src/project_validate/repos.rs:196:8
+    |
+196 | pub fn compose_repo_registry_change_note(diff: &RegistryDiff, project_name: Option<&str>) -> String {
+    |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: function `is_win32_drive_less_rooted` is never used
+  --> crates/loom-gateway/src/project_validate/vault_path.rs:14:4
+   |
+14 | fn is_win32_drive_less_rooted(p: &str) -> bool {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: function `validate_vault_path` is never used
+  --> crates/loom-gateway/src/project_validate/vault_path.rs:24:8
+   |
+24 | pub fn validate_vault_path(raw: &str, host: Host<'_>) -> Result<String, String> {
+   |        ^^^^^^^^^^^^^^^^^^^
+
+error: function `shared_root_key` is never used
+  --> crates/loom-gateway/src/project_validate/vault_path.rs:38:4
+   |
+38 | fn shared_root_key(probe: &dyn PathProbe, p: &str) -> String {
+   |    ^^^^^^^^^^^^^^^
+
+error: function `is_shared_vault_root` is never used
+  --> crates/loom-gateway/src/project_validate/vault_path.rs:54:8
+   |
+54 | pub fn is_shared_vault_root(probe: &dyn PathProbe, governing_root: &str, roots: &[String]) -> bool {
+   |        ^^^^^^^^^^^^^^^^^^^^
+
+error: function `check_vault_path_repo_containment` is never used
+  --> crates/loom-gateway/src/project_validate/vault_path.rs:63:8
+   |
+63 | pub fn check_vault_path_repo_containment(probe: &dyn PathProbe, candidate: &str, repo_paths: &[String]) -> Result<(), String> {
+   |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: struct `ForeignRepoContext` is never constructed
+  --> crates/loom-gateway/src/project_validate/vault_path.rs:88:12
+   |
+88 | pub struct ForeignRepoContext {
+   |            ^^^^^^^^^^^^^^^^^^
+
+error: constant `SHARED_HINT` is never used
+  --> crates/loom-gateway/src/project_validate/vault_path.rs:96:7
+   |
+96 | const SHARED_HINT: &str = "(if it is a shared notes vault, add its git root under Settings → Platform → Shared vault roots)";
+   |       ^^^^^^^^^^^
+
+error: function `exempt_by_shared_root` is never used
+  --> crates/loom-gateway/src/project_validate/vault_path.rs:99:4
+   |
+99 | fn exempt_by_shared_root(probe: &dyn PathProbe, repo_path: &str, repo_key: &str, foreign: &ForeignRepoContext) -> (bool, Option<Stri...
+   |    ^^^^^^^^^^^^^^^^^^^^^
+
+error: function `check_repo_foreign_vault_containment` is never used
+   --> crates/loom-gateway/src/project_validate/vault_path.rs:115:8
+    |
+115 | pub fn check_repo_foreign_vault_containment(
+    |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: function `check_vault_foreign_repo_containment` is never used
+   --> crates/loom-gateway/src/project_validate/vault_path.rs:149:8
+    |
+149 | pub fn check_vault_foreign_repo_containment(probe: &dyn PathProbe, candidate: &str, foreign: &ForeignRepoContext) -> Result<(), Str...
+    |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: struct `Triple` is never constructed
+   --> crates/loom-gateway/src/project_validate/vault_path.rs:179:12
+    |
+179 | pub struct Triple<'a> {
+    |            ^^^^^^
+
+error: function `check_vault_repo_triple_containment` is never used
+   --> crates/loom-gateway/src/project_validate/vault_path.rs:187:8
+    |
+187 | pub fn check_vault_repo_triple_containment(
+    |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: function `check_vault_path_update` is never used
+   --> crates/loom-gateway/src/project_validate/vault_path.rs:212:8
+    |
+212 | pub fn check_vault_path_update(project: &Project, raw: Option<&str>, host: Host<'_>) -> Result<Option<String>, String> {
+    |        ^^^^^^^^^^^^^^^^^^^^^^^
+
+error: struct `PairPatch` is never constructed
+   --> crates/loom-gateway/src/project_validate/vault_path.rs:226:12
+    |
+226 | pub struct PairPatch<'a> {
+    |            ^^^^^^^^^
+
+error: function `check_vault_only_on_update` is never used
+   --> crates/loom-gateway/src/project_validate/vault_path.rs:233:8
+    |
+233 | pub fn check_vault_only_on_update(probe: &dyn PathProbe, project: &Project, patch: &PairPatch<'_>) -> Result<Option<bool>, String> {
+    |        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: could not compile `loom-gateway` (lib) due to 84 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: associated functions `worktree` and `manager` are never used
+  --> crates/loom-gateway/src/project_validate/rebind.rs:21:12
+   |
+19 | impl LiveSession {
+   | ---------------- associated functions in this implementation
+20 |     /// A session that holds a worktree, named with its branch.
+21 |     pub fn worktree(s: &Session) -> Self {
+   |            ^^^^^^^^
+...
+26 |     pub fn manager(s: &Session) -> Self {
+   |            ^^^^^^^
+   |
+   = note: `-D dead-code` implied by `-D warnings`
+   = help: to override `-D warnings` add `#[expect(dead_code)]` or `#[allow(dead_code)]`
+
+error: could not compile `loom-gateway` (lib test) due to 1 previous error
+EXIT=101
+EXIT=0

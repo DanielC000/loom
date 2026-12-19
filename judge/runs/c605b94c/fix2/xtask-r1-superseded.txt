@@ -1,0 +1,6 @@
+RAM-GATE FreePhysicalMemory=1360016KB min=524288KB waited=0s at 2026-12-05T22:49:47.785Z
+tip=bcf8909caac3e8e9e7cb1b0c108338f3d1d52b62; commands: git init -q && git add -A; cargo xtask check
+tracked=17327
+xtask check: ok
+XTASK-EXIT=0
+EXIT=0

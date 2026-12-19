@@ -1,0 +1,15 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  rest-archived-session-keeps-its-archived-at-when-a-fork-of-it-moves-its-last-activity  an archived assistant-role session whose pinned skills are dropped by a fork of it has its last activity moved by that fork while the archived list and the by-id read keep reporting the archive instant they reported before, so archivedAt is not the last activity  (8 checks, 7469ms)
+        x the archived list reports the same archive instant as before the fork, not the moved last activity -- expected "2026-11-29T18:39:02.369Z" got "2026-11-29T18:39:02.605Z"
+        x and that instant is not the row's last activity -- 2026-11-29T18:39:02.605Z
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 8 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:24140) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] rest-archived-session-keeps-its-archived-at-when-a-fork-of-it-moves-its-last-activity: kept <home>\AppData\Local\Temp\judge-failures\rest-archived-session-keeps-its-archived-at-when-a-fork-of-it-moves-its-last-act-1795977542822.log
+
+EXIT=1

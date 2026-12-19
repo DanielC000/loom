@@ -1,0 +1,15 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  merge-confirm-does-not-reuse-a-self-check-whose-head-was-off-the-branch  a worker's passing run_gate self-check is reused by the merge when its head was the branch tip, and is neither reported current nor reused when it ran detached, when the branch moved after it ran, or when the branch cannot be read, the merge re-gating each time  (11 checks, 128470ms)
+        x (DR) the merge did not reuse it, re-gated (two runs) and refused that PASS as head-off-branch naming the detached commit -- expected [null,2,false,true,"9a9916fd3ffbf690069093d97413c68cefa63344"] got [null,2,true,null,null]
+        x (DR) nothing landed and the worktree is retained -- expected [false,true] got [true,false]
+        x (BELT) the merge did not reuse the self-check, re-gated, and landed nothing -- expected [null,2,false,false] got [null,2,true,true]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 11 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+
+--- stderr ---
+(node:27428) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

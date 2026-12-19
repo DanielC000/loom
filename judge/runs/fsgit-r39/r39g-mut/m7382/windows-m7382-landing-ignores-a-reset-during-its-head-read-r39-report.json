@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7382-landing-ignores-a-reset-during-its-head-read-r39",
+  "firstPass": "killed",
+  "scenario": "landing-files-nothing-off-the-old-watermark-when-a-human-reset-is-answered-during-its-held-head-read",
+  "check": "the whole list of mainline events is exactly the reset's own -- expected [{\"projectId\":\"9e202ec4-848d-4f32-b58b-f19ba70862a8\",\"repoKey\":\"primary\",\"source\":\"human-reset\",\"severity\":\"low\",\"reset\":true,\"reason\":\"mainline watermark reset by a human\",\"previousWatermark",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the whole list of mainline events is exactly the reset's own -- expected [{\"projectId\":\"2d60b258-c84f-4667-ad64-bbba8e77a572\",\"repoKey\":\"primary\",\"source\":\"human-reset\",\"severity\":\"low\",\"reset\":true,\"reason\":\"mainline watermark reset by a human\",\"previousWatermark",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the whole list of mainline events is exactly the reset's own -- expected [{\"projectId\":\"b6e337f7-a8b3-4700-9d5f-98d78a2db365\",\"repoKey\":\"primary\",\"source\":\"human-reset\",\"severity\":\"low\",\"reset\":true,\"reason\":\"mainline watermark reset by a human\",\"previousWatermark",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "fa683e5529f17caf1888c1fde9fa0c0df65b1d3e",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-13T14:15:00.777Z"
+ }
+]

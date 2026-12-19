@@ -1,0 +1,25 @@
+{
+  "mode": "cargo",
+  "oses": ["windows"],
+  "packages": ["loom-store"],
+  "testFilter": ["exit_archive::tests", "session_exit::tests"],
+  "expectTests": [
+    "exit_archive::tests::a_worker_is_archived_by_its_exit_at_the_time_of_the_exit",
+    "exit_archive::tests::the_exit_drops_the_sessions_board_read_snapshots_and_no_other_sessions",
+    "exit_archive::tests::a_manager_or_platform_with_live_workers_stays_on_the_rail_with_an_event_and_the_whole_banner",
+    "exit_archive::tests::a_kept_visible_manager_whose_spawn_failed_ends_with_the_whole_banner",
+    "exit_archive::tests::a_kept_visible_manager_whose_spawn_failed_files_the_failure_event_before_the_orphaned_fleet_event",
+    "exit_archive::tests::a_failed_event_write_leaves_the_manager_exited_with_no_event_and_no_banner",
+    "exit_archive::tests::a_failed_archive_stamp_leaves_the_worker_exited_and_the_spawn_failure_written",
+    "exit_archive::tests::a_refused_banner_leaves_no_orphaned_fleet_event_and_the_manager_exited",
+    "exit_archive::tests::a_refused_board_read_purge_leaves_the_worker_unarchived_and_its_board_read",
+    "exit_archive::tests::a_parked_worker_stays_on_its_managers_rail_and_an_unparked_one_is_archived",
+    "exit_archive::tests::only_a_worker_is_kept_by_a_park",
+    "session_exit::tests::the_exit_row_and_the_busy_clear_commit_in_one_transaction",
+    "session_exit::tests::a_spawn_failure_sets_the_last_error_and_files_the_event_under_the_parent",
+    "session_exit::tests::a_refused_spawn_failure_event_leaves_the_exit_row_the_last_error_and_the_archive",
+    "session_exit::tests::a_refused_last_error_leaves_the_event_the_exit_row_and_the_archive"
+  ],
+  "tag": "cargo",
+  "retention_days": 7
+}

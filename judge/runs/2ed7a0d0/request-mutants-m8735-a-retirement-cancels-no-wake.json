@@ -1,0 +1,22 @@
+{
+  "mode": "cargo",
+  "oses": [
+    "windows",
+    "linux"
+  ],
+  "packages": [
+    "loom-store"
+  ],
+  "testFilter": [
+    "crash_recovery::tests::"
+  ],
+  "expectTests": [
+    "crash_recovery::tests::retiring_a_worker_cancels_every_wake_and_stamps_the_count_into_the_event"
+  ],
+  "expectOses": [
+    "windows",
+    "linux"
+  ],
+  "tag": "2ed7a0d0-m8735",
+  "retention_days": 7
+}

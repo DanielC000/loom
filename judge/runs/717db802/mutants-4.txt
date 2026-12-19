@@ -1,0 +1,25 @@
+RAM-GATE FreePhysicalMemory=2447844KB min=524288KB waited=0s at 2026-12-10T10:00:24.565Z
+judgebox run, commit dab24e5ec02e1c62f92a8e84503b89c513fefc3c tree 3a5f37d217d10bf1163fe6c0fd570997c2d33358 (card 717db802, leg mutants-r3, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/717db802/mutants-r3.json m6802 m6803
+MEM MemAvailable: 10505544 kB
+== control (unmutated): loom boot_order the_archive_backstop_refreshes_an_older_snapshot  ran=1 failed=0
+== m6802 the-snapshot-mtime-guard-is-deleted  file=crates/loom/src/recover/snapshot.rs  filter=the_archive_backstop_refreshes_an_older_snapshot
+-          if have >= from {
++          if false {
+m6802 KILLED ran=1 failed=1
+test recovery::the_archive_backstop_refreshes_an_older_snapshot_and_leaves_a_newer_one ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 49 filtered out; finished in 0.27s
+thread 'recovery::the_archive_backstop_refreshes_an_older_snapshot_and_leaves_a_newer_one' (2953841) panicked at crates/loom/tests/boot_order.rs:913:9:
+  left: "{}"
+ right: "kept copy"
+== m6803 the-snapshot-mtime-guard-is-flipped  file=crates/loom/src/recover/snapshot.rs  filter=the_archive_backstop_refreshes_an_older_snapshot
+-          if have >= from {
++          if have <= from {
+m6803 KILLED ran=1 failed=1
+test recovery::the_archive_backstop_refreshes_an_older_snapshot_and_leaves_a_newer_one ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 49 filtered out; finished in 0.37s
+thread 'recovery::the_archive_backstop_refreshes_an_older_snapshot_and_leaves_a_newer_one' (2954492) panicked at crates/loom/tests/boot_order.rs:912:9:
+  left: "stale copy"
+ right: "{}"
+EXIT-mutants-r3=0
+EXIT=0

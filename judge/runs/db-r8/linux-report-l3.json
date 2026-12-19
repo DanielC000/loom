@@ -1,0 +1,178 @@
+[
+ {
+  "id": "m2294-a-dead-never-started-manager-successor-keeps-its-link",
+  "firstPass": "killed",
+  "scenario": "db-a-a-manager-recycle-successor-that-dies-before-session-start-is-unlinked-and-reported-under-its-predecessor",
+  "check": "the successor's own link to the predecessor is cut -- expected null got \"85423ebd-5714-4903-a76a-dd8b46a6aaf4\"",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the successor's own link to the predecessor is cut -- expected null got \"d5b69aea-50ae-4dc4-8f28-d928e83fead5\"",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the successor's own link to the predecessor is cut -- expected null got \"6eabf467-c0e8-4be3-9c48-4f85678781a5\"",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "9c9141a45e8874dc34fab4b9537d1722f59aeffe",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T03:33:59.880Z"
+ },
+ {
+  "id": "m2295-the-recycle-failure-of-a-dead-manager-successor-names-a-worker",
+  "firstPass": "killed",
+  "scenario": "db-a-a-manager-recycle-successor-that-dies-before-session-start-is-unlinked-and-reported-under-its-predecessor",
+  "check": "one recycle failure is filed under the predecessor manager and under no worker -- expected [1,null] got [1,\"75209257-5bb1-4356-b5c9-aa5b9d13462e\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "one recycle failure is filed under the predecessor manager and under no worker -- expected [1,null] got [1,\"1e1e91c5-60b5-44af-a383-67d905ba956b\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "one recycle failure is filed under the predecessor manager and under no worker -- expected [1,null] got [1,\"691fd69d-f914-421c-8032-cef5ae5597d9\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "9c9141a45e8874dc34fab4b9537d1722f59aeffe",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T03:33:59.880Z"
+ },
+ {
+  "id": "m2296-the-recycle-failure-of-a-dead-worker-successor-is-filed-under-the-successor-as-manager",
+  "firstPass": "killed",
+  "scenario": "db-a-a-worker-recycle-successor-that-dies-before-session-start-is-unlinked-and-reported-to-its-manager",
+  "check": "one recycle failure is filed under the manager, the successor and the task -- expected [1,\"010f2c35-df30-42aa-b543-ee0e445f0c19\",\"2380c06b-2fb8-4bd3-9480-a8e9a7f2fea9\"] got [1,\"72053250-f705-40ee-bcc1",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "one recycle failure is filed under the manager, the successor and the task -- expected [1,\"089b05b9-f406-4274-8247-8461901e5deb\",\"4261425c-6d4d-4f6d-bb24-ad1300e679d1\"] got [1,\"41a93abe-c80b-464a-81c5",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "one recycle failure is filed under the manager, the successor and the task -- expected [1,\"eec74648-4b0f-4071-b6f6-029143342dcd\",\"c43ebec2-de5b-4781-95ba-e72930f925cd\"] got [1,\"7093087f-4a06-4a18-9e18",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "9c9141a45e8874dc34fab4b9537d1722f59aeffe",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T03:33:59.880Z"
+ },
+ {
+  "id": "m2297-the-recycle-failure-of-a-dead-worker-successor-carries-no-task",
+  "firstPass": "killed",
+  "scenario": "db-a-a-worker-recycle-successor-that-dies-before-session-start-is-unlinked-and-reported-to-its-manager",
+  "check": "one recycle failure is filed under the manager, the successor and the task -- expected [1,\"9ade64cb-3f02-4846-9bb4-401dacdc7b5f\",\"26c5c7a8-08fb-4677-a496-33f08167cf2c\"] got [1,\"9ade64cb-3f02-4846-9bb4",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "one recycle failure is filed under the manager, the successor and the task -- expected [1,\"185cc186-32b2-427b-b751-8bbcefefc63f\",\"2c45fe2e-cae8-4748-986b-31095b63a119\"] got [1,\"185cc186-32b2-427b-b751",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "one recycle failure is filed under the manager, the successor and the task -- expected [1,\"25da6973-e45d-4107-96b9-59156da08463\",\"cd21afcd-a550-424d-b88d-679e5f38ca70\"] got [1,\"25da6973-e45d-4107-96b9",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "9c9141a45e8874dc34fab4b9537d1722f59aeffe",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T03:33:59.880Z"
+ }
+]

@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m8107-window-without-floor",
+  "firstPass": "killed",
+  "scenario": "mcp-large-held-kickoff-reads-pending-on-worker-list-and-status-and-an-ordinary-one-does-not",
+  "check": "(2) its window is the flat floor plus the scaled extra for exactly that size -- expected 105720 got 45720",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(2) its window is the flat floor plus the scaled extra for exactly that size -- expected 105720 got 45720",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(2) its window is the flat floor plus the scaled extra for exactly that size -- expected 105720 got 45720",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "e6ac15ded9d0fb7958768bc2ddd74270b3155584",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-17T12:42:54.090Z"
+ }
+]

@@ -1,0 +1,13 @@
+diff --git a/judge/tools/confirm-selftest.mjs b/judge/tools/confirm-selftest.mjs
+index 168acf221..137d51aa6 100644
+--- a/judge/tools/confirm-selftest.mjs
++++ b/judge/tools/confirm-selftest.mjs
+@@ -96,7 +96,7 @@ const checkIgnoreStatus = (gitignore) => {
+   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+ };
+ const ignored = checkIgnoreStatus(fs.readFileSync(path.join(repoRoot, ".gitignore")));
+-const unignored = checkIgnoreStatus("");
++const unignored = checkIgnoreStatus("packages/daemon/.judge-mutant-*/\n");
+ console.log(`INFO  temp repo under the run folder: ${ignored.dir.startsWith(path.resolve(repoRoot))}`);
+ t("git ignores the baseline copy path", ignored.status === 0);
+ t("negative control: an empty .gitignore does not ignore it (exit 1, so no ambient ignore or missing repo can pass)", unignored.status === 1);

@@ -1,0 +1,131 @@
+RAM-GATE FreePhysicalMemory=25395396KB min=524288KB waited=0s at 2026-12-19T12:49:06.334Z
+judgebox run, commit b9c1acebf4018909505a29f865391e09970dfb28 tree 47b6c7b1cf9a249c87175867a16f87a524688449 (card 7619ce82, leg mutants-skills, fresh git archive via box-cargo-leg.sh, --locked, nice 10)
+DISK-FREE-KB 76150060
+MEM MemAvailable: 11076324 kB
+MUTANT-START-m8752
+   Compiling loom-fspath v0.0.0 (<home>/loom-judge/7619ce82-mutants-skills-492/crates/loom-fspath)
+   Compiling loom-sqlite-handle v0.0.0 (<home>/loom-judge/7619ce82-mutants-skills-492/crates/loom-sqlite-handle)
+   Compiling loom-contract v0.0.0 (<home>/loom-judge/7619ce82-mutants-skills-492/crates/loom-contract)
+   Compiling loom-store v0.0.0 (<home>/loom-judge/7619ce82-mutants-skills-492/crates/loom-store)
+   Compiling loom-skills v0.0.0 (<home>/loom-judge/7619ce82-mutants-skills-492/crates/loom-skills)
+warning: unreachable statement
+   --> crates/loom-skills/src/fs_guard.rs:206:9
+    |
+205 |         return Ok(());
+    |         ------------- any code following this expression is unreachable
+206 |         let Some(home) = &self.home else { return Ok(()) };
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ unreachable statement
+    |
+    = note: `#[warn(unreachable_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `loom-skills` (lib test) generated 1 warning
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 16.28s
+     Running unittests src/lib.rs (<home>/loom-judge/7619ce82-target/debug/deps/loom_skills-422b417740f7cb65)
+
+running 9 tests
+test home_root_tests::the_lock_holds_a_share_of_the_home_claim_for_the_whole_job ... ok
+test home_root_tests::an_unguarded_store_asks_no_home_and_holds_no_share ... ok
+test home_root_tests::the_pin_is_asserted_before_any_component_is_looked_at ... FAILED
+test home_root_tests::a_users_directory_and_a_plain_path_are_not_asked_the_home ... ok
+test home_root_tests::a_released_pin_hands_out_no_share_and_refuses_every_write ... FAILED
+test home_root_tests::a_call_waiting_for_the_mutex_already_holds_its_share ... ok
+test home_root_tests::each_fs_guard_operation_under_the_home_root_asserts_the_pin_first ... FAILED
+test home_root_tests::a_seed_that_only_backfills_writes_nothing_into_a_shut_home ... FAILED
+test home_root_tests::every_store_write_is_refused_while_the_home_is_shut_and_changes_nothing ... FAILED
+
+failures:
+
+---- home_root_tests::the_pin_is_asserted_before_any_component_is_looked_at stdout ----
+
+thread 'home_root_tests::the_pin_is_asserted_before_any_component_is_looked_at' (850631) panicked at crates/loom-skills/src/home_root_tests.rs:80:5:
+a bad component was named before the home was asked
+
+---- home_root_tests::a_released_pin_hands_out_no_share_and_refuses_every_write stdout ----
+
+thread 'home_root_tests::a_released_pin_hands_out_no_share_and_refuses_every_write' (850623) panicked at crates/loom-skills/src/home_root_tests.rs:205:5:
+a write after the release was not refused: Ok(true)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- home_root_tests::each_fs_guard_operation_under_the_home_root_asserts_the_pin_first stdout ----
+
+thread 'home_root_tests::each_fs_guard_operation_under_the_home_root_asserts_the_pin_first' (850627) panicked at crates/loom-skills/src/home_root_tests.rs:58:9:
+write_atomic was not refused with the home guard's own refusal while the home was shut
+
+---- home_root_tests::a_seed_that_only_backfills_writes_nothing_into_a_shut_home stdout ----
+
+thread 'home_root_tests::a_seed_that_only_backfills_writes_nothing_into_a_shut_home' (850624) panicked at crates/loom-skills/src/home_root_tests.rs:144:5:
+assertion `left == right` failed: a backfill landed in a shut home
+  left: ["a", "a/b", "a/b/SKILL.md", "a/b/references", "a/b/references/new.md", "h", "h/skill-base", "h/skill-base/b", "h/skill-base/b.md", "h/skill-base/b/references", "h/skill-base/b/references/new.md", "h/skills", "h/skills/b", "h/skills/b/SKILL.md", "h/skills/b/references", "h/skills/b/references/new.md"]
+ right: ["a", "a/b", "a/b/SKILL.md", "a/b/references", "a/b/references/new.md", "h", "h/skill-base", "h/skill-base/b.md", "h/skills", "h/skills/b", "h/skills/b/SKILL.md"]
+
+---- home_root_tests::every_store_write_is_refused_while_the_home_is_shut_and_changes_nothing stdout ----
+
+thread 'home_root_tests::every_store_write_is_refused_while_the_home_is_shut_and_changes_nothing' (850628) panicked at crates/loom-skills/src/home_root_tests.rs:112:5:
+assertion failed: is_home_refusal(&store.write_skill("mine", &skill_text("mine", "changed"),
+            None))
+
+
+failures:
+    home_root_tests::a_released_pin_hands_out_no_share_and_refuses_every_write
+    home_root_tests::a_seed_that_only_backfills_writes_nothing_into_a_shut_home
+    home_root_tests::each_fs_guard_operation_under_the_home_root_asserts_the_pin_first
+    home_root_tests::every_store_write_is_refused_while_the_home_is_shut_and_changes_nothing
+    home_root_tests::the_pin_is_asserted_before_any_component_is_looked_at
+
+test result: FAILED. 4 passed; 5 failed; 0 ignored; 0 measured; 279 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p loom-skills --lib`
+error: 1 target failed:
+    `-p loom-skills --lib`
+MUTANT-END-m8752 rc=101
+MUTANT-START-m8753
+   Compiling loom-skills v0.0.0 (<home>/loom-judge/7619ce82-mutants-skills-492/crates/loom-skills)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.79s
+     Running unittests src/lib.rs (<home>/loom-judge/7619ce82-target/debug/deps/loom_skills-422b417740f7cb65)
+
+running 9 tests
+test home_root_tests::a_released_pin_hands_out_no_share_and_refuses_every_write ... ok
+test home_root_tests::an_unguarded_store_asks_no_home_and_holds_no_share ... ok
+test home_root_tests::the_lock_holds_a_share_of_the_home_claim_for_the_whole_job ... FAILED
+test home_root_tests::a_call_waiting_for_the_mutex_already_holds_its_share ... FAILED
+test home_root_tests::the_pin_is_asserted_before_any_component_is_looked_at ... ok
+test home_root_tests::a_users_directory_and_a_plain_path_are_not_asked_the_home ... ok
+test home_root_tests::each_fs_guard_operation_under_the_home_root_asserts_the_pin_first ... ok
+test home_root_tests::every_store_write_is_refused_while_the_home_is_shut_and_changes_nothing ... ok
+test home_root_tests::a_seed_that_only_backfills_writes_nothing_into_a_shut_home ... ok
+
+failures:
+
+---- home_root_tests::the_lock_holds_a_share_of_the_home_claim_for_the_whole_job stdout ----
+
+thread 'home_root_tests::the_lock_holds_a_share_of_the_home_claim_for_the_whole_job' (850975) panicked at crates/loom-skills/src/home_root_tests.rs:157:5:
+assertion `left == right` failed: the job did not hold a share of the home claim
+  left: 0
+ right: 1
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- home_root_tests::a_call_waiting_for_the_mutex_already_holds_its_share stdout ----
+
+thread 'home_root_tests::a_call_waiting_for_the_mutex_already_holds_its_share' (850968) panicked at crates/loom-skills/src/home_root_tests.rs:189:5:
+assertion `left == right` failed: the call parked on the mutex did not hold its share yet
+  left: 0
+ right: 2
+
+thread '<unnamed>' (850977) panicked at crates/loom-skills/src/home_root_tests.rs:177:35:
+called `Result::unwrap()` on an `Err` value: RecvError
+
+
+failures:
+    home_root_tests::a_call_waiting_for_the_mutex_already_holds_its_share
+    home_root_tests::the_lock_holds_a_share_of_the_home_claim_for_the_whole_job
+
+test result: FAILED. 7 passed; 2 failed; 0 ignored; 0 measured; 279 filtered out; finished in 0.52s
+
+error: test failed, to rerun pass `-p loom-skills --lib`
+error: 1 target failed:
+    `-p loom-skills --lib`
+MUTANT-END-m8753 rc=101
+MUTANTS killed=2 survived=0
+EXIT-mutants-skills=101
+EXIT-leg-mutants-skills=101
+EXIT=101

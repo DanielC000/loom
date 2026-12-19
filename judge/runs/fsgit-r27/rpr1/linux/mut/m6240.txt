@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=10248748KB min=2621440KB waited=0s at 2026-12-08T09:07:31.174Z
+OK   m6240-the-solo-squash-merges-the-bare-branch-name  exit=1  killed (rule-3 confirmed) by merge-confirm-lands-the-workers-commit-when-a-tag-named-like-its-branch-points-at-an-unrelated-commit: x (PLANTED tag) the confirm merges and main carries the worker's file and not the tag's -- expected [true,true,false] got [true,false,true]  141s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

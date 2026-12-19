@@ -1,0 +1,14 @@
+RAM-GATE FreePhysicalMemory=3897120KB min=2621440KB waited=1s at 2026-12-02T02:37:34.402Z
+BAD  m3962-a-recovered-successor-stays-linked  exit=0  SURVIVED  21s
+OK   m3963-a-recovered-successor-is-not-archived  exit=1  killed (rule-3 confirmed) by db-recycle-boot-a-silent-successor-with-a-resumable-predecessor-hands-the-fleet-back-and-nudges-it: x the successor carries the recycle-failed reason and one retirement event names it and the predecessor -- expected ["[loom:recycle-failed] this sessi  106s
+BAD  m3968-both-kinds-defer-against-the-manager-cap  exit=1  NOT KILLED (crash/error only): ! Error: timed out waiting for the auditor's fire |     at waitFor (file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/798d  99s
+BAD  m3969-a-deferred-schedule-ends-the-pass  exit=1  NOT KILLED (crash/error only): ! Error: timed out waiting for the auditor's fire |     at waitFor (file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/798d  99s
+BAD  m3970-a-fire-is-not-counted-against-its-budget-within-the-pass  exit=1  NOT KILLED (crash/error only): ! Error: timed out waiting for the second manager's deferral |     at waitFor (file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rus  100s
+OK   m3971-a-deferral-is-filed-on-every-pass  exit=1  killed (rule-3 confirmed) by db-scheduler-the-manager-cap-and-the-auditor-budget-each-defer-only-their-own-kind-and-a-deferral-is-filed-once: x that later pass re-read both earlier deferred schedules and filed nothing more for them -- expected [1,1] got [2,2]  68s
+BAD  m3972-a-changed-deferral-reason-is-not-filed-again  exit=1  NOT KILLED (crash/error only): ! Error: timed out waiting for the second deferral |     at waitFor (file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/798  99s
+BAD  m3973-a-live-workspace-auditor-does-not-use-the-auditor-budget  exit=0  SURVIVED  9s
+OK   m3974-the-boot-clears-an-enabled-schedules-deferral-without-recording-the-miss  exit=1  killed (rule-3 confirmed) by db-scheduler-boot-replaces-an-enabled-deferral-with-the-miss-clears-a-disabled-one-and-leaves-a-not-yet-due-one: x the enabled schedule's due time moved to the next cron slot and its deferral became the miss, stamped later -- expected ["2026-12-31T23:00:00.000Z",  52s
+OK   m3975-the-boot-reconciles-a-schedule-that-is-not-yet-due  exit=1  killed (rule-3 confirmed) by db-scheduler-boot-replaces-an-enabled-deferral-with-the-miss-clears-a-disabled-one-and-leaves-a-not-yet-due-one: x the schedule whose due time is in the future keeps its deferral and its due time and has no missed event -- expected ["manager cap (1) reached","202  31s
+
+4/10 mutants killed (rule-3 confirmed) [4 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=1

@@ -1,0 +1,421 @@
+# no-route greps, round 17 (card df9ab64d), reference copy pinned in judge/reference.json
+# every search below also reads the gateway/ and mcp/ trees (every router) plus the other daemon subsystems and shared/src (the env knobs live in shared/src/config.ts).
+
+## G1 detach-after-migration (terminal-respawn-subscriber-migration L144, L152): is the /ws/term viewer set read by any route, tool result, event detail, watcher or env knob?
+why: an unsub of a MIGRATED viewer and a later respawn not re-adopting it are visible only to a viewer whose socket is already closed
+pattern: /\bsubscribers\b/
+coverage: packages/daemon/src/agents (3 files) -> 0 hit(s)
+coverage: packages/daemon/src/capabilities (6 files) -> 0 hit(s)
+coverage: packages/daemon/src/codescape (4 files) -> 0 hit(s)
+coverage: packages/daemon/src/companion (25 files) -> 0 hit(s)
+coverage: packages/daemon/src/connections (16 files) -> 0 hit(s)
+coverage: packages/daemon/src/gateway (8 files) -> 0 hit(s)
+coverage: packages/daemon/src/git (12 files) -> 0 hit(s)
+coverage: packages/daemon/src/hosts (11 files) -> 0 hit(s)
+coverage: packages/daemon/src/integrations (1 files) -> 0 hit(s)
+coverage: packages/daemon/src/keys (5 files) -> 0 hit(s)
+coverage: packages/daemon/src/mcp (27 files) -> 0 hit(s)
+coverage: packages/daemon/src/orchestration (49 files) -> 0 hit(s)
+coverage: packages/daemon/src/platform (1 files) -> 0 hit(s)
+coverage: packages/daemon/src/profiles (7 files) -> 0 hit(s)
+coverage: packages/daemon/src/projects (14 files) -> 0 hit(s)
+coverage: packages/daemon/src/pty (26 files) -> 17 hit(s)
+coverage: packages/daemon/src/python (2 files) -> 0 hit(s)
+coverage: packages/daemon/src/runs (2 files) -> 0 hit(s)
+coverage: packages/daemon/src/security (2 files) -> 0 hit(s)
+coverage: packages/daemon/src/sessions (36 files) -> 0 hit(s)
+coverage: packages/daemon/src/setup (6 files) -> 0 hit(s)
+coverage: packages/daemon/src/skills (10 files) -> 0 hit(s)
+coverage: packages/daemon/src/tasks (4 files) -> 0 hit(s)
+coverage: packages/daemon/src/update (1 files) -> 0 hit(s)
+coverage: packages/daemon/src/vault (5 files) -> 0 hit(s)
+coverage: packages/daemon/src/webhooks (4 files) -> 0 hit(s)
+coverage: packages/daemon/src/(top-level files) (21 files) -> 0 hit(s)
+coverage: packages/shared/src (8 files) -> 0 hit(s)
+total hits: 17
+  packages/daemon/src/pty/host.ts:3471: subscribers: Set<Subscriber>;
+  packages/daemon/src/pty/host.ts:4222: subscribers: Set<Subscriber>;
+  packages/daemon/src/pty/host.ts:7385: subscribers: new Set(),
+  packages/daemon/src/pty/host.ts:7567: for (const s of live.subscribers) { try { s.onData(buf); } catch { /* ignore */ } }
+  packages/daemon/src/pty/host.ts:7754: subscribers: new Set(),
+  packages/daemon/src/pty/host.ts:7812: for (const s of live.subscribers) { try { s.onData(buf); } catch { /* ignore */ } }
+  packages/daemon/src/pty/host.ts:8194: subscribers: new Set(),
+  packages/daemon/src/pty/host.ts:8272: for (const s of live.subscribers) { try { s.onData(buf); } catch { /* ignore */ } }
+  packages/daemon/src/pty/host.ts:9101: subscribers: new Set(),
+  packages/daemon/src/pty/host.ts:16308: live.subscribers.add(sub);
+  packages/daemon/src/pty/host.ts:16313: live.subscribers.delete(sub);
+  packages/daemon/src/pty/host.ts:16315: if (current && current !== live) current.subscribers.delete(sub);
+  packages/daemon/src/pty/host.ts:17157: for (const s of live.subscribers) { try { s.onControl(e); } catch { /* ignore */ } }
+  packages/daemon/src/pty/host.ts:17176: if (!previous || previous === next || previous.subscribers.size === 0) return;
+  packages/daemon/src/pty/host.ts:17177: const moved = [...previous.subscribers];
+  packages/daemon/src/pty/host.ts:17178: previous.subscribers.clear();
+  packages/daemon/src/pty/host.ts:17181: next.subscribers.add(sub);
+known-present control: /\bsubscribers\b/ in packages/daemon/src/pty -> 17 hit(s) (OK, the search can find a present target)
+
+## G1b same, other spellings of a viewer count
+why: a count of attached viewers would be a reader of the same set
+pattern: /subscriberCount|viewerCount|viewersAttached|attachedViewers/
+coverage: packages/daemon/src/agents (3 files) -> 0 hit(s)
+coverage: packages/daemon/src/capabilities (6 files) -> 0 hit(s)
+coverage: packages/daemon/src/codescape (4 files) -> 0 hit(s)
+coverage: packages/daemon/src/companion (25 files) -> 0 hit(s)
+coverage: packages/daemon/src/connections (16 files) -> 0 hit(s)
+coverage: packages/daemon/src/gateway (8 files) -> 0 hit(s)
+coverage: packages/daemon/src/git (12 files) -> 0 hit(s)
+coverage: packages/daemon/src/hosts (11 files) -> 0 hit(s)
+coverage: packages/daemon/src/integrations (1 files) -> 0 hit(s)
+coverage: packages/daemon/src/keys (5 files) -> 0 hit(s)
+coverage: packages/daemon/src/mcp (27 files) -> 0 hit(s)
+coverage: packages/daemon/src/orchestration (49 files) -> 0 hit(s)
+coverage: packages/daemon/src/platform (1 files) -> 0 hit(s)
+coverage: packages/daemon/src/profiles (7 files) -> 0 hit(s)
+coverage: packages/daemon/src/projects (14 files) -> 0 hit(s)
+coverage: packages/daemon/src/pty (26 files) -> 0 hit(s)
+coverage: packages/daemon/src/python (2 files) -> 0 hit(s)
+coverage: packages/daemon/src/runs (2 files) -> 0 hit(s)
+coverage: packages/daemon/src/security (2 files) -> 0 hit(s)
+coverage: packages/daemon/src/sessions (36 files) -> 0 hit(s)
+coverage: packages/daemon/src/setup (6 files) -> 0 hit(s)
+coverage: packages/daemon/src/skills (10 files) -> 0 hit(s)
+coverage: packages/daemon/src/tasks (4 files) -> 0 hit(s)
+coverage: packages/daemon/src/update (1 files) -> 0 hit(s)
+coverage: packages/daemon/src/vault (5 files) -> 0 hit(s)
+coverage: packages/daemon/src/webhooks (4 files) -> 0 hit(s)
+coverage: packages/daemon/src/(top-level files) (21 files) -> 0 hit(s)
+coverage: packages/shared/src (8 files) -> 0 hit(s)
+total hits: 0
+known-present control: /unsub\(\)/ in packages/daemon/src/gateway -> 2 hit(s) (OK, the search can find a present target)
+
+## G2 ws-fleet-subscription-cap (ws-fleet-subscription-cap L92-L97 of the TS source, test L77-L141): does anything read a /ws/fleet socket's sub:events map?
+why: the cap bounds a map nothing reads, so no reply, event or tool result changes with it
+pattern: /subscriptionsFor|\.broadcastEvent\(/
+coverage: packages/daemon/src/agents (3 files) -> 0 hit(s)
+coverage: packages/daemon/src/capabilities (6 files) -> 0 hit(s)
+coverage: packages/daemon/src/codescape (4 files) -> 0 hit(s)
+coverage: packages/daemon/src/companion (25 files) -> 0 hit(s)
+coverage: packages/daemon/src/connections (16 files) -> 0 hit(s)
+coverage: packages/daemon/src/gateway (8 files) -> 2 hit(s)
+coverage: packages/daemon/src/git (12 files) -> 0 hit(s)
+coverage: packages/daemon/src/hosts (11 files) -> 0 hit(s)
+coverage: packages/daemon/src/integrations (1 files) -> 0 hit(s)
+coverage: packages/daemon/src/keys (5 files) -> 0 hit(s)
+coverage: packages/daemon/src/mcp (27 files) -> 0 hit(s)
+coverage: packages/daemon/src/orchestration (49 files) -> 0 hit(s)
+coverage: packages/daemon/src/platform (1 files) -> 0 hit(s)
+coverage: packages/daemon/src/profiles (7 files) -> 0 hit(s)
+coverage: packages/daemon/src/projects (14 files) -> 0 hit(s)
+coverage: packages/daemon/src/pty (26 files) -> 0 hit(s)
+coverage: packages/daemon/src/python (2 files) -> 0 hit(s)
+coverage: packages/daemon/src/runs (2 files) -> 0 hit(s)
+coverage: packages/daemon/src/security (2 files) -> 0 hit(s)
+coverage: packages/daemon/src/sessions (36 files) -> 0 hit(s)
+coverage: packages/daemon/src/setup (6 files) -> 0 hit(s)
+coverage: packages/daemon/src/skills (10 files) -> 0 hit(s)
+coverage: packages/daemon/src/tasks (4 files) -> 0 hit(s)
+coverage: packages/daemon/src/update (1 files) -> 0 hit(s)
+coverage: packages/daemon/src/vault (5 files) -> 0 hit(s)
+coverage: packages/daemon/src/webhooks (4 files) -> 0 hit(s)
+coverage: packages/daemon/src/(top-level files) (21 files) -> 0 hit(s)
+coverage: packages/shared/src (8 files) -> 0 hit(s)
+total hits: 2
+  packages/daemon/src/gateway/fleet-hub.ts:195: subscriptionsFor(socket: WebSocket): ReadonlyMap<string, number> | undefined {
+  packages/daemon/src/gateway/server.ts:8329: // Field-shape validation matters even in this bookkeeping-only card: C7 will TRUST subscriptionsFor's
+known-present control: /subscribeEvents/ in packages/daemon/src/gateway -> 4 hit(s) (OK, the search can find a present target)
+
+## G3 companion-cross-session-route-ownership parts 1-8: which writers can store an in-app home naming another session?
+why: every writer of a companion home is listed; the REST ones all go through the foreign-route guard (server.ts), so a foreign in-app route exists only if planted in the database
+pattern: /setCompanionHome\(/
+coverage: packages/daemon/src/agents (3 files) -> 0 hit(s)
+coverage: packages/daemon/src/capabilities (6 files) -> 0 hit(s)
+coverage: packages/daemon/src/codescape (4 files) -> 0 hit(s)
+coverage: packages/daemon/src/companion (25 files) -> 3 hit(s)
+coverage: packages/daemon/src/connections (16 files) -> 0 hit(s)
+coverage: packages/daemon/src/gateway (8 files) -> 4 hit(s)
+coverage: packages/daemon/src/git (12 files) -> 0 hit(s)
+coverage: packages/daemon/src/hosts (11 files) -> 0 hit(s)
+coverage: packages/daemon/src/integrations (1 files) -> 0 hit(s)
+coverage: packages/daemon/src/keys (5 files) -> 0 hit(s)
+coverage: packages/daemon/src/mcp (27 files) -> 0 hit(s)
+coverage: packages/daemon/src/orchestration (49 files) -> 0 hit(s)
+coverage: packages/daemon/src/platform (1 files) -> 0 hit(s)
+coverage: packages/daemon/src/profiles (7 files) -> 0 hit(s)
+coverage: packages/daemon/src/projects (14 files) -> 0 hit(s)
+coverage: packages/daemon/src/pty (26 files) -> 0 hit(s)
+coverage: packages/daemon/src/python (2 files) -> 0 hit(s)
+coverage: packages/daemon/src/runs (2 files) -> 0 hit(s)
+coverage: packages/daemon/src/security (2 files) -> 0 hit(s)
+coverage: packages/daemon/src/sessions (36 files) -> 0 hit(s)
+coverage: packages/daemon/src/setup (6 files) -> 0 hit(s)
+coverage: packages/daemon/src/skills (10 files) -> 0 hit(s)
+coverage: packages/daemon/src/tasks (4 files) -> 0 hit(s)
+coverage: packages/daemon/src/update (1 files) -> 0 hit(s)
+coverage: packages/daemon/src/vault (5 files) -> 0 hit(s)
+coverage: packages/daemon/src/webhooks (4 files) -> 0 hit(s)
+coverage: packages/daemon/src/(top-level files) (21 files) -> 3 hit(s)
+total hits: 10
+  packages/daemon/src/companion/store.ts:20: * Home is NOT stored in the config row — it stays in app_meta, PER SESSION (get/setCompanionHome(sessionId)),
+  packages/daemon/src/companion/store.ts:47: setCompanionHome(sessionId: string, home: CompanionRoute): void;
+  packages/daemon/src/companion/store.ts:122: db.setCompanionHome(envCfg.sessionId, { channel: envCfg.homeChannel, chatId: envCfg.homeChatId });
+  packages/daemon/src/gateway/server.ts:1853: deps.db.setCompanionHome(sessionId, { channel, chatId });
+  packages/daemon/src/gateway/server.ts:2040: deps.db.setCompanionHome(sessionId, { channel, chatId });
+  packages/daemon/src/gateway/server.ts:2378: if (home) deps.db.setCompanionHome(sessionId, home);
+  packages/daemon/src/gateway/server.ts:4268: deps.db.setCompanionHome(h.sessionId, { channel: h.channel, chatId: h.chatId });
+  packages/daemon/src/db.ts:187: * SESSION (getCompanionHome(sessionId)/setCompanionHome(sessionId, …)), never a cross-session singleton.
+  packages/daemon/src/db.ts:1216: -- here — it stays the source of truth in app_meta, PER SESSION (get/setCompanionHome(sessionId)),
+  packages/daemon/src/db.ts:6040: setCompanionHome(sessionId: string, home: CompanionRoute): void {
+known-present control: /companionRouteBlockReason/ in packages/daemon/src/gateway -> 10 hit(s) (OK, the search can find a present target)
+reading: the gateway/server.ts hit listed above as :4268 is the /internal/test/seed handler (`setCompanionHome(h.sessionId, ...)`), inside `if (inTestMode())`, structurally absent on a real daemon, so it is EXCLUDED from the writers a judge can drive. Re-read in the frozen checkout today the same four call sites sit at :1825, :1994, :2320 and :4137 (the `if (inTestMode()) {` block opens at :3796): the listed numbers come from the original scan and differ from a fresh scan by a constant-ish offset, so cite the symbol, not the line. The other writers are the two REST guards, the inbound-bind path and the env seed (companion/store.ts:122).
+
+## G4 cli-foreground-pid-record (test L26-L30, L38-L70): who writes the foreground pid record, and is it reached before resolveDaemonEntry?
+why: writeForegroundPidRecord is only called from startForeground, after resolveDaemonEntry has found <package root>/dist/index.js
+pattern: /writeForegroundPidRecord\(|resolveDaemonEntry\(/
+coverage: bin (8 files) -> 5 hit(s)
+total hits: 5
+  bin/loom.mjs:422: function resolveDaemonEntry() {
+  bin/loom.mjs:441: function writeForegroundPidRecord({ port, url }) {
+  bin/loom.mjs:476: const daemonEntry = resolveDaemonEntry();
+  bin/loom.mjs:492: writeForegroundPidRecord({ port, url });
+  bin/loom.mjs:525: const daemonEntry = resolveDaemonEntry();
+known-present control: /acquireStartGuard/ in bin -> 4 hit(s) (OK, the search can find a present target)
+
+
+## G5 merge-quarantine-189ea483 L164-L172: is clearMergeQuarantineByToken reachable from any route?
+why: the by-token clear is the live raiser's own recourse; a route would have to name it
+pattern: /clearMergeQuarantineByToken/
+coverage: packages/daemon/src/agents (3 files) -> 0 hit(s)
+coverage: packages/daemon/src/capabilities (6 files) -> 0 hit(s)
+coverage: packages/daemon/src/codescape (4 files) -> 0 hit(s)
+coverage: packages/daemon/src/companion (25 files) -> 0 hit(s)
+coverage: packages/daemon/src/connections (16 files) -> 0 hit(s)
+coverage: packages/daemon/src/gateway (8 files) -> 0 hit(s)
+coverage: packages/daemon/src/git (12 files) -> 29 hit(s)
+coverage: packages/daemon/src/integrations (1 files) -> 0 hit(s)
+coverage: packages/daemon/src/keys (3 files) -> 0 hit(s)
+coverage: packages/daemon/src/mcp (28 files) -> 0 hit(s)
+coverage: packages/daemon/src/orchestration (49 files) -> 0 hit(s)
+coverage: packages/daemon/src/platform (1 files) -> 0 hit(s)
+coverage: packages/daemon/src/profiles (7 files) -> 0 hit(s)
+coverage: packages/daemon/src/projects (13 files) -> 0 hit(s)
+coverage: packages/daemon/src/pty (24 files) -> 0 hit(s)
+coverage: packages/daemon/src/python (2 files) -> 0 hit(s)
+coverage: packages/daemon/src/runs (2 files) -> 0 hit(s)
+coverage: packages/daemon/src/security (2 files) -> 0 hit(s)
+coverage: packages/daemon/src/sessions (34 files) -> 0 hit(s)
+coverage: packages/daemon/src/setup (5 files) -> 0 hit(s)
+coverage: packages/daemon/src/skills (10 files) -> 0 hit(s)
+coverage: packages/daemon/src/tasks (4 files) -> 0 hit(s)
+coverage: packages/daemon/src/update (1 files) -> 0 hit(s)
+coverage: packages/daemon/src/vault (3 files) -> 3 hit(s)
+coverage: packages/daemon/src/webhooks (4 files) -> 0 hit(s)
+coverage: packages/daemon/src/(top-level files) (17 files) -> 0 hit(s)
+coverage: packages/shared/src (8 files) -> 0 hit(s)
+coverage: bin (6 files) -> 0 hit(s)
+total hits: 32
+  packages/daemon/src/git/batch-merge.ts:3: import { assertRepoNotQuarantined, enterMergeQuarantine, clearMergeQuarantineByToken, unconfirmedKillReason } from "./merge-quarantine.js";
+  packages/daemon/src/git/batch-merge.ts:592: if (confirmed && raisedToken) clearMergeQuarantineByToken(repoPath, raisedToken);
+  packages/daemon/src/git/batch-merge.ts:1456: if (confirmed && raisedToken) clearMergeQuarantineByToken(repoPath, raisedToken);
+  packages/daemon/src/git/merge-quarantine.ts:33: *  unconfirmed kill at once. {@link clearMergeQuarantineByToken} removes only its own token; the repo is
+  packages/daemon/src/git/merge-quarantine.ts:89: *  `clearMergeQuarantineByToken` lift every key named here instead of scanning the map for reference
+  packages/daemon/src/git/merge-quarantine.ts:805: * A single durable-tombstone decision `clearMergeQuarantineByToken` has deferred rather than written
+  packages/daemon/src/git/merge-quarantine.ts:813: * @decision d2592cd5 (3rd fix round, card 3d4467cf) — see `clearMergeQuarantineByToken`'s own doc for why
+  packages/daemon/src/git/merge-quarantine.ts:867: * THE single place every deferred durable-tombstone decision in {@link clearMergeQuarantineByToken} (and
+  packages/daemon/src/git/merge-quarantine.ts:882: // lifted in memory, so `clearMergeQuarantineByToken` must report `durable:false`; never drop this signal.
+  packages/daemon/src/git/merge-quarantine.ts:5515: * {@link clearMergeQuarantineByToken} for its own in-process auto-clear; never guess or reconstruct one.
+  packages/daemon/src/git/merge-quarantine.ts:5934: * Shared per-index clear body for {@link clearMergeQuarantineByToken}'s own universal by-token sweep —
+  packages/daemon/src/git/merge-quarantine.ts:5948: // set `clearMergeQuarantineByToken` shares across every phase of a single public call; see that
+  packages/daemon/src/git/merge-quarantine.ts:6048: // @decision 182c01cc (round 2, item 4) — clearMergeQuarantineByToken has no human route to report
+  packages/daemon/src/git/merge-quarantine.ts:6072: // @decision 0a783fb2 — this path has NO human-facing return (clearMergeQuarantineByToken
+  packages/daemon/src/git/merge-quarantine.ts:6198: *  `clearMergeQuarantineByToken`'s own `collectPendingIndices` filtering — lets a test pass a hand-built
+  packages/daemon/src/git/merge-quarantine.ts:6239: * Shared compare-and-clear body for every match {@link clearMergeQuarantineByToken}'s own identity scan
+  packages/daemon/src/git/merge-quarantine.ts:6263: // above; clearMergeQuarantineByToken has no human route to report a relocation through otherwise.
+  packages/daemon/src/git/merge-quarantine.ts:6465: export function clearMergeQuarantineByToken(repoPath: string, token: string): ClearByTokenResult {
+  packages/daemon/src/git/merge-quarantine.ts:6473: console.error(`[merge-quarantine] refusing to release token for ${repoPath} via clearMergeQuarantineByToken — ${preClear.reason}`);
+  packages/daemon/src/git/merge-quarantine.ts:6530: /** What {@link clearMergeQuarantineByToken} reports. `matched` = some entry held `token` when the call started (false = a
+  packages/daemon/src/git/merge-quarantine.ts:7239: * `clearMergeQuarantineByToken`'s own partial-clear branch (round 4) — PLUS, since card 7aa9c406, three
+  packages/daemon/src/git/merge-quarantine.ts:7661: *  `clearMergeQuarantineByToken`. Never reintroduce it.
+  packages/daemon/src/git/worktrees.ts:14: import { assertRepoNotQuarantined, enterMergeQuarantine, clearMergeQuarantineByToken, unconfirmedKillReason } from "./merge-quarantine.js";
+  packages/daemon/src/git/worktrees.ts:10112: if (confirmed && raisedToken) clearMergeQuarantineByToken(repoPath, raisedToken);
+  packages/daemon/src/git/worktrees.ts:11177: if (confirmed && raisedToken) clearMergeQuarantineByToken(repoPath, raisedToken);
+  packages/daemon/src/git/writer.ts:24: import { enterMergeQuarantine, clearMergeQuarantineByToken, unconfirmedKillReason } from "./merge-quarantine.js";
+  packages/daemon/src/git/writer.ts:546: if (confirmed && raisedToken) clearMergeQuarantineByToken(this.repoPath, raisedToken);
+  packages/daemon/src/git/writer.ts:626: if (confirmed && raisedToken) clearMergeQuarantineByToken(this.repoPath, raisedToken);
+  packages/daemon/src/git/writer.ts:718: if (confirmed && raisedToken) clearMergeQuarantineByToken(this.repoPath, raisedToken);
+  packages/daemon/src/vault/versioner.ts:13: import { assertRepoNotQuarantined, enterMergeQuarantine, clearMergeQuarantineByToken, unconfirmedKillReason } from "../git/merge-quarantine.js";
+  packages/daemon/src/vault/versioner.ts:1150: // clearMergeQuarantineByToken calls below keyed on the SAME frozen identity, never a fresh re-walk.
+  packages/daemon/src/vault/versioner.ts:1156: if (confirmed && raisedToken) clearMergeQuarantineByToken(confirmedRoot, raisedToken);
+known-present control: /clearMergeQuarantineByRecordedPath/ in packages/daemon/src/gateway -> 5 hit(s) (OK, the search can find a present target)
+reading: gateway, mcp and every other subsystem have 0 hits; the callers are the raisers' own auto-clears in git/batch-merge.ts, git/worktrees.ts, git/writer.ts and vault/versioner.ts (each presents the token it just raised). No route can present a token, so L164-L172 has no route.
+
+## G6 merge-quarantine-b6f573cf S1: what raises an ACTIVE quarantine at runtime?
+why: every caller of enterMergeQuarantine is listed; each sits on an unconfirmed-kill branch of the merge paths, and the judge has no seam that makes a git child unconfirmed-dead
+pattern: /enterMergeQuarantine\(/
+coverage: packages/daemon/src/agents (3 files) -> 0 hit(s)
+coverage: packages/daemon/src/capabilities (6 files) -> 0 hit(s)
+coverage: packages/daemon/src/codescape (4 files) -> 0 hit(s)
+coverage: packages/daemon/src/companion (25 files) -> 0 hit(s)
+coverage: packages/daemon/src/connections (16 files) -> 0 hit(s)
+coverage: packages/daemon/src/gateway (8 files) -> 0 hit(s)
+coverage: packages/daemon/src/git (12 files) -> 22 hit(s)
+coverage: packages/daemon/src/integrations (1 files) -> 0 hit(s)
+coverage: packages/daemon/src/keys (3 files) -> 0 hit(s)
+coverage: packages/daemon/src/mcp (28 files) -> 0 hit(s)
+coverage: packages/daemon/src/orchestration (49 files) -> 0 hit(s)
+coverage: packages/daemon/src/platform (1 files) -> 0 hit(s)
+coverage: packages/daemon/src/profiles (7 files) -> 0 hit(s)
+coverage: packages/daemon/src/projects (13 files) -> 0 hit(s)
+coverage: packages/daemon/src/pty (24 files) -> 0 hit(s)
+coverage: packages/daemon/src/python (2 files) -> 0 hit(s)
+coverage: packages/daemon/src/runs (2 files) -> 0 hit(s)
+coverage: packages/daemon/src/security (2 files) -> 0 hit(s)
+coverage: packages/daemon/src/sessions (34 files) -> 0 hit(s)
+coverage: packages/daemon/src/setup (5 files) -> 0 hit(s)
+coverage: packages/daemon/src/skills (10 files) -> 0 hit(s)
+coverage: packages/daemon/src/tasks (4 files) -> 0 hit(s)
+coverage: packages/daemon/src/update (1 files) -> 0 hit(s)
+coverage: packages/daemon/src/vault (3 files) -> 1 hit(s)
+coverage: packages/daemon/src/webhooks (4 files) -> 0 hit(s)
+coverage: packages/daemon/src/(top-level files) (17 files) -> 0 hit(s)
+coverage: packages/shared/src (8 files) -> 0 hit(s)
+coverage: bin (6 files) -> 0 hit(s)
+total hits: 23
+  packages/daemon/src/git/batch-merge.ts:606: raisedToken = enterMergeQuarantine(repoPath, branch, unconfirmedKillReason("batch rollback (cherry-pick --abort) could not be confirmed dead after a kill"));
+  packages/daemon/src/git/batch-merge.ts:617: raisedToken = enterMergeQuarantine(repoPath, branch, unconfirmedKillReason("batch rollback (reset --hard) could not be confirmed dead after a kill"));
+  packages/daemon/src/git/batch-merge.ts:713: raisedToken = enterMergeQuarantine(repoPath, branch, unconfirmedKillReason(`cherry-pick of ${sha.slice(0, 7)} could not be confirmed dead after a kill`));
+  packages/daemon/src/git/batch-merge.ts:876: raisedToken = enterMergeQuarantine(repoPath, branch, unconfirmedKillReason(`commit landing ${sha.slice(0, 7)} could not be confirmed dead after a kill`));
+  packages/daemon/src/git/batch-merge.ts:999: raisedToken = enterMergeQuarantine(repoPath, branch, unconfirmedKillReason(`Loom-Worker-Base/PathSet amend for ${sha.slice(0, 7)} could not be confirmed dead af
+  packages/daemon/src/git/batch-merge.ts:1489: raisedToken = enterMergeQuarantine(repoPath, "(batch fast-forward)", unconfirmedKillReason("fast-forward merge could not be confirmed dead after a kill"));
+  packages/daemon/src/git/merge-quarantine.ts:5523: export function enterMergeQuarantine(repoPath: string, branch: string, reason: string, opId?: string): string {
+  packages/daemon/src/git/worktrees.ts:5875: // REAL `enterMergeQuarantine(` (directly, or indirectly via a `mergeBranch(...)` call carrying its own
+  packages/daemon/src/git/worktrees.ts:6337: // SOURCE as text and pattern-matches each `enterMergeQuarantine(...)` call line for the
+  packages/daemon/src/git/worktrees.ts:6340: // so a comment-only edit could in principle land a decoy "enterMergeQuarantine(" + "unconfirmedKillReason("
+  packages/daemon/src/git/worktrees.ts:10189: raisedToken = enterMergeQuarantine(repoPath, quarantineLabel, unconfirmedKillReason("owed-landing fast-forward could not be confirmed dead after a kill"));
+  packages/daemon/src/git/worktrees.ts:10270: raisedToken = enterMergeQuarantine(repoPath, quarantineLabel, unconfirmedKillReason("git merge main into worktree could not be confirmed dead after a kill"));
+  packages/daemon/src/git/worktrees.ts:10315: raisedToken = enterMergeQuarantine(repoPath, quarantineLabel, unconfirmedKillReason("post-kill MERGE_HEAD cleanup (merge --quit) could not be confirmed dead aft
+  packages/daemon/src/git/worktrees.ts:10355: raisedToken = enterMergeQuarantine(repoPath, quarantineLabel, unconfirmedKillReason("conflict cleanup (merge --abort) could not be confirmed dead after a kill")
+  packages/daemon/src/git/worktrees.ts:10375: raisedToken = enterMergeQuarantine(repoPath, quarantineLabel, unconfirmedKillReason("post-failure cleanup (merge --abort) could not be confirmed dead after a ki
+  packages/daemon/src/git/worktrees.ts:11205: raisedToken = enterMergeQuarantine(repoPath, branch, unconfirmedKillReason("in-progress-merge residue clear could not be confirmed dead after a kill"), opId);
+  packages/daemon/src/git/worktrees.ts:11291: raisedToken = enterMergeQuarantine(repoPath, branch, unconfirmedKillReason(`reset --hard (${context}) could not be confirmed dead after a kill`), opId);
+  packages/daemon/src/git/worktrees.ts:11477: raisedToken = enterMergeQuarantine(repoPath, branch, unconfirmedKillReason("git merge --squash could not be confirmed dead after a kill"), opId);
+  packages/daemon/src/git/worktrees.ts:11716: raisedToken = enterMergeQuarantine(repoPath, branch, unconfirmedKillReason("squash commit could not be confirmed dead after a kill"), opId);
+  packages/daemon/src/git/writer.ts:559: raisedToken = enterMergeQuarantine(this.repoPath, target, unconfirmedKillReason(`git checkout could not be confirmed dead after a kill: ${(e as Error).message}`
+  packages/daemon/src/git/writer.ts:633: raisedToken = enterMergeQuarantine(this.repoPath, target, unconfirmedKillReason(`git checkout -b could not be confirmed dead after a kill: ${(e as Error).messag
+  packages/daemon/src/git/writer.ts:722: raisedToken = enterMergeQuarantine(this.repoPath, "(GitWriter commit)", unconfirmedKillReason(`${label} could not be confirmed dead after a kill: ${(e as Error)
+  packages/daemon/src/vault/versioner.ts:1160: raisedToken = enterMergeQuarantine(confirmedRoot, "(vault commit)", unconfirmedKillReason(`vault ${label} could not be confirmed dead after a kill: ${(e as Erro
+known-present control: /assertRepoNotQuarantined\(/ in packages/daemon/src/git -> 9 hit(s) (OK, the search can find a present target)
+reading: this is NOT "no route reaches a raiser". The raisers sit in git/batch-merge.ts, git/worktrees.ts, git/writer.ts (a REST git commit or checkout reaches them) and vault/versioner.ts, but every one is the branch "a killed git child could not be confirmed dead" (unconfirmedKillReason). The judge runs real git with no seam that leaves a killed child unconfirmed, so no judge-drivable request raises one; S1 needs one on top of the planted torn file. The row says exactly that.
+
+## G7 merge-quarantine-b6f573cf S4 (L148-L164): is relocatedCoOccupantsReasonTestOnly used outside the test?
+why: a test-only export has no route
+pattern: /relocatedCoOccupantsReasonTestOnly/
+coverage: packages/daemon/src/agents (3 files) -> 0 hit(s)
+coverage: packages/daemon/src/capabilities (6 files) -> 0 hit(s)
+coverage: packages/daemon/src/codescape (4 files) -> 0 hit(s)
+coverage: packages/daemon/src/companion (25 files) -> 0 hit(s)
+coverage: packages/daemon/src/connections (16 files) -> 0 hit(s)
+coverage: packages/daemon/src/gateway (8 files) -> 0 hit(s)
+coverage: packages/daemon/src/git (12 files) -> 1 hit(s)
+coverage: packages/daemon/src/integrations (1 files) -> 0 hit(s)
+coverage: packages/daemon/src/keys (3 files) -> 0 hit(s)
+coverage: packages/daemon/src/mcp (28 files) -> 0 hit(s)
+coverage: packages/daemon/src/orchestration (49 files) -> 0 hit(s)
+coverage: packages/daemon/src/platform (1 files) -> 0 hit(s)
+coverage: packages/daemon/src/profiles (7 files) -> 0 hit(s)
+coverage: packages/daemon/src/projects (13 files) -> 0 hit(s)
+coverage: packages/daemon/src/pty (24 files) -> 0 hit(s)
+coverage: packages/daemon/src/python (2 files) -> 0 hit(s)
+coverage: packages/daemon/src/runs (2 files) -> 0 hit(s)
+coverage: packages/daemon/src/security (2 files) -> 0 hit(s)
+coverage: packages/daemon/src/sessions (34 files) -> 0 hit(s)
+coverage: packages/daemon/src/setup (5 files) -> 0 hit(s)
+coverage: packages/daemon/src/skills (10 files) -> 0 hit(s)
+coverage: packages/daemon/src/tasks (4 files) -> 0 hit(s)
+coverage: packages/daemon/src/update (1 files) -> 0 hit(s)
+coverage: packages/daemon/src/vault (3 files) -> 0 hit(s)
+coverage: packages/daemon/src/webhooks (4 files) -> 0 hit(s)
+coverage: packages/daemon/src/(top-level files) (17 files) -> 0 hit(s)
+coverage: packages/shared/src (8 files) -> 0 hit(s)
+coverage: bin (6 files) -> 0 hit(s)
+total hits: 1
+  packages/daemon/src/git/merge-quarantine.ts:4348: export function relocatedCoOccupantsReasonTestOnly(coOccupants: BlockedCoOccupant[]): string { return relocatedCoOccupantsReason(coOccupants); }
+known-present control: /relocatedCoOccupantsReason\b/ in packages/daemon/src/git -> 9 hit(s) (OK, the search can find a present target)
+reading: the single hit is the export itself (git/merge-quarantine.ts:4348), a one-line wrapper of relocatedCoOccupantsReason; no daemon file calls it, so only the test does. The real function is driven by the route through the S2 leg.
+
+## G8 git-log-locale-pin L71-L72: is nonInteractiveEnv reachable from a route?
+why: the test calls it on its own process env; a route would have to expose it
+pattern: /nonInteractiveEnv/
+coverage: packages/daemon/src/agents (3 files) -> 0 hit(s)
+coverage: packages/daemon/src/capabilities (6 files) -> 0 hit(s)
+coverage: packages/daemon/src/codescape (4 files) -> 0 hit(s)
+coverage: packages/daemon/src/companion (25 files) -> 0 hit(s)
+coverage: packages/daemon/src/connections (16 files) -> 0 hit(s)
+coverage: packages/daemon/src/gateway (8 files) -> 1 hit(s)
+coverage: packages/daemon/src/git (12 files) -> 38 hit(s)
+coverage: packages/daemon/src/integrations (1 files) -> 0 hit(s)
+coverage: packages/daemon/src/keys (3 files) -> 0 hit(s)
+coverage: packages/daemon/src/mcp (28 files) -> 0 hit(s)
+coverage: packages/daemon/src/orchestration (49 files) -> 0 hit(s)
+coverage: packages/daemon/src/platform (1 files) -> 0 hit(s)
+coverage: packages/daemon/src/profiles (7 files) -> 0 hit(s)
+coverage: packages/daemon/src/projects (13 files) -> 0 hit(s)
+coverage: packages/daemon/src/pty (24 files) -> 0 hit(s)
+coverage: packages/daemon/src/python (2 files) -> 0 hit(s)
+coverage: packages/daemon/src/runs (2 files) -> 0 hit(s)
+coverage: packages/daemon/src/security (2 files) -> 0 hit(s)
+coverage: packages/daemon/src/sessions (34 files) -> 0 hit(s)
+coverage: packages/daemon/src/setup (5 files) -> 0 hit(s)
+coverage: packages/daemon/src/skills (10 files) -> 2 hit(s)
+coverage: packages/daemon/src/tasks (4 files) -> 0 hit(s)
+coverage: packages/daemon/src/update (1 files) -> 0 hit(s)
+coverage: packages/daemon/src/vault (3 files) -> 0 hit(s)
+coverage: packages/daemon/src/webhooks (4 files) -> 0 hit(s)
+coverage: packages/daemon/src/(top-level files) (17 files) -> 3 hit(s)
+coverage: packages/shared/src (8 files) -> 0 hit(s)
+coverage: bin (6 files) -> 0 hit(s)
+total hits: 44
+  packages/daemon/src/gateway/server.ts:5392: // var — see writer.ts's nonInteractiveEnv comment) must surface as a NAMED cause, never a bare 500 that
+  packages/daemon/src/git/batch-merge.ts:7: import { nonInteractiveEnv, localNonInteractiveEnv, stripClaudeSessionTrailer, writeCommitMessageFile, cleanupCommitMessageFile } from "./writer.js";
+  packages/daemon/src/git/batch-merge.ts:102: *  @decision a746a3eb — `localNonInteractiveEnv()`, not `nonInteractiveEnv()`: this instance's `.raw()` is
+  packages/daemon/src/git/batch-merge.ts:560: nonInteractiveEnv(),
+  packages/daemon/src/git/batch-merge.ts:598: await killableCanonicalRaw(batchWorktreePath, ["cherry-pick", "--abort"], timeoutMs, "git cherry-pick --abort (batch land)", deps.gitFactory, nonInteractiveEnv(
+  packages/daemon/src/git/batch-merge.ts:613: await killableCanonicalRaw(batchWorktreePath, ["reset", "--hard", batchHeadBefore], timeoutMs, "git reset --hard (batch land rollback)", deps.gitFactory, nonInt
+  packages/daemon/src/git/batch-merge.ts:702: timeoutMs, "git cherry-pick (batch land)", deps.gitFactory, { ...nonInteractiveEnv(), ...identityEnv }, onTreeDeathSettled, repoPath,
+  packages/daemon/src/git/batch-merge.ts:865: timeoutMs, "git commit (batch land)", deps.gitFactory, { ...nonInteractiveEnv(), ...identityEnv }, onTreeDeathSettled, repoPath,
+  packages/daemon/src/git/batch-merge.ts:985: timeoutMs, "git commit --amend (batch land, pathset)", deps.gitFactory, { ...nonInteractiveEnv(), ...identityEnv }, onTreeDeathSettled, repoPath,
+  packages/daemon/src/git/batch-merge.ts:1484: deps.gitFactory, nonInteractiveEnv(), onTreeDeathSettled,
+  packages/daemon/src/git/bounded.ts:1228: * Left OUT of this list, deliberately, matching `git/writer.ts`'s original `nonInteractiveEnv()` reasoning
+  packages/daemon/src/git/reader.ts:134: // transport-blocked nonInteractiveEnv() — an ambient GIT_ASKPASS must not break the Log/Branches view.
+  packages/daemon/src/git/worktrees.ts:9: import { nonInteractiveEnv, localNonInteractiveEnv, stripClaudeSessionTrailer, gitError, unsafeBranchNameShapeReason, writeCommitMessageFile, cleanupCommitMessa
+  packages/daemon/src/git/worktrees.ts:340: * @decision a746a3eb — `localNonInteractiveEnv()`, not `nonInteractiveEnv()`: this instance's own
+  packages/daemon/src/git/worktrees.ts:972: // @decision 356538ef — `nonInteractiveEnv()`, not `localNonInteractiveEnv()`: canonicalGit's env-less
+  packages/daemon/src/git/worktrees.ts:978: await killableCanonicalRaw(worktreePath, ["reset", "--hard", mainSha], repoTimeoutMs, "git reset --hard (recut stale reused branch)", deps.gitFactory, nonIntera
+  packages/daemon/src/git/worktrees.ts:3515: // byte-identically to before this change. `baseEnv` is this commit's own env (`nonInteractiveEnv()`,
+  packages/daemon/src/git/worktrees.ts:3527: nonInteractiveEnv(),
+  packages/daemon/src/git/worktrees.ts:3565: await killableCanonicalRaw(worktreePath, commitArgs, timeoutMs, commitLabel, deps.gitFactory, { ...nonInteractiveEnv(), ...identityEnv }, undefined, undefined, 
+  packages/daemon/src/git/worktrees.ts:10136: // CR ff3eec9f: `localReadGitEnv`, never a bare `{...nonInteractiveEnv(), ...identityEnv}` spread —
+  packages/daemon/src/git/worktrees.ts:10138: // never ran on it; ANY explicit env arms that plugin, and `nonInteractiveEnv()` alone doesn't satisfy
+  packages/daemon/src/git/worktrees.ts:10146: ? canonicalGit(worktreePath, timeoutMs, localReadGitEnv(nonInteractiveEnv(), identityEnv), undefined, undefined, resolvedTrustedMainRoot)
+  packages/daemon/src/git/worktrees.ts:10184: await killableCanonicalRaw(worktreePath, ["merge", "--ff-only", commit], mergeTimeoutMs, "git merge --ff-only (owed landing)", deps.gitFactory, nonInteractiveEn
+  packages/daemon/src/git/worktrees.ts:10266: await killableCanonicalRaw(worktreePath, ["merge", "--no-edit", mainSha], mergeTimeoutMs, "git merge main into worktree", deps.gitFactory, { ...nonInteractiveEn
+  packages/daemon/src/git/worktrees.ts:10311: await killableCanonicalRaw(worktreePath, ["merge", "--quit"], timeoutMs, "git merge --quit (post-kill MERGE_HEAD cleanup)", deps.gitFactory, nonInteractiveEnv()
+  packages/daemon/src/git/worktrees.ts:10351: await killableCanonicalRaw(worktreePath, ["merge", "--abort"], timeoutMs, "git merge --abort (worktree)", deps.gitFactory, nonInteractiveEnv(), onTreeDeathSettl
+  packages/daemon/src/git/worktrees.ts:10371: await killableCanonicalRaw(worktreePath, ["merge", "--abort"], timeoutMs, "git merge --abort (worktree)", deps.gitFactory, nonInteractiveEnv(), onTreeDeathSettl
+  packages/daemon/src/git/worktrees.ts:11032: // bounded op in this file, plus nonInteractiveEnv() to match git/reader.ts + git/writer.ts. Before this
+  packages/daemon/src/git/worktrees.ts:11193: await killableCanonicalRaw(repoPath, ["reset", "--merge", "HEAD"], timeoutMs, "git reset --merge (canonical, residue clear)", deps.gitFactory, nonInteractiveEnv
+  packages/daemon/src/git/worktrees.ts:11282: await killableCanonicalRaw(repoPath, ["reset", "--hard", "HEAD"], resetTimeoutMs, `git reset --hard (canonical, ${context}${isRetry ? ", retry" : ""})`, deps.gi
+  packages/daemon/src/git/worktrees.ts:11377: nonInteractiveEnv(),
+  packages/daemon/src/git/worktrees.ts:11413: await killableCanonicalRaw(repoPath, ["merge", "--squash", squashTarget], timeoutMs, "git merge --squash (canonical)", deps.gitFactory, nonInteractiveEnv(), onT
+  packages/daemon/src/git/worktrees.ts:11696: await killableCanonicalRaw(repoPath, ["commit", "-F", messageFile.file], timeoutMs, "git commit (canonical, squash-merge)", deps.gitFactory, { ...nonInteractive
+  packages/daemon/src/git/writer.ts:169: export function nonInteractiveEnv(): Record<string, string | undefined> {
+  packages/daemon/src/git/writer.ts:174: * @decision a746a3eb — the LOCAL-ONLY sibling of {@link nonInteractiveEnv}: also strips the transport
+  packages/daemon/src/git/writer.ts:176: * `nonInteractiveEnv()` itself. Never use this for an instance that can reach a remote (e.g. push).
+  packages/daemon/src/git/writer.ts:179: return localReadGitEnv(nonInteractiveEnv(), {});
+  packages/daemon/src/git/writer.ts:413: return this.gitFactory(this.repoPath, blockMs, nonInteractiveEnv());
+  packages/daemon/src/git/writer.ts:461: * so it uses `localNonInteractiveEnv()`, never `nonInteractiveEnv()`.
+  packages/daemon/src/skills/assets-git-status.ts:5: import { nonInteractiveEnv } from "../git/writer.js";
+  packages/daemon/src/skills/assets-git-status.ts:61: env: nonInteractiveEnv(),
+  packages/daemon/src/deploy-staleness.ts:8: import { nonInteractiveEnv } from "./git/writer.js";
+  packages/daemon/src/deploy-staleness.ts:851: env: nonInteractiveEnv(),
+  packages/daemon/src/deploy-staleness.ts:886: { encoding: "utf8", timeout: ASYNC_GIT_TIMEOUT_MS, windowsHide: true, env: nonInteractiveEnv(), maxBuffer: 64 * 1024 * 1024 },
+known-present control: /GIT_TERMINAL_PROMPT/ in packages/daemon/src/git -> 4 hit(s) (OK, the search can find a present target)
+reading: NOT "unused by any route": the helper is called inside git/reader.ts, git/writer.ts and the merge paths, so a git log request does run it. What no route does is return it: its result is the env of a git child, so L71-L72 (the helper's own output on the test's process env) is observable only by the effect on git's language, which is the named locale gap of the row. The row wording is corrected to say so.
+

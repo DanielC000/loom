@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7733-the-persona-reinject-is-stored-as-an-owner-message",
+  "firstPass": "killed",
+  "scenario": "pty-companion-refresh-types-the-persona-again-with-no-clear-and-leaves-history-and-viewer-untouched",
+  "check": "the history is exactly what it was before the command -- expected [[\"user\",\"hello before the command\"]] got [[\"user\",\"hello before the command\"],[\"user\",\"# Loom Companion\\n\\nYour name is comp-2268-mxr4ckou-1.\\n\\nYou are a long-lived Loom **companion** — a p",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the history is exactly what it was before the command -- expected [[\"user\",\"hello before the command\"]] got [[\"user\",\"hello before the command\"],[\"user\",\"# Loom Companion\\n\\nYour name is comp-4516-mxr4cwng-1.\\n\\nYou are a long-lived Loom **companion** — a p",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the history is exactly what it was before the command -- expected [[\"user\",\"hello before the command\"]] got [[\"user\",\"hello before the command\"],[\"user\",\"# Loom Companion\\n\\nYour name is comp-8996-mxr4d8co-1.\\n\\nYou are a long-lived Loom **companion** — a p",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "454441025cd9c7356b2fafa8c95caa6234412d23",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-17T05:28:05.970Z"
+ }
+]

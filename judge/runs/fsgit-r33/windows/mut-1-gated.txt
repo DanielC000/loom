@@ -1,0 +1,9 @@
+RAM-GATE FreePhysicalMemory=3977616KB min=2621440KB waited=43s at 2026-12-10T12:40:27.849Z
+OK   m6709-the-first-sight-defer-event-fires-one-boot-early-r33  exit=1  killed (rule-3 confirmed) by boot-first-sight-defer-files-its-one-event-at-the-third-consecutive-deferred-boot-and-not-before-or-after: x no event after completed boots one and two (the streak row had reached 1 and 2 first) -- expected [[1,0],[2,0]] got [[1,0],[2,1]]  66s
+OK   m6710-the-first-sight-defer-event-fires-one-boot-late-r33  exit=1  killed (rule-3 confirmed) by boot-first-sight-defer-files-its-one-event-at-the-third-consecutive-deferred-boot-and-not-before-or-after: x exactly one event after boot three: low severity, boot source, the checked-out branch -- expected [["primary","low","boot",["first-sight-resolve-def  40s
+OK   m6711-the-first-sight-defer-streak-never-accumulates-r33  exit=1  killed (rule-3 confirmed) by boot-first-sight-defer-files-its-one-event-at-the-third-consecutive-deferred-boot-and-not-before-or-after: x the streak row read 1, 2, 3 and 4 after the four boots (the anchor: one deferred attempt per boot, none lost) -- expected [1,2,3,4] got [1,1,1,1]  583s
+OK   m6778-control-identity-fsgit-r33-first-sight-defer  exit=0  (control: must be green)  12s
+BAD  m6838-the-first-sight-defer-event-fires-at-every-streak-from-three-r33  exit=0  SURVIVED  11s
+
+3/4 mutants killed (rule-3 confirmed) [3 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control green; 0 skipped (platform), 0 skipped (requirement)
+EXIT=1

@@ -1,0 +1,7 @@
+RAM-GATE FreePhysicalMemory=4651056KB min=2621440KB waited=0s at 2026-12-06T19:24:55.997Z
+OK   m4064-a-temp-file-of-any-name-withholds-the-record-of-a-cleared-token  exit=1  killed (rule-3 confirmed) by merge-quarantine-clear-records-a-cleared-token-durably-unless-a-temp-file-in-a-strict-name-still-holds-it: x (lax) the tokens recorded as cleared are exactly those of the repositories whose temp file had a non-writer name -- expected ["token-lax"] got null  20s
+OK   m4069-a-temp-file-of-a-writer-shaped-name-never-withholds-the-record-of-a-cleared-token  exit=1  killed (rule-3 confirmed) by merge-quarantine-clear-records-a-cleared-token-durably-unless-a-temp-file-in-a-strict-name-still-holds-it: x (strict) the tokens recorded as cleared are exactly those of the repositories whose temp file had a non-writer name -- expected ["token-lax","token-  12s
+OK   m4072-control-identity-fsgit-r19-scenarios  exit=0  (control: must be green)  4s
+
+2/2 mutants killed (rule-3 confirmed) [2 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control green; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

@@ -1,0 +1,18 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-d0b073d9e8e9095d7cbcf1dd909362a45d400981-5a567a5c-lane2/packages/daemon/.judge-mutant-m7601-first-sight-resolver-is-treated-as-failed-without-waiting-on-the-boot-r40/index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+margin: before the rebind 1 ms after the read was held (the daemon's own bound on it is 10000 ms)
+margin: after the rebind's answer 22 ms after the read was held (the daemon's own bound on it is 10000 ms)
+FAIL  boot-first-sight-stores-nothing-when-the-repopath-is-rebound-during-its-held-resolver-read  a boot whose first-sight resolver read is held, with the project PATCHed to another repo meanwhile, stores no watermark under the key that now names the other repo  (11 checks, 22236ms)
+        x (setup) no defer streak row exists while the resolver read is held, before the reset or PATCH is sent -- expected null got "1"
+        x after the release the boot's pass reached the trailing repo key, which it reads after the primary key's check -- expected true got false
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 11 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:2343439) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] boot-first-sight-stores-nothing-when-the-repopath-is-rebound-during-its-held-resolver-read: kept <home>/loom-judge/r-d0b073d9e8e9095d7cbcf1dd909362a45d400981-5a567a5c/out-kept-failures-linux-m7601-first-sight-resolver-is-treated-as-failed-without-waiting-on-the-boo/boot-first-sight-stores-nothing-when-the-repopath-is-rebound-during-its-held-res-1797443347160.log
+
+EXIT=1

@@ -1,0 +1,13 @@
+{
+  "mode": "cargo",
+  "oses": ["windows"],
+  "packages": ["loom-engine"],
+  "testFilter": ["claude_usage"],
+  "expectTests": [
+    "claude_usage::tests::a_record_replaces_an_oversize_file_in_the_way",
+    "claude_usage::tests::a_write_blocked_by_a_directory_is_named_held_because_the_directory_already_holds_the_account",
+    "claude_usage::tests::a_record_over_a_directory_fails_and_leaves_the_directory_and_no_temp_file"
+  ],
+  "tag": "4deac1f1-engine-r4",
+  "retention_days": 7
+}

@@ -1,0 +1,442 @@
+[
+ {
+  "id": "m2984-a-torn-final-latch-of-a-repository-at-its-own-key-is-marked-unknown",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-boot-arms-a-torn-latch-of-a-folder-that-is-still-a-repository-at-its-own-key-without-marking-its-origin-unknown",
+  "check": "(json) the placeholder is armed at T's own key, bound to the project, with the whole reason that says the hash matches and does not say the match is legacy only -- expected [\"89bda12dd6c6b4a250b3d260\"",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(json) the placeholder is armed at T's own key, bound to the project, with the whole reason that says the hash matches and does not say the match is legacy only -- expected [\"1c955e91738f26ae902351e3\"",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(json) the placeholder is armed at T's own key, bound to the project, with the whole reason that says the hash matches and does not say the match is legacy only -- expected [\"bef1c3e42ec1db2d6e0036d3\"",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "7bf8e043a921ae4527abd3ae87fd2b643ddf882d",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-27T14:12:28.984Z"
+ },
+ {
+  "id": "m2985-a-torn-safety-temp-latch-of-a-repository-at-its-own-key-is-marked-unknown",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-boot-arms-a-torn-latch-of-a-folder-that-is-still-a-repository-at-its-own-key-without-marking-its-origin-unknown",
+  "check": "(safety) the placeholder is armed at T's own key, bound to the project, with the whole reason that says the hash matches and does not say the match is legacy only -- expected [\"da0525da197d0d19d1dc9b6",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(safety) the placeholder is armed at T's own key, bound to the project, with the whole reason that says the hash matches and does not say the match is legacy only -- expected [\"44bb7e0ff9fa077d5405140",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(safety) the placeholder is armed at T's own key, bound to the project, with the whole reason that says the hash matches and does not say the match is legacy only -- expected [\"6fd99236e7d34a73c4f794e",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "7bf8e043a921ae4527abd3ae87fd2b643ddf882d",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-27T14:12:28.984Z"
+ },
+ {
+  "id": "m2986-a-torn-temp-latch-of-a-repository-at-its-own-key-is-marked-unknown",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-boot-arms-a-torn-latch-of-a-folder-that-is-still-a-repository-at-its-own-key-without-marking-its-origin-unknown",
+  "check": "(tmp) the placeholder is armed at T's own key, bound to the project, with the whole reason that says the hash matches and does not say the match is legacy only -- expected [\"a958c9c1605dfd0a8319e184\",",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(tmp) the placeholder is armed at T's own key, bound to the project, with the whole reason that says the hash matches and does not say the match is legacy only -- expected [\"178fbe179f9abde7b8d85d81\",",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(tmp) the placeholder is armed at T's own key, bound to the project, with the whole reason that says the hash matches and does not say the match is legacy only -- expected [\"df5f6543718bfad4ab1f93a7\",",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "7bf8e043a921ae4527abd3ae87fd2b643ddf882d",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-27T14:12:28.984Z"
+ },
+ {
+  "id": "m2987-a-torn-temp-latch-is-never-deleted-once-its-union-is-written",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-boot-reads-a-torn-temp-latch-of-a-repository-once-and-keeps-an-undeletable-residue-listed-for-the-entry",
+  "check": "(boot 1, growth) the repository is quarantined once, its torn temp file is gone and the latch it was folded into holds exactly one token -- expected [1,false,1] got [1,true,1]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(boot 1, growth) the repository is quarantined once, its torn temp file is gone and the latch it was folded into holds exactly one token -- expected [1,false,1] got [1,true,1]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(boot 1, growth) the repository is quarantined once, its torn temp file is gone and the latch it was folded into holds exactly one token -- expected [1,false,1] got [1,true,1]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "7bf8e043a921ae4527abd3ae87fd2b643ddf882d",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-27T14:12:28.984Z"
+ },
+ {
+  "id": "m2988-a-torn-temp-latch-that-cannot-be-deleted-is-not-listed-among-the-orphan-latch-files",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-boot-reads-a-torn-temp-latch-of-a-repository-once-and-keeps-an-undeletable-residue-listed-for-the-entry",
+  "check": "(boot 1, undeletable, walked up) the folder named like a temp file is listed among the orphan latch files of the folder that walked up, armed at the key of the repository enclosing it, and is still on",
+  "error": null,
+  "confirmation": {
+   "status": "unconfirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(boot 1, undeletable, walked up) the folder named like a temp file is listed among the orphan latch files of the folder that walked up, armed at the key of the repository enclosing it, and is still on",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(boot 1, undeletable, walked up) the folder named like a temp file is listed among the orphan latch files of the folder that walked up, armed at the key of the repository enclosing it, and is still on",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "7bf8e043a921ae4527abd3ae87fd2b643ddf882d",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-27T14:12:28.984Z"
+ },
+ {
+  "id": "m2989-a-torn-safety-temp-latch-that-cannot-be-deleted-is-not-listed-among-the-orphan-latch-files",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-boot-reads-a-torn-temp-latch-of-a-repository-once-and-keeps-an-undeletable-residue-listed-for-the-entry",
+  "check": "(boot 1, undeletable) the folder named like a safety temp file is listed among its repository's orphan latch files and is still on disk -- expected [[\"8f747643d7eea0269b66f79a.json.tmp-safety-999999-a",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(boot 1, undeletable) the folder named like a safety temp file is listed among its repository's orphan latch files and is still on disk -- expected [[\"f71b25e5bffe75c96b99608f.json.tmp-safety-999999-a",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(boot 1, undeletable) the folder named like a safety temp file is listed among its repository's orphan latch files and is still on disk -- expected [[\"bb37e89c4bd55ed876877df6.json.tmp-safety-999999-a",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "7bf8e043a921ae4527abd3ae87fd2b643ddf882d",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-27T14:12:28.984Z"
+ },
+ {
+  "id": "m2990-a-rewritten-quarantine-leaves-its-boot-pending-twin-pointing-at-the-old-copy",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-boot-lists-a-missing-repository-once-when-its-latch-and-a-torn-copy-of-the-same-latch-are-both-read",
+  "check": "(boot, jsonolder) the missing repository is quarantined once, as one item carrying the earlier file's reason and time, and the host repository whose key it records is not listed -- expected [1,[[\"x-br",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(boot, jsonolder) the missing repository is quarantined once, as one item carrying the earlier file's reason and time, and the host repository whose key it records is not listed -- expected [1,[[\"x-br",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(boot, jsonolder) the missing repository is quarantined once, as one item carrying the earlier file's reason and time, and the host repository whose key it records is not listed -- expected [1,[[\"x-br",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "7bf8e043a921ae4527abd3ae87fd2b643ddf882d",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-27T14:12:28.984Z"
+ },
+ {
+  "id": "m2991-a-missing-repository-s-key-that-walks-up-is-indexed-beside-the-resolvable-ones",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-boot-attributes-a-torn-latch-at-the-enclosing-repository-s-key-to-the-plain-folder-whichever-order-the-projects-were-registered-in",
+  "check": "(T then X) the torn latch is attributed to the plain folder, as a placeholder armed at the enclosing repository's key with the whole reason, and the missing repository is not listed -- expected [2,\"a5",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(T then X) the torn latch is attributed to the plain folder, as a placeholder armed at the enclosing repository's key with the whole reason, and the missing repository is not listed -- expected [2,\"8c",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(T then X) the torn latch is attributed to the plain folder, as a placeholder armed at the enclosing repository's key with the whole reason, and the missing repository is not listed -- expected [2,\"45",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "7bf8e043a921ae4527abd3ae87fd2b643ddf882d",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-27T14:12:28.984Z"
+ },
+ {
+  "id": "m2992-a-missing-repository-s-torn-final-latch-is-armed-at-the-key-it-walks-up-to",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-boot-keeps-the-latch-of-a-plain-folder-untouched-when-a-missing-sibling-repository-of-the-same-enclosing-repository-has-a-torn-latch",
+  "check": "(boot, final) T's latch is byte for byte as planted -- expected \"{\\n  \\\"repoPath\\\": \\\"<home>\\\\\\\\AppData\\\\\\\\Local\\\\\\\\Temp\\\\\\\\ljr-PvLNLd\\\\\\\\teamA\\\",\\n  \\\"branch\\\": \\\"t-branch\\\",\\n  \\\"reason\\\": \\\"T's own",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(boot, final) T's latch is byte for byte as planted -- expected \"{\\n  \\\"repoPath\\\": \\\"<home>\\\\\\\\AppData\\\\\\\\Local\\\\\\\\Temp\\\\\\\\ljr-6ASHwW\\\\\\\\teamA\\\",\\n  \\\"branch\\\": \\\"t-branch\\\",\\n  \\\"reason\\\": \\\"T's own",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(boot, final) T's latch is byte for byte as planted -- expected \"{\\n  \\\"repoPath\\\": \\\"<home>\\\\\\\\AppData\\\\\\\\Local\\\\\\\\Temp\\\\\\\\ljr-96E3YO\\\\\\\\teamA\\\",\\n  \\\"branch\\\": \\\"t-branch\\\",\\n  \\\"reason\\\": \\\"T's own",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "7bf8e043a921ae4527abd3ae87fd2b643ddf882d",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-27T14:12:28.984Z"
+ },
+ {
+  "id": "m2993-a-missing-repository-s-torn-temp-latch-is-armed-at-the-key-it-walks-up-to",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-boot-keeps-the-latch-of-a-plain-folder-untouched-when-a-missing-sibling-repository-of-the-same-enclosing-repository-has-a-torn-latch",
+  "check": "(boot, temp) the torn file of X is left on disk as written and X is listed separately as a placeholder armed at its own hash, not at the enclosing repository's key, with the whole reason that says it ",
+  "error": null,
+  "confirmation": {
+   "status": "unconfirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(boot, temp) the torn file of X is left on disk as written and X is listed separately as a placeholder armed at its own hash, not at the enclosing repository's key, with the whole reason that says it ",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(boot, temp) the torn file of X is left on disk as written and X is listed separately as a placeholder armed at its own hash, not at the enclosing repository's key, with the whole reason that says it ",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "7bf8e043a921ae4527abd3ae87fd2b643ddf882d",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-27T14:12:28.984Z"
+ }
+]

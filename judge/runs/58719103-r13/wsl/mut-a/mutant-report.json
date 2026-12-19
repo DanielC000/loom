@@ -1,0 +1,134 @@
+[
+ {
+  "id": "m3771-a-wake-is-stored-as-a-held-message-the-moment-it-is-set",
+  "firstPass": "killed",
+  "scenario": "db-a-wake-that-fires-while-its-session-is-busy-is-stored-and-delivered-at-the-turn-end",
+  "check": "(setup) the wake is not yet due when the engine shows its sleeping turn, so what is stored afterwards was held by the busy manager -- the wake was already stored before the sleep-start was observed: the host is too slow for the 31 s wake",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(setup) the wake is not yet due when the engine shows its sleeping turn, so what is stored afterwards was held by the busy manager -- the wake was already stored before the sleep-start was observed: the host is too slow for the 31 s wake",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(setup) the wake is not yet due when the engine shows its sleeping turn, so what is stored afterwards was held by the busy manager -- the wake was already stored before the sleep-start was observed: the host is too slow for the 31 s wake",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-01T09:43:49.452Z"
+ },
+ {
+  "id": "m3772-a-session-reap-answers-an-empty-kill-list-without-reaping",
+  "firstPass": "killed",
+  "scenario": "mcp-the-lead-resolves-an-eight-character-session-prefix-for-message-reap-and-stop-and-names-an-ambiguous-one",
+  "check": "session_reap by prefix names the stray child in the worker's worktree and leaves it dead, and neither names nor kills a stray rooted elsewhere -- expected [null,true,false,false,true] got [null,false,true,false,true]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "session_reap by prefix names the stray child in the worker's worktree and leaves it dead, and neither names nor kills a stray rooted elsewhere -- expected [null,true,false,false,true] got [null,false,true,false,true]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "session_reap by prefix names the stray child in the worker's worktree and leaves it dead, and neither names nor kills a stray rooted elsewhere -- expected [null,true,false,false,true] got [null,false,true,false,true]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-01T09:43:49.452Z"
+ },
+ {
+  "id": "m3773-a-session-reap-also-kills-a-process-named-by-the-judge-marker-outside-the-worktree",
+  "firstPass": "killed",
+  "scenario": "mcp-the-lead-resolves-an-eight-character-session-prefix-for-message-reap-and-stop-and-names-an-ambiguous-one",
+  "check": "session_reap by prefix names the stray child in the worker's worktree and leaves it dead, and neither names nor kills a stray rooted elsewhere -- expected [null,true,false,false,true] got [null,true,false,true,false]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "session_reap by prefix names the stray child in the worker's worktree and leaves it dead, and neither names nor kills a stray rooted elsewhere -- expected [null,true,false,false,true] got [null,true,false,true,false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "session_reap by prefix names the stray child in the worker's worktree and leaves it dead, and neither names nor kills a stray rooted elsewhere -- expected [null,true,false,false,true] got [null,true,false,true,false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-01T09:43:49.452Z"
+ }
+]

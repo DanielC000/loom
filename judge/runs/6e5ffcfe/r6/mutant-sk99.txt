@@ -1,0 +1,22 @@
+RAM-GATE FreePhysicalMemory=2384544KB min=524288KB waited=0s at 2026-12-06T05:22:54.323Z
+# MemAvailable=9942464kB min=6815744kB
+# source sha (git get-tar-commit-id of the uploaded archive): cc116bb15f9a765a41f40be7227c3efe894a646c
+# leg: mutants  args: 
+# rustc 1.99.0 (b940084d7 2026-09-28)
+TREE BEFORE
+tree-hash-1 (sha1 of git ls-files -s): 0141c166592f0a11e8506837c4fa4080e4b88d4b
+tree-hash-2 (sha256 of sorted per-file sha256 of crates/**/*.rs): adff991d2c68b78936a22c29aee098ad2fe733ad5615da29487ad7b79f87b42d
+== control (unmutated): loom-skills inject::tests::the_locked_roles  ran=1 failed=0
+== sk99 the-locked-role-test-drops-setup  file=crates/loom-contract/src/profile/agent_guard.rs  filter=inject::tests::the_locked_roles
+-  role != "manager" && role != "worker"
++  role != "manager" && role != "worker" && role != "setup"
+sk99 KILLED ran=1 failed=1
+test inject::tests::the_locked_roles_are_exactly_the_five_profile_roles_other_than_manager_and_worker ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 217 filtered out; finished in 0.00s
+thread 'inject::tests::the_locked_roles_are_exactly_the_five_profile_roles_other_than_manager_and_worker' (192338) panicked at crates/loom-skills/src/inject/tests.rs:276:5:
+  left: ["platform", "assistant", "auditor", "workspace-auditor"]
+ right: ["platform", "setup", "assistant", "auditor", "workspace-auditor"]
+TREE AFTER
+tree-hash-1 (sha1 of git ls-files -s): 0141c166592f0a11e8506837c4fa4080e4b88d4b
+tree-hash-2 (sha256 of sorted per-file sha256 of crates/**/*.rs): adff991d2c68b78936a22c29aee098ad2fe733ad5615da29487ad7b79f87b42d
+EXIT=0

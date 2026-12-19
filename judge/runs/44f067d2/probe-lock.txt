@@ -1,0 +1,13 @@
+Card 44f067d2: does a loopback UNC alias of a live home collide with the real holder's daemon.lock? INFORMATIONAL for card 4d5e600a; never a mitigation claim here.
+
+Command: rustc --edition 2021 -C codegen-units=1 -o lockprobe.exe probe-lock.rs ; lockprobe.exe     (source beside this file)
+RAM gate read in the same command: FreePhysicalMemory 7263116 KB >= 2621440. Windows 11 (10.0.26300), NTFS C:, rustc 1.99.0. Raw output:
+
+real holder try_lock: Ok(())
+localhost  alias try_lock: WouldBlock (collides with the real holder)
+loopback4  alias try_lock: WouldBlock (collides with the real holder)
+ext_unc    alias try_lock: WouldBlock (collides with the real holder)
+
+Reading: std's File::try_lock is LockFileEx on the file, so the lock follows the file and not the spelling; through the SMB loopback redirector the alias
+open sees the real holder's lock on this host. Not measured: the daemon-down case (nothing holds the lock, so nothing collides, which is why the
+refusal must not lean on it), a non-admin-share alias, and a remote host. The TS HomeLock is a named pipe keyed on a string and does NOT behave this way.

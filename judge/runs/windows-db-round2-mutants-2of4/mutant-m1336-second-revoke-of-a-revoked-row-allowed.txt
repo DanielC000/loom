@@ -1,0 +1,11 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  db-delivered-credentials-rotation-picks-one-effective-row-and-revokes-by-variable  of several live deliveries for one variable the newest is effective and each older one names it as shadowedBy; revoking any one revokes every live sibling of that variable and nothing else, a second revoke of the same row is refused naming its state, and revoked rows report neither effective nor shadowed  (13 checks, 7630ms)
+        x revoking an already revoked row is refused naming its state -- expected [409,true] got [200,false]
+
+0/1 scenarios green (stopped at first red: --bail), 13 checks, 0 skipped
+
+--- stderr ---
+(node:8180) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

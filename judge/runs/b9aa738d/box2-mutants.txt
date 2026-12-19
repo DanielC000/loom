@@ -1,0 +1,102 @@
+RAM-GATE FreePhysicalMemory=1877660KB min=524288KB waited=0s at 2026-12-13T09:27:25.484Z
+judgebox run, commit e5ef0b4e9b76a2bc3338762888d7072a082029f0 tree 6c1f0ca8d8d6b0710eb714a9135594ad5c89abb0 (card b9aa738d, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/b9aa738d/mutants.json m7337 m7338 m7339 m7340 m7341 m7342 m7343 m7344 m7345 m7346
+MEM MemAvailable: 11186672 kB
+== control (unmutated): loom-store lib a_run_session_is_exited_and_never_archived  ran=1 failed=0
+== m7337 a run session is archived by its exit like any other  file=crates/loom-store/src/exit_archive.rs  filter=a_run_session_is_exited_and_never_archived
+-  Some("run") => return Ok(()),
++  Some("run") => {}
+m7337 KILLED ran=1 failed=1
+test exit_archive::tests::a_run_session_is_exited_and_never_archived ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 994 filtered out; finished in 0.05s
+thread 'exit_archive::tests::a_run_session_is_exited_and_never_archived' (1266606) panicked at crates/loom-store/src/exit_archive/tests.rs:50:5:
+  left: (Some("exited"), true)
+ right: (Some("exited"), false)
+== control (unmutated): loom-store lib exit_archive::tests  ran=10 failed=0
+== m7338 a manager with live workers is archived and a manager with none is kept  file=crates/loom-store/src/exit_archive.rs  filter=exit_archive::tests
+-  if !live.is_empty() {
++  if live.is_empty() {
+m7338 KILLED ran=10 failed=4
+test exit_archive::tests::a_manager_whose_workers_are_all_exited_or_archived_is_archived ... FAILED
+test exit_archive::tests::a_manager_or_platform_with_no_live_worker_is_archived ... FAILED
+test exit_archive::tests::a_manager_or_platform_with_a_live_worker_stays_on_the_rail_with_an_event_and_a_banner ... FAILED
+thread 'exit_archive::tests::a_manager_whose_workers_are_all_exited_or_archived_is_archived' (1267248) panicked at crates/loom-store/src/exit_archive/tests.rs:80:5:
+  left: (Some("exited"), false)
+ right: (Some("exited"), true)
+thread 'exit_archive::tests::a_manager_or_platform_with_no_live_worker_is_archived' (1267247) panicked at crates/loom-store/src/exit_archive/tests.rs:65:9:
+== control (unmutated): loom-store lib stays_on_the_rail_with_an_event_and_a_banner  ran=1 failed=0
+== m7339 a platform lead with live workers is archived like a worker  file=crates/loom-store/src/exit_archive.rs  filter=stays_on_the_rail_with_an_event_and_a_banner
+-  Some(role @ ("manager" | "platform")) => {
++  Some(role @ "manager") => {
+m7339 KILLED ran=1 failed=1
+test exit_archive::tests::a_manager_or_platform_with_a_live_worker_stays_on_the_rail_with_an_event_and_a_banner ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 994 filtered out; finished in 0.06s
+thread 'exit_archive::tests::a_manager_or_platform_with_a_live_worker_stays_on_the_rail_with_an_event_and_a_banner' (1267886) panicked at crates/loom-store/src/exit_archive/tests.rs:91:9:
+  left: (Some("exited"), true)
+ right: (Some("exited"), false)
+== control (unmutated): loom-store lib all_exited_or_archived_is_archived  ran=1 failed=0
+== m7340 a manager's already-archived live worker keeps it on the rail  file=crates/loom-store/src/exit_archive.rs  filter=all_exited_or_archived_is_archived
+-  WHERE parent_session_id = ? AND archived_at IS NULL AND process_state = 'live'
++  WHERE parent_session_id = ? AND process_state = 'live'
+m7340 KILLED ran=1 failed=1
+test exit_archive::tests::a_manager_whose_workers_are_all_exited_or_archived_is_archived ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 994 filtered out; finished in 0.05s
+thread 'exit_archive::tests::a_manager_whose_workers_are_all_exited_or_archived_is_archived' (1268510) panicked at crates/loom-store/src/exit_archive/tests.rs:80:5:
+  left: (Some("exited"), false)
+ right: (Some("exited"), true)
+== m7341 a manager's exited worker keeps it on the rail  file=crates/loom-store/src/exit_archive.rs  filter=all_exited_or_archived_is_archived
+-  WHERE parent_session_id = ? AND archived_at IS NULL AND process_state = 'live'
++  WHERE parent_session_id = ? AND archived_at IS NULL
+m7341 KILLED ran=1 failed=1
+test exit_archive::tests::a_manager_whose_workers_are_all_exited_or_archived_is_archived ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 994 filtered out; finished in 0.05s
+thread 'exit_archive::tests::a_manager_whose_workers_are_all_exited_or_archived_is_archived' (1268822) panicked at crates/loom-store/src/exit_archive/tests.rs:80:5:
+  left: (Some("exited"), false)
+ right: (Some("exited"), true)
+== control (unmutated): loom-store lib a_parked_worker_stays_on_its_managers_rail  ran=1 failed=0
+== m7342 a parked worker is archived by its exit  file=crates/loom-store/src/exit_archive.rs  filter=a_parked_worker_stays_on_its_managers_rail
+-  Some("worker") if is_worker_parked(conn, id)? => return Ok(()),
++  Some("worker") if false && is_worker_parked(conn, id)? => return Ok(()),
+m7342 KILLED ran=1 failed=1
+test exit_archive::tests::a_parked_worker_stays_on_its_managers_rail_and_an_unparked_one_is_archived ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 994 filtered out; finished in 0.05s
+thread 'exit_archive::tests::a_parked_worker_stays_on_its_managers_rail_and_an_unparked_one_is_archived' (1269499) panicked at crates/loom-store/src/exit_archive/tests.rs:127:5:
+  left: (Some("exited"), true)
+ right: (Some("exited"), false)
+== control (unmutated): loom-store lib only_a_worker_is_kept_by_a_park  ran=1 failed=0
+== m7343 a park keeps any role off the archive, not only a worker  file=crates/loom-store/src/exit_archive.rs  filter=only_a_worker_is_kept_by_a_park
+-  Some("worker") if is_worker_parked(conn, id)? => return Ok(()),
++  _ if is_worker_parked(conn, id)? => return Ok(()),
+m7343 KILLED ran=1 failed=1
+test exit_archive::tests::only_a_worker_is_kept_by_a_park ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 994 filtered out; finished in 0.05s
+thread 'exit_archive::tests::only_a_worker_is_kept_by_a_park' (1270154) panicked at crates/loom-store/src/exit_archive/tests.rs:140:5:
+  left: (Some("exited"), false)
+ right: (Some("exited"), true)
+== m7344 the orphaned-fleet banner is not stamped  file=crates/loom-store/src/exit_archive.rs  filter=stays_on_the_rail_with_an_event_and_a_banner
+-  set_last_error(conn, id, Some(&banner))?;
++  let _ = &banner;
+m7344 KILLED ran=1 failed=1
+test exit_archive::tests::a_manager_or_platform_with_a_live_worker_stays_on_the_rail_with_an_event_and_a_banner ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 994 filtered out; finished in 0.05s
+thread 'exit_archive::tests::a_manager_or_platform_with_a_live_worker_stays_on_the_rail_with_an_event_and_a_banner' (1270473) panicked at crates/loom-store/src/exit_archive/tests.rs:104:64:
+== control (unmutated): loom-store lib a_worker_is_archived_by_its_exit  ran=1 failed=0
+== m7345 the exit never stamps archived_at  file=crates/loom-store/src/exit_archive.rs  filter=a_worker_is_archived_by_its_exit
+-  archive_row(conn, id, &iso_now())?;
++  let _ = iso_now();
+m7345 KILLED ran=1 failed=1
+test exit_archive::tests::a_worker_is_archived_by_its_exit ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 994 filtered out; finished in 0.05s
+thread 'exit_archive::tests::a_worker_is_archived_by_its_exit' (1271105) panicked at crates/loom-store/src/exit_archive/tests.rs:36:5:
+  left: (Some("exited"), false)
+ right: (Some("exited"), true)
+== control (unmutated): loom-store lib commit_in_one_transaction  ran=3 failed=0
+== m7346 a failed archive-on-exit write no longer rolls back the exit row  file=crates/loom-store/src/session_exit.rs  filter=commit_in_one_transaction
+-  archive_on_exit(tx, id)?;
++  let _ = archive_on_exit(tx, id);
+m7346 KILLED ran=3 failed=1
+test exit_archive::tests::the_exit_row_the_event_and_the_banner_commit_in_one_transaction ... FAILED
+test result: FAILED. 2 passed; 1 failed; 0 ignored; 0 measured; 992 filtered out; finished in 0.12s
+thread 'exit_archive::tests::the_exit_row_the_event_and_the_banner_commit_in_one_transaction' (1271738) panicked at crates/loom-store/src/exit_archive/tests.rs:117:5:
+EXIT-mutants=0
+EXIT=0

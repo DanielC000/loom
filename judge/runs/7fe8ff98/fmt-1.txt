@@ -1,0 +1,18 @@
+RAM-GATE FreePhysicalMemory=6488252KB min=524288KB waited=0s at 2026-12-11T02:40:13.850Z
+judgebox run, commit f21062c540ec8924ca5803afd4e870beea15677a tree 6486b94dfa2128207b5494a34a436a5e47df64b2 (card 7fe8ff98, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: cargo fmt --all -- --check
+MEM MemAvailable: 10584736 kB
+Diff in <home>/loom-judge/7fe8ff98-fmt-7180/crates/loom-gateway/src/session_routes.rs:103:
+ }
+ 
+ #[cfg(test)]
+-mod tests;
+-#[cfg(test)]
+ mod stop_tests;
++#[cfg(test)]
++mod tests;
+ 
+ pub async fn restore(State(state): State<AppState>, Path(id): Path<String>) -> Response {
+     match state.store.session_get(id.clone()).await {
+EXIT-fmt=1
+EXIT=1

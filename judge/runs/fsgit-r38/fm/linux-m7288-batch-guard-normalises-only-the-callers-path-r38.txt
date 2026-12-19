@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=10663472KB min=2621440KB waited=0s at 2026-12-13T07:36:54.470Z
+OK   m7288-batch-guard-normalises-only-the-callers-path-r38  exit=1  killed (rule-3 confirmed) by merge-batch-advances-the-watermark-when-the-repopath-is-rebound-to-its-trailing-separator-spelling-while-the-gate-runs: x the watermark advanced from the seed tip to the landed tip -- expected [true,true,{"branch":"master","sha":"6ca52ecfd14a48ca5008ad8caf9c0bee83d13177  387s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

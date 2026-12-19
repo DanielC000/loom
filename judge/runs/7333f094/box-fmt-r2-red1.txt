@@ -1,0 +1,18 @@
+RAM-GATE FreePhysicalMemory=28508832KB min=524288KB waited=0s at 2026-12-19T07:31:35.129Z
+# source sha (git get-tar-commit-id of the uploaded archive): dacba0c5189b8c185653e7896f4fa69df0adc161
+# leg: fmt  args: 
+DISK-FREE-KB 89731600
+MEM MemAvailable: 10448584 kB
+Diff in <home>/loom-judge/7333f094-r8/tree-fmt/crates/loom-gateway/src/lib.rs:460:
+             tokens: Arc::new(loom_mcp::StaticTokens::new(HashMap::new())),
+             liveness: Arc::new(loom_mcp::AlwaysReachable),
+             mcp_seen: Arc::new(loom_mcp::NoMcpSeen),
+-            secret: LoopbackSecret::load_or_create(&dir.join("gateway-loopback.key"), loom_contract::atomic_write::DEFAULT_RETRY_LIMIT).unwrap(),
++            secret: LoopbackSecret::load_or_create(&dir.join("gateway-loopback.key"), loom_contract::atomic_write::DEFAULT_RETRY_LIMIT)
++                .unwrap(),
+             stop: Stop::default(),
+             version: "9.8.7".into(),
+             web: WebDist { serve: web.is_some(), root: dist },
+EXIT-fmt=1
+EXIT=1
+EXIT=0

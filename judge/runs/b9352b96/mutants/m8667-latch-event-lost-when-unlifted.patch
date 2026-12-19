@@ -1,0 +1,11 @@
+--- a/crates/loom/src/rate_limit/watcher.rs
++++ b/crates/loom/src/rate_limit/watcher.rs
+@@ -204,7 +204,7 @@
+         let cleared = self.clear_usage_record(id, now_ms, reads.cap_at, reads.window_ms).await;
+         let lifted = self.host.resume_after_rate_limit(id).await;
+         // The record's clear happened (or not) whatever the lift did, so its audit event precedes the not-lifted return.
+-        if cleared {
++        if cleared && lifted {
+             self.file(id, "usage_latch_cleared", Some(json!({ "actor": "watcher" }))).await?;
+         }
+         if lifted {

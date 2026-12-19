@@ -1,0 +1,9 @@
+RAM-GATE FreePhysicalMemory=3585152KB min=2621440KB waited=0s at 2026-12-15T09:57:47.968Z
+PASS  a full unfiltered run checks the mutant finds, after its own selftest
+PASS  a filtered run, a scenario-id run and a shard child do not
+PASS  with no built dist the check exits 0 but says SKIPPED loudly on stderr, naming that no find was checked and the expected dist path
+PASS  a unique find passes with exit 0
+PASS  a planted stale find (0 matches) exits 2 naming the mutant
+PASS  a planted doubled find (2 matches) exits 2 naming the mutant
+PASS  a stale find is refused whatever its platform tag, so a Linux host still checks a win32-only mutant
+EXIT=0

@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m6495-the-git-writer-commit-is-not-admitted-through-the-canonical-index-lock",
+  "firstPass": "killed",
+  "scenario": "git-writer-commit-during-a-merge-queues-behind-it-and-finds-nothing-staged-to-steal",
+  "check": "the writer's commit did not answer while the merge's commit was held -- expected false got true",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the writer's commit did not answer while the merge's commit was held -- expected false got true",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the writer's commit did not answer while the merge's commit was held -- expected false got true",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "74c95c75d58f5aa8d366999a404f965598477a6a",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-08T15:25:54.869Z"
+ }
+]

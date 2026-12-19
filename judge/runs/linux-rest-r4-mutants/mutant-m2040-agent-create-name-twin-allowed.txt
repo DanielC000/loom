@@ -1,0 +1,13 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  rest-agent-create-refuses-colliding-and-reserved-names-and-writes-nothing  a human agent create trims the name and refuses an empty name, a case-insensitive duplicate, a slug twin and a reserved setup-home name with a 400 and no row, while the same name in another project and an ordinary setup-home name are fine  (11 checks, 1255ms)
+        x (1) each refusal is a 400 naming its reason -- expected [["whitespace-only",400,"named"],["duplicate name, other case",400,"named"],["duplicate slug",400,"named"],["duplicate of the one just created",400,"named"]] got [["whitespace-only",400,"named"],["duplicate name, other case",400,"got {\"error\":\"\\\"qa TESTER\\\" is too close to the agent \\\"QA Tester\\\": a worker spawned by name would read both as \\\"qa-tester\\\"\"}"],["duplicate slug",400,"named"],["duplicate of the one just created",400,"got {\"error
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 11 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+
+--- stderr ---
+(node:5783) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

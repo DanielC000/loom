@@ -1,0 +1,15 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-2eac83b723b0c49d9f9fc6efbad6081421d68c1f-488f1e3d-lane1/packages/daemon/.judge-mutant-m7851-skill-scan-flags-every-skill-as-allowed-tools-r24/index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+FAIL  db-a-worker-spawned-over-skills-with-permission-frontmatter-gets-one-warning-naming-exactly-those-skills-and-fields  a worker spawned in a repo with a clean skill and three skills carrying allowed-tools, hooks or both gets one skill_permission_frontmatter_warning event naming the three with exactly their fields and not the clean one, and the repo's manager gets none  (4 checks, 6709ms)
+        x the three widening skills are named with exactly their fields, the clean one is not (TS PART1-1 to PART1-4) -- expected [["allowed-tools-skill",["allowed-tools"]],["both-skill",["allowed-tools","hooks"]],["hooks-skill",["hooks"]]] got [["allowed-tools-skill",["allowed-tools"]],["both-skill",["allowed-tools","hooks"]],["clean-skill",["allowed-tools"]],["hooks-skill",["allowed-tools","hooks"]]]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 4 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:157017) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] db-a-worker-spawned-over-skills-with-permission-frontmatter-gets-one-warning-naming-exactly-those-skills-and-fields: kept <home>/loom-judge/r-2eac83b723b0c49d9f9fc6efbad6081421d68c1f-488f1e3d/out-kept-failures-linux-m7851-skill-scan-flags-every-skill-as-allowed-tools-r24/db-a-worker-spawned-over-skills-with-permission-frontmatter-gets-one-warning-nam-1797489216191.log
+
+EXIT=1

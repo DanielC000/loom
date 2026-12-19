@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m8756-a-flush-on-a-clean-composer-reasserts-the-paste-boundary-and-still-answers-composer-empty",
+  "firstPass": "killed",
+  "scenario": "pty-worker-flush-on-a-clean-composer-answers-composer-empty-and-writes-nothing-to-the-engine",
+  "check": "before the anchor the engine got only the message's own opening: an optional paste start and plain text, no paste end, no second marker, no Enter -- \"\\u001b[200~\\u001b[201~\\u001b[200~[loom:from-manager]\\n\"",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "before the anchor the engine got only the message's own opening: an optional paste start and plain text, no paste end, no second marker, no Enter -- \"\\u001b[200~\\u001b[201~\\u001b[200~[loom:from-manager]\\n\"",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "before the anchor the engine got only the message's own opening: an optional paste start and plain text, no paste end, no second marker, no Enter -- \"\\u001b[200~\\u001b[201~\\u001b[200~[loom:from-manager]\\n\"",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "c6b07c6da8e152f7bccc3ca125397e8f95d71855",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-19T13:44:19.496Z"
+ }
+]

@@ -1,0 +1,42 @@
+RAM-GATE FreePhysicalMemory=13388036KB min=2621440KB waited=4s at 2026-12-16T09:05:11.758Z
+    Updating crates.io index
+   Compiling loom-fspath v0.0.0 (D:\a\loom\loom\crates\loom-fspath)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.93s
+     Running unittests src\lib.rs (target\debug\deps\loom_fspath-36b89283273cf823.exe)
+
+running 1 test
+test tests::measure_d19b16a8_resolve_spellings ... FAILED
+
+failures:
+
+---- tests::measure_d19b16a8_resolve_spellings stdout ----
+1 | C:\x\D:\repo | D:repo | aliases=false | key=Some("D:repo")
+2 | C:\x\D:repo | D:repo | aliases=false | key=Some("D:repo")
+3 | C:\x\a\..\D:\repo | D:repo | aliases=false | key=Some("D:repo")
+4 | \\?\C:\x\D:\repo | D:repo | aliases=false | key=Some("D:repo")
+5 | \\?\C:\fake\x./../repo | \\?\C:\fake\repo | aliases=false | key=Some("//?/C:/fake/repo")
+6 | \\?\C:\fake\repo/. | \\?\C:\fake\repo | aliases=false | key=Some("//?/C:/fake/repo")
+7 | \\?\C:\fake\repo/./ | \\?\C:\fake\repo | aliases=false | key=Some("//?/C:/fake/repo")
+8 | \\?\UNC\srv\share\x./../repo | \\?\UNC\srv\share\repo | aliases=false | key=Some("//?/UNC/srv/share/repo")
+9 | \\?\UNC\srv\share\repo/. | \\?\UNC\srv\share\repo | aliases=false | key=Some("//?/UNC/srv/share/repo")
+
+thread 'tests::measure_d19b16a8_resolve_spellings' (9100) panicked at crates\loom-fspath\src\lib.rs:318:9:
+MEASUREMENT-D19B16A8-TABLE-ABOVE
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    tests::measure_d19b16a8_resolve_spellings
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p loom-fspath --lib`
+   Doc-tests loom_fspath
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: 1 target failed:
+    `-p loom-fspath --lib`
+EXIT=101

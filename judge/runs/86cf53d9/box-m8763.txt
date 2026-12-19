@@ -1,0 +1,55 @@
+RAM-GATE FreePhysicalMemory=30021848KB min=524288KB waited=0s at 2026-12-19T13:00:45.533Z
+# source sha (git get-tar-commit-id of the uploaded archive): 9e6d2396467b0f7e34979738e0b7c7c920758e73
+# leg: mutant-contract  args: m8763-unsafe-deny-roots-key-not-refused.patch a_session_env_key
+DISK-FREE-KB 77026200
+MEM MemAvailable: 11237520 kB
+   Compiling syn v3.0.10
+   Compiling loom-fspath v0.0.0 (<home>/loom-judge/86cf53d9-r9/tree-mutant/crates/loom-fspath)
+   Compiling synstructure v0.14.0
+   Compiling zerofrom-derive v0.1.8
+   Compiling yoke-derive v0.8.4
+   Compiling zerovec-derive v0.11.7
+   Compiling displaydoc v0.2.7
+   Compiling zerofrom v0.1.8
+   Compiling serde_derive v1.0.229
+   Compiling yoke v0.8.4
+   Compiling zerovec v0.11.9
+   Compiling zerotrie v0.2.5
+   Compiling tinystr v0.8.5
+   Compiling potential_utf v0.1.6
+   Compiling icu_locale_core v2.4.0
+   Compiling icu_collections v2.4.0
+   Compiling icu_provider v2.4.0
+   Compiling icu_properties v2.4.0
+   Compiling icu_normalizer v2.4.0
+   Compiling idna_adapter v1.2.2
+   Compiling serde v1.0.229
+   Compiling idna v1.1.0
+   Compiling url v2.5.8
+   Compiling loom-contract v0.0.0 (<home>/loom-judge/86cf53d9-r9/tree-mutant/crates/loom-contract)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 30.94s
+     Running tests/config_tiers.rs (<home>/loom-judge/86cf53d9-mutant-target/debug/deps/config_tiers-5920a3a197fc5e30)
+
+running 1 test
+test a_session_env_key_naming_a_human_only_opt_in_is_refused_in_every_case_on_every_platform_with_the_references_text ... FAILED
+
+failures:
+
+---- a_session_env_key_naming_a_human_only_opt_in_is_refused_in_every_case_on_every_platform_with_the_references_text stdout ----
+
+thread 'a_session_env_key_naming_a_human_only_opt_in_is_refused_in_every_case_on_every_platform_with_the_references_text' (873277) panicked at crates/loom-contract/tests/config_tiers.rs:219:30:
+called `Result::unwrap_err()` on an `Ok` value: Object {"sessionEnv": Object {"LOOM_ALLOW_UNSAFE_DENY_ROOTS": String("1")}}
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    a_session_env_key_naming_a_human_only_opt_in_is_refused_in_every_case_on_every_platform_with_the_references_text
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 12 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p loom-contract --test config_tiers`
+error: 1 target failed:
+    `-p loom-contract --test config_tiers`
+EXIT-mutant-contract-m8763-unsafe-deny-roots-key-not-refused.patch=101
+EXIT=101
+EXIT=0

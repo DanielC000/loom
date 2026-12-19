@@ -1,0 +1,11 @@
+sourceTree=0eb30996cb6799f89162f7b0930bc2b6aa71b633
+completeness=UNCHECKED, a --tree run has no request to plan from
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+linux-m00-control-identity	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=026a6cf108a0e36c289d60d9f224242d27e5e2a3	run=unset.unset
+linux-m6709-the-first-sight-defer-event-fires-one-boot-early-r33	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=026a6cf108a0e36c289d60d9f224242d27e5e2a3	run=unset.unset
+linux-m6710-the-first-sight-defer-event-fires-one-boot-late-r33	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=026a6cf108a0e36c289d60d9f224242d27e5e2a3	run=unset.unset
+linux-m6711-the-first-sight-defer-streak-never-accumulates-r33	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=026a6cf108a0e36c289d60d9f224242d27e5e2a3	run=unset.unset
+linux-m6778-control-identity-fsgit-r33-first-sight-defer	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=026a6cf108a0e36c289d60d9f224242d27e5e2a3	run=unset.unset
+linux-m6838-the-first-sight-defer-event-fires-at-every-streak-from-three-r33	EXIT=1	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=026a6cf108a0e36c289d60d9f224242d27e5e2a3	run=unset.unset

@@ -1,0 +1,13 @@
+diff --git a/crates/loom-gateway/src/orchestration_routes.rs b/crates/loom-gateway/src/orchestration_routes.rs
+index 79d96ba52..009307f2c 100644
+--- a/crates/loom-gateway/src/orchestration_routes.rs
++++ b/crates/loom-gateway/src/orchestration_routes.rs
+@@ -89,7 +89,7 @@ pub async fn kill(State(state): State<AppState>, headers: HeaderMap, body: axum:
+     if let Err(refusal) = object_body(&headers, body).await {
+         return *refusal;
+     }
+-    state.orchestration.pause.kill();
++    state.orchestration.pause.pause(GLOBAL_SCOPE);
+     match state.sessions.kill_all_workers().await {
+         Ok(stopped) => Json(json!({ "stopped": stopped })).into_response(),
+         Err(message) => unhandled(None, &message),

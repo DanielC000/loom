@@ -1,0 +1,8 @@
+--- a/crates/loom-store/src/session_limits.rs
++++ b/crates/loom-store/src/session_limits.rs
+@@ -74,3 +74,4 @@
+ ) -> Result<Option<String>, StoreError> {
+-    let Some(Some(existing)) = deadline_of(conn, id)? else { return Ok(None) };
++    let Some(existing) = deadline_of(conn, id)? else { return Ok(None) };
++    let existing = existing.unwrap_or_default();
+     let later_than_new = parse_iso_ms(&existing).zip(parse_iso_ms(new_deadline)).is_some_and(|(old, new)| old > new);

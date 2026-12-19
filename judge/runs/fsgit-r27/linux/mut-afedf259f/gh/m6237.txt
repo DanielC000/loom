@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=11218288KB min=2621440KB waited=0s at 2026-12-08T08:05:20.739Z
+OK   m6237-the-owed-landing-commit-keeps-the-ambient-transport-variables  exit=1  killed (rule-3 confirmed) by merge-main-into-the-worktree-of-a-held-branch-survives-an-ambient-askpass-variable: x the worktree's head is a merge commit whose parents are the branch tip and main's head -- expected ["1f5f76b429d178db81623f3554b15d9bf9cec8c9","512f  306s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

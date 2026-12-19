@@ -1,0 +1,68 @@
+RAM-GATE FreePhysicalMemory=13663708KB min=2621440KB waited=3s at 2026-12-04T04:01:36.014Z
+chunk 1/40: 28 of 1118 scenarios
+session-engine-runs-in-the-projects-pinned-pty-grid
+companion-lead-mode-flag-rules
+db-spawn-an-event-trigger-spawn-aimed-at-an-agent-with-a-live-manager-is-delivered-to-that-manager-and-mints-no-second-one
+db-recycle-resolved-a-halted-successor-resumed-after-a-crash-with-its-alert-still-open-files-one-resolved-when-it-is-ready-again
+db-project-config-history-names-the-writer-and-only-real-changes
+db-a-worker-recycle-that-throws-unlinks-and-archives-its-successor-and-can-be-retried
+merge-canonical-edit-on-a-path-main-already-carries-does-not-refuse
+crash-recovery-says-daemon-restarted-and-never-crash-recovered-when-a-clean-stop-marker-is-present
+merge-confirm-refuses-a-worker-cut-from-a-commit-the-checked-out-branch-never-incorporated
+merge-quarantine-boot-keeps-the-latch-of-a-plain-folder-untouched-when-a-missing-sibling-repository-of-the-same-enclosing-repository-has-a-torn-latch
+worker-merge-body-lists-at-most-twenty-of-twenty-five-worker-commits
+idle-notice-for-a-worker-whose-merge-just-settled-or-was-evicted-is-the-did-not-report-copy-not-the-merge-parked-one
+mcp-memory-list-answers-a-small-store-inline-and-an-oversized-store-as-a-pointer-to-its-ndjson-under-the-callers-scratch-directory
+mcp-agent-config-writes-keep-a-human-set-permission-mode
+mcp-worker-context-percent-follows-the-stored-tokens-and-model-and-the-report-carries-it-or-says-unknown
+orch-worker-message-idle-delivers-and-busy-queues-at-position-one
+pty-kickoff-memory-long-notes-are-cut-to-their-lead-and-a-related-note-still-arrives-behind-a-full-pinned-set
+pty-restricted-tools-profile-removes-the-dangerous-native-tools-from-the-engine-and-the-flag-survives-resume-and-recycle
+connections-are-not-a-project-config-field
+ws-term-survives-malformed-and-mistyped-frames
+ws-revoked-token-socket-that-ignores-the-close-is-torn-down-and-processes-nothing-more
+rest-mainline-watermark-reset-clears-audits-and-adopts-the-live-head
+session-spawn-disallowed-tools-per-role
+contract-platform-handoff-text
+e2e-project-lifecycle-vault-move-and-repo-entries
+merge-quarantine-git-writer-raise
+platform-agent-clone-and-profile-assign
+session-wake-roundtrip
+
+(node:4956) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  session-engine-runs-in-the-projects-pinned-pty-grid  the engine's own terminal is the project's pinned cols x rows, a plain session and a worker alike, and a project without a pin gets the platform grid  (4 checks, 21241ms)
+PASS  companion-lead-mode-flag-rules  lead mode toggles on and off, is per companion, validates its body and target, and takes effect on the very next lever call  (13 checks, 13827ms)
+PASS  db-spawn-an-event-trigger-spawn-aimed-at-an-agent-with-a-live-manager-is-delivered-to-that-manager-and-mints-no-second-one  an event trigger in spawn mode whose agent already has a live manager does not start a second manager: the matched events are sent to the live manager as its next prompt, the trigger is filed as fired under it and a spawn redirect is on record  (8 checks, 61680ms)
+PASS  db-recycle-resolved-a-halted-successor-resumed-after-a-crash-with-its-alert-still-open-files-one-resolved-when-it-is-ready-again  a halted recycle whose successor was silent past the watch's timeout (one unresolved alert, the halted watch asleep) and then reached ready, with the daemon killed before anything resolved the alert, files exactly one resolved event naming the successor once the restarted daemon has resumed it and it is ready again, and reclaims nothing  (9 checks, 18760ms)
+PASS  db-project-config-history-names-the-writer-and-only-real-changes  every config writer is recorded as itself (the owner's REST patch, a manager's project_update, the Platform Lead's and the Setup Assistant's project_configure, the Setup Assistant's project_update, and a column re-key through the Lead), a write that changes nothing or is refused records nothing, a multi-key write names its changed keys sorted, the second change to a key records the first as its prior, and the route lists newest first and answers an empty list for a fresh project and 404 for an unknown one  (31 checks, 17664ms)
+PASS  db-a-worker-recycle-that-throws-unlinks-and-archives-its-successor-and-can-be-retried  a worker recycle whose successor cannot start answers an error, leaves the successor exited with the failed-start error, no recycled-from link and archived, files one recycle_failed event naming both sessions, leaves the manager's capacity free, and a second recycle of the same worker once the engine launches succeeds  (7 checks, 27766ms)
+PASS  merge-canonical-edit-on-a-path-main-already-carries-does-not-refuse  when main already carries the branch's content at a path that is edited again in the canonical checkout, the confirm finishes without a gate as ALREADY_MERGED and keeps the newer edit, and with a late commit on a new path the real gate runs, the late content lands and the edit is still kept  (11 checks, 60169ms)
+PASS  crash-recovery-says-daemon-restarted-and-never-crash-recovered-when-a-clean-stop-marker-is-present  after a hard kill of a daemon with a manager and an in-flight worker, the manager's resume note names a crash; after a hard kill whose home also holds a valid stop marker, it names a restart and no crash  (4 checks, 49436ms)
+PASS  merge-confirm-refuses-a-worker-cut-from-a-commit-the-checked-out-branch-never-incorporated  a worker cut from the mainline tip is refused with forkPointDiverged, naming both remedies, once the canonical checkout is on an unrelated branch that diverged earlier, with nothing landed and the checkout untouched, while an ordinary worker whose main advanced and was merged into it three times still lands  (12 checks, 66697ms)
+PASS  merge-quarantine-boot-keeps-the-latch-of-a-plain-folder-untouched-when-a-missing-sibling-repository-of-the-same-enclosing-repository-has-a-torn-latch  a genuine latch of a plain folder T, filed at its enclosing repository's key, stays byte for byte as it was, listed with its own fields and tokens' owner, on the boot and on a later boot, when a registered repository X inside the same enclosing repository is missing and has a torn final latch or a torn temp latch of its own, which are left untouched on disk and listed separately as a placeholder for X  (14 checks, 4610ms)
+        > callSettled b1-git-vault-spill-survivors.mjs:116<-runner.mjs:280 worker_merge_confirm: answered 3469ms
+PASS  worker-merge-body-lists-at-most-twenty-of-twenty-five-worker-commits  a 25-commit worker branch lands with a squash body of exactly 20 bullet subjects, the oldest 20, and a visible omission line for the other five  (3 checks, 36235ms)
+PASS  idle-notice-for-a-worker-whose-merge-just-settled-or-was-evicted-is-the-did-not-report-copy-not-the-merge-parked-one  a worker that never reported, whose merge confirm has settled red, draws the did-NOT-report notice both at a turn end inside the retention window of that settled op and, after the op is gone, at a later turn end, never the merge-parked notice  (16 checks, 134415ms)
+PASS  mcp-memory-list-answers-a-small-store-inline-and-an-oversized-store-as-a-pointer-to-its-ndjson-under-the-callers-scratch-directory  memory_list on a project with two small notes answers two NDJSON lines and no pointer, and after enough two-thousand-character notes to pass the inline budget answers one pointer object whose file lies under the calling session's own scratch directory and holds one parseable line per note  (8 checks, 7832ms)
+PASS  mcp-agent-config-writes-keep-a-human-set-permission-mode  once a human has set permission.mode to default or plan, an unrelated patch keeps it through every agent route, writing acceptEdits over it is refused naming the stored mode, and the Lead may not unset the key, its prefix or replace it away, while a sibling unset works; with acceptEdits or nothing stored those are allowed  (54 checks, 22211ms)
+PASS  mcp-worker-context-percent-follows-the-stored-tokens-and-model-and-the-report-carries-it-or-says-unknown  after the judge stores a measured ctxInputTokens for two workers, worker_list and worker_status report ctxPct as the rounded share of the model's window (70 for 700000 on a 1M model, 75 for 150000 on the default 200k window), a worker with no measurement stays null, and each worker's own done report reaches the manager as a notification carrying ctx 70% or 75% with the token count or ctx unknown, with the same ctxInputTokens and ctxPct in the stored report event (null for the unmeasured worker)  (15 checks, 34477ms)
+PASS  orch-worker-message-idle-delivers-and-busy-queues-at-position-one  a message to an idle worker is delivered at once, a message to a busy worker is queued at position 1  (2 checks, 26047ms)
+PASS  pty-kickoff-memory-long-notes-are-cut-to-their-lead-and-a-related-note-still-arrives-behind-a-full-pinned-set  a long ordinary pinned note reaches a kickoff as its lead and a pointer with the omitted size, one the kickoff cites by key reaches it whole, and an unpinned note that shares a rare word with the kickoff is delivered under the related heading even though the pinned notes alone would fill the budget, while an unpinned note sharing nothing is not  (7 checks, 15770ms)
+PASS  pty-restricted-tools-profile-removes-the-dangerous-native-tools-from-the-engine-and-the-flag-survives-resume-and-recycle  a worker and an assistant started from a profile with restrictedTools on are spawned with the nine dangerous native tools (shell, file writes, sub-agent delegation, web fetch and search) added to their disallowed tools beside the role's own, once each and ahead of the MCP config flags, while a worker of a profile without the flag and a plain session of the same project keep exactly the role's own list (or none), and a resumed and a recycled restricted worker are restricted again; no agent route sets the flag through the project config  (34 checks, 16107ms)
+PASS  connections-are-not-a-project-config-field  a connections key in a project config is refused and stores nothing, whether it comes through the REST PATCH (400), the Platform Lead's project_configure or a manager's project_update  (6 checks, 12924ms)
+PASS  ws-term-survives-malformed-and-mistyped-frames  a /ws/term viewer that sends non-object JSON, stdin with a missing, null or non-string data field, or resize frames with bad dimensions keeps its socket and nothing malformed reaches the engine, while the next valid stdin frame does  (17 checks, 10711ms)
+PASS  ws-revoked-token-socket-that-ignores-the-close-is-torn-down-and-processes-nothing-more  when a gateway token is revoked, a /ws/companion or /ws/fleet socket on it whose client ignores the close frame and keeps writing is torn down by the daemon, and a chat frame it writes after the revoke never reaches the companion  (7 checks, 2949ms)
+PASS  rest-mainline-watermark-reset-clears-audits-and-adopts-the-live-head  the human watermark reset deletes the stored watermark and an undelivered alert marker and files one human-reset event carrying what it erased (a high severity one when an alert was discarded, a bounded raw excerpt for an unparseable row), is a clean no-op with nothing stored, is a 404 for an unknown project or repo key, resets only the named key, and on a git repo stamps the checked-out branch's trust and says so on the event  (14 checks, 9766ms)
+PASS  session-spawn-disallowed-tools-per-role  every role spawns with exactly its own --disallowedTools list in a fixed order placed before --strict-mcp-config, and a resumed session keeps it  (15 checks, 28895ms)
+PASS  contract-platform-handoff-text  the continuation a recycled platform lead's successor receives is pinned in full  (2 checks, 16290ms)
+PASS  e2e-project-lifecycle-vault-move-and-repo-entries  moving the vault round-trips and reports agents whose startup prompt names the old path; a vault inside the repo and bad repo entries are refused with named causes  (17 checks, 1203ms)
+PASS  merge-quarantine-git-writer-raise  an unconfirmed kill of the human git commit latches the repo: the commit is refused, later git writes are refused by the latch, and once the held process is gone the latch lifts and the commit lands  (11 checks, 38992ms)
+PASS  platform-agent-clone-and-profile-assign  agent_clone and agent_clone_batch copy an agent across projects and refuse a human-only rig; profile_assign binds a rig and refuses elevated or human-only ones  (19 checks, 6525ms)
+PASS  session-wake-roundtrip  wake_me schedules a one-shot wake that REST lists and can cancel, and bad input is refused  (7 checks, 7367ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+28/28 scenarios green, 367 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+CHUNK 1/40 EXIT=0
+EXIT=0

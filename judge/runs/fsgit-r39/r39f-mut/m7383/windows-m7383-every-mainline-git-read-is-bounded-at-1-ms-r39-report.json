@@ -1,0 +1,14 @@
+[
+ {
+  "id": "m7383-every-mainline-git-read-is-bounded-at-1-ms-r39",
+  "firstPass": "crash-or-error-only",
+  "scenario": "boot-files-nothing-off-the-old-watermark-when-a-human-reset-is-answered-during-its-held-head-read",
+  "check": null,
+  "error": "Error: timed out waiting for the boot's mainline pass reaching the project's trailing repo key |     at waitFor (<repo>/judge/lib/client.mjs:32:9) |     at async runPass (<repo>/judge/lib/mainline.mjs",
+  "confirmation": null,
+  "judgeSha": "6153824084f41aa7a5b43ef4693836831b229974",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-13T12:52:51.022Z"
+ }
+]

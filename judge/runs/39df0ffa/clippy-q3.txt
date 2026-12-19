@@ -1,0 +1,37 @@
+RAM-GATE FreePhysicalMemory=3244680KB min=524288KB waited=0s at 2026-12-17T16:12:16.243Z
+# source sha (git get-tar-commit-id of the uploaded archive): 04e7d6c4275a21c6df45742a71d5f220039238bf
+# leg: clippy  args: 
+DISK-FREE-KB 140584176
+MEM MemAvailable: 11017392 kB
+    Checking loom-fspath v0.0.0 (<home>/loom-judge/r-39df0ffa-q3/tree-clippy/crates/loom-fspath)
+    Checking loom-sqlite-handle v0.0.0 (<home>/loom-judge/r-39df0ffa-q3/tree-clippy/crates/loom-sqlite-handle)
+    Checking loom-pty v0.0.0 (<home>/loom-judge/r-39df0ffa-q3/tree-clippy/crates/loom-pty)
+    Checking loom-authz v0.0.0 (<home>/loom-judge/r-39df0ffa-q3/tree-clippy/crates/loom-authz)
+    Checking loom-contract v0.0.0 (<home>/loom-judge/r-39df0ffa-q3/tree-clippy/crates/loom-contract)
+   Compiling loom v0.0.0 (<home>/loom-judge/r-39df0ffa-q3/tree-clippy/crates/loom)
+    Checking time-core v0.1.9
+    Checking loom-session v0.0.0 (<home>/loom-judge/r-39df0ffa-q3/tree-clippy/crates/loom-session)
+    Checking num-conv v0.2.2
+    Checking deranged v0.5.9
+    Checking powerfmt v0.2.1
+    Checking winnow v1.0.5
+    Checking toml_parser v1.1.7+spec-1.1.0
+    Checking time v0.3.55
+    Checking pem v4.0.0
+    Checking toml_datetime v1.1.3+spec-1.1.0
+    Checking serde_spanned v1.1.3
+    Checking toml v1.2.3+spec-1.1.0
+    Checking yasna v0.6.0
+    Checking xtask v0.0.0 (<home>/loom-judge/r-39df0ffa-q3/tree-clippy/xtask)
+    Checking rcgen v0.14.11
+    Checking loom-store v0.0.0 (<home>/loom-judge/r-39df0ffa-q3/tree-clippy/crates/loom-store)
+    Checking loom-setup-host v0.0.0 (<home>/loom-judge/r-39df0ffa-q3/tree-clippy/crates/loom-setup-host)
+    Checking loom-skills v0.0.0 (<home>/loom-judge/r-39df0ffa-q3/tree-clippy/crates/loom-skills)
+    Checking loom-keys v0.0.0 (<home>/loom-judge/r-39df0ffa-q3/tree-clippy/crates/loom-keys)
+    Checking loom-engine v0.0.0 (<home>/loom-judge/r-39df0ffa-q3/tree-clippy/crates/loom-engine)
+    Checking loom-mcp v0.0.0 (<home>/loom-judge/r-39df0ffa-q3/tree-clippy/crates/loom-mcp)
+    Checking loom-gateway v0.0.0 (<home>/loom-judge/r-39df0ffa-q3/tree-clippy/crates/loom-gateway)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 44.07s
+EXIT-clippy=0
+EXIT=0
+EXIT=0

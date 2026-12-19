@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m4204-the-retire-removes-an-edited-retired-skill",
+  "firstPass": "killed",
+  "scenario": "skill-boot-retires-only-a-pristine-retired-bundled-name-that-has-no-asset-and-keeps-an-edited-one-a-user-one-and-a-re-shipped-one",
+  "check": "(boot) the skills left are the edited retired one, the user's one and the shipped one -- expected [\"doc-hygiene\",\"my-custom-notes\",\"task-start\"] got [\"my-custom-notes\",\"task-start\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(boot) the skills left are the edited retired one, the user's one and the shipped one -- expected [\"doc-hygiene\",\"my-custom-notes\",\"task-start\"] got [\"my-custom-notes\",\"task-start\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(boot) the skills left are the edited retired one, the user's one and the shipped one -- expected [\"doc-hygiene\",\"my-custom-notes\",\"task-start\"] got [\"my-custom-notes\",\"task-start\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-03T00:54:13.796Z"
+ }
+]

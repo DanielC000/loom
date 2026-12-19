@@ -1,0 +1,157 @@
+RAM-GATE FreePhysicalMemory=5264844KB min=524288KB waited=0s at 2026-12-15T11:32:30.097Z
+judgebox run, commit 2797c80a929ab08cb5c8c61d37625376d0d59f2f tree a8244e43372d577414c0fed359bc6d4befac0b57 (card 1fb8c521, leg mutant, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MUTANT inbox-filer-join: judge/runs/1fb8c521/mutants/inbox-filer-join.patch applied to the box copy
+MEM MemAvailable: 11198572 kB
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling stable_deref_trait v1.2.1
+   Compiling libc v0.2.191
+   Compiling utf_types v1.0.0
+   Compiling litemap v0.8.3
+   Compiling writeable v0.6.4
+   Compiling utf8_iter v1.1.0
+   Compiling icu_properties_data v2.4.0
+   Compiling icu_normalizer_data v2.4.0
+   Compiling serde_core v1.0.229
+   Compiling smallvec v1.16.5
+   Compiling foldhash v0.2.0
+   Compiling hashbrown v0.17.1
+   Compiling syn v3.0.10
+   Compiling shlex v2.0.1
+   Compiling find-msvc-tools v0.1.15
+   Compiling cc v1.11.2
+   Compiling pkg-config v0.3.34
+   Compiling zmij v1.0.23
+   Compiling vcpkg v0.2.15
+   Compiling itoa v1.0.19
+   Compiling serde v1.0.229
+   Compiling getrandom v0.4.3
+   Compiling libsqlite3-sys v0.40.0
+   Compiling unicode-general-category v1.1.0
+   Compiling percent-encoding v2.3.2
+   Compiling equivalent v1.0.3
+   Compiling serde_json v1.0.154
+   Compiling indexmap v2.14.2
+   Compiling form_urlencoded v1.2.2
+   Compiling errno v0.3.15
+   Compiling syn v2.0.119
+   Compiling thiserror v2.0.21
+   Compiling synstructure v0.14.0
+   Compiling cfg-if v1.0.5
+   Compiling pin-project-lite v0.2.17
+   Compiling once_cell v1.21.4
+   Compiling memchr v2.8.3
+   Compiling tinyvec v1.13.3
+   Compiling zerofrom-derive v0.1.8
+   Compiling yoke-derive v0.8.4
+   Compiling zerofrom v0.1.8
+   Compiling zerovec-derive v0.11.7
+   Compiling yoke v0.8.4
+   Compiling displaydoc v0.2.7
+   Compiling zerotrie v0.2.5
+   Compiling zerovec v0.11.9
+   Compiling serde_derive v1.0.229
+   Compiling tracing-attributes v0.1.31
+   Compiling tinystr v0.8.5
+   Compiling icu_locale_core v2.4.0
+   Compiling potential_utf v0.1.6
+   Compiling icu_provider v2.4.0
+   Compiling icu_collections v2.4.0
+   Compiling unicode-normalization v0.1.24
+   Compiling icu_properties v2.4.0
+   Compiling icu_normalizer v2.4.0
+   Compiling thiserror-impl v2.0.21
+   Compiling idna_adapter v1.2.2
+   Compiling idna v1.1.0
+   Compiling tokio-macros v2.7.2
+   Compiling url v2.5.8
+   Compiling tracing-core v0.1.36
+   Compiling signal-hook-registry v1.4.8
+   Compiling mio v1.2.5
+   Compiling socket2 v0.6.5
+   Compiling hashlink v0.12.2
+   Compiling fallible-iterator v0.3.0
+   Compiling bytes v1.12.1
+   Compiling bitflags v2.13.2
+   Compiling fallible-streaming-iterator v0.1.9
+   Compiling loom-contract v0.0.0 (<home>/loom-judge/1fb8c521-mutant-1687/crates/loom-contract)
+   Compiling rusqlite v0.43.0
+   Compiling uuid v1.29.2
+   Compiling tokio v1.54.1
+   Compiling tracing v0.1.44
+   Compiling serde_path_to_error v0.1.20
+   Compiling loom-store v0.0.0 (<home>/loom-judge/1fb8c521-mutant-1687/crates/loom-store)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 45.68s
+     Running unittests src/lib.rs (target/debug/deps/loom_store-140c725c3457033d)
+
+running 11 tests
+test question_inbox::tests::the_inbox_get_answers_any_state_and_none_for_an_unknown_id ... ok
+test question_inbox::tests::an_inbox_item_carries_the_filers_name_the_routed_seats_liveness_and_the_linked_card ... FAILED
+test question_inbox::tests::an_explicit_state_wins_over_excluding_consumed ... ok
+test question_inbox::tests::the_default_inbox_is_what_a_human_can_act_on_newest_first ... ok
+test question_inbox::tests::the_history_inbox_adds_every_terminal_state_and_every_notice ... ok
+test question_inbox::tests::an_unfiltered_audit_lists_every_state_newest_first_with_the_routed_seats_agent_and_staleness ... ok
+test question_inbox::tests::the_audit_filters_are_anded ... ok
+test question_inbox::tests::each_audit_filter_selects_exactly_its_rows ... ok
+test question_inbox::tests::excluding_consumed_drops_the_terminal_states_and_dismissed_notices_but_keeps_an_undismissed_notice ... ok
+test question_inbox::tests::requests_filed_in_the_same_millisecond_all_list ... ok
+test question_inbox::tests::an_empty_filter_string_is_no_filter ... ok
+
+failures:
+
+---- question_inbox::tests::an_inbox_item_carries_the_filers_name_the_routed_seats_liveness_and_the_linked_card stdout ----
+
+thread 'question_inbox::tests::an_inbox_item_carries_the_filers_name_the_routed_seats_liveness_and_the_linked_card' (764211) panicked at crates/loom-store/src/question_inbox/tests.rs:96:5:
+assertion `left == right` failed: filed by agent b, routed to a live seat of agent a
+  left: ("a", "p", true, false, Some("review"), Some("Task One"))
+ right: ("b", "p", true, false, Some("review"), Some("Task One"))
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    question_inbox::tests::an_inbox_item_carries_the_filers_name_the_routed_seats_liveness_and_the_linked_card
+
+test result: FAILED. 10 passed; 1 failed; 0 ignored; 0 measured; 1100 filtered out; finished in 0.68s
+
+error: test failed, to rerun pass `-p loom-store --lib`
+     Running tests/home_lock_fork.rs (target/debug/deps/home_lock_fork-e89ac378433555d1)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running tests/home_reclaim.rs (target/debug/deps/home_reclaim-144ddd248d3d2069)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.00s
+
+     Running tests/question_api_names.rs (target/debug/deps/question_api_names-25319f6555e5a14f)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running tests/question_inbox_api_names.rs (target/debug/deps/question_inbox_api_names-af97196ec7b5a80f)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running tests/two_process.rs (target/debug/deps/two_process-87cf93ab1592afae)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+   Doc-tests loom_store
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: 1 target failed:
+    `-p loom-store --lib`
+EXIT-mutant=101
+EXIT=101

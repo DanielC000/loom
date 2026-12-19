@@ -1,0 +1,6 @@
+m6685: the runner's verdict treats every scenario as green until its teardown (the okBefore argument is the literal true)
+--- a/judge/lib/teardown-retry.mjs
++++ b/judge/lib/teardown-retry.mjs
+@@ -28 +28 @@
+-  return { ok: good, error: err, teardownFailure: teardownOnlyFailure({ ok: good, error: err }, ok) };
++  return { ok: good, error: err, teardownFailure: teardownOnlyFailure({ ok: good, error: err }, true) };

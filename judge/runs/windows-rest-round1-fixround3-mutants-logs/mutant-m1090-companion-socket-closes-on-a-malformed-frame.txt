@@ -1,0 +1,15 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  ws-companion-survives-malformed-frames  a /ws/companion socket that sends a bare null, number, string or array keeps its socket, and the next chat frame is still recorded in the companion's log, as is a later one  (5 checks, 22364ms)
+        x after a bare null: the socket is open and the next chat frame is recorded -- {"code":1005,"reason":""}
+        x after a bare number: the socket is open and the next chat frame is recorded -- {"code":1005,"reason":""}
+        x after a bare string: the socket is open and the next chat frame is recorded -- {"code":1005,"reason":""}
+        x after a bare array: the socket is open and the next chat frame is recorded -- {"code":1005,"reason":""}
+        ! Error: timed out waiting for a valid chat frame after the malformed ones |     at waitFor (file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/5bd5c5582621/judge/lib/client.mjs:30:9) |     at async Object.run (file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/5bd5c5582621/judge/scenarios/b1-rest-r1-ws.mjs:53:5) |     at async runScenarios (file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/5bd5c5582621/judge/lib/runner.mjs:202:9)
+
+0/1 scenarios green (stopped at first red: --bail), 5 checks, 0 skipped
+
+--- stderr ---
+(node:7052) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

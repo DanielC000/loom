@@ -1,0 +1,13 @@
+diff --git a/crates/loom/src/real_home.rs b/crates/loom/src/real_home.rs
+index cfe953b3e..7c5aeadfa 100644
+--- a/crates/loom/src/real_home.rs
++++ b/crates/loom/src/real_home.rs
+@@ -80,7 +80,7 @@ pub fn canonical_home(path: &Path) -> PathBuf {
+ }
+ 
+ fn fold_case(path: PathBuf) -> PathBuf {
+-    if cfg!(windows) {
++    if false {
+         PathBuf::from(path.to_string_lossy().to_lowercase())
+     } else {
+         path

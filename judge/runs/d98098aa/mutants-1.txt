@@ -1,0 +1,147 @@
+RAM-GATE FreePhysicalMemory=2117528KB min=524288KB waited=1s at 2026-12-06T09:35:14.767Z
+judgebox run, commit 82077ada9b996bbd96b63f7392369e03e7f72bcf tree cd35336b8fb9d7659dc1696e381fe6f5c1832013 (card d98098aa, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 11551392 kB
+== control (unmutated): loom-contract lib workflow_template::tests  ran=14 failed=0
+== m5440 the-role-check-is-skipped-for-a-human-apply  file=crates/loom-contract/src/workflow_template.rs  filter=workflow_template::tests
+-  if let Some(error) = agent_assignable_profile_error(profile, assign) {
++  if let Some(error) = agent_assignable_profile_error(profile, assign).filter(|_| !opts.human_authorized) {
+m5440 KILLED ran=14 failed=1
+test workflow_template::tests::the_role_check_holds_for_a_human_and_the_field_check_only_for_everyone_else ... FAILED
+test result: FAILED. 13 passed; 1 failed; 0 ignored; 0 measured; 269 filtered out; finished in 0.00s
+thread 'workflow_template::tests::the_role_check_holds_for_a_human_and_the_field_check_only_for_everyone_else' (1511290) panicked at crates/loom-contract/src/workflow_template/tests.rs:255:45:
+== m5441 the-field-check-is-applied-to-a-human-apply  file=crates/loom-contract/src/workflow_template.rs  filter=workflow_template::tests
+-  let assign = AssignOpts { human_authorized: opts.human_authorized, ..AssignOpts::default() };
++  let assign = AssignOpts { human_authorized: false, ..AssignOpts::default() };
+m5441 KILLED ran=14 failed=1
+test workflow_template::tests::the_role_check_holds_for_a_human_and_the_field_check_only_for_everyone_else ... FAILED
+test result: FAILED. 13 passed; 1 failed; 0 ignored; 0 measured; 269 filtered out; finished in 0.00s
+thread 'workflow_template::tests::the_role_check_holds_for_a_human_and_the_field_check_only_for_everyone_else' (1511608) panicked at crates/loom-contract/src/workflow_template/tests.rs:260:5:
+== m5442 the-skipped-agent-match-is-case-sensitive  file=crates/loom-contract/src/workflow_template.rs  filter=workflow_template::tests
+-  let existing = if reserved { None } else { facts.agents.iter().find(|a| a.name.to_lowercase() == lower) };
++  let existing = if reserved { None } else { facts.agents.iter().find(|a| a.name == js_trim(spec.name)) };
+m5442 KILLED ran=14 failed=1
+test workflow_template::tests::an_agent_with_the_same_name_in_any_case_is_kept_and_reported_with_what_differs ... FAILED
+test result: FAILED. 13 passed; 1 failed; 0 ignored; 0 measured; 269 filtered out; finished in 0.00s
+thread 'workflow_template::tests::an_agent_with_the_same_name_in_any_case_is_kept_and_reported_with_what_differs' (1511912) panicked at crates/loom-contract/src/workflow_template/tests.rs:185:46:
+== m5443 the-position-base-is-off-by-one  file=crates/loom-contract/src/workflow_template.rs  filter=workflow_template::tests
+-  let base_position = facts.agents.iter().fold(-1, |m, a| m.max(a.position)) + 1;
++  let base_position = facts.agents.iter().fold(-1, |m, a| m.max(a.position)) + 2;
+m5443 KILLED ran=14 failed=3
+test workflow_template::tests::an_empty_project_gets_every_agent_in_order_from_position_zero_and_the_starter_card_in_the_landing_column ... FAILED
+test workflow_template::tests::new_agents_continue_the_projects_own_ordering ... FAILED
+test workflow_template::tests::the_apply_answer_carries_the_members_the_reference_built_and_no_more ... FAILED
+thread 'workflow_template::tests::an_empty_project_gets_every_agent_in_order_from_position_zero_and_the_starter_card_in_the_landing_column' (1512224) panicked at crates/loom-contract/src/workflow_template/tests.rs:140:5:
+  left: [1, 2, 3]
+ right: [0, 1, 2]
+thread 'workflow_template::tests::new_agents_continue_the_projects_own_ordering' (1512225) panicked at crates/loom-contract/src/workflow_template/tests.rs:156:5:
+== m5444 the-card-dedupe-does-not-trim-the-stored-title  file=crates/loom-contract/src/workflow_template.rs  filter=workflow_template::tests
+-  existing_by_title.entry(js_trim(title).to_lowercase()).or_insert(id.as_str());
++  existing_by_title.entry(title.to_lowercase()).or_insert(id.as_str());
+m5444 KILLED ran=14 failed=1
+test workflow_template::tests::a_card_whose_trimmed_title_exists_in_any_column_is_not_seeded_again ... FAILED
+test result: FAILED. 13 passed; 1 failed; 0 ignored; 0 measured; 269 filtered out; finished in 0.00s
+thread 'workflow_template::tests::a_card_whose_trimmed_title_exists_in_any_column_is_not_seeded_again' (1512529) panicked at crates/loom-contract/src/workflow_template/tests.rs:177:5:
+== control (unmutated): loom-store lib agent_writes::tests  ran=23 failed=0
+== m5445 the-template-apply-commits-after-each-agent-so-it-is-not-atomic  file=crates/loom-store/src/agent_writes.rs  filter=agent_writes::tests
+-  agents::insert(tx, agent)?;
++  agents::insert(tx, agent)?; tx.execute_batch("COMMIT; BEGIN IMMEDIATE")?;
+m5445 KILLED ran=23 failed=1
+test agent_writes::tests::a_template_plan_whose_later_insert_fails_rolls_the_earlier_ones_back ... FAILED
+test result: FAILED. 22 passed; 1 failed; 0 ignored; 0 measured; 662 filtered out; finished in 1.40s
+thread 'agent_writes::tests::a_template_plan_whose_later_insert_fails_rolls_the_earlier_ones_back' (1514507) panicked at crates/loom-store/src/agent_writes/tests.rs:401:5:
+  left: ["a", "fresh"]
+ right: ["a"]
+== control (unmutated): loom-setup-host lib target::tests  ran=9 failed=0
+== m5446 the-leaf-rules-lack-the-device-name-check  file=crates/loom-setup-host/src/target.rs  filter=target::tests
+-  if leaf.is_empty() || leaf.ends_with('.') || leaf.contains(['/', '\\', ':']) || is_device_name(leaf) {
++  if leaf.is_empty() || leaf.ends_with('.') || leaf.contains(['/', '\\', ':']) {
+m5446 KILLED ran=9 failed=1
+test target::tests::windows_device_names_are_refused_in_any_case_with_or_without_an_extension ... FAILED
+test result: FAILED. 8 passed; 1 failed; 0 ignored; 0 measured; 17 filtered out; finished in 0.00s
+thread 'target::tests::windows_device_names_are_refused_in_any_case_with_or_without_an_extension' (1515098) panicked at crates/loom-setup-host/src/target/tests.rs:62:9:
+== m5447 the-leaf-rules-lack-the-colon-check  file=crates/loom-setup-host/src/target.rs  filter=target::tests
+-  if leaf.is_empty() || leaf.ends_with('.') || leaf.contains(['/', '\\', ':']) || is_device_name(leaf) {
++  if leaf.is_empty() || leaf.ends_with('.') || leaf.contains(['/', '\\']) || is_device_name(leaf) {
+m5447 KILLED ran=9 failed=1
+test target::tests::a_leaf_that_could_leave_the_base_or_name_another_place_is_refused_everywhere ... FAILED
+test result: FAILED. 8 passed; 1 failed; 0 ignored; 0 measured; 17 filtered out; finished in 0.00s
+thread 'target::tests::a_leaf_that_could_leave_the_base_or_name_another_place_is_refused_everywhere' (1515223) panicked at crates/loom-setup-host/src/target/tests.rs:55:54:
+== m5448 the-leaf-rules-lack-the-trailing-dot-check  file=crates/loom-setup-host/src/target.rs  filter=target::tests
+-  if leaf.is_empty() || leaf.ends_with('.') || leaf.contains(['/', '\\', ':']) || is_device_name(leaf) {
++  if leaf.is_empty() || leaf.contains(['/', '\\', ':']) || is_device_name(leaf) {
+m5448 KILLED ran=9 failed=1
+test target::tests::a_leaf_that_could_leave_the_base_or_name_another_place_is_refused_everywhere ... FAILED
+test result: FAILED. 8 passed; 1 failed; 0 ignored; 0 measured; 17 filtered out; finished in 0.00s
+thread 'target::tests::a_leaf_that_could_leave_the_base_or_name_another_place_is_refused_everywhere' (1515358) panicked at crates/loom-setup-host/src/target/tests.rs:55:54:
+== control (unmutated): loom-setup-host lib bootstrap::tests  ran=10 failed=0
+== m5449 the-directory-is-made-with-create-dir-all-so-it-is-not-exclusive  file=crates/loom-setup-host/src/bootstrap.rs  filter=bootstrap::tests
+-  match std::fs::create_dir(target) {
++  match std::fs::create_dir_all(target) {
+m5449 KILLED ran=10 failed=1
+test bootstrap::tests::a_directory_that_appeared_since_the_resolve_is_refused_and_left_untouched ... FAILED
+test result: FAILED. 9 passed; 1 failed; 0 ignored; 0 measured; 16 filtered out; finished in 0.00s
+thread 'bootstrap::tests::a_directory_that_appeared_since_the_resolve_is_refused_and_left_untouched' (1515636) panicked at crates/loom-setup-host/src/bootstrap/tests.rs:81:5:
+  left: "git init failed: fatal"
+ right: "a directory already exists at <home>/loom-judge/d98098aa-tmp/loom-sb-race-1515634-1/app — choose a different name"
+== m5450 the-rollback-lacks-the-child-and-real-directory-check  file=crates/loom-setup-host/src/bootstrap.rs  filter=bootstrap::tests
+-  let ours = dir.parent() == Some(base) && std::fs::symlink_metadata(dir).is_ok_and(|m| m.file_type().is_dir());
++  let ours = true;
+m5450 KILLED ran=10 failed=3
+test bootstrap::tests::a_dangling_link_at_the_name_is_left_alone ... FAILED
+test bootstrap::tests::a_link_at_the_name_is_never_followed_or_removed ... FAILED
+test bootstrap::tests::only_a_direct_child_directory_of_the_base_is_removed ... FAILED
+thread 'bootstrap::tests::a_dangling_link_at_the_name_is_left_alone' (1515770) panicked at crates/loom-setup-host/src/bootstrap/tests.rs:139:9:
+thread 'bootstrap::tests::a_link_at_the_name_is_never_followed_or_removed' (1515774) panicked at crates/loom-setup-host/src/bootstrap/tests.rs:122:9:
+thread 'bootstrap::tests::only_a_direct_child_directory_of_the_base_is_removed' (1515776) panicked at crates/loom-setup-host/src/bootstrap/tests.rs:106:5:
+== control (unmutated): loom-gateway lib project_init_routes::tests  ran=11 failed=0
+== m5451 the-pin-pre-flight-is-skipped  file=crates/loom-gateway/src/project_init_routes.rs  filter=project_init_routes::tests
+-  if let Some(text) = state.store.project_pin_preflight(project.clone(), walks).await? {
++  if let Some(text) = None::<String> {
+m5451 SURVIVED ran=11
+== control (unmutated): loom-setup-host lib git::tests  ran=7 failed=0
+== m5452 the-identity-check-is-inverted  file=crates/loom-setup-host/src/git.rs  filter=git::tests
+-  (Ok(Some(_)), Ok(Some(_))) => None,
++  (Ok(Some(_)), Ok(Some(_))) => Some(IDENTITY_MISSING.to_owned()),
+m5452 KILLED ran=7 failed=2
+test git::tests::a_resolvable_name_and_email_give_no_advisory ... FAILED
+test git::tests::the_real_git_initialises_a_repository_and_reads_back_a_configured_identity ... FAILED
+test result: FAILED. 5 passed; 2 failed; 0 ignored; 0 measured; 19 filtered out; finished in 0.30s
+thread 'git::tests::a_resolvable_name_and_email_give_no_advisory' (1520103) panicked at crates/loom-setup-host/src/git/tests.rs:43:5:
+  left: Some("no commit identity is configured for this repository (git user.name / user.email) — commits here will fail until one is set.")
+ right: None
+thread 'git::tests::the_real_git_initialises_a_repository_and_reads_back_a_configured_identity' (1520106) panicked at crates/loom-setup-host/src/git/tests.rs:85:5:
+== m5453 the-readme-title-drifts  file=crates/loom-setup-host/src/bootstrap.rs  filter=bootstrap::tests
+-  "# Decision records\n",
++  "# Decision Records\n",
+m5453 KILLED ran=10 failed=2
+test bootstrap::tests::the_seed_is_byte_for_byte_the_references_text ... FAILED
+test bootstrap::tests::the_seed_is_the_references_text_for_both_kinds ... FAILED
+test result: FAILED. 8 passed; 2 failed; 0 ignored; 0 measured; 16 filtered out; finished in 0.00s
+thread 'bootstrap::tests::the_seed_is_byte_for_byte_the_references_text' (1520253) panicked at crates/loom-setup-host/src/bootstrap/tests.rs:175:5:
+  left: "# Decision Records\n\nThis folder holds durable decision records: the WHY behind a load-bearing choice made somewhere in this\nproject, kept out of the code itself so a long comment does not have to grow inline forever.\n\nA record lives here as `<id>-slug.md`. The choice it explains is mar
+ right: "# Decision records\n\nThis folder holds durable decision records: the WHY behind a load-bearing choice made somewhere in this\nproject, kept out of the code itself so a long comment does not have to grow inline forever.\n\nA record lives here as `<id>-slug.md`. The choice it explains is mar
+thread 'bootstrap::tests::the_seed_is_the_references_text_for_both_kinds' (1520254) panicked at crates/loom-setup-host/src/bootstrap/tests.rs:148:5:
+== m5454 the-readme-body-drifts  file=crates/loom-setup-host/src/bootstrap.rs  filter=bootstrap::tests
+-  "project, kept out of the code itself so a long comment does not have to grow inline forever.\n",
++  "project, kept out of the code itself so a long comment need not grow inline forever.\n",
+m5454 KILLED ran=10 failed=1
+test bootstrap::tests::the_seed_is_byte_for_byte_the_references_text ... FAILED
+test result: FAILED. 9 passed; 1 failed; 0 ignored; 0 measured; 16 filtered out; finished in 0.00s
+thread 'bootstrap::tests::the_seed_is_byte_for_byte_the_references_text' (1520389) panicked at crates/loom-setup-host/src/bootstrap/tests.rs:175:5:
+  left: "# Decision records\n\nThis folder holds durable decision records: the WHY behind a load-bearing choice made somewhere in this\nproject, kept out of the code itself so a long comment need not grow inline forever.\n\nA record lives here as `<id>-slug.md`. The choice it explains is marked at i
+ right: "# Decision records\n\nThis folder holds durable decision records: the WHY behind a load-bearing choice made somewhere in this\nproject, kept out of the code itself so a long comment does not have to grow inline forever.\n\nA record lives here as `<id>-slug.md`. The choice it explains is mar
+== control (unmutated): loom-store lib reserved_home::tests  ran=21 failed=0
+== m5466 the-name-step-runs-before-the-single-platform-step  file=crates/loom-store/src/reserved_home.rs  filter=reserved_home::tests
+-      match platform_bound.as_slice() {
++      if let Some(named) = in_home.iter().find(|a| a.name == OPERATOR_NAME) { meta::set(conn, LEAD_AGENT_MARKER, &named.id)?; return Ok(Some(named.clone())); }
+    match platform_bound.as_slice() {
+m5466 KILLED ran=21 failed=2
+test reserved_home::tests::a_platform_bound_agent_beats_a_same_named_agent_of_another_role ... FAILED
+test reserved_home::tests::two_platform_bound_agents_resolve_to_nobody_and_write_nothing ... FAILED
+test result: FAILED. 19 passed; 2 failed; 0 ignored; 0 measured; 664 filtered out; finished in 0.85s
+thread 'reserved_home::tests::a_platform_bound_agent_beats_a_same_named_agent_of_another_role' (1521048) panicked at crates/loom-store/src/reserved_home/tests.rs:173:5:
+  left: Some("named")
+ right: Some("rebound")
+thread 'reserved_home::tests::two_platform_bound_agents_resolve_to_nobody_and_write_nothing' (1521067) panicked at crates/loom-store/src/reserved_home/tests.rs:183:5:
+EXIT-mutants=0
+EXIT=0

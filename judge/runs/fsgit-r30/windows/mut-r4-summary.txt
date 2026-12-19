@@ -1,0 +1,11 @@
+Fix round, Windows mutant leg, copied by Write from the gated-run log kept in scratch (a log inside judge/ makes judgeDirty true). Judge tip 0e915f31c711616afbf1983ff0432c7e6249279d, judgeDirty false and packagesDirty false in all three mutant reports (read from mutant-report.json, which stayed in scratch). Command: node judge/mutants/run-mutants.mjs --full --only m6572,m6577,m6647,m6578
+Rule 3 (read from the same report): every kill is class "assertion", confirmed 2/2 mutated and 2/2 unmutated survived; m6647's two mutated runs read [0,"review",true,"+ loom/<branch>"] where [1,"done",false,""] was expected.
+m6577's --full output (its own mutant log, scratch): F red (the withheld event: expected one, got []), D red (pass 1: expected [0,false,true,true], got [1,true,false,false]), C green (1 of 3 scenarios green, 20 checks).
+RAM-GATE FreePhysicalMemory=5519784KB min=2621440KB waited=0s at 2026-12-09T03:31:54.776Z
+OK   m6572-the-boot-sweep-scans-the-checked-out-branch-at-every-site-alone  exit=1  killed (rule-3 confirmed) by boot-sweep-finalizes-a-worker-landed-on-the-mainline-branch-and-keeps-one-landed-only-on-the-branch-the-checkout-was-diverted-to: x the stray-landed worker was not: no merge done event, its card not done, its worktree  399s
+OK   m6577-the-boot-sweep-loses-its-unreadable-skip-and-ref-check  exit=1  killed (rule-3 confirmed) by boot-sweep-keeps-a-worker-landed-on-main-when-the-watermark-names-a-branch-that-was-deleted-and-files-the-withheld-event: x the sweep filed one withheld event for the subject project, naming the primary repo, the cause and the  942s
+OK   m6647-the-boot-sweep-skips-a-worker-when-no-watermark-row-names-a-branch  exit=1  killed (rule-3 confirmed) by boot-sweep-finalizes-a-worker-landed-on-main-when-no-watermark-row-exists: x the worker was finalized (the watermark row is PLANTED absent): one merge done event, its card done, its worktree and branch gone -- expected [1,"do  726s
+OK   m6578-control-identity-fsgit-r30-new-scenarios  exit=0  (control: must be green)  704s
+
+3/3 mutants killed (rule-3 confirmed) [3 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control green; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

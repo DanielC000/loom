@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=13736484KB min=2621440KB waited=3s at 2026-12-04T18:27:52.846Z
+OK   m2192-a-landing-never-sweeps-the-sibling-sessions  exit=1  killed (rule-3 confirmed) by db-a-landing-retires-a-second-live-session-bound-to-the-same-worktree: x the worktree is gone -- <home>\AppData\Local\Temp\lj-HFJa5U\h-worktrees\70cf16db-d43d-4a6c-a368-782c08658aca\abc353e9110d  230s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

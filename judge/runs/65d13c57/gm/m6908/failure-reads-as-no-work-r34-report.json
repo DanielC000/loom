@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m6908-a-non-timeout-dirty-tree-read-failure-reads-as-no-work-r34",
+  "firstPass": "killed",
+  "scenario": "boot-reconcile-keeps-a-clean-worktree-whose-dirty-tree-read-hangs-or-cannot-be-read",
+  "check": "the boot's worktree pass finished: the control's worktree and its merged branch are gone and the unreadable worker is retained -- expected true got false",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the boot's worktree pass finished: the control's worktree and its merged branch are gone and the unreadable worker is retained -- expected true got false",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the boot's worktree pass finished: the control's worktree and its merged branch are gone and the unreadable worker is retained -- expected true got false",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "70bbecb2d20fb5e5bbdf2739995ca316d8baba41",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-18T12:56:35.328Z"
+ }
+]

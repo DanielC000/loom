@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=9866776KB min=2621440KB waited=0s at 2026-12-03T01:23:27.852Z
+OK   m4214-the-boot-never-runs-the-fast-forward  exit=1  killed (rule-3 confirmed) by skill-boot-advances-a-pristine-bundled-skill-to-the-shipped-text-and-never-an-edited-one: x (pristine) the copy is now the shipped text -- expected "---\nname: pristine\ndescription: pristine desc\n---\n\n# pristine\n\nLine one.\nNEW doctri  20s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

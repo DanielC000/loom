@@ -1,0 +1,14 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  resume-doc-boot-snapshot-copies-each-non-empty-doc-beside-it-keeps-the-twenty-newest-auto-copies-and-leaves-rotation-archives-and-the-doc-alone  at boot every project's non-empty resume doc, under its configured name, is copied byte for byte to <name>.archive/auto-<ISO>.md; a missing or empty doc is skipped without creating an archive; of the auto copies only the twenty newest stay and a rotation archive in the same folder is never touched; the doc itself is untouched, and a copy survives the doc being emptied  (11 checks, 4541ms)
+        x (retain) twenty stay: the boot's own and the nineteen planted copies that sort last by code unit -- expected [20,["auto-2000-_11.md","auto-2000-_12.md","auto-2000-_13.md","auto-2000-_14.md","auto-2000-a00.md","auto-2000-a01.md","auto-2000-a02.md","auto-2000-a03.md","auto-2000-a04.md","auto-2000-a05.md","auto-2000-a06.md","auto-2000-a07.md","auto-2000-a08.md","auto-2000-a09.md","auto-2000-a10.md","auto-2000 got [20,["auto-2000-_00.md","auto-2000-_01.md","auto-2000-_02.md","auto-2000-_03.md","auto-2000-_04.md","auto-2000-_05.md","auto-2000-_06.md","auto-2000-_07.md","auto-2000-_08.md","auto-2000-_09.md","auto-2000-_10.md","auto-2000-_11.md","auto-2000-_12.md","auto-2000-_13.md","auto-2000-_14.md","auto-2000
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 11 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:46364) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] resume-doc-boot-snapshot-copies-each-non-empty-doc-beside-it-keeps-the-twenty-newest-auto-copies-and-leaves-rotation-archives-and-the-doc-alone: kept <home>\AppData\Local\Temp\judge-failures\resume-doc-boot-snapshot-copies-each-non-empty-doc-beside-it-keeps-the-twenty-ne-1796202344907.log
+
+EXIT=1

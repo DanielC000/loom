@@ -1,0 +1,23 @@
+# idle baseline (no burners), 2026-12-01T01:52:53Z
+FreePhysicalMemory_KB=3277528
+attempt 1 ok 490ms
+attempt 2 ok 415ms
+attempt 3 ok 382ms
+attempt 4 ok 421ms
+attempt 5 ok 400ms
+attempt 6 ok 410ms
+attempt 7 ok 409ms
+attempt 8 ok 395ms
+attempt 9 ok 368ms
+attempt 10 ok 356ms
+attempt 11 ok 337ms
+attempt 12 ok 341ms
+attempt 13 ok 339ms
+attempt 14 ok 349ms
+attempt 15 ok 328ms
+attempt 16 ok 360ms
+attempt 17 ok 345ms
+attempt 18 ok 343ms
+attempt 19 ok 335ms
+attempt 20 ok 337ms
+SUMMARY attempts=20 burners=0 parallel=1 timeoutMs=5000 tally={"ok":20} min=328 median=360 max=490

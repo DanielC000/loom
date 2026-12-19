@@ -1,0 +1,11 @@
+--- a/crates/loom-store/src/session_limits.rs
++++ b/crates/loom-store/src/session_limits.rs
+@@ -43,3 +43,7 @@
+ pub fn clamp_rate_limit_deadline(existing: Option<&str>, candidate: &str, until: Option<&str>, grace_ms: f64) -> String {
+-    let base = existing.unwrap_or(candidate);
++    let base = match existing {
++        Some(kept) if parse_iso_ms(candidate) > parse_iso_ms(kept) => candidate,
++        Some(kept) => kept,
++        None => candidate,
++    };
+     let Some(until_ms) = until.and_then(parse_iso_ms) else { return base.to_owned() };

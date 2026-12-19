@@ -1,0 +1,7 @@
+--- a/crates/loom-store/src/session_limits.rs
++++ b/crates/loom-store/src/session_limits.rs
+@@ -47,3 +47,3 @@
+     match parse_iso_ms(base) {
+-        Some(base_ms) if floor > base_ms => iso_from_millis(floor as i64),
++        Some(_) if false => iso_from_millis(floor as i64),
+         _ => base.to_owned(),

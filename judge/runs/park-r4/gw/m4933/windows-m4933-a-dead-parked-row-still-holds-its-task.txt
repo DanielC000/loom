@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=13680288KB min=2621440KB waited=7s at 2026-12-05T21:49:21.310Z
+OK   m4933-a-dead-parked-row-still-holds-its-task  exit=1  killed (rule-3 confirmed) by a-parked-worker-whose-engine-transcript-is-gone-is-dead-and-no-longer-holds-its-task-so-a-spawn-on-it-is-accepted: x the spawn on the dead parked worker's task is no longer refused as parked -- {"error":"worker_spawn taskId '2633b45e-774d-4a53-bc0e-38c6ab817052' ha  150s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

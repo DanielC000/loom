@@ -1,0 +1,16 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-fc2f59ce5988d6215b47a5032357e0540ff07323-24dd4bcb-lane2/packages/daemon/.judge-mutant-m3233-the-claude-engine-is-handed-no-work-directory/index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+FAIL  pty-claude-engine-is-handed-its-projects-own-work-directory-which-exists-and-a-second-project-gets-another  a claude engine started for a project gets LOOM_PROJECT_WORK_DIR set to a directory named by that project's id beside the daemon's home, the directory exists on disk once the engine has booted (read after the boot record, so a directory made later than the boot but before the read is not told apart), and an engine of a second project is handed that project's own, different, existing directory  (2 checks, 3425ms)
+        x each engine's LOOM_PROJECT_WORK_DIR is its own project's directory beside the daemon's home -- expected ["<home>/loom-judge/r-fc2f59ce5988d6215b47a5032357e0540ff07323-24dd4bcb/t/lj-wKPzex/h-projects/68c62076-662c-4710-a7a2-92a1f53e4a2b","<home>/loom-judge/r-fc2f59ce5988d6215b47a5032357e0540ff07323-24dd4bcb/t/lj-wKPzex/h-projects/7cf20339-eda4-4751-b4f3-3e8274051284"] got ["undefined","undefined"]
+        x both directories exist on disk and they are two different ones -- expected [true,true,true] got [false,false,false]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 2 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:3051027) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] pty-claude-engine-is-handed-its-projects-own-work-directory-which-exists-and-a-second-project-gets-another: kept <home>/loom-judge/r-fc2f59ce5988d6215b47a5032357e0540ff07323-24dd4bcb/out-kept-failures/pty-claude-engine-is-handed-its-projects-own-work-directory-which-exists-and-a-s-1797200111931.log
+
+EXIT=1

@@ -1,0 +1,90 @@
+[
+ {
+  "id": "m2121-a-branch-that-left-the-gated-commit-and-came-back-is-not-refused",
+  "firstPass": "killed",
+  "scenario": "merge-confirm-refuses-a-pass-when-the-branch-or-head-left-the-gated-commit-and-came-back",
+  "check": "(H) the PASS is refused and nothing landed -- expected [false,false,false] got [true,true,false]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(H) the PASS is refused and nothing landed -- expected [false,false,false] got [true,true,false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(H) the PASS is refused and nothing landed -- expected [false,false,false] got [true,true,false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "64324706fff5c9a1f70565684a7d6f95a0993ba8",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-21T20:59:33.437Z"
+ },
+ {
+  "id": "m2122-a-round-trip-refusal-is-never-labelled-moved-and-back",
+  "firstPass": "killed",
+  "scenario": "merge-confirm-refuses-a-pass-when-the-branch-or-head-left-the-gated-commit-and-came-back",
+  "check": "(H) the refusal is flagged movedAndBack with gated equal to live equal to the gated commit -- expected [true,\"871a8967a30f017cbfe19eea6d36351da36b68d9\",\"871a8967a30f017cbfe19eea6d36351da36b68d9\"] got ",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(H) the refusal is flagged movedAndBack with gated equal to live equal to the gated commit -- expected [true,\"3966831ca5e41019db5be83737b6baecea46ae1d\",\"3966831ca5e41019db5be83737b6baecea46ae1d\"] got ",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(H) the refusal is flagged movedAndBack with gated equal to live equal to the gated commit -- expected [true,\"a93a355e2f25ef2f0e0eaecabcf73dbca2c81fc5\",\"a93a355e2f25ef2f0e0eaecabcf73dbca2c81fc5\"] got ",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "64324706fff5c9a1f70565684a7d6f95a0993ba8",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-21T20:59:33.437Z"
+ }
+]

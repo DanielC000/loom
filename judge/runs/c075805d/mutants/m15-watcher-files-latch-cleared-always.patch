@@ -1,0 +1,13 @@
+diff --git a/crates/loom/src/rate_limit/watcher.rs b/crates/loom/src/rate_limit/watcher.rs
+index 281ee050d..32e7aa4e9 100644
+--- a/crates/loom/src/rate_limit/watcher.rs
++++ b/crates/loom/src/rate_limit/watcher.rs
+@@ -98,7 +98,7 @@ impl<H: RateLimitHost + 'static> RateLimitWatcher<H> {
+         let at = iso_now();
+         self.store.session_record_rate_limit_resume(id.to_owned(), at).await?;
+         self.file(id, "rate_limit_resumed", None).await?;
+-        if cleared {
++        if cleared || true {
+             self.file(id, "usage_latch_cleared", Some(json!({ "actor": "watcher" }))).await?;
+         }
+         if role == Some("manager") {

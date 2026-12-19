@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m8700-restart-intent-boot-escalates-again-without-dedupe",
+  "firstPass": "killed",
+  "scenario": "mcp-parked-large-kickoff-is-escalated-once-at-a-restart-intent-boot-and-nudged-only-at-the-next",
+  "check": "(6) (positive anchor) the second intent boot, which declines the escalation, nudges the parked worker instead -- null",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(6) (positive anchor) the second intent boot, which declines the escalation, nudges the parked worker instead -- null",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(6) (positive anchor) the second intent boot, which declines the escalation, nudges the parked worker instead -- null",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "ceca6711d52c791d5eca9b985e3cf746d7ad58c3",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-19T15:22:46.853Z"
+ }
+]

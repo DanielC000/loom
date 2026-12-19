@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=11283064KB min=2621440KB waited=0s at 2026-12-11T09:59:45.789Z
+OK   m6906-a-failed-dirty-tree-read-reads-as-no-work-r34  exit=1  killed (rule-3 confirmed) by boot-reconcile-keeps-a-clean-worktree-whose-dirty-tree-read-hangs-or-cannot-be-read: x the retained list names the unreadable worker -- expected true got false  1108s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

@@ -1,0 +1,27 @@
+RAM-GATE FreePhysicalMemory=3492820KB min=524288KB waited=0s at 2026-12-04T13:02:49.330Z
+RAM-GATE box MemAvailable=10623032kB min=6815744kB
+# mutants, group fleet, tree of commit 71a0ebb0ef61e0d49f53a8047e3e96ab53f251de (each line: one seeded source edit in the box copy, cargo test -p loom-gateway --lib <filter>, edit restored; rc=101 with failing=[...] is RED)
+MUTANT cap-off-by-one rc=101 did-not-compile=0 failing=[fleet::tests::a_connection_over_the_cap_is_closed_with_1013_and_is_never_greeted,fleet::tests::the_65th_connection_is_refused_until_one_disconnects,]
+MUTANT no-hello rc=101 did-not-compile=0 failing=[fleet::tests::the_ceiling_is_a_strict_over_so_a_socket_exactly_at_it_still_receives,fleet::tests::a_socket_that_never_reads_is_dropped_once_over_the_ceiling_having_overshot_it_by_at_most_one_frame,fleet::tests::a_client_that_never_reads_is_dropped_from_the_registry_and_its_connection_ends,fleet::tests::a_frame_over_the_payload_ceiling_ends_the_connection,fleet::tests::a_frame_just_under_the_payload_ceiling_is_processed_and_the_socket_stays_open,fleet::tests::a_closed_socket_leaves_the_registry,fleet::tests::an_event_frame_reaches_every_socket_whatever_it_subscribed_to,fleet::tests::client_frames_of_any_shape_are_read_and_ignored_and_the_socket_stays_open,fleet::tests::a_new_socket_is_greeted_and_every_broadcast_reaches_every_socket_in_order,]
+MUTANT ceiling-not-strict rc=101 did-not-compile=0 failing=[fleet::tests::the_ceiling_is_a_strict_over_so_a_socket_exactly_at_it_still_receives,]
+MUTANT broadcast-reaches-nobody rc=101 did-not-compile=0 failing=[fleet::tests::the_ceiling_is_a_strict_over_so_a_socket_exactly_at_it_still_receives,fleet::tests::a_socket_that_never_reads_is_dropped_once_over_the_ceiling_having_overshot_it_by_at_most_one_frame,fleet::tests::the_slow_signal_is_set_when_the_socket_is_dropped_so_the_route_can_close_it,fleet::tests::a_new_socket_is_greeted_and_every_broadcast_reaches_every_socket_in_order,fleet::tests::an_event_frame_reaches_every_socket_whatever_it_subscribed_to,fleet::tests::a_frame_just_under_the_payload_ceiling_is_processed_and_the_socket_stays_open,fleet::tests::client_frames_of_any_shape_are_read_and_ignored_and_the_socket_stays_open,fleet::tests::a_client_that_never_reads_is_dropped_from_the_registry_and_its_connection_ends,fleet::tests::a_client_that_is_never_read_from_is_let_go_after_the_grace_with_no_close_frame_to_show_for_it,]
+MUTANT subprotocol-not-echoed rc=101 did-not-compile=0 failing=[fleet::tests::a_foreign_origin_is_refused_at_the_upgrade_and_the_generic_subprotocol_is_the_only_one_echoed,]
+MUTANT payload-cap-removed rc=101 did-not-compile=0 failing=[fleet::tests::a_frame_over_the_payload_ceiling_ends_the_connection,]
+MUTANT payload-cap-lowered-to-1-mib rc=101 did-not-compile=0 failing=[fleet::tests::a_frame_just_under_the_payload_ceiling_is_processed_and_the_socket_stays_open,]
+MUTANT no-1009-close rc=101 did-not-compile=0 failing=[fleet::tests::a_frame_over_the_payload_ceiling_ends_the_connection,]
+MUTANT slow-signal-ignored rc=101 did-not-compile=0 failing=[fleet::tests::a_client_that_is_never_read_from_is_let_go_after_the_grace_with_no_close_frame_to_show_for_it,]
+MUTANT head-answered-like-get rc=101 did-not-compile=0 failing=[fleet::tests::a_request_that_is_not_an_upgrade_is_a_404_with_no_body_and_a_head_is_the_references_500,]
+MUTANT non-upgrade-is-a-400 rc=101 did-not-compile=0 failing=[fleet::tests::an_upgrade_with_a_bad_key_or_version_is_a_400_in_html_that_closes_the_connection,fleet::tests::a_request_that_is_not_an_upgrade_is_a_404_with_no_body_and_a_head_is_the_references_500,]
+MUTANT binary-client-frame-not-read rc=101 did-not-compile=0 failing=[fleet::tests::client_frames_of_any_shape_are_read_and_ignored_and_the_socket_stays_open,]
+MUTANT slow-backlog-not-written rc=101 did-not-compile=0 failing=[fleet::tests::a_client_that_never_reads_is_dropped_from_the_registry_and_its_connection_ends,]
+MUTANT grace-timeout-removed rc=101 did-not-compile=0 failing=[fleet::tests::a_client_that_is_never_read_from_is_let_go_after_the_grace_with_no_close_frame_to_show_for_it,]
+MUTANT grace-shortened-to-10-ms rc=101 did-not-compile=0 failing=[fleet::tests::a_client_that_is_never_read_from_is_let_go_after_the_grace_with_no_close_frame_to_show_for_it,]
+MUTANT upgrade-key-unchecked rc=101 did-not-compile=0 failing=[fleet::tests::an_upgrade_with_a_bad_key_or_version_is_a_400_in_html_that_closes_the_connection,]
+MUTANT upgrade-key-tail-unchecked rc=101 did-not-compile=0 failing=[fleet::tests::an_upgrade_with_a_bad_key_or_version_is_a_400_in_html_that_closes_the_connection,]
+MUTANT upgrade-version-unchecked rc=101 did-not-compile=0 failing=[fleet::tests::an_upgrade_with_a_bad_key_or_version_is_a_400_in_html_that_closes_the_connection,]
+MUTANT upgrade-header-case-sensitive rc=101 did-not-compile=0 failing=[fleet::tests::an_upgrade_with_a_bad_key_or_version_is_a_400_in_html_that_closes_the_connection,]
+MUTANT other-upgrade-header-passes rc=101 did-not-compile=0 failing=[fleet::tests::an_upgrade_with_a_bad_key_or_version_is_a_400_in_html_that_closes_the_connection,]
+MUTANT supported-versions-not-offered rc=101 did-not-compile=0 failing=[fleet::tests::an_upgrade_with_a_bad_key_or_version_is_a_400_in_html_that_closes_the_connection,]
+MUTANT connection-tokens-not-split rc=101 did-not-compile=0 failing=[fleet::tests::an_upgrade_with_a_bad_key_or_version_is_a_400_in_html_that_closes_the_connection,]
+MUTANTS-DONE
+EXIT=0

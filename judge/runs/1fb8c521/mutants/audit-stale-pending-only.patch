@@ -1,0 +1,11 @@
+--- a/crates/loom-store/src/question_inbox.rs
++++ b/crates/loom-store/src/question_inbox.rs
+@@ -91,7 +91,7 @@ pub(crate) fn audit(conn: &Connection, filter: &AuditFilter) -> Result<Vec<QuestionAudit>, StoreError> {
+         |r| {
+             let row = question(r)?;
+             let live = is_live(r.get::<_, Option<String>>("joined_process_state")?.as_deref());
+-            Ok(QuestionAudit { stale: row.state == "pending" && !live, agent_id: r.get("joined_agent_id")?, row })
++            Ok(QuestionAudit { stale: !live, agent_id: r.get("joined_agent_id")?, row })
+         },
+     )
+ }

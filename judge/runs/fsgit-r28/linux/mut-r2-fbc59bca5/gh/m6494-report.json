@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m6494-a-restarted-daemon-does-not-treat-a-terminal-card-as-a-finished-merge",
+  "firstPass": "killed",
+  "scenario": "merge-confirm-after-a-restart-of-an-already-merged-worker-whose-worktree-directory-is-back-mints-a-fresh-op-that-reports-merged-without-the-gate",
+  "check": "(PLANTED directory, after the boot) the re-confirm reports merged true and is a fresh op, not a replay of the first one -- expected [true,null,true] got [false,\"worktree has uncommitted changes (or an unreadable state) when the gate was about to spawn (uncommitted changes at confirm time [dirty: [??] out/, [??] t/])\",true",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(PLANTED directory, after the boot) the re-confirm reports merged true and is a fresh op, not a replay of the first one -- expected [true,null,true] got [false,\"worktree has uncommitted changes (or an unreadable state) when the gate was about to spawn (uncommitted changes at confirm time [dirty: [??] out/, [??] t/])\",true",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(PLANTED directory, after the boot) the re-confirm reports merged true and is a fresh op, not a replay of the first one -- expected [true,null,true] got [false,\"worktree has uncommitted changes (or an unreadable state) when the gate was about to spawn (uncommitted changes at confirm time [dirty: [??] out/, [??] t/])\",true",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "74c95c75d58f5aa8d366999a404f965598477a6a",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-08T15:25:52.555Z"
+ }
+]

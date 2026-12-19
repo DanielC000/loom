@@ -1,0 +1,65 @@
+RAM-GATE FreePhysicalMemory=3702568KB min=524288KB waited=0s at 2026-12-06T08:04:35.371Z
+judgebox run, commit ba28cac4df3251795e7d3ff684fd366bd8cd888c tree 8eed90b0e3312bf5551ceb68dd17e37b6e1bc90a (card 76b538da, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 11368968 kB
+== control (unmutated): loom-mcp setup_tools::tests  ran=65 failed=0
+== p20 update-checks-split-from-the-write-by-an-extra-job  file=crates/loom-mcp/src/setup_tools/profile_writers.rs  filter=setup_tools::tests
+-  let home = self.home.clone();
++  let home = self.home.clone(); let _ = self.store.agents_list_all().await.map_err(|e| store_error(&e))?;
+p20 KILLED ran=65 failed=1
+test setup_tools::tests::profiles::profile_update_is_one_database_job_so_no_agent_can_be_bound_between_its_checks_and_its_write ... FAILED
+test result: FAILED. 64 passed; 1 failed; 0 ignored; 0 measured; 39 filtered out; finished in 0.39s
+thread 'setup_tools::tests::profiles::profile_update_is_one_database_job_so_no_agent_can_be_bound_between_its_checks_and_its_write' (1218806) panicked at crates/loom-mcp/src/setup_tools/tests/profiles.rs:252:5:
+  left: (2, 2)
+ right: (1, 1)
+== control (unmutated): loom-mcp a_locked_agent_is_refused_before  ran=1 failed=0
+== g21 agent-update-prompt-edit-judged-before-the-lock  file=crates/loom-mcp/src/setup_tools/agent_writers.rs  filter=a_locked_agent_is_refused_before
+-  if let Some(error) = agent_untouchable(facts, &agent) {
++  if a.replace.is_some() { resolve_startup_prompt_edit(&agent.startup_prompt, &PromptEdit { startup_prompt: None, append: None, replace: Some(("\u{0}".into(), String::new())) })?; } if let Some(error) = agent_untouchable(facts, &agent) {
+g21 KILLED ran=1 failed=1
+test setup_tools::tests::agents::a_locked_agent_is_refused_before_its_prompt_edit_is_judged ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 103 filtered out; finished in 0.02s
+thread 'setup_tools::tests::agents::a_locked_agent_is_refused_before_its_prompt_edit_is_judged' (1219448) panicked at crates/loom-mcp/src/setup_tools/tests/agents.rs:191:5:
+== control (unmutated): loom-mcp agent_update_rebind_demotes  ran=1 failed=0
+== g23 agent-update-rebind-leaves-the-schedules-schedule-test  file=crates/loom-mcp/src/setup_tools/profile_writers.rs  filter=agent_update_rebind_demotes
+-  let plan = UpdatePlan { agent_id: agent.id.clone(), patch, audit, mark_bindings: None, reset_human_schedules: true };
++  let plan = UpdatePlan { agent_id: agent.id.clone(), patch, audit, mark_bindings: None, reset_human_schedules: false };
+g23 KILLED ran=1 failed=1
+test setup_tools::tests::agents::agent_update_rebind_demotes_the_agents_human_schedules_and_no_bystanders ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 103 filtered out; finished in 0.03s
+thread 'setup_tools::tests::agents::agent_update_rebind_demotes_the_agents_human_schedules_and_no_bystanders' (1220335) panicked at crates/loom-mcp/src/setup_tools/tests/agents.rs:122:5:
+  left: [("s-other", "human"), ("s-own", "human")]
+ right: [("s-other", "human"), ("s-own", "agent")]
+== control (unmutated): loom-mcp a_replace_with_an_empty_or_a_repeated_old  ran=1 failed=0
+== e06 prompt-replace-accepts-an-empty-old-through-the-tool  file=crates/loom-contract/src/agent_prompt_edit.rs  filter=a_replace_with_an_empty_or_a_repeated_old
+-  if old.is_empty() {
++  if false {
+e06 KILLED ran=1 failed=1
+test setup_tools::tests::agents::a_replace_with_an_empty_or_a_repeated_old_text_is_refused_and_writes_nothing ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 103 filtered out; finished in 0.02s
+thread 'setup_tools::tests::agents::a_replace_with_an_empty_or_a_repeated_old_text_is_refused_and_writes_nothing' (1221491) panicked at crates/loom-mcp/src/setup_tools/tests/agents.rs:199:5:
+  left: "agent_update: replaceInStartupPrompt.old is not unique — it occurs more than once in the current startupPrompt; supply more surrounding context so it matches exactly once — no write made"
+ right: "agent_update: replaceInStartupPrompt.old must not be empty"
+== control (unmutated): loom-mcp the_rotation_guard_lets_markers  ran=1 failed=0
+== k12 configure-rotation-guard-off-rotation-test  file=crates/loom-mcp/src/setup_tools/project_configure.rs  filter=the_rotation_guard_lets_markers
+-  let options = MergeOptions { additive_only_rotation_guard: true, additive_only_permission_deny_guard: true };
++  let options = MergeOptions { additive_only_rotation_guard: false, additive_only_permission_deny_guard: true };
+k12 KILLED ran=1 failed=1
+test setup_tools::tests::configure::the_rotation_guard_lets_markers_grow_and_the_floor_rise_and_the_reply_shows_the_stored_result ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 103 filtered out; finished in 0.02s
+thread 'setup_tools::tests::configure::the_rotation_guard_lets_markers_grow_and_the_floor_rise_and_the_reply_shows_the_stored_result' (1222593) panicked at crates/loom-mcp/src/setup_tools/tests/configure.rs:97:5:
+  left: Array [Object {"token": String("a"), "note": String("changed")}, Object {"token": String("b")}]
+ right: Array [Object {"token": String("a"), "note": String("keep")}, Object {"token": String("b")}]
+== control (unmutated): loom-store agent_writes  ran=20 failed=0
+== s03 store-rebind-audit-fires-on-an-untouched-binding  file=crates/loom-store/src/agent_writes.rs  filter=agent_writes
+-  if patch.profile_id.is_absent() {
++  if false {
+s03 KILLED ran=20 failed=1
+test agent_writes::tests::a_patch_that_leaves_the_binding_alone_audits_nothing_whatever_the_agent_is_bound_to ... FAILED
+test result: FAILED. 19 passed; 1 failed; 0 ignored; 0 measured; 600 filtered out; finished in 1.55s
+thread 'agent_writes::tests::a_patch_that_leaves_the_binding_alone_audits_nothing_whatever_the_agent_is_bound_to' (1224883) panicked at crates/loom-store/src/agent_writes/tests.rs:124:5:
+== p02 create-locked-skills-leg-dropped  file=crates/loom-mcp/src/setup_tools/profile_writers.rs  filter=setup_tools::tests
+-  setup_role_error(role).or_else(|| agent_locked_role_skills_error(&raw, role))
++  setup_role_error(role)
+p02 SURVIVED ran=65
+EXIT-mutants=0
+EXIT=0

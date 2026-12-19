@@ -1,0 +1,8 @@
+{
+  "mode": "scenarios",
+  "oses": ["windows", "linux"],
+  "target": "ts",
+  "scenarios": ["boot-prewarms-the-claude-version-with-a-version-probe-that-is-not-an-engine"],
+  "tag": "scenarios-ts",
+  "retention_days": 7
+}

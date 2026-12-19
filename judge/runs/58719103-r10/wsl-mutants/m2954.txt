@@ -1,0 +1,3 @@
+OK   m2954-directive-status-matches-the-root-case-sensitively  exit=1  killed (rule-3 confirmed) by mcp-directive-status-reads-a-workers-own-deliveries-by-root-label-across-turns-and-a-recycle-and-refuses-a-malformed-root: x (3) the same label in capitals finds the same message -- expected ["c2a03101-0990-44cb-8b73-b9c98ee0cb19"] got []  89s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)

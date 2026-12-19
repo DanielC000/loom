@@ -1,0 +1,9 @@
+RAM-GATE FreePhysicalMemory=4305780KB min=524288KB waited=0s at 2026-12-16T18:57:55.631Z
+collect: WARNING 3 file(s) would be over 200 characters under judge/runs/col-m4/; re-home them under short names before committing:
+  judge/runs/col-m4/linux-m7609-checkmainlinemove-does-not-wait-for-its-head-read-on-the-divert-scen-failure-db-mainline-divert-boot-alert-is-filed-once-with-the-divert-wording-and-a-solo-l-1797447115113.txt (205 characters)
+  judge/runs/col-m4/linux-m7609-checkmainlinemove-does-not-wait-for-its-head-read-on-the-divert-scen-failure-db-mainline-divert-boot-alert-is-filed-once-with-the-divert-wording-and-a-solo-l-1797447197908.txt (205 characters)
+  judge/runs/col-m4/linux-m7609-checkmainlinemove-does-not-wait-for-its-head-read-on-the-divert-scen-failure-db-mainline-divert-boot-alert-is-filed-once-with-the-divert-wording-and-a-solo-l-1797447262443.txt (205 characters)
+collected 11 files into <home>\.loom\tmp\scratch\2dfa580c-67ef-46f2-be8e-bfa5c4665d0a/col-m4
+linux-m00-control-identity	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=d7cc850fbc0acab67d3277e220682b1814be3f25	run=unset.unset
+linux-m7609-checkmainlinemove-does-not-wait-for-its-head-read-on-the-divert-scen	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=d7cc850fbc0acab67d3277e220682b1814be3f25	run=unset.unset
+EXIT=0

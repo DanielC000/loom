@@ -1,0 +1,8 @@
+RAM-GATE FreePhysicalMemory=5467332KB min=2621440KB waited=0s at 2026-12-01T09:37:53Z
+OK   m3788-a-vault-write-profile-is-linted-as-if-it-had-no-vault-write  exit=1  killed (rule-3 confirmed) by mcp-agent-create-and-update-warn-about-a-prompt-tool-outside-the-roles-surface-and-never-block: x lead agent_update: vault_write is not warned about on an agent whose profile carries vaultWrite, which only the human route can assign -- expected [  62s
+OK   m3789-an-assistant-agent-is-warned-about-a-companion-tool  exit=1  killed (rule-3 confirmed) by mcp-agent-create-and-update-warn-about-a-prompt-tool-outside-the-roles-surface-and-never-block: x lead agent_update: chat_reply is not warned about on an assistant-role agent, which only the human route can assign -- expected [null,false] got [nu  37s
+OK   m3790-a-manager-agent-is-warned-about-a-companion-tool  exit=1  killed (rule-3 confirmed) by mcp-agent-create-and-update-warn-about-a-prompt-tool-outside-the-roles-surface-and-never-block: x setup agent_create: none of those prompts is warned about, and each agent is saved -- expected {"on-surface tools":[null,false,"string"],"plain pros  36s
+OK   m3791-a-worker-agent-is-warned-about-a-companion-tool  exit=1  killed (rule-3 confirmed) by mcp-agent-create-and-update-warn-about-a-prompt-tool-outside-the-roles-surface-and-never-block: x setup agent_create: none of those prompts is warned about, and each agent is saved -- expected {"on-surface tools":[null,false,"string"],"plain pros  37s
+
+4/4 mutants killed (rule-3 confirmed) [4 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

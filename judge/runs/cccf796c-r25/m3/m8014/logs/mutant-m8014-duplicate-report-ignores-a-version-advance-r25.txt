@@ -1,0 +1,15 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-dc83787e3156c174dc6e945fcc5947ac09ba3058-a905f25e-lane1/packages/daemon/.judge-mutant-m8014-duplicate-report-ignores-a-version-advance-r25/index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+FAIL  db-the-memory-duplicate-ticker-files-one-card-updates-it-in-place-keeps-a-closed-pairs-reviewed-and-resurfaces-an-edited-pair  on a daemon with a short ticker interval a near-duplicate pair of project memory notes is reported on one board card, a second pair updates that same card, a card moved to the terminal column stays closed with no new card while no note changed, and an edited note brings its pair back on a new card  (6 checks, 10139ms)
+        x (4) an edited note brings its pair back on a new open card, the closed card stays closed, and the pair that did not change is not repeated -- expected [2,true,[true,false],true] got [1,null,null,true]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 6 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:578274) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] db-the-memory-duplicate-ticker-files-one-card-updates-it-in-place-keeps-a-closed-pairs-reviewed-and-resurfaces-an-edited-pair: kept <home>/loom-judge/r-dc83787e3156c174dc6e945fcc5947ac09ba3058-a905f25e/out-kept-failures-linux-m8014-duplicate-report-ignores-a-version-advance-r25/db-the-memory-duplicate-ticker-files-one-card-updates-it-in-place-keeps-a-closed-1797499792585.log
+
+EXIT=1

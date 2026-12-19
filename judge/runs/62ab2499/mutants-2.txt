@@ -1,0 +1,139 @@
+RAM-GATE FreePhysicalMemory=2789784KB min=524288KB waited=0s at 2026-12-08T14:47:49.727Z
+judgebox run, commit a2c82ad0498556fd5d095dd1ae46c047f72092df tree 64ff78c7a85c5f69daaee8e1a189695cd5ad31a4 (card 62ab2499, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/62ab2499/mutants.json m6482 m6483 m6484 m6485 m6486 m6487 m6488 m6489 m6490 m6491 m6492 m6493 m6506 m6507 m6508
+MEM MemAvailable: 11545752 kB
+== control (unmutated): loom lib a_corrupt_engine_config_is_refused  ran=1 failed=0
+== m6482 a-refused-trust-write-no-longer-refuses-the-spawn  file=crates/loom/src/spawn/prepare.rs  filter=a_corrupt_engine_config_is_refused
+-  let trusted = ensure_trusted_resilient(&trust, &self.input.cwd, &mut || ctx.trust_pause.pause()).map_err(|error| {
++  let trusted = ensure_trusted_resilient(&trust, &self.input.cwd, &mut || ctx.trust_pause.pause()).or_else(|_| Ok::<_, loom_engine::TrustError>(loom_engine::EnsureTrusted { locked: true, reason: None, retried_after: None })).map_err(|error| {
+m6482 KILLED ran=1 failed=1
+test spawn::prepare::tests::a_corrupt_engine_config_is_refused_once_after_one_pause_and_left_untouched ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 178 filtered out; finished in 0.00s
+thread 'spawn::prepare::tests::a_corrupt_engine_config_is_refused_once_after_one_pause_and_left_untouched' (3837586) panicked at crates/loom/src/spawn/prepare/tests.rs:223:90:
+== control (unmutated): loom lib the_retry_pause_is_the_entropy  ran=1 failed=0
+== m6483 the-trust-retry-pause-is-one-millisecond-over-its-bound  file=crates/loom/src/spawn/trust_pause.rs  filter=the_retry_pause_is_the_entropy
+-  Duration::from_millis(trust_retry_pause_ms((self.entropy)()))
++  Duration::from_millis(trust_retry_pause_ms((self.entropy)()) + 1)
+m6483 KILLED ran=1 failed=1
+test spawn::prepare::tests::the_retry_pause_is_the_entropy_mapped_onto_150_to_400_milliseconds ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 178 filtered out; finished in 0.00s
+thread 'spawn::prepare::tests::the_retry_pause_is_the_entropy_mapped_onto_150_to_400_milliseconds' (3838564) panicked at crates/loom/src/spawn/prepare/tests.rs:239:9:
+  left: [151ms]
+ right: [150ms]
+== control (unmutated): loom lib a_lock_that_cannot_be_taken  ran=1 failed=0
+== m6484 the-trust-lock-degrade-is-never-reported  file=crates/loom/src/spawn/prepare.rs  filter=a_lock_that_cannot_be_taken
+-  if !trusted.locked {
++  if false && !trusted.locked {
+m6484 KILLED ran=1 failed=1
+test spawn::prepare::tests::a_lock_that_cannot_be_taken_is_reported_as_data_and_the_spawn_still_goes ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 178 filtered out; finished in 0.10s
+thread 'spawn::prepare::tests::a_lock_that_cannot_be_taken_is_reported_as_data_and_the_spawn_still_goes' (3839390) panicked at crates/loom/src/spawn/prepare/tests.rs:265:5:
+== control (unmutated): loom lib missing_hook_assets_refuse  ran=1 failed=0
+== m6485 missing-hook-assets-no-longer-refuse  file=crates/loom/src/spawn/prepare.rs  filter=missing_hook_assets_refuse
+-  let assets = input.hook_assets.as_deref().ok_or(PrepareError::HookAssetsMissing)?;
++  let assets = input.hook_assets.as_deref().unwrap_or(Path::new("assets"));
+m6485 KILLED ran=1 failed=1
+test spawn::prepare::tests::missing_hook_assets_refuse_once_and_leave_no_settings_file ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 178 filtered out; finished in 0.00s
+thread 'spawn::prepare::tests::missing_hook_assets_refuse_once_and_leave_no_settings_file' (3840479) panicked at crates/loom/src/spawn/prepare/tests.rs:286:5:
+== control (unmutated): loom lib a_shape_failure_is_logged  ran=1 failed=0
+== m6486 an-invalid-hooks-refusal-logs-the-error-context  file=crates/loom/src/spawn/prepare.rs  filter=a_shape_failure_is_logged
+-  SettingsError::InvalidHooks { violations, .. } => {
++  SettingsError::InvalidHooks { violations, context } => {
+            tracing::error!("[pty][settings-invalid] {context}");
+m6486 KILLED ran=1 failed=1
+test spawn::prepare::tests::a_shape_failure_is_logged_without_the_context_that_names_the_file ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 178 filtered out; finished in 0.00s
+thread 'spawn::prepare::tests::a_shape_failure_is_logged_without_the_context_that_names_the_file' (3841716) panicked at crates/loom/src/spawn/prepare/tests.rs:410:5:
+== control (unmutated): loom lib a_failing_mcp_config_write  ran=1 failed=0
+== m6487 the-settings-file-is-not-tracked-for-removal  file=crates/loom/src/spawn/prepare.rs  filter=a_failing_mcp_config_write
+-  self.written.track(session_settings_path(&ctx.settings_dir, &input.session_id).map_err(&refusal)?);
++  session_settings_path(&ctx.settings_dir, &input.session_id).map_err(&refusal)?;
+m6487 KILLED ran=1 failed=1
+test spawn::prepare::tests::a_failing_mcp_config_write_removes_the_settings_file_already_written ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 178 filtered out; finished in 0.00s
+thread 'spawn::prepare::tests::a_failing_mcp_config_write_removes_the_settings_file_already_written' (3842969) panicked at crates/loom/src/spawn/prepare/tests.rs:311:5:
+== control (unmutated): loom lib a_skills_failure_is_logged  ran=1 failed=0
+== m6488 a-skills-failure-refuses-the-spawn  file=crates/loom/src/spawn/prepare.rs  filter=a_skills_failure_is_logged
+-  self.deliver_skills();
++  self.deliver_skills();
+        if self.report.skills_failed.is_some() {
+            return Err(PrepareError::ClaudeBinMissing);
+        }
+m6488 KILLED ran=1 failed=1
+test spawn::prepare::tests::env::a_skills_failure_is_logged_without_a_path_reported_as_data_and_never_stops_the_spawn ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 178 filtered out; finished in 0.00s
+thread 'spawn::prepare::tests::env::a_skills_failure_is_logged_without_a_path_reported_as_data_and_never_stops_the_spawn' (3844097) panicked at crates/loom/src/spawn/prepare/tests/env.rs:122:5:
+== control (unmutated): loom lib with_autostart_off  ran=1 failed=0
+== m6489 the-preflight-script-is-set-for-any-autostart-value  file=crates/loom/src/spawn/prepare.rs  filter=with_autostart_off
+-  lookup(env, OBSIDIAN_AUTOSTART) != Some("1")
++  lookup(env, OBSIDIAN_AUTOSTART).is_none()
+m6489 KILLED ran=1 failed=1
+test spawn::prepare::tests::env::with_autostart_off_or_not_exactly_one_there_is_no_preflight_script ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 178 filtered out; finished in 0.00s
+thread 'spawn::prepare::tests::env::with_autostart_off_or_not_exactly_one_there_is_no_preflight_script' (3845038) panicked at crates/loom/src/spawn/prepare/tests/env.rs:36:9:
+== control (unmutated): loom lib an_empty_preflight_is_replaced  ran=1 failed=0
+== m6490 an-empty-preflight-value-is-kept-as-an-override  file=crates/loom/src/spawn/prepare.rs  filter=an_empty_preflight_is_replaced
+-  lookup(env, OBSIDIAN_PREFLIGHT).is_some_and(|value| !value.is_empty())
++  lookup(env, OBSIDIAN_PREFLIGHT).is_some()
+m6490 KILLED ran=1 failed=1
+test spawn::prepare::tests::env::an_empty_preflight_is_replaced_and_a_deliberate_one_wins ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 178 filtered out; finished in 0.00s
+thread 'spawn::prepare::tests::env::an_empty_preflight_is_replaced_and_a_deliberate_one_wins' (3845652) panicked at crates/loom/src/spawn/prepare/tests/env.rs:46:5:
+  left: Some("")
+ right: Some("<home>/loom-judge/62ab2499-tmp/spawn-env-obsidian-override-3845651/assets/scripts/ensure-obsidian.mjs")
+== control (unmutated): loom lib a_worker_is_denied_every_other  ran=1 failed=0
+== m6491 deny-a-other-projects-transcript-rules-are-dropped  file=crates/loom/src/spawn/prepare.rs  filter=a_worker_is_denied_every_other
+-  .flat_map(|project| other_project_transcript_deny_rules(&ctx.dirs, ctx.platform, &project.id, &project.repo_path))
++  .flat_map(|_| Vec::<String>::new())
+m6491 KILLED ran=1 failed=1
+test spawn::prepare::tests::deny::a_worker_is_denied_every_other_projects_transcripts_and_the_reserved_homes_are_among_them ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 178 filtered out; finished in 0.00s
+thread 'spawn::prepare::tests::deny::a_worker_is_denied_every_other_projects_transcripts_and_the_reserved_homes_are_among_them' (3846316) panicked at crates/loom/src/spawn/prepare/tests/deny.rs:31:5:
+== control (unmutated): loom lib a_rebound_platform_home  ran=1 failed=0
+== m6492 deny-b-the-platform-home-paths-are-dropped  file=crates/loom/src/spawn/prepare.rs  filter=a_rebound_platform_home
+-  platform_home: Some(&self.input.world.platform_home),
++  platform_home: None,
+m6492 KILLED ran=1 failed=1
+test spawn::prepare::tests::deny::a_rebound_platform_home_is_denied_at_its_own_root_for_a_role_that_is_not_exempt ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 178 filtered out; finished in 0.00s
+thread 'spawn::prepare::tests::deny::a_rebound_platform_home_is_denied_at_its_own_root_for_a_role_that_is_not_exempt' (3847041) panicked at crates/loom/src/spawn/prepare/tests/deny.rs:68:5:
+== control (unmutated): loom lib a_submodule_answers  ran=1 failed=0
+== m6493 a-submodule-answers-its-private-git-dir-not-its-toplevel  file=crates/loom/src/spawn/canonical_root.rs  filter=a_submodule_answers
+-  let Ok(raw) = std::fs::read_to_string(private.join("commondir")) else { return Some(top) };
++  let Ok(raw) = std::fs::read_to_string(private.join("commondir")) else { return Some(private) };
+m6493 KILLED ran=1 failed=1
+test spawn::canonical_root::tests::a_submodule_answers_its_own_toplevel_not_its_private_git_dir ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 178 filtered out; finished in 0.00s
+thread 'spawn::canonical_root::tests::a_submodule_answers_its_own_toplevel_not_its_private_git_dir' (3847765) panicked at crates/loom/src/spawn/canonical_root/tests.rs:67:5:
+  left: Some("<home>/loom-judge/62ab2499-tmp/spawn-canon-submodule-3847764/outer/.git/modules/sub")
+ right: Some("<home>/loom-judge/62ab2499-tmp/spawn-canon-submodule-3847764/outer/sub")
+== control (unmutated): loom-store lib session_cwds  ran=6 failed=0
+== m6506 the-store-read-lists-archived-sessions  file=crates/loom-store/src/session_cwds.rs  filter=session_cwds
+-   AND archived_at IS NULL
++  
+m6506 KILLED ran=6 failed=1
+test session_cwds::tests::an_archived_session_does_not_count ... FAILED
+test result: FAILED. 5 passed; 1 failed; 0 ignored; 0 measured; 890 filtered out; finished in 0.30s
+thread 'session_cwds::tests::an_archived_session_does_not_count' (3849557) panicked at crates/loom-store/src/session_cwds/tests.rs:35:5:
+  left: ["/kept", "/archived"]
+ right: ["/kept"]
+== m6507 the-store-read-lists-proven-dead-sessions  file=crates/loom-store/src/session_cwds.rs  filter=session_cwds
+-   AND resumability != 'dead'
++  
+m6507 KILLED ran=6 failed=1
+test session_cwds::tests::a_proven_dead_session_does_not_count ... FAILED
+test result: FAILED. 5 passed; 1 failed; 0 ignored; 0 measured; 890 filtered out; finished in 0.27s
+thread 'session_cwds::tests::a_proven_dead_session_does_not_count' (3849880) panicked at crates/loom-store/src/session_cwds/tests.rs:43:5:
+  left: ["/kept", "/dead"]
+ right: ["/kept"]
+== control (unmutated): loom lib a_settings_directory_that_is_a_symlink  ran=1 failed=0
+== m6508 deny-c-the-settings-dir-realpath-is-not-resolved-per-spawn  file=crates/loom/src/spawn/prepare.rs  filter=a_settings_directory_that_is_a_symlink
+-  settings_dir_real: &canonical_or_resolved(&ctx.settings_dir),
++  settings_dir_real: &ctx.settings_dir,
+m6508 KILLED ran=1 failed=1
+test spawn::prepare::tests::deny::a_settings_directory_that_is_a_symlink_is_denied_under_its_real_path_too ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 178 filtered out; finished in 0.00s
+thread 'spawn::prepare::tests::deny::a_settings_directory_that_is_a_symlink_is_denied_under_its_real_path_too' (3851199) panicked at crates/loom/src/spawn/prepare/tests/deny.rs:96:5:
+EXIT-mutants=0
+EXIT=0

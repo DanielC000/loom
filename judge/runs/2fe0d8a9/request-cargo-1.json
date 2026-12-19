@@ -1,0 +1,36 @@
+{
+  "mode": "cargo",
+  "oses": [
+    "windows",
+    "linux"
+  ],
+  "packages": [
+    "loom"
+  ],
+  "testFilter": [
+    "recover::nul_scan::",
+    "recover::task::tests::",
+    "the_nul_scan_starts_after_the_marker",
+    "the_nul_scan_reads_the_worktree"
+  ],
+  "expectTests": [
+    "recover::nul_scan::sample::tests::a_junction_that_leaves_the_worktree_is_not_judged",
+    "recover::nul_scan::sample::tests::a_file_inside_the_root_is_judged_whatever_the_spelling_of_the_path_to_it",
+    "recover::nul_scan::sample::tests::a_file_of_nothing_but_zero_bytes_is_nul_filled_and_one_other_byte_clears_it",
+    "recover::nul_scan::sample::tests::a_long_file_is_judged_by_its_head_and_its_tail",
+    "recover::nul_scan::scan::tests::a_linked_worktree_is_scanned_and_tracked_untracked_and_newly_added_files_are_told_apart",
+    "recover::nul_scan::scan::tests::a_directory_that_git_cannot_read_is_not_scanned_and_is_never_a_clean_scan",
+    "recover::nul_scan::scan::tests::the_scan_leaves_a_stat_stale_index_untouched_where_a_plain_status_rewrites_it",
+    "recover::nul_scan::scan::tests::a_git_call_that_does_not_finish_in_its_bound_is_not_scanned",
+    "recover::nul_scan::scan::tests::a_renamed_file_that_is_nul_filled_is_named_by_its_new_path",
+    "recover::nul_scan::scan::tests::a_file_taken_out_of_the_index_but_still_on_disk_is_counted_once",
+    "recover::nul_scan::prepass::tests::a_scan_that_never_finishes_ends_at_the_budget_and_the_rest_are_never_started",
+    "recover::nul_scan::prepass::tests::the_scans_run_in_exactly_the_lanes_asked_for",
+    "recover::task::tests::a_stop_ends_the_wait_for_the_scan_without_a_resume",
+    "recover::task::tests::the_scan_the_boot_started_is_awaited_by_the_pass_and_its_finding_reaches_the_executor",
+    "recovery::the_nul_scan_reads_the_worktree_each_derived_workers_row_names_and_a_clean_stop_scans_nothing",
+    "the_nul_scan_starts_after_the_marker_and_the_derivation_and_before_the_serve_and_is_awaited_by_the_recovery"
+  ],
+  "tag": "cargo",
+  "retention_days": 7
+}

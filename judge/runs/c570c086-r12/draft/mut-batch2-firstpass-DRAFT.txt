@@ -1,0 +1,9 @@
+RAM-GATE FreePhysicalMemory=30943724KB min=2621440KB waited=0s at 2026-12-19T10:02:33.542Z
+!!! CONFIRMATION OFF: these are FIRST-PASS kills, NOT rule-3 confirmed; do not report this as a kill tally !!!
+OK   m8540-boot-escalation-then-continuation-nudge  exit=1  killed (FIRST-PASS, unconfirmed) by mcp-parked-large-kickoff-is-escalated-at-the-next-boot-and-never-twice: x (3) the parked worker, resumed in the same boot, was handed no continuation nudge in its turns -- expected [] got ["[loom:daemon-restarted] (origin:  99s
+OK   m8700-restart-intent-boot-escalates-again-without-dedupe  exit=1  killed (FIRST-PASS, unconfirmed) by mcp-parked-large-kickoff-is-escalated-once-at-a-restart-intent-boot-and-nudged-only-at-the-next: x (6) (positive anchor) the second intent boot, which declines the escalation, nudges the parked worker instead -- null  201s
+OK   m8706-control-restart-intent-boot  exit=0  (control: must be green)  106s
+
+2/2 mutants killed FIRST-PASS ONLY (NOT confirmed); 0 no-op rewrite(s) 0 green; control green; 0 skipped (platform), 0 skipped (requirement)
+!!! CONFIRMATION OFF: these are FIRST-PASS kills, NOT rule-3 confirmed; do not report this as a kill tally !!!
+EXIT=0

@@ -1,0 +1,30 @@
+RAM-GATE FreePhysicalMemory=3822824KB min=524288KB waited=0s at 2026-12-12T17:42:00.964Z
+judgebox run, commit 6fe6899d1db6ce1d4d5f90b5c11de78ec6e31400 tree a1ee383da48218f596581b8048695f1303ae39e5 (card dc73ad7a, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: cargo fmt --all -- --check
+MEM MemAvailable: 10216288 kB
+Diff in <home>/loom-judge/dc73ad7a-fmt-12011/crates/loom/src/resume/tests/kickoff.rs:70:
+     assert_eq!(turns(&rig, 0, 1).await, ["probe"], "nothing was written before the probe");
+     handle.turn_completed().await.unwrap();
+     handle.enqueue(message("probe two"), false).await.unwrap();
+-    assert_eq!(turns(&rig, 0, 1).await, ["probe two"], "the next turn after the probe is the second probe: nothing was written between them");
++    assert_eq!(
++        turns(&rig, 0, 1).await,
++        ["probe two"],
++        "the next turn after the probe is the second probe: nothing was written between them"
++    );
+ }
+ 
+ #[tokio::test]
+Diff in <home>/loom-judge/dc73ad7a-fmt-12011/crates/loom/src/resume/tests/kickoff.rs:101:
+     live_exit_settled(&rig, &first.id).await;
+     let id = first.id.clone();
+     rig.store
+-        .call(move |conn| Ok(conn.execute("UPDATE sessions SET engine_session_id = 'eng-1', resumability = 'resumable' WHERE id = ?1", [id])?))
++        .call(move |conn| {
++            Ok(conn.execute("UPDATE sessions SET engine_session_id = 'eng-1', resumability = 'resumable' WHERE id = ?1", [id])?)
++        })
+         .await
+         .unwrap();
+     rig.svc.resume(&first.id, ResumeOpts::default()).await.unwrap();
+EXIT-fmt=1
+EXIT=1

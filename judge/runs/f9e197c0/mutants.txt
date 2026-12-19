@@ -1,0 +1,31 @@
+RAM-GATE FreePhysicalMemory=2417928KB min=524288KB waited=0s at 2026-12-12T07:33:24.977Z
+judgebox run, commit daf2e9ca71c0cde44fa22e5a154f423935d8f68e tree 48dae021af8f0318d81d5625e0fecf11e07898e1 (card f9e197c0, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/f9e197c0/mutants.json m7052 m7053 m7054
+MEM MemAvailable: 11256180 kB
+== control (unmutated): loom boot_order a_reboot_waits_out_a_child_that_holds_the_claim_and_a_bare_boot_is_refused  ran=1 failed=0
+== m7052 reboot-is-a-bare-prepare-with-no-wait-for-the-fork-window  file=crates/loom/tests/boot_order.rs  filter=a_reboot_waits_out_a_child_that_holds_the_claim_and_a_bare_boot_is_refused
+-  async fn reboot_counting(env: &Env, started: &AtomicUsize) -> anyhow::Result<Prepared> {
++  async fn reboot_counting(env: &Env, started: &AtomicUsize) -> anyhow::Result<Prepared> { if started.load(Ordering::SeqCst) == 0 { return prepare(env).await; }
+m7052 KILLED ran=1 failed=1
+test a_reboot_waits_out_a_child_that_holds_the_claim_and_a_bare_boot_is_refused ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 58 filtered out; finished in 0.00s
+== control (unmutated): loom close_releases_home the_home_is_free_the_moment_a_booted_stores_close_returns  ran=1 failed=0
+== m7053 the-db-thread-signals-closed-then-releases-the-claim-200ms-later  file=crates/loom-store/src/db_thread.rs  filter=the_home_is_free_the_moment_a_booted_stores_close_returns
+-  drop(home);
++  let late = home; closed_tx.send_replace(true); std::thread::sleep(std::time::Duration::from_millis(200)); drop(late);
+m7053 KILLED ran=1 failed=1
+test the_home_is_free_the_moment_a_booted_stores_close_returns ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.33s
+thread 'the_home_is_free_the_moment_a_booted_stores_close_returns' (1271704) panicked at crates/loom/tests/close_releases_home.rs:44:9:
+== control (unmutated): loom boot_order any_other_error_is_returned_at_once_and_a_refusal_that_never_ends_fails_at_the_deadline  ran=1 failed=0
+== m7054 reclaim-retries-on-any-error-not-only-a-refusal-by-the-home  file=crates/loom/tests/boot_order.rs  filter=any_other_error_is_returned_at_once_and_a_refusal_that_never_ends_fails_at_the_deadline
+-  Err(error) if is_home_locked(&error) => {
++  Err(error) => {
+m7054 KILLED ran=1 failed=1
+test any_other_error_is_returned_at_once_and_a_refusal_that_never_ends_fails_at_the_deadline ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 58 filtered out; finished in 10.00s
+thread 'any_other_error_is_returned_at_once_and_a_refusal_that_never_ends_fails_at_the_deadline' (1275470) panicked at crates/loom/tests/boot_order.rs:396:5:
+  left: 1365223
+ right: 1
+EXIT-mutants=0
+EXIT=0

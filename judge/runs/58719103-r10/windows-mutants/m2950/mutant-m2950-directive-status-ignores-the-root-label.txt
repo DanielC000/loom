@@ -1,0 +1,16 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  mcp-directive-status-reads-a-workers-own-deliveries-by-root-label-across-turns-and-a-recycle-and-refuses-a-malformed-root  directive_status reads no deliveries beside a numeric currentTurnSeq on a worker never messaged, answers an error for a root that is not eight hex characters and none for a well-formed unknown one, finds a manager's message by its root label in either case and not by a different label naming the manager as sender and the worker as receiver with an earlier turn than the current one after a later message, shows a sibling worker only its own delivery, and shows a recycled successor its predecessor's delivery naming the predecessor as receiver  (14 checks, 51416ms)
+        x (3) a different label finds nothing -- expected [null,0] got [null,1]
+        x (4) and nothing of the first worker's message even by its label -- expected [0,[]] got [1,[{"root":"da341319","at":"2026-11-28T05:47:14.164Z","turnSeq":1,"msgId":"da341319-bd11-44bb-9f21-48fa76254445","fromSession":"c55220c9-ac62-491a-be05-25f1570729a1","receivedBy":"62af6fb7-fa02-4b5a-b342-5595d35bef28"}]]
+        ! Error: timed out waiting for the delivery of root cabe8dfa |     at waitFor (file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/8c9a1034043a/judge/lib/client.mjs:30:9) |     at async Object.run (file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/8c9a1034043a/judge/scenarios/b1-mcp-r10-directive.mjs:52:5) |     at async runScenarios (file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/8c9a1034043a/judge/lib/runner.mjs:278:9)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 14 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:43916) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] mcp-directive-status-reads-a-workers-own-deliveries-by-root-label-across-turns-and-a-recycle-and-refuses-a-malformed-root: kept <home>\AppData\Local\Temp\judge-failures\mcp-directive-status-reads-a-workers-own-deliveries-by-root-label-across-turns-a-1795844864700.log
+
+EXIT=1

@@ -1,0 +1,14 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  vault-write-never-commits-into-a-code-repo-it-is-nested-in-and-still-commits-a-vault-only-project  a project whose vault is a folder of its own code repo is refused at creation and commits nothing into that repo, a vault-only project commits its note, and a write while a git index lock is present is not committed but the next write after the lock is gone commits both files  (6 checks, 935ms)
+        x (2) a vault-only project commits its own note, with no collision refusal -- expected [true,true,null,true] got [true,false,"code-repo-collision",false]
+        ! Error: ENOENT: no such file or directory, open '/tmp/lj-TRLUjG/h/workspaces/vaultonly-9068-mwrummvz-3/.git/index.lock' |     at Object.writeFileSync (node:fs:2430:20) |     at Object.run (file://<home>/loom-0676103d-private/judge/scenarios/b1-fsgit-r4-vault.mjs:46:8) |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 6 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+
+--- stderr ---
+(node:9068) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

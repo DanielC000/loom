@@ -1,0 +1,14 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  merge-batch-retained-branch-with-an-unusable-hold-record-is-refused-naming-what-is-missing  a retained branch whose retain event records an assembled tip that is not a commit, or records no tip at all, is refused as held, naming the cause and leaving main and the branch alone  (13 checks, 106112ms)
+        x (unreadable) the review presents no late range and warns that the recorded tip could not be read as a commit -- expected [null,true] got [null,false]
+        x (unreadable) the confirm is refused as HELD naming the unreadable assembledTip, with main untouched and the branch at its tip -- expected [false,true,true,"963598e116f4f7889fe246cd4db3729c4d9c5a37",true] got [false,true,false,"963598e116f4f7889fe246cd4db3729c4d9c5a37",true]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 13 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+
+--- stderr ---
+(node:25468) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

@@ -1,0 +1,19 @@
+judge: target=unset elements=2 daemon=C:\Program Files\nodejs\node.exe <home>\.loom-worktrees\c36e8691-44d8-44ae-91ed-1bae3c632b33\rust-port\83bb2162aa1c\packages\daemon\.judge-mutant-m8699-control-identity-pty-r17-scenarios\index.js
+reference TS contract: primary main 011789bcace073c480903e597e6c820d759b50d5 (fix(orchestration): keep the parked notice for a resent wedged message), fork point 934382b4
+PASS  pty-message-queued-behind-a-human-draft-is-not-released-by-a-lone-esc-an-arrow-key-or-a-multi-line-paste-only-by-ctrl-c  a message queued while a human has an unsent draft reaches the engine only after the engine saw Ctrl-C, whether the draft was followed by a lone Esc or an arrow key or was a multi-line bracketed paste  (9 checks, 72943ms)
+PASS  pty-worker-flush-on-a-clean-composer-answers-composer-empty-and-writes-nothing-to-the-engine  worker_flush on an idle worker with nothing stranded answers ok:false composer-empty and the engine receives no byte before the next message's own paste  (3 checks, 29207ms)
+PASS  pty-platform-lead-first-turn-carries-the-dev-addendum-exactly-once-under-loom-dev-at-spawn-and-at-recycle  with LOOM_DEV=1 the first turn of a fresh Platform Lead and of its recycle successor each name the dev addendum once  (3 checks, 20873ms)
+PASS  pty-platform-lead-first-turn-carries-no-dev-addendum-without-loom-dev-at-spawn-and-at-recycle  without LOOM_DEV the first turn of a fresh Platform Lead and of its recycle successor never name the dev addendum  (3 checks, 21151ms)
+PASS  pty-kickoff-banner-warns-a-new-project-claim-only-on-a-board-of-more-than-ten-cards-and-never-on-a-conditional-or-quoted-claim-or-a-worker  a plain session whose agent brief says this is a new project with an empty board starts with the prompt-stale banner naming the live card count when the board holds 11 cards; the same brief on a 10-card board, a conditional or code-quoted claim on the 11-card board, and a worker's kickoff carry no banner  (27 checks, 63480ms)
+PASS  pty-merge-done-notice-of-a-confirm-pending-when-the-manager-recycled-reaches-the-successor-and-never-the-predecessor  a manager recycles while its worker's merge gate is held; when the gate passes the successor is handed the merge-done notice once and the predecessor none  (7 checks, 64804ms)
+PASS  pty-merge-rejected-notice-of-a-confirm-pending-when-the-manager-recycled-reaches-the-successor-and-never-the-predecessor  a manager recycles while its worker's merge gate is held; when the gate fails the successor is handed the merge-rejected notice once and the predecessor none  (7 checks, 63278ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+7/7 scenarios green, 59 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries, 336 s wall
+
+--- stderr ---
+(node:22084) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=0

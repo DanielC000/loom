@@ -1,0 +1,16 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  skill-adopt-writes-the-resolved-text-and-advances-a-pristine-reference-file-and-a-second-adopt-answers-409  after a boot that recorded the base of a reference file, a shipped change to it is taken by POST /adopt: the human-resolved SKILL.md is written and the pristine reference file advances, and a second adopt answers 409  (7 checks, 3714ms)
+        x (adopt, resolved text) the stored SKILL.md is the resolved text and the pristine reference file advanced to the shipped one -- expected ["---\nname: adoptmanual\ndescription: adoptmanual desc\n---\n\n# adoptmanual\n\nOriginal - user edit.\nNEW shipped SKILL.md line.\n","NEW adopt doctrine.\n"] got ["---\nname: adoptmanual\ndescription: adoptmanual desc\n---\n\n# adoptmanual\n\nOriginal - user edit.\nNEW shipped SKILL.md line.\n","OLD adopt doctrine.\n"]
+        x (adopt, reference only) the pristine reference file advanced -- expected "NEW adopt doctrine.\n" got "OLD adopt doctrine.\n"
+        x (adopt, second) a second adopt of the same skill answers 409 no update available -- expected [409,{"error":"no update available"}] got [200,{"name":"adoptref","content":"---\nname: adoptref\ndescription: adoptref desc\n---\n\n# adoptref\n\nBody.\n"}]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 7 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:6024) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] skill-adopt-writes-the-resolved-text-and-advances-a-pristine-reference-file-and-a-second-adopt-answers-409: kept <home>\AppData\Local\Temp\judge-failures\skill-adopt-writes-the-resolved-text-and-advances-a-pristine-reference-file-and--1796276889408.log
+
+EXIT=1

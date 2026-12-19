@@ -1,0 +1,16 @@
+RAM-GATE FreePhysicalMemory=1081580KB min=524288KB waited=1s at 2026-12-05T10:55:57.760Z
+# command: nice -n 10 bash ../r-37730ff8-f3-judge2.sh judge
+# cwd: <home>/loom-judge/r-37730ff8-f3
+# TMPDIR: <home>/loom-judge/r-37730ff8-f3-tmp
+# source sha: 1060d799c14a5c50ea5a80a85caff397e56de1d4 tree: a901675081557fe68d6aa74ae1e3fb0797760130
+# MemAvailable kB at start: 11278240
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+(node:1756665) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  gateway-tokens-lifecycle  a gateway token is minted with its plaintext once, listed without a secret, paused, rotated and hard-deleted  (17 checks, 260ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+1/1 scenarios green, 17 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+JUDGE-EXIT=0
+EXIT=0

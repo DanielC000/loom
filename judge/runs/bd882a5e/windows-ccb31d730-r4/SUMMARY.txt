@@ -1,0 +1,17 @@
+sourceTree=46486df9ea8ab4f7ce4fcab6fd5653e1fa392eef
+snapshotTree=3a336162d4bdd5bfbcc0e86994ea0a3f44d581c4
+jobsPlanned=1
+mode=cargo
+tag=cargo
+oses=windows
+packages=loom
+locked=true
+testFilter=recycle_settle::halted::hand_back
+expectTests=resume::tests::recycle_settle::halted::hand_back::a_hand_back_whose_completion_marker_cannot_be_filed_is_tried_again_and_files_everything_once,resume::tests::recycle_settle::halted::hand_back::the_watch_retries_a_refused_hand_back_marker_on_its_next_tick_and_files_everything_once,resume::tests::recycle_settle::halted::hand_back::a_reattempt_whose_hand_back_marker_cannot_be_filed_answers_the_store_fault,resume::tests::recycle_settle::halted::hand_back::an_already_retired_successor_of_a_dead_predecessor_with_an_unfinished_hand_back_is_reported,resume::tests::recycle_settle::halted::hand_back::a_store_fault_inside_a_recycle_answers_the_store_fault_through_the_tool,resume::tests::recycle_settle::halted::hand_back::a_reattempt_runs_on_a_tracked_task_that_a_stop_waits_for,resume::tests::recycle_settle::halted::hand_back::a_recycle_runs_on_a_tracked_task_that_a_stop_waits_for,resume::tests::recycle_settle::halted::hand_back::a_successor_brought_back_while_the_watch_waits_for_the_lineage_is_never_reclaimed
+expectOses=windows
+coverage=PARTIAL, the listed packages or filter only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+windows-cargo	EXIT=0	tests=8 passed, 0 failed, 0 ignored	fileSymlink=ok	dirSymlink=ok	junction=ok	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=ccb31d7305aa883d6f00098a0e7b1b540a210585	run=49086522404.1

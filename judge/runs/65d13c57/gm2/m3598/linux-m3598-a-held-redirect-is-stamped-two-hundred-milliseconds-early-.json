@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m3598-a-held-redirect-is-stamped-two-hundred-milliseconds-early",
+  "firstPass": "killed",
+  "scenario": "pty-message-delivered-on-its-own-first-write-carries-no-late-delivery-stamp-and-one-held-behind-two-turns-carries-the-time-it-was-sent",
+  "check": "the redirect's stamp is a whole ISO time no earlier than the daemon's last event before the call and no later than its own -- 2026-12-19T04:15:09.011Z <= 2026-12-19T04:15:08.822Z <= 2026-12-19T04:15:09.022Z",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the redirect's stamp is a whole ISO time no earlier than the daemon's last event before the call and no later than its own -- 2026-12-19T04:16:37.672Z <= 2026-12-19T04:16:37.484Z <= 2026-12-19T04:16:37.685Z",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the redirect's stamp is a whole ISO time no earlier than the daemon's last event before the call and no later than its own -- 2026-12-19T04:18:06.324Z <= 2026-12-19T04:18:06.134Z <= 2026-12-19T04:18:06.335Z",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "bb1711994ec15fe2dafec659605b8b0c5249fe38",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-19T04:13:46.974Z"
+ }
+]

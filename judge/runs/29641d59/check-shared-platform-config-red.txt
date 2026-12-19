@@ -1,0 +1,6 @@
+RAM-GATE FreePhysicalMemory=3610572KB min=2621440KB waited=83s at 2026-12-11T23:26:00.397Z
+(node:7560) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+shared scenario writes the platform config (make it own): merge-batch-retry-keeps-its-gate-slot-so-a-merge-queued-from-another-project-waits-behind-it
+shared scenario writes the platform config (make it own): rest-platform-config
+EXIT=1

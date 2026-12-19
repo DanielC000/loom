@@ -1,0 +1,12 @@
+diff --git a/crates/loom/src/shutdown_marker.rs b/crates/loom/src/shutdown_marker.rs
+index 3d538b39f..3484b583c 100644
+--- a/crates/loom/src/shutdown_marker.rs
++++ b/crates/loom/src/shutdown_marker.rs
+@@ -121,6 +121,7 @@ fn store(home: &Path, ticket: u64, text: &str, detail: &str, guard: &Guard) {
+     if newest.get(&path).is_some_and(|&seen| seen > ticket) {
+         return;
+     }
++    let _ = std::fs::create_dir_all(home);
+     if let Some(why) = refusal(guard) {
+         tracing::warn!("{why} (shutdown marker NOT written: {detail})");
+         return;

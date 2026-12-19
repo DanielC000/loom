@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7142-the-context-renudge-ignores-the-cadence",
+  "firstPass": "killed",
+  "scenario": "db-context-watcher-nudge-state-persists-across-a-restart-paces-the-renudge-by-the-cadence-and-escalates-once-at-the-cap",
+  "check": "inside the cadence a 5-minute-old nudge is not repeated, a planted-escalated manager is silent, a 60-minute cadence holds a 30-minute-old one -- expected [0,0,0,0,0] got [2,0,0,0,1]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "inside the cadence a 5-minute-old nudge is not repeated, a planted-escalated manager is silent, a 60-minute cadence holds a 30-minute-old one -- expected [0,0,0,0,0] got [2,0,0,0,1]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "inside the cadence a 5-minute-old nudge is not repeated, a planted-escalated manager is silent, a 60-minute cadence holds a 30-minute-old one -- expected [0,0,0,0,0] got [2,0,0,0,1]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "036132dfe417d0a56b6d46e7a554f5b6bcc36c60",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-12T17:19:12.548Z"
+ }
+]

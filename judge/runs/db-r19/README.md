@@ -1,0 +1,33 @@
+# DB B1 round 19 (card cccf796c, p3 mapping lane): evidence
+
+Rows are in `judge/traceability/b1-db-round20.tsv`. `b1-db-round19.tsv` was already taken on this branch by another lane's mainline-watch row, so this lane's rows take the next free number of the `db` family.
+
+## What each folder is
+
+| folder or file | what it holds |
+| --- | --- |
+| `scenarios/` | the three round scenarios on judgebox (Linux), commit `f16678d4b687fec0b7fefb0e06aebdf1f0b03c9e` (tree `5b8149f9`), 3 of 3 green |
+| `mutants/` | m7012 to m7023 plus the identity control on judgebox, same commit: 12 of 12 killed, rule 3 confirmed, control green |
+| `windows-scenarios.txt`, `windows-mutants.txt`, `windows-mutants-report.json`, `windows-mutant-logs/` | the same scenarios and mutants on this Windows host at the clean committed tip `1e675f01eb365c2e64febd3eff4def672ad7ddba`: 3 of 3 green, 12 of 12 killed with rule 3. The run used `--only`, so no control ran in that leg (the summary line says so) |
+| `seeded-withhold-with-check/`, `seeded-withhold-old-soft-wait/` | the RED proof of the `bootedWithheld` change, scenario `db-recycle-resolved-a-stranded-across-restart-record-naming-the-real-successor-is-not-an-open-alert` |
+| `seeded-withhold-*-other-scenario/` | the same two seeded trees on the scenario `db-recycle-resolved-an-unresolved-alert-naming-the-real-successor-is-resolved-by-a-clean-recycle`: both red (see below) |
+
+The seeded trees are unreferenced commits built with a temporary index, no branch moved: `3a0dcb999a02bd6211cfa0f4036dede48bb63e16` (tree `d2a112ea`) is the round tip with ONE seed, `withholdSessionStart` in `judge/lib/never-started.mjs` no longer writes its marker file (`fs.writeFileSync(file, "");` became `void file;`), so every engine sends SessionStart; `d50f29d231144598484f42c5dc78630fbe767fe0` (tree `8b44a04d`) is the same seed with `bootedWithheld` put back to its old soft form (`waitFor(...).catch(() => null)`, no check).
+
+## Soft-wait audit (kickoff item 1): a soft wait whose fact is never re-asserted
+
+Scope read: every `.catch(() => null/undefined/false)` wait and every `softWait`/`softBoot` use in `judge/scenarios/b1-db-r*.mjs` and `judge/lib` (about 70 sites), each followed to the lines after it.
+
+**One clear vacuous pattern, fixed:** `bootedWithheld` (`judge/lib/never-started.mjs`, 14 callers in the DB rounds) waited softly for the engine to have withheld SessionStart and never said so when it had not. A scenario that then asserts only an ABSENCE (no resolved event, the planted record untouched) passes the same way when the successor was never silent. The wait is now a failed check, `(setup) the engine withheld SessionStart`. RED proof: with the seeded no-op withhold, the scenario `...a-stranded-across-restart-record-naming-the-real-successor-is-not-an-open-alert` PASSES with the old soft wait (`seeded-withhold-old-soft-wait`, EXIT=0) and FAILS on that check with the new one (`seeded-withhold-with-check`, EXIT=1). On the other seeded scenario (`...-is-resolved-by-a-clean-recycle`) both versions are red: the old one by a downstream assertion (`exactly one resolved event names the successor`), the new one at the root with the precise label, so the check never turns a green into a red where the downstream lines already caught the state. The seed is a judge-lib one, so no product mutant can kill the check: it is a precondition of the harness, not a product assertion.
+
+**Every other site re-asserts its fact afterwards** (the wait is only there to let the daemon settle before an exact read, and a missed wait fails that read): `b1-db-r1-misc` L241 (the legacy op's state), `r4-firstrun` L16/L27 (the marker, the lead), `r4-fleet` L32 (the alert event count), `r4-companion` L11 (`!!marker`), `r5-queued` L25/26/44/50/51/89/124/125/150/153 (each followed by a count and a delivered-mark equality), `r6-killedit` L47/L83, `r7-reconcile` L52 (a `merge_done` count the next line asserts), `r7-recycle` L64/140/147/163/177, `r7-retire` L41 (`wake_fired` count), `r8-barred` L47, `r8-chain` L14/L38 (the `withheld` value in the next `c.eq`), `r8-dies` L78, `r8-redrive` L26/27, `r10-retired` (every `softWait`/`softBoot` is followed by an equality on the same event or row), `r11-halted` L56, `r14-halted` L20, `r14-wakes` L20, `r15-wakes` L16 (exact notice counts), `r17-halted`, `r17-resolved` (each followed by a read of the same events, or a `c.check` on the helper's result), `r17-scheduler` L20 (the sibling's fire count is the control), `r18-strand` (fixed in round 18).
+
+**Not audited, listed:** `judge/lib/park.mjs` `parkAndWait` and `stopAndWait` are soft by design ("the caller asserts the row afterwards"); their callers are the park family and `b1-fsgit-r18-boot-snapshot.mjs`, outside the DB rounds.
+
+## Not done and named gaps
+
+- Fix round (review 7a8609e6): the delivery lines of `companion-boot-preflag-group-dm` are not adapter-bound after all. The boot scenario now writes each of the four rows' chat as its home (`PUT /api/companion/home`) after both boots; the refusal naming the flag, or the acceptance, comes from the same predicate `deliverReply` asks. Mutants m7024-m7026 were added. Evidence: `fix-scenarios/` (3 of 3 green) and `fix-mutants/` (m7012-m7026 and the control, all OK, rule 3) on judgebox, commit `27bc6844326602511cacfda951bb5224820742a0` (tree `fe85c97e`). The Windows legs earlier in this folder predate the fix round; the Windows leg of the changed scenario and m7024-m7026 is `fix-windows-scenarios.txt` (3 of 3 green) and `fix-windows-mutants.txt` with `fix-windows-mutants-report.json` and `fix-windows-mutant-logs/` (m7024-m7026 killed with rule 3, control run over the boot scenario only, green), both run at the clean tip 1c85763eae189d07653bfd5b8f69671ddb9428ad (before the merge of rust-port).
+- Still `Not asserted` in the row note, with the reason: the pairing redemption (section B, a telegram inbound is needed), the spies on the writer, and the `deliverReply` result and adapter send, because the home write reads the stored binding and not the gateway's in-memory routing map.
+- The boot scenario's read of the two spared rows relies on the boot building the companions' gateways in config order; the judge waits for the last row first. A product that built them in another order could make the spared-rows read early (a false green on an over-flagging bug), never a false red.
+- The Linux legs ran on the box's git 2.43. No scenario here needs git 2.38.
+- A failed first mutants request (`--mutants m7012,...` without a trailing `*`: "no mutant matches") left its run folder `r-5b8149f9eec81bf393470d687b95a2406684de4e-70979755` under `~/loom-judge/` on the box. It holds no process and is removed by `ssh-run --gc` after 24 hours.

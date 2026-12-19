@@ -1,0 +1,134 @@
+[
+ {
+  "id": "m3981-unattributed-counts-tasked-sessions-too",
+  "firstPass": "killed",
+  "scenario": "rest-usage-history-task-partition-puts-each-session-in-exactly-one-of-task-overhead-and-unattributed",
+  "check": "(3) the plain session's usage is the whole unattributed bucket -- expected {\"samples\":1,\"inputTokens\":800,\"outputTokens\":100,\"cacheCreationTokens\":0,\"cacheReadTokens\":0,\"costUsd\":0.0039,\"cacheHitRatio\":0} got {\"samples\":4,\"inputTokens\":7800,\"outputTokens\":1700,\"cach",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(3) the plain session's usage is the whole unattributed bucket -- expected {\"samples\":1,\"inputTokens\":800,\"outputTokens\":100,\"cacheCreationTokens\":0,\"cacheReadTokens\":0,\"costUsd\":0.0039,\"cacheHitRatio\":0} got {\"samples\":4,\"inputTokens\":7800,\"outputTokens\":1700,\"cach",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(3) the plain session's usage is the whole unattributed bucket -- expected {\"samples\":1,\"inputTokens\":800,\"outputTokens\":100,\"cacheCreationTokens\":0,\"cacheReadTokens\":0,\"costUsd\":0.0039,\"cacheHitRatio\":0} got {\"samples\":4,\"inputTokens\":7800,\"outputTokens\":1700,\"cach",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-02T03:30:47.888Z"
+ },
+ {
+  "id": "m3982-session-roles-always-null",
+  "firstPass": "killed",
+  "scenario": "rest-usage-history-task-partition-puts-each-session-in-exactly-one-of-task-overhead-and-unattributed",
+  "check": "(5) bySession reports each session with its role, tokens and cache hit ratio -- expected {\"244a84ab-009b-436c-a0f8-629f39b659e3\":{\"role\":\"manager\",\"samples\":1,\"inputTokens\":5000,\"cacheHitRatio\":0},\"da571e56-bb18-4003-a466-4f12134b4e98\":{\"role\":\"worker\",\"samples\":1,\"inputTokens\":2",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(5) bySession reports each session with its role, tokens and cache hit ratio -- expected {\"491ad8b3-637b-458d-9273-68e59274ea21\":{\"role\":\"manager\",\"samples\":1,\"inputTokens\":5000,\"cacheHitRatio\":0},\"797fc69f-8b81-48d2-9d14-e8cd96684b86\":{\"role\":\"worker\",\"samples\":1,\"inputTokens\":2",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(5) bySession reports each session with its role, tokens and cache hit ratio -- expected {\"c0d18bd5-699a-4c7c-9f3b-d0bfe7c7e5f3\":{\"role\":\"manager\",\"samples\":1,\"inputTokens\":5000,\"cacheHitRatio\":0},\"88f4b1a4-fe88-4bfa-8df8-d75fa92bae36\":{\"role\":\"worker\",\"samples\":1,\"inputTokens\":2",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-02T03:30:47.888Z"
+ },
+ {
+  "id": "m3987-media-sent-to-nobody-is-replayed-on-attach",
+  "firstPass": "killed",
+  "scenario": "ws-companion-send-media-with-no-viewer-attached-reports-sent-pushes-nothing-and-is-not-replayed-or-recorded",
+  "check": "(2) that viewer's only media frame is the second file, never the one sent while nobody was attached -- expected [{\"type\":\"media\",\"chatId\":\"bdb04b5d-91c5-46ec-9225-74851429617d\",\"data\":\"c2Vjb25kIGltYWdlIGJ5dGVz\",\"mimeType\":\"image/png\",\"fileName\":\"second.png\"}] got [{\"type\":\"media\",\"chatId\":\"bdb04b5d-91c",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(2) that viewer's only media frame is the second file, never the one sent while nobody was attached -- expected [{\"type\":\"media\",\"chatId\":\"95cb882d-227a-4747-b4fd-57cfda0c34fd\",\"data\":\"c2Vjb25kIGltYWdlIGJ5dGVz\",\"mimeType\":\"image/png\",\"fileName\":\"second.png\"}] got [{\"type\":\"media\",\"chatId\":\"95cb882d-227",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(2) that viewer's only media frame is the second file, never the one sent while nobody was attached -- expected [{\"type\":\"media\",\"chatId\":\"def86a0e-bca1-43b9-9bed-6a1d1c0d696f\",\"data\":\"c2Vjb25kIGltYWdlIGJ5dGVz\",\"mimeType\":\"image/png\",\"fileName\":\"second.png\"}] got [{\"type\":\"media\",\"chatId\":\"def86a0e-bca",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-02T03:30:47.888Z"
+ }
+]

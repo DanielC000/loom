@@ -1,0 +1,45 @@
+RAM-GATE FreePhysicalMemory=26440052KB min=524288KB waited=0s at 2026-12-19T16:08:53.814Z
+# source sha (git get-tar-commit-id of the uploaded archive): 265301ff19024798fc7185c5d35b3e5ef4c6c9e4
+# leg: fmt  args: 
+DISK-FREE-KB 122314176
+MEM MemAvailable: 11354568 kB
+Diff in <home>/loom-judge/8e5b85c0-r2/tree-fmt/crates/loom/src/boot/pin_tests/deny_roots.rs:34:
+ 
+ async fn boot(scene: &Scene) -> (String, Vec<Step>) {
+     let (log, _capture) = capture();
+-    let prepared = prepare_with(&scene.env, &BootProgress::default(), || {}, || {}).await.unwrap_or_else(|e| unreachable!("the boot was refused: {e:#}"));
++    let prepared = prepare_with(&scene.env, &BootProgress::default(), || {}, || {})
++        .await
++        .unwrap_or_else(|e| unreachable!("the boot was refused: {e:#}"));
+     let trace = prepared.trace.clone();
+     prepared.store.close().await;
+     (log.text(), trace)
+Diff in <home>/loom-judge/8e5b85c0-r2/tree-fmt/crates/loom/src/boot.rs:224:
+ 
+ impl DenyRoots {
+     fn of(env: &Env) -> Self {
+-        Self { home: env.home.clone(), config_dir: daemon_claude_config_dir(env), platform: EnvPlatform::current(), allow_unsafe: env.allow_unsafe_deny_roots }
++        Self {
++            home: env.home.clone(),
++            config_dir: daemon_claude_config_dir(env),
++            platform: EnvPlatform::current(),
++            allow_unsafe: env.allow_unsafe_deny_roots,
++        }
+     }
+ 
+     /// The home line first, then the config-dir line, each only when its root is unsafe. The home is judged raw and then by its unfolded realpath.
+Diff in <home>/loom-judge/8e5b85c0-r2/tree-fmt/crates/loom-engine/src/lib.rs:77:
+ };
+ pub use modes::{CliPermissionMode, LandedMode};
+ pub use permission_rules::{
+-    assert_glob_safe_root, claude_absolute_glob, claude_absolute_glob_forms, claude_absolute_rules, claude_config_dir_unsafe_deny_root_boot_line,
+-    loom_home_unsafe_deny_root_boot_line, union_deny, unsafe_glob_root_reason, RuleTool, UnsafeDenyRoot, ALLOW_UNSAFE_DENY_ROOTS_ENV_VAR,
++    assert_glob_safe_root, claude_absolute_glob, claude_absolute_glob_forms, claude_absolute_rules,
++    claude_config_dir_unsafe_deny_root_boot_line, loom_home_unsafe_deny_root_boot_line, union_deny, unsafe_glob_root_reason, RuleTool,
++    UnsafeDenyRoot, ALLOW_UNSAFE_DENY_ROOTS_ENV_VAR,
+ };
+ pub use project_work_dir::{project_work_dir, ProjectIdRefused};
+ pub use quote::Unquotable;
+EXIT-fmt=1
+EXIT=1
+EXIT=0

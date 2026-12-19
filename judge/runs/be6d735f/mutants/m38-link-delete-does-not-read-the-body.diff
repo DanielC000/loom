@@ -1,0 +1,15 @@
+# test: -p loom-gateway --lib link_routes::
+diff --git a/a/crates/loom-gateway/src/link_routes.rs b/b/crates/loom-gateway/src/link_routes.rs
+index ee2dc91..d8ff6fa 100644
+--- a/a/crates/loom-gateway/src/link_routes.rs
++++ b/b/crates/loom-gateway/src/link_routes.rs
+@@ -75,9 +75,6 @@ pub async fn delete(
+     headers: axum::http::HeaderMap,
+     body: axum::body::Body,
+ ) -> Response {
+-    if let Err(refusal) = object_body(&headers, body).await {
+-        return *refusal;
+-    }
+     match state.store.project_link_delete(id).await {
+         Ok(()) => Json(json!({ "ok": true })).into_response(),
+         Err(e) => ApiError::from_error(&e).into_response(),

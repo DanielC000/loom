@@ -1,0 +1,90 @@
+[
+ {
+  "id": "m3095-a-held-gate-notice-is-written-into-the-busy-worker-at-once",
+  "firstPass": "killed",
+  "scenario": "db-a-a-gate-completion-notice-held-for-a-busy-worker-also-cancels-the-fallback-wake",
+  "check": "the notice's first bytes reach the worker's terminal only after its sleeping turn has ended, none having been written into the turn -- [\"boot\",\"hook-start\",\"hook\",\"stdin-raw\",\"stdin-raw\",\"stdin-raw\",\"",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the notice's first bytes reach the worker's terminal only after its sleeping turn has ended, none having been written into the turn -- [\"boot\",\"hook-start\",\"hook\",\"stdin-raw\",\"stdin-raw\",\"stdin-raw\",\"",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the notice's first bytes reach the worker's terminal only after its sleeping turn has ended, none having been written into the turn -- [\"boot\",\"hook-start\",\"hook\",\"stdin-raw\",\"stdin-raw\",\"stdin-raw\",\"",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-11-29T21:16:37.093Z"
+ },
+ {
+  "id": "m3096-a-held-wake-is-written-into-the-busy-manager-at-once",
+  "firstPass": "killed",
+  "scenario": "db-a-wake-that-fires-while-its-session-is-busy-is-stored-and-delivered-at-the-turn-end",
+  "check": "the wake's first bytes reach the manager's terminal only after its sleeping turn has ended, none having been written into the turn -- [\"boot\",\"hook-start\",\"hook\",\"stdin-raw\",\"stdin-raw\",\"stdin-raw\",\"s",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the wake's first bytes reach the manager's terminal only after its sleeping turn has ended, none having been written into the turn -- [\"boot\",\"hook-start\",\"hook\",\"stdin-raw\",\"stdin-raw\",\"stdin-raw\",\"s",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the wake's first bytes reach the manager's terminal only after its sleeping turn has ended, none having been written into the turn -- [\"boot\",\"hook-start\",\"hook\",\"stdin-raw\",\"stdin-raw\",\"stdin-raw\",\"s",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-11-29T21:16:37.093Z"
+ }
+]

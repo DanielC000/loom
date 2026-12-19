@@ -1,0 +1,25 @@
+RAM-GATE FreePhysicalMemory=4510200KB min=524288KB waited=0s at 2026-12-06T02:53:11.709Z
+# MemAvailable=11203580kB min=6815744kB
+# source sha (git get-tar-commit-id of the uploaded archive): ae53251cc75ee8294ff493beec2356948de7ee2a
+# leg: stale-unlocked
+# rustc 1.99.0 (b940084d7 2026-09-28)
+# patched copy: crates/loom-gateway/Cargo.toml gains itoa = "1"; Cargo.lock untouched (stale)
+# patched copy: --locked dropped from the alias, cargo metadata and the workspace check
+# Cargo.lock sha256 at HEAD: 7e427a1997e982b40d950ea2a30f99476cd8051204c70a76a77e492b3ac4b85e
++ nice -n 10 cargo xtask ci -j 4
+xtask check: ok
+xtask ci: cargo check --locked --workspace: ok
+xtask ci: cargo check -p loom-gateway alone: ok
+xtask ci cargo steps: ok
+    Checking tokio-rustls v0.26.6
+    Checking rcgen v0.14.11
+    Checking xtask v0.0.0 (<home>/loom-judge/r-d73f0bd5-r1/tree-stale-unlocked/xtask)
+    Checking loom-gateway v0.0.0 (<home>/loom-judge/r-d73f0bd5-r1/tree-stale-unlocked/crates/loom-gateway)
+    Checking loom v0.0.0 (<home>/loom-judge/r-d73f0bd5-r1/tree-stale-unlocked/crates/loom)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 5.33s
+Cargo.lock differs from HEAD at the end of `xtask ci`: a step rewrote it. HEAD is the commit the run started from (on a box archive, the snapshot commit made after unpacking), so this proves no step of this run changed the lock, not that the shipped lock was fresh; the `--locked` steps prove that
+# Cargo.lock sha256 after the run: cdff74372e2d8bd8895628da20556107770b3b0e24efa15bbe6bd9db44925bcf
+# git status of the copy after the run:
+ M Cargo.lock
+EXIT=1
+EXIT=0

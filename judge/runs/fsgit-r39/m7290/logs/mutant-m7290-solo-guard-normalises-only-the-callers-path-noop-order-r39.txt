@@ -1,0 +1,16 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-6f2189ea9ff371f026b5f807d59aeed3ef37b047-3a3e1fb7-lane2/packages/daemon/.judge-mutant-m7290-solo-guard-normalises-only-the-callers-path-noop-order-r39/index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+PASS  landing-advances-the-watermark-after-a-no-op-rebind-to-the-trailing-separator-spelling-and-back-to-the-plain-repo-while-the-gate-runs  a landing that began after a no-op PATCH to the trailing-separator spelling, whose project is PATCHed back to the plain repo while its gate runs, merges and advances the watermark  (9 checks, 48052ms)
+FAIL  landing-advances-the-watermark-when-the-repopath-is-rebound-to-its-trailing-separator-spelling-while-the-gate-runs  a landing on a seeded project that is PATCHed to the same repo with a trailing separator while its gate runs merges and advances the watermark to the landed tip  (7 checks, 49546ms)
+        x the watermark advanced from the seed tip to the landed tip -- expected [true,true,{"branch":"master","sha":"25673d193883f1e58b4f6e1845bb00f2001f6e16"}] got [true,false,{"branch":"master","sha":"99647e517fc1a955ebcbcd330af213c4c0f7f0bf"}]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+1/2 scenarios green (stopped at first red: --bail), 16 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:1204711) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] landing-advances-the-watermark-when-the-repopath-is-rebound-to-its-trailing-separator-spelling-while-the-gate-runs: kept <home>/loom-judge/r-6f2189ea9ff371f026b5f807d59aeed3ef37b047-3a3e1fb7/out-kept-failures/landing-advances-the-watermark-when-the-repopath-is-rebound-to-its-trailing-sepa-1797153482019.log
+
+EXIT=1

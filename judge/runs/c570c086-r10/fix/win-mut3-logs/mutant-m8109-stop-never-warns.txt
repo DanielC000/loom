@@ -1,0 +1,16 @@
+judge: target=unset elements=2 daemon=C:\Program Files\nodejs\node.exe <home>\.loom-worktrees\c36e8691-44d8-44ae-91ed-1bae3c632b33\rust-port\039f51dfe346\packages\daemon\.judge-mutant-m8109-stop-never-warns\index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+FAIL  mcp-worker-stop-of-a-large-unconfirmed-kickoff-warns-and-still-stops-and-no-other-stop-warns  worker_stop answers stopped true with an advisory kickoffConfirmPendingWarning naming the kickoff size when the large kickoff was unconfirmed, and carries no warning for an ordinary held kickoff or for a worker whose first turn ran  (9 checks, 36671ms)
+        x (2) it carries an advisory warning naming the kickoff's own character count -- {"stopped":true}
+        x (2) the warning names the window in seconds and says it is advisory
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 9 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:3856) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] mcp-worker-stop-of-a-large-unconfirmed-kickoff-warns-and-still-stops-and-no-other-stop-warns: kept <home>\AppData\Local\Temp\judge-failures\mcp-worker-stop-of-a-large-unconfirmed-kickoff-warns-and-still-stops-and-no-othe-1797511276076.log
+
+EXIT=1

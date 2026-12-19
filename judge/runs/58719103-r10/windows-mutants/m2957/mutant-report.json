@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m2957-end-me-files-no-refusal-event",
+  "firstPass": "killed",
+  "scenario": "mcp-end-me-refuses-while-an-inbound-message-is-queued-or-a-worker-is-live-and-records-each-outcome",
+  "check": "(2) one end_me_refused event names the reason and the pending count -- expected [[\"queued-inbound\",1]] got []",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(2) one end_me_refused event names the reason and the pending count -- expected [[\"queued-inbound\",1]] got []",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(2) one end_me_refused event names the reason and the pending count -- expected [[\"queued-inbound\",1]] got []",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "115847ceb422c100f9616e9f6a5506e6352c24ad",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T05:26:06.710Z"
+ }
+]

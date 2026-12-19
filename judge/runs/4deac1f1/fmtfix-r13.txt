@@ -1,0 +1,218 @@
+RAM-GATE FreePhysicalMemory=7516340KB min=524288KB waited=0s at 2026-12-17T01:35:18.061Z
+# MemAvailable=11314440kB min=6815744kB
+# source sha (git get-tar-commit-id of the uploaded archive): 44ecbb31ef9d5c85f1d9ee00ebe99920f44b1a19
+# leg: fmtfix  args: 
+# rustc 1.99.0 (b940084d7 2026-09-28)
++ cargo fmt --all
+FMT-PATCH-BYTES=11822
+diff --git a/crates/loom-engine/src/claude_usage.rs b/crates/loom-engine/src/claude_usage.rs
+index c9af3d4..beaa49d 100644
+--- a/crates/loom-engine/src/claude_usage.rs
++++ b/crates/loom-engine/src/claude_usage.rs
+@@ -549,7 +549,9 @@ impl Snapshot {
+         match self {
+             Self::Missing => false,
+             Self::Held(_) => true,
+-            Self::Text(text) => serde_json::from_str::<Value>(text).is_ok_and(|state| state.get("lastRateLimitAt").is_some_and(|hit| !hit.is_null())),
++            Self::Text(text) => {
++                serde_json::from_str::<Value>(text).is_ok_and(|state| state.get("lastRateLimitAt").is_some_and(|hit| !hit.is_null()))
++            }
+         }
+     }
+ 
+diff --git a/crates/loom-gateway/src/lib.rs b/crates/loom-gateway/src/lib.rs
+index 21738ba..04d3f82 100644
+--- a/crates/loom-gateway/src/lib.rs
++++ b/crates/loom-gateway/src/lib.rs
+@@ -84,8 +84,8 @@ pub use skills_routes::SkillsContext;
+ pub use stop::Stop;
+ pub use tier::{Gateway, RouteEntry, Verb, FALLBACK_PATTERN};
+ pub use token_sockets::{Refused, Registration, TokenChange, TokenSockets, CLOSE_POLICY_VIOLATION};
+-pub use usage_control::{HoldCleared, NoUsageControl, UsageControl};
+ pub use trust::{is_trust_tier_hook_active, resolve_remote_trust, ListenerMark, RemoteTrust};
++pub use usage_control::{HoldCleared, NoUsageControl, UsageControl};
+ pub use web::WebDist;
+ 
+ #[derive(Clone)]
+diff --git a/crates/loom-gateway/src/usage_routes/tests.rs b/crates/loom-gateway/src/usage_routes/tests.rs
+index 4a2ffd9..95ffc8c 100644
+--- a/crates/loom-gateway/src/usage_routes/tests.rs
++++ b/crates/loom-gateway/src/usage_routes/tests.rs
+@@ -55,7 +55,8 @@ async fn a_global_clear_answers_cleared_and_how_many_sessions_were_resumed() {
+ /// A record that cannot be cleared reaches the human as its own text with a non-2xx, so the button does not fail silently while the gate stays held.
+ #[tokio::test]
+ async fn a_global_clear_that_cannot_drop_the_record_answers_its_text_and_not_a_success() {
+-    let control = Arc::new(Recording { refusal: Some("the record is a directory with contents and is not removed".into()), ..Recording::default() });
++    let control =
++        Arc::new(Recording { refusal: Some("the record is a directory with contents and is not removed".into()), ..Recording::default() });
+     let r = rig(&control).await;
+     let (status, body) = r.call("POST", "/api/usage/clear-hold", "").await;
+     assert_eq!(status, StatusCode::INTERNAL_SERVER_ERROR);
+diff --git a/crates/loom/src/rate_limit/cap.rs b/crates/loom/src/rate_limit/cap.rs
+index d17d96e..4beb698 100644
+--- a/crates/loom/src/rate_limit/cap.rs
++++ b/crates/loom/src/rate_limit/cap.rs
+@@ -91,17 +91,13 @@ impl<H: RateLimitHost> CapHandler<H> {
+             now_ms as f64,
+             &rl,
+         );
+-        self.store
+-            .session_set_loop_breaker_state(session_id.to_owned(), Some(decision.last_cap_at.clone()), decision.recap_count)
+-            .await?;
++        self.store.session_set_loop_breaker_state(session_id.to_owned(), Some(decision.last_cap_at.clone()), decision.recap_count).await?;
+ 
+         let armed = arm_record(&self.usage, now_ms, decision.global_resets_at_seconds).await;
+         if let Err(error) = &armed {
+             tracing::error!(session = session_id, class = error.label(), kind = ?error.kind(), %error, "[rate-limit] the usage record could not be armed; the session is parked all the same");
+         }
+-        self.store
+-            .event_append(event(session_id, "usage_latch_armed", armed_detail(decision.global_resets_at_seconds, &armed)))
+-            .await?;
++        self.store.event_append(event(session_id, "usage_latch_armed", armed_detail(decision.global_resets_at_seconds, &armed))).await?;
+ 
+         let resets = decision.resolved_resets_at_seconds.map_or_else(|| "none".to_owned(), |seconds| seconds.to_string());
+         let (source, type_label) = (decision.source.as_str(), &decision.type_label);
+diff --git a/crates/loom/src/rate_limit/cap/tests.rs b/crates/loom/src/rate_limit/cap/tests.rs
+index 65afd8a..20e4e38 100644
+--- a/crates/loom/src/rate_limit/cap/tests.rs
++++ b/crates/loom/src/rate_limit/cap/tests.rs
+@@ -19,7 +19,11 @@ fn a_failed_write_is_tried_once_more_and_the_second_answer_stands() {
+     let calls = Cell::new(0);
+     let result = record_with_one_retry(|| {
+         calls.set(calls.get() + 1);
+-        if calls.get() == 1 { Err(write_error()) } else { Ok(Some(7)) }
++        if calls.get() == 1 {
++            Err(write_error())
++        } else {
++            Ok(Some(7))
++        }
+     });
+     assert_eq!((calls.get(), result.unwrap()), (2, Some(7)));
+ }
+diff --git a/crates/loom/src/rate_limit/clear.rs b/crates/loom/src/rate_limit/clear.rs
+index 3efcf9a..446347d 100644
+--- a/crates/loom/src/rate_limit/clear.rs
++++ b/crates/loom/src/rate_limit/clear.rs
+@@ -107,7 +107,9 @@ impl<H: RateLimitHost + 'static> Inner<H> {
+                     resumed += usize::from(was_resumed);
+                     self.note(&row.id, "rate_limit_recovered", "manual_global_clear").await;
+                 }
+-                Err(error) => tracing::error!(session = %row.id, %error, "[usage] a parked session was not fully cleared; the others still are"),
++                Err(error) => {
++                    tracing::error!(session = %row.id, %error, "[usage] a parked session was not fully cleared; the others still are")
++                }
+             }
+         }
+         if had_latch {
+@@ -127,7 +129,8 @@ impl<H: RateLimitHost + 'static> Inner<H> {
+ 
+     async fn clear_session(&self, id: &str) -> Result<(), String> {
+         let Some(session) = self.store.session_get(id.to_owned()).await.map_err(|error| error.to_string())? else { return Ok(()) };
+-        let was_parked = session.rate_limited_until.is_some() || session.rate_limit_deadline.is_some() || session.rate_limit_bailed_at.is_some();
++        let was_parked =
++            session.rate_limited_until.is_some() || session.rate_limit_deadline.is_some() || session.rate_limit_bailed_at.is_some();
+         let had_latch = self.had_hit().await;
+         if let Err(message) = self.drop_record().await {
+             tracing::error!(session = id, %message, "[usage] the session's clear refused: the usage record could not be cleared, so its park was left as it was");
+diff --git a/crates/loom/src/rate_limit/tests/cap.rs b/crates/loom/src/rate_limit/tests/cap.rs
+index 77806ef..5f8deda 100644
+--- a/crates/loom/src/rate_limit/tests/cap.rs
++++ b/crates/loom/src/rate_limit/tests/cap.rs
+@@ -37,7 +37,10 @@ async fn e1_the_first_arm_files_the_own_and_merged_weekly_reset_and_a_no_reset_h
+     handler(&fx).handle("c", &cap(None), NOW_MS as i64 + HOUR_MS).await.unwrap();
+     let armed = events(&fx.store, "usage_latch_armed").await;
+     let first = detail_of(&armed[0]);
+-    assert_eq!((&first["resetsAtSeconds"], &first["mergedResetsAtSeconds"]), (&json!(seconds(weekly) as i64), &json!(seconds(weekly) as i64)));
++    assert_eq!(
++        (&first["resetsAtSeconds"], &first["mergedResetsAtSeconds"]),
++        (&json!(seconds(weekly) as i64), &json!(seconds(weekly) as i64))
++    );
+     assert!(first["resetsAtSeconds"].is_i64() && first["mergedResetsAtSeconds"].is_i64(), "an integer, never 1797336000.0: {first}");
+     assert_eq!(detail_of(&armed[1]), json!({ "mergedResetsAtSeconds": seconds(weekly) as i64 }), "the own reset is omitted, never null");
+ }
+diff --git a/crates/loom/src/rate_limit/tests/clear.rs b/crates/loom/src/rate_limit/tests/clear.rs
+index d23dc0c..16120ad 100644
+--- a/crates/loom/src/rate_limit/tests/clear.rs
++++ b/crates/loom/src/rate_limit/tests/clear.rs
+@@ -58,7 +58,10 @@ async fn a_global_clear_drops_the_record_clears_every_parked_or_bailed_row_and_r
+     assert_eq!(recovered.len(), 4);
+     let latch = events(&fx.store, "usage_latch_cleared").await;
+     assert_eq!(latch.len(), 1);
+-    assert_eq!((latch[0].manager_session_id.as_str(), latch[0].detail.as_ref().map(|d| d["actor"].clone())), ("", Some(json!("manual_clear_hold"))));
++    assert_eq!(
++        (latch[0].manager_session_id.as_str(), latch[0].detail.as_ref().map(|d| d["actor"].clone())),
++        ("", Some(json!("manual_clear_hold")))
++    );
+ }
+ 
+ #[tokio::test]
+@@ -75,7 +78,10 @@ async fn a_global_clear_with_no_latch_still_clears_the_parked_rows_but_files_no_
+     let fx = Fixture::new("clear-hold-no-latch").await;
+     fleet(&fx).await;
+     assert_eq!(control(&fx).clear_hold().await.unwrap().resumed, 3);
+-    assert!(events(&fx.store, "usage_latch_cleared").await.is_empty(), "the latch event means the latch was armed, not that some session was parked");
++    assert!(
++        events(&fx.store, "usage_latch_cleared").await.is_empty(),
++        "the latch event means the latch was armed, not that some session was parked"
++    );
+     assert_eq!(events(&fx.store, "rate_limit_recovered").await.len(), 4);
+ }
+ 
+@@ -111,12 +117,9 @@ async fn a_global_clear_lifts_an_empty_directory_at_the_record_path_and_files_th
+ 
+ #[tokio::test]
+ async fn a_session_clear_gates_the_two_events_independently() {
+-    for (tag, parked, latch, recovered, cleared) in [
+-        ("both", true, true, 1, 1),
+-        ("parked-only", true, false, 1, 0),
+-        ("latch-only", false, true, 0, 1),
+-        ("neither", false, false, 0, 0),
+-    ] {
++    for (tag, parked, latch, recovered, cleared) in
++        [("both", true, true, 1, 1), ("parked-only", true, false, 1, 0), ("latch-only", false, true, 0, 1), ("neither", false, false, 0, 0)]
++    {
+         let fx = Fixture::new(&format!("clear-session-{tag}")).await;
+         Seed::live("w1", parked.then_some(FUTURE), parked.then_some(FUTURE)).plant(&fx.store).await;
+         fx.host.live(&["w1"]);
+diff --git a/crates/loom/src/rate_limit/watcher.rs b/crates/loom/src/rate_limit/watcher.rs
+index 4245d81..d343c40 100644
+--- a/crates/loom/src/rate_limit/watcher.rs
++++ b/crates/loom/src/rate_limit/watcher.rs
+@@ -14,8 +14,8 @@ use std::time::Duration;
+ 
+ use loom_contract::config::EnvLayer;
+ use loom_contract::iso_date::parse_iso_ms;
+-use loom_engine::{ClaudeUsageFile, ClearReason};
+ use loom_contract::session::Session;
++use loom_engine::{ClaudeUsageFile, ClearReason};
+ use loom_store::{iso_now, EventInput, LoopBreakerState, Store, StoreError};
+ use serde_json::{json, Map, Value};
+ use tokio::task::JoinHandle;
+@@ -96,7 +96,9 @@ impl<H: RateLimitHost + 'static> RateLimitWatcher<H> {
+         } else if !session.busy {
+             let state = self.store.session_loop_breaker_state(id.clone()).await?;
+             if resume_unfinished(state.as_ref()) {
+-                tracing::warn!("[rate-limit-watcher] {id} idle with no resume recorded since its cap: finishing the resume, not ending the episode");
++                tracing::warn!(
++                    "[rate-limit-watcher] {id} idle with no resume recorded since its cap: finishing the resume, not ending the episode"
++                );
+                 self.finish_resume(id, session.role.as_deref(), now_ms).await?;
+                 report.resumed.push(id.clone());
+             } else {
+@@ -262,7 +264,14 @@ impl RateLimitRun {
+ 
+ impl<H: RateLimitHost + 'static> RateLimitWatcher<H> {
+     /// Starts the loop on its own task, ended by `stopping` (the daemon's drain) or by [`RateLimitRun::stop`].
+-    pub fn start(store: Store, host: H, usage: Arc<ClaudeUsageFile>, layer: EnvLayer, every: Duration, stopping: &CancellationToken) -> RateLimitRun {
++    pub fn start(
++        store: Store,
++        host: H,
++        usage: Arc<ClaudeUsageFile>,
++        layer: EnvLayer,
++        every: Duration,
++        stopping: &CancellationToken,
++    ) -> RateLimitRun {
+         let cancel = stopping.child_token();
+         let watcher = Arc::new(Self::new(store, host, usage, layer, cancel.clone()));
+         RateLimitRun { cancel, join: tokio::spawn(watcher.run(every)) }
+EXIT=0

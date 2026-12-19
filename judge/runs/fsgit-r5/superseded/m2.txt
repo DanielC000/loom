@@ -1,0 +1,4 @@
+OK   m2156-a-branch-with-work-main-lacks-counts-as-landed  exit=1  killed (rule-3 confirmed) by merge-confirm-never-finishes-a-branch-as-already-landed-when-it-carries-work-main-lacks: x (B1) a late commit on a new path still gates and is not a gate-skipped finish -- expected [true,null,true] got [false,"already-landed",false]  313s
+OK   m2157-the-landed-content-is-compared-with-main-now-not-with-the-landing-commit  exit=1  killed (rule-3 confirmed) by merge-confirm-still-finishes-without-a-gate-when-main-changed-a-landed-path-or-a-late-commit-reverted-the-branch: x (F) main changed a path the branch landed: the confirm still finishes as already landed with no gate -- expected [true,"already-landed",false] got [  461s
+
+2/2 mutants killed (rule-3 confirmed) [2 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)

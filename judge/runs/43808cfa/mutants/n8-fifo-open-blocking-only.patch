@@ -1,0 +1,7 @@
+--- a/crates/loom-engine/src/claude_usage.rs
++++ b/crates/loom-engine/src/claude_usage.rs
+@@ -227,3 +227,3 @@
+     use std::os::unix::fs::OpenOptionsExt;
+-    OpenOptions::new().read(true).custom_flags(libc::O_NONBLOCK).open(path)
++    OpenOptions::new().read(true).open(path)
+ }

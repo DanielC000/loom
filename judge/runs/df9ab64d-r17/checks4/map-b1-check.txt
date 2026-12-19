@@ -1,0 +1,5 @@
+RAM-READ FreePhysicalMemory=5398868KB
+(node:22856) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+b1-tests.tsv regenerates unchanged: 1623 B1 tests; scenario 863, covered-by 82, covered-by-crate 2, candidate 0, not yet 641, dropped 35; reviewed 785, round rows 826
+EXIT=0

@@ -1,0 +1,16 @@
+[package]
+name = "loom-sqlite-handle"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[features]
+# `TestDb`, so another crate's tests can make an `OpenedDb` without a `rusqlite` dependency of their own. Only a dev-dependency may enable it.
+test-support = []
+
+[dependencies]
+rusqlite.workspace = true
+
+[lints]
+workspace = true

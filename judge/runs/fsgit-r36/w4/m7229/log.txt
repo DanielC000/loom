@@ -1,0 +1,16 @@
+judge: target=unset elements=2 daemon=C:\hostedtoolcache\windows\node\22.23.5\x64\node.exe D:\a\loom\loom\packages\daemon\.judge-mutant-m7229-exclude-forgets-injected-skills-r36\index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+FAIL  boot-reconcile-classifies-a-stopped-worktree-by-the-shape-of-its-git-status  after a restart, stopped workers with a tracked edit, a mixed tree or a tracked .claude edit keep their worktree; a clean one, a staged skill file or an untracked .claude path do not  (10 checks, 44611ms)
+        x setup: the daemon-form status (-z, default untracked mode, not filtered) of the unplanted empty worker is empty -- expected "" got "?? .claude/skills/\u0000"
+        x setup (PLANTED): the daemon-form status of the tracked-edit and settings workers, the positive controls, is their one entry -- expected [" M shared.txt\u0000","?? .claude/settings.local.json\u0000"] got [" M shared.txt\u0000?? .claude/skills/\u0000","?? .claude/settings.local.json\u0000?? .claude/skills/\u0000"]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 10 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:6248) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] boot-reconcile-classifies-a-stopped-worktree-by-the-shape-of-its-git-status: kept D:\a\loom\loom\out-kept-failures\boot-reconcile-classifies-a-stopped-worktree-by-the-shape-of-its-git-status-1797129036760.log
+
+EXIT=1

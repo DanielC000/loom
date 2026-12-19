@@ -1,0 +1,15 @@
+sourceTree=cf6cf53b7f487515a4e288b4bd5565bfc50277dc
+snapshotTree=d06ffd6f93d0f326a44876e128973d1d1feec776
+jobsPlanned=2
+mode=scenarios
+tag=cccf796c-r25-scenarios
+oses=windows,linux
+target=ts
+scenarios=db-companion-lang-and-voice-commands-write-the-per-route-preference-row-keep-each-others-field-and-answer-a-usage-line-when-malformed,db-the-memory-duplicate-ticker-files-one-card-updates-it-in-place-keeps-a-closed-pairs-reviewed-and-resurfaces-an-edited-pair
+coverage=PARTIAL, the listed scenarios only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+linux-scenarios	EXIT=0	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=9212c6dac4e9415a718bea12be7a5395a7f125a9	run=50024750700.1
+windows-scenarios	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=9212c6dac4e9415a718bea12be7a5395a7f125a9	run=50024750700.1

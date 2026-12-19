@@ -1,0 +1,18 @@
+sourceTree=0eaf7973226fa578a7311f52358d15c2ec274fb5
+completeness=UNCHECKED, a --tree run has no request to plan from
+cargoChecks=n/a
+daemonChecks=NOT RUN for linux-m6232-control-identity-fsgit-r26-new-scenarios: no recorded job and no --request, so the judged daemon was not checked; cite no scenario result from them
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+linux-m00-control-identity	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=d58b5ab29777ec5e8cf3925a41e569898381d9cf	run=unset.unset
+linux-m6223-the-by-project-kept-text-at-the-reporting-call-site-is-replaced	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=d58b5ab29777ec5e8cf3925a41e569898381d9cf	run=unset.unset
+linux-m6224-the-pending-branch-kept-text-is-replaced	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=d58b5ab29777ec5e8cf3925a41e569898381d9cf	run=unset.unset
+linux-m6225-the-stamped-path-set-digest-joins-paths-with-a-space	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=d58b5ab29777ec5e8cf3925a41e569898381d9cf	run=unset.unset
+linux-m6226-the-squash-message-file-gets-an-extra-line-feed	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=d58b5ab29777ec5e8cf3925a41e569898381d9cf	run=unset.unset
+linux-m6227-the-squash-commit-gets-no-fallback-identity	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=d58b5ab29777ec5e8cf3925a41e569898381d9cf	run=unset.unset
+linux-m6228-the-union-merge-commit-gets-no-fallback-identity	EXIT=1	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=d58b5ab29777ec5e8cf3925a41e569898381d9cf	run=unset.unset
+linux-m6229-an-already-landed-branch-is-reported-as-an-empty-stage	EXIT=1	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=d58b5ab29777ec5e8cf3925a41e569898381d9cf	run=unset.unset
+linux-m6230-the-boot-reason-of-a-tmp-residue-uses-the-json-files-wording	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=d58b5ab29777ec5e8cf3925a41e569898381d9cf	run=unset.unset
+linux-m6231-the-boot-reason-of-a-safety-tmp-residue-uses-the-json-files-wording	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=d58b5ab29777ec5e8cf3925a41e569898381d9cf	run=unset.unset
+linux-m6232-control-identity-fsgit-r26-new-scenarios	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=d58b5ab29777ec5e8cf3925a41e569898381d9cf	run=unset.unset
+linux-m6233-the-merge-of-main-into-the-worktree-gets-no-fallback-identity	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=d58b5ab29777ec5e8cf3925a41e569898381d9cf	run=unset.unset
+linux-m6234-an-already-landed-branch-takes-the-ordinary-path	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=d58b5ab29777ec5e8cf3925a41e569898381d9cf	run=unset.unset

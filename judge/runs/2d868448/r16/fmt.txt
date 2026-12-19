@@ -1,0 +1,31 @@
+RAM-GATE FreePhysicalMemory=5713056KB min=524288KB waited=0s at 2026-12-06T03:43:55.692Z
+# MemAvailable=10093684kB min=6815744kB
+# source sha (git get-tar-commit-id of the uploaded archive): e9260af0f12ad76f0854d9908b1362d609b06022
+# leg: fmt  args: 
+# rustc 1.99.0 (b940084d7 2026-09-28)
++ cargo fmt --all --check
+Diff in <home>/loom-judge/r-2d868448-r16/tree/crates/loom-gateway/src/skills_routes.rs:288:
+     match on_pool(state.skills.store.lock(), move || store.resolve_skill_file(&name, &rel, take, &hash).map(|r| (r, rel))).await {
+         Err(r) => *r,
+         Ok(Err(e)) => guard_failed(e),
+-        Ok(Ok((Ok(()), rel))) => {
+-            Json(json!({ "ok": true, "path": rel, "take": take.as_str() })).into_response()
+-        }
++        Ok(Ok((Ok(()), rel))) => Json(json!({ "ok": true, "path": rel, "take": take.as_str() })).into_response(),
+         Ok(Ok((Err(refusal), _))) => match refusal {
+             ResolveRefusal::Invalid(m) => invalid(m),
+             ResolveRefusal::NotFound(m) => refuse(ErrorKind::NotFound, m),
+Diff in <home>/loom-judge/r-2d868448-r16/tree/crates/loom-skills/src/merge/tests.rs:42:
+         clean += usize::from(got.clean);
+         crlf += usize::from(eol == "\r\n");
+     }
+-    assert!(conflicting > 3 && clean > 0 && crlf > 0, "the vectors must hold conflicts ({conflicting}), clean merges ({clean}) and a CRLF base ({crlf})");
++    assert!(
++        conflicting > 3 && clean > 0 && crlf > 0,
++        "the vectors must hold conflicts ({conflicting}), clean merges ({clean}) and a CRLF base ({crlf})"
++    );
+ }
+ 
+ #[test]
+EXIT=1
+EXIT=0

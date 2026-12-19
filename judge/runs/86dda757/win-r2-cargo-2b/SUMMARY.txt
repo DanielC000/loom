@@ -1,0 +1,18 @@
+sourceTree=b6c7669700309995afa615350a3eeb8307df7eea
+snapshotTree=fa6509d9cf860e2f7245c6cf7f451d7391fa6f6e
+jobsPlanned=2
+mode=cargo
+tag=86dda757-cargo-2b
+oses=windows,linux
+packages=loom,loom-store
+locked=true
+testFilter=boot::,real_home::,stopping::,backup::
+expectTests=boot::pin_tests::a_swap_to_another_plain_home_is_refused_by_the_pin_after_the_db_open,boot::pin_tests::a_stop_after_a_clean_boot_writes_the_marker,boot::pin_tests::a_stop_after_a_pin_refusal_writes_no_marker,boot::pin_tests::a_stop_between_two_stages_of_an_unswapped_boot_writes_the_marker,boot::pin_tests::a_stop_between_two_stages_after_a_swap_writes_no_marker_into_the_swapped_home,boot::pin_tests::a_held_lock_moved_along_with_a_retargeted_home_is_refused_by_the_pin_alone,boot::pin_tests::the_claim_checks_and_the_pin_are_one_awaited_job,boot::tests::a_plain_home_boots_through_the_lock_identity_check,boot::tests::a_home_reached_through_a_link_that_stays_boots
+expectOses=windows,linux
+coverage=PARTIAL, the listed packages or filter only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+linux-cargo	EXIT=0	tests=105 passed, 0 failed, 0 ignored	fileSymlink=ok	dirSymlink=ok	junction=ok	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=358a140d8780a528dec8a6cf3439b808bd0e9e2b	run=49909082108.1
+windows-cargo	EXIT=0	tests=104 passed, 0 failed, 0 ignored	fileSymlink=ok	dirSymlink=ok	junction=ok	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=358a140d8780a528dec8a6cf3439b808bd0e9e2b	run=49909082108.1

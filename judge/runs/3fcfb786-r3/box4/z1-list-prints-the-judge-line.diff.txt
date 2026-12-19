@@ -1,0 +1,11 @@
+--- a/judge/run.mjs
++++ b/judge/run.mjs
+@@ -60,7 +60,7 @@
+ }
+ if (filter) scenarios = scenarios.filter((s) => filter.split(",").some((f) => s.id.includes(f) || s.title.includes(f)));
+ // A pipe write that outlasts process.exit is cut off when the reader is slow, so exit only once the whole list is flushed.
+-if (args.includes("--list")) { await new Promise((done) => process.stdout.write(scenarios.map((s) => `${s.id}\t${s.title}\n`).join(""), done)); process.exit(0); }
++console.log("judge: target=unset elements=1 daemon=x"); if (args.includes("--list")) { await new Promise((done) => process.stdout.write(scenarios.map((s) => `${s.id}\t${s.title}\n`).join(""), done)); process.exit(0); }
+ if (!scenarios.length) { console.error("no scenarios selected"); process.exit(2); }
+ if (!args.includes("--shard")) { const cmd = daemonCommand(); console.log(`judge: target=${process.env.JUDGE_TARGET ?? "unset"} elements=${cmd.length} daemon=${cmd.join(" ")}`); }
+ 

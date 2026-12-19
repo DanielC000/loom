@@ -1,0 +1,618 @@
+[
+ {
+  "id": "m2450-the-setup-home-vault-path-is-not-the-data-directory",
+  "firstPass": "killed",
+  "scenario": "db-setup-home-seeds-one-reserved-platform-home-with-its-lead-operator-and-checklist-and-a-reboot-adds-nothing",
+  "check": "the home is reserved and both its repo and vault paths are the data directory -- expected [true,\"/tmp/lj-5zbokh/h\",\"/tmp/lj-5zbokh/h\"] got [true,\"/tmp/lj-5zbokh/h\",\"/tmp/lj-5zbokh/h-vault\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the home is reserved and both its repo and vault paths are the data directory -- expected [true,\"/tmp/lj-7f9v5z/h\",\"/tmp/lj-7f9v5z/h\"] got [true,\"/tmp/lj-7f9v5z/h\",\"/tmp/lj-7f9v5z/h-vault\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the home is reserved and both its repo and vault paths are the data directory -- expected [true,\"/tmp/lj-toMnSQ/h\",\"/tmp/lj-toMnSQ/h\"] got [true,\"/tmp/lj-toMnSQ/h\",\"/tmp/lj-toMnSQ/h-vault\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "f1533b0fb1e714a2043b5b9f0235ac987938d87d",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T23:25:31.559Z"
+ },
+ {
+  "id": "m2452-the-lead-operator-is-seeded-with-the-setup-assistant-prompt",
+  "firstPass": "killed",
+  "scenario": "db-setup-home-seeds-one-reserved-platform-home-with-its-lead-operator-and-checklist-and-a-reboot-adds-nothing",
+  "check": "its prompt loads the platform-lead doctrine and is not a stub -- Load your **/setup-assistant** doctrine skill first — it is your operating manual (your operator identity, the curated l",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "its prompt loads the platform-lead doctrine and is not a stub -- Load your **/setup-assistant** doctrine skill first — it is your operating manual (your operator identity, the curated l",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "its prompt loads the platform-lead doctrine and is not a stub -- Load your **/setup-assistant** doctrine skill first — it is your operating manual (your operator identity, the curated l",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "f1533b0fb1e714a2043b5b9f0235ac987938d87d",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T23:25:31.559Z"
+ },
+ {
+  "id": "m2453-the-checklist-cards-land-on-the-done-column",
+  "firstPass": "killed",
+  "scenario": "db-setup-home-seeds-one-reserved-platform-home-with-its-lead-operator-and-checklist-and-a-reboot-adds-nothing",
+  "check": "every checklist card sits on the column a new card lands on, and that column is backlog -- expected [\"backlog\"] got [\"done\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "every checklist card sits on the column a new card lands on, and that column is backlog -- expected [\"backlog\"] got [\"done\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "every checklist card sits on the column a new card lands on, and that column is backlog -- expected [\"backlog\"] got [\"done\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "f1533b0fb1e714a2043b5b9f0235ac987938d87d",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T23:25:31.559Z"
+ },
+ {
+  "id": "m2454-the-last-checklist-card-is-not-seeded",
+  "firstPass": "killed",
+  "scenario": "db-setup-home-seeds-one-reserved-platform-home-with-its-lead-operator-and-checklist-and-a-reboot-adds-nothing",
+  "check": "the checklist is the five getting-started cards -- expected [\"Add your agents\",\"Choose your skills\",\"Create your first project\",\"Pick what you want to build\",\"Spawn a manager and go\"] got [\"Add your a",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the checklist is the five getting-started cards -- expected [\"Add your agents\",\"Choose your skills\",\"Create your first project\",\"Pick what you want to build\",\"Spawn a manager and go\"] got [\"Add your a",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the checklist is the five getting-started cards -- expected [\"Add your agents\",\"Choose your skills\",\"Create your first project\",\"Pick what you want to build\",\"Spawn a manager and go\"] got [\"Add your a",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "f1533b0fb1e714a2043b5b9f0235ac987938d87d",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T23:25:31.559Z"
+ },
+ {
+  "id": "m2455-the-seeded-setup-home-is-not-reserved",
+  "firstPass": "killed",
+  "scenario": "db-setup-home-seeds-one-reserved-platform-home-with-its-lead-operator-and-checklist-and-a-reboot-adds-nothing",
+  "check": "the setup home is served -> HTTP 200 -- got 404: {\"error\":\"no reserved setup home\"}",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the setup home is served -> HTTP 200 -- got 404: {\"error\":\"no reserved setup home\"}",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the setup home is served -> HTTP 200 -- got 404: {\"error\":\"no reserved setup home\"}",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "f1533b0fb1e714a2043b5b9f0235ac987938d87d",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T23:25:31.559Z"
+ },
+ {
+  "id": "m2456-a-dev-install-binds-the-operator-to-the-platform-lead-profile",
+  "firstPass": "killed",
+  "scenario": "db-setup-home-on-a-dev-install-seeds-the-setup-assistant-operator-and-the-auditor-beside-the-platform-home-and-a-reboot-adds-nothing",
+  "check": "the operator is bound to the setup-role Setup Assistant profile -- expected [\"Setup Assistant\",\"setup\"] got [\"Platform-lead\",\"platform\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the operator is bound to the setup-role Setup Assistant profile -- expected [\"Setup Assistant\",\"setup\"] got [\"Platform-lead\",\"platform\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the operator is bound to the setup-role Setup Assistant profile -- expected [\"Setup Assistant\",\"setup\"] got [\"Platform-lead\",\"platform\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "f1533b0fb1e714a2043b5b9f0235ac987938d87d",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T23:25:31.559Z"
+ },
+ {
+  "id": "m2457-the-workspace-auditor-is-seeded-before-the-operator",
+  "firstPass": "killed",
+  "scenario": "db-setup-home-on-a-dev-install-seeds-the-setup-assistant-operator-and-the-auditor-beside-the-platform-home-and-a-reboot-adds-nothing",
+  "check": "the operator comes before the auditor in the home's agent order -- expected [true] got [false]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the operator comes before the auditor in the home's agent order -- expected [true] got [false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the operator comes before the auditor in the home's agent order -- expected [true] got [false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "f1533b0fb1e714a2043b5b9f0235ac987938d87d",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T23:25:31.559Z"
+ },
+ {
+  "id": "m2458-the-workspace-auditor-runs-the-setup-assistant-profile",
+  "firstPass": "killed",
+  "scenario": "db-setup-home-on-a-dev-install-seeds-the-setup-assistant-operator-and-the-auditor-beside-the-platform-home-and-a-reboot-adds-nothing",
+  "check": "the Workspace Auditor runs the workspace-auditor profile -- expected [\"Workspace Auditor\",\"workspace-auditor\"] got [\"Setup Assistant\",\"setup\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the Workspace Auditor runs the workspace-auditor profile -- expected [\"Workspace Auditor\",\"workspace-auditor\"] got [\"Setup Assistant\",\"setup\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the Workspace Auditor runs the workspace-auditor profile -- expected [\"Workspace Auditor\",\"workspace-auditor\"] got [\"Setup Assistant\",\"setup\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "f1533b0fb1e714a2043b5b9f0235ac987938d87d",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T23:25:31.559Z"
+ },
+ {
+  "id": "m2459-the-workspace-auditor-is-seeded-with-the-operator-prompt",
+  "firstPass": "killed",
+  "scenario": "db-setup-home-on-a-dev-install-seeds-the-setup-assistant-operator-and-the-auditor-beside-the-platform-home-and-a-reboot-adds-nothing",
+  "check": "the auditor's prompt loads its doctrine skill and is not a stub -- Load your **/setup-assistant** doctrine skill first — it is your operating manual (your operator identity, the curated l",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the auditor's prompt loads its doctrine skill and is not a stub -- Load your **/setup-assistant** doctrine skill first — it is your operating manual (your operator identity, the curated l",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the auditor's prompt loads its doctrine skill and is not a stub -- Load your **/setup-assistant** doctrine skill first — it is your operating manual (your operator identity, the curated l",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "f1533b0fb1e714a2043b5b9f0235ac987938d87d",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T23:25:31.559Z"
+ },
+ {
+  "id": "m2460-the-legacy-operator-name-is-not-migrated",
+  "firstPass": "killed",
+  "scenario": "db-setup-home-operator-rename-and-legacy-home-name-migrations-touch-only-their-own-row",
+  "check": "the legacy operator name is back to Platform and the agent is the same row, bound to the same profile -- expected [\"Platform\",\"4b337f5a-7cc3-4fa5-b946-e994d1ed783c\"] got [\"Setup Assistant\",\"4b337f5a-7",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the legacy operator name is back to Platform and the agent is the same row, bound to the same profile -- expected [\"Platform\",\"592afff9-3bba-441e-ae24-ad5b47d34a57\"] got [\"Setup Assistant\",\"592afff9-3",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the legacy operator name is back to Platform and the agent is the same row, bound to the same profile -- expected [\"Platform\",\"1a52c129-c122-44d9-8dae-7f02c2b814ea\"] got [\"Setup Assistant\",\"1a52c129-c",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "f1533b0fb1e714a2043b5b9f0235ac987938d87d",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T23:25:31.559Z"
+ },
+ {
+  "id": "m2461-the-legacy-home-name-is-not-migrated",
+  "firstPass": "killed",
+  "scenario": "db-setup-home-operator-rename-and-legacy-home-name-migrations-touch-only-their-own-row",
+  "check": "the pre-marker home stored as Getting Started is renamed Platform in place: the same one reserved row, marker back on it -- expected [[[\"adef27f3-1c7b-4feb-88b2-968e8b6574ce\",\"Platform\"]],\"adef27f3-1c",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the pre-marker home stored as Getting Started is renamed Platform in place: the same one reserved row, marker back on it -- expected [[[\"6e148f94-79d2-4a46-98d9-01268525b30e\",\"Platform\"]],\"6e148f94-79",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the pre-marker home stored as Getting Started is renamed Platform in place: the same one reserved row, marker back on it -- expected [[[\"75513e3e-9933-4dc4-b3a2-2a2c7a3f217a\",\"Platform\"]],\"75513e3e-99",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "f1533b0fb1e714a2043b5b9f0235ac987938d87d",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T23:25:31.559Z"
+ },
+ {
+  "id": "m2462-a-stamped-marker-does-not-stop-the-home-rename-migration",
+  "firstPass": "killed",
+  "scenario": "db-setup-home-operator-rename-and-legacy-home-name-migrations-touch-only-their-own-row",
+  "check": "the first boot after a deliberate rename keeps the name and mints no second home -- expected [[\"c535aaa2-a0a8-4d62-9f93-d1d04735e2da\",\"Getting Started\"]] got [[\"c535aaa2-a0a8-4d62-9f93-d1d04735e2da\",\"",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the first boot after a deliberate rename keeps the name and mints no second home -- expected [[\"725735c9-0863-49f2-b3b0-7a44c4cc112d\",\"Getting Started\"]] got [[\"725735c9-0863-49f2-b3b0-7a44c4cc112d\",\"",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the first boot after a deliberate rename keeps the name and mints no second home -- expected [[\"d56743f8-4727-4662-8156-71d23147fb5f\",\"Getting Started\"]] got [[\"d56743f8-4727-4662-8156-71d23147fb5f\",\"",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "f1533b0fb1e714a2043b5b9f0235ac987938d87d",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T23:25:31.559Z"
+ },
+ {
+  "id": "m2463-the-auditor-is-seeded-by-the-current-home-name-only",
+  "firstPass": "killed",
+  "scenario": "db-setup-home-id-marker-survives-a-rename-and-is-restored-when-lost-stale-or-pointing-at-an-ordinary-project",
+  "check": "a boot after the rename keeps the one renamed home and seeds the auditor into it -- expected [[\"bdedc2c9-67ad-4915-989c-a3648576e0c6\"],\"My Renamed Platform\",1] got [[\"bdedc2c9-67ad-4915-989c-a3648576e",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a boot after the rename keeps the one renamed home and seeds the auditor into it -- expected [[\"215902dd-3691-4e26-892a-3a457983be4d\"],\"My Renamed Platform\",1] got [[\"215902dd-3691-4e26-892a-3a457983b",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a boot after the rename keeps the one renamed home and seeds the auditor into it -- expected [[\"5ab26016-35a5-417a-b3cd-6b59a801b31b\"],\"My Renamed Platform\",1] got [[\"5ab26016-35a5-417a-b3cd-6b59a801b",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "f1533b0fb1e714a2043b5b9f0235ac987938d87d",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T23:25:31.559Z"
+ },
+ {
+  "id": "m2464-a-marker-naming-an-ordinary-project-is-trusted",
+  "firstPass": "killed",
+  "scenario": "db-setup-home-id-marker-survives-a-rename-and-is-restored-when-lost-stale-or-pointing-at-an-ordinary-project",
+  "check": "a marker naming an ordinary project is replaced by the home's id -- expected [\"2189cec5-ddc5-42e5-bdc1-a963915ea26a\",[\"2189cec5-ddc5-42e5-bdc1-a963915ea26a\"]] got [\"4af3635e-2a2c-472a-91ae-471b6a43ea0",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a marker naming an ordinary project is replaced by the home's id -- expected [\"dc8e20d1-9a3b-4eef-9313-55541e89e826\",[\"dc8e20d1-9a3b-4eef-9313-55541e89e826\"]] got [\"7a01e5b9-ece4-482f-b161-d5a741212f6",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a marker naming an ordinary project is replaced by the home's id -- expected [\"6babb23a-4db1-492c-9017-52ae8b3e8bbc\",[\"6babb23a-4db1-492c-9017-52ae8b3e8bbc\"]] got [\"9e45bb29-895d-4690-959a-78cd852bdec",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "f1533b0fb1e714a2043b5b9f0235ac987938d87d",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T23:25:31.559Z"
+ }
+]

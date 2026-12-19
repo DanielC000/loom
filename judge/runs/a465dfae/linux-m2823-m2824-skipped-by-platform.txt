@@ -1,0 +1,6 @@
+SKIP m2823-fake-engine-drops-the-line-feeds-of-a-multi-line-prompt-in-the-drain-scenario  SKIPPED (platform): only killable on win32, this host is linux — survives on Linux (measured on WSL with the raw-stdin fake, SURVIVED exit 0): the edit changes nothing there, cause not investigated; m2930 is the control that applies on both platforms
+SKIP m2824-fake-engine-drops-the-line-feeds-of-a-multi-line-prompt-in-the-merge-warning-scenario  SKIPPED (platform): only killable on win32, this host is linux — survives on Linux (measured on WSL with the raw-stdin fake, SURVIVED exit 0): the edit changes nothing there, cause not investigated; m2931 is the control that applies on both platforms
+
+0/0 mutants killed (rule-3 confirmed); 0 no-op rewrite(s) 0 green; control NOT green / not run; 2 skipped (platform), 0 skipped (requirement)
+NOTHING RAN: every selected mutant was skipped for platform or a host requirement (exit 3)
+EXIT=3

@@ -1,0 +1,15 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-6e43554c4bf7cdfee0b832b9554651bc4f005878-97d084ff/packages/daemon/.judge-mutant-m8217-usage-poll-takes-a-redirect-as-a-response/index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+FAIL  rest-usage-limits-poll-refuses-a-redirect-gives-up-on-a-hang-and-caps-an-oversized-body  the plan-usage poll, reached through a judge-owned proxy standing in for the constant endpoint and sent a planted fake token, reports a clean unavailable status for a 302 (the redirect target is never contacted and the token never reaches it), for an endpoint that never answers (settled on the daemon's own timeout) and for a body past the byte cap, each with its own reason  (14 checks, 15838ms)
+        x (1a) a 302 is a clean unavailable status naming the refused redirect and its code -- expected [false,"usage endpoint refused a redirect (HTTP 302)"] got [false,"usage endpoint returned 302"]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 14 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:1288730) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] rest-usage-limits-poll-refuses-a-redirect-gives-up-on-a-hang-and-caps-an-oversized-body: kept <home>/loom-judge/r-6e43554c4bf7cdfee0b832b9554651bc4f005878-97d084ff/out-kept-failures-linux-m8217-usage-poll-takes-a-redirect-as-a-response/rest-usage-limits-poll-refuses-a-redirect-gives-up-on-a-hang-and-caps-an-oversiz-1797514694943.log
+
+EXIT=1

@@ -1,0 +1,17 @@
+sourceTree=236e1dd011d7137f0bcc984370ee88005be18427
+snapshotTree=d9b6e61eb4751dcdd449181b4230c8785ac6e25c
+jobsPlanned=1
+mode=cargo
+tag=project-path-windows-r2-mutants-647839e6
+oses=windows
+packages=loom-setup-host
+locked=true
+testFilter=resolve_is_node_win32_path_resolve_as_a_string,a_resolved_segment_ending_in_a_dot_or_space,a_windows_alias_of_a_real_repo,a_dotted_segment_that_folds_away,the_alias_rule_follows_node_per_prefix_kind
+expectTests=project_validate::paths::tests::windows::resolve_is_node_win32_path_resolve_as_a_string,project_validate::paths::tests::windows::a_resolved_segment_ending_in_a_dot_or_space_is_an_alias_but_a_dotdot_that_folds_away_is_not,project_validate::probe::tests::a_windows_alias_of_a_real_repo_is_a_missing_path_to_every_probe_walk,project_validate::probe::tests::a_dotted_segment_that_folds_away_does_not_make_a_real_repo_an_alias,project_validate::probe::tests::the_alias_rule_follows_node_per_prefix_kind
+expectOses=windows
+coverage=PARTIAL, the listed packages or filter only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+windows-cargo	EXIT=101	tests=3 passed, 2 failed, 0 ignored	failedTests=project_validate::probe::tests::a_dotted_segment_that_folds_away_does_not_make_a_real_repo_an_alias,project_validate::probe::tests::the_alias_rule_follows_node_per_prefix_kind	fileSymlink=ok	dirSymlink=ok	junction=ok	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=54e887415c877cb1a24061b12a69c0f9792b4957	run=49679585993.1

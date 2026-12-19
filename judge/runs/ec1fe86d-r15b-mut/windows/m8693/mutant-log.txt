@@ -1,0 +1,16 @@
+judge: target=unset elements=2 daemon=C:\hostedtoolcache\windows\node\22.24.0\x64\node.exe D:\a\loom\loom\packages\daemon\.judge-mutant-m8693-a-flush-on-a-clean-composer-goes-on-to-press-enter\index.js
+reference TS contract: primary main 011789bcace073c480903e597e6c820d759b50d5 (fix(orchestration): keep the parked notice for a resent wedged message), fork point 934382b4
+FAIL  pty-worker-flush-on-a-clean-composer-answers-composer-empty-and-writes-nothing-to-the-engine  worker_flush on an idle worker with nothing stranded answers ok:false composer-empty and the engine receives no byte before the next message's own paste  (3 checks, 26960ms)
+        x the flush on the clean composer answers exactly composer-empty, resumable, with no earlier flush attributed -- expected {"ok":false,"reason":"composer-empty","resumability":"resumable","lastFlushAttribution":null} got {"ok":true,"confirmed":true,"recovered":false,"resumability":"resumable","lastFlushAttribution":null}
+        x before the anchor the engine got only the message's own opening: an optional paste start and plain text, no paste end, no second marker, no Enter -- "\u001b[200~\u001b[201~\u001b[200~[loom:from-manager]\n"
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 3 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries, 27 s wall
+
+--- stderr ---
+(node:1908) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] pty-worker-flush-on-a-clean-composer-answers-composer-empty-and-writes-nothing-to-the-engine: kept D:\a\loom\loom\out-kept-failures-windows-m8693-a-flush-on-a-clean-composer-goes-on-to-press-enter\pty-worker-flush-on-a-clean-composer-answers-composer-empty-and-writes-nothing-t-1797687875618.log
+
+EXIT=1

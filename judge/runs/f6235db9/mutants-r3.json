@@ -1,0 +1,5 @@
+[
+  {"id":"m6339","name":"a-resume-in-prepare-takes-over-its-own-seat","file":"crates/loom-session/src/registry.rs","old":"claim.exclude.clone().filter(|old| claim.mode == ClaimMode::Recycle && old != session_id)","new":"claim.exclude.clone()","crate":"loom-session","test":"start_with","filter":"_"},
+  {"id":"m6340","name":"a-managers-resume-words-its-claim-as-the-resume-routes-do","file":"crates/loom-session/src/claim.rs","old":"ClaimMode::WorkerResume => format!(\"that worker's task {tail}\"),","new":"ClaimMode::WorkerResume => format!(\"{TASK_CLAIM_RESUME_REFUSAL_PREFIX} {tail}\"),","crate":"loom-session","filter":"tests"},
+  {"id":"m6341","name":"the-panic-row-does-not-wait-for-the-actors-write","file":"crates/loom-session/src/registry.rs","old":"let _ = tokio::time::timeout(record_timeout, actors_write.clone().wait()).await;","new":"let _ = &actors_write;","crate":"loom-session","filter":"tests"}
+]

@@ -1,0 +1,15 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-705e56709dce8195c7cb183ec979acadde50e652-4746adda-lane2/packages/daemon/.judge-mutant-m7443-answered-scanned-and-stamped/index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+FAIL  stale-request-escalation-planted  a Request planted as pending for 1500 minutes draws one request_escalated event naming it and its age, while an answered one of the same age, a pending one of 1400 minutes and a fresh one draw none  (3 checks, 5969ms)
+        x no other Request was escalated: not the answered one, the 1400-minute one or the fresh one -- expected [] got ["9a8ccbcd-9f39-43af-b17b-31b6c72258a7"]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 3 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:2963858) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] stale-request-escalation-planted: kept <home>/loom-judge/r-705e56709dce8195c7cb183ec979acadde50e652-4746adda/out-kept-failures/stale-request-escalation-planted-1797196452646.log
+
+EXIT=1

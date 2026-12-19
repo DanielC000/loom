@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m1508-single-star-crosses-directories",
+  "firstPass": "killed",
+  "scenario": "mcp-merge-review-pathglob-crosses-directories-for-a-bare-star-and-hints-on-a-miss",
+  "check": "(C) a glob with a slash and no double star does not cross into sessions/ -- {\"filesChanged\":1,\"insertions\":1,\"deletions\":0,\"files\":[{\"file\":\"packages/daemon/src/sessions/service.ts\",\"insertions\":1,\"deletions\":0,\"binary\":false,\"status\":\"A\"}],\"patch\":\"diff --git a/packages/daem",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(C) a glob with a slash and no double star does not cross into sessions/ -- {\"filesChanged\":1,\"insertions\":1,\"deletions\":0,\"files\":[{\"file\":\"packages/daemon/src/sessions/service.ts\",\"insertions\":1,\"deletions\":0,\"binary\":false,\"status\":\"A\"}],\"patch\":\"diff --git a/packages/daem",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(C) a glob with a slash and no double star does not cross into sessions/ -- {\"filesChanged\":1,\"insertions\":1,\"deletions\":0,\"files\":[{\"file\":\"packages/daemon/src/sessions/service.ts\",\"insertions\":1,\"deletions\":0,\"binary\":false,\"status\":\"A\"}],\"patch\":\"diff --git a/packages/daem",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "bb1711994ec15fe2dafec659605b8b0c5249fe38",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-19T04:12:15.230Z"
+ }
+]

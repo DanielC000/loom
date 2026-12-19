@@ -1,0 +1,13 @@
+diff --git a/crates/loom/src/rate_limit/watcher.rs b/crates/loom/src/rate_limit/watcher.rs
+index 281ee050d..cb67f48ea 100644
+--- a/crates/loom/src/rate_limit/watcher.rs
++++ b/crates/loom/src/rate_limit/watcher.rs
+@@ -117,7 +117,7 @@ impl<H: RateLimitHost + 'static> RateLimitWatcher<H> {
+     /// fails leaves the record in place and counts as not cleared.
+     async fn clear_usage_record(&self, id: &str, now_ms: f64, cap_at: Option<String>, window_ms: f64) -> bool {
+         let usage = Arc::clone(&self.usage);
+-        match tokio::task::spawn_blocking(move || usage.clear_if_resolved(now_ms, cap_at.as_deref(), window_ms)).await {
++        match tokio::task::spawn_blocking(move || usage.clear().map(|()| loom_engine::ClearOutcome { cleared: true, reason: ClearReason::ResetPassed })).await {
+             Ok(Ok(outcome)) => {
+                 if !outcome.cleared && outcome.reason != ClearReason::NoRecord {
+                     tracing::info!("[rate-limit-watcher] {id} kept-usage-record reason={}", outcome.reason.as_str());

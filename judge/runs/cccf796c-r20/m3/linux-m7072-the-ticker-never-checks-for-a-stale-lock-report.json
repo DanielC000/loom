@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7072-the-ticker-never-checks-for-a-stale-lock",
+  "firstPass": "killed",
+  "scenario": "vault-ticker-files-one-stale-lock-event-per-lock-for-an-idle-vault-and-one-cleared-event-when-it-goes-and-never-removes-a-lock-or-flags-a-fresh-one",
+  "check": "(S) the stale event names the project, the repository, the lock, the caveat and the removal command, and carries no message corroboration -- expected [\"8125afbf-b9f2-4dab-9630-01f2fd1e61b1\",\"<home>/loom-judge/r-192fa7564407d0a0b3ef7f2c81a17636d02b7be2-39611d4e/t/ljr-4ZKrpX\",\"<home>/loom-judge/r-192fa7564407d0a0b3ef7f2c81a17636d02b7be2-3961",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(S) the stale event names the project, the repository, the lock, the caveat and the removal command, and carries no message corroboration -- expected [\"df2b8393-e445-4201-a14e-3f164dd7f2b4\",\"<home>/loom-judge/r-192fa7564407d0a0b3ef7f2c81a17636d02b7be2-39611d4e/t/ljr-yU57Iw\",\"<home>/loom-judge/r-192fa7564407d0a0b3ef7f2c81a17636d02b7be2-3961",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(S) the stale event names the project, the repository, the lock, the caveat and the removal command, and carries no message corroboration -- expected [\"62bbcd7c-cf76-4851-8630-a68fe85b4391\",\"<home>/loom-judge/r-192fa7564407d0a0b3ef7f2c81a17636d02b7be2-39611d4e/t/ljr-598ncU\",\"<home>/loom-judge/r-192fa7564407d0a0b3ef7f2c81a17636d02b7be2-3961",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "e37da2722ae6b18c06d32d41c345c1a1f1e39cca",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-12T09:41:14.113Z"
+ }
+]

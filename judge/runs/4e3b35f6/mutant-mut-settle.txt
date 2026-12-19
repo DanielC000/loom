@@ -1,0 +1,108 @@
+RAM-GATE FreePhysicalMemory=7393668KB min=524288KB waited=0s at 2026-12-15T05:41:44.106Z
+# card 4e3b35f6 leg=mut-settle commit=138849b9167590384c0e4ff751ee02be72713ab9 tree=e9cc009a717b8a79c8f3a62bcc4450d576362a10
+MemAvailable=11083704 kB (needs >= 6815744)
+6://! `UPDATE ... WHERE state = 'pending'` and answers whether this call made the transition, so a late settle of an op the boot sweep already
+150:        "SELECT * FROM pending_gate_ops WHERE surfaced_pending = 1 AND state = 'pending' AND started_at < ?1",
+160:        "SELECT * FROM pending_gate_ops WHERE surfaced_pending = 0 AND state = 'pending' AND started_at < ?1",
+   Compiling libc v0.2.191
+   Compiling syn v3.0.10
+   Compiling serde_core v1.0.229
+   Compiling smallvec v1.16.5
+   Compiling serde_json v1.0.154
+   Compiling getrandom v0.4.3
+   Compiling serde v1.0.229
+   Compiling percent-encoding v2.3.2
+   Compiling form_urlencoded v1.2.2
+   Compiling indexmap v2.14.2
+   Compiling errno v0.3.15
+   Compiling syn v2.0.119
+   Compiling memchr v2.8.3
+   Compiling tracing-core v0.1.36
+   Compiling signal-hook-registry v1.4.8
+   Compiling mio v1.2.5
+   Compiling synstructure v0.14.0
+   Compiling socket2 v0.6.5
+   Compiling rusqlite v0.43.0
+   Compiling serde_path_to_error v0.1.20
+   Compiling uuid v1.29.2
+   Compiling zerofrom-derive v0.1.8
+   Compiling yoke-derive v0.8.4
+   Compiling zerovec-derive v0.11.7
+   Compiling displaydoc v0.2.7
+   Compiling serde_derive v1.0.229
+   Compiling zerofrom v0.1.8
+   Compiling yoke v0.8.4
+   Compiling tracing-attributes v0.1.31
+   Compiling zerovec v0.11.9
+   Compiling zerotrie v0.2.5
+   Compiling thiserror-impl v2.0.21
+   Compiling tinystr v0.8.5
+   Compiling icu_locale_core v2.4.0
+   Compiling potential_utf v0.1.6
+   Compiling icu_collections v2.4.0
+   Compiling tokio-macros v2.7.2
+   Compiling thiserror v2.0.21
+   Compiling icu_provider v2.4.0
+   Compiling icu_normalizer v2.4.0
+   Compiling icu_properties v2.4.0
+   Compiling tokio v1.54.1
+   Compiling tracing v0.1.44
+   Compiling idna_adapter v1.2.2
+   Compiling idna v1.1.0
+   Compiling url v2.5.8
+   Compiling loom-contract v0.0.0 (<home>/loom-judge/4e3b35f6-r1/crates/loom-contract)
+   Compiling loom-store v0.0.0 (<home>/loom-judge/4e3b35f6-r1/crates/loom-store)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 28.68s
+     Running unittests src/lib.rs (target/debug/deps/loom_store-140c725c3457033d)
+
+running 12 tests
+test pending_gate_ops::tests::a_lookup_takes_an_exact_id_at_any_length_or_a_unique_prefix_of_at_least_eight ... ok
+test pending_gate_ops::tests::a_batched_lookup_returns_only_the_rows_that_exist_across_chunk_boundaries ... ok
+test pending_gate_ops::tests::a_minted_row_reads_back_and_a_remint_refreshes_identity_but_keeps_state_and_verdict ... ok
+test pending_gate_ops::tests::a_row_leaves_pending_once_and_a_later_transition_never_overwrites_the_first ... FAILED
+test pending_gate_ops::tests::a_scoped_lookup_never_sees_or_counts_another_scopes_rows ... ok
+test pending_gate_ops::tests::a_stored_payload_that_is_not_json_reads_as_none ... ok
+test pending_gate_ops::tests::a_surfaced_mint_keeps_its_flag_and_mark_surfaced_sets_it ... ok
+test pending_gate_ops::tests::a_settle_an_eviction_and_an_orphaning_racing_for_one_op_have_exactly_one_winner ... FAILED
+test pending_gate_ops::tests::settling_with_a_verdict_stores_it_and_its_payload_and_without_one_leaves_them_empty ... ok
+test pending_gate_ops::tests::racing_settles_of_one_op_have_exactly_one_winner_and_the_winners_verdict_is_what_is_stored ... FAILED
+test pending_gate_ops::tests::the_boot_sweeps_split_pending_rows_by_whether_a_caller_was_told_and_bound_them_strictly_before_the_boot_instant ... ok
+test pending_gate_ops::tests::the_settle_split_into_check_then_write_lets_every_racer_settle ... ok
+
+failures:
+
+---- pending_gate_ops::tests::a_row_leaves_pending_once_and_a_later_transition_never_overwrites_the_first stdout ----
+
+thread 'pending_gate_ops::tests::a_row_leaves_pending_once_and_a_later_transition_never_overwrites_the_first' (4114558) panicked at crates/loom-store/src/pending_gate_ops/tests.rs:77:5:
+assertion failed: !settle(&conn, "o1",
+            Some(&Verdict {
+                        kind: "pass".into(),
+                        payload: Value::Null,
+                    })).unwrap()
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- pending_gate_ops::tests::a_settle_an_eviction_and_an_orphaning_racing_for_one_op_have_exactly_one_winner stdout ----
+
+thread 'pending_gate_ops::tests::a_settle_an_eviction_and_an_orphaning_racing_for_one_op_have_exactly_one_winner' (4114561) panicked at crates/loom-store/src/pending_gate_ops/tests.rs:205:5:
+assertion `left == right` failed
+  left: 9
+ right: 1
+
+---- pending_gate_ops::tests::racing_settles_of_one_op_have_exactly_one_winner_and_the_winners_verdict_is_what_is_stored stdout ----
+
+thread 'pending_gate_ops::tests::racing_settles_of_one_op_have_exactly_one_winner_and_the_winners_verdict_is_what_is_stored' (4114572) panicked at crates/loom-store/src/pending_gate_ops/tests.rs:182:5:
+assertion `left == right` failed
+  left: 8
+ right: 1
+
+
+failures:
+    pending_gate_ops::tests::a_row_leaves_pending_once_and_a_later_transition_never_overwrites_the_first
+    pending_gate_ops::tests::a_settle_an_eviction_and_an_orphaning_racing_for_one_op_have_exactly_one_winner
+    pending_gate_ops::tests::racing_settles_of_one_op_have_exactly_one_winner_and_the_winners_verdict_is_what_is_stored
+
+test result: FAILED. 9 passed; 3 failed; 0 ignored; 0 measured; 1002 filtered out; finished in 0.85s
+
+error: test failed, to rerun pass `-p loom-store --lib`
+LEG-EXIT=101
+EXIT=0

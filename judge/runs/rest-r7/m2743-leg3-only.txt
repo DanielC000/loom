@@ -1,0 +1,3 @@
+OK   m2743-profile-merge-keeps-an-untouched-field-at-mine  exit=1  killed (rule-3 confirmed) by rest-bundled-profile-state-update-diff-merge-preview-adopt-and-reset-follow-a-planted-base-snapshot: x (3) the preview is clean for the non-overlapping update, keeps the description edit and takes the shipped icon -- expected [200,true,[],"MY EDIT",nu  27s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)

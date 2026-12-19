@@ -1,0 +1,187 @@
+RAM-GATE FreePhysicalMemory=3580236KB min=1048576KB waited=0s at 2026-12-05T23:13:08.802Z
+PASS request: a valid cargo request is accepted
+PASS request: a valid workspace cargo request is accepted
+PASS request: a valid scenarios request is accepted
+PASS request: cargo with neither packages nor workspace refused
+PASS request: cargo with both packages and workspace refused
+PASS request: workspace false refused
+PASS request: a crate name with a shell metacharacter refused
+PASS request: an uppercase crate name refused
+PASS request: a repeated crate refused
+PASS request: an empty package list refused
+PASS request: 17 packages refused
+PASS request: a test filter that is an option refused
+PASS request: a test filter with a space refused
+PASS request: an expectTests name with a slash refused
+PASS request: shards in cargo mode refused
+PASS request: mutants in cargo mode refused
+PASS request: scenarios in cargo mode refused
+PASS request: a cargo-only key in scenarios mode refused (packages)
+PASS request: a cargo-only key in scenarios mode refused (expectTests)
+PASS request: a cargo-only key in full mode refused
+PASS request: target in cargo mode refused
+PASS request: scenarios without a target refused
+PASS request: an unknown target refused
+PASS request: scenarios mode without ids refused
+PASS request: a scenario id that is an option refused
+PASS request: 49 scenario ids refused (48 fit a job's cap)
+PASS request: shards in scenarios mode refused
+(node:13252) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS corpus: the loader found the judge's scenarios
+FAIL corpus: every id is accepted as a scenarios request 141:mainline-watermark-follows-a-managers-branch-create-and-switch-back-so-landings-onto-each-branch-each-file-a-repoint-record-and-no-high-alert 139:db-platform-home-route-rejects-a-platform-marker-naming-the-setup-home-while-the-setup-marker-is-unset-and-a-live-loom-platform-home-exists 135:db-resume-a-wake-aimed-at-a-retired-recycle-successor-is-redirected-to-its-live-predecessor-and-an-ordinary-archived-manager-is-resumed 122:db-spawn-an-event-trigger-spawn-aimed-at-an-agent-with-a-live-manager-is-delivered-to-that-manager-and-mints-no-second-one 127:db-mainline-batch-first-sight-on-a-stray-branch-seeds-with-one-notice-and-a-corrupt-watermark-row-refuses-the-landing-untouched 166:db-mainline-boot-clean-boot-moves-the-watermark-and-the-next-landing-freezes-trust-once-and-a-move-made-while-down-is-alerted-once-and-re-detected-by-the-next-landing 140:db-mainline-divert-boot-alert-is-filed-once-with-the-divert-wording-and-a-solo-landing-refuses-onto-the-stray-branch-and-files-its-own-event 129:db-mainline-ledger-worker-branch-column-is-added-once-to-a-table-that-has-the-worker-tip-and-a-landing-then-fills-it-branch-keyed 128:db-mainline-boot-reads-a-rewind-a-dangling-watermark-and-a-forged-divergent-move-as-high-alerts-and-keeps-porcelain-moves-silent 125:db-recycle-resolved-a-reattempt-after-the-halted-alert-files-one-resolved-from-its-own-settle-and-keeps-an-unrelated-question 128:db-recycle-resolved-a-halted-successor-resumed-after-a-crash-with-its-alert-still-open-files-one-resolved-when-it-is-ready-again 121:db-recycle-boot-a-silent-successor-and-a-predecessor-without-a-transcript-leaves-the-fleet-stranded-with-a-visible-banner 126:db-task-claim-restore-and-resume-of-a-stopped-worker-are-refused-while-another-worker-holds-its-task-and-allowed-once-it-stops 128:db-task-claim-crash-recovery-skips-a-worker-whose-task-another-recovered-worker-holds-and-counts-it-neither-recovered-nor-failed 121:db-a-a-recycle-of-a-manager-in-a-barred-project-is-refused-before-anything-changes-and-works-once-the-project-is-unbarred 132:db-setup-home-on-a-dev-install-seeds-the-setup-assistant-operator-and-the-auditor-beside-the-platform-home-and-a-reboot-adds-nothing 133:db-setup-home-lead-upgrade-rebinds-a-pristine-operator-once-and-the-lead-guard-accepts-only-that-agent-while-it-runs-the-lead-profile 132:db-setup-home-lead-upgrade-files-a-generic-card-when-no-operator-resolves-and-a-hand-rebind-of-the-renamed-agent-is-found-and-pinned 132:db-setup-home-lead-resume-and-recycle-are-refused-after-the-agent-leaves-the-platform-profile-and-a-second-live-lead-blocks-a-resume 174:merge-quarantine-boot-keeps-a-torn-latch-at-an-unregistered-repository-s-key-held-for-the-missing-folder-inside-it-through-two-more-boots-after-the-folder-became-a-repository 150:merge-quarantine-boot-keeps-a-torn-temp-latch-at-an-unregistered-repository-s-key-held-for-the-missing-folder-inside-it-and-leaves-the-file-as-written 157:merge-quarantine-boot-keeps-a-torn-latch-at-an-unregistered-repository-s-key-held-for-a-folder-two-levels-below-it-once-its-parent-is-a-repository-of-its-own 135:merge-quarantine-boot-holds-every-registered-folder-that-claims-a-torn-latch-at-an-unregistered-repository-s-key-and-not-just-the-first 184:merge-quarantine-boot-unions-a-registered-repository-latch-and-an-unresolvable-path-latch-that-both-claim-the-key-of-a-third-registered-repository-when-the-registered-one-is-read-first 186:merge-quarantine-boot-unions-a-registered-repository-latch-and-an-unresolvable-path-latch-that-both-claim-the-key-of-a-third-registered-repository-when-the-unresolvable-one-is-read-first 151:merge-quarantine-clear-sweeps-a-temp-file-that-only-repeats-the-cleared-tokens-and-keeps-one-with-no-repository-and-one-of-a-folder-that-shares-the-key 152:merge-quarantine-boot-keeps-a-missing-repository-s-latch-and-a-registered-repository-s-torn-latch-as-written-when-the-first-claims-the-key-of-the-second 128:setup-project-init-project-spawns-a-session-whose-settings-wire-the-decision-record-read-hook-only-while-the-seeded-store-exists 143:resume-doc-boot-snapshot-copies-each-non-empty-doc-beside-it-keeps-the-twenty-newest-auto-copies-and-leaves-rotation-archives-and-the-doc-alone 124:resume-doc-boot-snapshot-also-copies-every-platform-lead-resume-doc-in-the-project-vault-and-nothing-that-only-resembles-one 124:graceful-stop-that-cannot-write-its-shutdown-marker-still-exits-cleanly-leaves-no-crash-log-and-archives-the-live-transcript 125:skill-boot-seeds-from-the-bundled-assets-by-default-and-from-LOOM_ASSET_SKILLS-when-set-with-the-base-snapshots-of-every-file 129:skill-boot-retires-only-a-pristine-retired-bundled-name-that-has-no-asset-and-keeps-an-edited-one-a-user-one-and-a-re-shipped-one 129:db-backup-a-boot-snapshots-an-existing-database-with-the-data-a-crash-left-in-the-write-ahead-log-and-a-fresh-install-writes-none 128:db-backup-b-the-periodic-snapshot-keeps-only-the-newest-by-modified-time-and-never-touches-another-file-and-is-off-when-disabled 124:db-reconcile-b-a-dangling-request-resolved-for-one-row-in-a-boot-is-not-resolved-again-for-the-other-rows-sharing-its-branch 129:worker-spawn-on-a-card-with-a-live-worker-is-replayed-for-the-same-manager-refused-for-another-and-new-once-the-worker-is-stopped 137:worker-spawn-without-a-card-gets-its-own-worktree-counts-toward-the-cap-reports-without-a-board-move-and-lands-without-touching-the-board 125:merge-confirm-refuses-to-judge-stranded-work-when-the-worktrees-common-directory-is-redirected-and-never-replays-that-refusal 135:merge-batch-retained-branch-with-a-late-merge-carrying-its-own-content-or-from-a-branch-main-lacks-is-refused-by-name-and-nothing-lands 129:vault-write-never-git-inits-or-commits-a-vault-folder-spelled-as-a-network-or-device-form-and-still-commits-the-ordinary-spelling 149:merge-quarantine-boot-keeps-the-latch-of-a-plain-folder-untouched-when-a-missing-sibling-repository-of-the-same-enclosing-repository-has-a-torn-latch 147:merge-quarantine-boot-attributes-a-torn-latch-at-the-enclosing-repository-s-key-to-the-plain-folder-whichever-order-the-projects-were-registered-in 134:merge-quarantine-boot-keeps-the-other-repository-a-moved-latch-was-armed-at-blocked-whether-its-key-is-in-the-scalar-or-the-list-field 155:merge-quarantine-boot-never-blocks-the-unrelated-ancestor-repository-when-a-moved-latch-names-the-key-of-a-folder-that-has-since-stopped-being-a-repository 125:merge-quarantine-boot-keeps-a-parent-repository-blocked-when-the-subfolder-that-raised-its-latch-gets-a-repository-of-its-own 146:merge-quarantine-boot-refuses-a-clear-by-id-of-a-multi-token-latch-whose-recorded-key-is-another-repository-whether-the-key-is-one-field-or-a-list 129:merge-quarantine-boot-keeps-a-missing-repository-listed-once-when-another-repository-is-moved-onto-the-file-its-latch-is-filed-in 140:merge-quarantine-boot-arms-a-torn-latch-of-a-folder-that-stopped-being-a-repository-at-its-enclosing-repository-and-marks-its-origin-unknown 128:merge-quarantine-boot-arms-a-torn-latch-of-a-folder-that-is-still-a-repository-at-its-own-key-without-marking-its-origin-unknown 151:merge-quarantine-boot-keeps-every-token-and-at-most-one-safety-copy-over-six-boots-when-two-missing-folders-share-the-key-of-an-unregistered-repository 148:merge-quarantine-boot-keeps-every-token-and-at-most-one-safety-copy-over-six-boots-when-two-missing-folders-share-the-key-of-a-registered-repository 140:merge-quarantine-boot-keeps-a-contaminated-latch-and-a-genuine-latch-of-two-registered-repositories-apart-when-the-genuine-one-is-read-first 145:merge-quarantine-boot-keeps-a-contaminated-latch-and-a-genuine-latch-of-two-registered-repositories-apart-when-the-contaminated-one-is-read-first 129:merge-quarantine-boot-unions-the-latch-of-a-folder-that-lost-its-repository-into-its-enclosing-repository-latch-so-both-stay-held 147:merge-quarantine-boot-keeps-a-latch-armed-at-the-key-of-a-missing-repository-it-records-after-promoting-a-leftover-temp-file-of-it-over-three-boots 145:merge-quarantine-boot-unions-several-temp-latches-of-one-repository-whatever-order-they-are-read-in-and-ignores-a-temp-name-with-a-non-hex-suffix 131:merge-quarantine-boot-reads-a-foreign-record-in-a-writer-shaped-or-safety-temp-name-and-leaves-one-in-any-other-temp-name-untouched 139:merge-quarantine-boot-unions-two-registered-repositories-and-marks-the-union-unknown-whichever-order-an-unregistered-ghost-claim-is-read-in 156:merge-quarantine-clear-of-a-missing-repository-releases-its-latch-file-although-a-token-in-it-is-uncovered-while-a-real-repository-naming-its-key-stays-held 144:merge-quarantine-boot-converges-a-torn-latch-of-a-repository-once-it-is-mounted-again-and-leaves-the-genuine-latch-of-its-plain-folder-untouched 152:merge-quarantine-boot-leaves-a-torn-temp-latch-of-a-repository-that-stays-missing-and-the-genuine-latch-of-its-plain-folder-as-they-are-over-three-boots 161:merge-quarantine-boot-attributes-a-torn-latch-at-the-key-of-a-repository-that-is-not-registered-to-the-missing-folder-inside-it-and-holds-no-unrelated-repository 140:merge-quarantine-boot-keeps-a-repository-held-after-clearing-the-unrelated-missing-entry-that-occupies-its-key-and-has-a-corrupt-safety-copy 152:merge-quarantine-boot-diverts-a-corrupt-safety-copy-at-an-unregistered-repository-s-key-to-each-of-its-two-missing-registered-folders-and-writes-nothing 130:merge-quarantine-boot-keeps-the-token-of-a-temp-latch-that-sits-beside-a-clean-final-latch-and-sweeps-one-the-final-already-covers 138:worker-turn-end-without-a-report-draws-a-reminder-written-to-the-worker-after-two-minutes-and-not-for-a-reported-parked-or-taskless-worker 133:idle-notice-for-a-tasked-child-of-a-manager-that-a-boot-demoted-from-the-retired-operator-role-names-its-task-and-whether-it-reported 122:idle-watcher-renudges-a-tasked-child-of-a-manager-that-a-boot-demoted-from-the-retired-operator-role-after-its-idle-window 137:idle-watcher-tells-a-manager-its-worker-that-reported-done-or-blocked-on-a-board-with-no-review-or-parked-lane-is-parked-awaiting-a-reply 125:report-nudge-held-for-a-busy-manager-is-dropped-for-every-report-of-a-worker-once-its-branch-lands-and-not-for-another-worker 142:idle-notice-saying-a-worker-awaits-the-managers-reply-is-dropped-from-a-busy-managers-queue-once-the-manager-answers-and-the-worker-re-engages 122:idle-notice-for-a-worker-that-never-reported-whose-own-branch-is-in-a-merge-gate-names-the-gate-and-not-the-missing-report 122:idle-notice-queued-behind-the-turn-a-delivered-report-starts-is-dropped-when-the-manager-replies-and-kept-when-it-does-not 151:mcp-question-pull-drops-the-queued-answer-nudges-of-the-questions-it-consumes-and-keeps-every-other-queued-entry-while-a-lone-answer-nudge-is-delivered 121:mcp-directive-status-reads-a-workers-own-deliveries-by-root-label-across-turns-and-a-recycle-and-refuses-a-malformed-root 123:mcp-notify-lead-relays-an-assistants-message-to-its-live-manager-framed-or-boards-a-card-when-none-is-live-and-caps-a-flood 129:mcp-refused-done-report-previews-queued-direction-as-a-marked-fragment-without-the-delivery-header-and-leaves-the-queue-untouched 136:mcp-worker-list-dangling-placeholder-of-a-stopped-worker-follows-its-managers-recycle-to-the-successor-and-never-reaches-another-manager 137:mcp-a-message-to-an-idle-busy-and-unknown-recipient-answers-delivered-held-with-its-landing-and-session-dead-and-never-mixes-their-fields 138:mcp-an-empty-task-list-is-an-explicit-envelope-and-a-create-takes-deferral-fields-and-an-append-is-acked-and-a-bad-key-names-its-character 127:mcp-a-pending-question-follows-its-managers-recycle-so-the-answer-nudge-reaches-the-successor-and-its-question-pull-consumes-it 132:mcp-a-question-keeps-its-filer-through-two-manager-recycles-while-its-routing-session-moves-and-both-requests-lists-show-both-fields 126:mcp-workspace-auditor-agent-prompt-read-and-skill-read-spill-an-oversized-value-to-its-own-scratch-and-keep-a-small-one-inline 129:mcp-a-request-stored-with-an-id-prefix-for-its-card-is-still-listed-for-that-card-and-never-for-another-projects-same-prefix-card 130:mcp-memory-list-answers-a-small-store-inline-and-an-oversized-store-as-a-pointer-to-its-ndjson-under-the-callers-scratch-directory 121:mcp-a-worker-that-committed-to-a-branch-of-its-own-is-warned-at-review-and-refused-at-confirm-while-a-normal-worker-lands 126:mcp-escalation-status-is-scoped-to-the-managers-own-project-resolves-an-id-prefix-and-collapses-a-re-escalated-card-to-one-row 122:mcp-fields-projection-keeps-exactly-the-asked-keys-on-events-and-requests-and-ignores-an-unknown-name-and-never-adds-an-id 125:mcp-worker-list-flags-a-worker-that-exited-without-a-report-and-clears-it-for-an-intended-stop-a-no-op-retire-or-a-moved-card 136:mcp-fields-projection-gate-history-keeps-exactly-the-asked-keys-pages-from-the-full-set-and-ignores-an-unknown-name-and-never-adds-an-id 124:mcp-worker-reads-a-replayed-fused-or-unmatched-prompt-as-one-lastmismatch-that-follows-the-latest-and-a-clean-worker-as-null 129:pty-peer-letter-sent-before-the-sender-has-had-one-delivered-says-none-twice-and-one-sent-after-says-when-the-held-letter-drained 125:pty-peer-letter-of-a-recycled-managers-successor-says-none-for-its-session-and-the-predecessors-delivery-time-for-its-project 134:pty-message-delivered-on-its-own-first-write-carries-no-late-delivery-stamp-and-one-held-behind-two-turns-carries-the-time-it-was-sent 155:pty-event-trigger-wakes-or-spawns-with-the-matched-events-whole-once-for-a-burst-and-skips-another-project-a-disabled-trigger-an-unrelated-kind-and-history 170:pty-wake-me-refuses-a-wake-under-thirty-seconds-or-over-a-day-or-without-a-note-or-with-two-fire-times-or-an-eleventh-pending-wake-and-lets-only-its-own-session-cancel-it 161:pty-wake-fires-once-each-as-a-turn-of-its-own-after-thirty-seconds-skips-a-cancelled-and-a-later-one-resumes-a-stopped-session-and-waits-out-a-busy-sessions-turn 139:pty-redirect-to-a-worker-being-stopped-writes-no-escape-and-delivers-nothing-while-a-redirect-to-a-busy-worker-not-being-stopped-writes-one 136:pty-message-queued-during-a-human-draft-waits-for-the-engine-to-confirm-the-humans-turn-and-a-ctrl-c-or-backspace-clear-does-not-hold-it 121:pty-lead-idle-nudge-names-the-escalation-cards-whose-linked-fix-landed-and-leaves-out-unlanded-terminal-and-unlinked-ones 125:pty-resume-of-a-worker-or-assistant-whose-agent-is-gone-boots-in-auto-while-a-manager-with-no-agent-follows-the-projects-mode 157:pty-session-message-to-a-live-session-that-has-a-successor-is-dropped-naming-it-and-nothing-is-delivered-redirected-or-boarded-for-the-lead-and-the-companion 122:pty-session-message-to-a-dead-session-routes-to-its-live-successor-and-a-retry-after-a-drop-is-not-a-replayed-non-delivery 129:pty-manager-turn-carries-the-project-paths-resume-doc-config-reference-repos-and-the-size-note-and-a-recycle-successor-keeps-them 122:pty-merge-confirm-whose-gate-fails-late-queues-one-rich-rejection-note-and-a-done-card-leaves-only-the-generic-failed-note 123:pty-batch-landing-past-the-sync-budget-queues-one-batch-done-note-naming-every-branch-and-no-per-branch-already-merged-note 127:pty-transcript-deny-is-added-to-the-assistant-auditor-and-workspace-auditor-whatever-the-projects-own-deny-says-and-never-twice 128:pty-worker-context-over-the-interrupt-floor-interrupts-a-busy-worker-once-with-a-reading-from-its-own-turn-and-tells-its-manager 122:pty-manager-over-the-emergency-floor-is-interrupted-once-and-its-emergency-text-drains-ahead-of-the-reports-already-queued 134:pty-escalation-notice-counts-the-other-escalations-still-open-on-the-platform-board-as-of-its-own-filing-and-never-merges-or-drops-one 145:pty-worker-report-held-behind-a-recycling-manager-reaches-its-successor-once-after-the-successors-kickoff-turn-ends-and-the-retired-manager-never 172:pty-worker-in-one-turn-past-its-projects-window-draws-one-busy-long-advisory-and-one-worker-stuck-event-and-an-idle-one-or-one-of-a-project-with-the-watchdog-off-draws-none 182:pty-answered-question-its-manager-has-not-pulled-for-fifteen-minutes-draws-one-re-nudge-each-and-none-for-a-young-pending-consumed-or-notice-question-a-snoozed-paused-or-done-manager 136:pty-worker-run-gate-that-outlasts-the-synchronous-wait-draws-one-completion-note-naming-its-op-and-one-that-settles-inside-it-draws-none 124:pty-worker-over-the-interrupt-floor-while-its-own-gate-runs-or-waits-is-left-alone-and-interrupted-once-the-gate-has-settled 125:pty-worker-redirect-writes-one-escape-to-a-busy-worker-and-none-to-an-idle-one-and-delivers-the-redirect-as-a-turn-either-way 149:pty-manager-recycled-while-its-context-nudge-and-emergency-redirect-are-still-queued-hands-its-successor-neither-and-still-hands-it-the-queued-report 123:ws-companion-send-media-pushes-one-media-frame-with-the-files-bytes-name-and-type-never-records-it-refuses-an-oversize-file 152:ws-companion-new-and-reset-archive-the-conversation-across-channels-clear-the-engine-and-ack-after-a-cleared-frame-while-an-unknown-command-stays-a-turn 153:rest-companion-recycle-answers-the-session-on-an-exhausted-companion-and-refuses-an-unknown-a-non-companion-and-a-healthy-one-without-touching-the-engine 150:ws-term-viewers-attached-before-a-resume-are-told-reset-then-the-engine-session-id-then-the-grid-and-then-receive-the-successors-bytes-without-an-exit 124:rest-companion-recycle-of-an-exhausted-companion-posted-twice-together-recycles-once-and-refuses-the-second-as-not-exhausted 127:rest-companion-name-is-trimmed-and-sanitized-persisted-and-opens-the-first-turn-and-the-config-put-renames-clears-and-bounds-it 121:rest-companion-status-flips-to-alerting-after-twenty-turns-without-a-reply-records-one-event-and-a-landed-reply-clears-it 136:rest-skill-file-diff-and-file-resolve-keep-a-diverged-reference-file-or-take-the-shipped-one-and-refuse-stale-hashes-and-untracked-paths 154:rest-released-skills-list-diff-and-readopt-a-hand-edited-doctrine-copy-and-refuse-a-stale-fingerprint-a-tracked-or-unverifiable-copy-and-a-junction-escape 171:rest-repos-registry-refuses-a-rebind-onto-an-entry-path-a-differently-spelled-alias-and-a-registry-edit-beside-a-live-worktree-and-grandfathers-only-the-stored-legacy-keys 130:rest-archived-sessions-span-projects-newest-archived-first-with-names-pages-by-limit-and-offset-filters-by-role-and-resolves-by-id
+FAIL corpus: the longest id (186) leaves a margin of 10 under the cap (120) 
+PASS request: an id one over the cap refused
+FAIL corpus: a request of the 48 longest ids validates and plans one job per OS carrying them 
+FAIL corpus: ssh-run's --scenarios accepts the longest id and refuses one over the cap 
+PASS request: wholeControl in scenarios mode refused
+PASS request: an unknown mode names the modes
+PASS request: the existing full and mutants requests are still accepted
+PASS plan: cargo plans one job per os, named by os and mode only
+PASS plan: cargo jobs run on the pinned runners and carry a timeout
+PASS plan: a workspace job carries workspace and no packages
+PASS plan: scenarios plans one job per os, named by os and mode only
+PASS plan: scenarios jobs carry the target and the exact ids
+PASS plan: no job name carries a crate, a filter or a scenario id
+PASS plan: a single-os cargo request plans one job
+PASS steps: a cargo job is one step into <name>.txt
+PASS steps: cargo test always carries --locked
+PASS steps: the packages become -p flags in request order
+PASS steps: a package job has no --workspace
+PASS steps: a workspace job passes --workspace and no -p
+PASS steps: the test filter comes after a lone -- and every cargo flag before it
+PASS steps: a cargo job runs with LOOM_TEST_NO_SKIP=1
+PASS steps: no other job gets LOOM_TEST_NO_SKIP
+PASS steps: cargo test runs every test binary even after one fails (--no-fail-fast, before the --), so a red run still reports every crate
+PASS steps: no filter, no --
+PASS steps: cargo output is colourless and progress-free so no escape code hides a path from the scrubber
+PASS steps: the cargo test cap is under the job's timeout
+PASS steps: a target-rust scenarios job builds first, then judges
+PASS steps: a failed Rust build stops the job before the judge
+PASS steps: the judge gets the exact ids and one shard process
+PASS steps: a target-rust judge step sets JUDGE_TARGET=rust
+PASS steps: JUDGE_DAEMON_CMD is a JSON array naming the built binary
+PASS steps: the binary is loom.exe on win32 and loom elsewhere
+PASS steps: a target-ts scenarios job is one judge step with no Rust env and no cargo
+PASS steps: the box's target-less scenarios job is the same as target ts
+PASS cargo-log: a run with passing tests and no expectation is clean
+PASS cargo-log: totals are summed over every test result line
+PASS cargo-log: a log with no test result line is refused
+PASS cargo-log: 0 tests run is refused
+PASS cargo-log: an expected test that ran ok is accepted
+PASS cargo-log: an expected test that never ran is refused by name
+PASS cargo-log: an expected test that is ignored is refused and says ignored
+PASS cargo-log: a red run is not a problem: an expected test that FAILED is a verdict, not a refusal
+PASS cargo-log: the failed test names are listed in full
+PASS cargo-log: a log with CRLF line ends is read the same
+PASS cargo-log: a want that is only a prefix of a test name never ran
+PASS cargo-log: a want that is a suffix inside a name, not on a :: boundary, never ran
+PASS cargo-log: a different module's test never satisfies a want naming a module that has no such test
+PASS cargo-log: a leaf in two modules is refused as ambiguous, naming both tests
+PASS cargo-log: the exact full path of one of those tests is accepted
+PASS cargo-log: a module-qualified tail of the full path is accepted
+PASS cargo-log: an unambiguous leaf is accepted
+PASS cargo-log: a want whose path matches tests in two crate binaries is refused as ambiguous, naming both binaries
+PASS cargo-log: a Windows .exe binary header is read the same
+PASS cargo-log: the same path twice in ONE crate binary is not ambiguous
+PASS cargo-log: a FAILED should_panic test is listed by name in the failed tests
+PASS cargo-log: a should_panic test is found by an expected name
+PASS cargo-log: one test name printed by two test binaries is one test, not ambiguous
+PASS cargo-log: a test with ignored in its name that ran ok is not ignored
+PASS make-snapshot: a cargo and a scenarios request each make a snapshot
+PASS collect: a complete cargo run is collected
+PASS collect: SUMMARY names the cargo scope
+PASS collect: SUMMARY gives each cargo job's test counts
+PASS collect: SUMMARY gives each cargo job's recorded link capabilities
+PASS collect: every collected cargo path is far under the 200-character limit
+PASS collect: a cargo job that ran 0 tests is refused and writes nothing
+PASS collect: an expected test that never ran is refused
+PASS collect: an expected test that is ignored is refused and says so
+PASS collect: a red cargo job is collected, not refused, so a mutant's kill is citable
+PASS collect: SUMMARY gives the red job's EXIT and the full names of its failed tests
+PASS collect: a job the hard cap killed is collected for its log and flagged incomplete, never refused as a log with no test result
+PASS collect: a cargo log with no test result line is refused
+PASS collect: a complete Rust scenarios run is collected
+PASS collect: SUMMARY names the scenarios scope
+PASS collect: a Rust scenarios job without its cargo build log is refused
+PASS collect: a cargo build log with no EXIT= line is refused
+PASS collect --tree --request: a complete run is collected
+PASS collect --tree --request: SUMMARY names the scope, the plan and the tests, and says where the plan came from
+PASS collect --tree --request: the cargo checks run (0 tests refused)
+PASS collect --tree --request: the cargo checks run (a never-run expected test refused)
+PASS collect --tree --request: a planned job that is absent is refused
+PASS collect --tree --request: a request naming another source tree is refused
+PASS collect --tree --request: provenance of another source tree is still refused
+PASS collect: --request is a usage error with --snapshot
+PASS collect: --request with no file is a usage error
+PASS request: expectOses naming an os of the request is accepted
+PASS request: expectOses naming an os the request does not run refused
+PASS request: expectOses without expectTests refused
+PASS request: an empty or repeated expectOses refused
+PASS request: expectOses in scenarios mode refused
+PASS collect --tree --request: with --expect-os windows, a Linux log without the Windows-only test is collected
+PASS collect --tree --request: SUMMARY names expectOses and that it came from the flag
+PASS collect --tree --request: without --expect-os, the same Linux log is refused
+PASS collect --tree --request: --expect-os windows still refuses a Windows log that lacks the test
+PASS request: an expectTests name of more than 80 characters is accepted
+PASS request: a testFilter name of more than 80 characters is accepted
+PASS request: a 200-character name is accepted and a 201-character one refused
+PASS cargo-log: a name of more than 80 characters is found in a log
+PASS collect --tree --request: a request carrying expectOses is refused, the flag is the way
+PASS collect: --expect-os without --request is a usage error
+PASS collect --tree --request: --expect-os naming an OS the request does not run is refused
+PASS collect --tree --request: a request with no sourceTree is refused
+PASS collect --snapshot: a job that received a workspace job where the plan names two packages is refused and writes nothing
+PASS collect --tree --request: the same swap is refused
+PASS collect --tree --request: provenance with no recorded job is refused
+PASS collect --tree --request: a job that ran on another runner than planned is refused
+PASS job-json: key order does not matter, a value does
+PASS provenance: records the JOB json the runner received, canonical
+PASS collect --tree without --request on a cargo download whose provenance records no job: SUMMARY says the cargo checks were NOT run
+PASS collect --tree without --request: a cargo job's recorded job is enough to refuse a log of 0 tests
+PASS collect --tree without --request: a clean cargo download is collected and its cargo checks are said to have run
+PASS collect --tree without --request: a scenarios job's recorded job is enough to demand the daemon line
+PASS collect --tree without --request on a scenarios download whose provenance records no job: SUMMARY says the daemon checks were NOT run
+PASS collect: a cargo job with EXIT != 0 and 0 FAILED is flagged ABORTED in SUMMARY
+PASS collect: a red job with a FAILED test is not flagged ABORTED
+PASS collect: a scenarios log that never names its daemon is refused
+PASS collect: a target-rust job whose log shows the TS daemon (the env never reached it) is refused
+PASS collect: a target-rust job that names another binary is refused
+PASS collect: a Windows backslash loom.exe path is accepted
+PASS collect: a target-rust job whose daemon is a command ending in the built binary (two elements) is refused
+PASS collect: a target-ts job whose log shows the Rust daemon is refused
+PASS collect: a target-ts job whose second daemon element is the built binary is refused
+PASS collect: a target-ts job showing the TS daemon is collected
+PASS run.mjs: a judging run names the target, the number of daemon elements and the daemon, the line collect reads
+PASS run.mjs --list prints only id<TAB>title lines, never the judge line (run-chunk.mjs and the selftests read those lines as ids)
+PASS run.mjs: with neither variable set a judging run names target=unset and the two-element TS daemon
+PASS run-job: a target-rust scenarios job's cargo build step gets cargo's env and no judge env
+PASS run-job: a target-rust scenarios job's judge child receives JUDGE_TARGET=rust and JUDGE_DAEMON_CMD naming the built binary
+PASS run-job: a target-ts scenarios job's judge child receives no JUDGE_TARGET and no JUDGE_DAEMON_CMD
+PASS run-job: a cargo job's child receives LOOM_TEST_NO_SKIP=1
+PASS timeouts: windows-cargo (cargo) steps need at most 5700 s, its job allows 7200 s with 600 s kept for setup and sealing
+PASS timeouts: linux-cargo (cargo) steps need at most 5700 s, its job allows 7200 s with 600 s kept for setup and sealing
+PASS timeouts: windows-scenarios (scenarios rust) steps need at most 7800 s, its job allows 10800 s with 600 s kept for setup and sealing
+PASS timeouts: linux-scenarios (scenarios rust) steps need at most 7800 s, its job allows 10800 s with 600 s kept for setup and sealing
+PASS timeouts: windows-scenarios (scenarios ts) steps need at most 3900 s, its job allows 10800 s with 600 s kept for setup and sealing
+PASS timeouts: linux-scenarios (scenarios ts) steps need at most 3900 s, its job allows 10800 s with 600 s kept for setup and sealing
+PASS timeouts: linux-chunk-0-of-2 (chunk) steps need at most 19200 s, its job allows 21000 s with 600 s kept for setup and sealing
+PASS timeouts: linux-chunk-1-of-2 (chunk) steps need at most 17100 s, its job allows 21000 s with 600 s kept for setup and sealing
+PASS timeouts: linux-m1 (mutant) steps need at most 17100 s, its job allows 21000 s with 600 s kept for setup and sealing
+PASS timeouts: linux-only (only) steps need at most 17100 s, its job allows 21000 s with 600 s kept for setup and sealing
+PASS timeouts: the 48 scenarios a request may name fit one minute each in the judge cap
+PASS links: a refused directory symlink is recorded as failed (EPERM) and the file symlink is unaffected
+PASS privacy: a cargo-shaped line under the runner's home keeps its path tail, loses the home and the user name
+PASS privacy: a bare user name that survives scrubbing refuses the leg (exit 211) and leaves it out of the log
+PASS hard cap: gated-run --run-s kills a hung command and still writes its log with RUN-TIMEOUT and EXIT=124
+PASS hard cap: on Windows the whole process tree is killed, a grandchild included
+PASS links: the probe answers ok or failed for each link kind
+PASS links: the probe leaves nothing behind
+PASS links: an unusable scratch base is reported unavailable, never thrown
+PASS links: provenance records the file symlink and junction outcome and the Rust toolchain versions
+PASS workflow: the job timeout comes from the matrix with the old 350 as the default
+PASS workflow: the Rust toolchain is pinned once and installed for cargo and Rust-scenarios jobs only
+PASS workflow: a cargo job skips the pnpm install and build, every other job runs them
+PASS workflow: a cargo job does not ask setup-node for a pnpm cache it never fills (run 47529483355: the post step failed both cargo jobs)
+modes-selftest: 4 FAILED
+EXIT=1

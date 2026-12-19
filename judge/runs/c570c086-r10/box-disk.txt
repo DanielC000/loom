@@ -1,0 +1,5 @@
+box disk avail 161G before legs (10:07Z)
+box disk avail after the legs:  160G 84 (avail, then count of r-* run folders)
+box disk avail before the fix-round legs: 136G
+box disk avail before the second fix legs: 157G
+box disk avail after the fix legs: 146G

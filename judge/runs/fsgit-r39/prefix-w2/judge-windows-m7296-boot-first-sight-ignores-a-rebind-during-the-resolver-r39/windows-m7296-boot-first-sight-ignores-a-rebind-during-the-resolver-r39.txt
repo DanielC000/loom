@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=13586608KB min=2621440KB waited=3s at 2026-12-13T10:53:26.223Z
+OK   m7296-boot-first-sight-ignores-a-rebind-during-the-resolver-r39  exit=1  killed (rule-3 confirmed) by boot-first-sight-stores-nothing-when-the-repopath-is-rebound-during-its-held-resolver-read: x no watermark was stored under the primary key, which now names the other repo, and no mainline event was filed -- expected [null,[]] got [{"branch":  28s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

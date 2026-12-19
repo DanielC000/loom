@@ -1,0 +1,10 @@
+{
+  "mode": "cargo",
+  "oses": ["windows"],
+  "packages": ["loom-setup-host"],
+  "testFilter": ["the_alias_rule_follows_node_per_prefix_kind"],
+  "expectTests": ["project_validate::probe::tests::the_alias_rule_follows_node_per_prefix_kind"],
+  "expectOses": ["windows"],
+  "tag": "path-win-r4-mutant-d-647839e6",
+  "retention_days": 7
+}

@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m8687-the-stale-banner-fires-on-a-board-of-exactly-ten-cards",
+  "firstPass": "killed",
+  "scenario": "pty-kickoff-banner-warns-a-new-project-claim-only-on-a-board-of-more-than-ten-cards-and-never-on-a-conditional-or-quoted-claim-or-a-worker",
+  "check": "on a board of exactly 10 cards the same brief carries no banner and is still delivered -- expected [false,true] got [true,true]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "on a board of exactly 10 cards the same brief carries no banner and is still delivered -- expected [false,true] got [true,true]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "on a board of exactly 10 cards the same brief carries no banner and is still delivered -- expected [false,true] got [true,true]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "67be9ea591183d1c4d6c4720b6b9add353e34573",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-19T08:46:25.432Z"
+ }
+]

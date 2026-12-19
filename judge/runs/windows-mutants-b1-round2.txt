@@ -1,0 +1,16 @@
+OK   m126-lead-mode-off-not-persisted  exit=1  killed by companion-lead-mode-flag-rules: x turning it off takes effect live too -- {"sessions":[{"sessionId":"8f0db5d2-9642-468d-a92d-b53d13a52043","projectId":"91da0a91-96dd-432c-9d67-ae0d59  15s
+OK   m128-lead-mode-body-unvalidated  exit=1  killed by companion-lead-mode-flag-rules: x a missing leadMode -> HTTP 400 -- got 200: {"sessionId":"7f82a956-3735-4c10-8d2c-37988ae62bb0"}  13s
+OK   m137-first-create-path-allows-duplicate-name  exit=1  killed by connections-create-name-collisions-across-kinds: x api-key: "dup-27488-mwgzz9jw-1 api-key" is refused as already existing -- {"id":"e9d0f0c5-1086-4901-b8d3-1e9c355ff9b5","name":"dup-27488-mwgzz9jw-1   2s
+OK   m158-checkout-existence-check-off  exit=1  killed by platform-git-branch-name-shape-and-pathspec-refusals: x git_checkout("master^{}") as a pathspec lookalike is refused -- {"ok":true,"branch":"e7bb724","sha":"e7bb7247da3abd0acb66a941b21b7ebbe5fbf46d"}  7s
+OK   m159-branch-name-refs-prefix-allowed  exit=1  killed by platform-git-branch-name-shape-and-pathspec-refusals: x git_create_branch("refs/heads/x") is refused -- {"ok":true,"branch":"refs/heads/x"}  8s
+OK   m160-lead-recycle-accepts-blank-continuation  exit=1  killed by platform-lead-recycle-guards-lineage-and-chain: x a blank continuation "" is refused  31s
+OK   m161-lead-successor-generation-not-incremented  exit=1  killed by platform-lead-recycle-guards-lineage-and-chain: x the successor is a new row with the next generation -- {"newPlatformSessionId":"d9468b44-0970-4c10-8180-ac309a00b95e","gen":0}  21s
+OK   m170-stale-ignores-routing-session  exit=1  killed by requests-stale-flag-follows-the-routing-session: x once the routing session exited the pending ask is stale -- expected true got false  14s
+BAD  m185-kickoff-guarantee-unconditional-loses-the-continuation  exit=0  SURVIVED  51s
+OK   m190-worktree-conflict-never-detected  exit=1  killed by merge-review-diff-green-cleanup-and-conflict-path: x the confirm of the conflicting branch does not merge and names the conflict -- {"merged":false,"reason":"git merge main into worktree failed: Auto-m  57s
+OK   m191-answered-ask-reads-stale  exit=1  killed by requests-stale-flag-follows-the-routing-session: x the answered ask is listed and is not stale though its routing session is gone -- expected [true,false] got [true,true]  13s
+OK   m186-confirm-keeps-the-landed-worktree  exit=1  killed by merge-review-diff-green-cleanup-and-conflict-path: x the worker's worktree is removed -- expected false got true  57s
+OK   m188-batch-lands-on-a-red-gate  exit=1  killed by batch-merge-red-gate-conflict-drop-order-and-authorship: x a red gate does not land the batch -- {"ok":true,"opId":"3ddbf7fa-ab41-4952-87e4-7e64e888ffd0","landed":[{"workerSessionId":"e9614f3e-ee4c-4f6f-9be3  127s
+
+12/13 mutants killed; control NOT green / not run
+EXIT=1

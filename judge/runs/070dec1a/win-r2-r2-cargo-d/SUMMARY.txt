@@ -1,0 +1,18 @@
+sourceTree=0ca53d79064e4d85950d4e2ec4594ed448c943d2
+snapshotTree=cf0dd2f6b419f23d0fca93e5c6138b015f314514
+jobsPlanned=2
+mode=cargo
+tag=070dec1a-cargo-d
+oses=windows,linux
+packages=loom,loom-store
+locked=true
+testFilter=boot::,real_home::,stopping::,backup::,db_thread::
+expectTests=boot::pin_tests::a_boot_with_no_swap_asserts_at_every_stage_in_order,boot::pin_tests::a_swap_to_the_protected_home_before_ensure_dirs_is_refused,boot::pin_tests::a_swap_that_stays_in_place_through_the_db_open_is_refused_before_any_statement,boot::pin_tests::a_swap_to_another_plain_home_is_refused_by_the_pin_after_the_db_open,boot::pin_tests::a_held_lock_moved_along_with_a_retargeted_home_is_refused_by_the_pin_alone,boot::pin_tests::the_claim_checks_and_the_pin_are_one_awaited_job,stopping::tests::a_signal_during_a_pending_boot_after_the_lock_ends_it_with_a_signal_marker,stopping::tests::a_signal_during_the_recheck_window_writes_no_marker,stopping::tests::a_signal_during_a_pending_boot_before_the_lock_writes_nothing,boot::tests::a_plain_home_boots_through_the_lock_identity_check,boot::tests::a_home_reached_through_a_link_that_stays_boots
+expectOses=windows,linux
+coverage=PARTIAL, the listed packages or filter only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+linux-cargo	EXIT=0	tests=116 passed, 0 failed, 0 ignored	fileSymlink=ok	dirSymlink=ok	junction=ok	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=8fa976f5669852631d0a6455c0ca72bc551c90d5	run=49973903396.1
+windows-cargo	EXIT=101	tests=115 passed, 1 failed, 0 ignored	failedTests=boot::pin_tests::a_boot_cancelled_while_the_migrations_run_leaves_the_connection_open	fileSymlink=ok	dirSymlink=ok	junction=ok	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=8fa976f5669852631d0a6455c0ca72bc551c90d5	run=49973903396.1

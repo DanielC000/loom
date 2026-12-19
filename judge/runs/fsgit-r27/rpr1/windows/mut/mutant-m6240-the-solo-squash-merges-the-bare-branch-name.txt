@@ -1,0 +1,18 @@
+judge: target=unset elements=2 daemon=C:\Program Files\nodejs\node.exe <home>\.loom-worktrees\c36e8691-44d8-44ae-91ed-1bae3c632b33\rust-port\79193176150c\packages\daemon\.judge-mutant-m6240-the-solo-squash-merges-the-bare-branch-name\index.js
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+FAIL  merge-confirm-lands-the-workers-commit-when-a-tag-named-like-its-branch-points-at-an-unrelated-commit  a tag with the worker branch's exact name pointing at an unrelated commit does not change what a solo confirm lands: the worker's own file lands and the tag's file does not  (1 checks, 34387ms)
+        x (PLANTED tag) the confirm merges and main carries the worker's file and not the tag's -- expected [true,true,false] got [true,false,true]
+FAIL  merge-confirm-lands-the-workers-commit-when-a-tag-named-like-its-branch-points-at-main  a tag with the worker branch's exact name pointing at main's head, which would read as nothing to land, does not make a solo confirm a no-op: the worker's file lands  (1 checks, 31289ms)
+        x (PLANTED tag) the confirm merges with no empty-landing verdict and main carries the worker's file -- expected [true,null,true] got [false,"STAGE_EMPTY_RETRY",false]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/2 scenarios green, 2 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:37740) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] merge-confirm-lands-the-workers-commit-when-a-tag-named-like-its-branch-points-at-an-unrelated-commit: kept <home>\AppData\Local\Temp\judge-failures\merge-confirm-lands-the-workers-commit-when-a-tag-named-like-its-branch-points-a-1796724189379.log
+[diag] merge-confirm-lands-the-workers-commit-when-a-tag-named-like-its-branch-points-at-main: kept <home>\AppData\Local\Temp\judge-failures\merge-confirm-lands-the-workers-commit-when-a-tag-named-like-its-branch-points-a-1796724220824.log
+
+EXIT=1

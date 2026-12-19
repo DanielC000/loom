@@ -1,0 +1,11 @@
+--- a/crates/loom-skills/src/paths.rs
++++ b/crates/loom-skills/src/paths.rs
+@@ -39,7 +39,7 @@
+
+ impl StoreLock {
+     pub fn run<T>(&self, job: impl FnOnce() -> T) -> T {
+-        let _share = self.home.as_ref().and_then(|home| home.claim());
++        let _ = self.home.as_ref().and_then(|home| home.claim());
+         #[cfg(any(test, feature = "test-hooks"))]
+         self.waiting.fetch_add(1, std::sync::atomic::Ordering::SeqCst);
+         let _held = self.mutex.lock().unwrap_or_else(PoisonError::into_inner);

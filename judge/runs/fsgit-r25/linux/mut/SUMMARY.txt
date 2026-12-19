@@ -1,0 +1,12 @@
+sourceTree=259584b0bd2ca98a82a5d06f53855c127e7cd915
+completeness=UNCHECKED, a --tree run has no request to plan from
+cargoChecks=n/a
+daemonChecks=NOT RUN for linux-m6054-control-identity-fsgit-r25-claimant-scenarios: no recorded job and no --request, so the judged daemon was not checked; cite no scenario result from them
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+linux-m00-control-identity	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=e224f50d0afd20bd2ddc02ea8bbd485f0de07581	run=unset.unset
+linux-m5821-a-shared-file-marks-only-the-first-kept-claimant	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=e224f50d0afd20bd2ddc02ea8bbd485f0de07581	run=unset.unset
+linux-m5975-a-shared-file-is-never-seen-on-disk	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=e224f50d0afd20bd2ddc02ea8bbd485f0de07581	run=unset.unset
+linux-m5976-a-kept-temp-residue-is-deleted-though-a-sibling-names-it	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=e224f50d0afd20bd2ddc02ea8bbd485f0de07581	run=unset.unset
+linux-m5977-a-clear-by-project-drops-the-kept-claimants-from-the-answer	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=e224f50d0afd20bd2ddc02ea8bbd485f0de07581	run=unset.unset
+linux-m5978-a-clear-by-path-lists-the-second-and-later-kept-claimants-as-lifted	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=e224f50d0afd20bd2ddc02ea8bbd485f0de07581	run=unset.unset
+linux-m6054-control-identity-fsgit-r25-claimant-scenarios	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=e224f50d0afd20bd2ddc02ea8bbd485f0de07581	run=unset.unset

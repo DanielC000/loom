@@ -1,0 +1,13 @@
+diff --git a/crates/loom/src/session_stop.rs b/crates/loom/src/session_stop.rs
+index ee0f94ebb..81f983d9f 100644
+--- a/crates/loom/src/session_stop.rs
++++ b/crates/loom/src/session_stop.rs
+@@ -44,7 +44,7 @@ pub async fn stop_session(store: &Store, start: &StartCtx, session_id: &str, how
+     // A stopped dead manager or Lead never reaches the exit recorder either; for a worker the retirement above already closed it, so this is a no-op.
+     // TS swallows a failed close (recordIntendedStop's catch): a stop never fails because of it, and the kill has gone out already.
+     let roles = RECOVERABLE_ROLES.iter().map(|role| (*role).to_owned()).collect();
+-    if let Err(error) = store.session_close_episode(session_id.to_owned(), roles).await {
++    if let Err(error) = store.session_close_episode("none".to_owned(), roles).await {
+         tracing::warn!(%error, session = %session_id, "the crash-recovery episode of a stopped session could not be closed");
+     }
+     Ok(())

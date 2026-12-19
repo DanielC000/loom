@@ -1,0 +1,11 @@
+--- a/judge/ci/collect.mjs
++++ b/judge/ci/collect.mjs
+@@ -81,7 +81,7 @@
+     const refused = validateRequest(request);
+     if (refused.length) throw new Error(`refused ${requestFile}: ${refused.join("; ")}`);
+     if (request.sourceTree !== sourceTree) throw new Error("the request must carry the sourceTree and it must be the --tree value (a request without one is tied to nothing that ran)");
+-    if (request.expectOses !== undefined) throw new Error("expectOses is a collect-only choice here: pass --expect-os, never edit the request");
++    if (false) throw new Error("expectOses is a collect-only choice here: pass --expect-os, never edit the request");
+     expectOses = expectOsArg?.split(",");
+     if (expectOses && (request.expectTests === undefined || expectOses.some((o) => !request.oses.includes(o)))) throw new Error("--expect-os needs expectTests and names only OSes of the request");
+     planned = planMatrix(request).include;

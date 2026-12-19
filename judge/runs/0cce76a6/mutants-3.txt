@@ -1,0 +1,40 @@
+RAM-GATE FreePhysicalMemory=4907584KB min=524288KB waited=0s at 2026-12-16T09:57:02.846Z
+judgebox run, commit 43932fe1168434500cf7bb01c85343382b8466d8 tree bcf23434baf7dc58d4da9d7d7076ad4bbb887d9d (card 0cce76a6, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 11077044 kB
+== control (unmutated): loom lib orchestration::tests::the_latch_the_gateway  ran=1 failed=0
+== w10 private-latch-for-the-recycler-and-the-watcher  file=crates/loom/src/orchestration.rs  filter=orchestration::tests::the_latch_the_gateway
+-          self.pause()
+    }
++          Arc::new(PauseLatch::new())
+    }
+w10 BAD-SPEC old occurs 0 times
+== control (unmutated): loom lib orchestration::tests::a_usage_limit_holds_a_due_wake  ran=1 failed=0
+== w11 scheduler-gets-no-usage-gate-in-the-wake-path  file=crates/loom/src/wake.rs  filter=orchestration::tests::a_usage_limit_holds_a_due_wake
+-  if limited {
++  if false && limited {
+w11 KILLED ran=1 failed=1
+test orchestration::tests::a_usage_limit_holds_a_due_wake_and_clearing_it_releases_it ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1085 filtered out; finished in 30.19s
+thread 'orchestration::tests::a_usage_limit_holds_a_due_wake_and_clearing_it_releases_it' (831662) panicked at crates/loom/src/orchestration/tests.rs:75:9:
+== control (unmutated): loom lib wake::tests::a_due_wake_for_a_session_whose_exit  ran=1 failed=0
+== w12 an-exiting-session-is-treated-as-running  file=crates/loom/src/wake.rs  filter=wake::tests::a_due_wake_for_a_session_whose_exit
+-  Presence::Exiting => return Outcome::Deferred,
++  Presence::Exiting => {}
+w12 KILLED ran=1 failed=1
+test wake::tests::a_due_wake_for_a_session_whose_exit_is_being_written_waits_and_fires_once_the_exit_is_done ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1085 filtered out; finished in 0.28s
+thread 'wake::tests::a_due_wake_for_a_session_whose_exit_is_being_written_waits_and_fires_once_the_exit_is_done' (833788) panicked at crates/loom/src/wake/tests.rs:236:5:
+  left: []
+ right: ["w1"]
+== control (unmutated): loom lib park_wake::a_plain_wake_resumes_while_orchestration_is_paused  ran=1 failed=0
+== w13 a-plain-wake-is-held-by-the-pause  file=crates/loom/src/wake/park.rs  filter=park_wake::a_plain_wake_resumes_while_orchestration_is_paused
+-      async fn resume_plain(&self, session_id: &str) -> Result<(), WakeFailure> {
+
++      async fn resume_plain(&self, session_id: &str) -> Result<(), WakeFailure> {
+        if self.pause.is_paused(session_id) {
+            return Err(WakeFailure::Deferred(paused_text()));
+        }
+
+w13 BAD-SPEC old occurs 0 times
+EXIT-mutants=0
+EXIT=0

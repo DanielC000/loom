@@ -1,0 +1,27 @@
+judge: target=unset elements=2 daemon=C:\Program Files\nodejs\node.exe <home>\.loom-worktrees\c36e8691-44d8-44ae-91ed-1bae3c632b33\rust-port\79193176150c\packages\daemon\.judge-mutant-m6497-the-batch-fast-forward-does-not-check-for-an-index-lock\index.js
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+        > callSettled b1-fsgit-r28-batch-lock.mjs:26<-runner.mjs:280 merge_batch: answered 6873ms
+        > callSettled b1-fsgit-r28-batch-lock.mjs:37<-runner.mjs:280 merge_batch: answered 370ms
+FAIL  merge-batch-refuses-an-index-lock-that-appears-during-its-gate-with-the-real-gate-verdict-and-lands-on-a-re-call  a canonical index.lock written by the batch's own gate run refuses the batch as indexLockPresent after a passing gate, moves nothing, and the same batch lands both branches with a second gate run once the lock is removed  (8 checks, 55671ms)
+        x it is refused as an index-lock refusal after the gate ran once, landing nothing -- expected [false,true,1,[]] got [false,null,1,[]]
+        x its reason names the reason code and the lock file -- fast-forward failed: error: Unable to create '<home>/AppData/Local/Temp/ljr-9fTDpm/.git/index.lock': File exists.
+
+Another git process seems to be running in this repository, e.g.
+an editor opened by 'git commit'. Please make sure all processes
+are terminated then try again. If it still fails, a git process
+may have crashed in this repository earlier:
+remove the file manually to continue.
+Updating 2eeb20e..380f5c6
+        x with the lock gone the same batch is a fresh op that lands both branches, and the gate ran a second time -- expected [true,2,true,2] got [false,null,false,1]
+        x main holds both landings -- expected ["feat(judge): batch a","feat(judge): batch b"] got ["chore(judge): fixture files","init"]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 8 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:29324) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] merge-batch-refuses-an-index-lock-that-appears-during-its-gate-with-the-real-gate-verdict-and-lands-on-a-re-call: kept <home>\AppData\Local\Temp\judge-failures\merge-batch-refuses-an-index-lock-that-appears-during-its-gate-with-the-real-gat-1796739221078.log
+
+EXIT=1

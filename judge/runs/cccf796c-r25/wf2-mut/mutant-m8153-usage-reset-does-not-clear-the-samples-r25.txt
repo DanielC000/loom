@@ -1,0 +1,16 @@
+judge: target=unset elements=2 daemon=C:\hostedtoolcache\windows\node\22.24.0\x64\node.exe D:\a\loom\loom\packages\daemon\.judge-mutant-m8153-usage-reset-does-not-clear-the-samples-r25\index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+FAIL  db-the-usage-sampler-writes-first-sight-and-incremental-deltas-skips-a-silent-session-samples-the-tail-at-exit-and-rebuilds-after-the-one-shot-reset  with a sixty second sampler, three sessions' appended usage lines become one first sample each, then only the increment, a session with no usage never gets a row, a stopped session's last lines become its tail sample, and a boot with the markers deleted clears a stale sample once and re-seeds one sample per session from the transcripts  (9 checks, 186383ms)
+        x (5) a boot with the reset marker gone clears the stale sample, re-seeds one per session with usage, none for zero (TS L258, L261, L351-L353, L366) -- expected {"29bb3344-52fe-4d33-8768-3685861a7ee6":[1,1350,540,260,130],"48bd228f-93c0-4152-b397-09a33390ea25":[1,800,350,0,0]} got {"bf66c733-1ff3-463c-9d9d-8236b93b7882":[1,99999,1,0,0],"29bb3344-52fe-4d33-8768-3685861a7ee6":[4,2700,1080,520,260],"48bd228f-93c0-4152-b397-09a33390ea25":[3,1600,700,0,0]}
+        x (6) a later boot runs neither the reset nor the backfill: the later sample survives, no re-seed (TS L273-L274, L360-L361) -- expected {"bf66c733-1ff3-463c-9d9d-8236b93b7882":[1,5,5,0,0],"29bb3344-52fe-4d33-8768-3685861a7ee6":[4,2700,1080,520,260],"48bd228f-93c0-4152-b397-09a33390ea25":[3,1600,700,0,0]} got {"bf66c733-1ff3-463c-9d9d-8236b93b7882":[2,100004,6,0,0],"29bb3344-52fe-4d33-8768-3685861a7ee6":[4,2700,1080,520,260],"48bd228f-93c0-4152-b397-09a33390ea25":[3,1600,700,0,0]}
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 9 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:7108) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] db-the-usage-sampler-writes-first-sight-and-incremental-deltas-skips-a-silent-session-samples-the-tail-at-exit-and-rebuilds-after-the-one-shot-reset: kept D:\a\loom\loom\out-kept-failures-windows-m8153-usage-reset-does-not-clear-the-samples-r25\db-the-usage-sampler-writes-first-sight-and-incremental-deltas-skips-a-silent-se-1797550942376.log
+
+EXIT=1

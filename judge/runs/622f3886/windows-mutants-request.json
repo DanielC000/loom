@@ -1,0 +1,11 @@
+{
+  "mode": "mutants",
+  "oses": ["windows"],
+  "mutants": [
+    "m7161-recycled-manager-continuation-is-queued-twice",
+    "m7162-first-run-launch-on-an-install-with-a-project-comes-late",
+    "m7163-control-judge-waits"
+  ],
+  "tag": "waits-mut",
+  "retention_days": 7
+}

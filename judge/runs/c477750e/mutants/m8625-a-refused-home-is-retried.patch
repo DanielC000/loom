@@ -1,0 +1,13 @@
+diff --git a/crates/loom/src/rate_limit/cap.rs b/crates/loom/src/rate_limit/cap.rs
+index 14f9a7aa7..cb21b3951 100644
+--- a/crates/loom/src/rate_limit/cap.rs
++++ b/crates/loom/src/rate_limit/cap.rs
+@@ -33,7 +33,7 @@ pub struct CapHandler<H: RateLimitHost> {
+ /// lose the hit; a directory or oversize block whose replacement fails is classed `Unreadable` and so retried too), never of a link, which stays a link, nor of a refused home, which stays swapped, and never a second retry. A record that still cannot be read holds the account.
+ fn record_with_one_retry(mut attempt: impl FnMut() -> Result<Option<i64>, RecordError>) -> Result<Option<i64>, RecordError> {
+     match attempt() {
+-        Err(RecordError::Write(_) | RecordError::Unreadable(_)) => attempt(),
++        Err(RecordError::Write(_) | RecordError::Unreadable(_) | RecordError::HomeRefused(_)) => attempt(),
+         other => other,
+     }
+ }

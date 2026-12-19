@@ -1,0 +1,18 @@
+sourceTree=ec5eb0a5ebd0e5cb3e7a829e32192d2cb1c404a3
+snapshotTree=16c022ea4563514575130cec863bb9c50843ee09
+jobsPlanned=2
+mode=cargo
+tag=8d661ee4-cargo-1
+oses=windows,linux
+packages=loom,loom-session
+locked=true
+testFilter=nudge::,crash_watch::,resume::tests::durable_nudge::,recover::nul_scan::,recover::execute::,recover::task::,wait_mcp_seen_resolves_on_the_request,a_carry_waits_for_a_nudge
+expectTests=crash_watch::tests::the_attempt_is_filed_before_the_resume_and_counts_even_when_the_resume_fails,crash_watch::tests::at_the_cap_it_gives_up_once_with_an_event_a_banner_and_a_notice_to_the_live_manager,crash_watch::tests::a_session_that_stayed_live_is_recovered_its_counter_resets_and_its_banner_clears,crash_watch::tests::a_structural_refusal_or_a_pause_skips_the_candidate_before_any_attempt_is_filed,crash_watch::tests::a_resumed_worker_is_told_what_its_last_report_allows,crash_watch::tests::a_resumed_manager_is_told_unless_its_wake_has_nothing_to_recheck_and_a_stranded_report_points_at_the_review,crash_watch::tests::a_stop_waits_for_the_tick_that_is_mid_call_and_no_call_starts_after_it,crash_watch::judge::tests::a_trigger_after_the_recovery_in_the_log_opens_a_new_episode_even_at_the_same_millisecond,resume::tests::durable_nudge::a_manager_nudge_is_recorded_once_its_mcp_is_seen_and_its_entry_is_keyed_by_the_records_root,resume::tests::durable_nudge::a_platform_nudge_does_not_wait_for_an_mcp_that_is_never_seen,resume::tests::durable_nudge::a_stop_ends_a_nudge_parked_for_its_mcp_and_leaves_no_record_behind,resume::tests::durable_nudge::a_nudge_waits_for_a_recycle_carry_that_holds_the_queue_and_goes_through_once_it_lets_go,nudge::tests::only_the_roles_that_mount_the_orchestration_mcp_wait_for_it,recover::nul_scan::tests::a_worker_chosen_name_cannot_carry_an_escape_or_a_live_frame_into_the_notice,tests::wait_mcp_seen_resolves_on_the_request_and_ends_on_exit_or_bound,a_carry_waits_for_a_nudge_that_is_between_its_record_and_its_entry
+expectOses=windows,linux
+coverage=PARTIAL, the listed packages or filter only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+linux-cargo	EXIT=0	tests=101 passed, 0 failed, 0 ignored	fileSymlink=ok	dirSymlink=ok	junction=ok	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=602ee399a5fe754fde820034516815a8cacc186e	run=49546387789.1
+windows-cargo	EXIT=0	tests=98 passed, 0 failed, 0 ignored	fileSymlink=ok	dirSymlink=ok	junction=ok	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=602ee399a5fe754fde820034516815a8cacc186e	run=49546387789.1

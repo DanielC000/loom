@@ -1,0 +1,7 @@
+{
+  "status": 200,
+  "body": {
+    "ok": false,
+    "reason": "repoPath '<repo>' does not match any union whose self-clear is currently refused by the stale-key/broad-genuineContributorKeys guard — this route exists ONLY for that shape; use POST /internal/merge-quarantine/clear or /clear-by-path instead."
+  }
+}

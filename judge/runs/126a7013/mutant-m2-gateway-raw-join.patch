@@ -1,0 +1,22 @@
+diff --git a/crates/loom-gateway/src/project_dirs.rs b/crates/loom-gateway/src/project_dirs.rs
+index 70f5a056d..d90f6c1b7 100644
+--- a/crates/loom-gateway/src/project_dirs.rs
++++ b/crates/loom-gateway/src/project_dirs.rs
+@@ -48,7 +48,7 @@ impl ProjectDirs {
+     /// One project's work directory, spelled as the session env and the manager prompt spell it (`loom_engine::project_work_dir`), so a
+     /// measure or a delete reaches the directory the daemon made, not the one a `..` in the root would walk the OS to.
+     pub fn work_dir(&self, project_id: &str) -> Result<PathBuf, ProjectIdRefused> {
+-        project_work_dir(&self.work, project_id)
++        Ok(self.work.join(project_id))
+     }
+ }
+
+@@ -139,7 +139,7 @@ async fn remove_with(
+         tracing::warn!(project_id, "project directory removal refused: the id is not UUID-shaped");
+         return Removal::Refused;
+     }
+-    let Ok(dir) = project_work_dir(root, project_id) else { return Removal::Refused };
++    let dir = root.join(project_id);
+     let mut last = String::new();
+     for attempt in 1..=attempts {
+         let (job_dir, job) = (dir.clone(), remove.clone());

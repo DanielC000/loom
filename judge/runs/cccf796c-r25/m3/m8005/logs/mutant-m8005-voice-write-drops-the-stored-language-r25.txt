@@ -1,0 +1,18 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-dc83787e3156c174dc6e945fcc5947ac09ba3058-a905f25e-lane1/packages/daemon/.judge-mutant-m8005-voice-write-drops-the-stored-language-r25/index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+FAIL  db-companion-lang-and-voice-commands-write-the-per-route-preference-row-keep-each-others-field-and-answer-a-usage-line-when-malformed  the owner's /lang and /voice in the in-app chat answer an acknowledgement and write one preference row that the read route lists, a later command keeps the other field, a malformed command answers its usage line and writes nothing, and an unknown /word is still sent to the companion as a turn  (13 checks, 4408ms)
+        x (2) /voice on keeps the language the earlier /lang wrote, a partial write (TS L115 and L260) -- expected [{"channel":"in-app","chatId":"051feaed-f2c3-4963-9218-173a251e4eb6","senderId":null,"sttLang":"pt-BR","ttsLang":"pt-BR","voiceReplies":"on"}] got [{"channel":"in-app","chatId":"051feaed-f2c3-4963-9218-173a251e4eb6","senderId":null,"sttLang":null,"ttsLang":"pt-BR","voiceReplies":"on"}]
+        x (2) /voice auto is answered with its own message and persists the mode without clobbering the language (TS L121 to L123) -- expected [["✅ Voice replies set to auto — I'll decide when to speak.","🪪 Channel: in-app\nChat: 051feaed-f2c3-4963-9218-173a251e4eb6"],[{"channel":"in-app","chatId":"051feaed-f2c3-4963-9218-173a251e4eb6","senderId":null,"sttLang":"en","ttsLang":"en","voiceReplies":"auto"}]] got [["✅ Voice replies set to auto — I'll decide when to speak.","🪪 Channel: in-app\nChat: 051feaed-f2c3-4963-9218-173a251e4eb6"],[{"channel":"in-app","chatId":"051feaed-f2c3-4963-9218-173a251e4eb6","senderId":null,"sttLang":null,"ttsLang":"en","voiceReplies":"auto"}]]
+        x (2) /voice off is the last write: voice replies off, the language kept, one row -- expected [["✅ Voice replies turned off.","🪪 Channel: in-app\nChat: 051feaed-f2c3-4963-9218-173a251e4eb6"],[{"channel":"in-app","chatId":"051feaed-f2c3-4963-9218-173a251e4eb6","senderId":null,"sttLang":"en","ttsLang":"en","voiceReplies":"off"}]] got [["✅ Voice replies turned off.","🪪 Channel: in-app\nChat: 051feaed-f2c3-4963-9218-173a251e4eb6"],[{"channel":"in-app","chatId":"051feaed-f2c3-4963-9218-173a251e4eb6","senderId":null,"sttLang":null,"ttsLang":"en","voiceReplies":"off"}]]
+        x (2) and no preference row changed -- expected [{"channel":"in-app","chatId":"051feaed-f2c3-4963-9218-173a251e4eb6","senderId":null,"sttLang":"en","ttsLang":"en","voiceReplies":"off"}] got [{"channel":"in-app","chatId":"051feaed-f2c3-4963-9218-173a251e4eb6","senderId":null,"sttLang":null,"ttsLang":"en","voiceReplies":"off"}]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 13 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:573768) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] db-companion-lang-and-voice-commands-write-the-per-route-preference-row-keep-each-others-field-and-answer-a-usage-line-when-malformed: kept <home>/loom-judge/r-dc83787e3156c174dc6e945fcc5947ac09ba3058-a905f25e/out-kept-failures-linux-m8005-voice-write-drops-the-stored-language-r25/db-companion-lang-and-voice-commands-write-the-per-route-preference-row-keep-eac-1797499711515.log
+
+EXIT=1

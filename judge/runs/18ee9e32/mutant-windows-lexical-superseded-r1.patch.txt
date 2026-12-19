@@ -1,0 +1,14 @@
+diff --git a/crates/loom/src/real_home.rs b/crates/loom/src/real_home.rs
+index cfe953b3e..204734ff6 100644
+--- a/crates/loom/src/real_home.rs
++++ b/crates/loom/src/real_home.rs
+@@ -58,6 +58,9 @@ pub fn check(env: &Env) -> Result<(), RealHomeRefused> {
+ /// lower-cased on Windows. TS: `canonicalLoomHome` (`bin/lib/canonical-home.mjs`), the comparison `ClaimHome` and the start guard also use.
+ pub fn canonical_home(path: &Path) -> PathBuf {
+     let resolved = resolve(path);
++    if cfg!(windows) {
++        return fold_case(resolved);
++    }
+     let mut existing = resolved.clone();
+     let mut tail = Vec::new();
+     loop {

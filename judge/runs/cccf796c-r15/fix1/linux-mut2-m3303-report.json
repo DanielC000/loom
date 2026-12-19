@@ -1,0 +1,134 @@
+[
+ {
+  "id": "m3303-a-deduped-second-first-sight-landing-nudges-again",
+  "firstPass": "killed",
+  "scenario": "db-mainline-first-landing-on-a-stray-branch-seeds-the-watermark-and-files-one-low-event-and-one-nudge-once",
+  "check": "and files no second event or nudge for the same fact -- expected [1,1] got [1,2]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "and files no second event or nudge for the same fact -- expected [1,1] got [1,2]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "and files no second event or nudge for the same fact -- expected [1,1] got [1,2]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "b07794305880f186df3e68d14b822e0456b76e43",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T15:07:24.142Z"
+ },
+ {
+  "id": "m3304-a-delivered-marker-is-read-as-unread-at-a-rebind",
+  "firstPass": "killed",
+  "scenario": "db-mainline-rebind-over-a-boot-alert-marker-carries-an-unread-one-in-a-high-event-and-keeps-a-delivered-one-low",
+  "check": "the rebind over a delivered marker stays low with no discarded alert, and the marker is deleted -- expected [1,\"low\",null,null] got [1,\"high\",{\"branch\":\"master\",\"from\":\"aaaaaaaa11111111\",\"to\":\"bbbbbbb",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the rebind over a delivered marker stays low with no discarded alert, and the marker is deleted -- expected [1,\"low\",null,null] got [1,\"high\",{\"branch\":\"master\",\"from\":\"aaaaaaaa11111111\",\"to\":\"bbbbbbb",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the rebind over a delivered marker stays low with no discarded alert, and the marker is deleted -- expected [1,\"low\",null,null] got [1,\"high\",{\"branch\":\"master\",\"from\":\"aaaaaaaa11111111\",\"to\":\"bbbbbbb",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "b07794305880f186df3e68d14b822e0456b76e43",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T15:07:24.142Z"
+ },
+ {
+  "id": "m3305-only-the-primary-repo-key-resets-at-a-path-change",
+  "firstPass": "killed",
+  "scenario": "db-mainline-repos-registry-repath-resets-only-that-keys-baseline-and-removing-a-key-drops-its-baseline",
+  "check": "the repath resets x only and files one event naming x and the new path -- expected [null,\"0c61df48cd68b93031e37534cb0865f4b192c65a\",1,\"x\",\"/tmp/ljr-N8Dh94\"] got [{\"branch\":\"master\",\"sha\":\"0c61df48cd68",
+  "error": "Error: ENOENT: no such file or directory, realpath '<home>/cccf796c-r15fix/t-2/undefined' |     at Function.native (node:fs:2853:18) |     at normPath (fil<repo>/judge/lib/mainline.mjs:22:60) |     at",
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the repath resets x only and files one event naming x and the new path -- expected [null,\"390af745831c114e06583ff46234a430bbe5e6b2\",1,\"x\",\"/tmp/ljr-wxGgEt\"] got [{\"branch\":\"master\",\"sha\":\"390af745831c",
+     "error": "Error: ENOENT: no such file or directory, realpath '<home>/cccf796c-r15fix/t-2/undefined' |     at Function.native (node:fs:2853:18) |     at normPath (fil<repo>/judge/lib/mainline.mjs:22:60) |     at"
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the repath resets x only and files one event naming x and the new path -- expected [null,\"f5e325ce35ea732b1db2ff443e6ed4e15ba81e9a\",1,\"x\",\"/tmp/ljr-OQGkJd\"] got [{\"branch\":\"master\",\"sha\":\"f5e325ce35ea",
+     "error": "Error: ENOENT: no such file or directory, realpath '<home>/cccf796c-r15fix/t-2/undefined' |     at Function.native (node:fs:2853:18) |     at normPath (fil<repo>/judge/lib/mainline.mjs:22:60) |     at"
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "b07794305880f186df3e68d14b822e0456b76e43",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T15:07:24.142Z"
+ }
+]

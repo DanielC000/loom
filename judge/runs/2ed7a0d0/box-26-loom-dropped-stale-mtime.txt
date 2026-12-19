@@ -1,0 +1,8 @@
+RAM-GATE FreePhysicalMemory=30380260KB min=524288KB waited=0s at 2026-12-19T07:48:28.450Z
+judgebox run, commit 0b6a505ab026e6130a2c3ac21f9c2b83748c571b tree 6a70a92b8b6a177e4476a1ad7c7388ef801c45eb (card 2ed7a0d0, leg loom-dropped, fresh git archive via box-cargo-leg.sh, --locked, nice 10)
+DISK-FREE-KB 96865304
+MEM MemAvailable: 11351984 kB
+STALE-MTIME <home>/loom-judge/2ed7a0d0-loom-dropped-0b6a505ab026/.cargo/config.toml
+EXIT-loom-dropped=9
+EXIT-leg-loom-dropped=9
+EXIT=9

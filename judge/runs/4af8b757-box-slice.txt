@@ -1,0 +1,66 @@
+# judgebox run, commit a9a3144ae1c83ec8913348e2b41cd02c4001cc95 tree 3a3f3b57571dea88bd7fe2f34f47e2b64ab9aebf (card 4af8b757, slice-compare attempt 2: only @loom/shared and @loom/daemon built for the reference)
+commit a9a3144ae1c83ec8913348e2b41cd02c4001cc95 tree 3a3f3b57571dea88bd7fe2f34f47e2b64ab9aebf
+MemAvailable:    9643796 kB
+=== pnpm build @loom/shared and @loom/daemon (TS reference; the web package is not needed) ===
+
+> @loom/shared@0.0.0 build <home>/loom-judge/r-4af8b757-2683217113/src/packages/shared
+> node -e "require('fs').rmSync('tsconfig.tsbuildinfo',{force:true})" && node ../../scripts/prune-orphan-dist.mjs . && tsc -p tsconfig.json
+
+[prune-orphan-dist] <home>/loom-judge/r-4af8b757-2683217113/src/packages/shared: 0 files pruned
+
+> @loom/daemon@0.0.0 build <home>/loom-judge/r-4af8b757-2683217113/src/packages/daemon
+> node -e "require('fs').rmSync('tsconfig.tsbuildinfo',{force:true})" && node ../../scripts/prune-orphan-dist.mjs . && tsc -p tsconfig.json && node ../../scripts/sync-claude-skills.mjs
+
+[prune-orphan-dist] <home>/loom-judge/r-4af8b757-2683217113/src/packages/daemon: 0 files pruned (no dist/)
+[sync-claude-skills] refreshed 15 skill(s) → .claude/skills
+EXIT pnpm=0
+=== cargo build -p loom ===
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.06s
+EXIT cargo=0
+=== slice-compare ===
+reference: tools/list names = tasks_list,tasks_get,task_requests_list,task_request_get,tasks_create,tasks_update,tasks_defer_item,tasks_defer_item_ack,memory_write,memory_forget,memory_list,memory_read,memory_history,decisions_for,wake_me,wake_cancel,wake_list
+candidate: tools/list names = tasks_list,tasks_get
+compared 36 responses (reference TS daemon vs candidate, same fixture DB, judge normaliser)
+EQUAL   GET /api/sessions
+EQUAL   board alpha
+EQUAL   board beta
+EQUAL   board unknown project
+EQUAL   initialize serverInfo
+EQUAL   MCP envelope (tools/call tasks_get)
+EQUAL   tools/list (tasks_get, tasks_list entries, without `execution`)
+EQUAL   tasks_get epic
+EQUAL   tasks_get held child
+EQUAL   tasks_get done card
+EQUAL   tasks_get blocked card
+EQUAL   tasks_get id prefix
+EQUAL   tasks_get taskId alias
+EQUAL   tasks_get unknown
+EQUAL   tasks_get other project's card
+EQUAL   tasks_get no id
+EQUAL   tasks_get grep and slice
+EQUAL   tasks_get fields
+EQUAL   tasks_get bodyGrep
+EQUAL   tasks_get bodySlice
+EQUAL   tasks_list default
+EQUAL   tasks_list includeBody
+EQUAL   tasks_list excludeDone false
+EQUAL   tasks_list columns
+EQUAL   tasks_list minPriority
+EQUAL   tasks_list idPrefix
+EQUAL   tasks_list titleContains
+EQUAL   tasks_list parentId
+EQUAL   tasks_list parentId no match
+EQUAL   tasks_list ready
+EQUAL   tasks_list limit
+EQUAL   tasks_list limit offset
+EQUAL   tasks_list offset past the end
+EQUAL   tasks_list countsOnly
+EQUAL   tasks_list fields
+EQUAL   tasks_list no match
+reference: 34 raw bodies scanned for non-JS number tokens, 0 with some
+candidate: 34 raw bodies scanned for non-JS number tokens, 0 with some
+raw text compared for 34 responses (keys NOT sorted): 34 equal, 0 differ
+git-backed project: reference merged = {"sha":"e4ac180","date":"2026-12-04T08:03:06+01:00","verification":"trailer-only"}, rows with merged in list = 1; candidate tasks_get isError = true, tasks_list isError = true, text = "not supported by this build yet: a card on a project bound to a repository path that exists (its merged ship state needs a git scan)"
+GIT-BACKED OK (the reference computes merged; the candidate refuses instead of answering null)
+EXIT slice=0
+DONE

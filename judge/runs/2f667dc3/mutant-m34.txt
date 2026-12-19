@@ -1,0 +1,373 @@
+RAM-GATE FreePhysicalMemory=5371280KB min=524288KB waited=0s at 2026-12-16T18:39:06.052Z
+# MemAvailable=11373628kB min=6815744kB
+# source sha (git get-tar-commit-id of the uploaded archive): 52c715b290a3ac3ad20c7169edc4a6bfe1de47f9
+# leg: mutant  args: 
+# rustc 1.99.0 (b940084d7 2026-09-28)
+TREE BEFORE
+tree-hash-1 (sha1 of git ls-files -s): e04b80b80937144dab184dd6e30e18c5cbf0ccc7
+tree-hash-2 (sha256 of sorted per-file sha256 of crates/**/*.rs): d42c77113e58d9a20b66312035e6c48f4c3b3c00a92cd84021a3e54603488e34
++ git apply --check <home>/loom-judge/r-2f667dc3-r12/m34-the-episode-close-runs-outside-the-retirement-transaction.patch
++ git apply <home>/loom-judge/r-2f667dc3-r12/m34-the-episode-close-runs-outside-the-retirement-transaction.patch
+ crates/loom-store/src/crash_recovery.rs | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
++ nice -n 10 cargo test -j 4 --locked -p loom --no-fail-fast -- --test-threads=4 kill_in_flight::a_kill_refused_start_whose_retirement
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling libc v0.2.191
+   Compiling cfg-if v1.0.5
+   Compiling typenum v1.20.1
+   Compiling pin-project-lite v0.2.17
+   Compiling itoa v1.0.19
+   Compiling version_check v0.9.5
+   Compiling bytes v1.12.1
+   Compiling generic-array v0.14.7
+   Compiling syn v3.0.10
+   Compiling stable_deref_trait v1.2.1
+   Compiling memchr v2.8.3
+   Compiling serde_core v1.0.229
+   Compiling syn v2.0.119
+   Compiling errno v0.3.15
+   Compiling futures-core v0.3.34
+   Compiling smallvec v1.16.5
+   Compiling signal-hook-registry v1.4.8
+   Compiling mio v1.2.5
+   Compiling socket2 v0.6.5
+   Compiling crypto-common v0.1.7
+   Compiling once_cell v1.21.4
+   Compiling foldhash v0.2.0
+   Compiling hashbrown v0.17.1
+   Compiling writeable v0.6.4
+   Compiling litemap v0.8.3
+   Compiling utf_types v1.0.0
+   Compiling find-msvc-tools v0.1.15
+   Compiling synstructure v0.14.0
+   Compiling serde v1.0.229
+   Compiling shlex v2.0.1
+   Compiling cc v1.11.2
+   Compiling utf8_iter v1.1.0
+   Compiling zmij v1.0.23
+   Compiling icu_normalizer_data v2.4.0
+   Compiling icu_properties_data v2.4.0
+   Compiling autocfg v1.5.1
+   Compiling num-traits v0.2.19
+   Compiling tracing-core v0.1.36
+   Compiling zerofrom-derive v0.1.8
+   Compiling yoke-derive v0.8.4
+   Compiling zerovec-derive v0.11.7
+   Compiling displaydoc v0.2.7
+   Compiling zerofrom v0.1.8
+   Compiling tokio-macros v2.7.2
+   Compiling serde_derive v1.0.229
+   Compiling yoke v0.8.4
+   Compiling zerotrie v0.2.5
+   Compiling zerovec v0.11.9
+   Compiling tokio v1.54.1
+   Compiling thiserror v2.0.21
+   Compiling serde_json v1.0.154
+   Compiling equivalent v1.0.3
+   Compiling indexmap v2.14.2
+   Compiling tinystr v0.8.5
+   Compiling icu_locale_core v2.4.0
+   Compiling potential_utf v0.1.6
+   Compiling icu_collections v2.4.0
+   Compiling icu_provider v2.4.0
+   Compiling tracing-attributes v0.1.31
+   Compiling thiserror-impl v2.0.21
+   Compiling http v1.5.0
+   Compiling futures-sink v0.3.34
+   Compiling percent-encoding v2.3.2
+   Compiling futures-channel v0.3.34
+   Compiling form_urlencoded v1.2.2
+   Compiling icu_properties v2.4.0
+   Compiling icu_normalizer v2.4.0
+   Compiling tracing v0.1.44
+   Compiling futures-macro v0.3.34
+   Compiling getrandom v0.3.4
+   Compiling slab v0.4.12
+   Compiling iana-time-zone v0.1.65
+   Compiling futures-io v0.3.34
+   Compiling cpufeatures v0.2.17
+   Compiling futures-task v0.3.34
+   Compiling chrono v0.4.45
+   Compiling idna_adapter v1.2.2
+   Compiling futures-util v0.3.34
+   Compiling log v0.4.35
+   Compiling unicode-general-category v1.1.0
+   Compiling idna v1.1.0
+   Compiling http-body v1.1.0
+   Compiling hybrid-array v0.4.15
+   Compiling getrandom v0.4.3
+   Compiling rand_core v0.10.1
+   Compiling subtle v2.6.1
+   Compiling bitflags v2.13.2
+   Compiling zerocopy v0.8.66
+   Compiling tinyvec v1.13.3
+   Compiling zeroize v1.9.2
+   Compiling url v2.5.8
+   Compiling unicode-normalization v0.1.24
+   Compiling cpufeatures v0.3.1
+   Compiling httparse v1.10.1
+   Compiling cfg_aliases v0.1.1
+   Compiling thiserror v1.0.69
+   Compiling loom-fspath v0.0.0 (<home>/loom-judge/r-2f667dc3-r12/tree/crates/loom-fspath)
+   Compiling nix v0.28.0
+   Compiling loom-contract v0.0.0 (<home>/loom-judge/r-2f667dc3-r12/tree/crates/loom-contract)
+   Compiling block-buffer v0.12.1
+   Compiling crypto-common v0.2.2
+   Compiling ring v0.17.14
+   Compiling thiserror-impl v1.0.69
+   Compiling inout v0.1.4
+   Compiling tower-service v0.3.3
+   Compiling pkg-config v0.3.34
+   Compiling const-oid v0.10.3
+   Compiling vcpkg v0.2.15
+   Compiling anyhow v1.0.104
+   Compiling digest v0.11.3
+   Compiling cipher v0.4.4
+   Compiling libsqlite3-sys v0.40.0
+   Compiling universal-hash v0.5.1
+   Compiling http-body-util v0.1.5
+   Compiling rand_core v0.9.5
+   Compiling block-buffer v0.10.4
+   Compiling opaque-debug v0.3.1
+   Compiling ref-cast v1.0.27
+   Compiling polyval v0.6.2
+   Compiling digest v0.10.7
+   Compiling ppv-lite86 v0.2.21
+   Compiling rand_chacha v0.9.0
+   Compiling filedescriptor v0.8.3
+   Compiling sha2 v0.11.1
+   Compiling uuid v1.29.2
+   Compiling ref-cast-impl v1.0.27
+   Compiling serde_derive_internals v0.30.0
+   Compiling serial2 v0.2.39
+   Compiling getrandom v0.2.17
+   Compiling untrusted v0.9.0
+   Compiling downcast-rs v1.2.1
+   Compiling shell-words v1.1.1
+   Compiling base64 v0.23.1
+   Compiling schemars_derive v1.2.3
+   Compiling portable-pty v0.9.0
+   Compiling rand v0.9.5
+   Compiling sha1 v0.10.7
+   Compiling ghash v0.5.1
+   Compiling aes v0.8.4
+   Compiling ctr v0.9.2
+   Compiling futures-executor v0.3.34
+   Compiling chacha20 v0.10.2
+   Compiling rustls-pki-types v1.16.0
+   Compiling hashlink v0.12.2
+   Compiling serde_path_to_error v0.1.20
+   Compiling aead v0.5.2
+   Compiling fallible-streaming-iterator v0.1.9
+   Compiling rustls v0.23.47
+   Compiling httpdate v1.0.3
+   Compiling rmcp v3.10.0
+   Compiling sync_wrapper v1.0.2
+   Compiling dyn-clone v1.0.20
+   Compiling atomic-waker v1.1.2
+   Compiling fallible-iterator v0.3.0
+   Compiling tower-layer v0.3.3
+   Compiling data-encoding v2.11.1
+   Compiling hyper v1.12.0
+   Compiling schemars v1.2.3
+   Compiling tungstenite v0.29.0
+   Compiling aes-gcm v0.10.3
+   Compiling rustls-webpki v0.103.17
+   Compiling rand v0.10.4
+   Compiling futures v0.3.34
+   Compiling loom-pty v0.0.0 (<home>/loom-judge/r-2f667dc3-r12/tree/crates/loom-pty)
+   Compiling sse-stream v0.2.6
+   Compiling tokio-util v0.7.20
+   Compiling tokio-stream v0.1.19
+   Compiling async-trait v0.1.92
+   Compiling rusqlite v0.43.0
+   Compiling ryu v1.0.23
+   Compiling mime v0.3.18
+   Compiling regex-syntax v0.8.11
+   Compiling pastey v0.2.3
+   Compiling axum-core v0.5.6
+   Compiling loom-store v0.0.0 (<home>/loom-judge/r-2f667dc3-r12/tree/crates/loom-store)
+   Compiling regex-automata v0.4.18
+   Compiling serde_urlencoded v0.7.1
+   Compiling loom-keys v0.0.0 (<home>/loom-judge/r-2f667dc3-r12/tree/crates/loom-keys)
+   Compiling tokio-tungstenite v0.29.0
+   Compiling hyper-util v0.1.21
+   Compiling tower v0.5.3
+   Compiling loom-skills v0.0.0 (<home>/loom-judge/r-2f667dc3-r12/tree/crates/loom-skills)
+   Compiling loom-setup-host v0.0.0 (<home>/loom-judge/r-2f667dc3-r12/tree/crates/loom-setup-host)
+   Compiling matchit v0.8.4
+   Compiling lazy_static v1.5.1
+   Compiling base64 v0.22.1
+   Compiling axum v0.8.9
+   Compiling sharded-slab v0.1.7
+   Compiling tokio-rustls v0.26.6
+   Compiling matchers v0.2.0
+   Compiling loom-engine v0.0.0 (<home>/loom-judge/r-2f667dc3-r12/tree/crates/loom-engine)
+   Compiling loom-mcp v0.0.0 (<home>/loom-judge/r-2f667dc3-r12/tree/crates/loom-mcp)
+   Compiling tracing-log v0.2.0
+   Compiling thread_local v1.1.10
+   Compiling loom-authz v0.0.0 (<home>/loom-judge/r-2f667dc3-r12/tree/crates/loom-authz)
+   Compiling nu-ansi-term v0.50.3
+   Compiling loom v0.0.0 (<home>/loom-judge/r-2f667dc3-r12/tree/crates/loom)
+   Compiling tracing-subscriber v0.3.23
+   Compiling loom-session v0.0.0 (<home>/loom-judge/r-2f667dc3-r12/tree/crates/loom-session)
+   Compiling loom-gateway v0.0.0 (<home>/loom-judge/r-2f667dc3-r12/tree/crates/loom-gateway)
+   Compiling sysinfo v0.40.5
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1m 07s
+     Running unittests src/lib.rs (target/debug/deps/loom-7e97d2b12a6204a2)
+
+running 1 test
+test resume::tests::kill_in_flight::a_kill_refused_start_whose_retirement_cannot_be_filed_fails_closed_and_its_wake_is_dropped ... FAILED
+
+failures:
+
+---- resume::tests::kill_in_flight::a_kill_refused_start_whose_retirement_cannot_be_filed_fails_closed_and_its_wake_is_dropped stdout ----
+
+thread 'resume::tests::kill_in_flight::a_kill_refused_start_whose_retirement_cannot_be_filed_fails_closed_and_its_wake_is_dropped' (2563344) panicked at crates/loom/src/resume/tests/kill_in_flight.rs:392:5:
+the failed write took the episode close back with it
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    resume::tests::kill_in_flight::a_kill_refused_start_whose_retirement_cannot_be_filed_fails_closed_and_its_wake_is_dropped
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1106 filtered out; finished in 0.17s
+
+error: test failed, to rerun pass `-p loom --lib`
+     Running unittests src/main.rs (target/debug/deps/loom-6167d446405e40b1)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/boot_order.rs (target/debug/deps/boot_order-6e02216551898abe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 60 filtered out; finished in 0.00s
+
+     Running tests/build_script.rs (target/debug/deps/build_script-23b3fc6e3e2cbc27)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s
+
+     Running tests/cap_drain_registry.rs (target/debug/deps/cap_drain_registry-83b9fa32bba051b1)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+     Running tests/claim_builder.rs (target/debug/deps/claim_builder-95799a592d93a5b3)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 21 filtered out; finished in 0.00s
+
+     Running tests/close_releases_home.rs (target/debug/deps/close_releases_home-c81f965bc275560b)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running tests/crash_surface.rs (target/debug/deps/crash_surface-fd74c6d9259742b6)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+     Running tests/env_manifest.rs (target/debug/deps/env_manifest-2dcada994a72046a)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s
+
+     Running tests/failed_boot_release.rs (target/debug/deps/failed_boot_release-046353ea06782cf5)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running tests/fleet_signals.rs (target/debug/deps/fleet_signals-bdb30dc8eb19433a)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+     Running tests/gitignore.rs (target/debug/deps/gitignore-22de2397a2bf8dfe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+
+     Running tests/home_normalised_once.rs (target/debug/deps/home_normalised_once-5a760239ade3af81)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s
+
+     Running tests/real_home_precheck.rs (target/debug/deps/real_home_precheck-6bf082adf94a69e6)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+
+     Running tests/recycle_carry.rs (target/debug/deps/recycle_carry-a854efa4e5961340)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 17 filtered out; finished in 0.00s
+
+     Running tests/recycle_late.rs (target/debug/deps/recycle_late-799ce869bfcc3cdf)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 30 filtered out; finished in 0.00s
+
+     Running tests/resolve_spawn.rs (target/debug/deps/resolve_spawn-4bb67218b15d9558)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s
+
+     Running tests/scheduler_surface.rs (target/debug/deps/scheduler_surface-75fd500ca80903f8)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running tests/session_recorder.rs (target/debug/deps/session_recorder-16f64ac80c7c967a)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 17 filtered out; finished in 0.00s
+
+     Running tests/skill_warning.rs (target/debug/deps/skill_warning-0c5c1e91dbf8c6df)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s
+
+     Running tests/spawn_world.rs (target/debug/deps/spawn_world-91fec64270efd707)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 0.00s
+
+   Doc-tests loom
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: 1 target failed:
+    `-p loom --lib`
+EXIT=101
++ git checkout -- .
+TREE AFTER
+tree-hash-1 (sha1 of git ls-files -s): e04b80b80937144dab184dd6e30e18c5cbf0ccc7
+tree-hash-2 (sha256 of sorted per-file sha256 of crates/**/*.rs): d42c77113e58d9a20b66312035e6c48f4c3b3c00a92cd84021a3e54603488e34
+GIT-DIFF-LINES=0
+EXIT=0

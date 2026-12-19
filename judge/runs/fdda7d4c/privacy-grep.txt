@@ -1,0 +1,5 @@
+NUL-stripped grep at the tip over the files this branch changes vs rust-port (committed plus untracked), by category: the Windows profile name, the profile path prefix, the box home and user, the owner's email, an email provider word, the LAN ranges 192.168 / 10 / 172.16-31. Output is file:line and category only.
+docs/cutover-notes.md:1598 [box home]
+docs/cutover-notes.md:1811 [profile path prefix, a generic example of a path shape]
+win-*/judge-*-cargo/*-cargo-provenance.txt:5 [profile name, as the public repository slug in `repo=`; the same line every collected run carries, and collect.mjs re-checked these logs]
+The two docs hits are lines of earlier sections that predate this branch (git blame names commits older than the base), not in its diff. No other hit. This file is the only checked-in record and names categories, never the targets.

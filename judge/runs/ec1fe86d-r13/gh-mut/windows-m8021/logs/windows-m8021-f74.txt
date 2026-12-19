@@ -1,0 +1,16 @@
+judge: target=unset elements=2 daemon=C:\hostedtoolcache\windows\node\22.23.5\x64\node.exe D:\a\loom\loom\packages\daemon\.judge-mutant-m8021-the-weekly-cap-sentinel-never-matches-the-engines-reply\index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+FAIL  pty-weekly-usage-cap-reply-with-a-clean-stop-parks-the-session-and-holds-its-queue  an engine reply saying it hit the weekly limit and when it resets, ended by a clean Stop, parks the session the way a StopFailure cap does: it is idle with a park deadline and the message queued behind its turn is held, not typed  (5 checks, 45974ms)
+        x the session is parked and idle -- expected [true,false] got [false,false]
+        x the message queued behind the turn is still queued and was not typed -- expected [true,false] got [false,true]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 5 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:6980) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] pty-weekly-usage-cap-reply-with-a-clean-stop-parks-the-session-and-holds-its-queue: kept D:\a\loom\loom\out-kept-failures-windows-m8021-the-weekly-cap-sentinel-never-matches-the-engines-reply\pty-weekly-usage-cap-reply-with-a-clean-stop-parks-the-session-and-holds-its-que-1797508594346.log
+
+EXIT=1

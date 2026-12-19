@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m4776-watermark-reset-accepts-half-a-displayed-head",
+  "firstPass": "killed",
+  "scenario": "rest-mainline-watermark-reset-clears-audits-and-adopts-the-live-head",
+  "check": "(I) only one of the two expected fields is a 400 -- expected [400,{\"error\":\"expectedBranch and expectedTip must be sent together, as strings\"}] got [409,{\"error\":\"The checked-out branch changed since you loaded this page; reload and check again before ",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(I) only one of the two expected fields is a 400 -- expected [400,{\"error\":\"expectedBranch and expectedTip must be sent together, as strings\"}] got [409,{\"error\":\"The checked-out branch changed since you loaded this page; reload and check again before ",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(I) only one of the two expected fields is a 400 -- expected [400,{\"error\":\"expectedBranch and expectedTip must be sent together, as strings\"}] got [409,{\"error\":\"The checked-out branch changed since you loaded this page; reload and check again before ",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "75057086587f883943b04680c64d92ba3eda3dc9",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-04T19:13:06.432Z"
+ }
+]

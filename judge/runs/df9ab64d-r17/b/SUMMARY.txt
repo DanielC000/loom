@@ -1,0 +1,10 @@
+sourceTree=3ad1cd2ef4706e23ab152b4a16826ac2ea4fae59
+completeness=UNCHECKED, a --tree run has no request to plan from
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+linux-m00-control-identity	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=547e4990037e37432780f30e7ee8fd16cdb9f106	run=unset.unset
+linux-m8491-control-identity-rest-r17-scenarios	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=547e4990037e37432780f30e7ee8fd16cdb9f106	run=unset.unset
+linux-m8492-refused-start-detach-adds-a-log-dir-to-an-existing-home	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=547e4990037e37432780f30e7ee8fd16cdb9f106	run=unset.unset
+linux-m8502-identity-clear-never-reports-a-kept-latch	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=547e4990037e37432780f30e7ee8fd16cdb9f106	run=unset.unset
+linux-m8503-every-clear-reports-a-kept-latch	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=547e4990037e37432780f30e7ee8fd16cdb9f106	run=unset.unset

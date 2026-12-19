@@ -1,0 +1,16 @@
+RAM-GATE FreePhysicalMemory=1709628KB min=524288KB waited=1s at 2026-12-05T21:09:15.550Z
+mutant shutdown: file=crates/loom-gateway/src/listener/drain.rs
+find:    stream.shutdown().await.is_err()
+replace: false
+find-count=1
+test listener::drain::tests::a_dropped_connection_ends_its_write_side_then_is_let_go_at_the_grace ... FAILED
+test listener::drain::tests::a_failed_shutdown_is_a_plain_drop_not_a_wait ... FAILED
+test listener::drain::tests::a_real_peer_that_never_closes_is_dropped_at_the_grace_and_not_before ... FAILED
+thread 'listener::drain::tests::a_dropped_connection_ends_its_write_side_then_is_let_go_at_the_grace' (2843415) panicked at crates/loom-gateway/src/listener/drain.rs:259:9:
+thread 'listener::drain::tests::a_failed_shutdown_is_a_plain_drop_not_a_wait' (2843417) panicked at crates/loom-gateway/src/listener/drain.rs:225:9:
+thread 'listener::drain::tests::a_real_peer_that_never_closes_is_dropped_at_the_grace_and_not_before' (2843422) panicked at crates/loom-gateway/src/listener/drain.rs:315:9:
+test result: FAILED. 24 passed; 3 failed; 0 ignored; 0 measured; 269 filtered out; finished in 4.20s
+error: test failed, to rerun pass `-p loom-gateway --lib`
+CARGO-EXIT=101
+restored-diff=none
+EXIT=0

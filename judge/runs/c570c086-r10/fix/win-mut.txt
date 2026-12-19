@@ -1,0 +1,9 @@
+RAM-GATE FreePhysicalMemory=3956924KB min=2621440KB waited=0s at 2026-12-17T11:44:07.868Z
+OK   m8253-first-turn-started-guard-dropped  exit=1  killed (rule-3 confirmed) by mcp-large-size-with-a-started-first-turn-reads-no-pending-field-and-no-stop-warning-and-the-size-outlives-the-stop: x (1) worker_list reads no pending field while the size is large -- expected null got {"composerDirtyLen":12481,"windowMs":104810,"sinceMs":22915}  198s
+BAD  m8254-turn-seq-guard-dropped  exit=0  SURVIVED  40s
+OK   m8255-both-turn-guards-dropped  exit=1  killed (rule-3 confirmed) by mcp-large-size-with-a-started-first-turn-reads-no-pending-field-and-no-stop-warning-and-the-size-outlives-the-stop: x (1) worker_list reads no pending field while the size is large -- expected null got {"composerDirtyLen":12481,"windowMs":104810,"sinceMs":22946}  118s
+OK   m8256-window-without-floor-stop-only  exit=1  killed (rule-3 confirmed) by mcp-worker-stop-of-a-large-unconfirmed-kickoff-warns-and-still-stops-and-no-other-stop-warns: x (2) the warning names the window in seconds and says it is advisory -- "this worker's turn-1 kickoff (12484 chars) had not yet confirmed and was sti  187s
+OK   m8257-control-size  exit=0  (control: must be green)  40s
+
+3/4 mutants killed (rule-3 confirmed) [3 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control green; 0 skipped (platform), 0 skipped (requirement)
+EXIT=1

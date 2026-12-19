@@ -1,0 +1,737 @@
+RAM-GATE FreePhysicalMemory=2609340KB min=524288KB waited=0s at 2026-12-06T07:05:34.511Z
+# MemAvailable=11249960kB min=6815744kB
+# source sha (git get-tar-commit-id of the uploaded archive): 22e1a87b54f238f3329c85e57027bc6e728e15cf
+# leg: mutants  args: 
+# rustc 1.99.0 (b940084d7 2026-09-28)
+TREE BEFORE
+tree-hash-1 (sha1 of git ls-files -s): 33bcac0940e38ae197390c5a3e950a1f5102d237
+tree-hash-2 (sha256 of sorted per-file sha256 of crates/**/*.rs): af76bc56527ec746dcccf61b816eaadf502ab77eeeb3fe1fa29bfd2469dc2d16
+== control (unmutated): loom-skills inject::  ran=127 failed=0
+== sk60 prune-strips-a-name-another-live-session-claims  file=crates/loom-skills/src/inject.rs  filter=inject::
+-  if want.contains(stale) || other_claimed.contains(stale) {
++  if want.contains(stale) {
+sk60 KILLED ran=127 failed=1
+test inject::tests::a_name_another_live_session_still_claims_is_never_pruned ... FAILED
+test result: FAILED. 126 passed; 1 failed; 0 ignored; 0 measured; 110 filtered out; finished in 0.09s
+thread 'inject::tests::a_name_another_live_session_still_claims_is_never_pruned' (819646) panicked at crates/loom-skills/src/inject/tests.rs:134:5:
+== sk61 prune-ignores-the-recorded-fingerprint  file=crates/loom-skills/src/inject.rs  filter=inject::
+-              if !matches_recorded(current.as_deref(), recorded.as_deref(), || {
+                would_place_fingerprint(env, &trust, stale, args.obsidian_enabled)
++              if false && !matches_recorded(current.as_deref(), recorded.as_deref(), || {
+                would_place_fingerprint(env, &trust, stale, args.obsidian_enabled)
+sk61 KILLED ran=127 failed=2
+test inject::tests::a_legacy_claim_with_no_recorded_fingerprint_is_pruned_only_when_identical_to_what_placement_would_write ... FAILED
+test inject::tests::a_name_dropped_from_the_session_is_pruned_while_unedited_and_kept_and_released_once_edited ... FAILED
+test result: FAILED. 125 passed; 2 failed; 0 ignored; 0 measured; 110 filtered out; finished in 0.09s
+thread 'inject::tests::a_legacy_claim_with_no_recorded_fingerprint_is_pruned_only_when_identical_to_what_placement_would_write' (820310) panicked at crates/loom-skills/src/testing.rs:36:27:
+thread 'inject::tests::a_name_dropped_from_the_session_is_pruned_while_unedited_and_kept_and_released_once_edited' (820314) panicked at crates/loom-skills/src/testing.rs:36:27:
+== sk62 a-legacy-claim-prunes-without-the-would-place-check  file=crates/loom-skills/src/inject.rs  filter=inject::
+-  would_place_fingerprint(env, &trust, stale, args.obsidian_enabled)
++  None
+sk62 KILLED ran=127 failed=1
+test inject::tests::a_legacy_claim_with_no_recorded_fingerprint_is_pruned_only_when_identical_to_what_placement_would_write ... FAILED
+test result: FAILED. 126 passed; 1 failed; 0 ignored; 0 measured; 110 filtered out; finished in 0.07s
+thread 'inject::tests::a_legacy_claim_with_no_recorded_fingerprint_is_pruned_only_when_identical_to_what_placement_would_write' (820841) panicked at crates/loom-skills/src/inject/tests.rs:147:5:
+== sk63 worktree-dead-claim-delete-ignores-the-fingerprint  file=crates/loom-skills/src/inject/reclaim.rs  filter=inject::
+-          if !matches_recorded(fingerprint_skill_dir(&c.target_dir.join(stale)).as_deref(), Some(recorded), || None) {
++          if false && !matches_recorded(fingerprint_skill_dir(&c.target_dir.join(stale)).as_deref(), Some(recorded), || None) {
+sk63 KILLED ran=127 failed=1
+test inject::reclaim::tests::a_worktree_keeps_a_dead_sessions_copy_that_was_edited_or_that_a_live_session_claims_or_that_has_no_recorded_fingerprint ... FAILED
+test result: FAILED. 126 passed; 1 failed; 0 ignored; 0 measured; 110 filtered out; finished in 0.07s
+thread 'inject::reclaim::tests::a_worktree_keeps_a_dead_sessions_copy_that_was_edited_or_that_a_live_session_claims_or_that_has_no_recorded_fingerprint' (821336) panicked at crates/loom-skills/src/testing.rs:36:27:
+== sk65 shared-cwd-dead-claim-deleted-inline  file=crates/loom-skills/src/inject/reclaim.rs  filter=inject::
+-      for stale in c.dead_claimed {
+        let Some(recorded)
++      for stale in c.dead_claimed {
+        let _ = remove_tree(&c.skills.root, &as_refs(&c.skills.with(&[stale])));
+        let Some(recorded)
+sk65 KILLED ran=127 failed=11
+test inject::reclaim::tests::a_cached_untracked_verdict_is_consumed_only_by_a_call_that_wants_the_name ... FAILED
+test inject::reclaim::tests::a_dead_claim_edited_since_is_released_as_modified_and_its_pending_record_dropped ... FAILED
+test inject::reclaim::tests::a_pending_orphan_a_live_session_claims_again_is_resolved_and_not_touched ... FAILED
+test inject::reclaim::tests::a_shared_cwd_never_deletes_a_dead_claim_inline_and_replaces_it_by_a_recopy_once_the_check_says_untracked ... FAILED
+test inject::reclaim::tests::a_dead_claim_in_a_tracked_directory_backs_off_for_an_hour_and_is_never_reclaimed ... FAILED
+test inject::reclaim::tests::an_edit_landing_after_the_orphan_was_remembered_is_released_as_modified_and_never_replaced ... FAILED
+test inject::reclaim::tests::a_tracked_check_that_fails_backs_off_for_an_hour_and_leaves_the_orphan_pending ... FAILED
+test inject::reclaim::tests::an_orphan_still_unresolved_after_thirty_days_is_released_as_abandoned ... FAILED
+test inject::reclaim::tests::an_untracked_verdict_expires_after_a_minute_and_is_then_checked_again ... FAILED
+test inject::reclaim::tests::without_a_repository_a_dead_claim_no_call_wants_stays_pending_until_one_does ... FAILED
+test inject::reclaim::tests::the_fail_closed_default_never_reclaims_and_leaves_the_orphan_pending ... FAILED
+test result: FAILED. 116 passed; 11 failed; 0 ignored; 0 measured; 110 filtered out; finished in 0.08s
+thread 'inject::reclaim::tests::a_cached_untracked_verdict_is_consumed_only_by_a_call_that_wants_the_name' (821973) panicked at crates/loom-skills/src/inject/reclaim/tests.rs:251:5:
+  left: 0
+ right: 1
+thread 'inject::reclaim::tests::a_dead_claim_edited_since_is_released_as_modified_and_its_pending_record_dropped' (821975) panicked at crates/loom-skills/src/testing.rs:36:27:
+thread 'inject::reclaim::tests::a_pending_orphan_a_live_session_claims_again_is_resolved_and_not_touched' (821979) panicked at crates/loom-skills/src/inject/reclaim/tests.rs:198:5:
+thread 'inject::reclaim::tests::a_shared_cwd_never_deletes_a_dead_claim_inline_and_replaces_it_by_a_recopy_once_the_check_says_untracked' (821980) panicked at crates/loom-skills/src/testing.rs:36:27:
+thread 'inject::reclaim::tests::a_dead_claim_in_a_tracked_directory_backs_off_for_an_hour_and_is_never_reclaimed' (821976) panicked at crates/loom-skills/src/inject/reclaim/tests.rs:94:5:
+  left: "---\nname: a\ndescription: a skill\n---\n\nv2\n"
+ right: "---\nname: a\ndescription: a skill\n---\n\nv1\n"
+thread 'inject::reclaim::tests::an_edit_landing_after_the_orphan_was_remembered_is_released_as_modified_and_never_replaced' (821985) panicked at crates/loom-skills/src/inject/reclaim/tests.rs:327:5:
+thread 'inject::reclaim::tests::a_tracked_check_that_fails_backs_off_for_an_hour_and_leaves_the_orphan_pending' (821981) panicked at crates/loom-skills/src/inject/reclaim/tests.rs:350:5:
+  left: 0
+ right: 1
+thread 'inject::reclaim::tests::an_orphan_still_unresolved_after_thirty_days_is_released_as_abandoned' (821986) panicked at crates/loom-skills/src/inject/reclaim/tests.rs:182:5:
+thread 'inject::reclaim::tests::an_untracked_verdict_expires_after_a_minute_and_is_then_checked_again' (821987) panicked at crates/loom-skills/src/inject/reclaim/tests.rs:114:5:
+  left: 0
+ right: 2
+thread 'inject::reclaim::tests::without_a_repository_a_dead_claim_no_call_wants_stays_pending_until_one_does' (821991) panicked at crates/loom-skills/src/inject/reclaim/tests.rs:273:5:
+thread 'inject::reclaim::tests::the_fail_closed_default_never_reclaims_and_leaves_the_orphan_pending' (821989) panicked at crates/loom-skills/src/inject/reclaim/tests.rs:130:5:
+  left: "---\nname: a\ndescription: a skill\n---\n\nv2\n"
+ right: "---\nname: a\ndescription: a skill\n---\n\nv1\n"
+== sk66 a-stale-untracked-verdict-is-never-rechecked  file=crates/loom-skills/src/inject/reclaim.rs  filter=inject::
+-  if entry.expires_at <= now || entry.fingerprint != current {
++  if false || entry.fingerprint != current {
+sk66 KILLED ran=127 failed=2
+test inject::reclaim::tests::a_dead_claim_in_a_tracked_directory_backs_off_for_an_hour_and_is_never_reclaimed ... FAILED
+test inject::reclaim::tests::an_untracked_verdict_expires_after_a_minute_and_is_then_checked_again ... FAILED
+test result: FAILED. 125 passed; 2 failed; 0 ignored; 0 measured; 110 filtered out; finished in 0.07s
+thread 'inject::reclaim::tests::a_dead_claim_in_a_tracked_directory_backs_off_for_an_hour_and_is_never_reclaimed' (822611) panicked at crates/loom-skills/src/inject/reclaim/tests.rs:101:5:
+  left: 1
+ right: 2
+thread 'inject::reclaim::tests::an_untracked_verdict_expires_after_a_minute_and_is_then_checked_again' (822627) panicked at crates/loom-skills/src/inject/reclaim/tests.rs:114:5:
+  left: 1
+ right: 2
+== sk67 a-negative-backoff-is-ignored  file=crates/loom-skills/src/inject/reclaim.rs  filter=inject::
+-  if entry.negative && entry.fingerprint == current && entry.expires_at > now {
++  if false {
+sk67 KILLED ran=127 failed=3
+test inject::reclaim::tests::a_dead_claim_in_a_tracked_directory_backs_off_for_an_hour_and_is_never_reclaimed ... FAILED
+test inject::reclaim::tests::a_tracked_check_that_fails_backs_off_for_an_hour_and_leaves_the_orphan_pending ... FAILED
+test inject::reclaim::tests::the_fail_closed_default_never_reclaims_and_leaves_the_orphan_pending ... FAILED
+test result: FAILED. 124 passed; 3 failed; 0 ignored; 0 measured; 110 filtered out; finished in 0.08s
+thread 'inject::reclaim::tests::a_dead_claim_in_a_tracked_directory_backs_off_for_an_hour_and_is_never_reclaimed' (823255) panicked at crates/loom-skills/src/inject/reclaim/tests.rs:94:5:
+  left: "---\nname: a\ndescription: a skill\n---\n\nv2\n"
+ right: "---\nname: a\ndescription: a skill\n---\n\nv1\n"
+thread 'inject::reclaim::tests::a_tracked_check_that_fails_backs_off_for_an_hour_and_leaves_the_orphan_pending' (823262) panicked at crates/loom-skills/src/inject/reclaim/tests.rs:351:5:
+thread 'inject::reclaim::tests::the_fail_closed_default_never_reclaims_and_leaves_the_orphan_pending' (823277) panicked at crates/loom-skills/src/inject/reclaim/tests.rs:130:5:
+  left: "---\nname: a\ndescription: a skill\n---\n\nv2\n"
+ right: "---\nname: a\ndescription: a skill\n---\n\nv1\n"
+== sk68 the-fail-closed-default-answers-untracked  file=crates/loom-skills/src/inject/env.rs  filter=inject::
+-  _pathspec: &str) -> Option<Vec<String>> {
+        None
+    }
++  _pathspec: &str) -> Option<Vec<String>> {
+        Some(Vec::new())
+    }
+sk68 KILLED ran=127 failed=3
+test inject::env::tests::the_fail_closed_check_answers_unknown_for_everything ... FAILED
+test inject::reclaim::tests::the_fail_closed_default_never_reclaims_and_leaves_the_orphan_pending ... FAILED
+test inject::released::tests::the_fail_closed_default_refuses_every_readopt_inside_a_repository ... FAILED
+test result: FAILED. 124 passed; 3 failed; 0 ignored; 0 measured; 110 filtered out; finished in 0.08s
+thread 'inject::env::tests::the_fail_closed_check_answers_unknown_for_everything' (823866) panicked at crates/loom-skills/src/inject/env/tests.rs:69:5:
+  left: Some([])
+ right: None
+thread 'inject::reclaim::tests::the_fail_closed_default_never_reclaims_and_leaves_the_orphan_pending' (823923) panicked at crates/loom-skills/src/inject/reclaim/tests.rs:130:5:
+  left: "---\nname: a\ndescription: a skill\n---\n\nv2\n"
+ right: "---\nname: a\ndescription: a skill\n---\n\nv1\n"
+thread 'inject::released::tests::the_fail_closed_default_refuses_every_readopt_inside_a_repository' (823947) panicked at crates/loom-skills/src/inject/released/tests.rs:166:75:
+== sk69 the-repos-own-directory-is-overwritten  file=crates/loom-skills/src/inject.rs  filter=inject::
+-  if exists && !claimed_by_me_or_other && !reclaimable_now.contains(name) && !side.readopted.contains(name) {
++  if false {
+sk69 KILLED ran=127 failed=7
+test inject::reclaim::tests::a_dead_claim_in_a_tracked_directory_backs_off_for_an_hour_and_is_never_reclaimed ... FAILED
+test inject::reclaim::tests::a_tracked_check_that_fails_backs_off_for_an_hour_and_leaves_the_orphan_pending ... FAILED
+test inject::reclaim::tests::an_edit_landing_after_the_orphan_was_remembered_is_released_as_modified_and_never_replaced ... FAILED
+test inject::reclaim::tests::the_fail_closed_default_never_reclaims_and_leaves_the_orphan_pending ... FAILED
+test inject::released::tests::a_readopted_copy_hand_edited_again_before_any_session_claims_it_is_never_overwritten_unseen ... FAILED
+test inject::tests::a_directory_no_session_claims_is_the_repos_own_and_is_never_touched_or_claimed ... FAILED
+test inject::tests::a_hand_edited_copy_survives_a_resume_of_the_same_session_and_is_released_as_modified ... FAILED
+test result: FAILED. 120 passed; 7 failed; 0 ignored; 0 measured; 110 filtered out; finished in 0.09s
+thread 'inject::reclaim::tests::a_dead_claim_in_a_tracked_directory_backs_off_for_an_hour_and_is_never_reclaimed' (824546) panicked at crates/loom-skills/src/inject/reclaim/tests.rs:94:5:
+  left: "---\nname: a\ndescription: a skill\n---\n\nv2\n"
+ right: "---\nname: a\ndescription: a skill\n---\n\nv1\n"
+thread 'inject::reclaim::tests::a_tracked_check_that_fails_backs_off_for_an_hour_and_leaves_the_orphan_pending' (824553) panicked at crates/loom-skills/src/inject/reclaim/tests.rs:351:5:
+thread 'inject::reclaim::tests::an_edit_landing_after_the_orphan_was_remembered_is_released_as_modified_and_never_replaced' (824560) panicked at crates/loom-skills/src/inject/reclaim/tests.rs:331:5:
+  left: "---\nname: a\ndescription: a skill\n---\n\nv2\n"
+ right: "EDIT"
+thread 'inject::reclaim::tests::the_fail_closed_default_never_reclaims_and_leaves_the_orphan_pending' (824566) panicked at crates/loom-skills/src/inject/reclaim/tests.rs:130:5:
+  left: "---\nname: a\ndescription: a skill\n---\n\nv2\n"
+ right: "---\nname: a\ndescription: a skill\n---\n\nv1\n"
+thread 'inject::released::tests::a_readopted_copy_hand_edited_again_before_any_session_claims_it_is_never_overwritten_unseen' (824582) panicked at crates/loom-skills/src/inject/released/tests.rs:121:5:
+  left: "---\nname: a\ndescription: a skill\n---\n\nv3\n"
+ right: "EDIT 2"
+thread 'inject::tests::a_directory_no_session_claims_is_the_repos_own_and_is_never_touched_or_claimed' (824704) panicked at crates/loom-skills/src/inject/tests.rs:53:5:
+  left: "---\nname: mine\ndescription: mine skill\n---\n\nstore\n"
+ right: "REPO'S OWN"
+thread 'inject::tests::a_hand_edited_copy_survives_a_resume_of_the_same_session_and_is_released_as_modified' (824721) panicked at crates/loom-skills/src/inject/tests.rs:92:5:
+  left: Null
+ right: Number(1700000000000)
+== sk70 a-claimed-copy-is-overwritten-without-the-fingerprint-gate  file=crates/loom-skills/src/inject.rs  filter=inject::
+-  if exists && (claimed_by_me_or_other || side.readopted.contains(name)) {
++  if false {
+sk70 KILLED ran=127 failed=16
+test inject::released::tests::a_diff_file_is_served_only_for_a_path_in_the_live_file_set ... FAILED
+test inject::released::tests::a_diff_summary_lists_every_file_either_side_has_and_which_differ ... FAILED
+test inject::released::tests::a_readopt_applies_the_same_placement_transforms_a_live_session_would ... FAILED
+test inject::released::tests::a_readopt_bounds_only_the_readopted_records_never_the_released_ones ... FAILED
+test inject::released::tests::a_readopt_of_a_skill_gone_from_the_store_is_refused ... FAILED
+test inject::released::tests::a_readopt_overwrites_with_the_store_copy_clears_the_release_and_marks_it_for_the_next_session ... FAILED
+test inject::released::tests::a_readopt_refuses_a_copy_with_a_tracked_file_and_one_whose_tracked_state_cannot_be_verified ... FAILED
+test inject::released::tests::a_readopt_refuses_a_name_that_is_not_released_an_invalid_name_and_a_stale_fingerprint ... FAILED
+test inject::released::tests::a_readopted_copy_hand_edited_again_before_any_session_claims_it_is_never_overwritten_unseen ... FAILED
+test inject::released::tests::every_released_entry_point_waits_while_a_rest_write_holds_the_store_lock ... FAILED
+test inject::released::tests::a_released_skill_dir_that_is_a_link_out_of_the_working_directory_is_neither_read_nor_written ... FAILED
+test inject::released::tests::the_fail_closed_default_refuses_every_readopt_inside_a_repository ... FAILED
+test inject::released::tests::the_list_names_each_released_copy_by_name_with_one_batched_tracked_check ... FAILED
+test inject::tests::a_hand_edited_copy_survives_a_resume_of_the_same_session_and_is_released_as_modified ... FAILED
+test inject::tests::a_link_at_a_claimed_skill_dir_is_kept_and_never_written_through_and_its_target_survives ... FAILED
+test inject::tests::an_added_file_alone_makes_a_claimed_copy_hand_modified ... FAILED
+test result: FAILED. 111 passed; 16 failed; 0 ignored; 0 measured; 110 filtered out; finished in 0.07s
+thread 'inject::released::tests::a_diff_file_is_served_only_for_a_path_in_the_live_file_set' (825219) panicked at crates/loom-skills/src/inject/released/tests.rs:16:5:
+  left: Null
+ right: "modified"
+thread 'inject::released::tests::a_diff_summary_lists_every_file_either_side_has_and_which_differ' (825220) panicked at crates/loom-skills/src/inject/released/tests.rs:16:5:
+  left: Null
+ right: "modified"
+thread 'inject::released::tests::a_readopt_applies_the_same_placement_transforms_a_live_session_would' (825222) panicked at crates/loom-skills/src/inject/released/tests.rs:186:76:
+thread 'inject::released::tests::a_readopt_bounds_only_the_readopted_records_never_the_released_ones' (825223) panicked at crates/loom-skills/src/inject/released/tests.rs:16:5:
+  left: Null
+ right: "modified"
+thread 'inject::released::tests::a_readopt_of_a_skill_gone_from_the_store_is_refused' (825224) panicked at crates/loom-skills/src/inject/released/tests.rs:16:5:
+  left: Null
+ right: "modified"
+thread 'inject::released::tests::a_readopt_overwrites_with_the_store_copy_clears_the_release_and_marks_it_for_the_next_session' (825225) panicked at crates/loom-skills/src/inject/released/tests.rs:16:5:
+  left: Null
+ right: "modified"
+thread 'inject::released::tests::a_readopt_refuses_a_copy_with_a_tracked_file_and_one_whose_tracked_state_cannot_be_verified' (825226) panicked at crates/loom-skills/src/inject/released/tests.rs:16:5:
+  left: Null
+ right: "modified"
+thread 'inject::released::tests::a_readopt_refuses_a_name_that_is_not_released_an_invalid_name_and_a_stale_fingerprint' (825227) panicked at crates/loom-skills/src/inject/released/tests.rs:16:5:
+  left: Null
+ right: "modified"
+thread 'inject::released::tests::a_readopted_copy_hand_edited_again_before_any_session_claims_it_is_never_overwritten_unseen' (825228) panicked at crates/loom-skills/src/inject/released/tests.rs:16:5:
+  left: Null
+ right: "modified"
+thread 'inject::released::tests::every_released_entry_point_waits_while_a_rest_write_holds_the_store_lock' (825230) panicked at crates/loom-skills/src/inject/released/tests.rs:16:5:
+  left: Null
+ right: "modified"
+thread 'inject::released::tests::a_released_skill_dir_that_is_a_link_out_of_the_working_directory_is_neither_read_nor_written' (825229) panicked at crates/loom-skills/src/inject/released/tests.rs:16:5:
+  left: Null
+ right: "modified"
+thread 'inject::released::tests::the_fail_closed_default_refuses_every_readopt_inside_a_repository' (825232) panicked at crates/loom-skills/src/inject/released/tests.rs:16:5:
+  left: Null
+ right: "modified"
+thread 'inject::released::tests::the_list_names_each_released_copy_by_name_with_one_batched_tracked_check' (825233) panicked at crates/loom-skills/src/inject/released/tests.rs:45:5:
+  left: []
+ right: [("a", Modified, Tracked), ("b", Modified, Untracked)]
+thread 'inject::tests::a_hand_edited_copy_survives_a_resume_of_the_same_session_and_is_released_as_modified' (825259) panicked at crates/loom-skills/src/inject/tests.rs:84:5:
+  left: "---\nname: a\ndescription: a skill\n---\n\nv2\n"
+ right: "MY EDIT"
+== sk71 a-readopted-name-skips-the-fingerprint-gate  file=crates/loom-skills/src/inject.rs  filter=inject::
+-  if exists && (claimed_by_me_or_other || side.readopted.contains(name)) {
++  if exists && claimed_by_me_or_other {
+sk71 KILLED ran=127 failed=1
+test inject::released::tests::a_readopted_copy_hand_edited_again_before_any_session_claims_it_is_never_overwritten_unseen ... FAILED
+test result: FAILED. 126 passed; 1 failed; 0 ignored; 0 measured; 110 filtered out; finished in 0.08s
+thread 'inject::released::tests::a_readopted_copy_hand_edited_again_before_any_session_claims_it_is_never_overwritten_unseen' (825859) panicked at crates/loom-skills/src/inject/released/tests.rs:111:5:
+  left: "---\nname: a\ndescription: a skill\n---\n\nv3\n"
+ right: "EDIT 2"
+== sk72 a-readopted-name-is-the-repos-own  file=crates/loom-skills/src/inject.rs  filter=inject::
+-  !reclaimable_now.contains(name) && !side.readopted.contains(name) {
++  !reclaimable_now.contains(name) {
+sk72 KILLED ran=127 failed=2
+test inject::released::tests::a_readopt_overwrites_with_the_store_copy_clears_the_release_and_marks_it_for_the_next_session ... FAILED
+test inject::released::tests::a_readopted_copy_hand_edited_again_before_any_session_claims_it_is_never_overwritten_unseen ... FAILED
+test result: FAILED. 125 passed; 2 failed; 0 ignored; 0 measured; 110 filtered out; finished in 0.09s
+thread 'inject::released::tests::a_readopt_overwrites_with_the_store_copy_clears_the_release_and_marks_it_for_the_next_session' (826502) panicked at crates/loom-skills/src/inject/released/tests.rs:97:5:
+  left: []
+ right: ["a"]
+thread 'inject::released::tests::a_readopted_copy_hand_edited_again_before_any_session_claims_it_is_never_overwritten_unseen' (826505) panicked at crates/loom-skills/src/inject/released/tests.rs:118:5:
+  left: Null
+ right: "modified"
+== sk73 readopt-skips-the-expected-fingerprint-check  file=crates/loom-skills/src/inject/released.rs  filter=inject::
+-  if fingerprint_skill_dir(&dest).as_deref() != Some(expected) {
++  if false {
+sk73 KILLED ran=127 failed=1
+test inject::released::tests::a_readopt_refuses_a_name_that_is_not_released_an_invalid_name_and_a_stale_fingerprint ... FAILED
+test result: FAILED. 126 passed; 1 failed; 0 ignored; 0 measured; 110 filtered out; finished in 0.08s
+thread 'inject::released::tests::a_readopt_refuses_a_name_that_is_not_released_an_invalid_name_and_a_stale_fingerprint' (827150) panicked at crates/loom-skills/src/inject/released/tests.rs:128:40:
+== sk74 readopt-ignores-the-tracked-check  file=crates/loom-skills/src/inject/released.rs  filter=inject::
+-          let tracked = self.tracked_state(&dest);
++          let tracked = Tracked::Untracked;
+sk74 KILLED ran=127 failed=2
+test inject::released::tests::a_readopt_refuses_a_copy_with_a_tracked_file_and_one_whose_tracked_state_cannot_be_verified ... FAILED
+test inject::released::tests::the_fail_closed_default_refuses_every_readopt_inside_a_repository ... FAILED
+test result: FAILED. 125 passed; 2 failed; 0 ignored; 0 measured; 110 filtered out; finished in 0.08s
+thread 'inject::released::tests::a_readopt_refuses_a_copy_with_a_tracked_file_and_one_whose_tracked_state_cannot_be_verified' (827795) panicked at crates/loom-skills/src/inject/released/tests.rs:152:75:
+thread 'inject::released::tests::the_fail_closed_default_refuses_every_readopt_inside_a_repository' (827803) panicked at crates/loom-skills/src/inject/released/tests.rs:166:75:
+== sk75 readopt-never-marks-the-name-readopted  file=crates/loom-skills/src/inject/released.rs  filter=inject::
+-  side.readopted.insert(name, Readopted { first_seen_at: env.clock.now_ms() as f64 });
++  let _ = Readopted { first_seen_at: 0.0 };
+sk75 KILLED ran=127 failed=2
+test inject::released::tests::a_readopt_overwrites_with_the_store_copy_clears_the_release_and_marks_it_for_the_next_session ... FAILED
+test inject::released::tests::a_readopted_copy_hand_edited_again_before_any_session_claims_it_is_never_overwritten_unseen ... FAILED
+test result: FAILED. 125 passed; 2 failed; 0 ignored; 0 measured; 110 filtered out; finished in 0.09s
+thread 'inject::released::tests::a_readopt_overwrites_with_the_store_copy_clears_the_release_and_marks_it_for_the_next_session' (828440) panicked at crates/loom-skills/src/inject/released/tests.rs:94:62:
+thread 'inject::released::tests::a_readopted_copy_hand_edited_again_before_any_session_claims_it_is_never_overwritten_unseen' (828443) panicked at crates/loom-skills/src/inject/released/tests.rs:118:5:
+  left: Null
+ right: "modified"
+== sk76 the-fingerprint-follows-a-link-child  file=crates/loom-skills/src/inject/fingerprint.rs  filter=inject::
+-  let meta = entry.metadata().ok()?;
++  let meta = fs::metadata(entry.path()).ok()?;
+sk76 KILLED ran=127 failed=2
+test inject::fingerprint::tests::a_junction_or_symlink_child_is_excluded_from_the_fingerprint_and_never_followed ... FAILED
+test inject::tests::pruning_a_skill_dir_that_contains_a_nested_junction_leaves_the_target_untouched ... FAILED
+test result: FAILED. 125 passed; 2 failed; 0 ignored; 0 measured; 110 filtered out; finished in 0.10s
+thread 'inject::fingerprint::tests::a_junction_or_symlink_child_is_excluded_from_the_fingerprint_and_never_followed' (829022) panicked at crates/loom-skills/src/inject/fingerprint/tests.rs:62:5:
+  left: "882107980f7c89dee647bfb51af16085ffa5cad77059f7898f31bb093e4064b1"
+ right: "64b322826ff7c4e81c3423cd9be81fca0b3cfcc3289a1fbc96b808fe4190ee5a"
+thread 'inject::tests::pruning_a_skill_dir_that_contains_a_nested_junction_leaves_the_target_untouched' (829353) panicked at crates/loom-skills/src/inject/tests.rs:472:5:
+== sk77 the-fingerprint-follows-a-link-root  file=crates/loom-skills/src/inject/fingerprint.rs  filter=inject::
+-      if is_link_path(dir) {
+        return None;
+    }
+
++  
+sk77 KILLED ran=127 failed=2
+test inject::fingerprint::tests::a_junction_at_the_skill_dir_itself_cannot_be_fingerprinted ... FAILED
+test inject::tests::a_link_at_a_claimed_skill_dir_is_kept_and_never_written_through_and_its_target_survives ... FAILED
+test result: FAILED. 125 passed; 2 failed; 0 ignored; 0 measured; 110 filtered out; finished in 0.08s
+thread 'inject::fingerprint::tests::a_junction_at_the_skill_dir_itself_cannot_be_fingerprinted' (829660) panicked at crates/loom-skills/src/inject/fingerprint/tests.rs:78:5:
+  left: Some("64b322826ff7c4e81c3423cd9be81fca0b3cfcc3289a1fbc96b808fe4190ee5a")
+ right: None
+thread 'inject::tests::a_link_at_a_claimed_skill_dir_is_kept_and_never_written_through_and_its_target_survives' (829889) panicked at crates/loom-skills/src/inject/tests.rs:454:5:
+== sk78 a-locked-role-trusts-an-agent-stamped-bundled-name  file=crates/loom-skills/src/inject/trust.rs  filter=inject::
+-  (self.is_bundled(name) && self.provenance(name) != Some(Provenance::Agent))
++  self.is_bundled(name)
+sk78 KILLED ran=127 failed=1
+test inject::tests::a_bundled_name_that_an_agent_stamped_is_withheld_from_a_locked_role_even_as_the_forced_doctrine_skill ... FAILED
+test result: FAILED. 126 passed; 1 failed; 0 ignored; 0 measured; 110 filtered out; finished in 0.07s
+thread 'inject::tests::a_bundled_name_that_an_agent_stamped_is_withheld_from_a_locked_role_even_as_the_forced_doctrine_skill' (830420) panicked at crates/loom-skills/src/inject/tests.rs:252:5:
+  left: ["other", "platform-lead"]
+ right: ["other"]
+== sk79 the-forced-doctrine-skill-bypasses-locked-role-trust  file=crates/loom-skills/src/inject.rs  filter=inject::
+-  if !locked_role || trust.trusted_for_locked_role(doctrine) {
++  if true {
+sk79 KILLED ran=127 failed=1
+test inject::tests::a_bundled_name_that_an_agent_stamped_is_withheld_from_a_locked_role_even_as_the_forced_doctrine_skill ... FAILED
+test result: FAILED. 126 passed; 1 failed; 0 ignored; 0 measured; 110 filtered out; finished in 0.08s
+thread 'inject::tests::a_bundled_name_that_an_agent_stamped_is_withheld_from_a_locked_role_even_as_the_forced_doctrine_skill' (831051) panicked at crates/loom-skills/src/inject/tests.rs:252:5:
+  left: ["other", "platform-lead"]
+ right: ["other"]
+== sk80 the-capability-gate-drops-the-worktree-requirement  file=crates/loom-skills/src/inject.rs  filter=inject::
+-  Some((_, slug)) => worktree_cwd && args.granted_capabilities
++  Some((_, slug)) => args.granted_capabilities
+sk80 KILLED ran=127 failed=1
+test inject::tests::a_capability_bound_skill_needs_both_the_grant_and_a_worktree_cwd_unless_a_subset_names_it ... FAILED
+test result: FAILED. 126 passed; 1 failed; 0 ignored; 0 measured; 110 filtered out; finished in 0.07s
+thread 'inject::tests::a_capability_bound_skill_needs_both_the_grant_and_a_worktree_cwd_unless_a_subset_names_it' (831709) panicked at crates/loom-skills/src/inject/tests.rs:301:5:
+  left: ["loom-shadcn", "plain"]
+ right: ["plain"]
+== sk81 the-escape-check-never-fires  file=crates/loom-skills/src/inject/target.rs  filter=inject::
+-  escaped_ancestor(cwd, &[&claude_dir, &target_dir])
++  escaped_ancestor(cwd, &[])
+sk81 KILLED ran=127 failed=3
+test inject::released::tests::a_dot_claude_that_escapes_the_working_directory_reads_as_nothing_released_and_refuses_a_readopt ... FAILED
+test inject::target::tests::a_directory_that_resolves_outside_the_cwd_is_refused_and_one_inside_is_not ... FAILED
+test inject::tests::a_dot_claude_that_resolves_outside_the_working_directory_receives_nothing ... FAILED
+test result: FAILED. 124 passed; 3 failed; 0 ignored; 0 measured; 110 filtered out; finished in 0.08s
+thread 'inject::released::tests::a_dot_claude_that_escapes_the_working_directory_reads_as_nothing_released_and_refuses_a_readopt' (832305) panicked at crates/loom-skills/src/inject/released/tests.rs:228:5:
+thread 'inject::target::tests::a_directory_that_resolves_outside_the_cwd_is_refused_and_one_inside_is_not' (832339) panicked at crates/loom-skills/src/inject/target/tests.rs:48:5:
+thread 'inject::tests::a_dot_claude_that_resolves_outside_the_working_directory_receives_nothing' (832412) panicked at crates/loom-skills/src/inject/tests.rs:390:5:
+  left: 1
+ right: 0
+== sk82 the-per-skill-escape-check-never-fires  file=crates/loom-skills/src/inject/target.rs  filter=inject::
+-  escaped_ancestor(cwd, &[dest]).is_some()
++  false
+sk82 KILLED ran=127 failed=3
+test inject::released::tests::a_released_skill_dir_that_is_a_link_out_of_the_working_directory_is_neither_read_nor_written ... FAILED
+test inject::target::tests::a_child_literally_named_with_two_leading_dots_counts_as_escaped_as_the_reference_reads_it ... FAILED
+test inject::target::tests::a_directory_that_resolves_outside_the_cwd_is_refused_and_one_inside_is_not ... FAILED
+test result: FAILED. 124 passed; 3 failed; 0 ignored; 0 measured; 110 filtered out; finished in 0.07s
+thread 'inject::released::tests::a_released_skill_dir_that_is_a_link_out_of_the_working_directory_is_neither_read_nor_written' (832959) panicked at crates/loom-skills/src/inject/released/tests.rs:211:5:
+thread 'inject::target::tests::a_child_literally_named_with_two_leading_dots_counts_as_escaped_as_the_reference_reads_it' (832983) panicked at crates/loom-skills/src/inject/target/tests.rs:63:5:
+thread 'inject::target::tests::a_directory_that_resolves_outside_the_cwd_is_refused_and_one_inside_is_not' (832985) panicked at crates/loom-skills/src/inject/target/tests.rs:49:5:
+== control (unmutated): loom-skills permission_guard::  ran=9 failed=0
+== sk83 the-strip-withholds-nothing-up-front  file=crates/loom-skills/src/permission_guard.rs  filter=permission_guard::
+-  if frontmatter_unrecognized_syntax(content) || frontmatter_fence_unrecognized(content) {
++  if false {
+sk83 KILLED ran=9 failed=1
+test permission_guard::tests::a_quoted_key_or_an_unrecognised_frontmatter_shape_is_withheld_whole_and_never_surgically_stripped ... FAILED
+test result: FAILED. 8 passed; 1 failed; 0 ignored; 0 measured; 228 filtered out; finished in 0.00s
+thread 'permission_guard::tests::a_quoted_key_or_an_unrecognised_frontmatter_shape_is_withheld_whole_and_never_surgically_stripped' (834065) panicked at crates/loom-skills/src/permission_guard/tests.rs:58:5:
+  left: Rewritten("---\nname: x\n---\n")
+ right: Withheld
+== sk84 a-strip-failure-delivers-the-skill  file=crates/loom-skills/src/inject/place.rs  filter=inject::
+-              false
+        }
+        Stripped::Rewritten(text)
++              true
+        }
+        Stripped::Rewritten(text)
+sk84 KILLED ran=127 failed=2
+test inject::place::tests::the_would_place_probe_matches_a_real_placement_and_leaves_no_scratch_behind ... FAILED
+test inject::tests::a_skill_that_cannot_be_stripped_clean_is_withheld_and_quarantined_not_delivered ... FAILED
+test result: FAILED. 125 passed; 2 failed; 0 ignored; 0 measured; 110 filtered out; finished in 0.10s
+thread 'inject::place::tests::the_would_place_probe_matches_a_real_placement_and_leaves_no_scratch_behind' (834409) panicked at crates/loom-skills/src/inject/place/tests.rs:101:5:
+  left: Some("9859eaeb6e524501f9c72f948f37c331c8e6963817c9cc6f7507ddfbac9f5e8b")
+ right: None
+thread 'inject::tests::a_skill_that_cannot_be_stripped_clean_is_withheld_and_quarantined_not_delivered' (834705) panicked at crates/loom-skills/src/inject/tests.rs:343:34:
+== sk85 a-human-stamped-copy-is-stripped  file=crates/loom-skills/src/inject/place.rs  filter=inject::
+-  if trust.provenance(name) == Some(Provenance::Human) {
++  if false {
+sk85 KILLED ran=127 failed=1
+test inject::tests::a_permission_widening_construct_is_stripped_from_an_agent_stamped_copy_and_never_from_a_human_one ... FAILED
+test result: FAILED. 126 passed; 1 failed; 0 ignored; 0 measured; 110 filtered out; finished in 0.10s
+thread 'inject::tests::a_permission_widening_construct_is_stripped_from_an_agent_stamped_copy_and_never_from_a_human_one' (835383) panicked at crates/loom-skills/src/inject/tests.rs:320:5:
+  left: "---\nname: x\ndescription: d\n---\nrun `ls`\n"
+ right: "---\nname: x\nallowed-tools: Bash\ndescription: d\n---\nrun !`ls`\n"
+== sk86 last-placed-accumulates-instead-of-being-replaced  file=crates/loom-skills/src/inject.rs  filter=inject::
+-  side.last_placed.insert(name, vec![fp.clone()]);
++  let mut all = side.last_placed.get(name).cloned().unwrap_or_default();
+                all.push(fp.clone());
+                side.last_placed.insert(name, all);
+sk86 KILLED ran=127 failed=1
+test inject::tests::a_claimed_copy_is_refreshed_from_the_store_while_it_is_still_the_one_loom_placed ... FAILED
+test result: FAILED. 126 passed; 1 failed; 0 ignored; 0 measured; 110 filtered out; finished in 0.09s
+thread 'inject::tests::a_claimed_copy_is_refreshed_from_the_store_while_it_is_still_the_one_loom_placed' (835976) panicked at crates/loom-skills/src/inject/tests.rs:67:5:
+  left: Array [String("b5ab0f0adf32f9f240d7e88edd2d7d98bb33d9d46f175ab9374d3e3b0418204f"), String("74a143e6ae03fd42c146d158c7afe6f45eae79ad8b4e4cc6567ee421bb7657f6")]
+ right: Array [String("74a143e6ae03fd42c146d158c7afe6f45eae79ad8b4e4cc6567ee421bb7657f6")]
+== sk87 a-repeat-release-refreshes-its-first-seen-time  file=crates/loom-skills/src/inject/sidecar.rs  filter=inject::
+-  if !self.released.contains(name) {
++  if true {
+sk87 KILLED ran=127 failed=1
+test inject::sidecar::tests::a_release_keeps_its_first_reason_and_time_and_a_clear_removes_it ... FAILED
+test result: FAILED. 126 passed; 1 failed; 0 ignored; 0 measured; 110 filtered out; finished in 0.10s
+thread 'inject::sidecar::tests::a_release_keeps_its_first_reason_and_time_and_a_clear_removes_it' (836833) panicked at crates/loom-skills/src/inject/sidecar/tests.rs:111:5:
+  left: Some(Released { reason: Abandoned, first_seen_at: 99.0 })
+ right: Some(Released { reason: Modified, first_seen_at: 10.0 })
+== sk88 inject-does-not-take-the-store-lock  file=crates/loom-skills/src/inject.rs  filter=inject::
+-  self.env.store.lock().run(|| self.inject_locked(args))
++  self.inject_locked(args)
+sk88 KILLED ran=127 failed=1
+test inject::tests::inject_waits_while_a_rest_write_holds_the_store_lock_and_runs_once_it_is_released ... FAILED
+test result: FAILED. 126 passed; 1 failed; 0 ignored; 0 measured; 110 filtered out; finished in 0.10s
+thread 'inject::tests::inject_waits_while_a_rest_write_holds_the_store_lock_and_runs_once_it_is_released' (837856) panicked at crates/loom-skills/src/inject/tests.rs:522:5:
+== sk89 readopt-does-not-take-the-store-lock  file=crates/loom-skills/src/inject/released.rs  filter=inject::
+-  store.lock().run(|| self.readopt_locked(cwd, name, expected_fingerprint, obsidian_enabled, tracked))
++  self.readopt_locked(cwd, name, expected_fingerprint, obsidian_enabled, tracked)
+sk89 KILLED ran=127 failed=1
+test inject::released::tests::every_released_entry_point_waits_while_a_rest_write_holds_the_store_lock ... FAILED
+test result: FAILED. 126 passed; 1 failed; 0 ignored; 0 measured; 110 filtered out; finished in 0.10s
+thread 'inject::released::tests::every_released_entry_point_waits_while_a_rest_write_holds_the_store_lock' (838300) panicked at crates/loom-skills/src/inject/released/tests.rs:238:5:
+== sk91 a-panicking-liveness-check-prunes-the-entry  file=crates/loom-skills/src/inject.rs  filter=inject::
+-  catch_unwind(AssertUnwindSafe(|| is_live(&sid))).unwrap_or(true)
++  catch_unwind(AssertUnwindSafe(|| is_live(&sid))).unwrap_or(false)
+sk91 KILLED ran=127 failed=1
+test inject::tests::a_session_that_may_throw_for_one_id_keeps_that_entry_and_a_dead_one_is_pruned_from_the_manifest ... FAILED
+test result: FAILED. 126 passed; 1 failed; 0 ignored; 0 measured; 110 filtered out; finished in 0.11s
+thread 'inject::tests::a_session_that_may_throw_for_one_id_keeps_that_entry_and_a_dead_one_is_pruned_from_the_manifest' (839295) panicked at crates/loom-skills/src/inject/tests.rs:166:13:
+thread 'inject::tests::a_session_that_may_throw_for_one_id_keeps_that_entry_and_a_dead_one_is_pruned_from_the_manifest' (839295) panicked at crates/loom-skills/src/inject/tests.rs:171:5:
+  left: Object {"s1": Array [String("a")]}
+ right: Object {"bad": Array [String("a")], "s1": Array [String("a")]}
+== sk92 the-exclude-goes-to-the-private-git-dir  file=crates/loom-skills/src/inject/env.rs  filter=inject::
+-  Ok(raw) => Some(resolve(&private, js_trim(&String::from_utf8_lossy(&raw)))),
++  Ok(_) => Some(private),
+sk92 KILLED ran=127 failed=2
+test inject::env::tests::a_worktree_pointer_resolves_through_its_private_dir_to_the_shared_common_dir ... FAILED
+test inject::tests::the_exclude_entries_land_in_the_common_dir_of_a_linked_worktree_and_are_written_once ... FAILED
+test result: FAILED. 125 passed; 2 failed; 0 ignored; 0 measured; 110 filtered out; finished in 0.09s
+thread 'inject::env::tests::a_worktree_pointer_resolves_through_its_private_dir_to_the_shared_common_dir' (839729) panicked at crates/loom-skills/src/inject/env/tests.rs:23:5:
+  left: Some("<home>/loom-judge/r-6e5ffcfe-r15/t/lsk-839725-3/main/.git/worktrees/w")
+ right: Some("<home>/loom-judge/r-6e5ffcfe-r15/t/lsk-839725-3/main/.git")
+thread 'inject::tests::the_exclude_entries_land_in_the_common_dir_of_a_linked_worktree_and_are_written_once' (840071) panicked at crates/loom-skills/src/testing.rs:36:27:
+== sk93 manifest-entries-are-not-validated  file=crates/loom-skills/src/inject/manifest.rs  filter=inject::
+-      is_valid_skill_name(n)
+}
++      let _ = is_valid_skill_name(n);
+    true
+}
+sk93 KILLED ran=127 failed=6
+test inject::manifest::tests::a_manifest_is_read_per_session_with_every_entry_validated ... FAILED
+test inject::manifest::tests::a_legacy_array_becomes_the_current_sessions_record_and_anything_else_reads_as_empty ... FAILED
+test inject::manifest::tests::only_a_valid_kebab_slug_is_a_safe_entry ... FAILED
+test inject::sidecar::tests::a_last_placed_list_drops_duplicates_and_bad_values_and_is_capped ... FAILED
+test inject::sidecar::tests::a_per_session_record_from_before_lastplaced_folds_in_once_and_its_key_is_never_kept ... FAILED
+test inject::tests::a_planted_manifest_cannot_name_a_path_outside_the_skills_directory ... FAILED
+test result: FAILED. 121 passed; 6 failed; 0 ignored; 0 measured; 110 filtered out; finished in 0.10s
+thread 'inject::manifest::tests::a_manifest_is_read_per_session_with_every_entry_validated' (840500) panicked at crates/loom-skills/src/inject/manifest/tests.rs:18:5:
+  left: Some(["a", "../x", "", "B", "a/b", "ok-2"])
+ right: Some(["a", "ok-2"])
+thread 'inject::manifest::tests::a_legacy_array_becomes_the_current_sessions_record_and_anything_else_reads_as_empty' (840499) panicked at crates/loom-skills/src/inject/manifest/tests.rs:25:5:
+  left: Some(["a", "../b"])
+ right: Some(["a"])
+thread 'inject::manifest::tests::only_a_valid_kebab_slug_is_a_safe_entry' (840502) panicked at crates/loom-skills/src/inject/manifest/tests.rs:49:9:
+thread 'inject::sidecar::tests::a_last_placed_list_drops_duplicates_and_bad_values_and_is_capped' (840589) panicked at crates/loom-skills/src/inject/sidecar/tests.rs:68:5:
+  left: 3
+ right: 2
+thread 'inject::sidecar::tests::a_per_session_record_from_before_lastplaced_folds_in_once_and_its_key_is_never_kept' (840595) panicked at crates/loom-skills/src/inject/sidecar/tests.rs:58:5:
+thread 'inject::tests::a_planted_manifest_cannot_name_a_path_outside_the_skills_directory' (840801) panicked at crates/loom-skills/src/inject/tests.rs:192:5:
+  left: Object {"s1": Array [String("a")], "s0": Array [], "s2": Array [String("../victim")]}
+ right: Object {"s1": Array [String("a")], "s0": Array [], "s2": Array []}
+== sk94 fingerprint-paths-sort-by-byte-order  file=crates/loom-skills/src/inject/fingerprint.rs  filter=inject::
+-  out.sort_by(|a, b| a.encode_utf16().cmp(b.encode_utf16()));
++  out.sort();
+sk94 KILLED ran=127 failed=2
+test inject::fingerprint::tests::paths_sort_by_utf16_unit_so_an_astral_name_precedes_a_later_bmp_name ... FAILED
+test inject::fingerprint::tests::every_fingerprint_the_reference_computed_is_reproduced_byte_for_byte ... FAILED
+test result: FAILED. 125 passed; 2 failed; 0 ignored; 0 measured; 110 filtered out; finished in 0.09s
+thread 'inject::fingerprint::tests::paths_sort_by_utf16_unit_so_an_astral_name_precedes_a_later_bmp_name' (841252) panicked at crates/loom-skills/src/inject/fingerprint/tests.rs:34:5:
+  left: ["ｱ.md", "𝒜.md"]
+ right: ["𝒜.md", "ｱ.md"]
+thread 'inject::fingerprint::tests::every_fingerprint_the_reference_computed_is_reproduced_byte_for_byte' (841251) panicked at crates/loom-skills/src/inject/fingerprint/tests.rs:24:9:
+  left: Some("8ce921ed2c5bbf548ab49fb24ac86010be42b17e2e922d029c9db03d83d5ebde")
+ right: Some("01ee2eca242bb6c1266302e6570ea6972d0c0b47bd3918ce4d72340a7f8ed375")
+== control (unmutated): loom-skills fs_guard::  ran=18 failed=0
+== sk95 a-transient-rename-failure-is-not-retried  file=crates/loom-skills/src/fs_guard.rs  filter=fs_guard::
+-  Err(e) if attempt < RENAME_RETRY_LIMIT && is_transient(&e) => {
++  Err(e) if false => {
+sk95 KILLED ran=18 failed=2
+test fs_guard::tests::a_rename_that_keeps_failing_or_fails_for_good_is_an_error_and_removes_its_temp_file ... FAILED
+test fs_guard::tests::a_rename_that_fails_transiently_is_retried_until_it_lands ... FAILED
+test result: FAILED. 16 passed; 2 failed; 0 ignored; 0 measured; 219 filtered out; finished in 0.00s
+thread 'fs_guard::tests::a_rename_that_keeps_failing_or_fails_for_good_is_an_error_and_removes_its_temp_file' (842623) panicked at crates/loom-skills/src/fs_guard/tests.rs:240:5:
+  left: 1
+ right: 13
+thread 'fs_guard::tests::a_rename_that_fails_transiently_is_retried_until_it_lands' (842622) panicked at crates/loom-skills/src/fs_guard/tests.rs:226:6:
+== sk96 append-text-follows-a-link  file=crates/loom-skills/src/fs_guard.rs  filter=fs_guard::
+-      use std::io::Write;
+    let file = guarded(root, comps)?;
++      use std::io::Write;
+    let file = comps.iter().fold(root.path().to_path_buf(), |p, c| p.join(c));
+sk96 KILLED ran=18 failed=1
+test fs_guard::tests::an_append_creates_the_parents_appends_and_refuses_a_link_in_the_path_or_as_the_file ... FAILED
+test result: FAILED. 17 passed; 1 failed; 0 ignored; 0 measured; 219 filtered out; finished in 0.37s
+thread 'fs_guard::tests::an_append_creates_the_parents_appends_and_refuses_a_link_in_the_path_or_as_the_file' (843186) panicked at crates/loom-skills/src/fs_guard/tests.rs:270:9:
+== sk97 the-unique-atomic-write-follows-a-link  file=crates/loom-skills/src/fs_guard.rs  filter=fs_guard::
+-      let file = guarded(root, comps)?;
+    if let Some(parent) = file.parent() {
+        fs::create_dir_all(parent)?;
+    }
+    let mut name: OsString
++      let file = comps.iter().fold(root.path().to_path_buf(), |p, c| p.join(c));
+    if let Some(parent) = file.parent() {
+        fs::create_dir_all(parent)?;
+    }
+    let mut name: OsString
+sk97 KILLED ran=18 failed=1
+test fs_guard::tests::a_unique_atomic_write_through_a_link_component_is_refused ... FAILED
+test result: FAILED. 17 passed; 1 failed; 0 ignored; 0 measured; 219 filtered out; finished in 0.37s
+thread 'fs_guard::tests::a_unique_atomic_write_through_a_link_component_is_refused' (843657) panicked at crates/loom-skills/src/fs_guard/tests.rs:256:5:
+== sk98 the-pending-age-bound-is-ignored  file=crates/loom-skills/src/inject/reclaim.rs  filter=inject::
+-  if now_f - rec.first_seen_at > PENDING_MAX_AGE_MS {
++  if false {
+sk98 KILLED ran=127 failed=1
+test inject::reclaim::tests::an_orphan_still_unresolved_after_thirty_days_is_released_as_abandoned ... FAILED
+test result: FAILED. 126 passed; 1 failed; 0 ignored; 0 measured; 110 filtered out; finished in 0.10s
+thread 'inject::reclaim::tests::an_orphan_still_unresolved_after_thirty_days_is_released_as_abandoned' (844147) panicked at crates/loom-skills/src/inject/reclaim/tests.rs:186:5:
+  left: Null
+ right: "abandoned"
+== control (unmutated): loom-skills inject::tests::the_locked_roles  ran=1 failed=0
+== sk99 the-locked-role-test-drops-setup  file=crates/loom-contract/src/profile/agent_guard.rs  filter=inject::tests::the_locked_roles
+-  role != "manager" && role != "worker"
++  role != "manager" && role != "worker" && role != "setup"
+sk99 KILLED ran=1 failed=1
+test inject::tests::the_locked_roles_are_exactly_the_five_profile_roles_other_than_manager_and_worker ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 236 filtered out; finished in 0.00s
+thread 'inject::tests::the_locked_roles_are_exactly_the_five_profile_roles_other_than_manager_and_worker' (845576) panicked at crates/loom-skills/src/inject/tests.rs:276:5:
+  left: ["platform", "assistant", "auditor", "workspace-auditor"]
+ right: ["platform", "setup", "assistant", "auditor", "workspace-auditor"]
+== sk100 the-worktrees-directory-itself-is-a-worktree-cwd  file=crates/loom-skills/src/inject/target.rs  filter=inject::
+-  dir.len() > base.len() && dir.starts_with(&base)
++  dir.starts_with(&base)
+sk100 KILLED ran=127 failed=2
+test inject::reclaim::tests::a_cwd_under_the_worktrees_directory_is_a_worktree_cwd_and_the_directory_itself_is_not ... FAILED
+test inject::target::tests::a_cwd_below_the_worktrees_directory_is_a_worktree_cwd_and_nothing_else_is ... FAILED
+test result: FAILED. 125 passed; 2 failed; 0 ignored; 0 measured; 110 filtered out; finished in 0.10s
+thread 'inject::reclaim::tests::a_cwd_under_the_worktrees_directory_is_a_worktree_cwd_and_the_directory_itself_is_not' (846222) panicked at crates/loom-skills/src/inject/reclaim/tests.rs:240:5:
+thread 'inject::target::tests::a_cwd_below_the_worktrees_directory_is_a_worktree_cwd_and_nothing_else_is' (846382) panicked at crates/loom-skills/src/inject/target/tests.rs:11:5:
+== sk101 the-no-repo-reclaim-ignores-the-want-gate  file=crates/loom-skills/src/inject/reclaim.rs  filter=inject::
+-  innermost_git_repo_root(&target) else {
+            if wanted {
++  innermost_git_repo_root(&target) else {
+            if true {
+sk101 KILLED ran=127 failed=1
+test inject::reclaim::tests::without_a_repository_a_dead_claim_no_call_wants_stays_pending_until_one_does ... FAILED
+test result: FAILED. 126 passed; 1 failed; 0 ignored; 0 measured; 110 filtered out; finished in 0.10s
+thread 'inject::reclaim::tests::without_a_repository_a_dead_claim_no_call_wants_stays_pending_until_one_does' (846932) panicked at crates/loom-skills/src/inject/reclaim/tests.rs:273:5:
+== sk102 a-cached-verdict-is-consumed-by-a-call-that-does-not-want-the-name  file=crates/loom-skills/src/inject/reclaim.rs  filter=inject::
+-  } else if wanted {
++  } else if true {
+sk102 KILLED ran=127 failed=1
+test inject::reclaim::tests::a_cached_untracked_verdict_is_consumed_only_by_a_call_that_wants_the_name ... FAILED
+test result: FAILED. 126 passed; 1 failed; 0 ignored; 0 measured; 110 filtered out; finished in 0.10s
+thread 'inject::reclaim::tests::a_cached_untracked_verdict_is_consumed_only_by_a_call_that_wants_the_name' (847598) panicked at crates/loom-skills/src/inject/reclaim/tests.rs:255:5:
+== sk103 a-re-placed-name-keeps-its-released-record  file=crates/loom-skills/src/inject.rs  filter=inject::
+-  side.clear_released(name, cwd, "re-placed by a live session");
++  let _ = cwd;
+sk103 KILLED ran=127 failed=1
+test inject::tests::a_released_name_is_cleared_once_a_live_session_places_it_again ... FAILED
+test result: FAILED. 126 passed; 1 failed; 0 ignored; 0 measured; 110 filtered out; finished in 0.10s
+thread 'inject::tests::a_released_name_is_cleared_once_a_live_session_places_it_again' (848679) panicked at crates/loom-skills/src/inject/tests.rs:560:5:
+== sk104 a-pruned-name-keeps-its-released-record  file=crates/loom-skills/src/inject.rs  filter=inject::
+-  side.clear_released(stale, cwd, "pruned after its content matched Loom's last placement again");
++  let _ = cwd;
+sk104 KILLED ran=127 failed=1
+test inject::tests::a_released_name_is_cleared_once_its_unwanted_copy_is_pruned ... FAILED
+test result: FAILED. 126 passed; 1 failed; 0 ignored; 0 measured; 110 filtered out; finished in 0.09s
+thread 'inject::tests::a_released_name_is_cleared_once_its_unwanted_copy_is_pruned' (849461) panicked at crates/loom-skills/src/inject/tests.rs:573:5:
+== sk105 the-pending-record-cap-is-not-enforced  file=crates/loom-skills/src/inject/reclaim.rs  filter=inject::
+-  for name in drop_oldest(&mut pending, PENDING_MAX, |p| p.first_seen_at) {
++  for name in Vec::<String>::new() {
+sk105 KILLED ran=127 failed=1
+test inject::reclaim::tests::pending_records_over_the_cap_are_dropped_oldest_first_and_recorded_as_abandoned ... FAILED
+test result: FAILED. 126 passed; 1 failed; 0 ignored; 0 measured; 110 filtered out; finished in 0.11s
+thread 'inject::reclaim::tests::pending_records_over_the_cap_are_dropped_oldest_first_and_recorded_as_abandoned' (850152) panicked at crates/loom-skills/src/inject/reclaim/tests.rs:314:5:
+  left: 201
+ right: 200
+== sk106 a-pending-record-over-the-cap-is-not-recorded-as-abandoned  file=crates/loom-skills/src/inject/reclaim.rs  filter=inject::
+-          side.record_released(&name, ReleaseReason::Abandoned, now_f);
+    }
+    side.pending = pending;
++          let _ = &name;
+    }
+    side.pending = pending;
+sk106 KILLED ran=127 failed=1
+test inject::reclaim::tests::pending_records_over_the_cap_are_dropped_oldest_first_and_recorded_as_abandoned ... FAILED
+test result: FAILED. 126 passed; 1 failed; 0 ignored; 0 measured; 110 filtered out; finished in 0.10s
+thread 'inject::reclaim::tests::pending_records_over_the_cap_are_dropped_oldest_first_and_recorded_as_abandoned' (850909) panicked at crates/loom-skills/src/inject/reclaim/tests.rs:316:47:
+== sk107 the-released-record-cap-is-not-enforced-by-an-injection  file=crates/loom-skills/src/inject.rs  filter=inject::
+-          side.bound_released();
+        side.bound_readopted();
+        persist(
++          side.bound_readopted();
+        persist(
+sk107 KILLED ran=127 failed=1
+test inject::tests::the_released_and_readopted_records_are_each_bounded_to_two_hundred_and_the_oldest_go_first ... FAILED
+test result: FAILED. 126 passed; 1 failed; 0 ignored; 0 measured; 110 filtered out; finished in 0.09s
+thread 'inject::tests::the_released_and_readopted_records_are_each_bounded_to_two_hundred_and_the_oldest_go_first' (851921) panicked at crates/loom-skills/src/inject/tests.rs:591:9:
+  left: 201
+ right: 200
+== sk108 the-readopted-record-cap-is-not-enforced-by-an-injection  file=crates/loom-skills/src/inject.rs  filter=inject::
+-          side.bound_released();
+        side.bound_readopted();
+        persist(
++          side.bound_released();
+        persist(
+sk108 KILLED ran=127 failed=1
+test inject::tests::the_released_and_readopted_records_are_each_bounded_to_two_hundred_and_the_oldest_go_first ... FAILED
+test result: FAILED. 126 passed; 1 failed; 0 ignored; 0 measured; 110 filtered out; finished in 0.09s
+thread 'inject::tests::the_released_and_readopted_records_are_each_bounded_to_two_hundred_and_the_oldest_go_first' (852794) panicked at crates/loom-skills/src/inject/tests.rs:591:9:
+  left: 201
+ right: 200
+== sk109 a-readopt-bounds-the-released-records-too  file=crates/loom-skills/src/inject/released.rs  filter=inject::
+-          side.bound_readopted();
+        persist(
++          side.bound_released();
+        side.bound_readopted();
+        persist(
+sk109 KILLED ran=127 failed=1
+test inject::released::tests::a_readopt_bounds_only_the_readopted_records_never_the_released_ones ... FAILED
+test result: FAILED. 126 passed; 1 failed; 0 ignored; 0 measured; 110 filtered out; finished in 0.09s
+thread 'inject::released::tests::a_readopt_bounds_only_the_readopted_records_never_the_released_ones' (853378) panicked at crates/loom-skills/src/inject/released/tests.rs:272:5:
+  left: 200
+ right: 201
+== sk110 the-liveness-check-is-asked-about-the-calling-session  file=crates/loom-skills/src/inject.rs  filter=inject::
+-  if sid == args.session_id {
++  if false {
+sk110 KILLED ran=127 failed=1
+test inject::tests::the_liveness_check_is_asked_about_every_other_session_and_never_about_the_calling_one ... FAILED
+test result: FAILED. 126 passed; 1 failed; 0 ignored; 0 measured; 110 filtered out; finished in 0.10s
+thread 'inject::tests::the_liveness_check_is_asked_about_every_other_session_and_never_about_the_calling_one' (854517) panicked at crates/loom-skills/src/inject/tests.rs:610:5:
+  left: ["s1", "s2"]
+ right: ["s2"]
+== sk111 a-worktree-keeps-a-pending-reclaim-record  file=crates/loom-skills/src/inject.rs  filter=inject::
+-  side.pending = Default::default();
++  let _ = &side;
+sk111 KILLED ran=127 failed=1
+test inject::reclaim::tests::a_worktree_never_keeps_a_pending_reclaim_record ... FAILED
+test result: FAILED. 126 passed; 1 failed; 0 ignored; 0 measured; 110 filtered out; finished in 0.10s
+thread 'inject::reclaim::tests::a_worktree_never_keeps_a_pending_reclaim_record' (855052) panicked at crates/loom-skills/src/inject/reclaim/tests.rs:292:5:
+== sk112 an-in-cwd-child-named-with-two-leading-dots-is-not-escaped  file=crates/loom-skills/src/inject/target.rs  filter=inject::
+-  .to_string_lossy().starts_with("..")
++  .to_string_lossy() == ".."
+sk112 KILLED ran=127 failed=1
+test inject::target::tests::a_child_literally_named_with_two_leading_dots_counts_as_escaped_as_the_reference_reads_it ... FAILED
+test result: FAILED. 126 passed; 1 failed; 0 ignored; 0 measured; 110 filtered out; finished in 0.10s
+thread 'inject::target::tests::a_child_literally_named_with_two_leading_dots_counts_as_escaped_as_the_reference_reads_it' (856116) panicked at crates/loom-skills/src/inject/target/tests.rs:63:5:
+== sk113 a-pending-record-keeps-duplicate-dead-fingerprints  file=crates/loom-skills/src/inject/sidecar.rs  filter=inject::
+-  if !dead_fingerprints.contains(&fp) {
++  if true {
+sk113 KILLED ran=127 failed=1
+test inject::sidecar::tests::a_pending_records_dead_fingerprints_are_read_without_duplicates_as_the_reference_reads_them ... FAILED
+test result: FAILED. 126 passed; 1 failed; 0 ignored; 0 measured; 110 filtered out; finished in 0.10s
+thread 'inject::sidecar::tests::a_pending_records_dead_fingerprints_are_read_without_duplicates_as_the_reference_reads_them' (856896) panicked at crates/loom-skills/src/inject/sidecar/tests.rs:83:5:
+  left: ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "bb", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "bb"]
+ right: ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "bb"]
+== control (unmutated): loom-skills inject::place::  ran=12 failed=0
+== sk114 the-would-place-probe-is-created-into-a-directory-already-there  file=crates/loom-skills/src/inject/place.rs  filter=inject::place::
+-  match fs::create_dir(&dir) {
++  match fs::create_dir_all(&dir) {
+sk114 KILLED ran=12 failed=3
+test inject::place::tests::a_probe_whose_every_candidate_name_is_taken_is_not_created ... FAILED
+test inject::place::tests::the_probe_is_never_created_in_a_directory_that_already_sits_at_its_name ... FAILED
+test inject::place::tests::the_probe_is_never_created_through_a_link_planted_at_its_name ... FAILED
+test result: FAILED. 9 passed; 3 failed; 0 ignored; 0 measured; 225 filtered out; finished in 0.00s
+thread 'inject::place::tests::a_probe_whose_every_candidate_name_is_taken_is_not_created' (858046) panicked at crates/loom-skills/src/inject/place/tests.rs:143:5:
+thread 'inject::place::tests::the_probe_is_never_created_in_a_directory_that_already_sits_at_its_name' (858050) panicked at crates/loom-skills/src/inject/place/tests.rs:112:5:
+  left: "<home>/loom-judge/r-6e5ffcfe-r15/t/lsk-858041-8/scratch/loom-skill-wouldplace-taken"
+ right: "<home>/loom-judge/r-6e5ffcfe-r15/t/lsk-858041-8/scratch/loom-skill-wouldplace-fresh"
+thread 'inject::place::tests::the_probe_is_never_created_through_a_link_planted_at_its_name' (858051) panicked at crates/loom-skills/src/inject/place/tests.rs:130:78:
+== sk115 a-walk-follows-a-link  file=crates/loom-skills/src/fs_guard.rs  filter=fs_guard::
+-  let Ok(meta) = e.metadata() else { continue };
++  let Ok(meta) = fs::metadata(e.path()) else { continue };
+sk115 KILLED ran=18 failed=1
+test fs_guard::tests::the_walk_lists_regular_files_with_slash_paths_and_never_follows_a_directory_link ... FAILED
+test result: FAILED. 17 passed; 1 failed; 0 ignored; 0 measured; 219 filtered out; finished in 0.37s
+thread 'fs_guard::tests::the_walk_lists_regular_files_with_slash_paths_and_never_follows_a_directory_link' (858550) panicked at crates/loom-skills/src/fs_guard/tests.rs:180:5:
+  left: ["SKILL.md", "hop/secret.txt", "references/deep/b.md"]
+ right: ["SKILL.md", "references/deep/b.md"]
+== sk116 a-users-directory-refuses-any-reparse-point  file=crates/loom-skills/src/fs_guard.rs  filter=fs_guard::
+-          LinkRule::NameSurrogate => is_symlink,
++          LinkRule::NameSurrogate => is_symlink || attributes_are_a_link(attributes),
+sk116 KILLED ran=18 failed=1
+test fs_guard::tests::a_users_directory_refuses_only_what_redirects_a_path_and_the_stores_refuse_any_reparse_point ... FAILED
+test result: FAILED. 17 passed; 1 failed; 0 ignored; 0 measured; 219 filtered out; finished in 0.37s
+thread 'fs_guard::tests::a_users_directory_refuses_only_what_redirects_a_path_and_the_stores_refuse_any_reparse_point' (859211) panicked at crates/loom-skills/src/fs_guard/tests.rs:46:9:
+  left: true
+ right: false
+== control (unmutated): loom-skills inject::tests::the_sidecar_and_manifest_bytes  ran=1 failed=0
+== sk117 the-sidecar-and-manifest-are-written-compact  file=crates/loom-skills/src/inject.rs  filter=inject::tests::the_sidecar_and_manifest_bytes
+-  serde_json::to_vec_pretty(value).unwrap_or_default()
++  serde_json::to_vec(value).unwrap_or_default()
+sk117 KILLED ran=1 failed=1
+test inject::tests::the_sidecar_and_manifest_bytes_equal_what_json_stringify_writes_for_the_same_value ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 236 filtered out; finished in 0.00s
+thread 'inject::tests::the_sidecar_and_manifest_bytes_equal_what_json_stringify_writes_for_the_same_value' (860141) panicked at crates/loom-skills/src/inject/tests.rs:620:9:
+  left: [123, 34, 122, 101, 116, 97, 34, 58, 123, 34, 108, 97, 115, 116, 80, 108, 97, 99, 101, 100, 34, 58, 91, 34, 102, 102, 102, 102, 102, 102, 102, 102, 102, 102, 102, 102, 102, 102, 102, 102, 102, 102, 102, 102, 102, 102, 102, 102, 102, 102, 102, 102, 102, 102, 102, 102, 102, 102, 102, 102, 102,
+ right: [123, 10, 32, 32, 34, 122, 101, 116, 97, 34, 58, 32, 123, 10, 32, 32, 32, 32, 34, 108, 97, 115, 116, 80, 108, 97, 99, 101, 100, 34, 58, 32, 91, 10, 32, 32, 32, 32, 32, 32, 34, 102, 102, 102, 102, 102, 102, 102, 102, 102, 102, 102, 102, 102, 102, 102, 102, 102, 102, 102, 102, 102, 102, 102, 1
+== sk119 an-edit-after-the-orphan-was-remembered-is-replaced-by-the-repair  file=crates/loom-skills/src/inject/reclaim.rs  filter=inject::
+-  if !matches_recorded(current.as_deref(), Some(&rec.dead_fingerprints), || None) {
++  if false && !matches_recorded(current.as_deref(), Some(&rec.dead_fingerprints), || None) {
+sk119 KILLED ran=127 failed=2
+test inject::reclaim::tests::a_dead_claim_edited_since_is_released_as_modified_and_its_pending_record_dropped ... FAILED
+test inject::reclaim::tests::an_edit_landing_after_the_orphan_was_remembered_is_released_as_modified_and_never_replaced ... FAILED
+test result: FAILED. 125 passed; 2 failed; 0 ignored; 0 measured; 110 filtered out; finished in 0.09s
+thread 'inject::reclaim::tests::a_dead_claim_edited_since_is_released_as_modified_and_its_pending_record_dropped' (860802) panicked at crates/loom-skills/src/inject/reclaim/tests.rs:159:5:
+  left: Null
+ right: "modified"
+thread 'inject::reclaim::tests::an_edit_landing_after_the_orphan_was_remembered_is_released_as_modified_and_never_replaced' (860819) panicked at crates/loom-skills/src/inject/reclaim/tests.rs:333:5:
+  left: Null
+ right: "modified"
+== sk120 a-failed-tracked-check-is-not-backed-off  file=crates/loom-skills/src/inject/reclaim.rs  filter=inject::
+-  (now + NEGATIVE_BACKOFF_MS, true)
+            }
+        };
++  (now, true)
+            }
+        };
+sk120 KILLED ran=127 failed=1
+test inject::reclaim::tests::a_tracked_check_that_fails_backs_off_for_an_hour_and_leaves_the_orphan_pending ... FAILED
+test result: FAILED. 126 passed; 1 failed; 0 ignored; 0 measured; 110 filtered out; finished in 0.10s
+thread 'inject::reclaim::tests::a_tracked_check_that_fails_backs_off_for_an_hour_and_leaves_the_orphan_pending' (861761) panicked at crates/loom-skills/src/inject/reclaim/tests.rs:350:5:
+  left: 4
+ right: 1
+== control (unmutated): loom-contract test_support::  ran=1 failed=0
+== sk118 a-forbidden-skip-does-not-fail  file=crates/loom-contract/src/test_support.rs  filter=test_support::
+-  assert!(!no_skip, 
++  assert!(true || !no_skip, 
+sk118 KILLED ran=1 failed=1
+test test_support::tests::a_skip_passes_by_default_and_fails_when_skips_are_forbidden ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 251 filtered out; finished in 0.00s
+thread 'test_support::tests::a_skip_passes_by_default_and_fails_when_skips_are_forbidden' (863745) panicked at crates/loom-contract/src/test_support.rs:24:79:
+TREE AFTER
+tree-hash-1 (sha1 of git ls-files -s): 33bcac0940e38ae197390c5a3e950a1f5102d237
+tree-hash-2 (sha256 of sorted per-file sha256 of crates/**/*.rs): af76bc56527ec746dcccf61b816eaadf502ab77eeeb3fe1fa29bfd2469dc2d16
+EXIT=0

@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7478-switch-back-answers-the-previous-branch-as-the-target",
+  "firstPass": "killed",
+  "scenario": "manager-checkout-refuses-a-branch-name-that-collides-by-case-or-directory",
+  "check": "setup: the switch back answers master at its checked-out tip, with feat as the previous branch -- expected [false,\"master\",\"c4b60cd9418ac8df852e65ebdc08789529fbe2aa\",\"feat\"] got [false,\"feat\",\"c4b60cd9418ac8df852e65ebdc08789529fbe2aa\",\"feat\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "setup: the switch back answers master at its checked-out tip, with feat as the previous branch -- expected [false,\"master\",\"1ffb356ef28245ec3d75771c869982a985398ed1\",\"feat\"] got [false,\"feat\",\"1ffb356ef28245ec3d75771c869982a985398ed1\",\"feat\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "setup: the switch back answers master at its checked-out tip, with feat as the previous branch -- expected [false,\"master\",\"37ef609b1874537d00174f1c39f63cc01657e733\",\"feat\"] got [false,\"feat\",\"37ef609b1874537d00174f1c39f63cc01657e733\",\"feat\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "c10226e9f8e61e71c7fbcbaaed79bcaf91b68150",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-14T05:29:31.952Z"
+ }
+]

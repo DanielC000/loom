@@ -1,0 +1,33 @@
+sourceTree=d1c408b38f2831de3dffa3628360704a44dea542
+snapshotTree=51299f2594f6f9532693a1b33b9eae9dea221107
+jobsPlanned=21
+mode=mutants
+tag=db-r20-mutants
+oses=windows
+mutantsRun=m00-control-identity,m7072-the-ticker-never-checks-for-a-stale-lock,m7073-the-ticker-never-checks-for-a-cleared-lock,m7074-a-still-standing-lock-is-reported-cleared,m7075-the-alert-marker-survives-the-clear,m7076-a-fresh-lock-counts-as-stale,m7077-the-alert-removes-the-lock,m7078-the-stale-event-drops-the-project-id,m7079-the-alert-marker-is-never-written,m7080-the-ticker-interval-env-is-ignored,m7081-a-rebind-keeps-the-withheld-marker,m7082-every-affected-worker-files-its-own-withheld-event,m7083-the-withheld-marker-always-reads-as-new,m7084-the-withheld-nudge-is-never-delivered,m7085-the-withheld-nudge-names-no-reset-route,m7086-a-resolving-watermark-never-clears-the-marker,m7087-the-withheld-event-drops-the-branch,m7088-a-named-branch-clears-the-marker-before-its-check,m7089-the-deleted-branch-nudge-names-no-cause,m7090-a-watermark-reset-keeps-the-withheld-marker,m7091-a-project-delete-keeps-the-withheld-marker
+coverage=PARTIAL, the listed mutants only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+windows-m00-control-identity	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=d8735824ebf32ab61369aaf219e20ea00ce6123c	run=48962782939.1
+windows-m7072-the-ticker-never-checks-for-a-stale-lock	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=d8735824ebf32ab61369aaf219e20ea00ce6123c	run=48962782939.1
+windows-m7073-the-ticker-never-checks-for-a-cleared-lock	EXIT=1	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=d8735824ebf32ab61369aaf219e20ea00ce6123c	run=48962782939.1
+windows-m7074-a-still-standing-lock-is-reported-cleared	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=d8735824ebf32ab61369aaf219e20ea00ce6123c	run=48962782939.1
+windows-m7075-the-alert-marker-survives-the-clear	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=d8735824ebf32ab61369aaf219e20ea00ce6123c	run=48962782939.1
+windows-m7076-a-fresh-lock-counts-as-stale	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=d8735824ebf32ab61369aaf219e20ea00ce6123c	run=48962782939.1
+windows-m7077-the-alert-removes-the-lock	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=d8735824ebf32ab61369aaf219e20ea00ce6123c	run=48962782939.1
+windows-m7078-the-stale-event-drops-the-project-id	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=d8735824ebf32ab61369aaf219e20ea00ce6123c	run=48962782939.1
+windows-m7079-the-alert-marker-is-never-written	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=d8735824ebf32ab61369aaf219e20ea00ce6123c	run=48962782939.1
+windows-m7080-the-ticker-interval-env-is-ignored	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=d8735824ebf32ab61369aaf219e20ea00ce6123c	run=48962782939.1
+windows-m7081-a-rebind-keeps-the-withheld-marker	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=d8735824ebf32ab61369aaf219e20ea00ce6123c	run=48962782939.1
+windows-m7082-every-affected-worker-files-its-own-withheld-event	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=d8735824ebf32ab61369aaf219e20ea00ce6123c	run=48962782939.1
+windows-m7083-the-withheld-marker-always-reads-as-new	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=d8735824ebf32ab61369aaf219e20ea00ce6123c	run=48962782939.1
+windows-m7084-the-withheld-nudge-is-never-delivered	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=d8735824ebf32ab61369aaf219e20ea00ce6123c	run=48962782939.1
+windows-m7085-the-withheld-nudge-names-no-reset-route	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=d8735824ebf32ab61369aaf219e20ea00ce6123c	run=48962782939.1
+windows-m7086-a-resolving-watermark-never-clears-the-marker	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=d8735824ebf32ab61369aaf219e20ea00ce6123c	run=48962782939.1
+windows-m7087-the-withheld-event-drops-the-branch	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=d8735824ebf32ab61369aaf219e20ea00ce6123c	run=48962782939.1
+windows-m7088-a-named-branch-clears-the-marker-before-its-check	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=d8735824ebf32ab61369aaf219e20ea00ce6123c	run=48962782939.1
+windows-m7089-the-deleted-branch-nudge-names-no-cause	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=d8735824ebf32ab61369aaf219e20ea00ce6123c	run=48962782939.1
+windows-m7090-a-watermark-reset-keeps-the-withheld-marker	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=d8735824ebf32ab61369aaf219e20ea00ce6123c	run=48962782939.1
+windows-m7091-a-project-delete-keeps-the-withheld-marker	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=d8735824ebf32ab61369aaf219e20ea00ce6123c	run=48962782939.1

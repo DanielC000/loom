@@ -1,0 +1,3 @@
+OK   m2951-directive-status-names-the-receiver-as-sender  exit=1  killed (rule-3 confirmed) by mcp-directive-status-reads-a-workers-own-deliveries-by-root-label-across-turns-and-a-recycle-and-refuses-a-malformed-root: x (3) the sender is the manager and the receiver the worker itself -- expected ["90947de9-8cf9-4ed2-857a-809c5de1d88a","8db4d4f5-c8ec-44a5-981d-2a06fc  119s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)

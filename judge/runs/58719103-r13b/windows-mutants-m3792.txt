@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=3236696KB min=2621440KB waited=200s at 2026-12-01T10:30:01Z
+OK   m3792-my-context-never-reads-mid-turn-on-a-measured-worker  exit=1  killed (rule-3 confirmed) by mcp-ctx-mid-turn-is-true-only-while-busy-with-a-reading-at-or-after-the-turn-start-on-all-three-reads: x a busy worker with a reading an hour after its last activity reads true on all three reads -- expected [true,true,true] got [true,true,false]  96s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

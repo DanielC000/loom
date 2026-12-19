@@ -1,0 +1,22 @@
+--- M7 agent insert keeps control bytes | RAM before cargo test: 3155636 KB (needs >= 2621440)
+test agents::tests::an_inserted_agent_reads_back_and_its_startup_prompt_loses_control_bytes ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 176 filtered out; finished in 0.06s
+error: test failed, to rerun pass `-p loom-store --lib`
+=> exit 101 RED (caught)
+--- M8 api key create skips the allowlist check | RAM before cargo test: 2630692 KB (needs >= 2621440)
+test api_keys::tests::create_and_update_refuse_an_allowlist_entry_that_is_not_an_endpoint_agent_and_write_nothing ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 176 filtered out; finished in 0.06s
+error: test failed, to rerun pass `-p loom-store --lib`
+=> exit 101 RED (caught)
+--- M9 durable list loses one kind | RAM before cargo test: 2665472 KB (needs >= 2621440)
+test agents::tests::the_durable_kind_list_matches_the_reference_count ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 176 filtered out; finished in 0.00s
+error: test failed, to rerun pass `-p loom-store --lib`
+=> exit 101 RED (caught)
+--- M10 rotate answers Some for an unknown id | RAM before cargo test: 2835044 KB (needs >= 2621440)
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 176 filtered out; finished in 0.06s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+=> exit 0 MUTANT SURVIVED (test did not catch it)
+
+RESOLUTION of M10: the mutant survived because the "changed == 0 -> None" check in rotate is redundant: get() after the UPDATE already answers None for an unknown id. The check was removed from api_keys::rotate, gateway_tokens::rotate and capability_defs::update_pass_env (same shape); the "rotate of an unknown id is None" assertions stay and pass without it.

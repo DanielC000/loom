@@ -1,0 +1,75 @@
+== mutant-m400-done-total-is-window-length EXIT=1
+FAIL  e2e-board-done-window  GET board?doneLimit=N windows only the done lane, reports the true doneTotal and effective doneLimit, and fails open on garbage  (11 checks, 2026ms)
+        x window: doneTotal is the lane's true length and doneLimit echoes the effective limit -- expected [5,2] got [2,2]
+== mutant-m401-done-limit-garbage-coerced EXIT=1
+FAIL  e2e-board-done-window  GET board?doneLimit=N windows only the done lane, reports the true doneTotal and effective doneLimit, and fails open on garbage  (11 checks, 2139ms)
+        x doneLimit="abc" fails open to the full set with no window keys -- expected [null,null,5] got [5,50,5]
+== mutant-m402-heldby-client-suppliable EXIT=1
+FAIL  e2e-board-bulk-hold-priority  bulk hold/release and priority writes persist per card, stamp heldBy, and a refused write leaves the rest alone  (17 checks, 2136ms)
+        x heldBy is never client-suppliable -- expected null got "agent"
+== mutant-m403-stale-base-version-overwrites EXIT=1
+FAIL  e2e-board-stale-save-and-defer-release  a title/body save with a stale baseVersion is a 409 carrying the current row; hold/defer state persists and releases  (15 checks, 1931ms)
+        x a stale baseVersion -> HTTP 409 -- got 200: {"ok":true}
+== mutant-m404-platform-ratelimit-group-replaced EXIT=1
+FAIL  e2e-settings-platform-bounds-and-merge  platform config PATCH: bounds in raw ms, whole-ms integers, sibling preservation, group clear, mutes, clamped resolve  (42 checks, 1920ms)
+        x a rateLimit patch merges with the group's existing keys -- expected {"recencyWindowMs":3960000,"deadlineNoResetMs":600000,"defaultBackoffMs":600000} got {"defaultBackoffMs":600000,"deadlineNoResetMs":600000}
+== mutant-m405-project-config-replaces EXIT=1
+FAIL  e2e-settings-project-config-merge-unset-mask  project config PATCH: deep merge by default, unset/replace grammar, blank clears, sessionEnv masked on read with untouched secrets kept, collisions refused  (16 checks, 2122ms)
+        x shrunk; heading kept by the deep merge -- expected [[{"token":"capQueued","caseSensitive":true}],"LIVE COMMITMENTS",8] got [[{"token":"capQueued","caseSensitive":true}],null,8]
+== mutant-m406-token-change-closes-no-socket EXIT=1
+FAIL  e2e-gateway-token-lifecycle-closes-sockets  revoke, pause, rotate and delete each close a token's live sockets with 1008 and a named reason; a name edit closes nothing; the dead credential is refused afterwards  (38 checks, 
+        x revoked: /ws/fleet is closed 1008 with the named reason -- expected {"code":1008,"reason":"gateway token revoked"} got null
+== mutant-m407-remote-stdin-accepted EXIT=1
+FAIL  e2e-gateway-remote-terminal-is-view-only  a remote /ws/term viewer is told readOnly first, its stdin never reaches the engine while a loopback viewer's does, and host shells are refused outright  (9 checks, 9497ms)
+        x the remote viewer's stdin never reached the engine -- ["loopback-typed-line","remote-typed-line","after-remote-30124-mwiibz80-3[loom:prompt-mismatch] Loom wrote 29 chars for this turn (gen=1, written at an unrecorded tim
+== mutant-m408-remote-readonly-frame-dropped EXIT=1
+FAIL  e2e-gateway-remote-terminal-is-view-only  a remote /ws/term viewer is told readOnly first, its stdin never reaches the engine while a loopback viewer's does, and host shells are refused outright  (9 checks, 9036ms)
+        x the first frame a remote viewer gets is readOnly/remote -- expected {"type":"readOnly","reason":"remote"} got {"type":"sessionId","id":"7ea0ccf8-150a-4809-ae93-a6ab9cc2d154"}
+== mutant-m409-per-token-cap-off EXIT=1
+FAIL  e2e-gateway-per-token-rate-limit  a remote token past its per-minute cap gets 429 with a Retry-After in 1..60s while other tokens and the loopback surface are untouched  (8 checks, 3446ms)
+        x exactly CAP requests succeed, the rest are 429 -- expected [200,200,200,200,200,429,429,429] got [200,200,200,200,200,200,200,200]
+== mutant-m410-any-gateway-token-accepted EXIT=1
+FAIL  e2e-gateway-token-gate-and-tiers  a remote request needs a valid gateway token (absent and wrong look identical), Tier-0 routes stay refused to a token holder, and the host must be the trusted one  (27 checks, 3696ms)
+        x no token -> HTTP 401 -- got 200: {"version":"0.32.0"}
+== mutant-m411-fleet-status-not-pushed EXIT=1
+FAIL  e2e-fleet-status-push  /ws/fleet pushes a status frame on each pause/resume that equals GET /api/orchestration/status  (7 checks, 31824ms)
+        x status frame naming the paused scope -- no matching frame; got []
+== mutant-m412-fleet-questions-not-pushed EXIT=1
+FAIL  e2e-fleet-requests-signal-push  /ws/fleet pushes a contentless {t:questions} frame on a new Request and again when it is answered  (7 checks, 37951ms)
+        x questions frame after the ask -- no matching frame; got [{"t":"event","managerId":"0488368a-9472-4dfc-9adc-dcbb21c37ae3","event":{"id":"93e1964d-3ffa-4eb1-a041-e23f55b0951c","ts":"2026-11-16T00:15:50.060Z","managerSessio
+== mutant-m413-fleet-event-not-pushed EXIT=1
+FAIL  e2e-fleet-event-push-and-resync  /ws/fleet pushes each orchestration event as it is appended, the frame equals the REST row, and a reconnect resyncs missed events from REST  (5 checks, 23114ms)
+        x live question_asked event -- no matching frame; got [{"t":"questions"},{"t":"session:upsert","session":{"id":"d34169f1-0c76-400f-9d8c-73fc080065d8","projectId":"aafb9de2-47c4-41b3-87fe-842ab26b086d","agentId":"fb2d2c25-9
+== mutant-m414-term-reset-frame-dropped EXIT=1
+FAIL  e2e-terminal-follows-respawn  a viewer attached before a stop/resume receives a reset control frame and the new pty's bytes on the SAME socket  (6 checks, 23659ms)
+        x reset control frame -- no matching frame; got [{"binary":"^"},{"binary":"C"},{"type":"exit","code":-1073741510},{"type":"sessionId","id":"ab62d7fc-079e-4ac8-8019-26cb9ad54d40"},{"type":"geometry","cols":80,"rows":24},{"b
+== mutant-m415-vault-raw-csp-dropped EXIT=1
+FAIL  e2e-gateway-remote-vault-and-attachments  vault raw files and request attachments are refused without a gateway token and served with exact bytes and hardening headers with one; HEAD sizes without a body  (21 checks, 9767ms)
+        x non-PDF raw files carry the sandbox CSP and nosniff -- expected ["sandbox; default-src 'none'","nosniff"] got [null,"nosniff"]
+== mutant-m416-profile-grant-reach-event-misnamed EXIT=1
+FAIL  e2e-profile-grant-reach-and-role  widening a profile's grants or role files one profile_grant_reach event naming the added keys, the bound agents and the role change; a non-widening edit files none; role clears back to null 
+        x exactly one event, with source rest, the added key and the agent count -- expected [1,["browserTesting"],1,"rest"] got [0,null,null,null]
+== mutant-m418-archive-like-wildcards-unescaped EXIT=1
+FAIL  e2e-archive-search-filters-server-side  GET /api/projects/:id/archive?q= filters by agent name and id case-insensitively, reports the filtered total, treats % and _ literally, and a blank q is no filter  (13 checks, 11521ms)
+        x a literal % matches nothing (it is not a wildcard) -- expected 0 got 2
+== mutant-m419-stale-startup-prompt-lint-silent EXIT=1
+FAIL  e2e-project-lifecycle-vault-move-and-repo-entries  moving the vault round-trips and reports agents whose startup prompt names the old path; a vault inside the repo and bad repo entries are refused with named causes  (15 chec
+        x exactly the agent whose prompt names the old vault is reported stale, with the field -- expected [["e4082041-f3e5-46e6-b817-663ced8fcfa5",["vaultPath"]]] got []
+== mutant-m420-policy-waiver-needs-no-reason EXIT=1
+FAIL  e2e-card-policies-match-unmet-waive  a stored policy marks only matching cards unmet, a waiver needs a reason and flips the verdict, revoking restores it, and card ids are resolved to full ids or refused  (19 checks, 2345ms)
+        x a waiver always carries a reason -- expected [400,"reason is required (1..500 chars)"] got [500,"Internal Server Error"]
+== mutant-m421-ssh-host-move-keeps-old-pin EXIT=1
+FAIL  e2e-connections-edit-and-oauth-scopes  a bearer edit moving the host persists without leaking the secret; an oauth2 google connection stores exactly the ticked scopes; an ssh edit of only the user keeps the pin while a host 
+        x moving the host without a new pin -> HTTP 400 -- got 200: {"id":"39b6bbb7-00e7-40f4-bee3-d19da5629757","name":"ssh-11812-mwiivqwr-3","host":"other.example.invalid","authScheme":"ssh","projectId":null,"createdAt":"2026-11
+== mutant-m422-heartbeat-default-not-reported EXIT=1
+FAIL  e2e-companion-heartbeat-default-and-token-collision  an unset heartbeat prompt reads back as raw null beside the resolved default and an explicit one is stored and clearable; a token held by an enabled companion cannot arm a
+        x the resolved default is reported separately -- null
+== mutant-m423-request-linked-title-dropped EXIT=1
+FAIL  e2e-requests-linked-card-and-filer  a request carries its filer and a linked taskId enriched with the card's current title and column; a deleted card leaves a dangling id and null enrichment; an unknown card is refused at th
+        x enriched with the card's title and column -- expected ["linked card","backlog"] got [null,"backlog"]
+== mutant-m424-respawn-replays-old-scrollback EXIT=1 (after the review fixes)
+FAIL  e2e-terminal-follows-respawn  a viewer attached before a stop/resume receives a reset control frame and the new pty's bytes on the SAME socket  (7 checks, 8238ms)
+        x after the reset the old process's banner is never replayed -- expected 0 got 1
+== mutant-m422-heartbeat-default-not-reported EXIT=1 (after the review fixes)
+FAIL  e2e-companion-heartbeat-default  an unset heartbeat prompt reads back as raw null beside the resolved default and an explicit one is stored and clearable; a token is stored masked while the companion stays disabled  (11 chec
+        x the resolved default is reported separately -- null

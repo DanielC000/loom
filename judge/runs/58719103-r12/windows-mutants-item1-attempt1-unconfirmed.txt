@@ -1,0 +1,4 @@
+BAD  m3095-a-held-gate-notice-is-written-into-the-busy-worker-at-once  exit=1  UNCONFIRMED (first pass killed by db-a-a-gate-completion-notice-held-for-a-busy-worker-also-cancels-the-fallback-wake: x (setup) the notice is held and none of it has reached the engine while its sleep-start has no sleep-end -- expected [1,true,-1] got [1,true,13])  407s
+BAD  m3096-a-held-wake-is-written-into-the-busy-manager-at-once  exit=1  UNCONFIRMED (first pass killed by db-a-wake-that-fires-while-its-session-is-busy-is-stored-and-delivered-at-the-turn-end: x it is still undelivered while the manager's sleep-start has no sleep-end, none of its bytes having reached the engine -- expected [true,-1,false] go)  276s
+
+0/2 mutants killed (rule-3 confirmed) [0 confirmed, 2 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)

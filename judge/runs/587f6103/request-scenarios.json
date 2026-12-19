@@ -1,0 +1,8 @@
+{
+  "mode": "scenarios",
+  "oses": ["windows", "linux"],
+  "scenarios": ["mcp-wake-me-echoes-the-server-clock"],
+  "target": "rust",
+  "tag": "587f6103-scen",
+  "retention_days": 7
+}

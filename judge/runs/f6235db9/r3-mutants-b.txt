@@ -1,0 +1,80 @@
+RAM-GATE FreePhysicalMemory=3559716KB min=524288KB waited=0s at 2026-12-08T08:41:19.599Z
+judgebox run, commit b940cf6c83c408568bc14201fa739a6d1b2a6686 tree 6651abc5648c90dbc0306545f141b49bd490212b (card f6235db9, leg mutants2, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/f6235db9/mutants-r2.json m6320 m6321 m6322 m6323 m6324 m6273 m6274
+MEM MemAvailable: 11409200 kB
+== control (unmutated): loom-session start_with _  ran=14 failed=0
+== m6320 an-abandoned-successful-start-is-dropped-on-the-async-thread  file=crates/loom-session/src/registry.rs  filter=_
+-  runtime.spawn_blocking(move || drop(value));
++  let _ = &runtime;
+                drop(value);
+m6320 KILLED ran=14 failed=1
+test an_abandoned_successful_start_releases_its_child_on_a_blocking_thread ... FAILED
+test result: FAILED. 13 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+thread 'an_abandoned_successful_start_releases_its_child_on_a_blocking_thread' (2595830) panicked at crates/loom-session/tests/start_with.rs:529:5:
+  left: Some(ThreadId(14))
+ right: Some(ThreadId(14))
+== control (unmutated): loom-session lib tests  ran=163 failed=0
+== m6321 the-recorder-is-called-outside-the-write-task  file=crates/loom-session/src/api.rs  filter=tests
+-          let write = tokio::spawn(async move {
++          let _early = recorder.record_exit(&id, record);
+        let write = tokio::spawn(async move {
+m6321 KILLED ran=163 failed=17
+test tests::a_panicked_session_is_dead_and_gone_before_its_tree_kill_finishes ... FAILED
+test tests::a_panicked_session_settles_its_exit_after_its_row_in_both_outcomes ... FAILED
+test tests::a_panic_in_one_actor_ends_that_session_and_nothing_else ... FAILED
+thread 'tests::a_panicked_session_is_dead_and_gone_before_its_tree_kill_finishes' (2596780) panicked at crates/loom-session/src/tests.rs:401:5:
+  left: [("s1", ExitRecord { reason: ActorPanicked, code: None }), ("s1", ExitRecord { reason: ActorPanicked, code: None })]
+ right: [("s1", ExitRecord { reason: ActorPanicked, code: None })]
+thread 'tests::a_panicked_session_settles_its_exit_after_its_row_in_both_outcomes' (2596781) panicked at crates/loom-session/src/tests.rs:65:10:
+== m6322 the-join-error-text-carries-detail  file=crates/loom-session/src/registry.rs  filter=_
+-  #[error("the spawn task failed")]
++  #[error("the spawn task failed: panicked={panicked}")]
+m6322 KILLED ran=14 failed=1
+test every_way_a_start_can_fail_or_be_abandoned_removes_its_files_and_frees_its_id ... FAILED
+test result: FAILED. 13 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+thread 'tokio-rt-worker' (2597263) panicked at crates/loom-session/tests/start_with.rs:460:9:
+thread 'every_way_a_start_can_fail_or_be_abandoned_removes_its_files_and_frees_its_id' (2597262) panicked at crates/loom-session/tests/start_with.rs:466:13:
+  left: "the spawn task failed: panicked=true"
+ right: "the spawn task failed"
+== m6323 the-spawn-failed-warn-line-is-reworded  file=crates/loom-session/src/spawn_failure.rs  filter=tests
+-  exit code={code} with no pid ever reported
++  exit code={code} with no pid reported
+m6323 KILLED ran=163 failed=1
+test spawn_failure::tests::the_description_and_last_error_carry_the_reference_wording ... FAILED
+test result: FAILED. 162 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+thread 'spawn_failure::tests::the_description_and_last_error_carry_the_reference_wording' (2597675) panicked at crates/loom-session/src/spawn_failure.rs:87:9:
+  left: "[pty] spawn failed s1: exit code=1 with no pid reported, 120ms after spawn, 4 MB free host memory"
+ right: "[pty] spawn failed s1: exit code=1 with no pid ever reported, 120ms after spawn, 4 MB free host memory"
+== m6324 an-abandoned-start-leaks-its-child  file=crates/loom-session/src/registry.rs  filter=_
+-  runtime.spawn_blocking(move || drop(value));
++  let _ = &runtime;
+                std::mem::forget(value);
+m6324 KILLED ran=14 failed=2
+test every_way_a_start_can_fail_or_be_abandoned_removes_its_files_and_frees_its_id ... FAILED
+test an_abandoned_successful_start_releases_its_child_on_a_blocking_thread ... FAILED
+test result: FAILED. 12 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 20.92s
+thread 'tokio-rt-worker' (2598168) panicked at crates/loom-session/tests/start_with.rs:460:9:
+thread 'every_way_a_start_can_fail_or_be_abandoned_removes_its_files_and_frees_its_id' (2598167) panicked at crates/loom-session/tests/start_with.rs:137:5:
+thread 'an_abandoned_successful_start_releases_its_child_on_a_blocking_thread' (2598157) panicked at crates/loom-session/tests/start_with.rs:137:5:
+== m6273 a-start-in-progress-is-not-seen-by-the-in-flight-check  file=crates/loom-session/src/registry.rs  filter=_
+-  .any(|(_, slot)| matches!(slot, Slot::Starting { held, .. } if held.task_id.as_deref() == Some(task)))
++  .any(|_| false)
+m6273 KILLED ran=14 failed=4
+test a_recycle_with_a_start_in_flight_and_another_live_holder_names_the_live_holder ... FAILED
+test a_resume_is_refused_for_a_spawn_in_flight_and_then_for_the_live_holder ... FAILED
+test facts_run_after_the_slot_is_visible_and_a_refusal_there_frees_it ... FAILED
+thread 'a_recycle_with_a_start_in_flight_and_another_live_holder_names_the_live_holder' (2598702) panicked at crates/loom-session/tests/start_with.rs:414:5:
+  left: LiveWorker
+ right: SpawnInFlight
+thread 'a_resume_is_refused_for_a_spawn_in_flight_and_then_for_the_live_holder' (2598710) panicked at crates/loom-session/tests/start_with.rs:125:18:
+== m6274 the-cap-does-not-count-a-start-in-progress  file=crates/loom-session/src/registry.rs  filter=_
+-  Slot::Starting { held, .. } => Some(held),
++  Slot::Starting { .. } => None,
+m6274 KILLED ran=14 failed=2
+test a_resume_in_prepare_holds_its_own_cap_seat ... FAILED
+test concurrent_starts_cannot_overshoot_the_cap ... FAILED
+test result: FAILED. 12 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 10.00s
+thread 'a_resume_in_prepare_holds_its_own_cap_seat' (2599110) panicked at crates/loom-session/tests/start_with.rs:125:18:
+thread 'concurrent_starts_cannot_overshoot_the_cap' (2599125) panicked at crates/loom-session/tests/start_with.rs:125:18:
+EXIT-mutants2=0
+EXIT=0

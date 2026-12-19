@@ -1,0 +1,15 @@
+diff --git a/crates/loom-store/src/crash_recovery.rs b/crates/loom-store/src/crash_recovery.rs
+index e1919fb90..58568fb2e 100644
+--- a/crates/loom-store/src/crash_recovery.rs
++++ b/crates/loom-store/src/crash_recovery.rs
+@@ -95,9 +95,7 @@ fn resumable<R: AsRef<str>>(session: &Session, roles: &[R]) -> bool {
+ /// @decision 586507f1 — the close is conditional on an open episode and is never filed for an unexpected exit: a genuine second crash files a fresh
+ /// `session_died` after the marker and the cap counts from there.
+ fn close_open_episode<R: AsRef<str>>(conn: &Connection, session: &Session, roles: &[R]) -> Result<bool, StoreError> {
+-    if !session.role.as_deref().is_some_and(|role| roles.iter().any(|allowed| allowed.as_ref() == role)) {
+-        return Ok(false);
+-    }
++    let _ = roles;
+     let events = events_of(conn, &session.id)?;
+     if !episode_is_open(&events) {
+         return Ok(false);

@@ -1,0 +1,5 @@
+row	status	reason
+H03	deferred	Default-harness config, drain view and switch-now. Owner (feature inventory): "port later with codex if needed". Its two routes are rows in status.tsv
+H04	pruned	Codex provider endpoint (Profile.codexProvider), a profile field with no route or tool. Owner: "drop"
+O07	pruned	Reduced gate via emit-compare and static guard lists, an internal merge-gate planner with no route or tool. Owner: "drop"
+X01	pruned	Deja and Open Design legacy DB columns, no entry point. The owner's mark is blank; there is nothing to port

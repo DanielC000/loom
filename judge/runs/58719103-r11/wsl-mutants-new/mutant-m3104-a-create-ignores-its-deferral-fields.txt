@@ -1,0 +1,16 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  mcp-an-empty-task-list-is-an-explicit-envelope-and-a-create-takes-deferral-fields-and-an-append-is-acked-and-a-bad-key-names-its-character  an empty tasks_list answers a non-empty envelope with no rows while a non-empty one stays bare rows, tasks_create takes the deferral fields like tasks_update and refuses a reasonless manual deferral beside a still-created card, an appendBody update answers a short ack unless the full row is asked for, and a bad memory key names the offending character, its position or its length  (14 checks, 7688ms)
+        x (b) a create with deferred and deferredUntilTaskId answers no error and stores the card deferred behind the blocker -- expected [null,null,true,"730ec5df-6fdb-4a9b-8f4e-508d3b22c258"] got [null,null,false,null]
+        x (b) a manual deferral with a reason stores both -- expected [true,"waiting on the owner"] got [false,null]
+        x (b) a manual deferral with no reason names deferredReason in a deferralError, and the card is still created and not deferred -- expected [true,"324229a7-c846-45f4-ac47-e4b6e0536506",false] got [false,"324229a7-c846-45f4-ac47-e4b6e0536506",false]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 14 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:15580) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] mcp-an-empty-task-list-is-an-explicit-envelope-and-a-create-takes-deferral-fields-and-an-append-is-acked-and-a-bad-key-names-its-character: kept /tmp/judge-failures/mcp-an-empty-task-list-is-an-explicit-envelope-and-a-create-takes-deferral-field-1795907442339.log
+
+EXIT=1

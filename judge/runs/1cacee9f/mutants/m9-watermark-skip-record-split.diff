@@ -1,0 +1,21 @@
+diff --git a/crates/loom-store/src/watermark_finalize_skip.rs b/crates/loom-store/src/watermark_finalize_skip.rs
+index 5b791a35e..af22d6c8e 100644
+--- a/crates/loom-store/src/watermark_finalize_skip.rs
++++ b/crates/loom-store/src/watermark_finalize_skip.rs
+@@ -137,7 +137,15 @@ impl Store {
+         cause: SkipCause,
+         branch: Option<String>,
+     ) -> Result<(WatermarkFinalizeSkip, bool), StoreError> {
+-        self.call(move |conn| record(conn, &project_id, &repo_key, cause, branch.as_deref())).await
++        let key = key(&project_id, &repo_key);
++        let read_key = key.clone();
++        let existing = self.call(move |conn| read(conn, &read_key)).await?;
++        let (marker, is_new, changed) = upsert(existing, cause, branch, &iso_now());
++        if changed {
++            let stored = marker.clone();
++            self.call(move |conn| write(conn, &key, &stored)).await?;
++        }
++        Ok((marker, is_new))
+     }
+ 
+     pub async fn watermark_skip_clear(&self, project_id: String, repo_key: String) -> Result<(), StoreError> {

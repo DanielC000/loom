@@ -1,0 +1,17 @@
+diff --git a/crates/loom-store/src/worktree_wedges.rs b/crates/loom-store/src/worktree_wedges.rs
+index 1e82227af..9f87ff4b9 100644
+--- a/crates/loom-store/src/worktree_wedges.rs
++++ b/crates/loom-store/src/worktree_wedges.rs
+@@ -182,7 +182,11 @@ impl Store {
+
+     /// Drops the directory, every spelling of it. A no-op when it was not tracked.
+     pub async fn worktree_wedge_clear(&self, worktree_path: String) -> Result<(), StoreError> {
+-        self.call(move |conn| clear(conn, &worktree_path)).await
++        let raw = self.call(meta_blob::load::<WedgedWorktree>).await?;
++        if let Some(next) = without_worktree(raw, &worktree_path) {
++            self.call(move |conn| meta_blob::store(conn, &next)).await?;
++        }
++        Ok(())
+     }
+ }
+

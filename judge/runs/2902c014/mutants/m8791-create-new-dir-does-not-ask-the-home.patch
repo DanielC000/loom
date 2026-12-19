@@ -1,0 +1,14 @@
+diff --git a/crates/loom-skills/src/fs_guard.rs b/crates/loom-skills/src/fs_guard.rs
+index b9d0e986c..4eed320ee 100644
+--- a/crates/loom-skills/src/fs_guard.rs
++++ b/crates/loom-skills/src/fs_guard.rs
+@@ -355,7 +355,8 @@ pub fn create_dir(root: &(impl Root + ?Sized), comps: &[&str]) -> Result<(), Gua
+ 
+ /// `fs.mkdirSync(path)` under the guard, exclusive: a path that already exists is `Io(AlreadyExists)` and a link at it is `Link`, never reused. The parent must exist.
+ pub fn create_new_dir(root: &(impl Root + ?Sized), comps: &[&str]) -> Result<(), GuardError> {
+-    let p = guarded(root, comps)?;
++    let mut p = root.path().to_path_buf();
++    p.extend(comps);
+     fs::create_dir(p)?;
+     Ok(())
+ }

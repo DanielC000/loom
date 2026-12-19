@@ -1,0 +1,33 @@
+{
+  "mode": "cargo",
+  "oses": ["windows", "linux"],
+  "packages": ["loom-keys", "loom-store", "loom-gateway", "loom"],
+  "testFilter": [
+    "envelope::tests::",
+    "credential_env::tests::",
+    "sealed::tests::",
+    "connections::tests::",
+    "connection_routes::tests::",
+    "spawn::start_env::tests::"
+  ],
+  "expectTests": [
+    "envelope::tests::encrypt_refuses_to_create_a_key_while_rows_are_sealed_and_creates_no_file_or_directory",
+    "envelope::tests::encrypt_with_no_sealed_rows_creates_the_key_as_before",
+    "envelope::tests::encrypt_with_an_existing_key_never_asks_the_probe",
+    "envelope::tests::a_probe_that_cannot_answer_refuses_and_creates_nothing",
+    "envelope::tests::a_wrong_length_key_is_a_path_free_unreadable_refusal_on_both_paths",
+    "envelope::tests::a_key_path_that_is_a_directory_is_a_path_free_read_failure_keeping_kind_and_os_code",
+    "credential_env::tests::the_drop_line_for_a_real_key_file_failure_names_no_path_and_the_row_is_still_dropped",
+    "sealed::tests::each_of_the_five_columns_alone_counts_and_empty_or_null_does_not",
+    "sealed::tests::a_failed_read_is_an_unanswered_probe_never_a_no",
+    "connections::tests::the_seal_and_the_edit_planner_are_handed_a_probe_that_sees_the_rows_sealed_so_far",
+    "connection_routes::tests::a_missing_key_while_secrets_are_stored_refuses_every_save_with_409_and_mints_nothing",
+    "connection_routes::tests::a_key_file_that_cannot_be_read_is_a_409_unreadable_and_neither_the_answer_nor_the_log_names_its_path",
+    "connection_routes::tests::a_wrong_length_key_is_a_409_unreadable_that_says_so_and_a_missing_key_with_nothing_stored_is_created",
+    "connection_routes::tests::the_list_shows_every_stored_scheme_with_its_non_secret_state_and_never_a_secret",
+    "spawn::start_env::tests::a_start_on_a_host_without_the_secret_key_delivers_nothing_mints_no_key_and_delivers_again_once_it_is_restored"
+  ],
+  "expectOses": ["windows", "linux"],
+  "tag": "cargo",
+  "retention_days": 7
+}

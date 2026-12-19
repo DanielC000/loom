@@ -1,0 +1,16 @@
+judge: target=unset elements=2 daemon=/opt/hostedtoolcache/node/22.23.5/x64/bin/node <home>/work/loom/loom/packages/daemon/.judge-mutant-m1983-usage-hold-non-object-latch-not-armed/index.js
+reference TS contract: primary main 011789bcace073c480903e597e6c820d759b50d5 (fix(orchestration): keep the parked notice for a resent wedged message), fork point 934382b4
+PASS  rest-usage-limits-poll-refuses-a-redirect-gives-up-on-a-hang-and-caps-an-oversized-body  the plan-usage poll, reached through a judge-owned proxy standing in for the constant endpoint and sent a planted fake token, reports a clean unavailable status for a 302 (the redirect target is never contacted and the token never reaches it), for an endpoint that never answers (settled on the daemon's own timeout) and for a body past the byte cap, each with its own reason  (14 checks, 15011ms)
+FAIL  rest-usage-limits-reports-whether-the-usage-hold-latch-is-armed  GET /api/usage/limits adds exactly one boolean key, usageHoldArmed, to the usage status: false with no latch file, true for a fresh hit or a known future reset, false for an old hit, a passed reset once the hit's own window is over or an empty object, true while a passed reset's hit window is still ahead, true for a corrupt or non-object latch file, with no timestamp or path in the body, and it follows the platform recencyWindowMs  (14 checks, 5537ms)
+        x a corrupt or non-object latch file reads as armed, so the clear button stays reachable -- expected [["garbage text",true],["an empty file",true],["JSON null",true],["a JSON number",true]] got [["garbage text",true],["an empty file",true],["JSON null",false],["a JSON number",false]]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+1/2 scenarios green (stopped at first red: --bail), 28 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:3555) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] rest-usage-limits-reports-whether-the-usage-hold-latch-is-armed: kept <home>/work/loom/loom/out-kept-failures-linux-m1983-usage-hold-non-object-latch-not-armed/rest-usage-limits-reports-whether-the-usage-hold-latch-is-armed-1797597812236.log
+
+EXIT=1

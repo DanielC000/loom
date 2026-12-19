@@ -1,0 +1,51 @@
+RAM-GATE FreePhysicalMemory=2057136KB min=524288KB waited=0s at 2026-12-12T20:31:14.666Z
+judgebox run, commit ae10dd7b6efabcdf96beb7185a70804689fc7c84 tree 032063be7b147e1be6d99f8bfc51a12591d1ac85 (card 1a3ce834, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/1a3ce834/mutants.json m7189 m7191 m7192 m7193 m7194
+MEM MemAvailable: 11244488 kB
+== control (unmutated): loom recycle_carry nothing_is_read_flushed_or_carried_while_the_workers_step_failed  ran=1 failed=0
+== m7189 the pending carry runs although the workers step failed  file=crates/loom/src/recycle/carry.rs  filter=nothing_is_read_flushed_or_carried_while_the_workers_step_failed
+-  if workers_failed {
++  if false && workers_failed {
+m7189 KILLED ran=1 failed=1
+test nothing_is_read_flushed_or_carried_while_the_workers_step_failed ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.25s
+thread 'nothing_is_read_flushed_or_carried_while_the_workers_step_failed' (3309214) panicked at crates/loom/tests/recycle_carry.rs:202:5:
+  left: 1
+ right: 0
+== control (unmutated): loom lib a_failed_spawn_unlinks_and_archives_the_successor  ran=1 failed=0
+== m7191 a failed spawn leaves the successor unarchived  file=crates/loom/src/resume/recycle.rs  filter=a_failed_spawn_unlinks_and_archives_the_successor
+-  if let Err(e) = store.session_archive(row.id.clone(), None).await {
++  if let Err(e) = Ok::<(), loom_store::StoreError>(()) {
+m7191 KILLED ran=1 failed=1
+test resume::tests::recycle::a_failed_spawn_unlinks_and_archives_the_successor_clears_the_marker_and_files_the_failure_under_the_predecessor ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 708 filtered out; finished in 0.17s
+thread 'resume::tests::recycle::a_failed_spawn_unlinks_and_archives_the_successor_clears_the_marker_and_files_the_failure_under_the_predecessor' (3309911) panicked at crates/loom/src/resume/tests/recycle.rs:168:5:
+== control (unmutated): loom lib a_manager_is_recycled_at_most_once  ran=1 failed=0
+== m7192 the anti-double-recycle check is dropped  file=crates/loom/src/resume/recycle.rs  filter=a_manager_is_recycled_at_most_once
+-  if inner.store.session_has_successor(old.id.clone()).await? {
++  if inner.store.session_has_successor(old.id.clone()).await? && false {
+m7192 KILLED ran=1 failed=1
+test resume::tests::recycle::a_manager_is_recycled_at_most_once ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 708 filtered out; finished in 0.18s
+thread 'resume::tests::recycle::a_manager_is_recycled_at_most_once' (3310546) panicked at crates/loom/src/resume/tests/recycle.rs:94:74:
+== control (unmutated): loom lib a_blank_handoff_is_refused  ran=1 failed=0
+== m7193 a blank continuation is accepted  file=crates/loom/src/resume/recycle.rs  filter=a_blank_handoff_is_refused
+-  if handoff.trim().is_empty() {
++  if false && handoff.trim().is_empty() {
+m7193 KILLED ran=1 failed=1
+test resume::tests::recycle::a_blank_handoff_is_refused_before_anything_is_written ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 708 filtered out; finished in 0.17s
+thread 'resume::tests::recycle::a_blank_handoff_is_refused_before_anything_is_written' (3311188) panicked at crates/loom/src/resume/tests/recycle.rs:82:75:
+== control (unmutated): loom lib recycle::continuation  ran=4 failed=0
+== m7194 the handoff body is not neutralised  file=crates/loom/src/recycle/continuation.rs  filter=recycle::continuation
+-  format!("{lead}{PREFIX}{}", neutralise_relayed(handoff))
++  format!("{lead}{PREFIX}{}", handoff)
+m7194 KILLED ran=4 failed=3
+test recycle::continuation::tests::a_forged_frame_and_a_forged_closing_fence_in_the_handoff_are_escaped ... FAILED
+test recycle::continuation::tests::a_non_ascii_handoff_loses_only_the_control_characters ... FAILED
+test recycle::continuation::tests::the_continuation_prefix_stays_live ... FAILED
+thread 'recycle::continuation::tests::a_forged_frame_and_a_forged_closing_fence_in_the_handoff_are_escaped' (3311817) panicked at crates/loom/src/recycle/continuation.rs:23:9:
+thread 'recycle::continuation::tests::a_non_ascii_handoff_loses_only_the_control_characters' (3311819) panicked at crates/loom/src/recycle/continuation.rs:47:9:
+thread 'recycle::continuation::tests::the_continuation_prefix_stays_live' (3311820) panicked at crates/loom/src/recycle/continuation.rs:33:9:
+EXIT-mutants=0
+EXIT=0

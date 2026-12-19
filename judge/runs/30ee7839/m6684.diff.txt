@@ -1,0 +1,6 @@
+m6684: ignore a refused retry (the allowed guard removed, so a refused run still re-runs)
+diff --git a/judge/lib/teardown-retry.mjs b/judge/lib/teardown-retry.mjs
+--- a/judge/lib/teardown-retry.mjs
++++ b/judge/lib/teardown-retry.mjs
+@@ -19 +18,0 @@ export async function retryTeardownFailures(results, rerun, { allowed = retriesAllowed(), log = console.log } = {}) {
+-  if (!allowed) return results;

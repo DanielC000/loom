@@ -1,0 +1,16 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  db-mainline-batch-first-sight-on-a-stray-branch-seeds-with-one-notice-and-a-corrupt-watermark-row-refuses-the-landing-untouched  a first-sight batch on a branch other than the resolvable default seeds the watermark from it with one low event and one nudge that a repeat does not renew, and a batch over an unreadable watermark row is refused with the row left byte for byte while the same batch lands once a valid row is back  (9 checks, 144878ms)
+        x a first-sight batch lands, seeds the watermark from the checked-out branch and files ONE low event naming it and the default -- expected [true,2,{"branch":"master","sha":"8aecb0489fb79a996e0fa7ead5745a7eb4275b7f"},1,1,"low","master","judge-some-other-mainline"] got [true,2,{"branch":"master","sha":"8aecb0489fb79a996e0fa7ead5745a7eb4275b7f"},0,0,null,null,null]
+        x and tells the manager once, naming both branches and the remedy -- expected [1,true,true,true] got [0,false,false,false]
+        x a repeat first-sight batch on the same fact lands, seeds again and files no second event or nudge -- expected [true,2,"b1364d21921b970f0cf16adf9e027ace5776dc89",1,1] got [true,2,"b1364d21921b970f0cf16adf9e027ace5776dc89",0,0]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 9 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:26168) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] db-mainline-batch-first-sight-on-a-stray-branch-seeds-with-one-notice-and-a-corrupt-watermark-row-refuses-the-landing-untouched: kept <home>\AppData\Local\Temp\judge-failures\db-mainline-batch-first-sight-on-a-stray-branch-seeds-with-one-notice-and-a-corr-1796048094328.log
+
+EXIT=1

@@ -1,0 +1,17 @@
+RAM-GATE FreePhysicalMemory=3893644KB min=524288KB waited=1s at 2026-12-06T15:47:30.697Z
+judgebox run, commit 428bd2bf74f4f0e549f0d82ca1e197b5e9e71ecb tree 8cf2504956abd8ae28fca1b0bfda0a93b696ea80 (card 02a608a9, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 11387432 kB
+Diff in <home>/loom-judge/02a608a9-fmt-1313/crates/loom-store/src/seed/lead_upgrade/tests.rs:363:
+     conn.execute_batch("CREATE TRIGGER no_card BEFORE INSERT ON tasks BEGIN SELECT RAISE(ABORT, 'no'); END;").unwrap();
+ 
+     assert!(migrate_setup_home_to_lead(&conn, false).is_err());
+-    assert_eq!((lead_marker(&conn), meta::get(&conn, OFFER_MARKER).unwrap(), meta::get(&conn, MIGRATION_MARKER).unwrap()), (None, None, None));
++    assert_eq!(
++        (lead_marker(&conn), meta::get(&conn, OFFER_MARKER).unwrap(), meta::get(&conn, MIGRATION_MARKER).unwrap()),
++        (None, None, None)
++    );
+ }
+ 
+ // ---- the boot ----
+EXIT-fmt=1
+EXIT=1

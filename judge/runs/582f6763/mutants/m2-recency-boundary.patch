@@ -1,0 +1,13 @@
+diff --git a/crates/loom/src/usage.rs b/crates/loom/src/usage.rs
+index f5278cd9b..d2fb1e863 100644
+--- a/crates/loom/src/usage.rs
++++ b/crates/loom/src/usage.rs
+@@ -127,7 +127,7 @@ fn near_usage_limit(text: &str, now_ms: f64, window_ms: f64) -> bool {
+         return now_ms <= reset;
+     }
+     match hit {
+-        Stamp::At(hit) => now_ms - hit < window_ms,
++        Stamp::At(hit) => now_ms - hit <= window_ms,
+         _ => false,
+     }
+ }

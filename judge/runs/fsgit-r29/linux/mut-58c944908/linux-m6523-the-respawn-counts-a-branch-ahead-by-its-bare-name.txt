@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=11168664KB min=2621440KB waited=0s at 2026-12-08T17:38:42.468Z
+BAD  m6523-the-respawn-counts-a-branch-ahead-by-its-bare-name  exit=1  NOT KILLED (crash/error only): ! Error: ENOENT: no such file or directory, open '<home>/loom-judge/r-d9fa702064c5ceb13e1f7532d69726588b8dd1ae-1fba1369/t/lj-Ds92sT/h-worktrees/dfca3f  9s
+
+0/1 mutants killed (rule-3 confirmed); 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=1

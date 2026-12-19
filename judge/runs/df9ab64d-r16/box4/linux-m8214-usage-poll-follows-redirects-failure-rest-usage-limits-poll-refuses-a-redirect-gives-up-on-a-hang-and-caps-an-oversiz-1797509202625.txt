@@ -1,0 +1,165 @@
+scenario rest-usage-limits-poll-refuses-a-redirect-gives-up-on-a-hang-and-caps-an-oversized-body
+error 
+daemon pid=1001554 exited=null startedAt=1797509198800
+--- fake engine events (t = epoch ms)
+{"t":1797509189536,"pid":1001255,"ev":"version-probe"}
+{"t":1797509189536,"pid":1001255,"ev":"engine-exit","code":0}
+{"t":1797509189647,"pid":1001275,"ev":"version-probe"}
+{"t":1797509189647,"pid":1001275,"ev":"engine-exit","code":0}
+{"t":1797509190572,"pid":1001329,"ev":"version-probe"}
+{"t":1797509190572,"pid":1001329,"ev":"engine-exit","code":0}
+{"t":1797509190683,"pid":1001339,"ev":"version-probe"}
+{"t":1797509190683,"pid":1001339,"ev":"engine-exit","code":0}
+{"t":1797509199456,"pid":1001567,"ev":"version-probe"}
+{"t":1797509199456,"pid":1001567,"ev":"engine-exit","code":0}
+{"t":1797509199568,"pid":1001584,"ev":"version-probe"}
+{"t":1797509199568,"pid":1001584,"ev":"engine-exit","code":0}
+--- daemon output (epoch ms, stream, text)
+1797509188330 out [boot] seeded global skill(s): codescape, ideate, loom-doc-hygiene, loom-pickup, loom-session-end, loom-shadcn, loom-task-start, orchestrate, platform-audit, platform-lead, research, setup-assistant, web-design, worker, workspace-audit
+1797509188384 err [boot] sharedVaultRoots NOT seeded: no shared notes-vault root found — the seed is one-shot and will not run again; add one under Settings if you use a shared vault
+1797509188385 out [boot] seeded default profile(s): Orchestrator, Planning & Triage, Dev, Bugfix, QA Tester, Web Designer, Code Reviewer, Docs & Vault, Content Strategy, Companion, Setup Assistant, Workspace Auditor, Platform-lead
+1797509188386 out [boot] seeded profile base snapshot(s): Bugfix, Code Reviewer, Companion, Content Strategy, Dev, Docs & Vault, Orchestrator, Planning & Triage, Platform-lead, QA Tester, Setup Assistant, Web Designer, Workspace Auditor
+1797509188387 out [boot] seeded capability catalog row(s): github, image-gen, shadcn
+1797509188390 out [boot] seeded setup home: project:Platform, agent:Platform, checklist:5
+1797509188392 out [boot] seeded workspace auditor agent: Workspace Auditor
+1797509188393 out [boot] seeded companion agent: Companion
+1797509188395 out [boot] gate semaphore cap=1
+1797509188440 out [attachment-gc] boot sweep: scanned 0, reaped 0, refused 0, wedged 0, alreadyGone 0
+1797509188451 out [gateway] serving web viewport from <home>/loom-judge/r-60e2d24deb11d1464faaa8410b48d33fca728a2e-00bafea4/packages/web/dist (single-process mode)
+1797509188519 out Loom daemon v0.32.0 listening on http://127.0.0.1:40089
+1797509188519 out [gateway] local access: open http://127.0.0.1:40089/?token=<secret>, where <secret> is the contents of <home>/loom-judge/r-60e2d24deb11d1464faaa8410b48d33fca728a2e-00bafea4/t/lj-TL2YeQ/h/gateway-loopback.key (first visit only — the browser remembers the token after). The secret is intentionally NOT printed here — see the comment above.
+1797509188519 out [gateway] dev workflow (pnpm web on a separate origin): ALSO visit http://127.0.0.1:5317/?token=<secret> once (same <secret> as above) — its localStorage is separate from the daemon's own origin.
+1797509188521 out [reconcile] branch-ref sweep starting for 0 repo(s)
+1797509188522 out [boot] Loom Companion off (set LOOM_COMPANION_BOT_TOKEN + LOOM_COMPANION_CHAT_ID + LOOM_COMPANION_SESSION_ID)
+1797509188522 out [boot] scheduler disabled (enable it under Settings → Global / Daemon, or set LOOM_SCHEDULER_ENABLED=1)
+1797509188523 out [boot] usage-limit resume watcher on (tick 60000ms)
+1797509188523 out [boot] plan-usage poller on (GET /api/usage/limits)
+1797509188523 out [boot] update-check watcher on (packaged=false, GET /api/update-status)
+1797509188523 out [boot] wake-up ticker on (tick 60000ms)
+1797509188524 out [boot] poll ticker on (tick 60000ms)
+1797509188524 out [boot] event-trigger dispatcher on
+[boot] input-queue reconcile on (tick 10000ms)
+1797509188524 out [boot] periodic transcript-snapshot on (tick 420000ms)
+1797509188524 out [boot] context-recycle watcher on (per-project ratio, platform default 0.8, tick 60000ms)
+1797509188524 out [boot] mid-turn context sampler on (tick 60000ms)
+1797509188524 out [boot] idle-manager watcher on (tick 60000ms)
+1797509188524 out [boot] busy-worker stuck watchdog on (tick 60000ms)
+1797509188524 out [boot] worktree-vanished watchdog on (tick 60000ms)
+1797509188524 out [boot] resume-doc-size watcher on (tick 60000ms)
+1797509188525 out [boot] session usage sampler on (tick 300000ms, retain 90d)
+1797509188525 out [boot] crash-recovery watchdog on (tick 60000ms)
+1797509188525 out [boot] db-backup ticker on (every 60m, keep 48)
+1797509188525 out [boot] memory-dedup report ticker on
+1797509188548 err [vault-versioner] project 32b12355-652f-4b58-b095-e7a6742ad1a0 vault (<home>/loom-judge/r-60e2d24deb11d1464faaa8410b48d33fca728a2e-00bafea4/t/lj-TL2YeQ/h) is an operational/daemon-home dir (loom.db/worktrees/LOOM_HOME) — skipping; not a docs vault.
+1797509188548 out [boot] vault auto-committer on (0 unique vault(s))
+1797509188548 out [boot] alert-webhook emitter registered (external delivery on configured projects)
+1797509188550 out [boot] first-run: auto-launch suppressed (LOOM_SUPPRESS_FIRST_RUN_LAUNCH=1)
+1797509188750 out [shutdown] graceful stop (POST /internal/shutdown)
+1797509188843 err (node:1001235) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+1797509189471 out [db-backup] snapshot (boot) -> <home>/loom-judge/r-60e2d24deb11d1464faaa8410b48d33fca728a2e-00bafea4/t/lj-TL2YeQ/h/backups/auto/loom-2026-12-17T12-06-29.450Z.db
+1797509189483 out [boot] gate semaphore cap=1
+1797509189522 out [attachment-gc] boot sweep: scanned 0, reaped 0, refused 0, wedged 0, alreadyGone 0
+1797509189532 out [gateway] serving web viewport from <home>/loom-judge/r-60e2d24deb11d1464faaa8410b48d33fca728a2e-00bafea4/packages/web/dist (single-process mode)
+1797509189594 out Loom daemon v0.32.0 listening on http://127.0.0.1:45749
+1797509189595 out [gateway] local access: open http://127.0.0.1:45749/?token=<secret>, where <secret> is the contents of <home>/loom-judge/r-60e2d24deb11d1464faaa8410b48d33fca728a2e-00bafea4/t/lj-TL2YeQ/h/gateway-loopback.key (first visit only — the browser remembers the token after). The secret is intentionally NOT printed here — see the comment above.
+1797509189595 out [gateway] dev workflow (pnpm web on a separate origin): ALSO visit http://127.0.0.1:5317/?token=<secret> once (same <secret> as above) — its localStorage is separate from the daemon's own origin.
+1797509189596 out [reconcile] branch-ref sweep starting for 0 repo(s)
+1797509189598 out [boot] Loom Companion off (set LOOM_COMPANION_BOT_TOKEN + LOOM_COMPANION_CHAT_ID + LOOM_COMPANION_SESSION_ID)
+1797509189598 out [boot] scheduler disabled (enable it under Settings → Global / Daemon, or set LOOM_SCHEDULER_ENABLED=1)
+1797509189598 out [boot] usage-limit resume watcher on (tick 60000ms)
+1797509189652 err (node:1001275) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+1797509189659 out [boot] plan-usage poller on (GET /api/usage/limits)
+1797509189660 out [boot] update-check watcher on (packaged=false, GET /api/update-status)
+1797509189660 out [boot] wake-up ticker on (tick 60000ms)
+1797509189660 out [boot] poll ticker on (tick 60000ms)
+1797509189661 out [boot] event-trigger dispatcher on
+1797509189661 out [boot] input-queue reconcile on (tick 10000ms)
+[boot] periodic transcript-snapshot on (tick 420000ms)
+1797509189661 out [boot] context-recycle watcher on (per-project ratio, platform default 0.8, tick 60000ms)
+1797509189661 out [boot] mid-turn context sampler on (tick 60000ms)
+1797509189661 out [boot] idle-manager watcher on (tick 60000ms)
+1797509189661 out [boot] busy-worker stuck watchdog on (tick 60000ms)
+1797509189661 out [boot] worktree-vanished watchdog on (tick 60000ms)
+1797509189661 out [boot] resume-doc-size watcher on (tick 60000ms)
+1797509189661 out [boot] session usage sampler on (tick 300000ms, retain 90d)
+1797509189661 out [boot] crash-recovery watchdog on (tick 60000ms)
+1797509189661 out [boot] db-backup ticker on (every 60m, keep 48)
+1797509189661 out [boot] memory-dedup report ticker on
+1797509189692 err [vault-versioner] project 32b12355-652f-4b58-b095-e7a6742ad1a0 vault (<home>/loom-judge/r-60e2d24deb11d1464faaa8410b48d33fca728a2e-00bafea4/t/lj-TL2YeQ/h) is an operational/daemon-home dir (loom.db/worktrees/LOOM_HOME) — skipping; not a docs vault.
+1797509189692 out [boot] vault auto-committer on (0 unique vault(s))
+1797509189692 out [boot] alert-webhook emitter registered (external delivery on configured projects)
+1797509189857 out [shutdown] graceful stop (POST /internal/shutdown)
+1797509189948 err (node:1001286) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+1797509190505 out [db-backup] snapshot (boot) -> <home>/loom-judge/r-60e2d24deb11d1464faaa8410b48d33fca728a2e-00bafea4/t/lj-TL2YeQ/h/backups/auto/loom-2026-12-17T12-06-30.481Z.db
+1797509190518 out [boot] gate semaphore cap=1
+1797509190557 out [attachment-gc] boot sweep: scanned 0, reaped 0, refused 0, wedged 0, alreadyGone 0
+1797509190568 out [gateway] serving web viewport from <home>/loom-judge/r-60e2d24deb11d1464faaa8410b48d33fca728a2e-00bafea4/packages/web/dist (single-process mode)
+1797509190631 out Loom daemon v0.32.0 listening on http://127.0.0.1:38811
+1797509190631 out [gateway] local access: open http://127.0.0.1:38811/?token=<secret>, where <secret> is the contents of <home>/loom-judge/r-60e2d24deb11d1464faaa8410b48d33fca728a2e-00bafea4/t/lj-TL2YeQ/h/gateway-loopback.key (first visit only — the browser remembers the token after). The secret is intentionally NOT printed here — see the comment above.
+1797509190631 out [gateway] dev workflow (pnpm web on a separate origin): ALSO visit http://127.0.0.1:5317/?token=<secret> once (same <secret> as above) — its localStorage is separate from the daemon's own origin.
+1797509190633 out [reconcile] branch-ref sweep starting for 0 repo(s)
+1797509190634 out [boot] Loom Companion off (set LOOM_COMPANION_BOT_TOKEN + LOOM_COMPANION_CHAT_ID + LOOM_COMPANION_SESSION_ID)
+1797509190634 out [boot] scheduler disabled (enable it under Settings → Global / Daemon, or set LOOM_SCHEDULER_ENABLED=1)
+1797509190635 out [boot] usage-limit resume watcher on (tick 60000ms)
+1797509190688 err (node:1001339) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+1797509190695 out [boot] plan-usage poller on (GET /api/usage/limits)
+1797509190695 out [boot] update-check watcher on (packaged=false, GET /api/update-status)
+1797509190695 out [boot] wake-up ticker on (tick 60000ms)
+1797509190696 out [boot] poll ticker on (tick 60000ms)
+1797509190696 out [boot] event-trigger dispatcher on
+1797509190696 out [boot] input-queue reconcile on (tick 10000ms)
+[boot] periodic transcript-snapshot on (tick 420000ms)
+1797509190696 out [boot] context-recycle watcher on (per-project ratio, platform default 0.8, tick 60000ms)
+1797509190696 out [boot] mid-turn context sampler on (tick 60000ms)
+1797509190696 out [boot] idle-manager watcher on (tick 60000ms)
+1797509190696 out [boot] busy-worker stuck watchdog on (tick 60000ms)
+1797509190696 out [boot] worktree-vanished watchdog on (tick 60000ms)
+1797509190696 out [boot] resume-doc-size watcher on (tick 60000ms)
+1797509190697 out [boot] session usage sampler on (tick 300000ms, retain 90d)
+1797509190697 out [boot] crash-recovery watchdog on (tick 60000ms)
+1797509190697 out [boot] db-backup ticker on (every 60m, keep 48)
+1797509190697 out [boot] memory-dedup report ticker on
+1797509190719 err [vault-versioner] project 32b12355-652f-4b58-b095-e7a6742ad1a0 vault (<home>/loom-judge/r-60e2d24deb11d1464faaa8410b48d33fca728a2e-00bafea4/t/lj-TL2YeQ/h) is an operational/daemon-home dir (loom.db/worktrees/LOOM_HOME) — skipping; not a docs vault.
+1797509190719 out [boot] vault auto-committer on (0 unique vault(s))
+1797509190719 out [boot] alert-webhook emitter registered (external delivery on configured projects)
+1797509198751 out [shutdown] graceful stop (POST /internal/shutdown)
+1797509198843 err (node:1001554) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+1797509199388 out [db-backup] snapshot (boot) -> <home>/loom-judge/r-60e2d24deb11d1464faaa8410b48d33fca728a2e-00bafea4/t/lj-TL2YeQ/h/backups/auto/loom-2026-12-17T12-06-39.374Z.db
+1797509199400 out [boot] gate semaphore cap=1
+1797509199441 out [attachment-gc] boot sweep: scanned 0, reaped 0, refused 0, wedged 0, alreadyGone 0
+1797509199452 out [gateway] serving web viewport from <home>/loom-judge/r-60e2d24deb11d1464faaa8410b48d33fca728a2e-00bafea4/packages/web/dist (single-process mode)
+1797509199515 out Loom daemon v0.32.0 listening on http://127.0.0.1:44897
+1797509199515 out [gateway] local access: open http://127.0.0.1:44897/?token=<secret>, where <secret> is the contents of <home>/loom-judge/r-60e2d24deb11d1464faaa8410b48d33fca728a2e-00bafea4/t/lj-TL2YeQ/h/gateway-loopback.key (first visit only — the browser remembers the token after). The secret is intentionally NOT printed here — see the comment above.
+1797509199515 out [gateway] dev workflow (pnpm web on a separate origin): ALSO visit http://127.0.0.1:5317/?token=<secret> once (same <secret> as above) — its localStorage is separate from the daemon's own origin.
+1797509199517 out [reconcile] branch-ref sweep starting for 0 repo(s)
+1797509199518 out [boot] Loom Companion off (set LOOM_COMPANION_BOT_TOKEN + LOOM_COMPANION_CHAT_ID + LOOM_COMPANION_SESSION_ID)
+1797509199518 out [boot] scheduler disabled (enable it under Settings → Global / Daemon, or set LOOM_SCHEDULER_ENABLED=1)
+1797509199519 out [boot] usage-limit resume watcher on (tick 60000ms)
+1797509199572 err (node:1001584) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+1797509199580 out [boot] plan-usage poller on (GET /api/usage/limits)
+1797509199580 out [boot] update-check watcher on (packaged=false, GET /api/update-status)
+1797509199580 out [boot] wake-up ticker on (tick 60000ms)
+1797509199581 out [boot] poll ticker on (tick 60000ms)
+1797509199581 out [boot] event-trigger dispatcher on
+1797509199581 out [boot] input-queue reconcile on (tick 10000ms)
+[boot] periodic transcript-snapshot on (tick 420000ms)
+1797509199581 out [boot] context-recycle watcher on (per-project ratio, platform default 0.8, tick 60000ms)
+1797509199581 out [boot] mid-turn context sampler on (tick 60000ms)
+1797509199582 out [boot] idle-manager watcher on (tick 60000ms)
+1797509199582 out [boot] busy-worker stuck watchdog on (tick 60000ms)
+1797509199582 out [boot] worktree-vanished watchdog on (tick 60000ms)
+1797509199582 out [boot] resume-doc-size watcher on (tick 60000ms)
+1797509199582 out [boot] session usage sampler on (tick 300000ms, retain 90d)
+1797509199582 out [boot] crash-recovery watchdog on (tick 60000ms)
+1797509199582 out [boot] db-backup ticker on (every 60m, keep 48)
+1797509199582 out [boot] memory-dedup report ticker on
+1797509199606 err [vault-versioner] project 32b12355-652f-4b58-b095-e7a6742ad1a0 vault (<home>/loom-judge/r-60e2d24deb11d1464faaa8410b48d33fca728a2e-00bafea4/t/lj-TL2YeQ/h) is an operational/daemon-home dir (loom.db/worktrees/LOOM_HOME) — skipping; not a docs vault.
+1797509199606 out [boot] vault auto-committer on (0 unique vault(s))
+1797509199606 out [boot] alert-webhook emitter registered (external delivery on configured projects)
+--- no crash.log

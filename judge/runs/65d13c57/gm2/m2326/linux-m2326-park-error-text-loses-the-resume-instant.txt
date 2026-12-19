@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=15038020KB min=2621440KB waited=0s at 2026-12-19T04:10:24.030Z
+OK   m2326-park-error-text-loses-the-resume-instant  exit=1  killed (rule-3 confirmed) by hook-usage-limit-detect-parks-only-a-rate-limit-failure-for-the-default-window-or-the-reset-plus-buffer: x (2) the parked session stays not busy and its error names the usage limit and its resume instant -- expected [false,"usage limit — resumes 2026-12-1  178s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

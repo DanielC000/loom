@@ -1,0 +1,22 @@
+judge: target=unset elements=2 daemon=C:\Program Files\nodejs\node.exe <home>\.loom-worktrees\c36e8691-44d8-44ae-91ed-1bae3c632b33\rust-port\f8ebe6791977\packages\daemon\.judge-mutant-m364-manager-daemon-restart-description-changed\index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+FAIL  contract-tools-list-manager-supervised  a manager's loom-orchestration tools/list on a supervised daemon (LOOM_SUPERVISED=1), with daemon_restart, is pinned in full  (7 checks, 7493ms)
+        x golden orchestration -- contract-tools-list-manager-supervised.orchestration.json
+golden 1726 lines, actual 1726 lines; first difference at line 215
+      {
+        "name": "daemon_restart",
+  -     "description": "SELF-HOSTING ONLY (orchestrating Loom with Loom): rebuild + restart the Loom daemon so merged daemon-`src` code goes LIVE in the running process. Us...
+  +     "description": "SELF-HOSTING ONLY (orchestrating Loom with Loom): rebuild and restart the Loom daemon so merged daemon-`src` code goes LIVE in the running process. ...
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 7 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:5936) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] contract-tools-list-manager-supervised: kept <home>\AppData\Local\Temp\judge-failures\contract-tools-list-manager-supervised-1796876736849.log
+
+EXIT=1

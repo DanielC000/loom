@@ -1,0 +1,13 @@
+diff --git a/crates/loom-store/src/mask.rs b/crates/loom-store/src/mask.rs
+index 6df8e7a19..f5a2b0abe 100644
+--- a/crates/loom-store/src/mask.rs
++++ b/crates/loom-store/src/mask.rs
+@@ -124,7 +124,7 @@ pub fn masked_echo_error(next: &Value, before: &Value) -> Option<String> {
+         .and_then(Value::as_object)
+         .into_iter()
+         .flatten()
+-        .filter(|(key, value)| is_masked_session_env_echo(&js_string(value), prior.and_then(|p| p.get(*key)).map(js_string).as_deref()))
++        .filter(|(key, value)| is_masked_session_env_echo(text(value), prior.and_then(|p| p.get(*key)).map(text)))
+         .map(|(key, _)| key.as_str())
+         .collect();
+     if !echoed.is_empty() {

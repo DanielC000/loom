@@ -1,0 +1,238 @@
+RAM-GATE FreePhysicalMemory=3901224KB min=524288KB waited=0s at 2026-12-06T04:33:33.044Z
+judgebox run, commit ddc4b234212b19be2f15627d442efea75e073e7f tree 61ea690a74fd24f01ec5393235210a841d67c817 (card ff6a862a, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 11043436 kB
+Diff in <home>/loom-judge/ff6a862a-fmt-2625/crates/loom-contract/src/connection/edit/tests.rs:24:
+ 
+ #[test]
+ fn an_empty_patch_or_one_that_repeats_the_stored_values_writes_nothing() {
+-    for patch in [json!({}), json!({ "name": " gh ", "host": "api.github.com", "authScheme": "api-key", "allowPlainHttp": false, "secret": "  ", "apiKeyHeader": null })] {
++    for patch in [
++        json!({}),
++        json!({ "name": " gh ", "host": "api.github.com", "authScheme": "api-key", "allowPlainHttp": false, "secret": "  ", "apiKeyHeader": null }),
++    ] {
+         let edit = plan(ConnectionAuthScheme::ApiKey, patch).unwrap();
+         assert!(edit.patch.is_none() && edit.changed_fields.is_empty() && !edit.secret_rotated, "{edit:?}");
+     }
+Diff in <home>/loom-judge/ff6a862a-fmt-2625/crates/loom-contract/src/connection/edit/tests.rs:34:
+ 
+ #[test]
+ fn a_change_names_its_fields_in_order_and_a_rotation_is_flagged_without_the_value() {
+-    let edit = plan(ConnectionAuthScheme::ApiKey, json!({ "name": "other", "authScheme": "bearer", "host": "new.example.com", "secret": " fresh " })).unwrap();
++    let edit = plan(
++        ConnectionAuthScheme::ApiKey,
++        json!({ "name": "other", "authScheme": "bearer", "host": "new.example.com", "secret": " fresh " }),
++    )
++    .unwrap();
+     assert_eq!(edit.changed_fields, ["name", "authScheme", "host"]);
+     assert!(edit.secret_rotated);
+     assert!(!format!("{edit:?}").contains("fresh"), "the plan prints no plaintext");
+Diff in <home>/loom-judge/ff6a862a-fmt-2625/crates/loom-contract/src/connection/edit/tests.rs:64:
+ #[test]
+ fn the_refusals_come_in_the_reference_order() {
+     assert_eq!(refused(plan_with(None, json!({}), None)), "no connection with that id");
++    assert_eq!(refused(plan(ConnectionAuthScheme::Ssh, json!({}))), "an ssh connection is edited through PUT /api/connections/:id/ssh");
+     assert_eq!(
+-        refused(plan(ConnectionAuthScheme::Ssh, json!({}))),
+-        "an ssh connection is edited through PUT /api/connections/:id/ssh"
+-    );
+-    assert_eq!(
+         refused(plan(ConnectionAuthScheme::ApiKey, json!({ "provider": "x", "name": "" }))),
+         "provider cannot be changed on a api-key connection (immutable; editable: name, host, authScheme, secret, allowPlainHttp, apiKeyHeader) — delete and re-create the connection to change it"
+     );
+Diff in <home>/loom-judge/ff6a862a-fmt-2625/crates/loom-contract/src/connection/edit/tests.rs:85:
+         refused(plan(ConnectionAuthScheme::ApiKey, json!({ "name": 5, "authScheme": "ssh" }))),
+         "name must be a non-empty string of at most 200 characters"
+     );
+-    assert_eq!(refused(plan(ConnectionAuthScheme::ApiKey, json!({ "authScheme": "ssh", "allowPlainHttp": 1 }))), "authScheme must be 'api-key' or 'bearer'");
++    assert_eq!(
++        refused(plan(ConnectionAuthScheme::ApiKey, json!({ "authScheme": "ssh", "allowPlainHttp": 1 }))),
++        "authScheme must be 'api-key' or 'bearer'"
++    );
+     assert_eq!(refused(plan(ConnectionAuthScheme::ApiKey, json!({ "authScheme": null }))), "authScheme must be 'api-key' or 'bearer'");
+     assert_eq!(
+         refused(plan(ConnectionAuthScheme::ApiKey, json!({ "allowPlainHttp": null, "host": "https://x" }))),
+Diff in <home>/loom-judge/ff6a862a-fmt-2625/crates/loom-contract/src/connection/edit/tests.rs:92:
+         "allowPlainHttp, when given, must be a boolean"
+     );
+-    assert!(refused(plan(ConnectionAuthScheme::ApiKey, json!({ "apiKeyHeader": "Cookie", "host": "https://x" }))).starts_with("apiKeyHeader may not be"));
++    assert!(refused(plan(ConnectionAuthScheme::ApiKey, json!({ "apiKeyHeader": "Cookie", "host": "https://x" })))
++        .starts_with("apiKeyHeader may not be"));
+     assert_eq!(
+         refused(plan(ConnectionAuthScheme::Bearer, json!({ "apiKeyHeader": "X-Token", "host": "https://x" }))),
+         "apiKeyHeader applies to an api-key connection only"
+Diff in <home>/loom-judge/ff6a862a-fmt-2625/crates/loom-contract/src/connection/edit/tests.rs:98:
+     );
+-    assert!(refused(plan(ConnectionAuthScheme::ApiKey, json!({ "host": "https://x", "secret": 5 }))).starts_with("host must be host[:port]"));
++    assert!(
++        refused(plan(ConnectionAuthScheme::ApiKey, json!({ "host": "https://x", "secret": 5 }))).starts_with("host must be host[:port]")
++    );
+     assert_eq!(refused(plan(ConnectionAuthScheme::ApiKey, json!({ "secret": 5 }))), "secret, when given, must be a string");
+-    assert_eq!(refused(plan(ConnectionAuthScheme::ApiKey, json!({ "secret": "s".repeat(8193) }))), "secret must be at most 8192 characters");
++    assert_eq!(
++        refused(plan(ConnectionAuthScheme::ApiKey, json!({ "secret": "s".repeat(8193) }))),
++        "secret must be at most 8192 characters"
++    );
+ }
+ 
+ #[test]
+Diff in <home>/loom-judge/ff6a862a-fmt-2625/crates/loom-contract/src/connection/edit/tests.rs:161:
+ fn an_oauth2_row_takes_name_and_host_only() {
+     let edit = plan(ConnectionAuthScheme::Oauth2, json!({ "name": "g", "host": "oauth.example.com" })).unwrap();
+     assert_eq!(edit.changed_fields, ["name", "host"]);
+-    assert!(refused(plan(ConnectionAuthScheme::Oauth2, json!({ "allowPlainHttp": true }))).starts_with("allowPlainHttp cannot be changed on a oauth2"));
++    assert!(refused(plan(ConnectionAuthScheme::Oauth2, json!({ "allowPlainHttp": true })))
++        .starts_with("allowPlainHttp cannot be changed on a oauth2"));
+ }
+ 
+ #[test]
+Diff in <home>/loom-judge/ff6a862a-fmt-2625/crates/loom-contract/src/connection/header/tests.rs:3:
+ #[test]
+ fn a_header_name_is_trimmed_and_a_forbidden_one_is_refused_whatever_its_case() {
+     assert_eq!(validate_api_key_header_name(Some("  X-Plex-Token ")), Ok("X-Plex-Token".to_owned()));
+-    for bad in ["Authorization", "COOKIE", "content-type", "Host", "origin", "Proxy-Authorization", "X-Forwarded-For", "Accept-Language", "If-Match"] {
++    for bad in [
++        "Authorization",
++        "COOKIE",
++        "content-type",
++        "Host",
++        "origin",
++        "Proxy-Authorization",
++        "X-Forwarded-For",
++        "Accept-Language",
++        "If-Match",
++    ] {
+         assert!(validate_api_key_header_name(Some(bad)).unwrap_err().starts_with("apiKeyHeader may not be"), "{bad}");
+     }
+     assert_eq!(validate_api_key_header_name(Some("Accepted")), Ok("Accepted".to_owned()), "only the dash-terminated prefix is refused");
+Diff in <home>/loom-judge/ff6a862a-fmt-2625/crates/loom-contract/src/connection/host/tests.rs:9:
+ 
+ #[test]
+ fn a_valid_host_passes_in_each_form() {
+-    for host in ["api.example.com", "api.example.com:8443", "[fd00::1]:8443", "[::1]", "10.0.0.5", "  padded.example.com  ", "UPPER.example.com"] {
++    for host in
++        ["api.example.com", "api.example.com:8443", "[fd00::1]:8443", "[::1]", "10.0.0.5", "  padded.example.com  ", "UPPER.example.com"]
++    {
+         assert_eq!(check(host, Https), Ok(()), "{host}");
+     }
+     assert_eq!(check("192.168.1.5:8080", Http), Ok(()));
+Diff in <home>/loom-judge/ff6a862a-fmt-2625/crates/loom-contract/src/connection/host.rs:103:
+                 h.split_once(':').map(|(_, port)| port)
+             }
+             _ if kind != HostKind::Ssh => return Err("an IPv6 host must be written in [brackets], e.g. [fd00::1]:8443"),
+-            _ if !h.chars().all(|c| c.is_ascii_hexdigit() || c == ':' || c == '.') => return Err("host is not a valid hostname or IP address"),
++            _ if !h.chars().all(|c| c.is_ascii_hexdigit() || c == ':' || c == '.') => {
++                return Err("host is not a valid hostname or IP address")
++            }
+             _ => None,
+         },
+     };
+Diff in <home>/loom-judge/ff6a862a-fmt-2625/crates/loom-contract/src/connection/lan.rs:69:
+         return Err(DAEMON_SELF_TARGET_REFUSED);
+     }
+     if IpAddr::from_str(&hostname).is_ok() && classify_address(&hostname) == AddressClass::Other {
+-        return Err("plain http is only allowed for a private LAN address (10.x, 172.16-31.x, 192.168.x, loopback, link-local or fc00::/7)");
++        return Err(
++            "plain http is only allowed for a private LAN address (10.x, 172.16-31.x, 192.168.x, loopback, link-local or fc00::/7)",
++        );
+     }
+     Ok(())
+ }
+Diff in <home>/loom-judge/ff6a862a-fmt-2625/crates/loom-contract/src/connection/new/tests.rs:2:
+ 
+ use super::*;
+ 
+-fn input<'a>(
+-    scheme: &'a ConnectionAuthScheme,
+-    allow_plain_http: Option<&'a Value>,
+-    api_key_header: Option<&'a Value>,
+-) -> NewInput<'a> {
++fn input<'a>(scheme: &'a ConnectionAuthScheme, allow_plain_http: Option<&'a Value>, api_key_header: Option<&'a Value>) -> NewInput<'a> {
+     NewInput { name: "  gh ", host: " api.github.com ", auth_scheme: scheme, secret: " tok\n", allow_plain_http, api_key_header }
+ }
+ 
+Diff in <home>/loom-judge/ff6a862a-fmt-2625/crates/loom-contract/src/connection/view/tests.rs:61:
+     let mut stored = row(ConnectionAuthScheme::ApiKey);
+     stored.host = "https://legacy.example".into();
+     let view = connection_view(&stored, &[]);
+-    assert_eq!((view["invalidHost"].clone(), view["invalidHostReason"].as_str().map(|r| r.starts_with("host must be host"))), (Value::Bool(true), Some(true)));
++    assert_eq!(
++        (view["invalidHost"].clone(), view["invalidHostReason"].as_str().map(|r| r.starts_with("host must be host"))),
++        (Value::Bool(true), Some(true))
++    );
+     let mut own_port = row(ConnectionAuthScheme::Bearer);
+     own_port.allow_plain_http = true;
+     own_port.host = "127.0.0.1:4317".into();
+Diff in <home>/loom-judge/ff6a862a-fmt-2625/crates/loom-gateway/src/connection_routes/tests.rs:143:
+     assert!(texts.iter().all(|t| !t.contains("ROTATED-SECRET-5320")));
+ 
+     assert_eq!(r.call("DELETE", &format!("/api/connections/{id}"), "").await, (StatusCode::OK, json!({ "ok": true })));
+-    assert_eq!(r.call("DELETE", &format!("/api/connections/{id}"), "").await, (StatusCode::OK, json!({ "ok": true })), "a delete is idempotent");
++    assert_eq!(
++        r.call("DELETE", &format!("/api/connections/{id}"), "").await,
++        (StatusCode::OK, json!({ "ok": true })),
++        "a delete is idempotent"
++    );
+     assert_eq!(r.call("GET", "/api/connections", "").await.1, json!([]));
+ }
+ 
+Diff in <home>/loom-judge/ff6a862a-fmt-2625/crates/loom-gateway/src/connection_routes/tests.rs:299:
+     }
+     let by = |name: &str| listed.as_array().unwrap().iter().find(|c| c["name"] == name).unwrap().clone();
+     assert_eq!(names(&by("g"))[6..], ["provider", "scopes", "connected", "tokenExpiresAt", "needsReauth", "autoProvisioned"]);
+-    assert_eq!(names(&by("box"))[6..], ["port", "user", "readOnly", "shellSyntax", "commandAllowlist", "riskyCommandPatterns", "autoProvisioned"]);
++    assert_eq!(
++        names(&by("box"))[6..],
++        ["port", "user", "readOnly", "shellSyntax", "commandAllowlist", "riskyCommandPatterns", "autoProvisioned"]
++    );
+     assert_eq!(names(&by("k")), [&BASE[..], &["autoProvisioned"]].concat());
+ }
+ 
+Diff in <home>/loom-judge/ff6a862a-fmt-2625/crates/loom-gateway/src/connection_routes/tests.rs:318:
+     let r = world().await;
+     let body = r#"{"name":"a","host":"api.example.com","authScheme":"bearer","secret":"s","projectId":1e400}"#;
+     let (status, got) = r.call("POST", "/api/connections", body).await;
+-    assert_eq!((status, got["projectId"].clone()), (StatusCode::CREATED, Value::Null), "the reference answers 400: a non-string projectId; eb30b066 owns the parser");
++    assert_eq!(
++        (status, got["projectId"].clone()),
++        (StatusCode::CREATED, Value::Null),
++        "the reference answers 400: a non-string projectId; eb30b066 owns the parser"
++    );
+ }
+ 
+ #[tokio::test]
+Diff in <home>/loom-judge/ff6a862a-fmt-2625/crates/loom-gateway/src/connection_routes/tests.rs:329:
+     r.refuses_a_bad_body("PATCH", &format!("/api/connections/{id}")).await;
+     r.refuses_a_bad_body("DELETE", &format!("/api/connections/{id}")).await;
+     let (status, got) = r.call("POST", "/api/connections", "[1]").await;
+-    assert_eq!((status, error(&got)), (StatusCode::BAD_REQUEST, "name, host, and secret must be strings"), "a non-object body reads as {{}}");
++    assert_eq!(
++        (status, error(&got)),
++        (StatusCode::BAD_REQUEST, "name, host, and secret must be strings"),
++        "a non-object body reads as {{}}"
++    );
+ }
+ 
+ #[tokio::test]
+Diff in <home>/loom-judge/ff6a862a-fmt-2625/crates/loom-gateway/src/connection_routes.rs:172:
+             };
+             let env = EditEnv { reserved_ports: &reserved, name_owner: &name_owner, encrypt: &encrypt };
+             let edit = plan_edit(row, &patch, &env)?;
+-            let event = edit.audit_detail(&target).map(|detail| EventInput { kind: "connection_updated".into(), detail, ..Default::default() });
++            let event =
++                edit.audit_detail(&target).map(|detail| EventInput { kind: "connection_updated".into(), detail, ..Default::default() });
+             Ok::<_, EditError>(ConnectionEditPlan { patch: edit.patch, event })
+         })
+         .await;
+Diff in <home>/loom-judge/ff6a862a-fmt-2625/crates/loom-store/src/connections.rs:211:
+ 
+ /// The ids a credential answer provisioned a connection for. An id may name a connection revoked since; the caller intersects.
+ pub(crate) fn auto_provisioned_ids(conn: &Connection) -> Result<Vec<String>, StoreError> {
+-    query_all(conn, "SELECT DISTINCT provision_connection_id AS id FROM questions WHERE provision_connection_id IS NOT NULL", [], |r| r.get("id"))
++    query_all(conn, "SELECT DISTINCT provision_connection_id AS id FROM questions WHERE provision_connection_id IS NOT NULL", [], |r| {
++        r.get("id")
++    })
+ }
+ 
+ /// What an edit decided: the columns to write (none when nothing changed) and the audit event to append in the same transaction.
+EXIT-fmt=1
+EXIT=1

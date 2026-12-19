@@ -1,0 +1,29 @@
+[
+ {
+  "id": "m6697",
+  "name": "end-all-stops-the-sessions-one-after-another",
+  "file": "crates/loom-session/src/registry.rs",
+  "old": "tokio::spawn(async move {",
+  "new": "let _ = handle.clone().stop(how).await; tokio::spawn(async move {",
+  "crate": "loom",
+  "filter": "a_slow_kill"
+ },
+ {
+  "id": "m6698",
+  "name": "neither-the-shared-flag-nor-a-gone-registry-is-a-shutdown",
+  "file": "crates/loom-session/src/registry.rs",
+  "old": "self.closed.load(Ordering::SeqCst) || self.inner.strong_count() == 0",
+  "new": "false",
+  "crate": "loom",
+  "filter": "a_slow_kill"
+ },
+ {
+  "id": "m6699",
+  "name": "the-scan-lists-include-archived-rows",
+  "file": "crates/loom-store/src/session_lists.rs",
+  "old": "WHERE s.archived_at IS NULL AND {condition}",
+  "new": "WHERE 1 = 1 AND {condition}",
+  "crate": "loom-store",
+  "filter": "the_scan_lists_exclude_archived"
+ }
+]

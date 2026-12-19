@@ -1,0 +1,114 @@
+[
+ {
+  "id": "m3821-the-boot-observer-files-its-resolved-event-under-another-kind",
+  "firstPass": "killed",
+  "scenario": "db-recycle-resolved-a-halted-successor-resumed-after-a-crash-with-its-alert-still-open-files-one-resolved-when-it-is-ready-again",
+  "check": "exactly one resolved event is filed under the predecessor naming the successor -- expected [1,{\"successorId\":\"dd6daafe-05da-435a-9e29-1d401c259464\"}] got [0,null]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "exactly one resolved event is filed under the predecessor naming the successor -- expected [1,{\"successorId\":\"590440fa-33b3-44fb-aa45-4aabd8ab8f7e\"}] got [0,null]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "exactly one resolved event is filed under the predecessor naming the successor -- expected [1,{\"successorId\":\"026642d4-6fe9-4c3a-9700-5e4c040d2cf3\"}] got [0,null]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "ffa904157859d7ff8a20c5f5f446ec8592a2adec",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-01T10:52:25.904Z"
+ },
+ {
+  "id": "m3822-the-boot-observer-never-sees-an-open-alert",
+  "firstPass": "killed",
+  "scenario": "db-recycle-resolved-a-halted-successor-resumed-after-a-crash-with-its-alert-still-open-files-one-resolved-when-it-is-ready-again",
+  "check": "exactly one resolved event is filed under the predecessor naming the successor -- expected [1,{\"successorId\":\"a8cc5d11-da13-4d72-83d2-6475638863db\"}] got [0,null]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "exactly one resolved event is filed under the predecessor naming the successor -- expected [1,{\"successorId\":\"ccfec29a-0245-4ebe-86c6-25272874b2b0\"}] got [0,null]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "exactly one resolved event is filed under the predecessor naming the successor -- expected [1,{\"successorId\":\"3a8b6075-8848-423e-8743-e9e9632caea6\"}] got [0,null]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "ffa904157859d7ff8a20c5f5f446ec8592a2adec",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-01T10:52:25.904Z"
+ },
+ {
+  "id": "m3823-the-boot-reconcile-arms-no-ready-observer",
+  "firstPass": "survived",
+  "scenario": null,
+  "check": null,
+  "error": null,
+  "confirmation": null,
+  "judgeSha": "ffa904157859d7ff8a20c5f5f446ec8592a2adec",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-01T10:52:25.904Z"
+ },
+ {
+  "id": "m3824-a-resumed-halted-successor-arms-no-ready-observer",
+  "firstPass": "survived",
+  "scenario": null,
+  "check": null,
+  "error": null,
+  "confirmation": null,
+  "judgeSha": "ffa904157859d7ff8a20c5f5f446ec8592a2adec",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-01T10:52:25.904Z"
+ }
+]

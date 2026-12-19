@@ -1,0 +1,15 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  db-mainline-landed-batch-with-a-lost-watermark-advance-reads-as-explained-and-a-bypass-in-the-same-window-alerts  a batch that landed while the stored watermark stayed at the pre-landing tip is read at the next boot as an explained move: no alert and the watermark catches up, and the same rewind with an untrailered raw write on top alerts with the raw-write evidence  (7 checks, 108335ms)
+        x a landed, trailered range behind the watermark is explained: no alert, the watermark catches up to the tip, and main itself was not moved -- expected [0,"ebcee485d42ac31893ceb39714cce5f55e20ead3","ebcee485d42ac31893ceb39714cce5f55e20ead3"] got [1,"cd0fee328bb596660adba5aeea1c7e2b6ffb711b","ebcee485d42ac31893ceb39714cce5f55e20ead3"]
+        x control: the same rewind with an untrailered raw write on top is a high alert with the raw-write evidence, naming the bypass as the tip -- expected [1,"high",true,"8f59f7a3a159adf51b0e1d1295419ab0251c822a"] got [3,"high",true,"8f59f7a3a159adf51b0e1d1295419ab0251c822a"]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 7 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:47776) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] db-mainline-landed-batch-with-a-lost-watermark-advance-reads-as-explained-and-a-bypass-in-the-same-window-alerts: kept <home>\AppData\Local\Temp\judge-failures\db-mainline-landed-batch-with-a-lost-watermark-advance-reads-as-explained-and-a--1795964203817.log
+
+EXIT=1

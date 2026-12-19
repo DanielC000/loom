@@ -1,0 +1,4 @@
+RAM-GATE FreePhysicalMemory=3133452KB min=2621440KB waited=0s at 2026-12-13T12:24:00.907Z
+collected 3 files into judge/runs/b9aa738d/windows-round1-scn
+windows-scenarios	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=00e93a81ad78b891bee9582caed1eb4c7648c837	run=49101724893.1
+EXIT=0

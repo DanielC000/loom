@@ -1,0 +1,662 @@
+[
+ {
+  "id": "m103-deploy-failure-loses-exit-code",
+  "firstPass": "killed",
+  "scenario": "orch-deploy-runs-the-human-set-command",
+  "check": "a failed deploy reports the exit code and a reason -- expected [false,7,\"deploy command failed\",\"string\"] got [false,null,\"deploy command failed\",\"string\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a failed deploy reports the exit code and a reason -- expected [false,7,\"deploy command failed\",\"string\"] got [false,null,\"deploy command failed\",\"string\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a failed deploy reports the exit code and a reason -- expected [false,7,\"deploy command failed\",\"string\"] got [false,null,\"deploy command failed\",\"string\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "d4a88f71b1cb26ba9dfb069376e8f78815af0130",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-30T09:20:55.014Z"
+ },
+ {
+  "id": "m104-deploy-rate-limit-off",
+  "firstPass": "killed",
+  "scenario": "orch-deploy-runs-the-human-set-command",
+  "check": "the sixth deploy inside the window is refused before any command runs -- expected [false,true,null] got [false,false,\"d42b6382-596d-452b-9686-d04c9af6dc24\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the sixth deploy inside the window is refused before any command runs -- expected [false,true,null] got [false,false,\"841cf32e-434d-4b67-8df2-85784f961485\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the sixth deploy inside the window is refused before any command runs -- expected [false,true,null] got [false,false,\"39b9bf0a-da29-41ea-b6d1-28d94362a2f1\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "d4a88f71b1cb26ba9dfb069376e8f78815af0130",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-30T09:20:55.014Z"
+ },
+ {
+  "id": "m234-batch-may-have-landed-wording",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-batch-raise",
+  "check": "the manager's settle note says the batch landed nothing, states main may already be at the target, and lists both candidates, in the order the batch was given them, as not started with that reason -- ",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the manager's settle note says the batch landed nothing, states main may already be at the target, and lists both candidates, in the order the batch was given them, as not started with that reason -- ",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the manager's settle note says the batch landed nothing, states main may already be at the target, and lists both candidates, in the order the batch was given them, as not started with that reason -- ",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "d4a88f71b1cb26ba9dfb069376e8f78815af0130",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-30T09:20:55.014Z"
+ },
+ {
+  "id": "m244-batch-quarantined-outcome-is-cached",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-batch-raise",
+  "check": "a second batch is refused with the standing reason -- expected {\"error\":\"canonical repo is QUARANTINED after an earlier operation's git process tree could not be confirmed dead (blocking repo '<home>\\",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a second batch is refused with the standing reason -- expected {\"error\":\"canonical repo is QUARANTINED after an earlier operation's git process tree could not be confirmed dead (blocking repo '<home>\\",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a second batch is refused with the standing reason -- expected {\"error\":\"canonical repo is QUARANTINED after an earlier operation's git process tree could not be confirmed dead (blocking repo '<home>\\",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "d4a88f71b1cb26ba9dfb069376e8f78815af0130",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-30T09:20:55.014Z"
+ },
+ {
+  "id": "m260-gate-priority-inverted",
+  "firstPass": "killed",
+  "scenario": "gate-slots-are-shared-by-self-checks-and-merges-and-a-merge-outranks-a-later-self-check",
+  "check": "they ran one at a time: the first self-check, then the merge, then the queued self-check -- expected [[\"worker\",\"loom/f582218cb044\"],[\"merge\",\"loom/5c919f4f5e0c\"],[\"worker\",\"loom/0f4533d83c37\"]] got [",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "they ran one at a time: the first self-check, then the merge, then the queued self-check -- expected [[\"worker\",\"loom/6f8d488f619c\"],[\"merge\",\"loom/3c037d1b57e1\"],[\"worker\",\"loom/60d291631ac4\"]] got [",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "they ran one at a time: the first self-check, then the merge, then the queued self-check -- expected [[\"worker\",\"loom/b526571eb489\"],[\"merge\",\"loom/59dab6acc9a1\"],[\"worker\",\"loom/bcdf21995ac2\"]] got [",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "d4a88f71b1cb26ba9dfb069376e8f78815af0130",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-30T09:20:55.014Z"
+ },
+ {
+  "id": "m261-gate-cap-ignored",
+  "firstPass": "killed",
+  "scenario": "gate-slots-are-shared-by-self-checks-and-merges-and-a-merge-outranks-a-later-self-check",
+  "check": "one gate slot: a self-check from another project waits behind the running one -- expected [1,[\"worker\"],[\"worker\"]] got [1,[],[]]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "one gate slot: a self-check from another project waits behind the running one -- expected [1,[\"worker\"],[\"worker\"]] got [1,[],[]]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "one gate slot: a self-check from another project waits behind the running one -- expected [1,[\"worker\"],[\"worker\"]] got [1,[],[]]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "d4a88f71b1cb26ba9dfb069376e8f78815af0130",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-30T09:20:55.014Z"
+ },
+ {
+  "id": "m267-batch-commit-kill-raises-no-latch",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-batch-candidate-commit-raise",
+  "check": "the unconfirmed kill raised one latch -- expected 1 got 0",
+  "error": "TypeError: Cannot read properties of undefined (reading 'repoPath') |     at Object.run (fil<repo>/judge/scenarios/merge-quarantine.mjs:396:92) |     at process.processTicksAndRejections (node:interna",
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the unconfirmed kill raised one latch -- expected 1 got 0",
+     "error": "TypeError: Cannot read properties of undefined (reading 'repoPath') |     at Object.run (fil<repo>/judge/scenarios/merge-quarantine.mjs:396:92) |     at process.processTicksAndRejections (node:interna"
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the unconfirmed kill raised one latch -- expected 1 got 0",
+     "error": "TypeError: Cannot read properties of undefined (reading 'repoPath') |     at Object.run (fil<repo>/judge/scenarios/merge-quarantine.mjs:396:92) |     at process.processTicksAndRejections (node:interna"
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "d4a88f71b1cb26ba9dfb069376e8f78815af0130",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-30T09:20:55.014Z"
+ },
+ {
+  "id": "m3521-batch-quarantine-fallback-reason-is-generic",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-batch-raise",
+  "check": "the manager's settle note says the batch landed nothing, states main may already be at the target, and lists both candidates, in the order the batch was given them, as not started with that reason -- ",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the manager's settle note says the batch landed nothing, states main may already be at the target, and lists both candidates, in the order the batch was given them, as not started with that reason -- ",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the manager's settle note says the batch landed nothing, states main may already be at the target, and lists both candidates, in the order the batch was given them, as not started with that reason -- ",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "d4a88f71b1cb26ba9dfb069376e8f78815af0130",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-30T09:20:55.014Z"
+ },
+ {
+  "id": "m3522-batch-not-started-candidate-reported-started",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-batch-raise",
+  "check": "the manager's settle note says the batch landed nothing, states main may already be at the target, and lists both candidates, in the order the batch was given them, as not started with that reason -- ",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the manager's settle note says the batch landed nothing, states main may already be at the target, and lists both candidates, in the order the batch was given them, as not started with that reason -- ",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the manager's settle note says the batch landed nothing, states main may already be at the target, and lists both candidates, in the order the batch was given them, as not started with that reason -- ",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "d4a88f71b1cb26ba9dfb069376e8f78815af0130",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-30T09:20:55.014Z"
+ },
+ {
+  "id": "m3531-batch-settle-note-lists-candidates-reversed",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-batch-raise",
+  "check": "the manager's settle note says the batch landed nothing, states main may already be at the target, and lists both candidates, in the order the batch was given them, as not started with that reason -- ",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the manager's settle note says the batch landed nothing, states main may already be at the target, and lists both candidates, in the order the batch was given them, as not started with that reason -- ",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the manager's settle note says the batch landed nothing, states main may already be at the target, and lists both candidates, in the order the batch was given them, as not started with that reason -- ",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "d4a88f71b1cb26ba9dfb069376e8f78815af0130",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-30T09:20:55.014Z"
+ },
+ {
+  "id": "m3534-batch-settle-note-swaps-the-candidates-reasons",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-batch-candidate-commit-raise",
+  "check": "the candidates are listed in the order the batch was given them: the first, whose commit was killed, names that commit, and the second carries the abort reason and is not started -- expected [2,\"d110f",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the candidates are listed in the order the batch was given them: the first, whose commit was killed, names that commit, and the second carries the abort reason and is not started -- expected [2,\"4535e",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the candidates are listed in the order the batch was given them: the first, whose commit was killed, names that commit, and the second carries the abort reason and is not started -- expected [2,\"29720",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "d4a88f71b1cb26ba9dfb069376e8f78815af0130",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-30T09:20:55.014Z"
+ },
+ {
+  "id": "m269-gate-queue-view-lists-low-priority-first",
+  "firstPass": "killed",
+  "scenario": "gate-slots-are-shared-by-self-checks-and-merges-and-a-merge-outranks-a-later-self-check",
+  "check": "the merge that arrived last is first in line, ahead of the self-check queued before it -- expected [[1,\"merge\"],[2,\"worker\"]] got [[1,\"worker\"],[2,\"merge\"]]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the merge that arrived last is first in line, ahead of the self-check queued before it -- expected [[1,\"merge\"],[2,\"worker\"]] got [[1,\"worker\"],[2,\"merge\"]]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the merge that arrived last is first in line, ahead of the self-check queued before it -- expected [[1,\"merge\"],[2,\"worker\"]] got [[1,\"worker\"],[2,\"merge\"]]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "d4a88f71b1cb26ba9dfb069376e8f78815af0130",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-30T09:20:55.014Z"
+ },
+ {
+  "id": "m503-seq-gate-cap-plus-one",
+  "firstPass": "killed",
+  "scenario": "seq-gate-queue",
+  "check": "gates seed 20261122: running ops never exceed the cap (held 5/6 steps) -- first violated at step 2 (fire: run_gate from worker 2 (red) on a new commit): {\"cap\":1,\"running\":2} | trace: fire: run_gate f",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "gates seed 20261122: running ops never exceed the cap (held 5/6 steps) -- first violated at step 2 (fire: run_gate from worker 2 (red) on a new commit): {\"cap\":1,\"running\":2} | trace: fire: run_gate f",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "gates seed 20261122: running ops never exceed the cap (held 5/6 steps) -- first violated at step 2 (fire: run_gate from worker 2 (red) on a new commit): {\"cap\":1,\"running\":2} | trace: fire: run_gate f",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "d4a88f71b1cb26ba9dfb069376e8f78815af0130",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-30T09:20:55.014Z"
+ },
+ {
+  "id": "m507-seq-gate-cancel-is-a-noop",
+  "firstPass": "killed",
+  "scenario": "seq-gate-queue",
+  "check": "gates seed 20261122: cancelling an op that is still queued answers cancelled for the queued phase (held 0/1 steps) -- first violated at step 3 (cancel-queued: cancel the queued run op of worker 2): {\"",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "gates seed 20261122: cancelling an op that is still queued answers cancelled for the queued phase (held 0/1 steps) -- first violated at step 3 (cancel-queued: cancel the queued run op of worker 2): {\"",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "gates seed 20261122: cancelling an op that is still queued answers cancelled for the queued phase (held 0/1 steps) -- first violated at step 3 (cancel-queued: cancel the queued run op of worker 2): {\"",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "d4a88f71b1cb26ba9dfb069376e8f78815af0130",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-30T09:20:55.014Z"
+ },
+ {
+  "id": "m508-seq-merge-never-reuses-the-self-check",
+  "firstPass": "killed",
+  "scenario": "seq-gate-queue",
+  "check": "gates seed 20261122: the merge of a branch whose head just passed its own run_gate reports the self-check it reused and ran no gate (held 0/1 steps) -- first violated at step 9 (merge-reuse: confirm w",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "gates seed 20261122: the merge of a branch whose head just passed its own run_gate reports the self-check it reused and ran no gate (held 0/1 steps) -- first violated at step 9 (merge-reuse: confirm w",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "gates seed 20261122: the merge of a branch whose head just passed its own run_gate reports the self-check it reused and ran no gate (held 0/1 steps) -- first violated at step 9 (merge-reuse: confirm w",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "d4a88f71b1cb26ba9dfb069376e8f78815af0130",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-30T09:20:55.014Z"
+ }
+]

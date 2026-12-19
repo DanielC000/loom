@@ -1,0 +1,15 @@
+sourceTree=fbb0d678902ab279416235f1774ad465c430d616
+snapshotTree=3f26d4003e11ee9305e148f71361a4abf5edc50a
+jobsPlanned=2
+mode=scenarios
+tag=ec1fe86d-r14-scen
+oses=windows,linux
+target=ts
+scenarios=pty-idle-notice-queued-behind-a-busy-manager-is-dropped-when-its-worker-merges-and-a-siblings-stays,pty-rate-limit-clear-on-a-parked-session-that-is-being-stopped-holds-the-killed-turn-and-types-nothing-while-an-unstopped-one-replays-it,pty-kickoff-memory-cited-note-the-plain-rotation-drops-is-packed-first,pty-kickoff-memory-cited-reserve-takes-at-most-three-notes-and-the-rest-keep-their-rotation-place,pty-kickoff-memory-cited-reserve-stops-at-half-the-token-cap-and-a-note-past-it-keeps-its-rotation-place,pty-platform-lead-lineages-each-get-their-own-resume-doc-in-their-first-turn-and-a-recycle-successor-keeps-it,pty-session-vault-lint-hook-checks-note-size-and-opt-in-wikilinks-and-honours-the-opt-out-the-fences-and-the-code-spans
+coverage=PARTIAL, the listed scenarios only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+linux-scenarios	EXIT=0	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=0d220503fcf471c3071659955a236bf610b5d74b	run=50182323377.1
+windows-scenarios	EXIT=0	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=0d220503fcf471c3071659955a236bf610b5d74b	run=50182323377.1

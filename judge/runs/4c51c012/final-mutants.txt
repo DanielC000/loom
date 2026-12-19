@@ -1,0 +1,73 @@
+RAM-GATE FreePhysicalMemory=6671344KB min=524288KB waited=0s at 2026-12-13T17:27:02.980Z
+=== control (unmutated)
+test result: ok. 248 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.21s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 657 filtered out; finished in 0.00s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 16 filtered out; finished in 0.04s
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 647 filtered out; finished in 0.12s
+=== m7431
+test orchestration::tests::every_input_schema_opens_with_the_dollar_schema_key_as_the_reference_emits_it ... FAILED
+thread 'orchestration::tests::every_input_schema_opens_with_the_dollar_schema_key_as_the_reference_emits_it' (2682786) panicked at crates/loom-mcp/src/orchestration.rs:137:13:
+assertion `left == right` failed: my_context
+  left: Some("type")
+ right: Some("$schema")
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 247 filtered out; finished in 0.01s
+error: test failed, to rerun pass `-p loom-mcp --lib`
+PIPESTATUS=101
+1
+=== m7432
+test orchestration::tests::no_description_carries_an_unset_interpolation_and_worker_spawn_names_the_real_recall_window ... FAILED
+thread 'orchestration::tests::no_description_carries_an_unset_interpolation_and_worker_spawn_names_the_real_recall_window' (2683091) panicked at crates/loom-mcp/src/orchestration.rs:146:13:
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 247 filtered out; finished in 0.01s
+error: test failed, to rerun pass `-p loom-mcp --lib`
+PIPESTATUS=101
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+=== m7433
+warning: in the working copy of 'crates/loom-mcp/src/orchestration_surface.rs.orig', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'crates/loom-mcp/src/orchestration_surface.rs', CRLF will be replaced by LF the next time Git touches it
+test orchestration_mount::tests::an_unsupervised_daemon_lists_no_daemon_restart_and_refuses_it_by_name ... ok
+test orchestration_mount::tests::a_registered_tool_that_is_not_served_yet_fails_as_an_unknown_tool_does ... ok
+test orchestration_mount::tests::the_token_is_checked_before_the_role_and_a_wrong_one_never_learns_the_role ... ok
+test orchestration_mount::tests::recycle_me_is_served_to_a_manager_through_the_recycler_and_is_unknown_to_a_worker ... ok
+test orchestration_mount::tests::a_session_that_is_neither_a_manager_nor_a_worker_gets_the_exact_404_on_post_get_and_delete ... ok
+test orchestration_mount::tests::a_manager_files_a_request_through_the_mount_and_a_worker_cannot_call_the_tool ... ok
+test orchestration_mount::tests::a_manager_and_a_worker_initialize_and_list_their_own_role_s_tools ... ok
+test orchestration_mount::tests::a_deploy_command_in_the_platform_override_is_not_a_deploy_command_the_platform_has_no_such_key ... ok
+test orchestration_mount::tests::a_link_to_another_project_shows_the_peer_tools_from_either_side ... FAILED
+test orchestration_mount::tests::the_conditional_tools_follow_the_daemon_s_supervision_the_project_s_deploy_command_and_its_links ... ok
+thread 'orchestration_mount::tests::a_link_to_another_project_shows_the_peer_tools_from_either_side' (2683623) panicked at crates/loom-gateway/src/orchestration_mount/tests.rs:173:9:
+assertion `left == right` failed: link 'proj-other' / (SELECT project_id FROM sessions WHERE id = 'sess-manager')
+  left: ["my_context", "worker_list", "worker_status", "worker_transcript", "worker_report_get", "worker_relink", "worker_spawn", "worker_revive", "worker_stop", "worker_release_modal_hold", "worker_park", "worker_unpark", "worker_resume", "worker_reap", "worker_set_mode", "worker_flush", "worker_message", "worker_redirect", "inbox_pull", "question_ask", "question_pull", "question_cancel", "question_amend", "question_resolve", "requests_list", "worker_recycle", "worker_merge", "worker_merge_confirm", "merge_batch", "gate_status", "gate_queue", "gate_intent_declare", "gate_intent_withdraw", "project_checkout_branch", "worker_restamp_cut_base", "gate_history", "events_search", "gate_cancel", "resume_doc_check", "served_status", "recycle_me", "recycle_reattempt", "end_me", "idle_report", "agent_list", "agent_get", "agent_assign_profile", "agent_update", "agent_delete", "profile_delete", "project_update", "project_archive", "schedule_create", "schedule_update", "schedule_list", "schedule_get", "platform_escalate", "escalation_status", "board_column_create", "board_column_rename", "board_column_delete"]
+ right: ["my_context", "worker_list", "worker_status", "worker_transcript", "worker_report_get", "worker_relink", "worker_spawn", "worker_revive", "worker_stop", "worker_release_modal_hold", "worker_park", "worker_unpark", "worker_resume", "worker_reap", "worker_set_mode", "worker_flush", "worker_message", "worker_redirect", "inbox_pull", "question_ask", "question_pull", "question_cancel", "question_amend", "question_resolve", "requests_list", "worker_recycle", "worker_merge", "worker_merge_confirm", "merge_batch", "gate_status", "gate_queue", "gate_intent_declare", "gate_intent_withdraw", "project_checkout_branch", "worker_restamp_cut_base", "gate_history", "events_search", "gate_cancel", "resume_doc_check", "served_status", "recycle_me", "recycle_reattempt", "end_me", "idle_report", "agent_list", "agent_get", "agent_assign_profile", "agent_update", "agent_delete", "profile_delete", "project_update", "project_archive", "schedule_create", "schedule_update", "schedule_list", "schedule_get", "platform_escalate", "peer_message", "peer_list", "peer_message_status", "escalation_status", "board_column_create", "board_column_rename", "board_column_delete"]
+test result: FAILED. 9 passed; 1 failed; 0 ignored; 0 measured; 647 filtered out; finished in 0.13s
+error: test failed, to rerun pass `-p loom-gateway --lib`
+PIPESTATUS=101
+1
+=== m7434
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 657 filtered out; finished in 0.00s
+test completion_complete_answers_method_not_found_as_the_reference_sdk_does ... FAILED
+thread 'completion_complete_answers_method_not_found_as_the_reference_sdk_does' (2684592) panicked at crates/loom-gateway/tests/gateway.rs:393:5:
+assertion `left == right` failed: {"jsonrpc":"2.0","id":7,"result":{"completion":{"values":[]}}}
+  left: Null
+ right: -32601
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 16 filtered out; finished in 0.02s
+error: test failed, to rerun pass `-p loom-gateway --test gateway`
+PIPESTATUS=101
+1
+=== m7435
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 657 filtered out; finished in 0.00s
+test completion_complete_answers_method_not_found_as_the_reference_sdk_does ... FAILED
+thread 'completion_complete_answers_method_not_found_as_the_reference_sdk_does' (2685532) panicked at crates/loom-gateway/tests/gateway.rs:394:5:
+assertion `left == right` failed: {"jsonrpc":"2.0","id":7,"error":{"code":-32601,"message":"completion/complete"}}
+  left: String("completion/complete")
+ right: "Method not found"
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 16 filtered out; finished in 0.07s
+error: test failed, to rerun pass `-p loom-gateway --test gateway`
+PIPESTATUS=101
+=== restored; control after
+test result: ok. 248 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.05s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 657 filtered out; finished in 0.00s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 16 filtered out; finished in 0.02s
+DONE
+EXIT=0

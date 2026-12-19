@@ -1,0 +1,84 @@
+RAM-GATE FreePhysicalMemory=30571112KB min=524288KB waited=0s at 2026-12-19T15:19:08.737Z
+# source sha (git get-tar-commit-id of the uploaded archive): 4673d00298e7285d929a72a697a7223bc4f7b7fa
+# leg: mutant-engine  args: m8786-rebound-assert-folded.patch deny_rules
+DISK-FREE-KB 105369388
+MEM MemAvailable: 11270740 kB
+   Compiling loom-fspath v0.0.0 (<home>/loom-judge/3e11a790-r1/tree-mutant/crates/loom-fspath)
+   Compiling loom-pty v0.0.0 (<home>/loom-judge/3e11a790-r1/tree-mutant/crates/loom-pty)
+   Compiling loom-contract v0.0.0 (<home>/loom-judge/3e11a790-r1/tree-mutant/crates/loom-contract)
+   Compiling loom-engine v0.0.0 (<home>/loom-judge/3e11a790-r1/tree-mutant/crates/loom-engine)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 17.17s
+     Running unittests src/lib.rs (<home>/loom-judge/3e11a790-mutant-target/debug/deps/loom_engine-c6df2f5e6aec3901)
+
+running 38 tests
+test deny_rules::tests::a_relocated_root_adds_its_absolute_forms_beside_the_home_relative_rule_never_instead_of_it ... ok
+test deny_rules::tests::a_file_is_an_exact_rule_and_a_dir_is_a_recursive_one ... ok
+test deny_rules::tests::a_rebound_home_gets_each_entry_at_the_root_its_own_reader_follows_and_never_the_other ... ok
+test deny_rules::tests::a_rebound_root_is_canonicalized_and_one_that_is_the_real_home_adds_nothing ... ok
+test deny_rules::tests::a_relocated_root_is_folded_the_way_node_path_join_folds_it_on_posix ... ok
+test deny_rules::tests::a_relocated_root_is_folded_the_way_node_path_join_folds_it_on_windows ... ok
+test deny_rules::tests::an_empty_config_dir_is_unset_so_it_adds_nothing ... ok
+test deny_rules::tests::an_unaliased_settings_dir_is_one_rule_and_an_aliased_one_adds_the_real_directorys ... ok
+test deny_rules::tests::a_session_with_no_role_still_gets_the_settings_dir_and_the_data_registry_but_no_transcript_deny ... ok
+test deny_rules::tests::another_projects_absolute_rules_use_the_folded_root_too ... ok
+test deny_rules::tests::another_projects_rules_name_it_by_id_and_by_its_repo_directory_and_gain_absolute_siblings_when_relocated ... ok
+test deny_rules::tests::on_windows_the_two_spellings_are_one_when_only_the_case_or_the_slashes_differ ... ok
+test deny_rules::tests::composing_twice_changes_nothing ... ok
+test deny_rules::tests::on_windows_a_home_rule_has_both_forms_and_a_trailing_slash_on_the_home_is_not_doubled ... ok
+test deny_rules::tests::the_deny_list_keeps_the_projects_own_rules_first_then_transcript_then_settings_then_home ... ok
+test deny_rules::tests::the_data_registry_applies_to_every_role_and_to_a_session_with_none ... ok
+test deny_rules::tests::the_platform_lead_is_exempt_at_a_rebound_root_too ... ok
+test deny_rules::tests::the_role_scope_is_the_blanket_set_for_the_blanket_roles_the_projects_for_a_worker_and_nothing_else ... ok
+test deny_rules::tests::on_windows_a_rebound_root_that_differs_from_the_home_only_in_case_or_slashes_adds_nothing ... ok
+test deny_rules::tests::the_transcript_rule_is_the_home_relative_glob_alone_until_the_config_dir_relocates_the_root ... ok
+test deny_rules::tests::unsafe_roots::a_posix_config_dir_with_a_backslash_is_refused ... ok
+test deny_rules::tests::unsafe_roots::a_posix_home_real_with_a_backslash_is_refused_behind_a_clean_raw_spelling ... ok
+test deny_rules::tests::unsafe_roots::a_posix_home_with_a_backslash_is_refused_even_though_the_rule_text_would_hide_it ... ok
+test deny_rules::tests::unsafe_roots::a_posix_settings_dir_real_with_a_backslash_is_refused_behind_a_clean_raw_spelling ... ok
+test deny_rules::tests::two_projects_whose_repo_paths_encode_alike_yield_the_rule_twice_as_the_reference_does ... ok
+test deny_rules::tests::unsafe_roots::a_posix_settings_real_that_differs_only_by_a_backslash_is_a_second_spelling_under_the_opt_out ... ok
+test deny_rules::tests::the_instruction_registry_denies_every_role_but_the_platform_lead_and_exempts_a_session_with_no_role ... ok
+test deny_rules::tests::unsafe_roots::a_posix_rebound_root_that_differs_from_the_home_only_by_a_backslash_is_still_checked ... FAILED
+test deny_rules::tests::unsafe_roots::another_projects_repo_path_is_never_checked_because_no_rule_splices_it ... ok
+test deny_rules::tests::unsafe_roots::a_rebound_root_is_checked_as_the_filesystem_names_it_not_after_its_backslashes_are_folded ... FAILED
+test deny_rules::tests::unsafe_roots::a_rebound_platform_root_refuses_by_its_own_label_only_where_a_rule_is_emitted ... ok
+test deny_rules::tests::unsafe_roots::symlinked::a_symlinked_home_whose_target_holds_a_backslash_is_refused ... ok
+test deny_rules::tests::unsafe_roots::symlinked::a_symlinked_settings_dir_whose_target_holds_a_backslash_is_refused ... ok
+test deny_rules::tests::unsafe_roots::the_config_dir_is_checked_only_once_it_is_set ... ok
+test deny_rules::tests::unsafe_roots::the_role_transcript_rules_refuse_only_for_a_role_that_gets_them ... ok
+test deny_rules::tests::unsafe_roots::the_settings_directory_refuses_on_either_spelling ... ok
+test deny_rules::tests::unsafe_roots::symlinked::a_rebound_root_symlinked_to_a_backslashed_twin_of_the_home_is_refused ... FAILED
+test deny_rules::tests::unsafe_roots::the_home_refuses_on_the_raw_or_the_real_spelling_and_a_windows_profile_with_brackets_is_one ... ok
+
+failures:
+
+---- deny_rules::tests::unsafe_roots::a_posix_rebound_root_that_differs_from_the_home_only_by_a_backslash_is_still_checked stdout ----
+
+thread 'deny_rules::tests::unsafe_roots::a_posix_rebound_root_that_differs_from_the_home_only_by_a_backslash_is_still_checked' (1141999) panicked at crates/loom-engine/src/deny_rules/tests/unsafe_roots.rs:22:18:
+refused
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- deny_rules::tests::unsafe_roots::a_rebound_root_is_checked_as_the_filesystem_names_it_not_after_its_backslashes_are_folded stdout ----
+
+thread 'deny_rules::tests::unsafe_roots::a_rebound_root_is_checked_as_the_filesystem_names_it_not_after_its_backslashes_are_folded' (1142003) panicked at crates/loom-engine/src/deny_rules/tests/unsafe_roots.rs:22:18:
+refused
+
+---- deny_rules::tests::unsafe_roots::symlinked::a_rebound_root_symlinked_to_a_backslashed_twin_of_the_home_is_refused stdout ----
+
+thread 'deny_rules::tests::unsafe_roots::symlinked::a_rebound_root_symlinked_to_a_backslashed_twin_of_the_home_is_refused' (1142005) panicked at crates/loom-engine/src/deny_rules/tests/unsafe_roots.rs:22:18:
+refused
+
+
+failures:
+    deny_rules::tests::unsafe_roots::a_posix_rebound_root_that_differs_from_the_home_only_by_a_backslash_is_still_checked
+    deny_rules::tests::unsafe_roots::a_rebound_root_is_checked_as_the_filesystem_names_it_not_after_its_backslashes_are_folded
+    deny_rules::tests::unsafe_roots::symlinked::a_rebound_root_symlinked_to_a_backslashed_twin_of_the_home_is_refused
+
+test result: FAILED. 35 passed; 3 failed; 0 ignored; 0 measured; 526 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p loom-engine --lib`
+error: 1 target failed:
+    `-p loom-engine --lib`
+EXIT-mutant-m8786-rebound-assert-folded.patch=101
+EXIT=101
+EXIT=0

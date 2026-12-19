@@ -1,0 +1,7 @@
+--- a/crates/loom-engine/src/claude_usage.rs
++++ b/crates/loom-engine/src/claude_usage.rs
+@@ -259,3 +259,3 @@
+             Self::Held(_) => true,
+-            Self::Text(text) => near_usage_limit(text, now_ms, window_ms) || is_unusable_record(text),
++            Self::Text(text) => near_usage_limit(text, now_ms, window_ms),
+         }

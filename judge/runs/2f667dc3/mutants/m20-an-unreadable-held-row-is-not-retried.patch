@@ -1,0 +1,13 @@
+diff --git a/crates/loom/src/session_stop.rs b/crates/loom/src/session_stop.rs
+index f4aea4a66..5e02c6d16 100644
+--- a/crates/loom/src/session_stop.rs
++++ b/crates/loom/src/session_stop.rs
+@@ -170,7 +170,7 @@ pub(crate) async fn kill_workers_with(host: &impl KillHost) -> Result<KillOutcom
+ async fn read_held_row(host: &impl KillHost, id: &str) -> Result<Option<Session>, StoreError> {
+     match host.session(id).await {
+         Ok(row) => Ok(row),
+-        Err(_) => host.session(id).await,
++        Err(error) => Err(error),
+     }
+ }
+ 

@@ -1,0 +1,12 @@
+diff --git a/crates/loom/src/resume.rs b/crates/loom/src/resume.rs
+index 71d6eb114..815a2e0db 100644
+--- a/crates/loom/src/resume.rs
++++ b/crates/loom/src/resume.rs
+@@ -509,6 +509,7 @@ impl ResumeService {
+         let store = &self.inner.store;
+         let note = |what: &str, error: loom_store::StoreError| tracing::warn!(%error, session = %session.id, "{what} failed after a resume (bookkeeping only)");
+         if session.resumability == "dead" {
++            tokio::time::sleep(std::time::Duration::from_millis(500)).await;
+             if let Err(e) = store.session_set_resumability(session.id.clone(), "resumable".to_owned()).await {
+                 note("clearing the dead stamp", e);
+             }

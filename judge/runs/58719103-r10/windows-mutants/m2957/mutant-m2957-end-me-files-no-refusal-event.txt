@@ -1,0 +1,14 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  mcp-end-me-refuses-while-an-inbound-message-is-queued-or-a-worker-is-live-and-records-each-outcome  end_me on a manager with a message queued behind its turn answers stopped false with reason queued-inbound and the pending count and a message to drain and call again, and on a manager with a live worker answers live-workers with the count, each filed as an end_me_refused event naming its reason and leaving the session live, and once the queue has drained or the worker has exited the same call answers stopped true, files end_me_complete and the session exits  (15 checks, 58268ms)
+        x (2) one end_me_refused event names the reason and the pending count -- expected [["queued-inbound",1]] got []
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 15 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:26956) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] mcp-end-me-refuses-while-an-inbound-message-is-queued-or-a-worker-is-live-and-records-each-outcome: kept <home>\AppData\Local\Temp\judge-failures\mcp-end-me-refuses-while-an-inbound-message-is-queued-or-a-worker-is-live-and-re-1795846168839.log
+
+EXIT=1

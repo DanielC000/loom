@@ -1,0 +1,216 @@
+RAM-GATE FreePhysicalMemory=2823720KB min=524288KB waited=0s at 2026-12-15T07:46:54.827Z
+judgebox run, commit 06f84cacf9f5c5cd1df0fc9f383328afb2cee7a6 tree c98e817e23e136c5fbdb4399c9047a358c9d1b4e (card 1fea9e90, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 11069320 kB
+Diff in <home>/loom-judge/1fea9e90-fmt-1141/crates/loom-store/src/delivered_credentials/tests.rs:63:
+     deliver(&conn, "old", "K", "2026-01-01T00:00:00.000Z");
+     deliver(&conn, "new", "K", "2026-01-02T00:00:00.000Z");
+     deliver(&conn, "other", "OTHER", "2026-01-03T00:00:00.000Z");
+-    conn.execute("UPDATE delivered_credentials SET revoked_at = 'earlier', revoked_by = 'human', revoked_reason = 'first' WHERE id = 'old'", []).unwrap();
++    conn.execute(
++        "UPDATE delivered_credentials SET revoked_at = 'earlier', revoked_by = 'human', revoked_reason = 'first' WHERE id = 'old'",
++        [],
++    )
++    .unwrap();
+     deliver(&conn, "mid", "K", "2026-01-01T12:00:00.000Z");
+     let Revoked::Done(done) = revoke(&conn, "new", Some("rotated"), AT).unwrap() else { panic!("a live row must revoke") };
+     assert_eq!(done.iter().map(|r| r.id.as_str()).collect::<Vec<_>>(), ["new", "mid"]);
+Diff in <home>/loom-judge/1fea9e90-fmt-1141/crates/loom-store/src/delivered_credentials/tests.rs:70:
+-    assert!(done.iter().all(|r| r.revoked_at.as_deref() == Some(AT) && r.revoked_reason.as_deref() == Some("rotated") && r.revoked_by.as_deref() == Some("human")));
++    assert!(done.iter().all(|r| r.revoked_at.as_deref() == Some(AT)
++        && r.revoked_reason.as_deref() == Some("rotated")
++        && r.revoked_by.as_deref() == Some("human")));
+     let old = get(&conn, "old").unwrap().unwrap();
+-    assert_eq!((old.revoked_at.as_deref(), old.revoked_reason.as_deref()), (Some("earlier"), Some("first")), "an earlier revoke keeps its own stamp");
++    assert_eq!(
++        (old.revoked_at.as_deref(), old.revoked_reason.as_deref()),
++        (Some("earlier"), Some("first")),
++        "an earlier revoke keeps its own stamp"
++    );
+     assert!(get(&conn, "other").unwrap().unwrap().revoked_at.is_none());
+     assert_eq!(count(&conn, "SELECT count(*) FROM delivered_credentials"), 4, "nothing is deleted");
+ }
+Diff in <home>/loom-judge/1fea9e90-fmt-1141/crates/loom-store/src/delivered_credentials.rs:78:
+ 
+ /// One row, with `effective`/`shadowed_by` computed against the live rows of its own env var.
+ pub(crate) fn get(conn: &Connection, id: &str) -> Result<Option<DeliveredCredentialSummary>, StoreError> {
+-    let Some(mut row) = conn
+-        .query_row(&format!("SELECT {COLUMNS} FROM delivered_credentials WHERE id = ?"), [id], summary)
+-        .optional()?
++    let Some(mut row) = conn.query_row(&format!("SELECT {COLUMNS} FROM delivered_credentials WHERE id = ?"), [id], summary).optional()?
+     else {
+         return Ok(None);
+     };
+Diff in <home>/loom-judge/1fea9e90-fmt-1141/crates/loom-store/src/lib.rs:116:
+ pub use db_thread::ExclusiveHold;
+ pub use db_thread::Store;
+ pub use db_thread::DB_FILE;
++pub use delivered_credentials::{DeliveredCredentialSummary, Revoked};
+ pub use error::StoreError;
+ pub use escalations::{TriageLink, TriagedEscalation};
+ pub use event_reads::{presence_key, seq_map_key, WorkerEventPresence};
+Diff in <home>/loom-judge/1fea9e90-fmt-1141/crates/loom-store/src/lib.rs:136:
+ pub use project_guard::{Acted, Confirm, Guard, ProjectAction, Refusal};
+ pub use project_write::{PinWrite, ProjectEdit, ProjectEdited, ProjectPatch};
+ pub use projects::get as project_in_tx;
+-pub use delivered_credentials::{DeliveredCredentialSummary, Revoked};
+ pub use question_answer::{Amend, Answer, AnswerCredential, Provision, Transition};
+ pub use question_cancel::QuestionCancel;
+ pub use question_insert::{Filing, NewQuestion, NoticeCap};
+Diff in <home>/loom-judge/1fea9e90-fmt-1141/crates/loom-store/src/question_answer/tests.rs:67:
+         async move {
+             let still_answered = store.question_get("q".into()).await.unwrap().is_some_and(|q| q.state == "answered");
+             gate.wait().await;
+-            still_answered && store.call(|c| Ok(c.execute("UPDATE questions SET state = 'consumed', consumed_at = 'x' WHERE id = 'q'", [])? == 1)).await.unwrap()
++            still_answered
++                && store
++                    .call(|c| Ok(c.execute("UPDATE questions SET state = 'consumed', consumed_at = 'x' WHERE id = 'q'", [])? == 1))
++                    .await
++                    .unwrap()
+         }
+     })
+     .await;
+Diff in <home>/loom-judge/1fea9e90-fmt-1141/crates/loom-store/src/question_answer/tests.rs:145:
+         ("answered", Some("authorize"), Some("fine"), Some(AT), Some("human"))
+     );
+     assert_eq!((q.decided_scope.as_deref(), q.decided_expires_at.as_deref()), (Some("standing"), Some("2026-03-01T00:00:00.000Z")));
+-    assert_eq!(super::answer(&conn, "cred", &human_answer()).unwrap(), None, "a credential's answer is a sealed secret, never a plain option");
++    assert_eq!(
++        super::answer(&conn, "cred", &human_answer()).unwrap(),
++        None,
++        "a credential's answer is a sealed secret, never a plain option"
++    );
+     assert_eq!(state(&conn, "cred"), "pending");
+     assert_eq!(super::answer(&conn, "done", &human_answer()).unwrap(), None);
+     assert_eq!(super::answer(&conn, "d", &human_answer()).unwrap(), None, "answering twice is a no-op, not an overwrite");
+Diff in <home>/loom-judge/1fea9e90-fmt-1141/crates/loom-store/src/question_answer/tests.rs:183:
+             gate.wait().await;
+             pending
+                 && store
+-                    .call(move |c| Ok(c.execute("UPDATE questions SET state = 'answered', chosen_option = ? WHERE id = 'q'", [format!("opt{i}")])? == 1))
++                    .call(move |c| {
++                        Ok(c.execute("UPDATE questions SET state = 'answered', chosen_option = ? WHERE id = 'q'", [format!("opt{i}")])?
++                            == 1)
++                    })
+                     .await
+                     .unwrap()
+         }
+Diff in <home>/loom-judge/1fea9e90-fmt-1141/crates/loom-store/src/question_answer/tests.rs:335:
+     seed(&conn, "p", &[]);
+     seed(&conn, "a", &[("state", "answered")]);
+     let Transition::Done(q) = cancel(&conn, "p", Some("moot"), "human", AT).unwrap() else { panic!("pending request must cancel") };
+-    assert_eq!((q.state.as_str(), q.cancelled_reason.as_deref(), q.cancelled_by.as_deref(), q.cancelled_at.as_deref()), ("cancelled", Some("moot"), Some("human"), Some(AT)));
++    assert_eq!(
++        (q.state.as_str(), q.cancelled_reason.as_deref(), q.cancelled_by.as_deref(), q.cancelled_at.as_deref()),
++        ("cancelled", Some("moot"), Some("human"), Some(AT))
++    );
+     assert_eq!(cancel(&conn, "p", None, "human", AT).unwrap(), Transition::Already("cancelled".into()));
+     assert_eq!(cancel(&conn, "a", None, "human", AT).unwrap(), Transition::Already("answered".into()));
+     assert_eq!(cancel(&conn, "nope", None, "human", AT).unwrap(), Transition::Missing);
+Diff in <home>/loom-judge/1fea9e90-fmt-1141/crates/loom-store/src/question_answer/tests.rs:422:
+     let conn = mem();
+     seed(&conn, "p", &[]);
+     seed(&conn, "a", &[("state", "answered")]);
+-    assert!(!mark_escalated(&conn, "a", AT).unwrap() && mark_escalated(&conn, "p", AT).unwrap() && !mark_escalated(&conn, "p", "later").unwrap());
++    assert!(
++        !mark_escalated(&conn, "a", AT).unwrap()
++            && mark_escalated(&conn, "p", AT).unwrap()
++            && !mark_escalated(&conn, "p", "later").unwrap()
++    );
+     assert_eq!(get(&conn, "p").unwrap().unwrap().escalated_at.as_deref(), Some(AT));
+ }
+ 
+Diff in <home>/loom-judge/1fea9e90-fmt-1141/crates/loom-store/src/question_answer.rs:245:
+         self.call(move |conn| answer_credential(conn, &id, &answer)).await
+     }
+ 
+-    pub async fn question_cancel(&self, id: String, reason: Option<String>, cancelled_by: String, at: String) -> Result<Transition, StoreError> {
++    pub async fn question_cancel(
++        &self,
++        id: String,
++        reason: Option<String>,
++        cancelled_by: String,
++        at: String,
++    ) -> Result<Transition, StoreError> {
+         self.call(move |conn| cancel(conn, &id, reason.as_deref(), &cancelled_by, &at)).await
+     }
+ 
+Diff in <home>/loom-judge/1fea9e90-fmt-1141/crates/loom-store/src/question_pull/tests.rs:19:
+     seed(
+         conn,
+         "hold",
+-        &[("type", "permission"), ("state", "answered"), ("answered_at", "2026-01-01T00:00:00.000Z"), ("permission_action", "ssh_exec connection=c x")],
++        &[
++            ("type", "permission"),
++            ("state", "answered"),
++            ("answered_at", "2026-01-01T00:00:00.000Z"),
++            ("permission_action", "ssh_exec connection=c x"),
++        ],
+     );
+     crate::testing::insert_session_row(conn, "p", "a", "s2");
+     seed(conn, "q3", &[("session_id", "s2"), ("state", "answered"), ("answered_at", "2026-01-01T00:00:03.000Z")]);
+Diff in <home>/loom-judge/1fea9e90-fmt-1141/crates/loom-store/src/question_pull/tests.rs:39:
+     assert!(pulled.iter().all(|q| q.state == "answered"), "the payload is the rows as they were answered");
+     assert_eq!(state(&conn, "q1"), "consumed");
+     assert_eq!(get(&conn, "q1").unwrap().unwrap().consumed_at.as_deref(), Some(AT));
+-    assert_eq!((state(&conn, "hold"), state(&conn, "theirs"), state(&conn, "waiting")), ("answered".into(), "answered".into(), "pending".into()));
++    assert_eq!(
++        (state(&conn, "hold"), state(&conn, "theirs"), state(&conn, "waiting")),
++        ("answered".into(), "answered".into(), "pending".into())
++    );
+     assert!(!has_pullable_for_agent(&conn, "a").unwrap(), "the peek and the pull share one predicate");
+     assert!(pull_for_agent(&conn, "a", AT).unwrap().is_empty());
+ }
+Diff in <home>/loom-judge/1fea9e90-fmt-1141/crates/loom-store/src/question_pull.rs:11:
+ 
+ /// `answered` becomes `consumed`; true iff this call flipped it.
+ pub(crate) fn flip_consumed(conn: &Connection, id: &str, consumed_at: &str) -> Result<bool, StoreError> {
+-    Ok(conn.execute("UPDATE questions SET state = 'consumed', consumed_at = ? WHERE id = ? AND state = 'answered'", [consumed_at, id])? == 1)
++    Ok(conn.execute("UPDATE questions SET state = 'consumed', consumed_at = ? WHERE id = ? AND state = 'answered'", [consumed_at, id])?
++        == 1)
+ }
+ 
+ fn consume(conn: &Connection, rows: &[QuestionRow], consumed_at: &str) -> Result<(), StoreError> {
+Diff in <home>/loom-judge/1fea9e90-fmt-1141/crates/loom-store/src/questions/tests.rs:58:
+ #[test]
+ fn the_ssh_hold_lookups_compare_the_action_exactly_and_the_prefix_literally() {
+     let conn = mem();
+-    seed(&conn, "a", &[("type", "permission"), ("permission_action", "ssh_exec connection=c ls"), ("created_at", "2026-01-02T00:00:00.000Z")]);
+-    seed(&conn, "b", &[("type", "permission"), ("permission_action", "ssh_exec connection=c ls"), ("created_at", "2026-01-01T00:00:00.000Z")]);
++    seed(
++        &conn,
++        "a",
++        &[("type", "permission"), ("permission_action", "ssh_exec connection=c ls"), ("created_at", "2026-01-02T00:00:00.000Z")],
++    );
++    seed(
++        &conn,
++        "b",
++        &[("type", "permission"), ("permission_action", "ssh_exec connection=c ls"), ("created_at", "2026-01-01T00:00:00.000Z")],
++    );
+     seed(&conn, "answered", &[("type", "permission"), ("permission_action", "ssh_exec connection=c rm"), ("state", "answered")]);
+     seed(&conn, "wild", &[("type", "permission"), ("permission_action", "ssh_exec connectionXc ls")]);
+     assert_eq!(ids(&permission_by_action(&conn, "p", "ssh_exec connection=c ls").unwrap()), ["a", "b"]);
+Diff in <home>/loom-judge/1fea9e90-fmt-1141/crates/loom-store/src/questions/tests.rs:90:
+     seed(&conn, "p-esc", &[("created_at", "2026-01-01T00:00:00.000Z"), ("escalated_at", "x")]);
+     seed(&conn, "a-old", &[("state", "answered"), ("answered_at", "2026-01-02T00:00:00.000Z")]);
+     seed(&conn, "a-new", &[("state", "answered"), ("answered_at", "2026-03-02T00:00:00.000Z")]);
+-    seed(&conn, "hold", &[("state", "answered"), ("answered_at", "2026-01-01T00:00:00.000Z"), ("permission_action", "ssh_exec connection=c x")]);
++    seed(
++        &conn,
++        "hold",
++        &[("state", "answered"), ("answered_at", "2026-01-01T00:00:00.000Z"), ("permission_action", "ssh_exec connection=c x")],
++    );
+     assert_eq!(ids(&stale_pending(&conn, "2026-02-01T00:00:00.000Z").unwrap()), ["p-old"]);
+     assert_eq!(ids(&answered_stuck(&conn, "2026-02-01T00:00:00.000Z").unwrap()), ["a-old"]);
+ }
+Diff in <home>/loom-judge/1fea9e90-fmt-1141/crates/loom-store/src/questions.rs:315:
+     if crate::testing::count(conn, "SELECT count(*) FROM sessions WHERE id = 's'") == 0 {
+         crate::testing::seed_session(conn, "s", &[]);
+     }
+-    let mut columns = vec![("id", id), ("session_id", "s"), ("project_id", "p"), ("state", "pending"), ("created_at", "2026-01-01T00:00:00.000Z")];
++    let mut columns =
++        vec![("id", id), ("session_id", "s"), ("project_id", "p"), ("state", "pending"), ("created_at", "2026-01-01T00:00:00.000Z")];
+     columns.retain(|(name, _)| !set.iter().any(|(s, _)| s == name));
+     columns.extend_from_slice(set);
+     crate::testing::insert_row(conn, "questions", &columns);
+EXIT-fmt=1
+EXIT=1

@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=10711960KB min=2621440KB waited=0s at 2026-12-12T14:44:41.827Z
+OK   m7113-untracked-claude-counts-as-work-r35  exit=1  killed (rule-3 confirmed) by boot-reconcile-classifies-a-stopped-worktree-by-the-shape-of-its-git-status: x the boot's worktree pass finished: the three clean workers' worktrees and then their merged branches are gone -- expected true got false  581s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

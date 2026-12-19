@@ -1,0 +1,17 @@
+sourceTree=567e8e7a779a6fda9ffcf274cc2d7967fbc6be10
+snapshotTree=7de7aa30db6eeff54b12e5ad957f1b099e07a06d
+jobsPlanned=1
+mode=cargo
+tag=300fcdd7-r2-m8194
+oses=windows
+packages=loom
+locked=true
+testFilter=boot::pin_tests::home_guard::
+expectTests=boot::pin_tests::home_guard::a_write_after_the_store_closed_is_refused_as_a_released_pin_and_does_not_mark_the_home_refused,boot::pin_tests::home_guard::an_opened_handle_checked_after_the_store_closed_is_refused_as_a_released_pin_and_does_not_mark_the_home_refused
+expectOses=windows
+coverage=PARTIAL, the listed packages or filter only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+windows-cargo	EXIT=101	tests=6 passed, 2 failed, 0 ignored	failedTests=boot::pin_tests::home_guard::a_write_after_the_store_closed_is_refused_as_a_released_pin_and_does_not_mark_the_home_refused,boot::pin_tests::home_guard::an_opened_handle_checked_after_the_store_closed_is_refused_as_a_released_pin_and_does_not_mark_the_home_refused	fileSymlink=ok	dirSymlink=ok	junction=ok	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=b03eeaddee804b0a30637092cdf498afd6b55afe	run=50061447008.1

@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=13584920KB min=2621440KB waited=3s at 2026-12-13T22:48:00.325Z
+OK   m1455-checkout-dedupe-ignores-the-owners-reset  exit=1  killed (rule-3 confirmed) by manager-checkout-after-a-reset-made-while-main-is-detached-refuses-the-same-tip-again-and-files-a-fresh-alert: x (EP3) the refusal says the alert was just filed, not that it already exists -- refusing: branch "master"'s live tip (b55d70a9) does not match its ow  163s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

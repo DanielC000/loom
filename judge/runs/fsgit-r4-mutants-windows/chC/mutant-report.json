@@ -1,0 +1,266 @@
+[
+ {
+  "id": "m2135-a-merge-of-a-side-branch-main-lacks-is-a-pure-forward",
+  "firstPass": "killed",
+  "scenario": "merge-batch-drops-a-branch-whose-merge-commit-is-not-a-pure-forward-of-main",
+  "check": "the batch is ok and lands two of the three branches -- expected [true,2] got [true,3]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the batch is ok and lands two of the three branches -- expected [true,2] got [true,3]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the batch is ok and lands two of the three branches -- expected [true,2] got [true,3]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "64324706fff5c9a1f70565684a7d6f95a0993ba8",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-21T20:59:33.437Z"
+ },
+ {
+  "id": "m2136-a-merge-with-resolution-content-is-a-pure-forward",
+  "firstPass": "killed",
+  "scenario": "merge-batch-drops-a-branch-whose-merge-commit-is-not-a-pure-forward-of-main",
+  "check": "(3) the hand-resolved merge is left out, its reason naming the merge sha and conflict-resolution content, not unreachability, and the rebase remedy -- [{\"workerSessionId\":\"9af0e0ec-5b50-45bd-89db-4be3",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(3) the hand-resolved merge is left out, its reason naming the merge sha and conflict-resolution content, not unreachability, and the rebase remedy -- [{\"workerSessionId\":\"0a0cc8eb-84ee-47bb-9f8e-28a6",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(3) the hand-resolved merge is left out, its reason naming the merge sha and conflict-resolution content, not unreachability, and the rebase remedy -- [{\"workerSessionId\":\"b505d4df-a560-4952-8e45-d6cd",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "64324706fff5c9a1f70565684a7d6f95a0993ba8",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-21T20:59:33.437Z"
+ },
+ {
+  "id": "m2137-a-workers-session-trailer-is-not-stripped",
+  "firstPass": "killed",
+  "scenario": "merge-batch-strips-worker-session-trailers-keeps-authorship-and-leaves-out-an-empty-message-tip",
+  "check": "(8) no landed commit carries a Claude-Session trailer -- expected false got true",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(8) no landed commit carries a Claude-Session trailer -- expected false got true",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(8) no landed commit carries a Claude-Session trailer -- expected false got true",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "64324706fff5c9a1f70565684a7d6f95a0993ba8",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-21T20:59:33.437Z"
+ },
+ {
+  "id": "m2138-stripped-session-trailers-are-not-counted",
+  "firstPass": "killed",
+  "scenario": "merge-batch-strips-worker-session-trailers-keeps-authorship-and-leaves-out-an-empty-message-tip",
+  "check": "(8) the tainted branch counts both stripped trailers and the clean branch none -- expected [2,0] got [0,0]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(8) the tainted branch counts both stripped trailers and the clean branch none -- expected [2,0] got [0,0]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(8) the tainted branch counts both stripped trailers and the clean branch none -- expected [2,0] got [0,0]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "64324706fff5c9a1f70565684a7d6f95a0993ba8",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-21T20:59:33.437Z"
+ },
+ {
+  "id": "m2139-a-tip-that-would-land-unreadable-is-landed",
+  "firstPass": "killed",
+  "scenario": "merge-batch-strips-worker-session-trailers-keeps-authorship-and-leaves-out-an-empty-message-tip",
+  "check": "the batch is ok and lands the three readable branches -- expected [true,true,true,true,false] got [true,true,true,true,true]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the batch is ok and lands the three readable branches -- expected [true,true,true,true,false] got [true,true,true,true,true]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the batch is ok and lands the three readable branches -- expected [true,true,true,true,false] got [true,true,true,true,true]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "64324706fff5c9a1f70565684a7d6f95a0993ba8",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-21T20:59:33.437Z"
+ },
+ {
+  "id": "m2140-a-form-feed-only-first-paragraph-is-predicted-blank",
+  "firstPass": "killed",
+  "scenario": "merge-batch-strips-worker-session-trailers-keeps-authorship-and-leaves-out-an-empty-message-tip",
+  "check": "the batch is ok and lands the three readable branches -- expected [true,true,true,true,false] got [true,true,true,false,false]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the batch is ok and lands the three readable branches -- expected [true,true,true,true,false] got [true,true,true,false,false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the batch is ok and lands the three readable branches -- expected [true,true,true,true,false] got [true,true,true,false,false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "64324706fff5c9a1f70565684a7d6f95a0993ba8",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-21T20:59:33.437Z"
+ }
+]

@@ -1,0 +1,6 @@
+sourceTree=9b7676e30a49dbfb5eb0aafa51396cf9f8d25e10
+completeness=UNCHECKED, a --tree run has no request to plan from
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+windows-cargo	EXIT=101	tests=450 passed, 1 failed, 0 ignored	failedTests=archive_routes::tests::on_windows_a_drive_prefixed_snapshot_id_is_refused_because_join_would_replace_the_root	fileSymlink=ok	dirSymlink=ok	junction=ok	image=win25-vs2026/20261129.326.1	git version 2.56.1.windows.1	node v22.23.5	pnpm 10.6.4	sourceTip=5e227bcbbd085d2a8584277d749a613a9886b26d	run=47599253070.1

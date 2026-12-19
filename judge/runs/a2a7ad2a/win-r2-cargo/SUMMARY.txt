@@ -1,0 +1,18 @@
+sourceTree=5990a24428843873c5c7f030b10f7df51af78dc7
+snapshotTree=c25bac6aa57f73fa9a9826e836d64065ef95a1df
+jobsPlanned=2
+mode=cargo
+tag=a2a7ad2a-r2-cargo
+oses=windows,linux
+packages=loom,loom-store,loom-gateway
+locked=true
+testFilter=boot::pin_tests::backup_guard::,a_permanent_delete_over_a_swapped_home,backup::tests::a_refused,backup::tests::an_abandoned_backup_job,home_job::tests::,a_pre_delete_backup_the_home_guard_refuses
+expectTests=boot::pin_tests::backup_guard::a_periodic_tick_after_the_home_went_away_and_back_copies_and_rotates_nothing,boot::pin_tests::backup_guard::a_periodic_tick_while_the_home_leads_elsewhere_is_refused_at_the_first_assertion,boot::pin_tests::backup_guard::a_periodic_tick_after_the_store_closed_is_refused_as_a_released_pin,boot::pin_tests::backup_guard::a_pre_purge_backup_after_the_home_went_away_and_back_is_refused_and_writes_nothing,boot::pin_tests::backup_guard::a_claim_taken_before_the_store_closed_keeps_the_home_locked_until_it_is_dropped,a_permanent_delete_over_a_swapped_home_is_refused_by_the_boots_pin_and_deletes_nothing,backup::tests::a_refused_backup_copies_nothing_and_rotates_nothing,backup::tests::a_refused_pre_purge_backup_writes_nothing_and_is_an_error,backup::tests::an_abandoned_backup_job_keeps_the_home_claimed_until_it_returns,home_job::tests::a_refused_assertion_returns_the_refusal_and_the_job_never_runs,home_job::tests::an_asserted_job_runs_and_returns_its_value,home_job::tests::a_panicking_job_fails_closed_and_releases_the_claim,home_job::tests::a_cancelled_task_is_its_own_error_and_never_a_refusal,home_job::tests::the_job_holds_the_home_claim_until_it_returns,project_routes::tests::a_pre_delete_backup_the_home_guard_refuses_refuses_the_delete_and_deletes_nothing
+expectOses=windows,linux
+coverage=PARTIAL, the listed packages or filter only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+linux-cargo	EXIT=0	tests=17 passed, 0 failed, 0 ignored	fileSymlink=ok	dirSymlink=ok	junction=ok	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=a370d457d92d9439df391e58147290b33aa5d606	run=50142692611.1
+windows-cargo	EXIT=101	tests=14 passed, 1 failed, 0 ignored	failedTests=a_permanent_delete_over_a_swapped_home_is_refused_by_the_boots_pin_and_deletes_nothing	fileSymlink=ok	dirSymlink=ok	junction=ok	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=a370d457d92d9439df391e58147290b33aa5d606	run=50142692611.1

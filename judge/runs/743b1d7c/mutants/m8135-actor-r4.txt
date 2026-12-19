@@ -1,0 +1,58 @@
+RAM-GATE FreePhysicalMemory=3633404KB min=524288KB waited=0s at 2026-12-17T10:54:29.607Z
+# MemAvailable=9931916kB min=6815744kB
+# source sha (git get-tar-commit-id of the uploaded archive): 58cbcb81ae083011d22f4ae1f14d8aa07c3a957b
+# leg: mutant  args: 
+# rustc 1.99.0 (b940084d7 2026-09-28)
+TREE BEFORE
+tree-hash-1 (sha1 of git ls-files -s): 02b34549694f7ab567f5db99388b52b7411547b1
+tree-hash-2 (sha256 of sorted per-file sha256 of crates/**/*.rs): 4e108f5019c9b163fcdf2bae7de9dad115eab3e5488b1ca99d9449fa8950d739
++ git apply -C1 --ignore-whitespace --check <home>/loom-judge/r-743b1d7c-r4/m8135.patch
++ git apply -C1 --ignore-whitespace <home>/loom-judge/r-743b1d7c-r4/m8135.patch
+ crates/loom-session/src/actor.rs | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
++ nice -n 10 cargo test -j 4 --locked -p loom-session --no-fail-fast -- --test-threads=4 started_with_the_hold
+   Compiling loom-pty v0.0.0 (<home>/loom-judge/r-743b1d7c-r4/tree/crates/loom-pty)
+   Compiling loom-session v0.0.0 (<home>/loom-judge/r-743b1d7c-r4/tree/crates/loom-session)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 9.41s
+     Running unittests src/lib.rs (<home>/loom-judge/r-743b1d7c-mutant-target/debug/deps/loom_session-96551da4167747c0)
+
+running 1 test
+test actor::tests::an_actor_started_with_the_hold_queues_every_input_until_the_resume ... FAILED
+
+failures:
+
+---- actor::tests::an_actor_started_with_the_hold_queues_every_input_until_the_resume stdout ----
+
+thread 'actor::tests::an_actor_started_with_the_hold_queues_every_input_until_the_resume' (798684) panicked at crates/loom-session/src/actor.rs:1146:9:
+assertion failed: matches!(actor.enqueue(agent("w", "held"), false),
+    Ok(EnqueueOutcome::Queued { .. }))
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    actor::tests::an_actor_started_with_the_hold_queues_every_input_until_the_resume
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 196 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p loom-session --lib`
+     Running tests/start_with.rs (<home>/loom-judge/r-743b1d7c-mutant-target/debug/deps/start_with-99c12d65182e45a4)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 23 filtered out; finished in 0.00s
+
+   Doc-tests loom_session
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: 1 target failed:
+    `-p loom-session --lib`
+EXIT=101
++ git checkout -- .
+TREE AFTER
+tree-hash-1 (sha1 of git ls-files -s): 02b34549694f7ab567f5db99388b52b7411547b1
+tree-hash-2 (sha256 of sorted per-file sha256 of crates/**/*.rs): 4e108f5019c9b163fcdf2bae7de9dad115eab3e5488b1ca99d9449fa8950d739
+GIT-DIFF-LINES=0
+EXIT=0

@@ -1,0 +1,34 @@
+chunk 21/40: 13 of 523 scenarios
+audit-surface-and-role-gate
+db-board-columns-boot-backfills-roles-once-without-moving-cards
+merge-batch-refuses-a-shallow-canonical-repo-before-assembly-and-lands-on-a-full-clone
+mcp-merge-by-a-foreign-manager-is-refused-and-never-cached
+mcp-project-configure-description-lists-only-keys-the-tool-accepts
+companion-write-routes-refuse-a-non-assistant-session
+ws-frame-size-cap-closes-an-oversized-frame-with-1009
+companion-bindings-senders-home-pairing
+e2e-board-done-window
+profiles-edit-reset-and-adopt-guards
+orch-peer-message-tools
+rest-task-crud
+setup-project-configure-update-archive
+
+(node:34093) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  audit-surface-and-role-gate  an auditor session mounts exactly the audit tools, and no other role reaches the audit router  (12 checks, 23633ms)
+PASS  db-board-columns-boot-backfills-roles-once-without-moving-cards  a board stored with no column roles gets them at the first boot over it, with no card moving: the legacy keys map to their roles, a custom board gets default landing on its first lane and terminal on its last, an override-less board stays unwritten, and the one-shot marker stops a later boot from touching another role-less board  (5 checks, 3298ms)
+PARTIAL  merge-batch-refuses-a-shallow-canonical-repo-before-assembly-and-lands-on-a-full-clone  merge_batch on a depth-limited clone refuses before the gate with canonicalRepoShallow, no fallback attempt and nothing landed, while the same two-branch batch on a full clone lands both  (7 checks, 1 SKIPPED, 44958ms)
+        ~ SKIPPED (BATCH-OK) the full-clone batch landing -- this host's git lacks merge-tree --write-tree (needs git >= 2.38)
+PASS  mcp-merge-by-a-foreign-manager-is-refused-and-never-cached  another project's manager is refused worker_merge, worker_merge_confirm and a merge_batch naming a worker it does not own, nothing lands, and the owner's own confirm afterwards lands the worker fresh instead of replaying the refusal  (8 checks, 28833ms)
+PASS  mcp-project-configure-description-lists-only-keys-the-tool-accepts  the settable-keys sentence of project_configure on the Lead and on the Setup Assistant names keys the tool accepts as top-level keys (an unknown key is the one refused with the valid-key list) and does not advertise keys it refuses: sessionEnv on the Setup Assistant and harness on the Lead  (16 checks, 9068ms)
+PASS  companion-write-routes-refuse-a-non-assistant-session  the companion bindings, allowed-senders and pairing writes refuse a worker session with 400 and an unknown session with 404, write nothing, and still accept an assistant session  (10 checks, 5004ms)
+PASS  ws-frame-size-cap-closes-an-oversized-frame-with-1009  a /ws/fleet or /ws/term frame over 8 MiB is closed 1009 and its payload never acted on, a frame just under it is processed and the socket stays open, and the daemon serves a new socket afterwards  (9 checks, 6160ms)
+PASS  companion-bindings-senders-home-pairing  a chat binding needs a companion, a channel, a numeric DM chat id and a scope, a route binds once, allowed senders and pairing codes validate, and a home needs a live binding  (33 checks, 4639ms)
+PASS  e2e-board-done-window  GET board?doneLimit=N windows only the done lane, reports the true doneTotal and effective doneLimit, and fails open on garbage  (11 checks, 133ms)
+PASS  profiles-edit-reset-and-adopt-guards  a bundled profile edit is validated and marks it customized, reset restores it, and bundled-only operations refuse a user profile  (21 checks, 1141ms)
+PASS  orch-peer-message-tools  peer tools appear only once the owner links two projects; a manager messages its linked peer, cannot reach an unlinked, unknown or own project, and reads delivery status only for its own messages  (12 checks, 13938ms)
+PASS  rest-task-crud  task create/get/move/validation/delete  (10 checks, 41ms)
+PASS  setup-project-configure-update-archive  project_configure merges and guards the agent config tier, project_update is atomic, and project_archive refuses the reserved home  (27 checks, 4744ms)
+
+13/13 scenarios green, 181 checks, 1 skipped, 0 engines outlived a stop, 0 engines stuck
+CHUNK 21/40 EXIT=0

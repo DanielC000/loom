@@ -1,0 +1,36 @@
+RAM-GATE FreePhysicalMemory=2996616KB min=2621440KB waited=0s at 2026-12-09T12:50:45.683Z
+[diag] rt-red-check: kept <home>\AppData\Local\Temp\rts-k08Rx8\rt-red-check-1796820647357.log
+[diag] rt-thrown: kept <home>\AppData\Local\Temp\rts-k08Rx8\rt-thrown-1796820647369.log
+[diag] rt-no-checks: kept <home>\AppData\Local\Temp\rts-k08Rx8\rt-no-checks-1796820647379.log
+[diag] rt-red-check: kept <home>\AppData\Local\Temp\rts-k08Rx8\rt-red-check-1796820649109.log
+[diag] rt-thrown: kept <home>\AppData\Local\Temp\rts-k08Rx8\rt-thrown-1796820649114.log
+[diag] rt-no-checks: kept <home>\AppData\Local\Temp\rts-k08Rx8\rt-no-checks-1796820649121.log
+[diag] rt-teardown-only: kept <home>\AppData\Local\Temp\rts-k08Rx8\rt-teardown-only-1796820649133.log
+[diag] rt-leak: kept <home>\AppData\Local\Temp\rts-k08Rx8\rt-leak-1796820652561.log
+[diag] rt-leak: kept <home>\AppData\Local\Temp\rts-k08Rx8\rt-leak-1796820654281.log
+[diag] rt-leak: kept <home>\AppData\Local\Temp\rts-k08Rx8\rt-leak-1796820656021.log
+[diag] rt-leak: kept <home>\AppData\Local\Temp\rts-k08Rx8\rt-leak-1796820657736.log
+[diag] rt-leak: kept <home>\AppData\Local\Temp\rts-k08Rx8\rt-leak-1796820659459.log
+[diag] rt-leak: kept <home>\AppData\Local\Temp\rts-k08Rx8\rt-leak-1796820661186.log
+[diag] rt-leak: kept <home>\AppData\Local\Temp\rts-k08Rx8\rt-leak-1796820662889.log
+[diag] rt-leak: kept <home>\AppData\Local\Temp\rts-k08Rx8\rt-leak-1796820664620.log
+[diag] rt-leak: kept <home>\AppData\Local\Temp\rts-k08Rx8\rt-leak-1796820666357.log
+[diag] rt-leak: kept <home>\AppData\Local\Temp\rts-k08Rx8\rt-leak-1796820668089.log
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: tier 3: a leak that repeats stays red
+
+true !== false
+
+    at file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/908e11b13554/judge/tools/runner-teardown-selftest.mjs:75:8 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: true,
+  expected: false,
+  operator: 'strictEqual'
+}
+
+Node.js v22.16.0
+EXIT=1

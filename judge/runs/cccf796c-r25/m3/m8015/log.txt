@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=10177944KB min=2621440KB waited=0s at 2026-12-17T09:30:09.701Z
+OK   m8015-duplicate-report-files-a-card-without-pairs-r25  exit=1  killed (rule-3 confirmed) by db-the-memory-duplicate-ticker-files-one-card-updates-it-in-place-keeps-a-closed-pairs-reviewed-and-resurfaces-an-edited-pair: x (6) a corpus with no near-duplicate pair files no card although a sweep finished -- expected [] got [{"id":"3cf8179b-135c-4ab2-97d8-7cdb775812f5","p  52s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

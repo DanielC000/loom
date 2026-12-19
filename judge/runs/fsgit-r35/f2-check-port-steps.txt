@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=3435636KB min=2621440KB waited=32s at 2026-12-12T15:46:41.223Z
+(node:23356) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+port-steps.json and the per-step counts in port-order.md are current (1293 scenarios)
+EXIT=0

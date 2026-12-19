@@ -1,0 +1,16 @@
+RAM-GATE FreePhysicalMemory=2774132KB min=524288KB waited=0s at 2026-12-08T20:50:46.059Z
+judgebox run, commit eead8b4d307bc8b378ec4367ab5f3614d1b56770 tree fe8f4ef3d1f81df03a766163e3a2c99da5d05999 (card f11011ce, leg mutants-fix2, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3400 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/f11011ce/mutants-fix2.json m6581
+MEM MemAvailable: 10671820 kB
+== control (unmutated): loom lib an_errno_libuv_does_not_list  ran=1 failed=0
+== m6581 estale-is-given-a-name-libuv-does-not-list  file=crates/loom/src/spawn/node_code.rs  filter=an_errno_libuv_does_not_list
+-  (libc::ETXTBSY, "ETXTBSY"), (libc::EXDEV, "EXDEV"),
++  (libc::ETXTBSY, "ETXTBSY"), (libc::EXDEV, "EXDEV"), (libc::ESTALE, "ESTALE"),
+m6581 KILLED ran=1 failed=1
+test spawn::node_code::tests::an_errno_libuv_does_not_list_reads_as_nodes_unknown_system_error ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 252 filtered out; finished in 0.00s
+thread 'spawn::node_code::tests::an_errno_libuv_does_not_list_reads_as_nodes_unknown_system_error' (744123) panicked at crates/loom/src/spawn/node_code/tests.rs:62:5:
+  left: Some("ESTALE")
+ right: Some("Unknown system error -116")
+EXIT-mutants-fix2=0
+EXIT=0

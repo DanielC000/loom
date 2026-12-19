@@ -1,0 +1,25 @@
+RAM-GATE FreePhysicalMemory=2353228KB min=524288KB waited=0s at 2026-12-11T00:46:49.450Z
+judgebox run, commit 2e0e4684bf6aba1ae8521b9687a156973a777f17 tree 07ad39c60a86187dedde8e734e96eead32a17209 (card 14015517, leg mutants2, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 10393164 kB
+== control (unmutated): loom-contract lib a_mark_of_every_kind  ran=1 failed=0
+== m6953 the-table-is-not-read-after-nfkd  file=crates/loom-contract/src/current_plan/neutralise.rs  filter=a_mark_of_every_kind
+-              out.push(confusable(u).unwrap_or(if is_non_ascii_open_punct(u) { '[' } else { u }));
++              out.push(if is_non_ascii_open_punct(u) { '[' } else { u });
+m6953 KILLED ran=1 failed=1
+test current_plan::neutralise::tests::a_mark_of_every_kind_and_a_confusable_found_only_after_nfkd_are_seen_through ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 388 filtered out; finished in 0.00s
+thread 'current_plan::neutralise::tests::a_mark_of_every_kind_and_a_confusable_found_only_after_nfkd_are_seen_through' (2102047) panicked at crates/loom-contract/src/current_plan/neutralise/tests.rs:269:5:
+  left: "[¹oom:x]"
+ right: "\\[¹oom:x]"
+== control (unmutated): loom-contract lib text_that_is_not_a_frame_round_trips  ran=1 failed=0
+== m6954 an-ascii-open-paren-is-opening-punctuation-too  file=crates/loom-contract/src/current_plan/neutralise.rs  filter=text_that_is_not_a_frame_round_trips
+-      !c.is_ascii() && get_general_category(c) == GeneralCategory::OpenPunctuation
++      get_general_category(c) == GeneralCategory::OpenPunctuation
+m6954 KILLED ran=1 failed=1
+test current_plan::neutralise::tests::text_that_is_not_a_frame_round_trips_byte_for_byte ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 388 filtered out; finished in 0.00s
+thread 'current_plan::neutralise::tests::text_that_is_not_a_frame_round_trips_byte_for_byte' (2103623) panicked at crates/loom-contract/src/current_plan/neutralise/tests.rs:92:5:
+  left: "計画 — café naïve ﬁnal ﬂow ① ½ … Ａ 한국어 😀 [looming] \\(loom:x) [loom] a:b rn\n\tindented [x]"
+ right: "計画 — café naïve ﬁnal ﬂow ① ½ … Ａ 한국어 😀 [looming] (loom:x) [loom] a:b rn\n\tindented [x]"
+EXIT-mutants2=0
+EXIT=0

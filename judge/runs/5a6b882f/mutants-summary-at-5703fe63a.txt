@@ -1,0 +1,79 @@
+RAM-GATE FreePhysicalMemory=5066880KB min=524288KB waited=0s at 2026-12-16T01:15:59.461Z
+judgebox run, commit 5703fe63a46ddc5861acbcece5a7f9851b223b1b tree f109d734e23f3eb8cfcc8354216b0b61bd5da770 (card 5a6b882f, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 11168416 kB
+== control (unmutated): loom lib scheduler::boot_tests  ran=5 failed=0
+== m5a601 M1-boot-never-starts-the-runner  file=crates/loom/src/scheduler/boot.rs  filter=scheduler::boot_tests
+-      Booted::Running(scheduler.start(settings.interval()))
++      drop(scheduler);
+    Booted::Disabled
+m5a601 KILLED ran=5 failed=2
+test scheduler::boot_tests::a_due_schedule_fires_a_live_manager_through_the_start_context_the_resume_service_and_the_host_main_builds ... FAILED
+test scheduler::boot_tests::an_enabled_boot_with_no_gates_starts_nothing_and_a_disabled_one_starts_nothing_either ... FAILED
+test result: FAILED. 3 passed; 2 failed; 0 ignored; 0 measured; 1009 filtered out; finished in 10.49s
+thread 'scheduler::boot_tests::a_due_schedule_fires_a_live_manager_through_the_start_context_the_resume_service_and_the_host_main_builds' (2681973) panicked at crates/loom/src/scheduler/boot_tests.rs:196:49:
+thread 'scheduler::boot_tests::an_enabled_boot_with_no_gates_starts_nothing_and_a_disabled_one_starts_nothing_either' (2681974) panicked at crates/loom/src/scheduler/boot_tests.rs:142:50:
+== control (unmutated): loom lib scheduler::stop_tests  ran=6 failed=0
+== m5a602 M2-stop-returns-without-joining-the-runner  file=crates/loom/src/scheduler/boot.rs  filter=scheduler::stop_tests
+-          let mut forced = pin!(forced);
++          let mut forced = pin!(forced);
+        if self.control.close_if_idle().is_ok() || true {
+            return StopEnd::Joined;
+        }
+m5a602 KILLED ran=6 failed=6
+test scheduler::stop_tests::a_pass_at_a_read_only_point_is_aborted_when_the_bound_lapses_and_the_runner_opens_no_window_after ... FAILED
+test scheduler::stop_tests::a_second_request_before_the_bound_also_abandons_a_claimed_start_and_aborts_nothing ... FAILED
+test scheduler::stop_tests::a_second_stop_request_abandons_a_claimed_start_and_leaves_it_pending ... FAILED
+thread 'scheduler::stop_tests::a_pass_at_a_read_only_point_is_aborted_when_the_bound_lapses_and_the_runner_opens_no_window_after' (2683224) panicked at crates/loom/src/scheduler/stop_tests.rs:72:5:
+  left: Joined
+ right: Aborted
+thread 'scheduler::stop_tests::a_second_request_before_the_bound_also_abandons_a_claimed_start_and_aborts_nothing' (2683225) panicked at crates/loom/src/scheduler/stop_tests.rs:115:5:
+== m5a603 M3-stop-aborts-the-pass-inside-the-claim-to-event-window  file=crates/loom/src/scheduler/control.rs  filter=scheduler::stop_tests
+-          if let Some(claimed) = &state.window {
++          if let Some(claimed) = state.window.as_ref().filter(|_| false) {
+m5a603 KILLED ran=6 failed=4
+test scheduler::stop_tests::a_second_stop_request_abandons_a_claimed_start_and_leaves_it_pending ... FAILED
+test scheduler::stop_tests::a_stop_with_only_its_first_request_does_not_return_while_a_claimed_start_is_in_flight ... FAILED
+test scheduler::stop_tests::a_second_request_before_the_bound_also_abandons_a_claimed_start_and_aborts_nothing ... FAILED
+thread 'scheduler::stop_tests::a_second_stop_request_abandons_a_claimed_start_and_leaves_it_pending' (2683687) panicked at crates/loom/src/scheduler/stop_tests.rs:102:5:
+thread 'scheduler::stop_tests::a_stop_with_only_its_first_request_does_not_return_while_a_claimed_start_is_in_flight' (2683688) panicked at crates/loom/src/scheduler/stop_tests.rs:86:5:
+thread 'scheduler::stop_tests::a_second_request_before_the_bound_also_abandons_a_claimed_start_and_aborts_nothing' (2683686) panicked at crates/loom/src/scheduler/stop_tests.rs:115:5:
+  left: Aborted
+== m5a604 M4-stop-never-cancels-the-runner  file=crates/loom/src/scheduler/boot.rs  filter=scheduler::stop_tests
+-          self.cancel.cancel();
++          let _ = &self.cancel;
+m5a604 KILLED ran=6 failed=2
+test scheduler::stop_tests::a_pass_at_a_read_only_point_is_aborted_when_the_bound_lapses_and_the_runner_opens_no_window_after ... FAILED
+test scheduler::stop_tests::after_a_stop_no_further_slot_is_claimed_and_the_abandoned_start_still_files_its_event_when_it_ends ... FAILED
+test result: FAILED. 4 passed; 2 failed; 0 ignored; 0 measured; 1008 filtered out; finished in 2.54s
+thread 'scheduler::stop_tests::a_pass_at_a_read_only_point_is_aborted_when_the_bound_lapses_and_the_runner_opens_no_window_after' (2684241) panicked at crates/loom/src/scheduler/stop_tests.rs:73:5:
+thread 'scheduler::stop_tests::after_a_stop_no_further_slot_is_claimed_and_the_abandoned_start_still_files_its_event_when_it_ends' (2684246) panicked at crates/loom/src/scheduler/stop_tests.rs:214:5:
+== m5a605 M5-boot-starts-the-runner-without-gates-on-a-stand-in  file=crates/loom/src/scheduler/boot.rs  filter=scheduler::boot_tests
+-      let Some(Gates { pause, usage }) = gates else {
++      let Some(Gates { pause, usage }) = gates.or_else(|| { struct StandIn; impl PauseControl for StandIn { fn is_paused(&self, _: &str) -> bool { false } fn is_globally_paused(&self) -> bool { false } } impl UsageGate for StandIn { fn is_limited(&self) -> bool { false } } Some(Gates { pause: Arc::new(StandIn), usage: Arc::new(StandIn) }) }) else {
+m5a605 KILLED ran=5 failed=1
+test scheduler::boot_tests::an_enabled_boot_with_no_gates_starts_nothing_and_a_disabled_one_starts_nothing_either ... FAILED
+test result: FAILED. 4 passed; 1 failed; 0 ignored; 0 measured; 1009 filtered out; finished in 1.77s
+thread 'scheduler::boot_tests::an_enabled_boot_with_no_gates_starts_nothing_and_a_disabled_one_starts_nothing_either' (2684781) panicked at crates/loom/src/scheduler/boot_tests.rs:138:5:
+== m5a606 M6-a-second-stop-request-no-longer-ends-the-in-window-wait  file=crates/loom/src/scheduler/boot.rs  filter=scheduler::stop_tests
+-                  () = &mut forced => {}
++  
+m5a606 KILLED ran=6 failed=1
+test scheduler::stop_tests::a_second_stop_request_abandons_a_claimed_start_and_leaves_it_pending ... FAILED
+test result: FAILED. 5 passed; 1 failed; 0 ignored; 0 measured; 1008 filtered out; finished in 3.66s
+thread 'scheduler::stop_tests::a_second_stop_request_abandons_a_claimed_start_and_leaves_it_pending' (2685396) panicked at crates/loom/src/scheduler/stop_tests.rs:105:52:
+== m5a607 M7-the-pass-never-opens-its-window  file=crates/loom/src/scheduler.rs  filter=scheduler::stop_tests
+-              let Some(_window) = self.control.enter(claimed) else { break };
++              let _window = &claimed;
+m5a607 KILLED ran=6 failed=1
+test scheduler::stop_tests::after_a_stop_no_further_slot_is_claimed_and_the_abandoned_start_still_files_its_event_when_it_ends ... FAILED
+test result: FAILED. 5 passed; 1 failed; 0 ignored; 0 measured; 1008 filtered out; finished in 1.39s
+thread 'scheduler::stop_tests::after_a_stop_no_further_slot_is_claimed_and_the_abandoned_start_still_files_its_event_when_it_ends' (2686402) panicked at crates/loom/src/scheduler/stop_tests.rs:212:9:
+== m5a608 M8-the-inner-pass-is-never-tracked-so-an-abort-detaches-it  file=crates/loom/src/scheduler.rs  filter=scheduler::stop_tests
+-              self.control.track_pass(pass.abort_handle());
++  
+m5a608 KILLED ran=6 failed=1
+test scheduler::stop_tests::a_stop_with_the_pass_before_any_claim_aborts_it_and_claims_nothing ... FAILED
+test result: FAILED. 5 passed; 1 failed; 0 ignored; 0 measured; 1008 filtered out; finished in 39.01s
+thread 'scheduler::stop_tests::a_stop_with_the_pass_before_any_claim_aborts_it_and_claims_nothing' (2689093) panicked at crates/loom/src/scheduler/stop_tests.rs:238:9:
+EXIT-mutants=0
+EXIT=0

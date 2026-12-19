@@ -1,0 +1,19 @@
+judge: target=unset elements=2 daemon=C:\Program Files\nodejs\node.exe <home>\.loom-worktrees\c36e8691-44d8-44ae-91ed-1bae3c632b33\rust-port\79193176150c\packages\daemon\.judge-mutant-m6521-the-batch-ignores-a-failed-resumed-step\index.js
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+        > callSettled b1-fsgit-r29-batch-retry.mjs:108<-runner.mjs:280 merge_batch: answered 7445ms
+FAIL  merge-batch-lands-nothing-when-the-step-resumed-after-a-passing-retry-fails  a three-step gate whose retry passes but whose resumed third step fails refuses the batch with the rescued-then-rejected warning and lands nothing  (5 checks, 55458ms)
+        x the batch is refused although its retry passed, naming its op, and records the retry as passed -- expected [false,"string","flaky-batch-mid2",true] got [true,"string","flaky-batch-mid2",true]
+        x the settled op failed and its warning says rescued, then rejected (never a weaker pass) -- expected ["fail",false,"⚠ RESCUED, THEN REJECTED: the first gate attempt's own failure was rescued — retrying 'flaky-batch-mid2' in isolation passed — but the gate is REJECTED anyway: a step the original run's own '&&' chain never reached was resumed afterward and failed for real. This is a genuine rejection got ["pass",true,"⚠ WEAKER PASS: the first gate attempt failed; passed only after retrying 'flaky-batch-mid2' in isolation once. The cause is not established by this signal alone — plausible explanations include a timeout kill, host contention, an order-dependent/cross-test-pollution bug, or a flake; re
+        x the history row records the rejection of a batch of 2 with the passed retry -- expected ["d9cb38ce-25eb-495c-be5e-4380605b119d",false,true,2,"flaky-batch-mid2",true] got ["d9cb38ce-25eb-495c-be5e-4380605b119d",true,true,2,"flaky-batch-mid2",true]
+        x main did not move -- expected "82b4cc0f28784e2433ca799ed61a28397aa378ad" got "9a3c085db5845264c863055cf4e87cb48b7abebe"
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 5 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:23460) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] merge-batch-lands-nothing-when-the-step-resumed-after-a-passing-retry-fails: kept <home>\AppData\Local\Temp\judge-failures\merge-batch-lands-nothing-when-the-step-resumed-after-a-passing-retry-fails-1796752356878.log
+
+EXIT=1

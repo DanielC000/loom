@@ -1,0 +1,7 @@
+{
+  "mode": "full",
+  "oses": ["linux", "windows"],
+  "shards": 40,
+  "tag": "cc94a065-sync-full",
+  "retention_days": 7
+}

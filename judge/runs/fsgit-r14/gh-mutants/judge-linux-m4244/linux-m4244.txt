@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=14704100KB min=2621440KB waited=0s at 2026-12-03T05:45:14.753Z
+OK   m4244-the-adopt-leaves-a-pristine-reference-file-where-it-was  exit=1  killed (rule-3 confirmed) by skill-adopt-writes-the-resolved-text-and-advances-a-pristine-reference-file-and-a-second-adopt-answers-409: x (adopt, resolved text) the stored SKILL.md is the resolved text and the pristine reference file advanced to the shipped one -- expected ["---\nname:  9s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

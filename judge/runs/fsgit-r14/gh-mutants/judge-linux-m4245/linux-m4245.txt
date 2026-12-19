@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=14697116KB min=2621440KB waited=0s at 2026-12-03T05:46:39.896Z
+OK   m4245-the-session-gets-a-symlink-to-the-store-copy-not-a-copy  exit=1  killed (rule-3 confirmed) by skills-a-session-gets-its-own-copy-of-each-skill-so-removing-the-working-directory-copies-leaves-the-store-whole: x (copy) the placed skill is a real directory holding a real SKILL.md, not a symlink or junction -- expected [true,false,true] got [false,true,true]  17s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

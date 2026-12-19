@@ -1,0 +1,13 @@
+RAM-GATE FreePhysicalMemory=5350636KB min=524288KB waited=1s at 2026-12-03T12:07:48.713Z
+(node:50204) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+        > callSettled b1-merge.mjs:110<-runner.mjs:280 worker_merge_confirm: answered 8986ms
+        > callSettled b1-merge.mjs:112<-runner.mjs:280 merge_batch: went pending (op 3add4df0-bab1-435f-82b7-adf2beafcd0a) 12566ms
+        > callSettled b1-merge.mjs:125<-runner.mjs:280 merge_batch: went pending (op 1b029dd5-5501-40f8-ab0f-35decd35e087) 12608ms
+PASS  batch-merge-red-gate-conflict-drop-order-and-authorship  merge_batch lands several branches in order without squashing, keeps each author and commit subject, drops a conflicting branch, and a red gate leaves main untouched  (9 checks, 152642ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+1/1 scenarios green, 9 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+EXIT=0

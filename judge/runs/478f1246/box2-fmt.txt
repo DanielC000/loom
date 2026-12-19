@@ -1,0 +1,6 @@
+RAM-GATE FreePhysicalMemory=4007540KB min=524288KB waited=0s at 2026-12-16T16:21:08.807Z
+judgebox run, commit 491b4c9c86a2e5c71516fdb676e13f5fb9af0979 (card 478f1246, leg fmt idle 100, --locked, nice 10, TMPDIR outside the checkout)
+/dev/nvme0n1p2  468G  351G   94G  79% /
+MEM MemAvailable: 11126700 kB
+EXIT-fmt=0
+EXIT=0

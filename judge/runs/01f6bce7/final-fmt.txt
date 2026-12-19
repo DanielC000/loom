@@ -1,0 +1,137 @@
+RAM-GATE FreePhysicalMemory=1108312KB min=524288KB waited=0s at 2026-12-12T18:31:16.992Z
+judgebox run, commit 7b626e1cbabf6693d095b49ea6c1ac425a7613a7 tree 0359f5222e72781279b1f9887d364e5141a06a46 (card 01f6bce7, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: cargo fmt --all -- --check
+MEM MemAvailable: 11183804 kB
+Diff in <home>/loom-judge/01f6bce7-fmt-4558/crates/loom-mcp/src/question_ask/tests.rs:188:
+     let ok = w.ask(json!({ "title": "T", "body": "b", "type": "permission", "action": "deploy", "scope": "once", "expiresAt": "2027-01-01T00:00:00.000Z",
+         "fulfillmentTarget": { "profileId": "p1", "key": "k", "expectedValue": null }, "options": ["x"] })).await;
+     let row = w.question(&id_of(&ok)).await;
+-    assert_eq!((row[0].as_deref(), row[4].as_deref(), row[7].as_deref(), row[8].as_deref()), (Some("pending"), None, Some("deploy"), Some("once")));
++    assert_eq!(
++        (row[0].as_deref(), row[4].as_deref(), row[7].as_deref(), row[8].as_deref()),
++        (Some("pending"), None, Some("deploy"), Some("once"))
++    );
+     assert_eq!(row[11].as_deref(), Some(r#"{"profileId":"p1","key":"k","expectedValue":null}"#));
+ }
+ 
+Diff in <home>/loom-judge/01f6bce7-fmt-4558/crates/loom-mcp/src/question_ask/tests.rs:228:
+     }
+     let out = w.ask(json!({ "title": "n7", "body": "b", "type": "notice" })).await;
+     assert!(
+-        out["error"].as_str().unwrap().starts_with("notice rate limit reached: 6 notice(s) per hour per agent lineage (you've already filed 6 in the last hour)"),
++        out["error"]
++            .as_str()
++            .unwrap()
++            .starts_with("notice rate limit reached: 6 notice(s) per hour per agent lineage (you've already filed 6 in the last hour)"),
+         "{out}"
+     );
+     assert_eq!(w.rows("SELECT id FROM questions WHERE type = 'notice'").await.len(), 6);
+Diff in <home>/loom-judge/01f6bce7-fmt-4558/crates/loom-mcp/src/question_ask/tests.rs:256:
+     assert_eq!(w.question(&id_of(&ok)).await[9].as_deref(), Some("MY_TOKEN"));
+     let out = w.ask(json!({ "title": "key", "body": "b", "type": "credential", "envVar": "PATH" })).await;
+     let error = out["error"].as_str().unwrap();
+-    assert!(error.starts_with("envVar \"PATH\" is not a valid credential env-var name — it must match ^[A-Za-z_][A-Za-z0-9_]*$ and must not be "), "{error}");
+-    assert!(error.ends_with(" (load-bearing, host-launch, native/JS code-injection, billing/API-redirect, or network-interception names)"), "{error}");
++    assert!(
++        error.starts_with(
++            "envVar \"PATH\" is not a valid credential env-var name — it must match ^[A-Za-z_][A-Za-z0-9_]*$ and must not be "
++        ),
++        "{error}"
++    );
++    assert!(
++        error.ends_with(" (load-bearing, host-launch, native/JS code-injection, billing/API-redirect, or network-interception names)"),
++        "{error}"
++    );
+     let ignored = w.ask(json!({ "title": "k", "body": "b", "type": "input", "envVar": "PATH" })).await;
+     assert_eq!(w.question(&id_of(&ignored)).await[9], None, "a non-credential drops the variable, validated or not");
+ }
+Diff in <home>/loom-judge/01f6bce7-fmt-4558/crates/loom-mcp/src/question_ask/tests.rs:267:
+     let w = world().await;
+     let target = json!({ "connection": { "name": "gh", "host": "api.github.com" }, "binding": { "profileId": "p1" } });
+     let ok = w.ask(json!({ "title": "k", "body": "b", "type": "credential", "provisionTo": target })).await;
+-    assert_eq!(w.question(&id_of(&ok)).await[10].as_deref(), Some(r#"{"connection":{"name":"gh","host":"api.github.com"},"binding":{"profileId":"p1"}}"#));
++    assert_eq!(
++        w.question(&id_of(&ok)).await[10].as_deref(),
++        Some(r#"{"connection":{"name":"gh","host":"api.github.com"},"binding":{"profileId":"p1"}}"#)
++    );
+     let blank_host = json!({ "connection": { "name": "gh", "host": " " } });
+     let out = w.ask(json!({ "title": "k", "body": "b", "type": "credential", "provisionTo": blank_host })).await;
+     assert_eq!(out["error"], "provisionTo.connection requires non-empty `name` and `host`");
+Diff in <home>/loom-judge/01f6bce7-fmt-4558/crates/loom-mcp/src/question_ask/tests.rs:274:
+     let blank_profile = json!({ "connection": { "name": "gh", "host": "h" }, "binding": { "profileId": "" } });
+     let out = w.ask(json!({ "title": "k", "body": "b", "type": "credential", "provisionTo": blank_profile })).await;
+     assert_eq!(out["error"], "provisionTo.binding requires a non-empty `profileId`");
+-    let out = w.try_ask_as(SessionRole::Worker, json!({ "title": "k", "body": "b", "type": "credential", "provisionTo": target })).await.unwrap();
++    let out =
++        w.try_ask_as(SessionRole::Worker, json!({ "title": "k", "body": "b", "type": "credential", "provisionTo": target })).await.unwrap();
+     assert_eq!(out["error"], "provisionTo (auto-provisioning) is restricted to manager/platform roles");
+     let dropped = w.ask(json!({ "title": "k", "body": "b", "type": "input", "provisionTo": target })).await;
+     assert_eq!(w.question(&id_of(&dropped)).await[10], None, "a non-credential drops the target");
+Diff in <home>/loom-judge/01f6bce7-fmt-4558/crates/loom-mcp/src/question_ask/tests.rs:343:
+     for (target, error) in [
+         ("foreign-q", "you may only cancel a request asked by your own agent lineage — not another agent's"),
+         ("nope", "question not found"),
+-        (answered.as_str(), "cannot cancel — this request was just answered; call question_pull to get the answer instead of discarding it"),
++        (
++            answered.as_str(),
++            "cannot cancel — this request was just answered; call question_pull to get the answer instead of discarding it",
++        ),
+     ] {
+         let out = w.ask(json!({ "title": "new", "body": "b", "supersedes": target })).await;
+         assert_eq!(out["supersede"], json!({ "error": error }), "{target}");
+Diff in <home>/loom-judge/01f6bce7-fmt-4558/crates/loom-mcp/src/question_ask.rs:223:
+     let snapshot = store.task_context(who.project_id().to_owned()).await.map_err(|e| store_error(&e))?;
+     let found = snapshot.map(|s| match s.graph.resolve(reference) {
+         IdMatch::Found(task) => Ok(task.id.clone()),
+-        IdMatch::Ambiguous(ids) => Err(format!(
+-            "ambiguous task id-prefix '{reference}' — it matches {}; pass more characters or the full id",
+-            ids.join(", ")
+-        )),
++        IdMatch::Ambiguous(ids) => {
++            Err(format!("ambiguous task id-prefix '{reference}' — it matches {}; pass more characters or the full id", ids.join(", ")))
++        }
+         IdMatch::None => Err(none_text(reference)),
+     });
+     Ok(found.unwrap_or_else(|| Err(none_text(reference))))
+Diff in <home>/loom-judge/01f6bce7-fmt-4558/crates/loom-mcp/src/question_ask.rs:268:
+         None => None,
+     };
+     if a.attachments.as_ref().is_some_and(|list| !list.is_empty()) {
+-        return Ok(refusal("attachments are not supported by this build yet — file the ask without `attachments` and name the files in the body"));
++        return Ok(refusal(
++            "attachments are not supported by this build yet — file the ask without `attachments` and name the files in the body",
++        ));
+     }
+     let question = row(&a, kind, who, task_id, now);
+     store.question_insert(question.clone()).await.map_err(|e| store_error(&e))?;
+Diff in <home>/loom-judge/01f6bce7-fmt-4558/crates/loom-store/src/question_insert/tests.rs:42:
+         .unwrap();
+     assert_eq!(
+         row,
+-        ("s".into(), "permission".into(), "pending".into(), Some(r#"["a"]"#.into()), Some("deploy".into()), None, "2026-01-01T00:00:00.000Z".into())
++        (
++            "s".into(),
++            "permission".into(),
++            "pending".into(),
++            Some(r#"["a"]"#.into()),
++            Some("deploy".into()),
++            None,
++            "2026-01-01T00:00:00.000Z".into()
++        )
+     );
+ }
+ 
+Diff in <home>/loom-judge/01f6bce7-fmt-4558/crates/loom-store/src/question_insert/tests.rs:69:
+     insert(&conn, &question("another-agent", "other", "notice", "2026-01-01T01:30:00.000Z")).unwrap();
+     conn.execute("UPDATE questions SET state = 'consumed' WHERE id = 'successor'", []).unwrap();
+     let agent: String = conn.query_row("SELECT agent_id FROM sessions WHERE id = 'old'", [], |r| r.get(0)).unwrap();
+-    assert_eq!(count_recent_notices(&conn, &agent, cutoff).unwrap(), 2, "the cutoff itself counts, a consumed notice counts, another agent's does not");
++    assert_eq!(
++        count_recent_notices(&conn, &agent, cutoff).unwrap(),
++        2,
++        "the cutoff itself counts, a consumed notice counts, another agent's does not"
++    );
+ }
+ 
+EXIT-fmt=1
+EXIT=1

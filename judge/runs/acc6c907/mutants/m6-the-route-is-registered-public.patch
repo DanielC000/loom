@@ -1,0 +1,8 @@
+diff --git a/crates/loom-gateway/src/lib.rs b/crates/loom-gateway/src/lib.rs
+--- a/crates/loom-gateway/src/lib.rs
++++ b/crates/loom-gateway/src/lib.rs
+@@ -179,3 +179,3 @@
+         .route(Tier::Human, Verb::Post, "/api/orchestration/resume", orchestration_routes::resume)
+-        .route(Tier::Human, Verb::Post, "/api/orchestration/kill", orchestration_routes::kill)
++        .route(Tier::Public, Verb::Post, "/api/orchestration/kill", orchestration_routes::kill)
+         .route(Tier::Public, Verb::Get, "/api/orchestration/status", orchestration_routes::status)

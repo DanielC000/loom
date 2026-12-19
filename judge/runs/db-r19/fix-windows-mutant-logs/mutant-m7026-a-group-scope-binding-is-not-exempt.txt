@@ -1,0 +1,16 @@
+judge: target=unset elements=2 daemon=C:\Program Files\nodejs\node.exe <home>\.loom-worktrees\c36e8691-44d8-44ae-91ed-1bae3c632b33\rust-port\798d6b709cc6\packages\daemon\.judge-mutant-m7026-a-group-scope-binding-is-not-exempt\index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+FAIL  db-companion-boot-flags-a-legacy-unflagged-dm-binding-of-a-non-private-shaped-chat-and-spares-the-others  a daemon booted over legacy telegram binding rows written unflagged flags the dm row with a negative chat id and the dm row with a non-numeric chat id, on the first boot and still on the next, and leaves a positive dm row and a negative group-scope row unflagged  (7 checks, 6384ms)
+        x setting each row's chat as its home is refused naming the flag for the two flagged rows and accepted for the positive dm row and the group-scope row -- expected [[200,null],[200,null],[400,"(channel=telegram, chatId=-1009990001112) on session 7b1bb105 is flagged non-private — delivery to it is refused; if this is genuinely a shared chat, re-bind it with scope \"group\" (re-submitting the same scope will not clear the flag); otherwise remove and re-add this  got [[200,null],[400,"home chatId must be a numeric Telegram chat id (got \"-1002223334445\") — Telegram private chat ids are always numbers"],[400,"(channel=telegram, chatId=-1009990001112) on session 7b1bb105 is flagged non-private — delivery to it is refused; if this is genuinely a shared chat, re-bi
+        x and the same four home writes answer the same way after the next boot -- expected [[200,null],[200,null],[400,"(channel=telegram, chatId=-1009990001112) on session 7b1bb105 is flagged non-private — delivery to it is refused; if this is genuinely a shared chat, re-bind it with scope \"group\" (re-submitting the same scope will not clear the flag); otherwise remove and re-add this  got [[200,null],[400,"home chatId must be a numeric Telegram chat id (got \"-1002223334445\") — Telegram private chat ids are always numbers"],[400,"(channel=telegram, chatId=-1009990001112) on session 7b1bb105 is flagged non-private — delivery to it is refused; if this is genuinely a shared chat, re-bi
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 7 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:26616) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] db-companion-boot-flags-a-legacy-unflagged-dm-binding-of-a-non-private-shaped-chat-and-spares-the-others: kept <home>\AppData\Local\Temp\judge-failures\db-companion-boot-flags-a-legacy-unflagged-dm-binding-of-a-non-private-shaped-ch-1797052345279.log
+
+EXIT=1

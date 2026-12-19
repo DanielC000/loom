@@ -1,0 +1,12 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  rest-session-rate-limit-clear-drops-the-park-and-the-latch-and-is-safe-on-any-session  POST /api/sessions/:id/rate-limit/clear on a parked live manager answers 200 with its park and give-up deadline and last error cleared and drops the global latch, on an unparked session is a harmless 200 and on an unknown id a 404, and POST /api/usage/clear-hold with nothing left parked answers cleared with zero resumed and removes the latch  (9 checks, 9985ms)
+        x (A) the clear answers 200 with the park and the deadline cleared on the response and in the list -- expected [200,null,null,null,null] got [200,"2026-11-20T09:26:35.000Z",null,"2026-11-20T09:26:35.000Z",null]
+        x (A) its last error is cleared and the global latch is gone -- expected [null,false] got ["usage limit active — worker_spawn deferred; resumes 2026-11-20T09:26:35.000Z",false]
+
+0/1 scenarios green (stopped at first red: --bail), 9 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+
+--- stderr ---
+(node:13600) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

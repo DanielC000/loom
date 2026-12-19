@@ -1,0 +1,146 @@
+[
+ {
+  "id": "m8253-first-turn-started-guard-dropped",
+  "firstPass": "killed",
+  "scenario": "mcp-large-size-with-a-started-first-turn-reads-no-pending-field-and-no-stop-warning-and-the-size-outlives-the-stop",
+  "check": "(1) worker_list reads no pending field while the size is large -- expected null got {\"composerDirtyLen\":12481,\"windowMs\":104810,\"sinceMs\":38166}",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) worker_list reads no pending field while the size is large -- expected null got {\"composerDirtyLen\":12481,\"windowMs\":104810,\"sinceMs\":37865}",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) worker_list reads no pending field while the size is large -- expected null got {\"composerDirtyLen\":12481,\"windowMs\":104810,\"sinceMs\":37831}",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "7b197e37908bbc69431e1ce459306f280ffe067a",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-17T09:54:09.005Z"
+ },
+ {
+  "id": "m8254-turn-seq-guard-dropped",
+  "firstPass": "survived",
+  "scenario": null,
+  "check": null,
+  "error": null,
+  "confirmation": null,
+  "judgeSha": "7b197e37908bbc69431e1ce459306f280ffe067a",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-17T09:54:09.005Z"
+ },
+ {
+  "id": "m8255-both-turn-guards-dropped",
+  "firstPass": "killed",
+  "scenario": "mcp-large-size-with-a-started-first-turn-reads-no-pending-field-and-no-stop-warning-and-the-size-outlives-the-stop",
+  "check": "(1) worker_list reads no pending field while the size is large -- expected null got {\"composerDirtyLen\":12481,\"windowMs\":104810,\"sinceMs\":38381}",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) worker_list reads no pending field while the size is large -- expected null got {\"composerDirtyLen\":12481,\"windowMs\":104810,\"sinceMs\":37870}",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) worker_list reads no pending field while the size is large -- expected null got {\"composerDirtyLen\":12481,\"windowMs\":104810,\"sinceMs\":37878}",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "7b197e37908bbc69431e1ce459306f280ffe067a",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-17T09:54:09.005Z"
+ },
+ {
+  "id": "m8256-window-without-floor-stop-only",
+  "firstPass": "killed",
+  "scenario": "mcp-worker-stop-of-a-large-unconfirmed-kickoff-warns-and-still-stops-and-no-other-stop-warns",
+  "check": "(2) the warning names the window in seconds and says it is advisory -- \"this worker's turn-1 kickoff (12484 chars) had not yet confirmed and was still inside its plausible confirm window (up to ~45s for a kickoff this size) when you stopped it — a real confirmation can s",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(2) the warning names the window in seconds and says it is advisory -- \"this worker's turn-1 kickoff (12484 chars) had not yet confirmed and was still inside its plausible confirm window (up to ~45s for a kickoff this size) when you stopped it — a real confirmation can s",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(2) the warning names the window in seconds and says it is advisory -- \"this worker's turn-1 kickoff (12484 chars) had not yet confirmed and was still inside its plausible confirm window (up to ~45s for a kickoff this size) when you stopped it — a real confirmation can s",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "7b197e37908bbc69431e1ce459306f280ffe067a",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-17T09:54:09.005Z"
+ }
+]

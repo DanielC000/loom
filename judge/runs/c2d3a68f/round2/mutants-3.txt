@@ -1,0 +1,102 @@
+RAM-GATE FreePhysicalMemory=3425076KB min=524288KB waited=1s at 2026-12-06T20:41:33.613Z
+judgebox run, commit 2a7cade452c32abfafe0c6b16e00a1504d8b9c30 tree a89d1642395c88edcc9998f5ae572b84c8495162 (card c2d3a68f, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: pnpm install --frozen-lockfile && nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/c2d3a68f/mutants.json 
+MEM MemAvailable: 11333004 kB
+Scope: all 4 workspace projects
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +433
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 433, reused 433, downloaded 0, added 433, done
+
+devDependencies:
++ @modelcontextprotocol/conformance 0.1.16
++ @types/node 22.19.19
++ turbo 2.9.14
++ typescript 5.9.3
+
+╭ Warning ─────────────────────────────────────────────────────────────────────╮│                                                                              ││   Ignored build scripts: cpu-features, ssh2.                                 ││   Run "pnpm approve-builds" to pick which dependencies should be allowed     ││   to run scripts.                                                            ││                                                                              │╰──────────────────────────────────────────────────────────────────────────────╯
+
+Done in 1.2s using pnpm v10.6.4
+== control (unmutated): loom lib stopping::tests::a_route_stop_leaves  ran=1 failed=0
+== m5800 a-signal-while-a-stop-is-under-way-does-not-end-the-wait  file=crates/loom/src/stopping.rs  filter=stopping::tests::a_route_stop_leaves
+-  if stopping && Kind::of(&reason) == Kind::Signal {
++  if false && Kind::of(&reason) == Kind::Signal {
+m5800 KILLED ran=1 failed=1
+test stopping::tests::a_route_stop_leaves_an_intentional_marker_and_a_signal_after_it_ends_the_wait_with_its_own_record ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 44 filtered out; finished in 30.00s
+thread 'stopping::tests::a_route_stop_leaves_an_intentional_marker_and_a_signal_after_it_ends_the_wait_with_its_own_record' (3323015) panicked at crates/loom/src/stopping.rs:272:9:
+== control (unmutated): loom lib stopping::tests::the_marker_is_on_disk_before  ran=1 failed=0
+== m5801 the-first-signal-ends-the-wait-before-the-drain  file=crates/loom/src/stopping.rs  filter=stopping::tests::the_marker_is_on_disk_before
+-  if stopping && Kind::of(&reason) == Kind::Signal {
++  if Kind::of(&reason) == Kind::Signal {
+m5801 KILLED ran=1 failed=1
+test stopping::tests::the_marker_is_on_disk_before_the_drain_begins ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 44 filtered out; finished in 0.00s
+thread 'stopping::tests::the_marker_is_on_disk_before_the_drain_begins' (3323731) panicked at crates/loom/src/stopping.rs:213:9:
+  left: ["write SIGTERM"]
+ right: ["write SIGTERM", "drain"]
+== control (unmutated): loom lib stopping::tests::a_gateway_that_ends  ran=1 failed=0
+== m5802 a-request-queued-when-the-gateway-ends-is-not-recorded  file=crates/loom/src/stopping.rs  filter=stopping::tests::a_gateway_that_ends
+-  while let Ok(reason) = requests.try_recv() {
++  while let Ok(reason) = requests.try_recv().and_then(|_dropped| Err::<String, _>(tokio::sync::mpsc::error::TryRecvError::Empty)) {
+m5802 SURVIVED ran=1
+== control (unmutated): loom lib stopping::tests::a_signal_during_a_pending_boot_before  ran=1 failed=0
+== m5803 a-stop-before-the-home-lock-writes-a-marker  file=crates/loom/src/stopping.rs  filter=stopping::tests::a_signal_during_a_pending_boot_before
+-  if progress.home_locked() {
++  if true {
+m5803 KILLED ran=1 failed=1
+test stopping::tests::a_signal_during_a_pending_boot_before_the_lock_writes_nothing ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 44 filtered out; finished in 0.00s
+thread 'stopping::tests::a_signal_during_a_pending_boot_before_the_lock_writes_nothing' (3324758) panicked at crates/loom/src/stopping.rs:252:9:
+== control (unmutated): loom lib stopping::tests::a_signal_during_a_pending_boot_after  ran=1 failed=0
+== m5804 the-lock-flag-never-turns-on  file=crates/loom/src/stopping.rs  filter=stopping::tests::a_signal_during_a_pending_boot_after
+-  self.home_locked.store(true, Ordering::SeqCst);
++  self.home_locked.store(false, Ordering::SeqCst);
+m5804 KILLED ran=1 failed=1
+test stopping::tests::a_signal_during_a_pending_boot_after_the_lock_ends_it_with_a_signal_marker ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 44 filtered out; finished in 0.00s
+thread 'stopping::tests::a_signal_during_a_pending_boot_after_the_lock_ends_it_with_a_signal_marker' (3325265) panicked at crates/loom/src/stopping.rs:240:42:
+== control (unmutated): loom boot_order the_ported_steps_run_in_the_documented_order  ran=1 failed=0
+== m5805 the-real-boot-never-marks-the-lock  file=crates/loom/src/boot.rs  filter=the_ported_steps_run_in_the_documented_order
+-  progress.mark_home_locked();
++  
+m5805 KILLED ran=1 failed=1
+test the_ported_steps_run_in_the_documented_order ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 14 filtered out; finished in 0.22s
+thread 'the_ported_steps_run_in_the_documented_order' (3326225) panicked at crates/loom/tests/boot_order.rs:91:5:
+== control (unmutated): scenarios shutdown-marker-records-an-intentional-stop-with-its-reason-and-pid-and-the-next-boot-consumes-any-marker-valid-or-not  ran=1 failed=0
+== m5806 main-installs-no-signal-handlers  file=crates/loom/src/main.rs  scenarios=shutdown-marker-records-an-intentional-stop-with-its-reason-and-pid-and-the-next-boot-consumes-any-marker-valid-or-not
+-  if let Err(error) = signals::watch(&stop) {
++  if let Err(error) = Result::<(), std::io::Error>::Err(std::io::Error::other("mutant")) {
+m5806 KILLED ran=1 failed=1
+FAIL  shutdown-marker-records-an-intentional-stop-with-its-reason-and-pid-and-the-next-boot-consumes-any-marker-valid-or-not  a graceful stop through POST /internal/shutdown leaves last-shutdown.json 
+        x (signal) a SIGTERM left a signal-kind record naming the signal and the pid -- expected ["signal","SIGTERM","SIGTERM",3328464] got [null,null,null,null]
+== control (unmutated): loom lib stopping::tests::a_stalled_write  ran=1 failed=0
+== m5807 a-stalled-write-is-not-bounded  file=crates/loom/src/stopping.rs  filter=stopping::tests::a_stalled_write
+-  if tokio::time::timeout(self.bound, self.sink.record(reason)).await.is_err() {
++  if { self.sink.record(reason).await; false } {
+m5807 KILLED ran=1 failed=1
+test stopping::tests::a_stalled_write_is_bounded_and_the_stop_still_goes_through ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 44 filtered out; finished in 30.00s
+thread 'stopping::tests::a_stalled_write_is_bounded_and_the_stop_still_goes_through' (3329005) panicked at crates/loom/src/stopping.rs:303:9:
+== control (unmutated): loom-gateway lib stop::tests::with_a_channel  ran=1 failed=0
+== m5808 a-request-with-a-channel-also-begins-the-drain  file=crates/loom-gateway/src/stop.rs  filter=stop::tests::with_a_channel
+-  let _ = requests.send(reason.to_owned());
++  let _ = requests.send(reason.to_owned()); self.drain.notify_one();
+m5808 KILLED ran=1 failed=1
+test stop::tests::with_a_channel_a_request_is_handed_over_and_the_drain_waits_for_its_owner ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 593 filtered out; finished in 0.00s
+thread 'stop::tests::with_a_channel_a_request_is_handed_over_and_the_drain_waits_for_its_owner' (3331404) panicked at crates/loom-gateway/src/stop.rs:59:9:
+== control (unmutated): loom lib stopping::tests::two_signals_queued  ran=1 failed=0
+== m5809 the-first-record-stands-and-a-later-request-does-not-replace-it  file=crates/loom/src/shutdown_marker.rs  filter=stopping::tests::two_signals_queued
+-  tokio::fs::write(home.join(FILE_NAME), marker.to_text()).await
++  if tokio::fs::try_exists(home.join(FILE_NAME)).await.unwrap_or(false) { Ok(()) } else { tokio::fs::write(home.join(FILE_NAME), marker.to_text()).await }
+m5809 KILLED ran=1 failed=1
+test stopping::tests::two_signals_queued_at_once_leave_the_marker_of_the_last_one ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 44 filtered out; finished in 0.00s
+thread 'stopping::tests::two_signals_queued_at_once_leave_the_marker_of_the_last_one' (3332186) panicked at crates/loom/src/stopping.rs:223:9:
+  left: (Signal, Some("SIGINT"))
+ right: (Signal, Some("SIGTERM"))
+EXIT-mutants=0
+EXIT=0

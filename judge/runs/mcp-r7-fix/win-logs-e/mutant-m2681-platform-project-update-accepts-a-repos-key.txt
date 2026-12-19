@@ -1,0 +1,15 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  mcp-operator-project-writes-refuse-a-smuggled-repos-array-and-apply-nothing  neither the Lead's nor the Setup Assistant's project_create, project_init and project_update advertise a repos key, a call carrying a repos array with a per-entry noGateByDesign is refused naming repos, no project is created and a co-supplied rename of an existing project is not applied either, while the same call without repos still works  (18 checks, 11806ms)
+        x the Platform Lead: project_update is listed and its schema has no repos -- ["repos","projectId","name","vaultPath","repoPath"]
+        x the Platform Lead: project_update with repos is refused naming it -- {"id":"e9d4de23-c536-4a8d-88d4-97eb590a33a9","name":"smuggled-name-18368-mwvx3a9u-4","repoPath":"<home>\\AppData\\Local\\Temp\\ljr-5lTuO5","vaultPath":"","referenceRepos":[],"repos":[],"conf
+        x the Platform Lead: the whole call was refused, the registry and the name are unchanged -- expected [[],"repos-target-18368-mwvx32ov-1"] got [[],"smuggled-name-18368-mwvx3a9u-4"]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 18 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+
+--- stderr ---
+(node:18368) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

@@ -1,0 +1,4 @@
+# pattern: the owner's LAN prefix; scope: whole tree excluding judge/runs
+# command: git grep -n <pattern> -- ':!judge/runs'
+grep-exit=1 (1 = no hit)
+# reference copy (packages/**, docs/decisions/**) included in the tree scan above: 0 hits

@@ -1,0 +1,11 @@
+diff --git a/crates/loom/src/session_stop.rs b/crates/loom/src/session_stop.rs
+--- a/crates/loom/src/session_stop.rs
++++ b/crates/loom/src/session_stop.rs
+@@ -98,4 +98,5 @@
+     for worker in &live {
+-        retire_or_warn(host, &worker.id).await;
+-        host.stop(&worker.id);
++        if host.retire(&worker.id).await.is_ok() {
++            host.stop(&worker.id);
++        }
+     }

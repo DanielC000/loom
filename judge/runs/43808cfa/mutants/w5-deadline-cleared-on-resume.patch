@@ -1,0 +1,6 @@
+--- a/crates/loom/src/rate_limit/watcher.rs
++++ b/crates/loom/src/rate_limit/watcher.rs
+@@ -80,2 +80,3 @@
+         self.store.session_set_rate_limited_until(id.to_owned(), None, None).await?;
++        self.store.session_clear_rate_limit_deadline(id.to_owned()).await?;
+         tracing::info!("[rate-limit-watcher] {id} resume reset={until}");

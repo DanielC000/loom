@@ -1,0 +1,90 @@
+[
+ {
+  "id": "m3078-the-workers-context-interrupt-discards-the-managers-queued-direction",
+  "firstPass": "killed",
+  "scenario": "pty-worker-interrupt-is-delivered-ahead-of-the-managers-queued-direction-which-follows-as-its-own-later-turn",
+  "check": "the interrupt text reached the worker's terminal first and the manager's direction after it -- {\"interrupt\":471,\"direction\":-1}",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the interrupt text reached the worker's terminal first and the manager's direction after it -- {\"interrupt\":471,\"direction\":-1}",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the interrupt text reached the worker's terminal first and the manager's direction after it -- {\"interrupt\":471,\"direction\":-1}",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "5ae50c570a943e67fd9958be91e23da97e6b317a",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T20:11:56.176Z"
+ },
+ {
+  "id": "m3079-the-workers-context-interrupt-queues-behind-the-managers-direction",
+  "firstPass": "killed",
+  "scenario": "pty-worker-interrupt-is-delivered-ahead-of-the-managers-queued-direction-which-follows-as-its-own-later-turn",
+  "check": "the interrupt text reached the worker's terminal first and the manager's direction after it -- {\"interrupt\":687,\"direction\":491}",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the interrupt text reached the worker's terminal first and the manager's direction after it -- {\"interrupt\":687,\"direction\":491}",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the interrupt text reached the worker's terminal first and the manager's direction after it -- {\"interrupt\":687,\"direction\":491}",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "5ae50c570a943e67fd9958be91e23da97e6b317a",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T20:11:56.176Z"
+ }
+]

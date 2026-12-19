@@ -1,0 +1,20 @@
+{
+  "mode": "cargo",
+  "oses": ["windows", "linux"],
+  "packages": ["loom-mcp", "loom-gateway"],
+  "testFilter": [
+    "orchestration::tests::",
+    "completion_complete_answers_method_not_found_as_the_reference_sdk_does",
+    "orchestration_mount::tests::",
+    "setup_tools::tests::every_setup_input_schema_keeps_the_reference_key_sequence"
+  ],
+  "expectTests": [
+    "orchestration::tests::every_input_schema_opens_with_the_dollar_schema_key_as_the_reference_emits_it",
+    "orchestration::tests::no_description_carries_an_unset_interpolation_and_worker_spawn_names_the_real_recall_window",
+    "completion_complete_answers_method_not_found_as_the_reference_sdk_does",
+    "orchestration_mount::tests::a_link_to_another_project_shows_the_peer_tools_from_either_side",
+    "setup_tools::tests::every_setup_input_schema_keeps_the_reference_key_sequence"
+  ],
+  "tag": "cargo",
+  "retention_days": 7
+}

@@ -1,0 +1,157 @@
+RAM-GATE FreePhysicalMemory=4342540KB min=524288KB waited=0s at 2026-12-06T03:14:12.064Z
+judgebox run, commit b7f0bae6934d16843f611ef111c6fbdf2fdb5044 tree e79aff695a685cc394429768877f1bd870d13804 (card 1d07d071, leg compare-red-skip-clear-attempts-on-success, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 10424476 kB
+APPLIED   skip-clear-attempts-on-success  (left in the tree; use only on a throwaway copy)
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling stable_deref_trait v1.2.1
+   Compiling libc v0.2.191
+   Compiling utf_types v1.0.0
+   Compiling litemap v0.8.3
+   Compiling writeable v0.6.4
+   Compiling utf8_iter v1.1.0
+   Compiling icu_normalizer_data v2.4.0
+   Compiling icu_properties_data v2.4.0
+   Compiling foldhash v0.2.0
+   Compiling serde_core v1.0.229
+   Compiling smallvec v1.16.5
+   Compiling hashbrown v0.17.1
+   Compiling syn v3.0.10
+   Compiling shlex v2.0.1
+   Compiling find-msvc-tools v0.1.15
+   Compiling cc v1.11.2
+   Compiling vcpkg v0.2.15
+   Compiling pkg-config v0.3.34
+   Compiling zmij v1.0.23
+   Compiling itoa v1.0.19
+   Compiling serde_json v1.0.154
+   Compiling percent-encoding v2.3.2
+   Compiling serde v1.0.229
+   Compiling libsqlite3-sys v0.40.0
+   Compiling equivalent v1.0.3
+   Compiling getrandom v0.4.3
+   Compiling indexmap v2.14.2
+   Compiling form_urlencoded v1.2.2
+   Compiling errno v0.3.15
+   Compiling syn v2.0.119
+   Compiling unicode-general-category v1.1.0
+   Compiling synstructure v0.14.0
+   Compiling cfg-if v1.0.5
+   Compiling thiserror v2.0.21
+   Compiling memchr v2.8.3
+   Compiling once_cell v1.21.4
+   Compiling zerofrom-derive v0.1.8
+   Compiling yoke-derive v0.8.4
+   Compiling zerovec-derive v0.11.7
+   Compiling zerofrom v0.1.8
+   Compiling yoke v0.8.4
+   Compiling displaydoc v0.2.7
+   Compiling zerotrie v0.2.5
+   Compiling zerovec v0.11.9
+   Compiling serde_derive v1.0.229
+   Compiling tinystr v0.8.5
+   Compiling icu_locale_core v2.4.0
+   Compiling potential_utf v0.1.6
+   Compiling icu_collections v2.4.0
+   Compiling pin-project-lite v0.2.17
+   Compiling tracing-attributes v0.1.31
+   Compiling icu_provider v2.4.0
+   Compiling icu_properties v2.4.0
+   Compiling icu_normalizer v2.4.0
+   Compiling tracing-core v0.1.36
+   Compiling idna_adapter v1.2.2
+   Compiling idna v1.1.0
+   Compiling tokio-macros v2.7.2
+   Compiling thiserror-impl v2.0.21
+   Compiling url v2.5.8
+   Compiling signal-hook-registry v1.4.8
+   Compiling socket2 v0.6.5
+   Compiling mio v1.2.5
+   Compiling hashlink v0.12.2
+   Compiling bitflags v2.13.2
+   Compiling fallible-streaming-iterator v0.1.9
+   Compiling fallible-iterator v0.3.0
+   Compiling bytes v1.12.1
+   Compiling loom-contract v0.0.0 (<home>/loom-judge/1d07d071-compare-red-skip-clear-attempts-on-success-2155/crates/loom-contract)
+   Compiling rusqlite v0.43.0
+   Compiling tokio v1.54.1
+   Compiling uuid v1.29.2
+   Compiling tracing v0.1.44
+   Compiling serde_path_to_error v0.1.20
+   Compiling loom-store v0.0.0 (<home>/loom-judge/1d07d071-compare-red-skip-clear-attempts-on-success-2155/crates/loom-store)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 18.16s
+Scope: all 4 workspace projects
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +433
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 433, reused 433, downloaded 0, added 433, done
+
+devDependencies:
++ @modelcontextprotocol/conformance 0.1.16
++ @types/node 22.19.19
++ turbo 2.9.14
++ typescript 5.9.3
+
+╭ Warning ─────────────────────────────────────────────────────────────────────╮│                                                                              ││   Ignored build scripts: cpu-features, ssh2.                                 ││   Run "pnpm approve-builds" to pick which dependencies should be allowed     ││   to run scripts.                                                            ││                                                                              │╰──────────────────────────────────────────────────────────────────────────────╯
+
+Done in 1.2s using pnpm v10.6.4
+
+> @loom/shared@0.0.0 build <home>/loom-judge/1d07d071-compare-red-skip-clear-attempts-on-success-2155/packages/shared
+> node -e "require('fs').rmSync('tsconfig.tsbuildinfo',{force:true})" && node ../../scripts/prune-orphan-dist.mjs . && tsc -p tsconfig.json
+
+[prune-orphan-dist] <home>/loom-judge/1d07d071-compare-red-skip-clear-attempts-on-success-2155/packages/shared: 0 files pruned (no dist/)
+
+> @loom/daemon@0.0.0 build <home>/loom-judge/1d07d071-compare-red-skip-clear-attempts-on-success-2155/packages/daemon
+> node -e "require('fs').rmSync('tsconfig.tsbuildinfo',{force:true})" && node ../../scripts/prune-orphan-dist.mjs . && tsc -p tsconfig.json && node ../../scripts/sync-claude-skills.mjs
+
+[prune-orphan-dist] <home>/loom-judge/1d07d071-compare-red-skip-clear-attempts-on-success-2155/packages/daemon: 0 files pruned (no dist/)
+[sync-claude-skills] refreshed 15 skill(s) → .claude/skills
+[companion] dm-bind pairing redemption REFUSED for session s20 on telegram: a dm-scope telegram binding's chatId must be numeric (Telegram's private-chat id scheme) — got "@chan"; bind it with scope "group" instead, or supply the chat's real numeric id
+FAIL 499 operations (sql, config_upsert, config_get, bind, flag, bindings, bindings_for, unbound_refused, home_get, home_set, home_clear, sender_add, senders, sender_allowed, sender_remove, mint, pairing_get, redeem, purge, unbind, auto_recycle, zero_alert, reply_record, reply_delivered, config_list, config_delete, grant_upsert, grant_get, grants, grant_delete, grants_delete, reminder_insert, reminder_get, reminders, reminders_enabled, reminder_enable, reminder_clear_route, reminder_delete, voice_upsert, voice_get, voices, msg_insert, msgs, msgs_all, msgs_current, latest_user, last_delivery, convs, conv_new, msgs_conv, msgs_clear), results and the companion tables, 14 differences
+  .tables.attempts.1.sender_id
+    ts:   "sender"
+    rust: "bad"
+  .tables.attempts.1.attempts
+    ts:   1
+    rust: 3
+  .tables.attempts.1.window_start
+    ts:   5000
+    rust: 2000
+  .tables.attempts.1.locked_until
+    ts:   null
+    rust: 7002
+  .tables.attempts.2.sender_id
+    ts:   "slow"
+    rust: "sender"
+  .tables.attempts.2.attempts
+    ts:   1
+    rust: 5
+  .tables.attempts.2.window_start
+    ts:   4000
+    rust: 5000
+  .tables.attempts.2.locked_until
+    ts:   null
+    rust: 605000
+  .tables.attempts.3.sender_id
+    ts:   "u8"
+    rust: "slow"
+  .tables.attempts.3.attempts
+    ts:   2
+    rust: 1
+  .tables.attempts.3.window_start
+    ts:   5000
+    rust: 4000
+  .tables.attempts.4.sender_id
+    ts:   "u9"
+    rust: "u8"
+  .tables.attempts.4.attempts
+    ts:   1
+    rust: 2
+  .tables.attempts.5
+    ts:   undefined
+    rust: {"channel":"telegram","sender_id":"u9","attempts":1,"window_start":5000,"locked_until":null}
+operations: 0:sql 1:config_upsert 2:config_upsert 3:config_upsert 4:config_get 5:config_get 6:bind 7:config_get 8:bind 9:bind 10:bind 11:bind 12:bind 13:bind 14:bind 15:bind 16:bind 17:bind 18:bind 19:bind 20:flag 21:bind 22:bind 23:flag 24:bind 25:bind 26:flag 27:config_upsert 28:config_upsert 29:bind 30:config_get 31:bindings 32:bindings_for 33:unbound_refused 34:home_get 35:home_set 36:home_set 37:home_get 38:home_clear 39:home_get 40:home_get 41:sender_add 42:sender_add 43:sender_add 44:sender_add 45:senders 46:sender_allowed 47:sender_allowed 48:sender_allowed 49:sender_remove 50:sender_remove 51:senders 52:mint 53:pairing_get 54:redeem 55:redeem 56:redeem 57:redeem 58:redeem 59:redeem 60:redeem 61:redeem 62:pairing_get 63:redeem 64:mint 65:redeem 66:pairing_get 67:mint 68:redeem 69:redeem 70:mint 71:redeem 72:redeem 73:senders 74:mint 75:bind 76:redeem 77:mint 78:redeem 79:mint 80:bind 81:redeem 82:mint 83:redeem 84:redeem 85:redeem 86:redeem 87:redeem 88:redeem 89:redeem 90:redeem 91:mint 92:mint 93:mint 94:pairing_get 95:pairing_get 96:purge 97:pairing_get 98:purge 99:pairing_get 100:sql 101:unbind 102:bindings_for 103:senders 104:sql 105:unbind 106:bindings_for 107:senders 108:auto_recycle 109:auto_recycle 110:zero_alert 111:config_get 112:reply_record 113:config_get 114:zero_alert 115:reply_delivered 116:reply_delivered 117:config_get 118:home_set 119:config_upsert 120:config_list 121:config_delete 122:config_delete 123:home_get 124:config_list 125:sql 126:grant_upsert 127:grant_upsert 128:grant_upsert 129:grant_upsert 130:grant_upsert 131:grant_get 132:grant_get 133:grant_get 134:grant_get 135:grants 136:grant_delete 137:grant_delete 138:grant_delete 139:grants 140:grant_upsert 141:unbind 142:grants 143:unbind 144:grants 145:config_upsert 146:grant_upsert 147:config_delete 148:grants 149:grant_upsert 150:grant_upsert 151:grants_delete 152:grants 153:grants 154:reminder_insert 155:reminder_insert 156:reminder_insert 157:reminder_get 158:reminder_get 159:reminders 160:reminders_enabled 161:reminders_enabled 162:reminder_enable 163:reminder_enable 164:reminder_enable 165:reminders_enabled 166:reminders_enabled 167:reminder_clear_route 168:reminder_clear_route 169:reminder_get 170:reminder_get 171:reminder_delete 172:reminder_delete 173:reminders 174:voice_upsert 175:voice_upsert 176:voice_upsert 177:voice_upsert 178:voice_upsert 179:voice_upsert 180:voice_get 181:voice_get 182:voice_get 183:voices 184:voices 185:sql 186:voice_get 187:sql 188:voice_get 189:sql 190:voice_get 191:sql 192:voice_get 193:sql 194:voice_get 195:sql 196:voice_get 197:sql 198:voice_upsert 199:msg_insert 200:msg_insert 201:msg_insert 202:msgs 203:msgs 204:msgs_all 205:msgs_current 206:latest_user 207:latest_user 208:latest_user 209:last_delivery 210:convs 211:conv_new 212:conv_new 213:msgs_current 214:convs 215:msg_insert 216:msg_insert 217:conv_new 218:conv_new 219:msgs_conv 220:msgs_conv 221:msgs_conv 222:convs 223:msgs_clear 224:msgs_clear 225:msgs_all 226:last_delivery 227:last_delivery 228:convs 229:msg_insert 230:conv_new 231:msg_insert 232:conv_new 233:msg_insert 234:conv_new 235:msg_insert 236:conv_new 237:msg_insert 238:conv_new 239:msg_insert 240:conv_new 241:msg_insert 242:conv_new 243:msg_insert 244:conv_new 245:msg_insert 246:conv_new 247:msg_insert 248:conv_new 249:msg_insert 250:conv_new 251:msg_insert 252:conv_new 253:msg_insert 254:conv_new 255:msg_insert 256:conv_new 257:msg_insert 258:conv_new 259:msg_insert 260:conv_new 261:msg_insert 262:conv_new 263:msg_insert 264:conv_new 265:msg_insert 266:conv_new 267:msg_insert 268:conv_new 269:msg_insert 270:conv_new 271:msg_insert 272:conv_new 273:convs 274:msgs_all 275:msg_insert 276:conv_new 277:msg_insert 278:conv_new 279:msg_insert 280:conv_new 281:msg_insert 282:conv_new 283:msg_insert 284:conv_new 285:convs 286:msg_insert 287:msg_insert 288:msg_insert 289:msg_insert 290:msg_insert 291:msg_insert 292:msg_insert 293:msg_insert 294:msg_insert 295:msg_insert 296:msg_insert 297:msg_insert 298:msg_insert 299:msg_insert 300:msg_insert 301:msg_insert 302:msg_insert 303:msg_insert 304:msg_insert 305:msg_insert 306:msg_insert 307:msg_insert 308:msg_insert 309:msg_insert 310:msg_insert 311:msg_insert 312:msg_insert 313:msg_insert 314:msg_insert 315:msg_insert 316:msg_insert 317:msg_insert 318:msg_insert 319:msg_insert 320:msg_insert 321:msg_insert 322:msg_insert 323:msg_insert 324:msg_insert 325:msg_insert 326:msg_insert 327:msg_insert 328:msg_insert 329:msg_insert 330:msg_insert 331:msg_insert 332:msg_insert 333:msg_insert 334:msg_insert 335:msg_insert 336:msg_insert 337:msg_insert 338:msg_insert 339:msg_insert 340:msg_insert 341:msg_insert 342:msg_insert 343:msg_insert 344:msg_insert 345:msg_insert 346:msg_insert 347:msg_insert 348:msg_insert 349:msg_insert 350:msg_insert 351:msg_insert 352:msg_insert 353:msg_insert 354:msg_insert 355:msg_insert 356:msg_insert 357:msg_insert 358:msg_insert 359:msg_insert 360:msg_insert 361:msg_insert 362:msg_insert 363:msg_insert 364:msg_insert 365:msg_insert 366:msg_insert 367:msg_insert 368:msg_insert 369:msg_insert 370:msg_insert 371:msg_insert 372:msg_insert 373:msg_insert 374:msg_insert 375:msg_insert 376:msg_insert 377:msg_insert 378:msg_insert 379:msg_insert 380:msg_insert 381:msg_insert 382:msg_insert 383:msg_insert 384:msg_insert 385:msg_insert 386:msg_insert 387:msg_insert 388:msg_insert 389:msg_insert 390:msg_insert 391:msg_insert 392:msg_insert 393:msg_insert 394:msg_insert 395:msg_insert 396:msg_insert 397:msg_insert 398:msg_insert 399:msg_insert 400:msg_insert 401:msg_insert 402:msg_insert 403:msg_insert 404:msg_insert 405:msg_insert 406:msg_insert 407:msg_insert 408:msg_insert 409:msg_insert 410:msg_insert 411:msg_insert 412:msg_insert 413:msg_insert 414:msg_insert 415:msg_insert 416:msg_insert 417:msg_insert 418:msg_insert 419:msg_insert 420:msg_insert 421:msg_insert 422:msg_insert 423:msg_insert 424:msg_insert 425:msg_insert 426:msg_insert 427:msg_insert 428:msg_insert 429:msg_insert 430:msg_insert 431:msg_insert 432:msg_insert 433:msg_insert 434:msg_insert 435:msg_insert 436:msg_insert 437:msg_insert 438:msg_insert 439:msg_insert 440:msg_insert 441:msg_insert 442:msg_insert 443:msg_insert 444:msg_insert 445:msg_insert 446:msg_insert 447:msg_insert 448:msg_insert 449:msg_insert 450:msg_insert 451:msg_insert 452:msg_insert 453:msg_insert 454:msg_insert 455:msg_insert 456:msg_insert 457:msg_insert 458:msg_insert 459:msg_insert 460:msg_insert 461:msg_insert 462:msg_insert 463:msg_insert 464:msg_insert 465:msg_insert 466:msg_insert 467:msg_insert 468:msg_insert 469:msg_insert 470:msg_insert 471:msg_insert 472:msg_insert 473:msg_insert 474:msg_insert 475:msg_insert 476:msg_insert 477:msg_insert 478:msg_insert 479:msg_insert 480:msg_insert 481:msg_insert 482:msg_insert 483:msg_insert 484:msg_insert 485:msg_insert 486:msg_insert 487:msg_insert 488:msg_insert 489:msg_insert 490:msg_insert 491:msg_insert 492:msg_insert 493:msgs 494:msgs 495:conv_new 496:msg_insert 497:convs 498:msgs_current
+EXIT-compare-red-skip-clear-attempts-on-success=1
+EXIT=1

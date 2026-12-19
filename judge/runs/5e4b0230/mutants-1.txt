@@ -1,0 +1,50 @@
+RAM-GATE FreePhysicalMemory=6255616KB min=524288KB waited=0s at 2026-12-09T10:09:37.748Z
+judgebox run, commit 7058a1342ad79b3ead156c01adaf459fcbd159b0 tree 1d04e75db4fb331be10944cc206e927d7188ef63 (card 5e4b0230, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout -k 30 7200 nice -n 10 node judge/runs/5e4b0230/mutate.mjs judge/runs/5e4b0230/mutants.json m6651 m6652 m6653 m6654 m6655
+MEM MemAvailable: 10954780 kB
+== control (unmutated): loom-gateway a_restore_answers_each_failure_with_its_own_status  ran=1 failed=0
+== m6651 a-restore-answers-the-barred-and-other-failures-409  file=crates/loom-gateway/src/session_routes.rs  filter=a_restore_answers_each_failure_with_its_own_status
+-  Err(ResumeFailure::Barred(message) | ResumeFailure::Other(message)) => body(StatusCode::BAD_REQUEST, &message),
++  Err(ResumeFailure::Barred(message) | ResumeFailure::Other(message)) => body(StatusCode::CONFLICT, &message),
+m6651 KILLED ran=1 failed=1
+test session_routes::tests::a_restore_answers_each_failure_with_its_own_status ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 602 filtered out; finished in 0.10s
+thread 'session_routes::tests::a_restore_answers_each_failure_with_its_own_status' (2975327) panicked at crates/loom-gateway/src/session_routes/tests.rs:101:9:
+  left: (409, Object {"error": String("barred")})
+ right: (400, Object {"error": String("barred")})
+== control (unmutated): loom a_codex_or_assistant_row_is_refused_before_anything_is_written  ran=1 failed=0
+== m6652 the-codex-and-assistant-row-refusal-is-dropped  file=crates/loom/src/resume.rs  filter=a_codex_or_assistant_row_is_refused_before_anything_is_written
+-  row_refusal(&session)?;
++  
+m6652 KILLED ran=1 failed=1
+test resume::tests::a_codex_or_assistant_row_is_refused_before_anything_is_written ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 366 filtered out; finished in 7.43s
+thread 'resume::tests::a_codex_or_assistant_row_is_refused_before_anything_is_written' (2987822) panicked at crates/loom/src/resume/tests.rs:408:9:
+== control (unmutated): loom a_recycled_session_is_refused_to_an_automatic_caller_and_resumed_for_a_human  ran=1 failed=0
+== m6653 a-recycled-session-is-refused-to-a-human-too  file=crates/loom/src/resume.rs  filter=a_recycled_session_is_refused_to_an_automatic_caller_and_resumed_for_a_human
+-  if !opts.allow_superseded && checks.superseded_by_recycle(&session.id).await? {
++  if checks.superseded_by_recycle(&session.id).await? {
+m6653 KILLED ran=1 failed=1
+test resume::tests::a_recycled_session_is_refused_to_an_automatic_caller_and_resumed_for_a_human ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 366 filtered out; finished in 0.20s
+thread 'resume::tests::a_recycled_session_is_refused_to_an_automatic_caller_and_resumed_for_a_human' (2989421) panicked at crates/loom/src/resume/tests.rs:265:41:
+== control (unmutated): loom a_missing_working_directory_stamps_the_row_dead  ran=1 failed=0
+== m6654 the-working-directory-check-is-skipped  file=crates/loom/src/resume/checks.rs  filter=a_missing_working_directory_stamps_the_row_dead
+-  if !blocking(move || probes.cwd_exists(&cwd)).await {
++  if false {
+m6654 KILLED ran=1 failed=1
+test resume::tests::a_missing_working_directory_stamps_the_row_dead ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 366 filtered out; finished in 0.19s
+thread 'resume::tests::a_missing_working_directory_stamps_the_row_dead' (2990335) panicked at crates/loom/src/resume/tests.rs:249:53:
+== control (unmutated): loom a_worker_whose_task_is_held_by_a_live_worker_is_refused_and_its_row_is_untouched  ran=1 failed=0
+== m6655 a-refused-claim-re-archives-with-the-time-of-the-refusal  file=crates/loom/src/resume.rs  filter=a_worker_whose_task_is_held_by_a_live_worker_is_refused_and_its_row_is_untouched
+-  let at = unstarted.then(|| session.archived_at.clone()).flatten();
++  let at: Option<String> = None;
+m6655 KILLED ran=1 failed=1
+test resume::tests::a_worker_whose_task_is_held_by_a_live_worker_is_refused_and_its_row_is_untouched ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 366 filtered out; finished in 0.31s
+thread 'resume::tests::a_worker_whose_task_is_held_by_a_live_worker_is_refused_and_its_row_is_untouched' (2991153) panicked at crates/loom/src/resume/tests.rs:391:5:
+  left: ("exited", Some("2026-12-09T10:13:38.219Z"), None)
+ right: ("exited", Some("2026-02-02T00:00:00.000Z"), None)
+EXIT-mutants=0
+EXIT=0

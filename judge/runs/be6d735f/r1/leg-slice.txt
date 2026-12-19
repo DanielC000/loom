@@ -1,0 +1,134 @@
+RAM-GATE FreePhysicalMemory=3176420KB min=524288KB waited=1s at 2026-12-05T13:46:32.775Z
+# command: nice -n 10 bash <home>/loom-judge/r-be6d735f-2573312353-legs/slice.sh
+# cwd: <home>/loom-judge/r-be6d735f-2573312353
+# TMPDIR: <home>/loom-judge/r-be6d735f-2573312353-tmp
+# source sha: 83a79697decdf562fd385b55ff2c587849f38564 tree: df7dacbe43cccca5cd163d9dbe9682416f90dca9
+# MemAvailable kB at start: 11275344
+(node:2047478) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+RAW-EQUAL   GET projects -> 200
+RAW-EQUAL   GET projects archived (none) -> 200
+RAW-EQUAL   HEAD projects
+RAW-EQUAL   GET project-links (fresh) -> 200
+RAW-EQUAL   POST link, A and B -> 201
+RAW-EQUAL   POST link again, same order -> 400
+RAW-EQUAL   POST link again, reversed -> 400
+RAW-EQUAL   POST link, self -> 400
+RAW-EQUAL   POST link, unknown A -> 400
+RAW-EQUAL   POST link, unknown B -> 400
+RAW-EQUAL   POST link, both unknown and equal -> 400
+RAW-EQUAL   POST link, empty strings -> 400
+RAW-EQUAL   POST link, empty both -> 400
+RAW-EQUAL   POST link, number -> 400
+RAW-EQUAL   POST link, missing B -> 400
+RAW-EQUAL   POST link, empty object -> 400
+RAW-EQUAL   POST link, no secret -> 401
+RAW-EQUAL   POST link, body [1] -> 400
+RAW-EQUAL   POST link, body "x" -> 400
+RAW-EQUAL   POST link, body null -> 400
+RAW-EQUAL   POST link, body an empty body -> 400
+RAW-EQUAL   POST link, body malformed JSON -> 400
+RAW-EQUAL   POST link, text/plain -> 400
+RAW-EQUAL   GET project-links -> 200
+RAW-EQUAL   DELETE link -> 200
+RAW-EQUAL   DELETE link again -> 200
+RAW-EQUAL   DELETE link unknown -> 200
+RAW-EQUAL   DELETE link, no secret -> 401
+RAW-EQUAL   GET project-links (after) -> 200
+RAW-EQUAL   DELETE project unknown -> 404
+RAW-EQUAL   DELETE project reserved -> 404
+RAW-EQUAL   DELETE project, no secret -> 401
+RAW-EQUAL   POST restore unknown -> 404
+RAW-EQUAL   GET purge-preview unknown -> 404
+RAW-EQUAL   GET purge-preview reserved -> 404
+RAW-EQUAL   GET purge-preview, not archived -> 400
+RAW-EQUAL   POST purge, not archived -> 400
+RAW-EQUAL   DELETE permanent unknown -> 404
+RAW-EQUAL   DELETE permanent reserved -> 404
+RAW-EQUAL   POST purge reserved -> 404
+RAW-EQUAL   DELETE project alpha (fixture sessions) -> 200
+RAW-EQUAL   DELETE permanent alpha (fixture sessions) -> 200
+RAW-EQUAL   GET vault tree -> 200
+RAW-EQUAL   GET vault tree, unknown project -> 404
+RAW-EQUAL   GET vault file, unknown project -> 404
+RAW-EQUAL   GET vault raw, unknown project -> 404
+RAW-EQUAL   GET vault file -> 200
+RAW-EQUAL   GET vault file, nested -> 200
+RAW-EQUAL   GET vault file, dot segments -> 200
+RAW-EQUAL   GET vault file, missing -> 404
+RAW-EQUAL   GET vault file, a directory -> 404
+RAW-EQUAL   GET vault file, empty path -> 404
+RAW-EQUAL   GET vault file, no path -> 404
+RAW-EQUAL   GET vault file, parent -> 404
+RAW-EQUAL   GET vault raw, parent -> 404
+RAW-EQUAL   GET vault file, deep parent -> 404
+RAW-EQUAL   GET vault raw, deep parent -> 404
+RAW-EQUAL   GET vault file, sibling prefix -> 404
+RAW-EQUAL   GET vault raw, sibling prefix -> 404
+RAW-EQUAL   GET vault file, absolute -> 404
+RAW-EQUAL   GET vault raw, absolute -> 404
+RAW-EQUAL   GET vault file, dir link out -> 404
+RAW-EQUAL   GET vault raw, dir link out -> 404
+RAW-EQUAL   GET vault file, file link out -> 404
+RAW-EQUAL   GET vault raw, file link out -> 404
+RAW-EQUAL   GET vault file, link inside the vault -> 200
+RAW-EQUAL   GET vault raw, no path -> 400
+RAW-EQUAL   GET vault raw, empty path -> 400
+RAW-EQUAL   GET vault raw, a directory -> 404
+RAW-EQUAL   GET vault raw, missing -> 404
+RAW-EQUAL   GET vault raw note.md -> 200
+RAW-EQUAL   HEAD vault raw note.md -> 200
+RAW-EQUAL   GET vault raw pic.svg -> 200
+RAW-EQUAL   HEAD vault raw pic.svg -> 200
+RAW-EQUAL   GET vault raw doc.pdf -> 200
+RAW-EQUAL   HEAD vault raw doc.pdf -> 200
+RAW-EQUAL   GET vault raw img.png -> 200
+RAW-EQUAL   HEAD vault raw img.png -> 200
+RAW-EQUAL   GET vault raw page.html -> 200
+RAW-EQUAL   HEAD vault raw page.html -> 200
+RAW-EQUAL   GET vault raw blob.bin -> 200
+RAW-EQUAL   HEAD vault raw blob.bin -> 200
+RAW-EQUAL   GET vault raw sub/inner/a.json -> 200
+RAW-EQUAL   HEAD vault raw sub/inner/a.json -> 200
+RAW-EQUAL   GET vault raw huge.bin -> 413
+RAW-EQUAL   HEAD vault raw huge.bin -> 413
+RAW-EQUAL   GET vault raw edge.bin -> 200
+RAW-EQUAL   HEAD vault raw edge.bin -> 200
+RAW-EQUAL   GET vault raw pdf as a document -> 200
+RAW-EQUAL   GET vault raw pdf as an object -> 200
+RAW-EQUAL   HEAD vault raw missing -> 404
+RAW-EQUAL   HEAD vault raw traversal -> 404
+RAW-EQUAL   GET vault raw UPPER.MD in another case -> 404
+RAW-EQUAL   vault tree, no secret
+RAW-EQUAL   GET projects archived -> 200
+RAW-EQUAL   DELETE project beta (archive) -> 200
+RAW-EQUAL   DELETE project beta again -> 200
+RAW-EQUAL   GET projects (after archive) -> 200
+RAW-EQUAL   GET projects archived (after archive) -> 200
+RAW-EQUAL   POST restore beta -> 200
+RAW-EQUAL   POST restore beta again -> 200
+RAW-EQUAL   GET projects archived (after restore) -> 200
+RAW-EQUAL   DELETE project beta (archive, 2) -> 200
+RAW-EQUAL   GET purge-preview -> 200
+RAW-EQUAL   GET purge-preview, no secret -> 200
+RAW-EQUAL   POST purge, no body -> 400
+RAW-EQUAL   POST purge, wrong name -> 400
+RAW-EQUAL   POST purge, name with a trailing space -> 400
+RAW-EQUAL   POST purge, name in another case -> 400
+RAW-EQUAL   POST purge, name a number -> 400
+RAW-EQUAL   POST purge, name null -> 400
+RAW-EQUAL   POST purge, empty object -> 400
+RAW-EQUAL   POST purge, body [1] -> 400
+RAW-EQUAL   POST purge, body null -> 400
+RAW-EQUAL   POST purge, body malformed JSON -> 400
+RAW-EQUAL   POST purge, no secret -> 401
+RAW-EQUAL   POST purge -> 200
+RAW-EQUAL   GET purge-preview (after) -> 404
+RAW-EQUAL   POST purge again -> 404
+RAW-EQUAL   DELETE permanent (after purge) -> 404
+RAW-EQUAL   GET projects (after purge) -> 200
+RAW-EQUAL   GET projects archived (after purge) -> 200
+RAW-EQUAL   GET project-links (after purge) -> 200
+compared 123 rows (reference TS daemon vs candidate, same fixture DB): all equal
+EXIT=0
+EXIT=0

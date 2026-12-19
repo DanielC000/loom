@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7229-exclude-forgets-injected-skills-r36",
+  "firstPass": "killed",
+  "scenario": "boot-reconcile-classifies-a-stopped-worktree-by-the-shape-of-its-git-status",
+  "check": "setup: the daemon-form status (-z, default untracked mode, not filtered) of the unplanted empty worker is empty -- expected \"\" got \"?? .claude/skills/\\u0000\"",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "setup: the daemon-form status (-z, default untracked mode, not filtered) of the unplanted empty worker is empty -- expected \"\" got \"?? .claude/skills/\\u0000\"",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "setup: the daemon-form status (-z, default untracked mode, not filtered) of the unplanted empty worker is empty -- expected \"\" got \"?? .claude/skills/\\u0000\"",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "70bbecb2d20fb5e5bbdf2739995ca316d8baba41",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-18T13:06:51.184Z"
+ }
+]

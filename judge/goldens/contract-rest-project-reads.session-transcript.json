@@ -1,0 +1,15 @@
+{
+  "status": 200,
+  "body": [
+    {
+      "role": "user",
+      "text": "judge fake session start",
+      "ts": "<ts>"
+    },
+    {
+      "role": "assistant",
+      "text": "ready",
+      "ts": "<ts>"
+    }
+  ]
+}

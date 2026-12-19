@@ -1,0 +1,14 @@
+diff --git a/crates/loom-store/src/crash_recovery.rs b/crates/loom-store/src/crash_recovery.rs
+index a802b767f..ccd13d961 100644
+--- a/crates/loom-store/src/crash_recovery.rs
++++ b/crates/loom-store/src/crash_recovery.rs
+@@ -231,9 +231,6 @@ fn retire_killed(conn: &Connection, id: &str, reason: &str) -> Result<bool, Stor
+                 task_id: session.task_id.as_deref(),
+             },
+         )?;
+-        if episode_is_open(&events_of(tx, id)?) {
+-            file(tx, &session, "session_recovered", json!({ "closedBy": "intended_stop" }))?;
+-        }
+         Ok(true)
+     })
+ }

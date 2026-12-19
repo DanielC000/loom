@@ -1,0 +1,11 @@
+--- a/judge/ci/provenance.mjs
++++ b/judge/ci/provenance.mjs
+@@ -19,7 +19,7 @@
+   imageOs: e.ImageOS, imageVersion: e.ImageVersion, runnerOs: e.RUNNER_OS, runnerArch: e.RUNNER_ARCH,
+   osRelease: `${os.type()} ${os.release()}`, cpus: os.cpus().length, totalMemKb: Math.round(os.totalmem() / 1024),
+   node: process.version, git: run("git", ["--version"]), pnpm: run("pnpm", ["--version"]), rustc: run("rustc", ["--version"]), cargo: run("cargo", ["--version"]), cscFound: csc,
+-  distro: distro(), ...probeLinks(),
++  distro: distro(),
+   startedAt: new Date().toISOString(),
+ };
+ fs.writeFileSync(file, `${Object.entries(lines).map(([k, v]) => `${k}=${v ?? "unset"}`).join("\n")}\n`);

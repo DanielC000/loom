@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=10916360KB min=2621440KB waited=0s at 2026-12-13T22:16:53.249Z
+OK   m3217-a-redirect-to-an-idle-worker-interrupts-the-turn-it-just-started  exit=1  killed (rule-3 confirmed) by pty-worker-redirect-writes-one-escape-to-a-busy-worker-and-none-to-an-idle-one-and-delivers-the-redirect-as-a-turn-either-way: x the busy worker was sent exactly one bare ESC byte and the idle worker none -- expected [1,0] got [1,1]  423s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

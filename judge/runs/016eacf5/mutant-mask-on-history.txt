@@ -1,0 +1,32 @@
+RAM-GATE FreePhysicalMemory=3016688KB min=524288KB waited=1s at 2026-12-04T13:45:37.957Z
+# card 016eacf5 mutant run 'mask-on-history', tree 8a5cd7190c4663f1064bd6d288da5cd35ee6a49e
+# box MemAvailable: 11135016 kB
+## cargo test -p loom-gateway --lib config_routes::tests::
+   Compiling thiserror v2.0.21
+   Compiling thiserror-impl v2.0.21
+   Compiling serde_path_to_error v0.1.20
+test config_routes::tests::the_resolved_view_names_the_platform_group_and_remote_access ... ok
+test config_routes::tests::only_a_human_reaches_the_routes_and_a_refused_caller_changes_nothing ... ok
+test config_routes::tests::an_unknown_project_is_a_404_for_the_patch_and_the_history ... ok
+test config_routes::tests::an_invalid_patch_is_refused_and_writes_nothing ... ok
+test config_routes::tests::only_a_human_reaches_the_project_routes ... ok
+test config_routes::tests::history_masks_both_secrets_while_the_live_response_keeps_the_webhook_url ... ok
+test config_routes::tests::a_legacy_history_row_with_raw_secrets_is_masked_on_the_way_out ... FAILED
+test config_routes::tests::the_body_is_read_as_the_reference_reads_it ... ok
+test config_routes::tests::a_null_deletes_a_key_and_a_group_merges_field_by_field ... ok
+test config_routes::tests::history_lists_each_change_newest_first_and_a_no_op_records_nothing ... ok
+test config_routes::tests::a_cadence_change_reaches_the_gate_owed_seam_and_an_unrelated_write_does_not ... ok
+test config_routes::tests::dropping_a_column_re_keys_its_cards_to_the_landing_lane_in_the_same_write ... ok
+test config_routes::tests::the_response_carries_the_gate_command_warning_for_what_this_patch_wrote ... ok
+test config_routes::tests::the_response_masks_session_env_and_a_masked_echo_is_refused_without_touching_the_secret ... ok
+test config_routes::tests::two_platform_patches_of_different_keys_both_survive ... ok
+test config_routes::tests::the_vault_rescan_runs_only_when_shared_vault_roots_changed ... ok
+test config_routes::tests::two_project_patches_of_different_keys_both_survive ... ok
+failures:
+---- config_routes::tests::a_legacy_history_row_with_raw_secrets_is_masked_on_the_way_out stdout ----
+thread 'config_routes::tests::a_legacy_history_row_with_raw_secrets_is_masked_on_the_way_out' (466708) panicked at crates/loom-gateway/src/config_routes.rs:618:9:
+failures:
+test result: FAILED. 16 passed; 1 failed; 0 ignored; 0 measured; 105 filtered out; finished in 0.08s
+error: test failed, to rerun pass `-p loom-gateway --lib`
+test exit=101
+EXIT=0

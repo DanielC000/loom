@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=14785420KB min=2621440KB waited=0s at 2026-12-19T04:10:27.672Z
+OK   m2216-stop-keeps-the-queue  exit=1  killed (rule-3 confirmed) by pty-stopping-a-busy-session-clears-its-queue-and-nothing-queued-is-ever-delivered: x the queue is empty as soon as the stop is accepted -- expected [] got [{"id":"3ca9254f-54bd-4d10-b777-410464833a41","text":"BETA-QUEUED-BEHIND","sou  82s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

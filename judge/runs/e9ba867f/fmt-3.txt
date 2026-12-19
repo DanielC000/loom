@@ -1,0 +1,17 @@
+RAM-GATE FreePhysicalMemory=1242440KB min=524288KB waited=1s at 2026-12-11T00:11:00.638Z
+judgebox run, commit 6d917a30e2c67f49726cc1dddfcb399fe11634e3 tree 6811fdae49d98dcc84d33010d84b25b0e5260ad5 (card e9ba867f, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: cargo fmt --all -- --check
+MEM MemAvailable: 8947112 kB
+Diff in <home>/loom-judge/e9ba867f-fmt-16650/crates/loom/src/resume/error.rs:124:
+     /// The text a rolled-back row records: the error's own, except a store fault, whose resume wording a fresh start must not carry.
+     pub(super) fn text_for(&self, door: super::Door) -> String {
+         match (self, door) {
+-            (ResumeError::Store(_), super::Door::Start) => "the session could not be started: its record could not be read or written".to_owned(),
++            (ResumeError::Store(_), super::Door::Start) => {
++                "the session could not be started: its record could not be read or written".to_owned()
++            }
+             _ => self.to_string(),
+         }
+     }
+EXIT-fmt=1
+EXIT=1

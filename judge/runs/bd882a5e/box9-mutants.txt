@@ -1,0 +1,80 @@
+RAM-GATE FreePhysicalMemory=6061256KB min=524288KB waited=0s at 2026-12-13T08:14:37.298Z
+judgebox run, commit 49725e6280094b3f0c6a680ec2ca21a0d6499d6a tree 45be5254e1b34bb84857bc07d69e160205e905e5 (card bd882a5e, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/bd882a5e/mutants.json m7315 m7316 m7276 m7309 m7310 m7311 m7312 m7313
+MEM MemAvailable: 11265328 kB
+== control (unmutated): loom lib a_store_fault_inside_a_recycle_answers_the_store_fault_through_the_tool  ran=1 failed=0
+== m7315 the tool boundary hands the agent the raw store cause of a recycle  file=crates/loom/src/recycle.rs  filter=a_store_fault_inside_a_recycle_answers_the_store_fault_through_the_tool
+-  Ok(Err(error)) => Err(error.into_refusal()),
++  Ok(Err(error)) => Err(RecycleRefusal { barred: matches!(error, RecycleError::Barred), message: error.to_string() }),
+m7315 KILLED ran=1 failed=1
+test resume::tests::recycle_settle::halted::hand_back::a_store_fault_inside_a_recycle_answers_the_store_fault_through_the_tool ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 787 filtered out; finished in 0.20s
+thread 'resume::tests::recycle_settle::halted::hand_back::a_store_fault_inside_a_recycle_answers_the_store_fault_through_the_tool' (974820) panicked at crates/loom/src/resume/tests/recycle_settle/halted/hand_back.rs:134:5:
+  left: "the recycle could not be recorded: database: Invalid column type Text at index: 57, name: turn_seq"
+ right: "the store could not complete this call (see the daemon log)"
+== control (unmutated): loom lib the_watch_retries_a_refused_hand_back_marker_on_its_next_tick  ran=1 failed=0
+== m7316 the halted watch treats a failed reclaim as done and ends  file=crates/loom/src/recycle/watch.rs  filter=the_watch_retries_a_refused_hand_back_marker_on_its_next_tick
+-  the watch tries again", short(fresh), short(old));
++  the watch tries again", short(fresh), short(old)); return true;
+m7316 KILLED ran=1 failed=1
+test resume::tests::recycle_settle::halted::hand_back::the_watch_retries_a_refused_hand_back_marker_on_its_next_tick_and_files_everything_once ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 787 filtered out; finished in 0.20s
+thread 'resume::tests::recycle_settle::halted::hand_back::the_watch_retries_a_refused_hand_back_marker_on_its_next_tick_and_files_everything_once' (975469) panicked at crates/loom/src/resume/tests/recycle_settle/halted/hand_back.rs:71:5:
+== control (unmutated): loom lib hand_back::a_hand_back_whose_completion_marker_cannot_be_filed_is_tried_again  ran=1 failed=0
+== m7276 the hand-back's completion marker is logged and swallowed, so an unfinished hand-back answers done  file=crates/loom/src/recycle/settle.rs  filter=hand_back::a_hand_back_whose_completion_marker_cannot_be_filed_is_tried_again
+-  self.store.event_append(event(old, RECOVERED_KIND, detail)).await?;
++  if let Err(error) = self.store.event_append(event(old, RECOVERED_KIND, detail)).await { tracing::error!(%error, "swallowed"); }
+m7276 KILLED ran=1 failed=1
+test resume::tests::recycle_settle::halted::hand_back::a_hand_back_whose_completion_marker_cannot_be_filed_is_tried_again_and_files_everything_once ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 787 filtered out; finished in 0.21s
+thread 'resume::tests::recycle_settle::halted::hand_back::a_hand_back_whose_completion_marker_cannot_be_filed_is_tried_again_and_files_everything_once' (976111) panicked at crates/loom/src/resume/tests/recycle_settle/halted/hand_back.rs:36:5:
+== control (unmutated): loom lib with_an_unfinished_hand_back_is_reported  ran=1 failed=0
+== m7309 an already-retired successor of a dead predecessor is settled even when its hand-back never finished  file=crates/loom/src/recycle/settle.rs  filter=with_an_unfinished_hand_back_is_reported
+-  if settled.is_some() && self.hand_back_finished(old, fresh).await? {
++  if settled.is_some() {
+m7309 KILLED ran=1 failed=1
+test resume::tests::recycle_settle::halted::hand_back::an_already_retired_successor_of_a_dead_predecessor_with_an_unfinished_hand_back_is_reported ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 787 filtered out; finished in 0.22s
+thread 'resume::tests::recycle_settle::halted::hand_back::an_already_retired_successor_of_a_dead_predecessor_with_an_unfinished_hand_back_is_reported' (976761) panicked at crates/loom/src/resume/tests/recycle_settle/halted/hand_back.rs:117:5:
+  left: Settled
+ right: PredecessorGone
+== control (unmutated): loom lib a_reattempt_runs_on_a_tracked_task  ran=1 failed=0
+== m7310 the reattempt task is untracked, so a stop does not wait for it  file=crates/loom/src/recycle.rs  filter=a_reattempt_runs_on_a_tracked_task
+-  let done = recycler.settles.spawn(async move { tracked.reattempt(&manager_session_id, &handoff_note).await }).await;
++  let done = tokio::spawn(async move { tracked.reattempt(&manager_session_id, &handoff_note).await }).await;
+m7310 KILLED ran=1 failed=1
+test resume::tests::recycle_settle::halted::hand_back::a_reattempt_runs_on_a_tracked_task_that_a_stop_waits_for ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 787 filtered out; finished in 0.20s
+thread 'resume::tests::recycle_settle::halted::hand_back::a_reattempt_runs_on_a_tracked_task_that_a_stop_waits_for' (977417) panicked at crates/loom/src/resume/tests/recycle_settle/halted/hand_back.rs:147:5:
+  left: 1
+ right: 2
+== control (unmutated): loom lib a_recycle_runs_on_a_tracked_task  ran=1 failed=0
+== m7311 the recycle task is untracked, so a stop does not wait for it  file=crates/loom/src/recycle.rs  filter=a_recycle_runs_on_a_tracked_task
+-  let done = recycler.settles.spawn(async move { tracked.recycle_manager(&manager_session_id, &handoff).await }).await;
++  let done = tokio::spawn(async move { tracked.recycle_manager(&manager_session_id, &handoff).await }).await;
+m7311 KILLED ran=1 failed=1
+test resume::tests::recycle_settle::halted::hand_back::a_recycle_runs_on_a_tracked_task_that_a_stop_waits_for ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 787 filtered out; finished in 0.20s
+thread 'resume::tests::recycle_settle::halted::hand_back::a_recycle_runs_on_a_tracked_task_that_a_stop_waits_for' (978083) panicked at crates/loom/src/resume/tests/recycle_settle/halted/hand_back.rs:165:5:
+  left: 0
+ right: 1
+== control (unmutated): loom lib a_store_fault_answers_the_crates_text  ran=1 failed=0
+== m7312 a store fault of a recycle hands the agent the raw cause  file=crates/loom/src/recycle/error.rs  filter=a_store_fault_answers_the_crates_text
+-  RecycleRefusal { message: STORE_FAULT.to_owned(), barred: false }
++  RecycleRefusal { message: cause.to_string(), barred: false }
+m7312 KILLED ran=1 failed=1
+test recycle::error::tests::a_store_fault_answers_the_crates_text_and_never_the_cause ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 787 filtered out; finished in 0.00s
+thread 'recycle::error::tests::a_store_fault_answers_the_crates_text_and_never_the_cause' (978723) panicked at crates/loom/src/recycle/error/tests.rs:6:5:
+  left: "a stored invariant would be broken: the cause that must stay in the log"
+ right: "the store could not complete this call (see the daemon log)"
+== control (unmutated): loom lib a_successor_brought_back_while_the_watch_waits  ran=1 failed=0
+== m7313 the watch reclaims without re-checking the successor under the lineage lock  file=crates/loom/src/recycle/watch.rs  filter=a_successor_brought_back_while_the_watch_waits
+-  if self.settler.alive_now(fresh) {
++  if false {
+m7313 KILLED ran=1 failed=1
+test resume::tests::recycle_settle::halted::hand_back::a_successor_brought_back_while_the_watch_waits_for_the_lineage_is_never_reclaimed ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 787 filtered out; finished in 0.26s
+thread 'resume::tests::recycle_settle::halted::hand_back::a_successor_brought_back_while_the_watch_waits_for_the_lineage_is_never_reclaimed' (979363) panicked at crates/loom/src/resume/tests/recycle_settle/halted/hand_back.rs:195:5:
+EXIT-mutants=0
+EXIT=0

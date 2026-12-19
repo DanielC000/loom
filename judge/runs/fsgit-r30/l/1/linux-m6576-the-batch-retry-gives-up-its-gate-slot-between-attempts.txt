@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=11407244KB min=2621440KB waited=0s at 2026-12-09T01:45:35.687Z
+OK   m6576-the-batch-retry-gives-up-its-gate-slot-between-attempts  exit=1  killed (rule-3 confirmed) by merge-batch-retry-keeps-its-gate-slot-so-a-merge-queued-from-another-project-waits-behind-it: x when the retry ran, the queued merge's gate had not run yet (the retry kept its admission: 0 means not run) -- expected ["0"] got ["1"]  343s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

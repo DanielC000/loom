@@ -1,0 +1,11 @@
+--- a/crates/loom/src/home_guard.rs
++++ b/crates/loom/src/home_guard.rs
+@@ -62,7 +62,7 @@
+             if progress.home_refused() {
+                 return Err(HomeRefusal("the boot or a later assertion found the home swapped".into()));
+             }
+-            check(stage)
++            let _ = (&check, stage); Ok(Box::new(()) as loom_engine::HomeShare)
+         })
+     }
+ }

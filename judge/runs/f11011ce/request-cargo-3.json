@@ -1,0 +1,21 @@
+{
+  "mode": "cargo",
+  "oses": ["windows", "linux"],
+  "packages": ["loom-engine", "loom-skills"],
+  "testFilter": [
+    "settings::tests::a_truthy_value_where_an_object",
+    "settings::tests::the_secrets_are_the_js_string",
+    "settings::tests::a_config_has_a_secret",
+    "settings::tests::a_secret_is_any_truthy_value",
+    "permission_widening::tests::every_vector"
+  ],
+  "expectTests": [
+    "settings::tests::a_truthy_value_where_an_object_is_expected_fails_closed_as_a_secret",
+    "settings::tests::the_secrets_are_the_js_string_of_every_truthy_value_in_each_servers_env_then_headers",
+    "settings::tests::a_config_has_a_secret_when_a_servers_env_or_headers_block_holds_a_non_empty_string",
+    "settings::tests::a_secret_is_any_truthy_value_not_only_a_string",
+    "permission_widening::tests::every_vector_the_detector_returns_has_both_wordings"
+  ],
+  "tag": "cargo",
+  "retention_days": 7
+}

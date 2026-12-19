@@ -1,0 +1,20 @@
+{
+  "mode": "cargo",
+  "oses": ["windows", "linux"],
+  "packages": ["loom-contract"],
+  "testFilter": [
+    "project_memory::glob::tests::",
+    "project_memory::tests::"
+  ],
+  "expectTests": [
+    "project_memory::glob::tests::the_reference_semantics_table_holds_row_for_row",
+    "project_memory::glob::tests::a_surrogate_pair_is_two_code_units_as_in_the_reference",
+    "project_memory::glob::tests::only_the_four_line_terminators_stop_a_double_star",
+    "project_memory::glob::tests::the_table_matcher_agrees_with_plain_backtracking_over_every_small_glob_and_token",
+    "project_memory::glob::tests::many_stars_over_a_long_token_cost_exactly_pieces_times_length_plus_one",
+    "project_memory::glob::tests::the_cost_is_pieces_times_length_plus_one_for_every_shape_of_input",
+    "project_memory::tests::trigger_globs_path_tokens_and_cited_keys_match_as_the_reference_does"
+  ],
+  "tag": "dc0dd22e-cargo",
+  "retention_days": 7
+}

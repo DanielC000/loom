@@ -1,0 +1,13 @@
+diff --git a/crates/loom-contract/src/config/card_policy_ids.rs b/crates/loom-contract/src/config/card_policy_ids.rs
+index 0b3643052..d1926304d 100644
+--- a/crates/loom-contract/src/config/card_policy_ids.rs
++++ b/crates/loom-contract/src/config/card_policy_ids.rs
+@@ -86,7 +86,7 @@ pub fn resolve_written_card_policy_ids(written: &Value, task_ids: &[String], sto
+             let mut full: Vec<String> = Vec::new();
+             for reference in refs.iter().filter_map(Value::as_str) {
+                 let resolved = match resolve_prefix(task_ids, reference) {
+-                    Resolved::None if is_full_task_id(reference) && stored.get(&id).is_some_and(|s| s.contains(reference)) => reference,
++                    Resolved::None if is_full_task_id(reference) && stored.values().any(|s| s.contains(reference)) => reference,
+                     Resolved::Ambiguous(ids) => {
+                         return Err(format!(
+                             "card policy '{id}': card id '{reference}' is ambiguous (matches {}); use more characters or the full id",

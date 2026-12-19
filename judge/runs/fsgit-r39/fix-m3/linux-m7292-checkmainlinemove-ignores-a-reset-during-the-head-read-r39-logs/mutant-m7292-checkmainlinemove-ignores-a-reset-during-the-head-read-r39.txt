@@ -1,0 +1,18 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-392a654ab66ab248f0abf9d41c894cfa109dbe67-3de64562-lane1/packages/daemon/.judge-mutant-m7292-checkmainlinemove-ignores-a-reset-during-the-head-read-r39/index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+margin: before the reset 1 ms after the read was held (the daemon's own bound on it is 10000 ms)
+margin: after the reset's answer 23 ms after the read was held (the daemon's own bound on it is 10000 ms)
+margin: before the release 25 ms after the read was held (the daemon's own bound on it is 10000 ms)
+FAIL  boot-files-nothing-off-the-old-watermark-when-a-human-reset-is-answered-during-its-held-head-read  a boot whose mainline check's head read is held, with the branch renamed since the watermark, while the human reset is answered, files no divert event and leaves the adopted watermark  (12 checks, 3078ms)
+        x the whole list of mainline events is exactly the reset's own -- expected [{"projectId":"d6aac88d-5f3d-4ceb-9c36-55fccda28fd5","repoKey":"primary","source":"human-reset","severity":"low","reset":true,"reason":"mainline watermark reset by a human","previousWatermark":{"branch":"master","sha":"1da002b6fe091a3856c1f3f543867c8948d7e113"},"adoptedTrust":{"branch":"trunk","sha" got [{"projectId":"d6aac88d-5f3d-4ceb-9c36-55fccda28fd5","repoKey":"primary","branch":"trunk","from":"1da002b6fe091a3856c1f3f543867c8948d7e113","to":"1da002b6fe091a3856c1f3f543867c8948d7e113","source":"boot","severity":"high","evidence":["branch-diverted"],"suspectShas":["1da002b6fe091a3856c1f3f543867c8
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 12 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:1763507) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] boot-files-nothing-off-the-old-watermark-when-a-human-reset-is-answered-during-its-held-head-read: kept <home>/loom-judge/r-392a654ab66ab248f0abf9d41c894cfa109dbe67-3de64562/out-kept-failures/boot-files-nothing-off-the-old-watermark-when-a-human-reset-is-answered-during-i-1797159739510.log
+
+EXIT=1

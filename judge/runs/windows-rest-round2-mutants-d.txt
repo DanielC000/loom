@@ -1,0 +1,16 @@
+OK   m1147-proxy-failure-budget-is-31  exit=1  killed by rest-proxy-failed-token-flood-is-throttled-and-never-locks-out-a-valid-token: x the first 30 wrong tokens are 401 and every later one is 429 (verify first, throttle only the failure path) -- expected [true,true,55] got [true,fal  4s
+OK   m1148-absent-token-counts-as-a-failed-guess  exit=1  killed by rest-proxy-failed-token-flood-is-throttled-and-never-locks-out-a-valid-token: x a request with no token at all is still the ordinary 401: only a presented, failed credential counts -- expected 401 got 429  5s
+OK   m1173-if-prefix-matches-a-bare-word  exit=1  killed by rest-api-key-header-name-is-validated-and-kept-human-only: x (A) "Ifx" is accepted -- expected [201,"Ifx"] got [400,null]  6s
+OK   m1174-accept-prefix-matches-a-bare-word  exit=1  killed by rest-api-key-header-name-is-validated-and-kept-human-only: x (A) "Acceptx" is accepted -- expected [201,"Acceptx"] got [400,null]  6s
+OK   m1175-forwarded-prefix-matches-the-bare-name  exit=1  killed by rest-api-key-header-name-is-validated-and-kept-human-only: x (A) "X-Forwarded" is accepted -- expected [201,"X-Forwarded"] got [400,null]  4s
+OK   m1176-forbidden-names-match-as-substrings  exit=1  killed by rest-api-key-header-name-is-validated-and-kept-human-only: x (A) "X-Host" is accepted -- expected [201,"X-Host"] got [400,null]  4s
+OK   m1177-forbidden-names-match-as-prefixes-of-the-name  exit=1  killed by rest-api-key-header-name-is-validated-and-kept-human-only: x (A) "A" is accepted -- expected [201,"A"] got [400,null]  5s
+BAD  m1178-env-var-ack-echoes-the-stored-secret  exit=0  SURVIVED  11s
+OK   m1179-ack-names-no-connection-id  exit=1  killed by rest-credential-answer-provisions-a-connection-and-never-returns-the-secret: x (F) the pulled acknowledgement names the very Connection id the answer recorded on the request -- expected ["string",true] got ["string",false]  8s
+
+8/9 mutants killed; 0 no-op rewrite(s) 0 green; control NOT green / not run
+
+--- m1178 re-run after its mutation was corrected (the first form never reached the secret and survived) ---
+OK   m1178-env-var-ack-echoes-the-stored-secret  exit=1  killed by rest-credential-answer-provisions-a-connection-and-never-returns-the-secret: x (G) neither the declared-env-var nor the plain acknowledgement carries the secret it stored -- expected [false,false] got [true,true]  9s
+
+1/1 mutants killed; 0 no-op rewrite(s) 0 green; control NOT green / not run

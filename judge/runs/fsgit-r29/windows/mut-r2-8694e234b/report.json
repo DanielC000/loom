@@ -1,0 +1,58 @@
+[
+ {
+  "id": "m6523-the-respawn-counts-a-branch-ahead-by-its-bare-name",
+  "firstPass": "killed",
+  "scenario": "respawn-onto-a-branch-with-unmerged-work-keeps-it-when-a-tag-named-like-the-branch-points-at-main",
+  "check": "the unmerged file survives the respawn -- expected \"important work not yet landed\\n\" got null",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the unmerged file survives the respawn -- expected \"important work not yet landed\\n\" got null",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the unmerged file survives the respawn -- expected \"important work not yet landed\\n\" got null",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "8694e234b03118db12a5f8aaf8dce1e94e5be13f",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-08T16:09:44.264Z"
+ },
+ {
+  "id": "m6526-the-boot-sweep-scans-the-checked-out-branch-at-every-site",
+  "firstPass": "survived",
+  "scenario": null,
+  "check": null,
+  "error": null,
+  "confirmation": null,
+  "judgeSha": "8694e234b03118db12a5f8aaf8dce1e94e5be13f",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-08T16:09:44.264Z"
+ }
+]

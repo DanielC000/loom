@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=13484880KB min=2621440KB waited=3s at 2026-12-18T00:45:35.001Z
+OK   m8493-start-detach-refuses-whatever-guard-is-held-wide  exit=1  killed (rule-3 confirmed) by cli-start-detach-refuses-while-another-launcher-holds-the-start-guard-for-the-same-home-and-port: x (2) with the guard held for another port, start --detach is not refused -- expected [false,false] got [false,true]  8s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

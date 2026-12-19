@@ -1,0 +1,19 @@
+judge: target=unset elements=2 daemon=C:\Program Files\nodejs\node.exe <home>\.loom-worktrees\c36e8691-44d8-44ae-91ed-1bae3c632b33\rust-port\79193176150c\packages\daemon\.judge-mutant-m6839-a-diverted-batch-verdict-is-served-from-the-cache-r33\index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+        > callSettled b1-fsgit-r33-batch-divert.mjs:25<-runner.mjs:281 merge_batch: answered 4776ms
+        > callSettled b1-fsgit-r33-batch-divert.mjs:37<-runner.mjs:281 merge_batch: answered 534ms
+FAIL  merge-batch-refused-by-a-divert-in-its-gate-starts-no-fallback-files-one-event-and-lands-on-a-second-call-after-the-restore  a batch whose gate run diverts the canonical checkout is refused with each candidate's restore guidance, files one divert event and leaves both branches and cards alone; after the checkout is restored the same call runs the gate again and lands both  (12 checks, 78361ms)
+        x the second call, with the same workers, ran the gate again (two runs in all), not a replay of the divert verdict -- expected [false,2] got [false,1]
+        x it landed both candidates -- expected [true,["loom/5b313f1e7a51","loom/a0cf4180a724"]] got [false,[]]
+        x main advanced past the pre-batch sha -- expected true got false
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green, 12 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:26136) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] merge-batch-refused-by-a-divert-in-its-gate-starts-no-fallback-files-one-event-and-lands-on-a-second-call-after-the-restore: kept <home>\AppData\Local\Temp\judge-failures\merge-batch-refused-by-a-divert-in-its-gate-starts-no-fallback-files-one-event-a-1796910584379.log
+
+EXIT=1

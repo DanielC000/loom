@@ -1,0 +1,14 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  db-mainline-boot-pass-skips-a-repo-with-no-branch-head-without-a-store-or-an-event-and-still-stores-the-keys-after-it  at boot a repo whose HEAD is detached keeps its watermark and files nothing while the next repo key is still stored, so the trailing-key wait alone proves nothing about the key before it, and the next boot with the branch back moves the watermark to the tip, and so does a check whose ancestry read fails  (11 checks, 13972ms)
+        x a check whose ancestry read fails leaves its watermark, files nothing, and the pass still stores the trailing key -- expected ["8b38c0e4b510daa613f1f1678b7aa84203be3ab6",0,"97cedaad865758b3a360a41d62d7bfb2813ff07d"] got [null,0,"97cedaad865758b3a360a41d62d7bfb2813ff07d"]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 11 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:41924) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] db-mainline-boot-pass-skips-a-repo-with-no-branch-head-without-a-store-or-an-event-and-still-stores-the-keys-after-it: kept <home>\AppData\Local\Temp\judge-failures\db-mainline-boot-pass-skips-a-repo-with-no-branch-head-without-a-store-or-an-eve-1796076974475.log
+
+EXIT=1

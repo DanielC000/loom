@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m2950-directive-status-ignores-the-root-label",
+  "firstPass": "killed",
+  "scenario": "mcp-directive-status-reads-a-workers-own-deliveries-by-root-label-across-turns-and-a-recycle-and-refuses-a-malformed-root",
+  "check": "(3) a different label finds nothing -- expected [null,0] got [null,1]",
+  "error": "Error: timed out waiting for the delivery of root cabe8dfa |     at waitFor (fil<repo>/judge/lib/client.mjs:30:9) |     at async Object.run (fil<repo>/judge/scenarios/b1-mcp-r10-directive.mjs:52:5) | ",
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(3) a different label finds nothing -- expected [null,0] got [null,1]",
+     "error": "Error: timed out waiting for the delivery of root 848a2d04 |     at waitFor (fil<repo>/judge/lib/client.mjs:30:9) |     at async Object.run (fil<repo>/judge/scenarios/b1-mcp-r10-directive.mjs:52:5) | "
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(3) a different label finds nothing -- expected [null,0] got [null,1]",
+     "error": "Error: timed out waiting for the delivery of root 7f070bbe |     at waitFor (fil<repo>/judge/lib/client.mjs:30:9) |     at async Object.run (fil<repo>/judge/scenarios/b1-mcp-r10-directive.mjs:52:5) | "
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "3c5669c583f23a1be5cff3cb573fd6f3b95bb178",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T05:26:06.710Z"
+ }
+]

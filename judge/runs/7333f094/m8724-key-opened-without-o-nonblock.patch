@@ -1,0 +1,13 @@
+diff --git a/crates/loom-gateway/src/secret.rs b/crates/loom-gateway/src/secret.rs
+index 4580cb928..83d291606 100644
+--- a/crates/loom-gateway/src/secret.rs
++++ b/crates/loom-gateway/src/secret.rs
+@@ -71,7 +71,7 @@ fn open_checked(path: &Path, checked: &fs::Metadata) -> io::Result<fs::File> {
+     let mut options = OpenOptions::new();
+     options.read(true);
+     #[cfg(unix)]
+-    std::os::unix::fs::OpenOptionsExt::custom_flags(&mut options, loom_store::NO_FOLLOW_FLAG | libc::O_NONBLOCK);
++    std::os::unix::fs::OpenOptionsExt::custom_flags(&mut options, loom_store::NO_FOLLOW_FLAG);
+     #[cfg(windows)]
+     std::os::windows::fs::OpenOptionsExt::custom_flags(&mut options, loom_store::NO_FOLLOW_FLAG);
+     let file = options.open(path)?;

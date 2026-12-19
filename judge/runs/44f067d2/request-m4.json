@@ -1,0 +1,10 @@
+{
+  "mode": "cargo",
+  "oses": ["windows"],
+  "packages": ["loom"],
+  "testFilter": ["the_production_rule_on_windows_is_the_windows_rule"],
+  "expectTests": ["real_home::identity::tests::the_production_rule_on_windows_is_the_windows_rule"],
+  "expectOses": ["windows"],
+  "tag": "44f067d2-m4",
+  "retention_days": 7
+}

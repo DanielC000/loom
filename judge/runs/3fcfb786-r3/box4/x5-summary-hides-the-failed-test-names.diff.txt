@@ -1,0 +1,11 @@
+--- a/judge/ci/collect.mjs
++++ b/judge/ci/collect.mjs
+@@ -128,7 +128,7 @@
+     const expected = request && (expectOses === undefined || expectOses.includes(job.os)) ? request.expectTests : [];
+     if (!incomplete.includes(p.job)) for (const m of cargoLogProblems(text, expected)) problems.push(`job ${p.job}: ${m}`);
+     const totals = cargoTotals(text);
+-    if (totals) tests = `\ttests=${totals.passed} passed, ${totals.failed} failed, ${totals.ignored} ignored${exit !== "0" && !totals.failed && !incomplete.includes(p.job) ? `\tABORTED=EXIT!=0 with 0 FAILED: a test binary crashed or aborted` : ""}${totals.failed ? `\tfailedTests=${cargoFailedTests(text).join(",")}` : ""}\tfileSymlink=${p.fileSymlink ?? "unrecorded"}\tdirSymlink=${p.dirSymlink ?? "unrecorded"}\tjunction=${p.junction ?? "unrecorded"}`;
++    if (totals) tests = `\ttests=${totals.passed} passed, ${totals.failed} failed, ${totals.ignored} ignored${exit !== "0" && !totals.failed && !incomplete.includes(p.job) ? `\tABORTED=EXIT!=0 with 0 FAILED: a test binary crashed or aborted` : ""}${false ? `\tfailedTests=${cargoFailedTests(text).join(",")}` : ""}\tfileSymlink=${p.fileSymlink ?? "unrecorded"}\tdirSymlink=${p.dirSymlink ?? "unrecorded"}\tjunction=${p.junction ?? "unrecorded"}`;
+   }
+   if (job?.kind === "scenarios" && text !== null && !incomplete.includes(p.job)) {
+     const named = /^judge: target=(\S+) elements=(\d+) daemon=(.*)$/m.exec(text);

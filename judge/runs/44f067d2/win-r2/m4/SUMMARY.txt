@@ -1,0 +1,17 @@
+sourceTree=979e8286ef28f1fdf8ddfd83ede9333389b00757
+snapshotTree=f949f44e84615c0ad5ca768ff5cfa31afcf4ea6d
+jobsPlanned=1
+mode=cargo
+tag=44f067d2-m4
+oses=windows
+packages=loom
+locked=true
+testFilter=the_production_rule_on_windows_is_the_windows_rule
+expectTests=real_home::identity::tests::the_production_rule_on_windows_is_the_windows_rule
+expectOses=windows
+coverage=PARTIAL, the listed packages or filter only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+windows-cargo	EXIT=101	tests=0 passed, 1 failed, 0 ignored	failedTests=real_home::identity::tests::the_production_rule_on_windows_is_the_windows_rule	fileSymlink=ok	dirSymlink=ok	junction=ok	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=17525d43b9b561b11e33b2954bb9b50f5cfcd33d	run=49662952947.1

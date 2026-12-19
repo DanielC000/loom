@@ -1,0 +1,90 @@
+RAM-GATE FreePhysicalMemory=3820428KB min=524288KB waited=0s at 2026-12-07T20:27:57.378Z
++ S=packages/daemon/src
++ H=packages/shared/src
++ echo '1 target keptReasonForRefsTestOnly in daemon+shared src (expect the definition only)'
+1 target keptReasonForRefsTestOnly in daemon+shared src (expect the definition only)
++ grep -rn keptReasonForRefsTestOnly packages/daemon/src packages/shared/src
++ cut -c1-110
+packages/daemon/src/git/merge-quarantine.ts:4402:export function keptReasonForRefsTestOnly(refs: string[], sha
++ echo '2 CONTROL same dirs, the keptReasonForRefs word (expect 4 hits: def, TestOnly wrapper, :9527, :10383)'
+2 CONTROL same dirs, the keptReasonForRefs word (expect 4 hits: def, TestOnly wrapper, :9527, :10383)
++ grep -rn 'keptReasonForRefs\b' packages/daemon/src packages/shared/src
++ cut -c1-80
+packages/daemon/src/git/merge-quarantine.ts:4396:function keptReasonForRefs(refs
+packages/daemon/src/git/merge-quarantine.ts:4402:export function keptReasonForRe
+packages/daemon/src/git/merge-quarantine.ts:9527:    const keptReason = [keptRea
+packages/daemon/src/git/merge-quarantine.ts:10383:              ? [keptReasonFor
++ echo '3 gateway: files naming any TestOnly export'
+3 gateway: files naming any TestOnly export
++ grep -rln TestOnly packages/daemon/src/gateway
++ echo none
+none
++ echo '3c CONTROL gateway names a merge-quarantine route (expect a count above 0)'
+3c CONTROL gateway names a merge-quarantine route (expect a count above 0)
++ grep -c merge-quarantine/list packages/daemon/src/gateway/server.ts
+2
++ echo '4 mcp routers: any import of the merge-quarantine module'
+4 mcp routers: any import of the merge-quarantine module
++ grep -rln 'merge-quarantine\.js\|from ".*merge-quarantine' packages/daemon/src/mcp
++ echo none
+none
++ echo '4c CONTROL mcp has worker_report'
+4c CONTROL mcp has worker_report
++ grep -rl worker_report packages/daemon/src/mcp
++ head -2
+packages/daemon/src/mcp/orchestration.ts
+packages/daemon/src/mcp/server.ts
++ echo '5 event-detail writers and tool result objects naming a kept-reason builder outside the module'
+5 event-detail writers and tool result objects naming a kept-reason builder outside the module
++ grep -rln keptReasonFor packages/daemon/src '--include=*.ts'
++ grep -v git/merge-quarantine.ts
++ echo none
+none
++ echo '5c CONTROL same tree, a known name'
+5c CONTROL same tree, a known name
++ grep -rln clearMergeQuarantineReporting packages/daemon/src '--include=*.ts'
+packages/daemon/src/gateway/server.ts
+packages/daemon/src/git/merge-quarantine.ts
++ echo '6 watchers: files with setInterval that mention merge-quarantine (a same-file overlap, not a call)'
+6 watchers: files with setInterval that mention merge-quarantine (a same-file overlap, not a call)
++ grep -rl setInterval packages/daemon/src
++ xargs grep -l merge-quarantine
+packages/daemon/src/index.ts
+packages/daemon/src/sessions/service.ts
+packages/daemon/src/vault/versioner.ts
++ echo '6c CONTROL files with setInterval'
+6c CONTROL files with setInterval
++ grep -rl setInterval packages/daemon/src
++ wc -l
+25
++ echo '7 env knobs: quarantine in shared config.ts'
+7 env knobs: quarantine in shared config.ts
++ grep -ci quarantine packages/shared/src/config.ts
+0
++ echo '7c CONTROL resolveConfig in config.ts'
+7c CONTROL resolveConfig in config.ts
++ grep -c resolveConfig packages/shared/src/config.ts
+42
++ echo '8 namespace import of the merge-quarantine module anywhere'
+8 namespace import of the merge-quarantine module anywhere
++ grep -rn 'import \* as [A-Za-z]* from .*merge-quarantine' packages/daemon/src packages/shared/src
++ echo none
+none
++ echo '8b no import * as of ANY module in the daemon src (so no namespace access exists to hide a TestOnly name)'
+8b no import * as of ANY module in the daemon src (so no namespace access exists to hide a TestOnly name)
++ grep -rn 'import \* as' packages/daemon/src
++ echo none
+none
++ echo '8c CONTROL the pattern itself: a sample line it must match (expect the line printed)'
+8c CONTROL the pattern itself: a sample line it must match (expect the line printed)
++ echo 'import * as mq from "./merge-quarantine.js"'
++ grep 'import \* as [A-Za-z]* from .*merge-quarantine'
+import * as mq from "./merge-quarantine.js"
++ echo '8d CONTROL the same module IS imported by name (expect hits)'
+8d CONTROL the same module IS imported by name (expect hits)
++ grep -rn 'import {[^}]*} from "\.\./git/merge-quarantine\.js"' packages/daemon/src
++ head -2
++ cut -c1-110
+packages/daemon/src/orchestration/pending-ops.ts:2:import { quarantineHeldByOp } from "../git/merge-quarantine
+packages/daemon/src/orchestration/restart.ts:14:import { assertRepoNotQuarantined } from "../git/merge-quarant
+EXIT=0

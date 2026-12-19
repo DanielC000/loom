@@ -1,0 +1,48 @@
+sourceTree=f1be03720267026e3e7212a9acf5c04b9c0cc936
+snapshotTree=22b42e957edecd48b0543178a528ac54005560e4
+jobsPlanned=36
+mode=mutants
+tag=c570c086-r12d-mut
+oses=linux,windows
+mutantsRun=m00-control-identity,m8538-boot-escalation-never-fires,m8539-boot-escalation-without-dedupe,m8540-boot-escalation-then-continuation-nudge,m8541-boot-escalation-recorded-as-timer,m8581-restart-intent-boot-never-escalates-a-parked-kickoff,m8700-restart-intent-boot-escalates-again-without-dedupe,m8773-boot-resends-the-escalation-notice-but-still-nudges-the-worker,m8701-broken-spawn-holdoff-always-elapsed,m8702-broken-spawn-holdoff-never-elapsed,m8751-recheck-timer-records-its-escalation-as-immediate,m8770-broken-spawn-notice-reports-a-constant-age,m8771-broken-spawn-notice-age-counts-from-30-s-before-the-pty-start,m8772-recheck-timer-sends-its-notice-again-a-tenth-of-a-second-later,m8546-control-boot-rearm,m8706-control-restart-intent-boot,m8707-control-boot-rearm-sibling,m8710-control-broken-spawn-holdoff
+coverage=PARTIAL, the listed mutants only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+linux-m00-control-identity	EXIT=0	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=0f8012ece9436f98d57e164b7604b2527b9db51e	run=50503681062.1
+linux-m8538-boot-escalation-never-fires	EXIT=0	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=0f8012ece9436f98d57e164b7604b2527b9db51e	run=50503681062.1
+linux-m8539-boot-escalation-without-dedupe	EXIT=0	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=0f8012ece9436f98d57e164b7604b2527b9db51e	run=50503681062.1
+linux-m8540-boot-escalation-then-continuation-nudge	EXIT=0	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=0f8012ece9436f98d57e164b7604b2527b9db51e	run=50503681062.1
+linux-m8541-boot-escalation-recorded-as-timer	EXIT=0	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=0f8012ece9436f98d57e164b7604b2527b9db51e	run=50503681062.1
+linux-m8546-control-boot-rearm	EXIT=0	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=0f8012ece9436f98d57e164b7604b2527b9db51e	run=50503681062.1
+linux-m8581-restart-intent-boot-never-escalates-a-parked-kickoff	EXIT=0	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=0f8012ece9436f98d57e164b7604b2527b9db51e	run=50503681062.1
+linux-m8700-restart-intent-boot-escalates-again-without-dedupe	EXIT=0	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=0f8012ece9436f98d57e164b7604b2527b9db51e	run=50503681062.1
+linux-m8701-broken-spawn-holdoff-always-elapsed	EXIT=0	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=0f8012ece9436f98d57e164b7604b2527b9db51e	run=50503681062.1
+linux-m8702-broken-spawn-holdoff-never-elapsed	EXIT=0	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=0f8012ece9436f98d57e164b7604b2527b9db51e	run=50503681062.1
+linux-m8706-control-restart-intent-boot	EXIT=0	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=0f8012ece9436f98d57e164b7604b2527b9db51e	run=50503681062.1
+linux-m8707-control-boot-rearm-sibling	EXIT=0	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=0f8012ece9436f98d57e164b7604b2527b9db51e	run=50503681062.1
+linux-m8710-control-broken-spawn-holdoff	EXIT=0	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=0f8012ece9436f98d57e164b7604b2527b9db51e	run=50503681062.1
+linux-m8751-recheck-timer-records-its-escalation-as-immediate	EXIT=0	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=0f8012ece9436f98d57e164b7604b2527b9db51e	run=50503681062.1
+linux-m8770-broken-spawn-notice-reports-a-constant-age	EXIT=0	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=0f8012ece9436f98d57e164b7604b2527b9db51e	run=50503681062.1
+linux-m8771-broken-spawn-notice-age-counts-from-30-s-before-the-pty-start	EXIT=0	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=0f8012ece9436f98d57e164b7604b2527b9db51e	run=50503681062.1
+linux-m8772-recheck-timer-sends-its-notice-again-a-tenth-of-a-second-later	EXIT=0	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=0f8012ece9436f98d57e164b7604b2527b9db51e	run=50503681062.1
+linux-m8773-boot-resends-the-escalation-notice-but-still-nudges-the-worker	EXIT=0	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=0f8012ece9436f98d57e164b7604b2527b9db51e	run=50503681062.1
+windows-m00-control-identity	EXIT=0	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=0f8012ece9436f98d57e164b7604b2527b9db51e	run=50503681062.1
+windows-m8538-boot-escalation-never-fires	EXIT=0	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=0f8012ece9436f98d57e164b7604b2527b9db51e	run=50503681062.1
+windows-m8539-boot-escalation-without-dedupe	EXIT=0	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=0f8012ece9436f98d57e164b7604b2527b9db51e	run=50503681062.1
+windows-m8540-boot-escalation-then-continuation-nudge	EXIT=1	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=0f8012ece9436f98d57e164b7604b2527b9db51e	run=50503681062.1
+windows-m8541-boot-escalation-recorded-as-timer	EXIT=0	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=0f8012ece9436f98d57e164b7604b2527b9db51e	run=50503681062.1
+windows-m8546-control-boot-rearm	EXIT=0	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=0f8012ece9436f98d57e164b7604b2527b9db51e	run=50503681062.1
+windows-m8581-restart-intent-boot-never-escalates-a-parked-kickoff	EXIT=0	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=0f8012ece9436f98d57e164b7604b2527b9db51e	run=50503681062.1
+windows-m8700-restart-intent-boot-escalates-again-without-dedupe	EXIT=0	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=0f8012ece9436f98d57e164b7604b2527b9db51e	run=50503681062.1
+windows-m8701-broken-spawn-holdoff-always-elapsed	EXIT=0	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=0f8012ece9436f98d57e164b7604b2527b9db51e	run=50503681062.1
+windows-m8702-broken-spawn-holdoff-never-elapsed	EXIT=0	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=0f8012ece9436f98d57e164b7604b2527b9db51e	run=50503681062.1
+windows-m8706-control-restart-intent-boot	EXIT=0	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=0f8012ece9436f98d57e164b7604b2527b9db51e	run=50503681062.1
+windows-m8707-control-boot-rearm-sibling	EXIT=0	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=0f8012ece9436f98d57e164b7604b2527b9db51e	run=50503681062.1
+windows-m8710-control-broken-spawn-holdoff	EXIT=0	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=0f8012ece9436f98d57e164b7604b2527b9db51e	run=50503681062.1
+windows-m8751-recheck-timer-records-its-escalation-as-immediate	EXIT=0	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=0f8012ece9436f98d57e164b7604b2527b9db51e	run=50503681062.1
+windows-m8770-broken-spawn-notice-reports-a-constant-age	EXIT=0	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=0f8012ece9436f98d57e164b7604b2527b9db51e	run=50503681062.1
+windows-m8771-broken-spawn-notice-age-counts-from-30-s-before-the-pty-start	EXIT=0	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=0f8012ece9436f98d57e164b7604b2527b9db51e	run=50503681062.1
+windows-m8772-recheck-timer-sends-its-notice-again-a-tenth-of-a-second-later	EXIT=0	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=0f8012ece9436f98d57e164b7604b2527b9db51e	run=50503681062.1
+windows-m8773-boot-resends-the-escalation-notice-but-still-nudges-the-worker	EXIT=1	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=0f8012ece9436f98d57e164b7604b2527b9db51e	run=50503681062.1

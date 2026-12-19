@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m6577-the-boot-sweep-trusts-a-deleted-branch-and-skips-an-absent-row",
+  "firstPass": "killed",
+  "scenario": "boot-sweep-keeps-a-worker-landed-on-main-when-the-watermark-names-a-branch-that-was-deleted-and-files-the-withheld-event",
+  "check": "the sweep filed one withheld event for the subject project, naming the primary repo, the cause and the deleted branch -- expected [{\"projectId\":\"3c4e03a2-d37e-4629-9a4e-d34d59bc5395\",\"repoKey\":\"primary\",\"cause\":\"ref-unresolvable\",\"branch\":\"ghost-r30\"}] got []",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the sweep filed one withheld event for the subject project, naming the primary repo, the cause and the deleted branch -- expected [{\"projectId\":\"f8e10b3a-b6af-4a4b-8ae1-d4d38d1a899f\",\"repoKey\":\"primary\",\"cause\":\"ref-unresolvable\",\"branch\":\"ghost-r30\"}] got []",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the sweep filed one withheld event for the subject project, naming the primary repo, the cause and the deleted branch -- expected [{\"projectId\":\"3c2cdc37-5a88-428e-908c-af0ae0a196c5\",\"repoKey\":\"primary\",\"cause\":\"ref-unresolvable\",\"branch\":\"ghost-r30\"}] got []",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "616566c093ebbb7ac35c4ecc742db2bbe6a273ec",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-08T20:05:59.780Z"
+ }
+]

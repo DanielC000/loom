@@ -1,0 +1,19 @@
+RAM-GATE FreePhysicalMemory=1660552KB min=524288KB waited=0s at 2026-12-13T09:27:34.719Z
+judgebox run, commit f7d1da138e08440d1769ee5dba6bbc1d6b0b69fc tree 0ecfb3863acd7fd10c462845eef89cc268532cb0 (card b9cb561b, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: cargo fmt --all -- --check
+MEM MemAvailable: 10544564 kB
+Diff in <home>/loom-judge/b9cb561b-fmt-7284/crates/loom/src/resume/tests/recycle_settle/halted/finish.rs:236:
+     sql(&rig, PLANT_QUESTIONS).await;
+     rig.backend.fake.handle(1).unwrap().exit(1);
+     // A finisher keeps the settle's task count above zero while the fault stands; without one the settle's own task has ended.
+-    until("the finisher's failed attempt or the settle's end", || async {
+-        live.finisher_failures() >= 1 || live.settles_running() == 0
+-    })
+-    .await;
++    until("the finisher's failed attempt or the settle's end", || async { live.finisher_failures() >= 1 || live.settles_running() == 0 })
++        .await;
+     assert_eq!(live.finishers_running(), 1, "the failed hand-back left a finisher");
+     assert!(marker_cleared(&rig).await, "the claim cleared the marker in the transaction that retired the successor");
+     assert_eq!(events_of(&rig, "recycle_successor_retired", &old.id).await.len(), 1);
+EXIT-fmt=1
+EXIT=1

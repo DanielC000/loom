@@ -1,0 +1,18 @@
+sourceTree=6e7c2c4ecd3aa9222c6b403ca65a07d0a4bd4b4b
+snapshotTree=11f2c9934d8e9e863210148e0af4733ff822fed9
+jobsPlanned=2
+mode=cargo
+tag=c605b94c-ws
+oses=windows,linux
+workspace=true
+locked=true
+testFilter=none
+expectTests=fleet::tests::a_frame_over_the_payload_ceiling_ends_the_connection,token_sockets::tests::a_rotation_in_the_same_millisecond_as_the_verified_one_is_still_seen,listener::drain::tests::a_peer_that_closes_ends_the_drain_at_eof,listener::drain::tests::a_peer_that_keeps_sending_is_cut_off_at_the_byte_budget,listener::drain::tests::a_peer_that_never_closes_is_cut_off_at_the_grace,listener::drain::tests::a_failed_shutdown_is_a_plain_drop_not_a_wait,listener::drain::tests::the_cap_refuses_a_drain_over_it_and_frees_a_slot_when_one_ends,listener::drain::tests::over_the_cap_a_dropped_connection_is_closed_at_once_without_a_drain,listener::drain::tests::a_dropped_connection_ends_its_write_side_then_is_let_go_at_the_grace,listener::drain::tests::a_runtime_shutting_down_does_not_wait_for_a_drain,listener::drain::tests::a_real_peer_streaming_past_the_budget_is_dropped_within_the_grace,listener::drain::tests::a_real_peer_that_never_closes_is_dropped_at_the_grace_and_not_before,listener::drain::tests::an_ordinary_request_on_the_draining_loopback_listener_is_answered_in_full_and_ends_cleanly
+expectOses=windows,linux
+coverage=the whole workspace
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+linux-cargo	EXIT=0	tests=1039 passed, 0 failed, 0 ignored	fileSymlink=ok	dirSymlink=ok	junction=ok	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=5e374e75f0d97b6891e2ee48f813ec70fb036d05	run=47569849159.1
+windows-cargo	EXIT=0	tests=1035 passed, 0 failed, 0 ignored	fileSymlink=ok	dirSymlink=ok	junction=ok	image=win25-vs2026/20261129.326.1	git version 2.56.1.windows.1	node v22.23.5	pnpm 10.6.4	sourceTip=5e374e75f0d97b6891e2ee48f813ec70fb036d05	run=47569849159.1

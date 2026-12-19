@@ -1,0 +1,17 @@
+sourceTree=699a2624112d0bf6528949baf49b9fee27f33c77
+snapshotTree=ad308ce351335b8b42dd0f1052c01f7d492be4d3
+jobsPlanned=1
+mode=cargo
+tag=home-normalised-once-r3-mutant-d
+oses=windows
+packages=loom
+locked=true
+testFilter=a_windows_home_or_work_root,a_refused_windows_home
+expectTests=env::tests::a_windows_home_or_work_root_with_a_segment_ending_in_a_dot_or_space_is_refused,a_refused_windows_home_never_creates_a_directory
+expectOses=windows
+coverage=PARTIAL, the listed packages or filter only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+windows-cargo	EXIT=101	tests=0 passed, 2 failed, 0 ignored	failedTests=env::tests::a_windows_home_or_work_root_with_a_segment_ending_in_a_dot_or_space_is_refused,a_refused_windows_home_never_creates_a_directory	fileSymlink=ok	dirSymlink=ok	junction=ok	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=332c9d809d3e4b0503b9e1df653f003258b7c387	run=49577885879.1

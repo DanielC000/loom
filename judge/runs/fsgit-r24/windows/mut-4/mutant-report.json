@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m6064-the-boot-stops-fanning-an-unmatched-corrupt-file-out-once-another-latch-file-exists",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-clear-keeps-an-unmatched-corrupt-latch-file-the-other-repository-still-needs-and-says-the-cleared-one-will-not-re-divert",
+  "check": "(restart) A is listed AGAIN and B still is: the text that A will not re-divert is false, the boot fans the file out to every repository -- expected [[[true,true]],[[true,true]]] got [[],[[true,true]]]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(restart) A is listed AGAIN and B still is: the text that A will not re-divert is false, the boot fans the file out to every repository -- expected [[[true,true]],[[true,true]]] got [[],[[true,true]]]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(restart) A is listed AGAIN and B still is: the text that A will not re-divert is false, the boot fans the file out to every repository -- expected [[[true,true]],[[true,true]]] got [[],[[true,true]]]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "5786c5a07d2a2a82777329c678e7aa8157c9cc1e",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-07T05:41:36.829Z"
+ }
+]

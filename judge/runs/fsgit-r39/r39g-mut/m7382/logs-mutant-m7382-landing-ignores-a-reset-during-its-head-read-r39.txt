@@ -1,0 +1,20 @@
+judge: target=unset elements=2 daemon=C:\hostedtoolcache\windows\node\22.23.5\x64\node.exe D:\a\loom\loom\packages\daemon\.judge-mutant-m7382-landing-ignores-a-reset-during-its-head-read-r39\index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+margin: before the reset 1 ms after the read was held (the daemon's own bound on it is 10000 ms)
+margin: after the reset's answer 59 ms after the read was held (the daemon's own bound on it is 10000 ms)
+margin: before the release 60 ms after the read was held (the daemon's own bound on it is 10000 ms)
+landing verdict: {"merged":false,"reason":"canonical repo is checked out on \"trunk\", not the expected mainline branch \"master\" — something diverted the checkout (a human REST GitWriter checkout/branch create, the Platform Lead's own git_checkout/git_create_branch, or a stray manual checkout) since this project's mainline baseline was established. If this switch was deliberate, a manager declares it with `project_checkout_branch` (switch to an existing branch, or `create:true` for a new one; pass `repoKey` on a multi-repo project) — a raw `git checkout`/`git branch -m` is never adopted. Otherwise, check out \"master\" again in the canonical repo and re-confirm; if \"trunk\" is actually a deliberate mainli
+FAIL  landing-files-nothing-off-the-old-watermark-when-a-human-reset-is-answered-during-its-held-head-read  a landing whose mainline check's head read is held, with the branch renamed since the watermark, while the human reset is answered, files no divert event and no nudge, leaves the adopted watermark and ends in the landing's own branch refusal  (14 checks, 56920ms)
+        x the whole list of mainline events is exactly the reset's own -- expected [{"projectId":"9e202ec4-848d-4f32-b58b-f19ba70862a8","repoKey":"primary","source":"human-reset","severity":"low","reset":true,"reason":"mainline watermark reset by a human","previousWatermark":{"branch":"master","sha":"b62e701b6eee9f70d4dac80273f3dbf9f0babe2f"},"adoptedTrust":{"branch":"trunk","sha" got [{"projectId":"9e202ec4-848d-4f32-b58b-f19ba70862a8","repoKey":"primary","branch":"trunk","from":"b62e701b6eee9f70d4dac80273f3dbf9f0babe2f","to":"b62e701b6eee9f70d4dac80273f3dbf9f0babe2f","severity":"high","evidence":["branch-diverted"],"suspectShas":["b62e701b6eee9f70d4dac80273f3dbf9f0babe2f"],"exp
+        x no mainline nudge reached the manager's stdin -- expected 0 got 1
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 14 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:1340) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] landing-files-nothing-off-the-old-watermark-when-a-human-reset-is-answered-during-its-held-head-read: kept D:\a\loom\loom\out-kept-failures\landing-files-nothing-off-the-old-watermark-when-a-human-reset-is-answered-durin-1797171384470.log
+
+EXIT=1

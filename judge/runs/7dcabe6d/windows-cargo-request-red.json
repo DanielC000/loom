@@ -1,0 +1,13 @@
+{
+  "mode": "cargo",
+  "oses": ["windows"],
+  "packages": ["loom"],
+  "testFilter": ["an_explicit_work_root_whose", "the_refusal_names_where"],
+  "expectTests": [
+    "env::tests::an_explicit_work_root_whose_bad_segment_folds_away_boots_and_is_kept_as_given",
+    "env::tests::the_refusal_names_where_the_bad_home_came_from"
+  ],
+  "expectOses": ["windows"],
+  "tag": "home-refusal-7dcabe6d-red",
+  "retention_days": 7
+}

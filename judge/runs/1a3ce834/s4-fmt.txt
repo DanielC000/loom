@@ -1,0 +1,428 @@
+RAM-GATE FreePhysicalMemory=1628564KB min=524288KB waited=1s at 2026-12-12T20:17:21.417Z
+judgebox run, commit e3aecee038389c51695711324ce0884e94dd512c tree 13fb1c0f0d36f00d895eaff4b9402727d8d93690 (card 1a3ce834, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: cargo fmt --all -- --check
+MEM MemAvailable: 11235344 kB
+Diff in <home>/loom-judge/1a3ce834-fmt-1297/crates/loom/src/recycle/carry.rs:110:
+ async fn supersede(store: &Store, old: &str, record: &OrchestrationEvent) -> Result<(), StoreError> {
+     let detail = record.detail.as_ref();
+     let Some(msg_id) = detail.and_then(|d| d.get("msgId")).and_then(Value::as_str) else { return Ok(()) };
+-    let sender = detail.and_then(|d| d.get("sender")).and_then(Value::as_str).filter(|s| !s.is_empty()).unwrap_or(&record.manager_session_id);
++    let sender =
++        detail.and_then(|d| d.get("sender")).and_then(Value::as_str).filter(|s| !s.is_empty()).unwrap_or(&record.manager_session_id);
+     let resolution = Resolution { sender: sender.to_owned(), recipient: Some(old.to_owned()), reason: Some("superseded".to_owned()) };
+     store.queued_message_resolve(msg_id.to_owned(), resolution).await.map(|_| ())
+ }
+Diff in <home>/loom-judge/1a3ce834-fmt-1297/crates/loom/src/recycle/carry.rs:128:
+         if fresh_box.put(message).await {
+             continue;
+         }
+-        tracing::error!("[recycle] carrying a non-durable pending entry onto the successor failed — re-arming it on the predecessor instead");
++        tracing::error!(
++            "[recycle] carrying a non-durable pending entry onto the successor failed — re-arming it on the predecessor instead"
++        );
+         if !old_box.put(backup).await {
+-            tracing::error!("[recycle] re-arming the failed non-durable carry back onto the predecessor ALSO failed — this entry is now lost");
++            tracing::error!(
++                "[recycle] re-arming the failed non-durable carry back onto the predecessor ALSO failed — this entry is now lost"
++            );
+         }
+         failed.push(reference);
+     }
+Diff in <home>/loom-judge/1a3ce834-fmt-1297/crates/loom/src/recycle/carry.rs:150:
+     }
+     let Some(durable) = read_durable(store, old).await else { return PendingCarry { failed_refs: Vec::new(), failed: true } };
+     let Some(flushed) = flush_once_succeeded(old_box, old).await else { return PendingCarry { failed_refs: Vec::new(), failed: true } };
+-    let (stale, carried): (Vec<_>, Vec<_>) = durable.into_iter().partition(|record| record_text(record).is_some_and(is_stale_context_nudge));
++    let (stale, carried): (Vec<_>, Vec<_>) =
++        durable.into_iter().partition(|record| record_text(record).is_some_and(is_stale_context_nudge));
+     for record in &stale {
+         if let Err(error) = supersede(store, old, record).await {
+             tracing::error!("[recycle] resolving a stale context nudge of {old} failed: {error}");
+Diff in <home>/loom-judge/1a3ce834-fmt-1297/crates/loom/src/recycle/carry.rs:157:
+         }
+     }
+     let mut failed_refs = Vec::new();
+-    let flushed: Vec<Queued> = flushed.into_iter().filter(|message| message.is_durable() || !is_stale_context_nudge(&message.text)).collect();
++    let flushed: Vec<Queued> =
++        flushed.into_iter().filter(|message| message.is_durable() || !is_stale_context_nudge(&message.text)).collect();
+     carry_flushed(old_box, fresh_box, flushed, &mut failed_refs).await;
+     failed_refs.extend(carry_records(store, carried, old, fresh).await);
+     let failed = !failed_refs.is_empty();
+Diff in <home>/loom-judge/1a3ce834-fmt-1297/crates/loom/src/recycle/settle.rs:154:
+         let (dead_box, old_box) = (self.registry.get(fresh), self.registry.get(old));
+         let carried = pending_queue_carry(store, &dead_box, &old_box, fresh, old, false).await;
+         if carried.failed {
+-            tracing::error!("[recycle] carrying the dead successor's queue back to {} left {} message(s) behind", short(old), carried.failed_refs.len());
++            tracing::error!(
++                "[recycle] carrying the dead successor's queue back to {} left {} message(s) behind",
++                short(old),
++                carried.failed_refs.len()
++            );
+         }
+-        let detail = json!({ "deadSuccessorId": fresh, "oldStillLive": true, "reparentedWorkers": workers.len(), "predecessorStopping": stopping });
++        let detail =
++            json!({ "deadSuccessorId": fresh, "oldStillLive": true, "reparentedWorkers": workers.len(), "predecessorStopping": stopping });
+         self.file(old, "recycle_fleet_recovered", detail).await;
+         let text = format!(
+             "[loom:recycle-failed] your successor {} died before becoming ready — your recycle did not take effect; your workers/wakes/questions/cap-queue/pending are back on you — re-read worker_list to continue.",
+Diff in <home>/loom-judge/1a3ce834-fmt-1297/crates/loom/src/recycle.rs:51:
+ }
+ 
+ impl Recycler {
+-    pub fn new(resume: ResumeService, store: Store, start: Arc<StartCtx>, cap_queue: Arc<Mutex<CapQueue>>, env: &Env, shutdown: CancellationToken) -> Self {
++    pub fn new(
++        resume: ResumeService,
++        store: Store,
++        start: Arc<StartCtx>,
++        cap_queue: Arc<Mutex<CapQueue>>,
++        env: &Env,
++        shutdown: CancellationToken,
++    ) -> Self {
+         Self { resume, store, start, cap_queue, timings: Timings::from_env(env), shutdown, settles: TaskTracker::new() }
+     }
+ 
+Diff in <home>/loom-judge/1a3ce834-fmt-1297/crates/loom/src/recycle.rs:90:
+     /// @decision f1969787 — a predecessor that something still depends on is never retired.
+     /// Not here, and the named gap of card bd882a5e: the halt nudges to both managers (service.ts:19857-19890), `watchHaltedRecycleSuccessor`
+     /// (:18634, armed at :19854), `recycle_reattempt` and 8d8a3647's refusal of a recycle by a halted successor (:19554).
+-    async fn halt(&self, old: &str, fresh: &loom_contract::session::Session, steps: &[String], failed_refs: &[String], workers_failed: bool) {
++    async fn halt(
++        &self,
++        old: &str,
++        fresh: &loom_contract::session::Session,
++        steps: &[String],
++        failed_refs: &[String],
++        workers_failed: bool,
++    ) {
+         if let Err(error) = self.store.recycle_clear_settle_pending(old.to_owned()).await {
+             tracing::error!(%error, "[recycle] the settle marker of {} could not be cleared on a halt", short(old));
+         }
+Diff in <home>/loom-judge/1a3ce834-fmt-1297/crates/loom/src/recycle.rs:97:
+         let stranded_workers = if steps.iter().any(|s| s == "workers") { self.live_worker_ids(old).await } else { Vec::new() };
+-        let stranded_questions = if steps.iter().any(|s| s == "questions") { self.read_ids(self.store.question_ids_for_session(old.to_owned()).await) } else { Vec::new() };
+-        let stranded_wakes = if steps.iter().any(|s| s == "wakes") { self.read_ids(self.store.wake_ids_for_session(old.to_owned()).await) } else { Vec::new() };
++        let stranded_questions = if steps.iter().any(|s| s == "questions") {
++            self.read_ids(self.store.question_ids_for_session(old.to_owned()).await)
++        } else {
++            Vec::new()
++        };
++        let stranded_wakes = if steps.iter().any(|s| s == "wakes") {
++            self.read_ids(self.store.wake_ids_for_session(old.to_owned()).await)
++        } else {
++            Vec::new()
++        };
+         let detail = json!({
+             "recycledFrom": old, "gen": fresh.gen, "failedSteps": steps, "strandedWorkerIds": stranded_workers, "strandedQuestionIds": stranded_questions,
+             "strandedWakeIds": stranded_wakes, "failedMessageRefs": failed_refs, "pendingQueueCarrySkipped": workers_failed,
+Diff in <home>/loom-judge/1a3ce834-fmt-1297/crates/loom/src/recycle.rs:103:
+         });
+         // `workerSessionId` is what the boot's halted reconcile keys its predecessor lookup on: never dropped.
+-        let halted = EventInput { worker_session_id: Some(old.to_owned()), ..event(&fresh.id, "recycle_ownership_transfer_failed", detail) };
++        let halted =
++            EventInput { worker_session_id: Some(old.to_owned()), ..event(&fresh.id, "recycle_ownership_transfer_failed", detail) };
+         if let Err(error) = self.store.event_append(halted).await {
+             tracing::error!(%error, session = %short(&fresh.id), "[recycle] the recycle_ownership_transfer_failed event could not be filed");
+         }
+Diff in <home>/loom-judge/1a3ce834-fmt-1297/crates/loom/src/recycle.rs:148:
+         Box::pin(async move {
+             let done = tokio::spawn(async move { recycler.recycle_manager(&manager_session_id, &handoff).await }).await;
+             match done {
+-                Ok(Ok(recycled)) => Ok(RecycledManager { new_manager_session_id: recycled.new_manager_session_id, gen: recycled.gen, halted_steps: recycled.halted_steps }),
++                Ok(Ok(recycled)) => Ok(RecycledManager {
++                    new_manager_session_id: recycled.new_manager_session_id,
++                    gen: recycled.gen,
++                    halted_steps: recycled.halted_steps,
++                }),
+                 Ok(Err(error)) => Err(RecycleRefusal { barred: matches!(error, RecycleError::Barred), message: error.to_string() }),
+                 Err(error) => {
+                     tracing::error!(%error, "[recycle] the recycle task failed");
+Diff in <home>/loom-judge/1a3ce834-fmt-1297/crates/loom/src/resume/recycle.rs:32:
+     /// Starts the successor of manager `old_id` seeded with `handoff`. The caller owns everything after the spawn.
+     pub async fn start_recycle_successor(&self, old_id: &str, handoff: &str) -> Result<Successor, RecycleError> {
+         let inner = &*self.inner;
+-        let old = inner.store.session_get(old_id.to_owned()).await?.filter(|s| s.role.as_deref() == Some("manager")).ok_or(RecycleError::NotManager)?;
++        let old = inner
++            .store
++            .session_get(old_id.to_owned())
++            .await?
++            .filter(|s| s.role.as_deref() == Some("manager"))
++            .ok_or(RecycleError::NotManager)?;
+         // A blank handoff would seed an empty successor and retire the predecessor: refused before any state changes.
+         if handoff.trim().is_empty() {
+             return Err(RecycleError::BlankContinuation);
+Diff in <home>/loom-judge/1a3ce834-fmt-1297/crates/loom/src/resume/recycle.rs:50:
+             return Err(RecycleError::AlreadyRecycled);
+         }
+         if self.project_barred(&project).await {
+-            let detail = json!({ "source": "recycle", "projectId": project.id, "repoPath": project.repo_path, "reserved": project.reserved });
++            let detail =
++                json!({ "source": "recycle", "projectId": project.id, "repoPath": project.repo_path, "reserved": project.reserved });
+             inner.store.event_append(event(&old.id, "manager_session_barred", None, detail)).await?;
+             return Err(RecycleError::Barred);
+         }
+Diff in <home>/loom-judge/1a3ce834-fmt-1297/crates/loom/src/resume/recycle.rs:168:
+ fn carried(mut spawn: ResolvedSpawn, old: &Session) -> ResolvedSpawn {
+     spawn.browser_testing = old.browser_testing;
+     spawn.document_conversion = old.document_conversion;
+-    spawn.capabilities = old.capabilities.iter().filter_map(|grant| serde_json::from_value::<CapabilityGrant>(grant.clone()).ok()).collect();
++    spawn.capabilities =
++        old.capabilities.iter().filter_map(|grant| serde_json::from_value::<CapabilityGrant>(grant.clone()).ok()).collect();
+     spawn.restricted_tools = old.restricted_tools;
+     spawn.no_commit = old.no_commit;
+     spawn.skills.clone_from(&old.skills);
+Diff in <home>/loom-judge/1a3ce834-fmt-1297/crates/loom/src/resume/tests/recycle.rs:16:
+     let kind = kind.to_owned();
+     rig.store
+         .call(move |conn| {
+-            let mut statement =
+-                conn.prepare("SELECT manager_session_id, worker_session_id, detail_json FROM orchestration_events WHERE kind = ?1 ORDER BY rowid")?;
++            let mut statement = conn.prepare(
++                "SELECT manager_session_id, worker_session_id, detail_json FROM orchestration_events WHERE kind = ?1 ORDER BY rowid",
++            )?;
+             let rows = statement
+                 .query_map([kind], |r| Ok((r.get(0)?, r.get(1)?, r.get::<_, String>(2)?)))?
+                 .map(|row| row.map(|(m, w, d)| (m, w, serde_json::from_str(&d).unwrap_or_default())))
+Diff in <home>/loom-judge/1a3ce834-fmt-1297/crates/loom/src/resume/tests/recycle.rs:52:
+     let old = live_manager(&rig).await;
+     let successor = rig.svc.start_recycle_successor(&old.id, "carry on from the handoff").await.unwrap();
+     let fresh = &successor.session;
+-    assert_eq!((fresh.gen, fresh.recycled_from.as_deref(), fresh.role.as_deref(), fresh.process_state.as_str()), (1, Some(old.id.as_str()), Some("manager"), "live"));
++    assert_eq!(
++        (fresh.gen, fresh.recycled_from.as_deref(), fresh.role.as_deref(), fresh.process_state.as_str()),
++        (1, Some(old.id.as_str()), Some("manager"), "live")
++    );
+     assert_eq!(get(&rig, &fresh.id).await.cwd, old.cwd, "a manager works in the project repo");
+     assert_eq!(rig.backend.fake.spawns(), 2);
+     let pending = rig.store.recycle_list_settle_pending().await.unwrap();
+Diff in <home>/loom-judge/1a3ce834-fmt-1297/crates/loom/src/resume/tests/recycle.rs:117:
+     assert!(matches!(error, RecycleError::Barred), "{error:?}");
+     let barred = kinds(&rig, "manager_session_barred").await;
+     assert_eq!((barred.len(), barred[0].0.as_str(), barred[0].2["source"].as_str()), (1, "old", Some("recycle")));
+-    assert_eq!((get(&rig, "old").await.process_state, events(&rig, "recycle_begin").await, rig.backend.fake.spawns()), ("live".to_owned(), 0, 0));
++    assert_eq!(
++        (get(&rig, "old").await.process_state, events(&rig, "recycle_begin").await, rig.backend.fake.spawns()),
++        ("live".to_owned(), 0, 0)
++    );
+ }
+ 
+ #[tokio::test]
+Diff in <home>/loom-judge/1a3ce834-fmt-1297/crates/loom/src/resume/tests/recycle.rs:126:
+     let old = live_manager(&rig).await;
+     sql(
+         &rig,
+-        &format!(
+-            "UPDATE sessions SET browser_testing = 1, vault_write = 1, no_commit = 1, scheduled_spawn = 1 WHERE id = '{}'",
+-            old.id
+-        ),
++        &format!("UPDATE sessions SET browser_testing = 1, vault_write = 1, no_commit = 1, scheduled_spawn = 1 WHERE id = '{}'", old.id),
+     )
+     .await;
+     let fresh = rig.svc.start_recycle_successor(&old.id, "x").await.unwrap().session;
+Diff in <home>/loom-judge/1a3ce834-fmt-1297/crates/loom/src/resume/tests/recycle.rs:150:
+     assert!(matches!(error, RecycleError::SpawnFailed(_)), "{error:?}");
+     let ids: Vec<String> = rig
+         .store
+-        .call(|conn| Ok(conn.prepare("SELECT id FROM sessions WHERE recycled_from IS NOT NULL OR gen = 1")?.query_map([], |r| r.get(0))?.collect::<Result<_, _>>()?))
++        .call(|conn| {
++            Ok(conn
++                .prepare("SELECT id FROM sessions WHERE recycled_from IS NOT NULL OR gen = 1")?
++                .query_map([], |r| r.get(0))?
++                .collect::<Result<_, _>>()?)
++        })
+         .await
+         .unwrap();
+     assert_eq!(ids.len(), 1, "the successor's row stays, unlinked: {ids:?}");
+Diff in <home>/loom-judge/1a3ce834-fmt-1297/crates/loom/src/resume/tests/recycle.rs:157:
+     let failed = get(&rig, &ids[0]).await;
+     assert_eq!((failed.recycled_from, failed.process_state.as_str()), (None, "exited"));
+     assert!(failed.archived_at.is_some(), "archived, so the live list never shows it");
+-    assert!(failed.last_error.as_deref().is_some_and(|e| e.starts_with("session spawn failed before it could start: ")), "{:?}", failed.last_error);
+-    assert!(rig.store.recycle_list_settle_pending().await.unwrap().is_empty(), "the settle that would clear the marker is never reached (decision 08c81809)");
++    assert!(
++        failed.last_error.as_deref().is_some_and(|e| e.starts_with("session spawn failed before it could start: ")),
++        "{:?}",
++        failed.last_error
++    );
++    assert!(
++        rig.store.recycle_list_settle_pending().await.unwrap().is_empty(),
++        "the settle that would clear the marker is never reached (decision 08c81809)"
++    );
+     assert!(!rig.store.session_has_successor(old.id.clone()).await.unwrap());
+     let filed = kinds(&rig, "recycle_failed").await;
+-    assert_eq!((filed.len(), filed[0].0.as_str()), (1, old.id.as_str()), "filed under the predecessor, the one still live (decision 08320d02)");
+-    assert_eq!((filed[0].2["recycledFrom"].as_str(), filed[0].2["failedSuccessorId"].as_str()), (Some(old.id.as_str()), Some(ids[0].as_str())));
++    assert_eq!(
++        (filed.len(), filed[0].0.as_str()),
++        (1, old.id.as_str()),
++        "filed under the predecessor, the one still live (decision 08320d02)"
++    );
++    assert_eq!(
++        (filed[0].2["recycledFrom"].as_str(), filed[0].2["failedSuccessorId"].as_str()),
++        (Some(old.id.as_str()), Some(ids[0].as_str()))
++    );
+     assert_eq!(get(&rig, &old.id).await.process_state, "live", "the predecessor was never touched");
+     rig.backend.fail.store(false, Ordering::SeqCst);
+     rig.svc.start_recycle_successor(&old.id, "again").await.expect("a failed attempt leaves the manager recyclable");
+Diff in <home>/loom-judge/1a3ce834-fmt-1297/crates/loom/src/resume/tests/recycle_settle.rs:104:
+     let fresh = recycled.new_manager_session_id;
+     assert_eq!(get(&rig, "w1").await.parent_session_id.as_deref(), Some(fresh.as_str()), "what did transfer stays on the successor");
+     let complete = events_of(&rig, "recycle_complete", &fresh).await;
+-    assert_eq!(complete[0]["failedSteps"], serde_json::json!(["wakes"]), "reparentedWorkers is never read as 'no workers' without it (decision f1969787)");
++    assert_eq!(
++        complete[0]["failedSteps"],
++        serde_json::json!(["wakes"]),
++        "reparentedWorkers is never read as 'no workers' without it (decision f1969787)"
++    );
+     let halted = events_of(&rig, "recycle_ownership_transfer_failed", &fresh).await;
+     assert_eq!(
+         halted,
+Diff in <home>/loom-judge/1a3ce834-fmt-1297/crates/loom/src/resume/tests/recycle_settle.rs:114:
+         })],
+         "a stranded-id read that fails names none and never stops the event",
+     );
+-    assert_eq!(halted_predecessor_of(&rig, &fresh).await.as_deref(), Some(old.id.as_str()), "the boot's halted reconcile keys on workerSessionId");
++    assert_eq!(
++        halted_predecessor_of(&rig, &fresh).await.as_deref(),
++        Some(old.id.as_str()),
++        "the boot's halted reconcile keys on workerSessionId"
++    );
+     assert!(marker_cleared(&rig).await, "no settle will ever clear it");
+     assert!(alive(&rig, &old.id) && alive(&rig, &fresh), "both managers are live");
+     assert!(!rig.backend.fake.handle(0).unwrap().killed(), "the predecessor is never stopped");
+Diff in <home>/loom-judge/1a3ce834-fmt-1297/crates/loom/src/resume/tests/recycle_settle.rs:141:
+     let fresh = recycler(&rig).recycle_manager(&old.id, "the handoff").await.unwrap().new_manager_session_id;
+     assert_eq!(get(&rig, "w1").await.parent_session_id.as_deref(), Some(fresh.as_str()));
+     rig.backend.fake.handle(1).unwrap().exit(1);
+-    until("the fleet back on the predecessor", || async { get(&rig, "w1").await.parent_session_id.as_deref() == Some(old.id.as_str()) }).await;
++    until("the fleet back on the predecessor", || async { get(&rig, "w1").await.parent_session_id.as_deref() == Some(old.id.as_str()) })
++        .await;
+     until("the marker's clear", || marker_cleared(&rig)).await;
+     let recovered = events_of(&rig, "recycle_fleet_recovered", &old.id).await;
+-    assert_eq!(recovered, [serde_json::json!({ "deadSuccessorId": fresh, "oldStillLive": true, "reparentedWorkers": 1, "predecessorStopping": false })]);
++    assert_eq!(
++        recovered,
++        [serde_json::json!({ "deadSuccessorId": fresh, "oldStillLive": true, "reparentedWorkers": 1, "predecessorStopping": false })]
++    );
+     let dead = get(&rig, &fresh).await;
+     assert_eq!((dead.recycled_from, dead.archived_at.is_some(), dead.resumability.as_str()), (None, true, "dead"));
+     assert!(alive(&rig, &old.id), "the predecessor was never stopped");
+Diff in <home>/loom-judge/1a3ce834-fmt-1297/crates/loom/src/main.rs:5:
+ use std::time::{Duration, Instant};
+ 
+ use anyhow::{Context, Result};
++use loom::cap_queue::CapQueue;
+ use loom::env::Env;
+ use loom::fleet_signals::{end_sessions_then_close_store, FleetSignals};
+ use loom::recover::{
+Diff in <home>/loom-judge/1a3ce834-fmt-1297/crates/loom/src/main.rs:11:
+     nul_scan_candidates, scan_worktrees, should_scan, worktree_of_rows, Boot, GitWorktreeScan, LateReconcile, ReconcileEarly, RecordOnly,
+     RecoveryInputs, RecoveryTask, NUL_SCAN_PARALLELISM, NUL_SCAN_TOTAL_BUDGET, RECOVERY_STOP_BOUND,
+ };
+-use loom::cap_queue::CapQueue;
+ use loom::recycle::Recycler;
+ use loom::resume::ResumeService;
+ use loom::spawn::claim::{ClaimBuilder, NoMerges};
+Diff in <home>/loom-judge/1a3ce834-fmt-1297/crates/loom/tests/recycle_carry.rs:141:
+ 
+ #[tokio::test]
+ async fn the_live_workers_and_the_other_steps_move_onto_the_successor() -> Res {
+-    let sql = [session("old", &[("role", "manager")]), session("fresh", &[("role", "manager")]), session("w", &[("parent_session_id", "old"), ("process_state", "live"), ("role", "worker")]), session("gone", &[("parent_session_id", "old"), ("role", "worker")])].join(" ");
++    let sql = [
++        session("old", &[("role", "manager")]),
++        session("fresh", &[("role", "manager")]),
++        session("w", &[("parent_session_id", "old"), ("process_state", "live"), ("role", "worker")]),
++        session("gone", &[("parent_session_id", "old"), ("role", "worker")]),
++    ]
++    .join(" ");
+     let (_home, store) = world("transfer", &sql).await?;
+     let queue = Mutex::new(CapQueue::new(Arc::new(SystemClock), None));
+     let transfer = ownership_transfer(&store, &queue, "old", "fresh").await;
+Diff in <home>/loom-judge/1a3ce834-fmt-1297/crates/loom/tests/recycle_carry.rs:174:
+     let carried = pending_queue_carry(&store, &old_box, &fresh_box, "old", "fresh", false).await;
+     assert!(!carried.failed && carried.failed_refs.is_empty(), "{carried:?}");
+     assert_eq!(unresolved_texts(&store, "fresh").await?, ["worker w1 reported done"], "only the ordinary record is re-minted");
+-    assert!(unresolved_texts(&store, "old").await?.is_empty(), "the carried record is superseded and the stale ones are resolved, none left dangling");
++    assert!(
++        unresolved_texts(&store, "old").await?.is_empty(),
++        "the carried record is superseded and the stale ones are resolved, none left dangling"
++    );
+     Ok(())
+ }
+ 
+Diff in <home>/loom-judge/1a3ce834-fmt-1297/crates/loom/tests/recycle_carry.rs:235:
+     let (old_box, fresh_box) = (Fake::holding(vec![stamped, durable]), Fake::default());
+     let carried = pending_queue_carry(&store, &old_box, &fresh_box, "old", "fresh", false).await;
+     assert!(!carried.failed, "{carried:?}");
+-    assert_eq!(fresh_box.puts(), [("stamped".to_owned(), None)], "the predecessor's generation counts nothing on the successor; the durable entry is not re-queued");
++    assert_eq!(
++        fresh_box.puts(),
++        [("stamped".to_owned(), None)],
++        "the predecessor's generation counts nothing on the successor; the durable entry is not re-queued"
++    );
+     Ok(())
+ }
+ 
+Diff in <home>/loom-judge/1a3ce834-fmt-1297/crates/loom-gateway/src/orchestration_mount/tests.rs:209:
+     let r = rig().await;
+     let call = rpc(3, "tools/call", json!({ "name": "recycle_me", "arguments": { "continuationPrompt": "x" } }));
+     let served = post(&r, MANAGER, &call).await.json();
+-    assert_eq!(served["result"]["content"][0]["text"], r#"{"error":"recycling is not available on this daemon"}"#, "a manager's call reaches the recycler");
++    assert_eq!(
++        served["result"]["content"][0]["text"], r#"{"error":"recycling is not available on this daemon"}"#,
++        "a manager's call reaches the recycler"
++    );
+     let refused = post(&r, WORKER, &call).await.json();
+     assert_eq!(
+         (refused["error"]["code"].clone(), refused["error"]["message"].clone()),
+Diff in <home>/loom-judge/1a3ce834-fmt-1297/crates/loom-mcp/src/recycle_me/tests.rs:13:
+ 
+ impl Recorder {
+     fn ok() -> Self {
+-        Self { asked: Mutex::default(), answer: Ok(RecycledManager { new_manager_session_id: "new-1".to_owned(), gen: 3, halted_steps: None }) }
++        Self {
++            asked: Mutex::default(),
++            answer: Ok(RecycledManager { new_manager_session_id: "new-1".to_owned(), gen: 3, halted_steps: None }),
++        }
+     }
+ 
+     fn halted(steps: &[&str]) -> Self {
+Diff in <home>/loom-judge/1a3ce834-fmt-1297/crates/loom-mcp/src/recycle_me/tests.rs:94:
+     let required = json!({ "error": "continuationPrompt (or handoffSummary) is required" });
+     assert_eq!(text(call(&recycler, json!({})).await.unwrap()), required);
+     assert_eq!(text(call(&recycler, json!({ "continuationPrompt": "" })).await.unwrap()), required);
+-    assert_eq!(text(call(&recycler, json!({ "continuationPrompt": "", "handoffSummary": "alias" })).await.unwrap()), required, "an empty canonical wins");
++    assert_eq!(
++        text(call(&recycler, json!({ "continuationPrompt": "", "handoffSummary": "alias" })).await.unwrap()),
++        required,
++        "an empty canonical wins"
++    );
+     assert!(recycler.asked().is_empty());
+ }
+ 
+Diff in <home>/loom-judge/1a3ce834-fmt-1297/crates/loom-mcp/src/recycle_me/tests.rs:101:
+ #[tokio::test]
+ async fn json_null_on_either_optional_field_and_an_unknown_key_are_refused() {
+     let recycler = Recorder::ok();
+-    for bad in [json!({ "continuationPrompt": null }), json!({ "handoffSummary": null }), json!({ "continuationPrompt": "x", "handoffSummary": null }), json!({ "other": 1 })] {
++    for bad in [
++        json!({ "continuationPrompt": null }),
++        json!({ "handoffSummary": null }),
++        json!({ "continuationPrompt": "x", "handoffSummary": null }),
++        json!({ "other": 1 }),
++    ] {
+         assert!(call(&recycler, bad.clone()).await.is_err(), "{bad}");
+     }
+     assert!(recycler.asked().is_empty());
+Diff in <home>/loom-judge/1a3ce834-fmt-1297/crates/loom-mcp/src/recycle_me.rs:88:
+     let handoff = parsed.continuation_prompt.or(parsed.handoff_summary).filter(|text| !text.is_empty());
+     let Some(handoff) = handoff else { return Ok(refusal(REQUIRED)) };
+     match recycler.recycle_manager(who.session_id().to_owned(), handoff).await {
+-        Ok(RecycledManager { new_manager_session_id, gen, halted_steps: None }) => Ok(data(&json!({ "newManagerSessionId": new_manager_session_id, "gen": gen }))),
++        Ok(RecycledManager { new_manager_session_id, gen, halted_steps: None }) => {
++            Ok(data(&json!({ "newManagerSessionId": new_manager_session_id, "gen": gen })))
++        }
+         Ok(RecycledManager { new_manager_session_id, gen, halted_steps: Some(steps) }) => {
+             Ok(data(&json!({ "newManagerSessionId": new_manager_session_id, "gen": gen, "halted": true, "failedSteps": steps })))
+         }
+EXIT-fmt=1
+EXIT=1

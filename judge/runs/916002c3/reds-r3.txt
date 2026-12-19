@@ -1,0 +1,16 @@
+RAM-GATE FreePhysicalMemory=6880812KB min=524288KB waited=0s at 2026-12-07T08:00:07.965Z
+judgebox run, commit c32da987c1615044966fe9b3a35bafab341edb1a tree b3ec38d7c38f978c87eab9148788bad3909ae35c (card 916002c3, leg reds, fresh git archive, --locked except the lock leg, nice 10, TMPDIR outside the checkout)
+COMMAND: nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/916002c3/reds.json red7
+MEM MemAvailable: 11244580 kB
+== control (unmutated): loom-session lib inbound_mcp_requests  ran=1 failed=0
+== red7 the-census-counts-an-unknown-session  file=crates/loom-session/src/registry.rs  filter=inbound_mcp_requests
+-  let Some(token) = Inner::live_token(&sessions, session_id) else {
++  let Some(token) = Some(Inner::live_token(&sessions, session_id).unwrap_or(0)) else {
+red7 KILLED ran=1 failed=1
+test tests::inbound_mcp_requests_are_counted_per_router_for_live_sessions_only ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 121 filtered out; finished in 0.00s
+thread 'tests::inbound_mcp_requests_are_counted_per_router_for_live_sessions_only' (820543) panicked at crates/loom-session/src/tests.rs:261:5:
+  left: 3
+ right: 2
+EXIT-reds=0
+EXIT=0

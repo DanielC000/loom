@@ -1,0 +1,11 @@
+--- a/crates/loom-fspath/src/lib.rs
++++ b/crates/loom-fspath/src/lib.rs
+@@ -76,7 +76,7 @@
+         }
+     }
+     for component in rest {
+-        push_component(&mut head, component);
++        head.push(component.as_os_str());
+     }
+     head
+ }

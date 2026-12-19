@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m1435-checkout-switches-to-a-branch-with-no-trust-record",
+  "firstPass": "killed",
+  "scenario": "manager-checkout-refuses-a-branch-with-no-trust-record-until-the-owner-adopts-it",
+  "check": "(TRUST) an existing branch with no trust record is refused and canonical stays on main -- expected [false,true,\"master\"] got [false,null,\"master\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(TRUST) an existing branch with no trust record is refused and canonical stays on main -- expected [false,true,\"master\"] got [false,null,\"master\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(TRUST) an existing branch with no trust record is refused and canonical stays on main -- expected [false,true,\"master\"] got [false,null,\"master\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "75057086587f883943b04680c64d92ba3eda3dc9",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-04T19:13:21.167Z"
+ }
+]

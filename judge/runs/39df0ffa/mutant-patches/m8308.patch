@@ -1,0 +1,7 @@
+--- a/crates/loom/src/rate_limit/cap.rs
++++ b/crates/loom/src/rate_limit/cap.rs
+@@ -151,3 +151,3 @@
+             .store
+-            .session_arm_rate_limit_deadline(session_id.to_owned(), candidate.clone(), Some(until.clone()), grace_ms)
++            .session_arm_rate_limit_deadline(session_id.to_owned(), candidate.clone(), None, grace_ms)
+             .await?

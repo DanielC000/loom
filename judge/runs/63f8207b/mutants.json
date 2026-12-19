@@ -1,0 +1,92 @@
+[
+ {
+  "id": "m6712",
+  "name": "the-resume-mounts-carry-no-token",
+  "file": "crates/loom/src/resume/assemble.rs",
+  "old": "&id, port, Some(mcp_token.as_str()))",
+  "new": "&id, port, None)",
+  "crate": "loom",
+  "filter": "a_resumed_session_carries"
+ },
+ {
+  "id": "m6713",
+  "name": "the-offer-drops-the-mcp-token",
+  "file": "crates/loom/src/spawn/runs.rs",
+  "old": "mcp_token: mcp_token.clone(),",
+  "new": "mcp_token: Secret::from(\"\"),",
+  "crate": "loom",
+  "filter": "a_start_mints_one_token_per_run"
+ },
+ {
+  "id": "m6714",
+  "name": "the-verify-ignores-the-session-id",
+  "file": "crates/loom/src/spawn/runs.rs",
+  "old": "self.book().offers.get(session_id).map(|offer| offer.mcp_token.clone())",
+  "new": "self.book().offers.values().next().map(|offer| offer.mcp_token.clone())",
+  "crate": "loom",
+  "filter": "an_mcp_token_verifies_for_its_own_session_only"
+ },
+ {
+  "id": "m6715",
+  "name": "the-exit-keeps-the-offer-and-so-the-token",
+  "file": "crates/loom/src/spawn/runs.rs",
+  "old": "files.extend(book.offers.remove(session_id).and_then(|offer| offer.files));",
+  "new": "files.extend(book.offers.get_mut(session_id).and_then(|offer| offer.files.take()));",
+  "crate": "loom",
+  "filter": "a_start_mints_one_token_per_run"
+ },
+ {
+  "id": "m6716",
+  "name": "the-by-id-end-of-a-shutdown-ends-nothing",
+  "file": "crates/loom/src/spawn/runs.rs",
+  "old": "self.end(None, session_id);",
+  "new": "let _ = session_id;",
+  "crate": "loom",
+  "filter": "a_stop_of_the_daemon_ends_every_runs_token"
+ },
+ {
+  "id": "m6717",
+  "name": "a-failed-start-does-not-withdraw-the-offer",
+  "file": "crates/loom/src/spawn/runs.rs",
+  "old": "offer.run.is_none() && offer.token == *token",
+  "new": "false",
+  "crate": "loom",
+  "filter": "a_failed_start_and_a_refused_duplicate"
+ },
+ {
+  "id": "m6718",
+  "name": "every-start-mints-the-same-token",
+  "file": "crates/loom/src/start.rs",
+  "old": "Secret::from(uuid::Uuid::new_v4().to_string())",
+  "new": "Secret::from(\"fixed-mcp-token\".to_owned())",
+  "crate": "loom",
+  "filter": "a_start_mints_one_token_per_run"
+ },
+ {
+  "id": "m6719",
+  "name": "the-fixed-file-is-read-outside-test-mode",
+  "file": "crates/loom/src/mcp_tokens.rs",
+  "old": "fixed: test_mode.then(|| StaticTokens::from_file(fixed_file))",
+  "new": "fixed: Some(StaticTokens::from_file(fixed_file))",
+  "crate": "loom",
+  "filter": "the_fixed_file_is_read_in_test_mode_only"
+ },
+ {
+  "id": "m6720",
+  "name": "a-fixed-entry-shadows-a-live-run",
+  "file": "crates/loom/src/mcp_tokens.rs",
+  "old": "if self.runs.has_offer(session_id) {",
+  "new": "if false {",
+  "crate": "loom",
+  "filter": "a_fixed_entry_never_answers"
+ },
+ {
+  "id": "m6721",
+  "name": "an-input-with-another-token-is-not-refused",
+  "file": "crates/loom/src/start.rs",
+  "old": "if input.mcp_token.as_ref() != Some(&mcp_token) {",
+  "new": "if false {",
+  "crate": "loom",
+  "filter": "an_input_that_does_not_carry"
+ }
+]

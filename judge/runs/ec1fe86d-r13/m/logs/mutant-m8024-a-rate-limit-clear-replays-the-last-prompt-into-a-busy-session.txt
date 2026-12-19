@@ -1,0 +1,16 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-1db07a3c0c37df713aae2bb243777ed7ab2656fe-d369eaba-lane2/packages/daemon/.judge-mutant-m8024-a-rate-limit-clear-replays-the-last-prompt-into-a-busy-session/index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+FAIL  pty-rate-limit-clear-on-a-busy-session-that-was-never-parked-types-nothing-again  POST /api/sessions/:id/rate-limit/clear on a session in the middle of an ordinary turn answers 200 and neither types its last prompt a second time nor queues anything, so the turn ends once and the session goes idle  (5 checks, 13918ms)
+        x the sleep line was typed once and the engine started one sleep -- expected [1,1] got [2,1]
+        x the session is idle with nothing queued -- expected [false,0] got [true,0]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 5 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:578517) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] pty-rate-limit-clear-on-a-busy-session-that-was-never-parked-types-nothing-again: kept <home>/loom-judge/r-1db07a3c0c37df713aae2bb243777ed7ab2656fe-d369eaba/out-kept-failures-linux-m8024-a-rate-limit-clear-replays-the-last-prompt-into-a-busy-session/pty-rate-limit-clear-on-a-busy-session-that-was-never-parked-types-nothing-again-1797499798250.log
+
+EXIT=1

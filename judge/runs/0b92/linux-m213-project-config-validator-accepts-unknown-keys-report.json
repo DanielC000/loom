@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m213-project-config-validator-accepts-unknown-keys",
+  "firstPass": "killed",
+  "scenario": "connections-are-not-a-project-config-field",
+  "check": "the PATCH is refused naming the key -- {\"id\":\"97320e8a-c4b0-46a5-8c01-9f027b9ae251\",\"name\":\"p-3030043-mxme1x9c-1\",\"repoPath\":\"<home>/loom-judge/r-fc2f59ce5988d6215b47a5032357e0540ff07323-24dd4bcb/t/ljr-Gp9LUs\",\"vaultPath\":\"\",\"config\":{\"con",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the PATCH is refused naming the key -- {\"id\":\"388cc432-ce62-4585-855f-918521a4ad45\",\"name\":\"p-3030400-mxme26np-1\",\"repoPath\":\"<home>/loom-judge/r-fc2f59ce5988d6215b47a5032357e0540ff07323-24dd4bcb/t/ljr-8VfqSV\",\"vaultPath\":\"\",\"config\":{\"con",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the PATCH is refused naming the key -- {\"id\":\"51af5fea-592d-4730-99e6-1b5571d6e852\",\"name\":\"p-3030654-mxme2g24-1\",\"repoPath\":\"<home>/loom-judge/r-fc2f59ce5988d6215b47a5032357e0540ff07323-24dd4bcb/t/ljr-XUIypA\",\"vaultPath\":\"\",\"config\":{\"con",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "ee3611d263644912e9799a0a36bb614ac5633e46",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-13T21:35:55.563Z"
+ }
+]

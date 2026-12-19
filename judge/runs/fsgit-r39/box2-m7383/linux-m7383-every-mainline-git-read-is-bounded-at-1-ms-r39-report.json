@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7383-every-mainline-git-read-is-bounded-at-1-ms-r39",
+  "firstPass": "killed",
+  "scenario": "boot-files-nothing-off-the-old-watermark-when-a-human-reset-is-answered-during-its-held-head-read",
+  "check": "(setup) the boot's mainline pass reached the project's trailing repo key (a read cut off by the bound leaves it unwritten) -- expected true got false",
+  "error": "Error: the boot's mainline pass never reached the trailing repo key of project 9a1ccf35-02b3-405f-abb9-65f57d6246bf |     at runPass (fil<repo>/judge/lib/mainline.mjs:92:27) |     at async oneProject ",
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(setup) the boot's mainline pass reached the project's trailing repo key (a read cut off by the bound leaves it unwritten) -- expected true got false",
+     "error": "Error: the boot's mainline pass never reached the trailing repo key of project ad5946cb-beb9-4d86-be6f-430aa72bd561 |     at runPass (fil<repo>/judge/lib/mainline.mjs:92:27) |     at async oneProject "
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(setup) the boot's mainline pass reached the project's trailing repo key (a read cut off by the bound leaves it unwritten) -- expected true got false",
+     "error": "Error: the boot's mainline pass never reached the trailing repo key of project ac2f546c-9e0a-48d7-b9b6-b95dda9c60fe |     at runPass (fil<repo>/judge/lib/mainline.mjs:92:27) |     at async oneProject "
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "7941674a2310dd824f5974096a6c5270feb67eff",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-13T13:44:52.168Z"
+ }
+]

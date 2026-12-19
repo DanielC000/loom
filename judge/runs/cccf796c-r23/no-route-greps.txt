@@ -1,0 +1,65 @@
+# no-route greps, round 23 (card cccf796c). Reference copy: packages/daemon/src and packages/shared/src (pin in judge/reference.json). Each zero-hit grep is paired with a control on a place where the target is known present; the hit counts are wc -l of the grep output.
+
+## grep 1: can the pty refuse a system-source nudge to a LIVE claude manager (TS context-watcher-delivery L62-L64, L95, L96, L111, L112)?
+pattern: return { delivered: false   in packages/daemon/src/pty/host.ts, enqueueStdin body lines 11791-12140
+host.ts:11858:     if (!live?.alive) return { delivered: false, reason: "session-dead", queued: false, deliveryState: "dropped" };
+host.ts:11861:     if (live.kind === "shell") return { delivered: false, reason: "shell-terminal", queued: false, deliveryState: "dropped" };
+host.ts:11870:     if (source === "human" && modalBlocked) return { delivered: false, reason: "modal-held", message: MODAL_HOLD_REFUSAL, queued: false, deliveryState: "dropped" };
+host.ts:12108:     return { delivered: false, position: live.pending.indexOf(entry) + 1, reason: "held", queued: true, landsAt: "next-turn-boundary", busyForMs, deliveryState: "queued" };
+host.ts:12130:     return { delivered: false, reason: "held", queued: true, landsAt: "next-turn-boundary", deliveryState: "queued" };
+control: the held, queued shapes at 12108 and 12130 are found by the same pattern (queued: true).
+reading: the refusals are session-dead (11858), a host shell (11861) and modal-held for source=human only (11870); the watcher nudges a manager its own isAlive check just confirmed, as a system message.
+
+pattern: pty.isAlive guards in packages/daemon/src/orchestration/context-watcher.ts
+packages/daemon/src/orchestration/context-watcher.ts:246:      if (!pty.isAlive(m.id)) continue;
+packages/daemon/src/orchestration/context-watcher.ts:379:    if (!pty.isAlive(m.id)) return;
+packages/daemon/src/orchestration/context-watcher.ts:774:    if (!this.deps.pty.isAlive(m.id)) return;
+packages/daemon/src/orchestration/context-watcher.ts:933:    if (!pty.isAlive(m.id)) return; // db says live but pty is gone → skip (nothing to surface about)
+
+## grep 2: a route that appends an orchestration event of a caller-chosen kind (TS batch-merge-retain-hold-release-synthetic-retain L112, L114)
+pattern: batch_merge_branch_retained in the gateway and every MCP router
+packages/daemon/src/mcp/orchestration.ts:5254:          "CLIENT TIMEOUT ≠ FAILURE, AND A RE-FIRE IS CHEAP: l
+reading: the one hit is a tool DESCRIPTION text of merge_batch, not a write.
+control: the daemon-internal writer
+packages/daemon/src/sessions/service.ts:26693:                  id: randomUUID(), ts: new Date().toISOString(), managerSessionId, kind: "bat
+
+pattern: kind: "merge_done" in the gateway and every MCP router
+hits: 0
+control: the daemon-internal writer
+packages/daemon/src/sessions/service.ts:31269:            taskId: args.taskId, kind: "merge_done", detail: { branch: arg
+packages/daemon/src/sessions/service.ts:31384:        taskId, kind: "merge_done",
+
+pattern: a request-chosen kind passed to appendEvent in the gateway or MCP routers (kind: req / body / params / args)
+hits: 0
+control: a fixed kind in the gateway
+packages/daemon/src/gateway/server.ts:7094:    deps.db.appendEvent({ id: randomUUID(), ts: now, managerSessionId: "", ta
+
+pattern: batch_merge_branch_retained outside sessions/ and git/ (watchers, tickers, env knobs, shared config)
+packages/shared/src/types.ts:2225:  | "batch_merge_branch_retained"
+packages/shared/src/types.ts:2497:  repeated_tool_call: true, batch_merge_forfeited: true, batch_merge_branch_diverted: 
+hits: 2
+control: the same pattern over sessions/ and db.ts finds the writers
+packages/daemon/src/db.ts:3
+packages/daemon/src/sessions/service.ts:2
+
+reading of the two shared/src hits above: a union member of the event-kind type (types.ts:2225) and a kind-name map (types.ts:2497); neither writes or reads an event row.
+
+pattern: internal/test/seed in the gateway
+packages/daemon/src/gateway/server.ts:3928:    app.post("/internal/test/seed", async (req, reply) => {
+reading: the only route that writes arbitrary rows; closed in the judge by design (Working Notes: /internal/test/seed is closed in the judge).
+
+## grep 3 (added in the records fix round): the codex enqueue path and the throws of the enqueue body (TS context-watcher-delivery L95, L96: the stub's throw)
+pattern: return { delivered and throw  in packages/daemon/src/pty/host.ts, enqueueStdinCodex body (it starts at line 8849, ends before 8890)
+host.ts:8855:     if (!live.alive) return { delivered: false, reason: "session-dead", queued: false, deliveryState: "dropped" };
+host.ts:8870:       return { delivered: true, deliveryState: "handed-off" };
+host.ts:8880:     return { delivered: false, queued: true, deliveryState: "queued" };
+control: the delivered:true (8870) and queued:true (8880) shapes are found by the same pattern.
+reading: the codex path refuses only a dead session, like the claude path; a live codex manager is handed the nudge or has it queued. It has no throw.
+
+pattern: throw  in the claude enqueueStdin body, lines 11791-12140
+host.ts:11963: throw new Error("M2 invariant violated: enqueueStdin reached the idle-submit path mid turn-finalize ...
+host.ts:11989: throw new Error("M1 invariant violated: submit() did not arm busy synchronously ...
+host.ts:12079: throw new Error("M2 invariant violated: enqueueStdin reached the idle-drain path mid turn-finalize ...
+host.ts:12086: throw new Error("M1 invariant violated: drainPending did not arm busy synchronously ...
+control: the same pattern finds those four throws, so the pattern is sound.
+reading: the only throws are four internal ordering-invariant asserts (an await leaked inside the daemon); no input a route or tool carries reaches them, so the stub's throwing enqueueStdin (TS L95, L96) has no route.

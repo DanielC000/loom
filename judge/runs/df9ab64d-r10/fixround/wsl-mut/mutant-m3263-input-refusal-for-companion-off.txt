@@ -1,0 +1,15 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  rest-session-input-refuses-a-companion-session-and-delivers-to-a-manager  POST /api/sessions/:id/input at a companion session is a 403 with the owner-facing text and nothing reaches its engine, while the same route at a manager session is a 200 and its engine receives the text  (5 checks, 10743ms)
+        x (1) the companion session's composer input is a 403 with the whole owner-facing text -- expected [403,{"error":"This is a Companion session — it's driven through Chat, not a raw terminal. Message it from the Chat tab instead."}] got [200,{"delivered":true,"deliveryState":"handed-off"}]
+        x (1) the companion's engine stdin, read after that delivery, carries neither the refused text nor the manager's -- expected [false,false] got [true,false]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 5 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:77459) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] rest-session-input-refuses-a-companion-session-and-delivers-to-a-manager: kept /tmp/judge-failures/rest-session-input-refuses-a-companion-session-and-delivers-to-a-manager-1795914182462.log
+
+EXIT=1

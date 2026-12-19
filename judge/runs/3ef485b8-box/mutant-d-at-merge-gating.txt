@@ -1,0 +1,11 @@
+MemAvailable=11164036
+--- diff
+112c112
+<     m.insert("mergedVerificationAtMerge".into(), if scanned { Value::Null } else { verification });
+---
+>     m.insert("mergedVerificationAtMerge".into(), verification);
+test tasks::tests::a_tier_a_scan_cached_is_never_reported_as_recorded_at_merge ... FAILED
+test result: FAILED. 1 passed; 1 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s
+error: test failed, to rerun pass `-p loom-mcp --lib`
+TEST-EXIT=101
+restored

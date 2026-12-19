@@ -1,0 +1,13 @@
+diff --git a/crates/loom/src/rate_limit/host.rs b/crates/loom/src/rate_limit/host.rs
+index 3f2f898a1..b9437287b 100644
+--- a/crates/loom/src/rate_limit/host.rs
++++ b/crates/loom/src/rate_limit/host.rs
+@@ -40,7 +40,7 @@ impl RateLimitHost for RegistryHost {
+     }
+ 
+     fn is_busy(&self, session_id: &str) -> bool {
+-        self.session(session_id).is_some_and(|handle| handle.snapshot().busy)
++        self.session(session_id).is_some_and(|handle| handle.snapshot().alive && false)
+     }
+ 
+     fn is_held(&self, session_id: &str) -> bool {

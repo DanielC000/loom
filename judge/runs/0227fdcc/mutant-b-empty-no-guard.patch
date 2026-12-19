@@ -1,0 +1,12 @@
+--- a/crates/loom-skills/src/inject/target.rs
++++ b/crates/loom-skills/src/inject/target.rs
+@@ -143,9 +143,6 @@
+ /// `isWorktreeCwd`: `cwd` is a directory below the worktrees directory, so it belongs to one session alone. A purely lexical test. An empty
+ /// directory or cwd names nothing, where Node would read it as the working directory: never a worktree cwd (@decision 0227fdcc).
+ pub fn is_worktree_cwd(worktrees_dir: &Path, cwd: &Path) -> bool {
+-    if worktrees_dir.as_os_str().is_empty() || cwd.as_os_str().is_empty() {
+-        return false;
+-    }
+     let (base, dir) = (folded_components(worktrees_dir), folded_components(cwd));
+     dir.len() > base.len() && dir.starts_with(&base)
+ }

@@ -1,0 +1,34 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  contract-responses-setup  the setup operator's list, create, template and skill tools answer with their full pinned response shapes  (8 checks, 6898ms)
+        x golden project-create -- contract-responses-setup.project-create.json
+golden 22 lines, actual 22 lines; first difference at line 15
+        "noGateByDesign": false,
+        "denyGlobs": [
+  -       "mockups/**"
+  +       "mockup/**"
+        ],
+        "repos": [],
+        x golden project-get -- contract-responses-setup.project-get.json
+golden 21 lines, actual 21 lines; first difference at line 16
+        "noGateByDesign": false,
+        "denyGlobs": [
+  -       "mockups/**"
+  +       "mockup/**"
+        ],
+        "vaultOnly": false
+        x golden list-projects -- contract-responses-setup.list-projects.json
+golden 38 lines, actual 38 lines; first difference at line 17
+          "noGateByDesign": false,
+          "denyGlobs": [
+  -         "mockups/**"
+  +         "mockup/**"
+          ],
+          "vaultOnly": false
+
+0/1 scenarios green (stopped at first red: --bail), 8 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+
+--- stderr ---
+(node:10492) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

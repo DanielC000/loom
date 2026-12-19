@@ -1,0 +1,14 @@
+diff --git a/crates/loom/src/rate_limit/decide.rs b/crates/loom/src/rate_limit/decide.rs
+index e9726fd4b..7f46b2923 100644
+--- a/crates/loom/src/rate_limit/decide.rs
++++ b/crates/loom/src/rate_limit/decide.rs
+@@ -162,7 +162,8 @@ pub fn resolve_resume_reset(
+ ) -> (Option<f64>, ResetSource) {
+     let plausible =
+         |seconds: &f64| *seconds <= now_ms / 1000.0 + MAX_PLAUSIBLE_RESET_MS / 1000.0 && (seconds * 1000.0).abs() <= MAX_TIME_MS;
+-    let hook = hook_seconds.filter(plausible);
++    let _ = plausible;
++    let hook = hook_seconds;
+     let seven_day = if hook.is_some() { FULLY_EXHAUSTED_THRESHOLD_PCT } else { exhausted_threshold_pct };
+     let from_status = reset_from_status(status, now_ms, exhausted_threshold_pct, seven_day);
+     match (hook, from_status) {

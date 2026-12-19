@@ -1,0 +1,19 @@
+RAM-GATE FreePhysicalMemory=3326824KB min=2621440KB waited=0s at 2026-12-02T11:40:28.314Z
+>> judge/tools/check-row-notes.mjs exit 0
+row notes: not row-disposition files, not checked: b1-followup.tsv, b1-review.tsv, b1-sample.tsv, b1-tests.tsv
+row notes: 707 pinned rows checked, 100 incomplete (0 in strict rounds)
+
+>> judge/traceability/map-b1.mjs --check exit 0
+b1-tests.tsv regenerates unchanged: 1623 B1 tests; scenario 762, covered-by 82, candidate 0, not yet 744, dropped 35; reviewed 898, round rows 713
+
+>> judge/traceability/build-matrix.mjs --check exit 0
+row notes: not row-disposition files, not checked: b1-followup.tsv, b1-review.tsv, b1-sample.tsv, b1-tests.tsv
+row notes: 707 pinned rows checked, 100 incomplete (0 in strict rounds)
+
+>> judge/mutants/run-mutants.mjs --only m4079,m4080,m4081 --check-finds exit 0
+3 mutant(s): every find matches exactly once
+
+>> judge/tools/check-label-length.mjs exit 0
+ok: no new check label over 150 characters, no stale allowlist entry
+
+EXIT=0

@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=10325652KB min=2621440KB waited=0s at 2026-12-12T17:42:11.951Z
+OK   m7144-an-escalation-leaves-the-nudge-policy-watching  exit=1  killed (rule-3 confirmed) by db-context-watcher-nudge-state-persists-across-a-restart-paces-the-renudge-by-the-cadence-and-escalates-once-at-the-cap: x at the cap the manager is escalated ONCE (reason, three unanswered, its percent), not nudged, and its policy flips to escalated -- expected [1,{"rea  410s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

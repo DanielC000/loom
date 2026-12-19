@@ -1,0 +1,24 @@
+judge: target=unset elements=2 daemon=/opt/hostedtoolcache/node/22.23.5/x64/bin/node <home>/work/loom/loom/packages/daemon/.judge-mutant-m2820-kickoff-startup-prompt-separator-loses-its-blank-lines/index.js
+reference TS contract: primary main 011789bcace073c480903e597e6c820d759b50d5 (fix(orchestration): keep the parked notice for a resent wedged message), fork point 934382b4
+FAIL  contract-worker-kickoff-full-text  the kickoff of a worker whose agent has a startupPrompt, on a project with a reference repo, a registered second repo and a pinned memory note, is pinned in full  (6 checks, 29123ms)
+        x golden kickoff -- contract-worker-kickoff-full-text.kickoff.txt
+golden 36 lines, actual 34 lines; first difference at line 22
+    STARTUP-BRIEF first line.
+    STARTUP-BRIEF second line.
+  - 
+  - ---
+  - 
+  + ---
+    KICKOFF-BODY first line.
+    
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 6 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:3594) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] contract-worker-kickoff-full-text: kept <home>/work/loom/loom/out-kept-failures-linux-m2820-kickoff-startup-prompt-separator-loses-its-blank-lines/contract-worker-kickoff-full-text-1797596526156.log
+
+EXIT=1

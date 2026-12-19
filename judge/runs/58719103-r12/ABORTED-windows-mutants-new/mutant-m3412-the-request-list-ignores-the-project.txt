@@ -1,0 +1,15 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  mcp-a-request-stored-with-an-id-prefix-for-its-card-is-still-listed-for-that-card-and-never-for-another-projects-same-prefix-card  tasks_get, task_requests_list and task_request_get on a card list a Request whose stored card link was cut to the card id's first eight characters beside a full-id Request, and a second project's Request carrying the same eight characters is not listed for the first card  (5 checks, 13912ms)
+        x (1) tasks_get answers the card and counts the legacy and the full-id Request only -- expected [null,"f9f25b80-e083-4664-ab59-9d49dc9b03de",2,["26fd214b-4d91-4f67-b981-e2b3240480a5","f3d9724b-10a5-417e-ab2e-a5290d9348b3"]] got [null,"f9f25b80-e083-4664-ab59-9d49dc9b03de",3,["1086ccca-b3c9-4771-bb92-9e67cc07934a","26fd214b-4d91-4f67-b981-e2b3240480a5","f3d9724b-10a5-417e-ab2e-a5290d9348b3"]]
+        x (1) task_requests_list answers exactly those two rows, the legacy one under its own title -- expected [["26fd214b-4d91-4f67-b981-e2b3240480a5","f3d9724b-10a5-417e-ab2e-a5290d9348b3"],"Legacy prefix-linked decision"] got [["1086ccca-b3c9-4771-bb92-9e67cc07934a","26fd214b-4d91-4f67-b981-e2b3240480a5","f3d9724b-10a5-417e-ab2e-a5290d9348b3"],"Legacy prefix-linked decision"]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 5 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:49740) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] mcp-a-request-stored-with-an-id-prefix-for-its-card-is-still-listed-for-that-card-and-never-for-another-projects-same-prefix-card: kept <home>\AppData\Local\Temp\judge-failures\mcp-a-request-stored-with-an-id-prefix-for-its-card-is-still-listed-for-that-car-1795976862692.log
+
+EXIT=1

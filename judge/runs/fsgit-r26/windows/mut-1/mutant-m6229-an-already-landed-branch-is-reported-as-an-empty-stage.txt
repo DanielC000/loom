@@ -1,0 +1,16 @@
+judge: target=unset elements=2 daemon=C:\Program Files\nodejs\node.exe <home>\.loom-worktrees\c36e8691-44d8-44ae-91ed-1bae3c632b33\rust-port\79193176150c\packages\daemon\.judge-mutant-m6229-an-already-landed-branch-is-reported-as-an-empty-stage\index.js
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+PASS  merge-union-gate-refuses-a-branch-that-fails-the-gate-against-the-union-with-main-and-keeps-the-worktree  a branch cut before main tightened the gate script is refused when the gate fails against the union of main into the worktree, with main unchanged, the worktree kept holding main's script, the card not done and a merge_rejected event  (5 checks, 34436ms)
+PASS  merge-union-gate-lands-only-the-branchs-own-change-when-the-union-with-main-is-green  a branch whose union with main's forward progress passes the gate lands, the landing commit holds only the branch's file, main's own advance is present, the worktree is removed and the card is done  (4 checks, 33467ms)
+PASS  merge-union-gate-refuses-a-textual-conflict-with-main-before-any-squash-and-leaves-the-worktree-clean  a branch and main that edited the same file are refused with a conflict reason, main unchanged, the worktree kept clean and not mid-merge, the card not done and a merge_rejected event  (5 checks, 30389ms)
+PASS  merge-union-gate-finishes-an-already-landed-branch-without-a-union-merge-or-a-gate  a branch main already carries as a squash commit with its trailer, its worktree still present, finishes as ALREADY_MERGED: no new commit, no gate run, no rejection, the worktree removed and the card done  (4 checks, 31836ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+4/4 scenarios green, 18 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:24616) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=0

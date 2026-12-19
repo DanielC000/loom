@@ -1,0 +1,13 @@
+diff --git a/crates/loom/src/shutdown_marker.rs b/crates/loom/src/shutdown_marker.rs
+index 3d538b39f..eb6b8fde9 100644
+--- a/crates/loom/src/shutdown_marker.rs
++++ b/crates/loom/src/shutdown_marker.rs
+@@ -128,7 +128,7 @@ fn store(home: &Path, ticket: u64, text: &str, detail: &str, guard: &Guard) {
+     newest.insert(path.clone(), ticket);
+     let replaced = std::fs::create_dir_all(home).and_then(|()| {
+         let temp = home.join(format!("{FILE_NAME}.tmp"));
+-        let renamed = std::fs::write(&temp, text).and_then(|()| std::fs::rename(&temp, &path));
++        let renamed = std::fs::write(&path, text);
+         if renamed.is_err() {
+             let _ = std::fs::remove_file(&temp);
+         }

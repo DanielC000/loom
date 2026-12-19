@@ -1,0 +1,285 @@
+RAM-GATE FreePhysicalMemory=4178936KB min=524288KB waited=0s at 2026-12-06T03:12:34.558Z
+judgebox run, commit ae3b1e7ae5d4e6b3b663ef57a2f71323fd86c3e1 tree f41f64fb4d55eefe69c1fcca5444641c5c8c6811 (card 198a3e33, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 10534496 kB
+== control (unmutated): loom-gateway key_routes::tests  ran=11 failed=0
+== k01 create-checks-the-allowlist-before-the-status  file=crates/loom-gateway/src/key_routes.rs  filter=key_routes::tests
+-      let status = match status_of(&input) {
+        Ok(status) => status,
+        Err(refusal) => return *refusal,
+    };
+    let endpoint_agent_ids = match allowlist_of(&state, &project_id, &input).await {
+        Ok(ids) => ids.unwrap_or_default(),
+        Err(refusal) => return *refusal,
+    };
+
++      let endpoint_agent_ids = match allowlist_of(&state, &project_id, &input).await {
+        Ok(ids) => ids.unwrap_or_default(),
+        Err(refusal) => return *refusal,
+    };
+    let status = match status_of(&input) {
+        Ok(status) => status,
+        Err(refusal) => return *refusal,
+    };
+
+k01 KILLED ran=11 failed=1
+test key_routes::tests::a_create_is_refused_in_the_order_of_the_reference_and_stores_nothing ... FAILED
+test result: FAILED. 10 passed; 1 failed; 0 ignored; 0 measured; 444 filtered out; finished in 0.10s
+thread 'key_routes::tests::a_create_is_refused_in_the_order_of_the_reference_and_stores_nothing' (3679101) panicked at crates/loom-gateway/src/key_routes/tests.rs:158:5:
+  left: (400, "agent plain is not an endpoint agent in this project")
+ right: (400, "status must be active|paused|revoked")
+== k02 create-drops-the-caps-check  file=crates/loom-gateway/src/key_routes.rs  filter=key_routes::tests
+-      let caps = match caps_of(input.get("caps")) {
+        Ok(caps) => caps,
+        Err(refusal) => return *refusal,
+    };
+
++      let caps = caps_of(input.get("caps")).unwrap_or(ApiKeyCaps { max_concurrent_runs: None, daily_token_cap: None, daily_spend_cap: None });
+
+k02 KILLED ran=11 failed=1
+test key_routes::tests::a_create_is_refused_in_the_order_of_the_reference_and_stores_nothing ... FAILED
+test result: FAILED. 10 passed; 1 failed; 0 ignored; 0 measured; 444 filtered out; finished in 0.10s
+thread 'key_routes::tests::a_create_is_refused_in_the_order_of_the_reference_and_stores_nothing' (3679704) panicked at crates/loom-gateway/src/key_routes/tests.rs:40:46:
+== k03 edit-drops-the-caps-check  file=crates/loom-gateway/src/key_routes.rs  filter=key_routes::tests
+-          match caps_of(Some(raw)) {
+            Ok(caps) => patch.caps = Some(caps),
+            Err(refusal) => return *refusal,
+        }
+
++          patch.caps = caps_of(Some(raw)).ok();
+
+k03 KILLED ran=11 failed=1
+test key_routes::tests::an_edit_is_refused_in_the_order_of_the_reference_and_writes_none_of_its_fields ... FAILED
+test result: FAILED. 10 passed; 1 failed; 0 ignored; 0 measured; 444 filtered out; finished in 0.10s
+thread 'key_routes::tests::an_edit_is_refused_in_the_order_of_the_reference_and_writes_none_of_its_fields' (3680104) panicked at crates/loom-gateway/src/key_routes/tests.rs:247:5:
+  left: (400, "status must be active|paused|revoked")
+ right: (400, "dailyTokenCap must be a non-negative number or null")
+== k04 edit-checks-the-status-before-the-allowlist  file=crates/loom-gateway/src/key_routes.rs  filter=key_routes::tests
+-      match allowlist_of(&state, &existing.project_id, &input).await {
+        Ok(ids) => patch.endpoint_agent_ids = ids,
+        Err(refusal) => return *refusal,
+    }
+
++      match status_of(&input) {
+        Ok(status) => patch.status = status,
+        Err(refusal) => return *refusal,
+    }
+    match allowlist_of(&state, &existing.project_id, &input).await {
+        Ok(ids) => patch.endpoint_agent_ids = ids,
+        Err(refusal) => return *refusal,
+    }
+
+k04 KILLED ran=11 failed=1
+test key_routes::tests::an_edit_is_refused_in_the_order_of_the_reference_and_writes_none_of_its_fields ... FAILED
+test result: FAILED. 10 passed; 1 failed; 0 ignored; 0 measured; 444 filtered out; finished in 0.10s
+thread 'key_routes::tests::an_edit_is_refused_in_the_order_of_the_reference_and_writes_none_of_its_fields' (3680472) panicked at crates/loom-gateway/src/key_routes/tests.rs:245:5:
+  left: (400, "status must be active|paused|revoked")
+ right: (400, "agent plain is not an endpoint agent in this project")
+== k05 the-allowlist-pre-check-is-dropped  file=crates/loom-gateway/src/key_routes.rs  filter=key_routes::tests
+-      match state.store.first_non_endpoint_agent(project_id.to_owned(), ids.clone()).await {
+        Ok(None) => Ok(Some(ids)),
+        Ok(Some(bad)) => Err(Box::new(bad_agent(&bad))),
+        Err(e) => Err(Box::new(failed(&e))),
+    }
+
++      let _ = (state, project_id);
+    Ok(Some(ids))
+
+k05 KILLED ran=11 failed=2
+test key_routes::tests::a_create_is_refused_in_the_order_of_the_reference_and_stores_nothing ... FAILED
+test key_routes::tests::an_edit_is_refused_in_the_order_of_the_reference_and_writes_none_of_its_fields ... FAILED
+test result: FAILED. 9 passed; 2 failed; 0 ignored; 0 measured; 444 filtered out; finished in 0.09s
+thread 'key_routes::tests::a_create_is_refused_in_the_order_of_the_reference_and_stores_nothing' (3680832) panicked at crates/loom-gateway/src/key_routes/tests.rs:168:5:
+  left: (400, "maxConcurrentRuns must be a non-negative number or null")
+ right: (400, "agent plain is not an endpoint agent in this project")
+thread 'key_routes::tests::an_edit_is_refused_in_the_order_of_the_reference_and_writes_none_of_its_fields' (3680860) panicked at crates/loom-gateway/src/key_routes/tests.rs:245:5:
+== k06 the-allowlist-shape-check-is-dropped  file=crates/loom-gateway/src/key_routes.rs  filter=key_routes::tests
+-      let Some(ids) = ids else { return Err(refuse("endpointAgentIds must be a string[]")) };
+
++      let ids = ids.unwrap_or_default();
+
+k06 KILLED ran=11 failed=2
+test key_routes::tests::a_create_is_refused_in_the_order_of_the_reference_and_stores_nothing ... FAILED
+test key_routes::tests::an_edit_is_refused_in_the_order_of_the_reference_and_writes_none_of_its_fields ... FAILED
+test result: FAILED. 9 passed; 2 failed; 0 ignored; 0 measured; 444 filtered out; finished in 0.10s
+thread 'key_routes::tests::a_create_is_refused_in_the_order_of_the_reference_and_stores_nothing' (3681220) panicked at crates/loom-gateway/src/key_routes/tests.rs:165:9:
+  left: (400, "dailyTokenCap must be a non-negative number or null")
+ right: (400, "endpointAgentIds must be a string[]")
+thread 'key_routes::tests::an_edit_is_refused_in_the_order_of_the_reference_and_writes_none_of_its_fields' (3681248) panicked at crates/loom-gateway/src/key_routes/tests.rs:40:46:
+== k07 create-does-not-look-the-project-up  file=crates/loom-gateway/src/key_routes.rs  filter=key_routes::tests
+-          Err(reply) => return *reply,
+    };
+    match state.store.project_get(project_id.clone()).await {
+        Ok(Some(_)) => {}
+        Ok(None) => return ApiError::not_found("project not found").into_response(),
+
++          Err(reply) => return *reply,
+    };
+    match state.store.project_get(project_id.clone()).await {
+        Ok(Some(_)) => {}
+        Ok(None) => {}
+
+k07 KILLED ran=11 failed=1
+test key_routes::tests::a_create_is_refused_in_the_order_of_the_reference_and_stores_nothing ... FAILED
+test result: FAILED. 10 passed; 1 failed; 0 ignored; 0 measured; 444 filtered out; finished in 0.09s
+thread 'key_routes::tests::a_create_is_refused_in_the_order_of_the_reference_and_stores_nothing' (3681575) panicked at crates/loom-gateway/src/key_routes/tests.rs:189:5:
+  left: (400, "status must be active|paused|revoked")
+ right: (404, "project not found")
+== k08 list-does-not-look-the-project-up  file=crates/loom-gateway/src/key_routes.rs  filter=key_routes::tests
+-  pub async fn list(State(state): State<AppState>, Path(project_id): Path<String>) -> Response {
+    match state.store.project_get(project_id.clone()).await {
+        Ok(Some(_)) => {}
+        Ok(None) => return ApiError::not_found("project not found").into_response(),
+
++  pub async fn list(State(state): State<AppState>, Path(project_id): Path<String>) -> Response {
+    match state.store.project_get(project_id.clone()).await {
+        Ok(Some(_)) => {}
+        Ok(None) => {}
+
+k08 KILLED ran=11 failed=1
+test key_routes::tests::the_list_is_per_project_newest_first_and_an_unknown_project_is_a_404 ... FAILED
+test result: FAILED. 10 passed; 1 failed; 0 ignored; 0 measured; 444 filtered out; finished in 0.09s
+thread 'key_routes::tests::the_list_is_per_project_newest_first_and_an_unknown_project_is_a_404' (3681971) panicked at crates/loom-gateway/src/key_routes/tests.rs:139:5:
+  left: (200, Array [])
+ right: (404, Object {"error": String("project not found")})
+== k09 create-answers-200  file=crates/loom-gateway/src/key_routes.rs  filter=key_routes::tests
+-      (StatusCode::CREATED, Json(json!({ "key": key, "plaintext": plaintext }))).into_response()
+
++      Json(json!({ "key": key, "plaintext": plaintext })).into_response()
+
+k09 KILLED ran=11 failed=9
+test key_routes::tests::a_key_is_minted_listed_edited_rotated_and_deleted_and_no_answer_carries_a_stored_secret ... FAILED
+test key_routes::tests::a_key_that_is_not_there_is_a_404_on_a_rotate_and_a_delete_and_a_deleted_key_cannot_be_rotated ... FAILED
+test key_routes::tests::a_create_reads_the_members_the_way_the_reference_does ... FAILED
+thread 'key_routes::tests::a_key_is_minted_listed_edited_rotated_and_deleted_and_no_answer_carries_a_stored_secret' (3682325) panicked at crates/loom-gateway/src/key_routes/tests.rs:74:5:
+  left: 200
+ right: 201
+thread 'key_routes::tests::a_key_that_is_not_there_is_a_404_on_a_rotate_and_a_delete_and_a_deleted_key_cannot_be_rotated' (3682326) panicked at crates/loom-gateway/src/key_routes/tests.rs:35:5:
+== k10 the-list-carries-the-salt  file=crates/loom-gateway/src/key_routes.rs  filter=key_routes::tests
+-          Ok(keys) => Json(keys).into_response(),
+
++          Ok(keys) => {
+            let mut view = serde_json::to_value(&keys).unwrap_or_default();
+            if let Some(first) = keys.first() {
+                if let Ok(Some(record)) = state.store.api_key_record(first.id.clone()).await {
+                    view[0]["salt"] = json!(record.salt.as_str());
+                }
+            }
+            Json(view).into_response()
+        }
+
+k10 KILLED ran=11 failed=1
+test key_routes::tests::a_key_is_minted_listed_edited_rotated_and_deleted_and_no_answer_carries_a_stored_secret ... FAILED
+test result: FAILED. 10 passed; 1 failed; 0 ignored; 0 measured; 444 filtered out; finished in 0.10s
+thread 'key_routes::tests::a_key_is_minted_listed_edited_rotated_and_deleted_and_no_answer_carries_a_stored_secret' (3682687) panicked at crates/loom-gateway/src/key_routes/tests.rs:53:5:
+  left: ["id", "projectId", "name", "endpointAgentIds", "caps", "status", "createdAt", "rotatedAt", "salt"]
+ right: ["id", "projectId", "name", "endpointAgentIds", "caps", "status", "createdAt", "rotatedAt"]
+== k11 the-edit-answer-carries-the-hash  file=crates/loom-gateway/src/key_routes.rs  filter=key_routes::tests
+-          Ok(KeyWrite::Written(key)) => Json(key).into_response(),
+
++          Ok(KeyWrite::Written(key)) => {
+            let mut view = serde_json::to_value(&key).unwrap_or_default();
+            if let Ok(Some(record)) = state.store.api_key_record(key.id.clone()).await {
+                view["hash"] = json!(record.hash.as_str());
+            }
+            Json(view).into_response()
+        }
+
+k11 KILLED ran=11 failed=2
+test key_routes::tests::a_key_is_minted_listed_edited_rotated_and_deleted_and_no_answer_carries_a_stored_secret ... FAILED
+test key_routes::tests::an_edit_changes_only_the_members_it_names_and_replaces_the_caps_as_a_set ... FAILED
+test result: FAILED. 9 passed; 2 failed; 0 ignored; 0 measured; 444 filtered out; finished in 0.09s
+thread 'key_routes::tests::a_key_is_minted_listed_edited_rotated_and_deleted_and_no_answer_carries_a_stored_secret' (3683057) panicked at crates/loom-gateway/src/key_routes/tests.rs:53:5:
+  left: ["id", "projectId", "name", "endpointAgentIds", "caps", "status", "createdAt", "rotatedAt", "hash"]
+ right: ["id", "projectId", "name", "endpointAgentIds", "caps", "status", "createdAt", "rotatedAt"]
+thread 'key_routes::tests::an_edit_changes_only_the_members_it_names_and_replaces_the_caps_as_a_set' (3683077) panicked at crates/loom-gateway/src/key_routes/tests.rs:265:5:
+== k12 the-created-key-carries-the-plaintext  file=crates/loom-gateway/src/key_routes.rs  filter=key_routes::tests
+-      (StatusCode::CREATED, Json(json!({ "key": key, "plaintext": plaintext }))).into_response()
+
++      let mut view = serde_json::to_value(&key).unwrap_or_default();
+    view["secret"] = json!(plaintext);
+    (StatusCode::CREATED, Json(json!({ "key": view, "plaintext": plaintext }))).into_response()
+
+k12 KILLED ran=11 failed=1
+test key_routes::tests::a_key_is_minted_listed_edited_rotated_and_deleted_and_no_answer_carries_a_stored_secret ... FAILED
+test result: FAILED. 10 passed; 1 failed; 0 ignored; 0 measured; 444 filtered out; finished in 0.11s
+thread 'key_routes::tests::a_key_is_minted_listed_edited_rotated_and_deleted_and_no_answer_carries_a_stored_secret' (3683901) panicked at crates/loom-gateway/src/key_routes/tests.rs:53:5:
+  left: ["id", "projectId", "name", "endpointAgentIds", "caps", "status", "createdAt", "rotatedAt", "secret"]
+ right: ["id", "projectId", "name", "endpointAgentIds", "caps", "status", "createdAt", "rotatedAt"]
+== k13 rotate-stores-a-hash-the-new-plaintext-does-not-match  file=crates/loom-gateway/src/key_routes.rs  filter=key_routes::tests
+-      match state.store.api_key_rotate(key_id, minted.salt.as_str().to_owned(), minted.hash).await {
+
++      match state.store.api_key_rotate(key_id, minted.salt.as_str().to_owned(), "0".repeat(64)).await {
+
+k13 KILLED ran=11 failed=1
+test key_routes::tests::a_key_is_minted_listed_edited_rotated_and_deleted_and_no_answer_carries_a_stored_secret ... FAILED
+test result: FAILED. 10 passed; 1 failed; 0 ignored; 0 measured; 444 filtered out; finished in 0.11s
+thread 'key_routes::tests::a_key_is_minted_listed_edited_rotated_and_deleted_and_no_answer_carries_a_stored_secret' (3684756) panicked at crates/loom-gateway/src/key_routes/tests.rs:116:5:
+== k15 delete-has-no-404  file=crates/loom-gateway/src/key_routes.rs  filter=key_routes::tests
+-      match state.store.api_key_get(key_id.clone()).await {
+        Ok(Some(_)) => {}
+        Ok(None) => return key_not_found(),
+        Err(e) => return failed(&e),
+    }
+    match state.store.api_key_delete(key_id).await {
+
++      match state.store.api_key_delete(key_id).await {
+
+k15 KILLED ran=11 failed=1
+test key_routes::tests::a_key_that_is_not_there_is_a_404_on_a_rotate_and_a_delete_and_a_deleted_key_cannot_be_rotated ... FAILED
+test result: FAILED. 10 passed; 1 failed; 0 ignored; 0 measured; 444 filtered out; finished in 0.09s
+thread 'key_routes::tests::a_key_that_is_not_there_is_a_404_on_a_rotate_and_a_delete_and_a_deleted_key_cannot_be_rotated' (3685571) panicked at crates/loom-gateway/src/key_routes/tests.rs:292:5:
+  left: (200, Object {"ok": Bool(true)})
+ right: (404, Object {"error": String("key not found")})
+== k17 a-null-caps-member-on-edit-is-read-as-absent  file=crates/loom-gateway/src/key_routes.rs  filter=key_routes::tests
+-      if let Some(raw) = input.get("caps") {
+
++      if let Some(raw) = input.get("caps").filter(|v| !v.is_null()) {
+
+k17 KILLED ran=11 failed=1
+test key_routes::tests::an_edit_changes_only_the_members_it_names_and_replaces_the_caps_as_a_set ... FAILED
+test result: FAILED. 10 passed; 1 failed; 0 ignored; 0 measured; 444 filtered out; finished in 0.09s
+thread 'key_routes::tests::an_edit_changes_only_the_members_it_names_and_replaces_the_caps_as_a_set' (3686239) panicked at crates/loom-gateway/src/key_routes/tests.rs:280:5:
+  left: (Object {"maxConcurrentRuns": Number(3), "dailyTokenCap": Null, "dailySpendCap": Null}, Array [])
+ right: (Object {"maxConcurrentRuns": Null, "dailyTokenCap": Null, "dailySpendCap": Null}, Array [])
+== k20 the-key-list-joins-the-remote-tier-one-list  file=crates/loom-gateway/src/remote_tier.rs  filter=key_routes::tests
+-  const TIER_ONE: &[(&str, &str)] = &[
+
++  const TIER_ONE: &[(&str, &str)] = &[
+    ("GET", "/api/projects/{id}/keys"),
+
+k20 KILLED ran=11 failed=1
+test key_routes::tests::a_remote_caller_holding_a_valid_token_is_refused_all_five_key_routes_and_the_list_is_not_on_the_remote_list ... FAILED
+test result: FAILED. 10 passed; 1 failed; 0 ignored; 0 measured; 444 filtered out; finished in 0.11s
+thread 'key_routes::tests::a_remote_caller_holding_a_valid_token_is_refused_all_five_key_routes_and_the_list_is_not_on_the_remote_list' (3686845) panicked at crates/loom-gateway/src/key_routes/tests.rs:378:9:
+  left: One
+ right: Zero
+== control (unmutated): loom-store api_keys::tests  ran=13 failed=0
+== k21 the-store-create-does-not-recheck-the-allowlist  file=crates/loom-store/src/api_keys.rs  filter=api_keys::tests
+-          if let Some(bad) = non_endpoint_agent(tx, &new.project_id, &new.endpoint_agent_ids)? {
+            return Ok(KeyWrite::BadEndpointAgent(bad));
+        }
+
++  
+k21 KILLED ran=13 failed=2
+test api_keys::tests::create_and_update_refuse_an_allowlist_entry_that_is_not_an_endpoint_agent_and_write_nothing ... FAILED
+test api_keys::tests::a_created_key_was_valid_when_it_was_written_in_either_order ... FAILED
+test result: FAILED. 11 passed; 2 failed; 0 ignored; 0 measured; 448 filtered out; finished in 0.61s
+thread 'api_keys::tests::create_and_update_refuse_an_allowlist_entry_that_is_not_an_endpoint_agent_and_write_nothing' (3688497) panicked at crates/loom-store/src/api_keys.rs:291:9:
+  left: Written(ApiKey { id: "k", project_id: "p", name: "k", endpoint_agent_ids: ["ep", "plain"], caps: ApiKeyCaps { max_concurrent_runs: Some(JsNumber(2.0)), daily_token_cap: None, daily_spend_cap: Some(JsNumber(1.5)) }, status: Active, created_at: "2026-12-06T03:15:12.063Z", rotated_at: None })
+ right: BadEndpointAgent("plain")
+thread 'api_keys::tests::a_created_key_was_valid_when_it_was_written_in_either_order' (3688482) panicked at crates/loom-store/src/api_keys.rs:383:9:
+== k22 the-store-update-does-not-recheck-the-allowlist  file=crates/loom-store/src/api_keys.rs  filter=api_keys::tests
+-              if let Some(bad) = non_endpoint_agent(tx, &existing.project_id, ids)? {
+                return Ok(KeyWrite::BadEndpointAgent(bad));
+            }
+
++              let _ = ids;
+
+k22 KILLED ran=13 failed=1
+test api_keys::tests::create_and_update_refuse_an_allowlist_entry_that_is_not_an_endpoint_agent_and_write_nothing ... FAILED
+test result: FAILED. 12 passed; 1 failed; 0 ignored; 0 measured; 448 filtered out; finished in 0.58s
+thread 'api_keys::tests::create_and_update_refuse_an_allowlist_entry_that_is_not_an_endpoint_agent_and_write_nothing' (3688832) panicked at crates/loom-store/src/api_keys.rs:296:9:
+  left: Written(ApiKey { id: "k", project_id: "p", name: "renamed", endpoint_agent_ids: ["ghost"], caps: ApiKeyCaps { max_concurrent_runs: Some(JsNumber(2.0)), daily_token_cap: None, daily_spend_cap: Some(JsNumber(1.5)) }, status: Active, created_at: "2026-12-06T03:15:15.304Z", rotated_at: None })
+ right: BadEndpointAgent("ghost")
+EXIT-mutants=0
+EXIT=0

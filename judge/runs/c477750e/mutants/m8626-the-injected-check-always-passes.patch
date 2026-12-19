@@ -1,0 +1,13 @@
+diff --git a/crates/loom/src/home_guard.rs b/crates/loom/src/home_guard.rs
+index f4c6a2d3d..88208370d 100644
+--- a/crates/loom/src/home_guard.rs
++++ b/crates/loom/src/home_guard.rs
+@@ -61,7 +61,7 @@ impl HomeGuard {
+ pub fn usage_check_of(home: Arc<dyn HomeAssert>) -> Arc<HomeCheck> {
+     Arc::new(move |stage| {
+         let share = home.claim();
+-        home.assert(stage).map_err(|refused| HomeRefusal(refused.0))?;
++        let _ = home.assert(stage).map_err(|refused| HomeRefusal(refused.0));
+         Ok(Box::new(share) as HomeShare)
+     })
+ }

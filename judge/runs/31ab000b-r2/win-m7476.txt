@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=8637816KB min=2621440KB waited=0s at 2026-12-14T05:26:57.313Z
+OK   m7476-held-durable-message-is-queued-live-as-a-warning  exit=1  killed (rule-3 confirmed) by db-a-report-held-behind-a-busy-manager-is-stored-and-redriven-after-a-crash: x (L92) the sleeping manager's live queue holds the report once as a system and agent entry with the stored text -- expected [1,"system","agent","[loo  127s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

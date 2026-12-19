@@ -1,0 +1,465 @@
+RAM-GATE FreePhysicalMemory=3771616KB min=524288KB waited=0s at 2026-12-08T04:37:23.835Z
+judgebox run, commit 4bc74e65181de266589c3adf3f157b0c903d3953 tree 36d03607a9a5263aa4074dac41a31a647f7123e6 (card f6235db9, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: cargo fmt --all -- --check
+MEM MemAvailable: 10742744 kB
+Diff in <home>/loom-judge/f6235db9-fmt-18975/crates/loom-session/src/actor.rs:11:
+ use crate::api::{
+     DropReason, EnqueueOutcome, ExitReason, ExitRecord, ExitRow, ExitWrite, SessionConfig, SessionError, SessionRecorder, Snapshot,
+ };
+-use crate::spawn_failure::{SpawnFailureInfo, NO_PID};
+ use crate::clock::Clock;
+ use crate::entry::{exhaustion_hold_applies_to, sender_identity, utf16_len, QueueSlot};
+ use crate::hook::{Envelope, HookKind};
+Diff in <home>/loom-judge/f6235db9-fmt-18975/crates/loom-session/src/actor.rs:19:
+ use crate::phase::{drain_block, idle_eligible, DrainBlock, Holds, Phase, Turn};
+ use crate::plan_drain::{plan_drain_with, DrainPlan};
+ use crate::plan_insert::{apply_insert, plan_insert};
++use crate::spawn_failure::{SpawnFailureInfo, NO_PID};
+ use crate::text::join_submitted_text;
+ 
+ /// Commands a caller may have waiting for one actor. A caller awaits a permit before it queues, so a stalled actor holds its callers back, not
+Diff in <home>/loom-judge/f6235db9-fmt-18975/crates/loom-session/src/actor.rs:456:
+         }
+         let record = ExitRecord { reason: ExitReason::Exited, code: info.map(|i| i.code) };
+         // TS host.ts:7545-7553: an exit nobody asked for, from a root that never had a pid.
+-        let never_started = info.is_some() && !matches!(self.phase, Phase::Stopping { .. }) && self.tree.as_ref().is_some_and(|t| t.root_pid() == NO_PID);
++        let never_started =
++            info.is_some() && !matches!(self.phase, Phase::Stopping { .. }) && self.tree.as_ref().is_some_and(|t| t.root_pid() == NO_PID);
+         if never_started {
+             let elapsed = self.clock.now_ms().saturating_sub(self.started_ms);
+             self.spawn_failure = Some(SpawnFailureInfo::build(elapsed, (self.cfg.free_mem_bytes)(), cfg!(windows)));
+Diff in <home>/loom-judge/f6235db9-fmt-18975/crates/loom-session/src/api.rs:114:
+ }
+ 
+ impl ExitWrite {
+-    pub(crate) fn start(recorder: &Arc<dyn SessionRecorder>, session_id: &Arc<str>, record: ExitRecord, failure: Option<SpawnFailureInfo>) -> Self {
++    pub(crate) fn start(
++        recorder: &Arc<dyn SessionRecorder>,
++        session_id: &Arc<str>,
++        record: ExitRecord,
++        failure: Option<SpawnFailureInfo>,
++    ) -> Self {
+         let row = recorder.record_exit(session_id, record);
+         // The event is requested only once the row has ended: a recorder may do work when it is called, and the reference files the event after the row.
+         let event = failure.map(|info| (Arc::clone(recorder), Arc::clone(session_id), info));
+Diff in <home>/loom-judge/f6235db9-fmt-18975/crates/loom-session/src/claim.rs:75:
+     LiveWorker,
+     /// A spawn, recycle or resume of the task has not finished (service.ts:3528, 11361, 17891).
+     SpawnInFlight,
+-    MergeInFlight { op: String },
++    MergeInFlight {
++        op: String,
++    },
+     /// A parked worker still owns the task; spawn-side only (service.ts:3511, decision e6277d9c).
+     Parked,
+     /// The manager's worker cap is full (live plus in-flight).
+Diff in <home>/loom-judge/f6235db9-fmt-18975/crates/loom-session/src/claim.rs:82:
+-    CapFull { cap: usize },
++    CapFull {
++        cap: usize,
++    },
+ }
+ 
+ #[derive(Clone, Debug, PartialEq, Eq, thiserror::Error)]
+Diff in <home>/loom-judge/f6235db9-fmt-18975/crates/loom-session/src/claim.rs:121:
+         let task = self.task_id.as_deref().unwrap_or("");
+         let resume = self.mode == ClaimMode::Resume;
+         let again = if resume { "resume" } else { "re-spawn" };
+-        let tail = match &self.kind {
+-            ClaimRefusal::CapFull { cap } => return format!("concurrency cap reached ({cap})"),
+-            ClaimRefusal::SpawnInFlight => match self.mode {
+-                ClaimMode::Spawn => {
+-                    return format!("worker_spawn taskId '{task}' already has a spawn or recycle in flight; wait for it to finish before re-spawning")
++        let tail =
++            match &self.kind {
++                ClaimRefusal::CapFull { cap } => return format!("concurrency cap reached ({cap})"),
++                ClaimRefusal::SpawnInFlight => match self.mode {
++                    ClaimMode::Spawn => return format!(
++                        "worker_spawn taskId '{task}' already has a spawn or recycle in flight; wait for it to finish before re-spawning"
++                    ),
++                    ClaimMode::Recycle => {
++                        return format!("worker_recycle: taskId '{task}' already has a spawn or recycle in flight; retry once it settles")
++                    }
++                    ClaimMode::Resume | ClaimMode::Plain => "has a spawn or recycle in flight; resume after it settles".to_owned(),
++                },
++                ClaimRefusal::LiveWorker => format!(
++                    "already has a live worker ({}); stop or recycle it before {}",
++                    self.holder.as_deref().unwrap_or(""),
++                    if resume { "resuming" } else { "re-spawning" }
++                ),
++                ClaimRefusal::MergeInFlight { op } => format!("has a merge for this task in flight [op {op}]; {again} after it settles"),
++                ClaimRefusal::Parked => {
++                    format!("has a PARKED worker ({}); worker_unpark or worker_stop it first", self.holder.as_deref().unwrap_or(""))
+                 }
+-                ClaimMode::Recycle => {
+-                    return format!("worker_recycle: taskId '{task}' already has a spawn or recycle in flight; retry once it settles")
+-                }
+-                ClaimMode::Resume | ClaimMode::Plain => "has a spawn or recycle in flight; resume after it settles".to_owned(),
+-            },
+-            ClaimRefusal::LiveWorker => format!(
+-                "already has a live worker ({}); stop or recycle it before {}",
+-                self.holder.as_deref().unwrap_or(""),
+-                if resume { "resuming" } else { "re-spawning" }
+-            ),
+-            ClaimRefusal::MergeInFlight { op } => format!("has a merge for this task in flight [op {op}]; {again} after it settles"),
+-            ClaimRefusal::Parked => {
+-                format!("has a PARKED worker ({}); worker_unpark or worker_stop it first", self.holder.as_deref().unwrap_or(""))
+-            }
+-        };
++            };
+         match self.mode {
+             ClaimMode::Resume => format!("{TASK_CLAIM_RESUME_REFUSAL_PREFIX} {tail}"),
+             ClaimMode::Spawn => format!("worker_spawn taskId '{task}' {tail}"),
+Diff in <home>/loom-judge/f6235db9-fmt-18975/crates/loom-session/src/claim.rs:191:
+     #[test]
+     fn a_resume_refused_for_a_live_holder_says_what_both_judge_scenarios_assert() {
+         let refused = ClaimRefused::live_worker(ClaimMode::Resume, task(), "w2".to_owned());
+-        assert_eq!(refused.message(), "cannot resume this worker: its task already has a live worker (w2); stop or recycle it before resuming");
++        assert_eq!(
++            refused.message(),
++            "cannot resume this worker: its task already has a live worker (w2); stop or recycle it before resuming"
++        );
+         assert!(is_resume_refusal(&refused.message()), "the REST routes answer it 409");
+         assert!(!refused.transient, "another live worker is durable");
+     }
+Diff in <home>/loom-judge/f6235db9-fmt-18975/crates/loom-session/src/claim.rs:199:
+     #[test]
+     fn every_refusal_carries_the_reference_wording_for_its_path() {
+         let cases = [
+-            (ClaimRefused::live_worker(ClaimMode::Spawn, task(), "w2".into()), "worker_spawn taskId 't1' already has a live worker (w2); stop or recycle it before re-spawning"),
+-            (ClaimRefused::live_worker(ClaimMode::Recycle, task(), "w2".into()), "worker_recycle: taskId 't1' already has a live worker (w2); stop or recycle it before re-spawning"),
+-            (ClaimRefused::spawn_in_flight(ClaimMode::Spawn, task()), "worker_spawn taskId 't1' already has a spawn or recycle in flight; wait for it to finish before re-spawning"),
+-            (ClaimRefused::spawn_in_flight(ClaimMode::Recycle, task()), "worker_recycle: taskId 't1' already has a spawn or recycle in flight; retry once it settles"),
+-            (ClaimRefused::spawn_in_flight(ClaimMode::Resume, task()), "cannot resume this worker: its task has a spawn or recycle in flight; resume after it settles"),
+-            (ClaimRefused::merge_in_flight(ClaimMode::Resume, task(), "op9".into()), "cannot resume this worker: its task has a merge for this task in flight [op op9]; resume after it settles"),
+-            (ClaimRefused::merge_in_flight(ClaimMode::Spawn, task(), "op9".into()), "worker_spawn taskId 't1' has a merge for this task in flight [op op9]; re-spawn after it settles"),
+-            (ClaimRefused::parked(ClaimMode::Spawn, task(), "w3".into()), "worker_spawn taskId 't1' has a PARKED worker (w3); worker_unpark or worker_stop it first"),
++            (
++                ClaimRefused::live_worker(ClaimMode::Spawn, task(), "w2".into()),
++                "worker_spawn taskId 't1' already has a live worker (w2); stop or recycle it before re-spawning",
++            ),
++            (
++                ClaimRefused::live_worker(ClaimMode::Recycle, task(), "w2".into()),
++                "worker_recycle: taskId 't1' already has a live worker (w2); stop or recycle it before re-spawning",
++            ),
++            (
++                ClaimRefused::spawn_in_flight(ClaimMode::Spawn, task()),
++                "worker_spawn taskId 't1' already has a spawn or recycle in flight; wait for it to finish before re-spawning",
++            ),
++            (
++                ClaimRefused::spawn_in_flight(ClaimMode::Recycle, task()),
++                "worker_recycle: taskId 't1' already has a spawn or recycle in flight; retry once it settles",
++            ),
++            (
++                ClaimRefused::spawn_in_flight(ClaimMode::Resume, task()),
++                "cannot resume this worker: its task has a spawn or recycle in flight; resume after it settles",
++            ),
++            (
++                ClaimRefused::merge_in_flight(ClaimMode::Resume, task(), "op9".into()),
++                "cannot resume this worker: its task has a merge for this task in flight [op op9]; resume after it settles",
++            ),
++            (
++                ClaimRefused::merge_in_flight(ClaimMode::Spawn, task(), "op9".into()),
++                "worker_spawn taskId 't1' has a merge for this task in flight [op op9]; re-spawn after it settles",
++            ),
++            (
++                ClaimRefused::parked(ClaimMode::Spawn, task(), "w3".into()),
++                "worker_spawn taskId 't1' has a PARKED worker (w3); worker_unpark or worker_stop it first",
++            ),
+             (ClaimRefused::cap_full(ClaimMode::Spawn, 3), "concurrency cap reached (3)"),
+         ];
+         for (refused, text) in cases {
+Diff in <home>/loom-judge/f6235db9-fmt-18975/crates/loom-session/src/lib.rs:25:
+ mod written;
+ 
+ pub use actor::{HoldChange, COMMAND_QUEUE};
+-pub use claim::{
+-    boot_skip_line, crash_recovery_skip_line, is_resume_refusal, is_task_claim_skip, ClaimFacts, ClaimKey, ClaimMode, ClaimRefusal, ClaimRefused,
+-    Held, TASK_CLAIM_RESUME_REFUSAL_PREFIX,
+-};
+-pub use spawn_failure::{SpawnFailureInfo, CONPTY_TIMEOUT_HINT_MAX_MS, CONPTY_TIMEOUT_HINT_MIN_MS, NO_PID};
+-pub use written::Written;
+ pub use api::{
+     DropReason, EnqueueOutcome, ExitReason, ExitRecord, ExitRow, RecordError, RecordFuture, SessionConfig, SessionError, SessionRecorder,
+     Snapshot, DEFAULT_RECONCILE_EVERY, DEFAULT_RECORD_TIMEOUT,
+Diff in <home>/loom-judge/f6235db9-fmt-18975/crates/loom-session/src/lib.rs:37:
+ };
++pub use claim::{
++    boot_skip_line, crash_recovery_skip_line, is_resume_refusal, is_task_claim_skip, ClaimFacts, ClaimKey, ClaimMode, ClaimRefusal,
++    ClaimRefused, Held, TASK_CLAIM_RESUME_REFUSAL_PREFIX,
++};
+ pub use clock::{Clock, SystemClock, TokioClock};
+ pub use entry::{
+     exhaustion_hold_applies_to, route_key_of, sender_identity, utf16_len, Entry, Kind, DRAIN_SEPARATOR, DRAIN_SEPARATOR_LEN,
+Diff in <home>/loom-judge/f6235db9-fmt-18975/crates/loom-session/src/lib.rs:47:
+ pub use plan_drain::{plan_drain, plan_drain_with, DrainConfig, DrainPlan, Gates, HoldReason};
+ pub use plan_insert::{apply_insert, plan_insert, InsertPlan};
+ pub use registry::{McpSeen, SessionRegistry, StartError, StartWithError, Started};
++pub use spawn_failure::{SpawnFailureInfo, CONPTY_TIMEOUT_HINT_MAX_MS, CONPTY_TIMEOUT_HINT_MIN_MS, NO_PID};
++pub use written::Written;
+ 
+Diff in <home>/loom-judge/f6235db9-fmt-18975/crates/loom-session/src/registry.rs:77:
+     }
+     let others = || sessions.iter().filter(|(id, _)| Some(id.as_str()) != claim.exclude.as_deref());
+     let task = claim.held.task_id.as_deref();
+-    let refused = |make: fn(ClaimMode, Option<String>, String) -> ClaimRefused, holder: String| make(claim.mode, claim.held.task_id.clone(), holder);
++    let refused =
++        |make: fn(ClaimMode, Option<String>, String) -> ClaimRefused, holder: String| make(claim.mode, claim.held.task_id.clone(), holder);
+     let spawn_in_flight = || {
+         let task = task?;
+         others()
+Diff in <home>/loom-judge/f6235db9-fmt-18975/crates/loom-session/src/registry.rs:362:
+             snapshot: snapshot_rx,
+             token,
+         };
+-        self.inner
+-            .sessions
+-            .write()
+-            .unwrap_or_else(PoisonError::into_inner)
+-            .insert(reservation.session_id.clone(), Slot::Live(Registered { handle: handle.clone(), token, held: reservation.held.clone() }));
++        self.inner.sessions.write().unwrap_or_else(PoisonError::into_inner).insert(
++            reservation.session_id.clone(),
++            Slot::Live(Registered { handle: handle.clone(), token, held: reservation.held.clone() }),
++        );
+         drop(reservation);
+         tokio::spawn(supervise(Supervised {
+             id,
+Diff in <home>/loom-judge/f6235db9-fmt-18975/crates/loom-session/src/spawn_failure.rs:44:
+     /// The session's `lastError` (TS `onPtyExit`, service.ts:10199).
+     pub fn last_error(&self, code: Option<u32>) -> String {
+         let code = code.map_or_else(|| "unknown".to_owned(), |c| c.to_string());
+-        format!("session spawn failed before it could start: the pty exited (code {code}) before reporting a process id ({})", self.describe())
++        format!(
++            "session spawn failed before it could start: the pty exited (code {code}) before reporting a process id ({})",
++            self.describe()
++        )
+     }
+ }
+ 
+Diff in <home>/loom-judge/f6235db9-fmt-18975/crates/loom-session/src/spawn_failure.rs:54:
+ 
+     #[test]
+     fn the_connect_timeout_hint_has_exact_edges_and_is_windows_only() {
+-        for (elapsed, windows, hint) in [
+-            (4499, true, false),
+-            (4500, true, true),
+-            (5999, true, true),
+-            (6000, true, false),
+-            (5000, false, false),
+-        ] {
++        for (elapsed, windows, hint) in
++            [(4499, true, false), (4500, true, true), (5999, true, true), (6000, true, false), (5000, false, false)]
++        {
+             assert_eq!(SpawnFailureInfo::build(elapsed, Some(0), windows).possible_conpty_timeout, hint, "{elapsed} windows={windows}");
+         }
+     }
+Diff in <home>/loom-judge/f6235db9-fmt-18975/crates/loom-session/src/tests_exit_write.rs:11:
+ 
+ use crate::actor::Command;
+ use crate::{
+-    ExitRecord, ExitRow, RecordError, RecordFuture, SessionConfig, SessionHandle, SessionRecorder, SessionRegistry, Snapshot, SpawnFailureInfo,
+-    StartError, TokioClock,
++    ExitRecord, ExitRow, RecordError, RecordFuture, SessionConfig, SessionHandle, SessionRecorder, SessionRegistry, Snapshot,
++    SpawnFailureInfo, StartError, TokioClock,
+ };
+ 
+ const EPOCH: u64 = 9_000_000;
+Diff in <home>/loom-judge/f6235db9-fmt-18975/crates/loom-session/src/tests_exit_write.rs:51:
+     }
+ 
+     fn record_spawn_failure(&self, session_id: &str, code: Option<u32>, info: SpawnFailureInfo) -> RecordFuture {
+-        self.log.lock().unwrap().push(format!("spawn-failure {session_id} {code:?} {}ms {:?} hint={}", info.elapsed_ms, info.free_mem_bytes, info.possible_conpty_timeout));
++        self.log.lock().unwrap().push(format!(
++            "spawn-failure {session_id} {code:?} {}ms {:?} hint={}",
++            info.elapsed_ms, info.free_mem_bytes, info.possible_conpty_timeout
++        ));
+         Box::pin(async { Ok(()) })
+     }
+ }
+Diff in <home>/loom-judge/f6235db9-fmt-18975/crates/loom-session/src/tests_exit_write.rs:62:
+ 
+ async fn until(handle: &SessionHandle, reached: impl Fn(&Snapshot) -> bool) {
+     let mut watch = handle.snapshot.clone();
+-    tokio::time::timeout(Duration::from_secs(60), watch.wait_for(reached)).await.expect("the state was never published").expect("the snapshot closed");
++    tokio::time::timeout(Duration::from_secs(60), watch.wait_for(reached))
++        .await
++        .expect("the state was never published")
++        .expect("the snapshot closed");
+ }
+ 
+ async fn until_free(registry: &SessionRegistry, id: &str, log: &Log) {
+Diff in <home>/loom-judge/f6235db9-fmt-18975/crates/loom-session/src/written.rs:1:
+ //! The files a start's prepare step writes (settings, mcp-config, temp files), removed again when the start fails or its caller goes away.
+ //! Tested through the public start in `tests/start_with.rs`, where a real temp directory is available.
+-#![allow(clippy::disallowed_methods, reason = "a Written is created, filled and dropped on the blocking pool inside a start, never on the async runtime")]
++#![allow(
++    clippy::disallowed_methods,
++    reason = "a Written is created, filled and dropped on the blocking pool inside a start, never on the async runtime"
++)]
+ 
+ use std::io::ErrorKind;
+ use std::path::{Path, PathBuf};
+Diff in <home>/loom-judge/f6235db9-fmt-18975/crates/loom-session/tests/start_with.rs:10:
+ use loom_pty::fake::{fake_child, FakeBackend};
+ use loom_pty::{PtyBackend, PtyChild, PtyError, SpawnSpec};
+ use loom_session::{
+-    ClaimKey, ClaimMode, ClaimRefusal, ClaimRefused, ExitRecord, ExitRow, Held, RecordFuture, SessionConfig, SessionRecorder, SessionRegistry,
+-    StartError, StartWithError, Started, TokioClock, Written,
++    ClaimKey, ClaimMode, ClaimRefusal, ClaimRefused, ExitRecord, ExitRow, Held, RecordFuture, SessionConfig, SessionRecorder,
++    SessionRegistry, StartError, StartWithError, Started, TokioClock, Written,
+ };
+ use tokio::sync::{mpsc, oneshot};
+ 
+Diff in <home>/loom-judge/f6235db9-fmt-18975/crates/loom-session/tests/start_with.rs:19:
+ /// ends the test instead of hanging it.
+ const STUCK: Duration = Duration::from_secs(10);
+ 
+-type Outcome =Result<Started, StartWithError<String>>;
++type Outcome = Result<Started, StartWithError<String>>;
+ 
+ struct Quiet;
+ impl SessionRecorder for Quiet {
+Diff in <home>/loom-judge/f6235db9-fmt-18975/crates/loom-session/tests/start_with.rs:71:
+ }
+ 
+ /// A prepare step that writes `file` (tracked first), says it has entered, and waits for `release`.
+-fn gated(file: Option<PathBuf>, entered: oneshot::Sender<()>) -> (impl FnOnce(&mut Written) -> Result<SpawnSpec, String> + Send + 'static, std_mpsc::Sender<()>) {
++fn gated(
++    file: Option<PathBuf>,
++    entered: oneshot::Sender<()>,
++) -> (impl FnOnce(&mut Written) -> Result<SpawnSpec, String> + Send + 'static, std_mpsc::Sender<()>) {
+     let (release, gate) = std_mpsc::channel::<()>();
+     let prepare = move |written: &mut Written| {
+         if let Some(file) = file {
+Diff in <home>/loom-judge/f6235db9-fmt-18975/crates/loom-session/tests/start_with.rs:153:
+     let (prepare, release) = gated(None, entered);
+     let spawn = go(&registry, "w2", claim(ClaimMode::Spawn, Some("t1"), Some("m")), prepare);
+     in_prepare.await.unwrap();
+-    let resume = |registry: &SessionRegistry| {
+-        go(registry, "w1", claim(ClaimMode::Resume, Some("t1"), Some("m")).excluding("w1"), |_| Ok(spec()))
+-    };
++    let resume =
++        |registry: &SessionRegistry| go(registry, "w1", claim(ClaimMode::Resume, Some("t1"), Some("m")).excluding("w1"), |_| Ok(spec()));
+     let refused = refusal(resume(&registry).await.unwrap());
+     assert_eq!((&refused.kind, refused.transient, refused.holder.as_deref()), (&ClaimRefusal::SpawnInFlight, true, None));
+     assert_eq!(refused.message(), "cannot resume this worker: its task has a spawn or recycle in flight; resume after it settles");
+Diff in <home>/loom-judge/f6235db9-fmt-18975/crates/loom-session/tests/start_with.rs:179:
+     let registry = registry_of(Arc::new(GatedRecorder { gate: Mutex::new(Some(gate)) }));
+     let backend = Arc::new(FakeBackend::new());
+     let claim_of = |mode| claim(mode, Some("t1"), Some("m")).with_cap(1);
+-    let started = registry.start_with("w1", claim_of(ClaimMode::Spawn), Arc::clone(&backend) as Arc<dyn PtyBackend>, SessionConfig::default(), |_| Ok::<_, String>(spec())).await.unwrap();
+-    assert!(registry.start_with("w9", claim_of(ClaimMode::Spawn), Arc::clone(&backend) as Arc<dyn PtyBackend>, SessionConfig::default(), |_| Ok::<_, String>(spec())).await.is_err(), "the cap of 1 and the task are held while it runs");
++    let started = registry
++        .start_with("w1", claim_of(ClaimMode::Spawn), Arc::clone(&backend) as Arc<dyn PtyBackend>, SessionConfig::default(), |_| {
++            Ok::<_, String>(spec())
++        })
++        .await
++        .unwrap();
++    assert!(
++        registry
++            .start_with("w9", claim_of(ClaimMode::Spawn), Arc::clone(&backend) as Arc<dyn PtyBackend>, SessionConfig::default(), |_| Ok::<
++                _,
++                String,
++            >(
++                spec()
++            ))
++            .await
++            .is_err(),
++        "the cap of 1 and the task are held while it runs"
++    );
+     backend.handle(0).unwrap().exit(0);
+     for _ in 0..10_000 {
+         if started.handle.snapshot().exit_row == ExitRow::Pending {
+Diff in <home>/loom-judge/f6235db9-fmt-18975/crates/loom-session/tests/start_with.rs:189:
+         tokio::time::sleep(Duration::from_millis(1)).await;
+     }
+     assert_eq!(started.handle.snapshot().exit_row, ExitRow::Pending, "the ended session's row is being written");
+-    let resumed = registry
+-        .start_with("w2", claim_of(ClaimMode::Resume), backend as Arc<dyn PtyBackend>, SessionConfig::default(), |_| Ok::<_, String>(spec()))
+-        .await;
++    let resumed =
++        registry
++            .start_with("w2", claim_of(ClaimMode::Resume), backend as Arc<dyn PtyBackend>, SessionConfig::default(), |_| {
++                Ok::<_, String>(spec())
++            })
++            .await;
+     assert!(resumed.is_ok(), "an ended worker is not 'a live worker', and its slot is not counted: {:?}", resumed.err());
+     end.send(()).unwrap();
+ }
+Diff in <home>/loom-judge/f6235db9-fmt-18975/crates/loom-session/tests/start_with.rs:213:
+             let _ = gate.recv_timeout(STUCK);
+             Ok(spec())
+         };
+-        tasks.push(go(&registry, &format!("w{index}"), claim(ClaimMode::Spawn, Some(&format!("t{index}")), Some("m")).with_cap(2), prepare));
++        tasks.push(go(
++            &registry,
++            &format!("w{index}"),
++            claim(ClaimMode::Spawn, Some(&format!("t{index}")), Some("m")).with_cap(2),
++            prepare,
++        ));
+     }
+     let mut inside = vec![entries.recv().await.unwrap(), entries.recv().await.unwrap()];
+     inside.sort_unstable();
+Diff in <home>/loom-judge/f6235db9-fmt-18975/crates/loom-session/tests/start_with.rs:240:
+         async move { registry.start_with(id, key, backend, SessionConfig::default(), |_| Ok::<_, String>(spec())).await }
+     };
+     start("a1", claim(ClaimMode::Spawn, Some("ta"), Some("m1")).with_cap(1)).await.unwrap();
+-    start("b1", claim(ClaimMode::Spawn, Some("tb"), Some("m2")).with_cap(1)).await.unwrap_or_else(|_| panic!("another manager's worker is not counted"));
+-    assert!(matches!(start("a2", claim(ClaimMode::Spawn, Some("tc"), Some("m1")).with_cap(1)).await, Err(StartWithError::Start(StartError::Refused(_)))));
++    start("b1", claim(ClaimMode::Spawn, Some("tb"), Some("m2")).with_cap(1))
++        .await
++        .unwrap_or_else(|_| panic!("another manager's worker is not counted"));
++    assert!(matches!(
++        start("a2", claim(ClaimMode::Spawn, Some("tc"), Some("m1")).with_cap(1)).await,
++        Err(StartWithError::Start(StartError::Refused(_)))
++    ));
+     start("a3", claim(ClaimMode::Resume, Some("td"), Some("m1"))).await.unwrap_or_else(|_| panic!("a plain resume has no cap"));
+     start("t1", claim(ClaimMode::Spawn, None, Some("m3"))).await.unwrap();
+     start("t2", claim(ClaimMode::Spawn, None, Some("m3"))).await.unwrap_or_else(|_| panic!("taskless spawns never collide"));
+Diff in <home>/loom-judge/f6235db9-fmt-18975/crates/loom-session/tests/start_with.rs:250:
+     let refused = refusal(start("a1c", claim(ClaimMode::Recycle, Some("ta"), Some("m1")).excluding("zzz")).await);
+     let holder = refused.holder.clone().unwrap_or_default();
+     assert!(holder == "a1" || holder == "a1b", "either live worker of the task is named: {holder}");
+-    assert_eq!(refused.message(), format!("worker_recycle: taskId 'ta' already has a live worker ({holder}); stop or recycle it before re-spawning"));
++    assert_eq!(
++        refused.message(),
++        format!("worker_recycle: taskId 'ta' already has a live worker ({holder}); stop or recycle it before re-spawning")
++    );
+ }
+ 
+ /// When a task has both a start in progress and a live holder, a resume names the start in flight first and a spawn or recycle names the live
+Diff in <home>/loom-judge/f6235db9-fmt-18975/crates/loom-session/tests/start_with.rs:316:
+ 
+     let (path, write) = writes("panic.json");
+     let outcome = registry
+-        .start_with("s3", ClaimKey::none(), Arc::new(FakeBackend::new()), SessionConfig::default(), move |written| -> Result<SpawnSpec, String> {
+-            write(written)?;
+-            panic!("prepare panics");
+-        })
++        .start_with(
++            "s3",
++            ClaimKey::none(),
++            Arc::new(FakeBackend::new()),
++            SessionConfig::default(),
++            move |written| -> Result<SpawnSpec, String> {
++                write(written)?;
++                panic!("prepare panics");
++            },
++        )
+         .await;
+     assert!(matches!(outcome, Err(StartWithError::Start(StartError::Join(_)))));
+     assert!(!path.exists(), "a panicking prepare removed its file");
+Diff in <home>/loom-judge/f6235db9-fmt-18975/crates/loom-session/tests/start_with.rs:338:
+     abandoned.abort();
+     assert!(matches!(abandoned.await, Err(joined) if joined.is_cancelled()));
+     assert!(path.exists(), "the blocking step is still running: nothing was removed under it");
+-    assert!(matches!(registry.adopt("s4", fake_child().0, SessionConfig::default()), Err(StartError::Duplicate(_))), "and the id is still held");
++    assert!(
++        matches!(registry.adopt("s4", fake_child().0, SessionConfig::default()), Err(StartError::Duplicate(_))),
++        "and the id is still held"
++    );
+     release.send(()).unwrap();
+     until_free(&registry, "s4").await;
+     assert!(!path.exists(), "the abandoned start's file was removed before its id was freed");
+EXIT-fmt=1
+EXIT=1

@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=14783320KB min=2621440KB waited=0s at 2026-12-17T23:24:01.187Z
+OK   m8471-the-cited-reserve-may-fill-the-whole-token-cap  exit=1  killed (rule-3 confirmed) by pty-kickoff-memory-cited-reserve-stops-at-half-the-token-cap-and-a-note-past-it-keeps-its-rotation-place: x the first cited note is moved to the front and the second stays behind the first uncited note -- expected ["frcc0","frca0","frcc1","frca1"] got ["fr  70s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

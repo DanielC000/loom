@@ -1,0 +1,59 @@
+chunk 19/20: 26 of 531 scenarios
+session-adopt-orphaned-workers-refusals
+db-legacy-project-memory-store-created-at-boot
+db-board-columns-carry-only-what-the-request-sends
+db-profile-roles-and-the-seeded-setup-and-workspace-auditor-rigs
+merge-solo-confirm-refuses-work-committed-after-the-review-until-it-is-re-reviewed
+manager-checkout-refuses-a-remote-named-prefix-and-is-not-fooled-by-ambiguous-ref-names
+vault-routes-refuse-an-operational-directory-and-its-ancestors-and-create-no-git
+mcp-worker-spawn-refuses-bad-agents-and-tasks-without-side-effects
+mcp-session-env-cannot-override-the-minted-mcp-token
+worker-run-gate-result-detail-and-manager-surface
+merge-gate-red-owed-gate-forces-a-landing-under-a-wide-interval
+rest-session-input-and-stop-refuse-a-host-shell-and-a-token-cannot-delete-one
+rest-sessionenv-rotates-a-dotted-key-stored-before-the-guard-but-takes-no-new-one
+rest-proxy-listener-fails-closed-behind-real-reverse-proxies
+tasks-version-counter-is-content-only
+contract-batch-landing-commit-messages
+contract-tools-list-platform-dev
+e2e-fleet-requests-signal-push
+requests-input-and-note-only-answers
+mcp-manager-surface
+orch-project-update-and-archive
+worker-worktree-is-provisioned-per-worktree-without-secrets
+platform-git-and-vault-writes
+rest-orchestration-status
+session-spawn-env-scrub-and-disallowed-tools
+tasks-vault-write-grant
+
+(node:22664) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  session-adopt-orphaned-workers-refusals  the human adopt route needs a newManagerId and refuses unknown sessions and the same session  (4 checks, 6521ms)
+PASS  db-legacy-project-memory-store-created-at-boot  a DB with no project memory table, search index or sync triggers gets them at boot: writes, keyed updates and forgets work and the search index follows each of them  (7 checks, 8201ms)
+PASS  db-board-columns-carry-only-what-the-request-sends  the atomic column-layout PUT stores accentColor, wipLimit and excludeFromIdleWatchdog only when the request carries them: omitting one drops it, a round-tripped one survives a label edit and a key rename (its card following), an explicit false stays false, and the request-only prevKey is never stored  (15 checks, 2399ms)
+PASS  db-profile-roles-and-the-seeded-setup-and-workspace-auditor-rigs  the profile roles a human can save include setup and exclude auditor and unknown ones; a fresh home seeds the Setup Assistant (setup role, not browser capable) and the Workspace Auditor (workspace-auditor role, no skills, an icon) plus the Platform lead without the dev-only Platform audit, and resetting a tampered Setup Assistant restores its bundled description and icon  (11 checks, 3315ms)
+PASS  merge-solo-confirm-refuses-work-committed-after-the-review-until-it-is-re-reviewed  a worker commit made after the manager's worker_merge review makes the confirm refuse with a re-review message before the gate runs and land nothing, a repeat confirm is refused again, and a fresh review lets the same confirm land both commits  (7 checks, 35696ms)
+PASS  manager-checkout-refuses-a-remote-named-prefix-and-is-not-fooled-by-ambiguous-ref-names  project_checkout_branch refuses to create a name starting with a configured remote (case-insensitively, and for a multi-segment remote name), and a same-named tag or a refs/remotes/<name>/HEAD ref beside branch feat neither makes a switch to feat fail nor lets FEAT be created  (19 checks, 35314ms)
+PASS  vault-routes-refuse-an-operational-directory-and-its-ancestors-and-create-no-git  a project whose vault is the daemon's own home, a directory holding a loom.db, a directory holding a worktrees folder or an ancestor of the home gets an operational-directory refusal on the vault write, create and delete routes, with no file written and no git repository created, while a sibling directory of the home and an ordinary vault still write and commit  (2 checks, 4428ms)
+PASS  mcp-worker-spawn-refuses-bad-agents-and-tasks-without-side-effects  worker_spawn refuses an omitted, unknown, manager-role or platform-role agent, an unknown, foreign-project or done-lane task, and a held card (alone or also deferred), creating no session each time, while a deferred card spawns and agent names, slugs and task id prefixes resolve  (60 checks, 10980ms)
+PASS  mcp-session-env-cannot-override-the-minted-mcp-token  a project sessionEnv that names the MCP token variable cannot replace the token minted for the session, which still opens the session's MCP mounts  (4 checks, 702ms)
+PASS  worker-run-gate-result-detail-and-manager-surface  run_gate results carry timing, steps and the op id for pass and fail, a failing run records its exit status and output, the op shows in the manager's gate history, and run_gate is not on the manager surface  (8 checks, 47277ms)
+PASS  merge-gate-red-owed-gate-forces-a-landing-under-a-wide-interval  under a wide interval a red gate that was owed refuses the landing and stays owed, and once repaired the very next landing runs it although the interval alone would not  (8 checks, 35427ms)
+PASS  rest-session-input-and-stop-refuse-a-host-shell-and-a-token-cannot-delete-one  POST /api/sessions/:id/input and /stop on a host shell's id answer 409 on the loopback surface and for a remote token and change nothing, a remote token's DELETE /api/terminals/:id is refused 403, and the loopback DELETE ends the shell  (16 checks, 4165ms)
+PASS  rest-sessionenv-rotates-a-dotted-key-stored-before-the-guard-but-takes-no-new-one  a project that already stores a dotted sessionEnv key (planted as an older release could have stored it) can rotate that key's value over the config PATCH and the engine sees the new value, while a new dotted key, alone or beside the rotation, is still refused naming it and nothing of that write is stored; a project that already stores a CLAUDE_CONFIG_DIR key gets no such rotation: rewriting its value is refused and the stored value stays  (12 checks, 10144ms)
+PASS  rest-proxy-listener-fails-closed-behind-real-reverse-proxies  behind a real reverse proxy that keeps the Host the listener serves normally (a token gets 200, none gets 401, a Tier-0 read 403, a WebSocket is token-gated), while one that rewrites the Host to loopback, or forwards a client-chosen loopback Host, is refused and never served as loopback  (9 checks, 3328ms)
+PASS  tasks-version-counter-is-content-only  the task version advances on title/body writes only, a stale or omitted baseVersion returns the current task with distinct wording, and field moves never invalidate a composer's base  (16 checks, 5116ms)
+PASS  contract-batch-landing-commit-messages  a batch landing keeps each branch's own commits, and the full message of every landed commit (the tip with its reserved trailers) is pinned  (3 checks, 51353ms)
+PASS  contract-tools-list-platform-dev  a platform lead's loom-platform tools/list on a dev daemon (LOOM_DEV=1), with its dev-gated tools, is pinned in full  (7 checks, 6415ms)
+PASS  e2e-fleet-requests-signal-push  /ws/fleet pushes a contentless {t:questions} frame on a new Request and again when it is answered  (7 checks, 7432ms)
+PASS  requests-input-and-note-only-answers  an input ask takes a free-text note, a decision with options also accepts a note alone, and an option on an option-less ask is refused  (7 checks, 5968ms)
+PASS  mcp-manager-surface  a manager session mounts the orchestration router with its documented tool set  (5 checks, 10717ms)
+PASS  orch-project-update-and-archive  project_update renames the manager's own project and refuses another; project_archive archives it  (7 checks, 6148ms)
+PASS  worker-worktree-is-provisioned-per-worktree-without-secrets  a fresh worker worktree installs the project's dependencies in itself through the lockfile's package manager and never receives a gitignored secret file  (16 checks, 19974ms)
+PASS  platform-git-and-vault-writes  git_create_branch, git_checkout, git_commit and git_push act on the project's repo and refuse unsafe input; vault_write confines itself to the vault and commits  (27 checks, 10487ms)
+PASS  rest-orchestration-status  orchestration status and gate queue report an idle fresh daemon  (3 checks, 12ms)
+PASS  session-spawn-env-scrub-and-disallowed-tools  the engine's env drops the daemon's inherited Claude and Anthropic variables, and each role gets its own --disallowedTools set  (12 checks, 12856ms)
+PASS  tasks-vault-write-grant  vault_write appears only under a profile that grants it, writes and commits a note inside the project's vault, and refuses escapes, backslashes, directories and a project with no vault  (15 checks, 15372ms)
+
+26/26 scenarios green, 307 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+CHUNK 19/20 EXIT=0

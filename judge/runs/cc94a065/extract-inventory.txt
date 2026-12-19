@@ -1,0 +1,4 @@
+RAM-GATE FreePhysicalMemory=8161544KB min=2621440KB waited=0s at 2026-12-10T03:19:24.084Z
+note: duplicate registration site loom-orchestration:gate_cancel
+305 route registrations, 244 (server,tool) pairs
+EXIT=0

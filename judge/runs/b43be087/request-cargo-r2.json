@@ -1,0 +1,26 @@
+{
+  "mode": "cargo",
+  "oses": ["windows", "linux"],
+  "expectOses": ["windows"],
+  "packages": ["loom-contract", "loom-pty", "loom-engine", "loom-skills", "loom"],
+  "expectTests": [
+    "sys::tests::a_pid_beyond_what_the_platform_can_address_is_not_confirmed_dead",
+    "sys::tests::a_pid_that_does_not_fit_an_int32_is_never_confirmed_dead_even_when_the_platform_would_call_it_absent",
+    "sys::tests::a_process_that_exited_with_code_259_is_confirmed_dead",
+    "sys::tests::the_mtime_of_a_file_is_the_one_the_file_was_given",
+    "sys::tests::a_file_held_open_with_no_sharing_can_still_be_statted",
+    "trust_lock::tests::a_lock_that_can_never_be_statted_waits_out_the_deadline_then_degrades",
+    "trust_lock::tests::a_dead_holders_lock_that_cannot_be_removed_waits_out_the_deadline_then_degrades",
+    "atomic_write::tests::a_file_already_at_the_temp_name_is_refused_and_left_alone",
+    "claude_config::tests::what_javascript_reads_and_serde_json_refuses_survives_a_rewrite_byte_for_byte_in_every_member_it_does_not_own",
+    "transcript::tests::a_line_with_an_unpaired_surrogate_escape_or_an_overflowing_number_is_rendered_not_dropped",
+    "js_json::tests::an_unpaired_surrogate_escape_becomes_the_replacement_character_and_a_pair_is_kept",
+    "settings::tests::a_relative_hook_script_is_refused_for_the_relay_and_drops_an_advisory_hook",
+    "settings::tests::a_refused_value_drops_each_advisory_hook_and_fails_the_relay_and_the_bash_guard_at_every_call_site",
+    "quote::tests::a_value_that_would_expand_or_end_the_quote_is_refused",
+    "fspath::tests::a_windows_path_folds_and_keys_with_forward_slashes_keeping_the_drive_letters_case",
+    "claude_config::tests::a_windows_working_directory_is_keyed_with_forward_slashes"
+  ],
+  "tag": "b43be087-cargo-r2",
+  "retention_days": 7
+}

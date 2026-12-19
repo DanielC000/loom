@@ -1,0 +1,5 @@
+SKIP m3294-a-raw-write-over-trailered-commits-carries-other-evidence  SKIPPED (requirement): needs git >=2.38, this host has 2.34
+OK   m3295-a-stale-watermark-that-no-longer-resolves-is-explained  exit=1  killed (rule-3 confirmed) by db-mainline-rebind-of-the-repo-path-resets-the-baseline-and-files-one-audit-event-and-a-no-op-rebind-does-not: x control: a stale watermark of the old repo read against the new one is a loud high alert with the watermark-missing evidence -- expected [2,"high",t  27s
+OK   m3296-a-boot-alert-is-never-filed  exit=1  killed (rule-3 confirmed) by db-mainline-boot-alert-is-filed-once-per-move-across-restarts-and-a-different-move-files-again: x the first boot after the move files one high alert from the watermark to the new tip -- expected [1,"high","f135260369840b33fa20360156b146beffa3745c  40s
+
+2/2 mutants killed (rule-3 confirmed) [2 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 1 skipped (requirement)

@@ -1,0 +1,15 @@
+RAM-GATE FreePhysicalMemory=2548252KB min=524288KB waited=1s at 2026-12-04T11:45:07.380Z
+RAM-OK MemAvailable 10899440 kB >= 6815744 kB (0 admitted in the last 150s)
+RUN-START shared
+OK   m4171-the-platform-lead-also-drops-native-task-tracking-not  exit=1  killed (rule-3 confirmed) by session-spawn-disallowed-tools-of-every-role: x a platform session's --disallowedTools set -- expected ["TaskCreate","TaskGet","TaskList","TaskOutput","TaskStop","TaskUpdate"] got []  149s
+OK   m4172-the-auditor-keeps-native-task-tracking  exit=1  killed (rule-3 confirmed) by session-spawn-disallowed-tools-of-every-role: x a auditor session's --disallowedTools set -- expected ["AskUserQuestion","CronCreate","CronDelete","CronList","EnterPlanMode","ExitPlanMode","Remote  90s
+OK   m4173-the-manager-keeps-native-task-tracking  exit=1  killed (rule-3 confirmed) by session-spawn-disallowed-tools-of-every-role: x a manager session's --disallowedTools set -- expected ["CronCreate","CronDelete","CronList","RemoteTrigger","ScheduleWakeup","TaskCreate","TaskGet",  89s
+OK   m4174-the-setup-assistant-may-self-schedule  exit=1  killed (rule-3 confirmed) by session-spawn-disallowed-tools-of-every-role: x a setup session's --disallowedTools set -- expected ["AskUserQuestion","CronCreate","CronDelete","CronList","EnterPlanMode","ExitPlanMode","RemoteTr  90s
+OK   m4175-the-assistant-may-self-schedule  exit=1  killed (rule-3 confirmed) by session-spawn-disallowed-tools-of-every-role: x an assistant session drops the human-prompt and self-scheduling tools, and leaves native task tracking and the worker-only pair allowed -- ["Agent",  90s
+OK   m4176-the-workspace-auditor-may-ask-the-human  exit=1  killed (rule-3 confirmed) by session-spawn-disallowed-tools-of-every-role: x a workspace-auditor session's --disallowedTools set -- expected ["AskUserQuestion","CronCreate","CronDelete","CronList","EnterPlanMode","ExitPlanMod  89s
+OK   m4177-the-auditor-may-ask-the-human  exit=1  killed (rule-3 confirmed) by session-spawn-disallowed-tools-of-every-role: x a auditor session's --disallowedTools set -- expected ["AskUserQuestion","CronCreate","CronDelete","CronList","EnterPlanMode","ExitPlanMode","Remote  88s
+OK   m4199-control-identity-a6-scenarios  exit=0  (control: must be green)  155s
+
+7/7 mutants killed (rule-3 confirmed) [7 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control green; 0 skipped (platform), 0 skipped (requirement)
+RUN-END shared exit=0
+EXIT=0

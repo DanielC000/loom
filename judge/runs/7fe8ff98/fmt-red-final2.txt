@@ -1,0 +1,18 @@
+RAM-GATE FreePhysicalMemory=2899096KB min=524288KB waited=0s at 2026-12-11T03:45:21.274Z
+judgebox run, commit 55635dbcdc2f2141668995f7ae06a1434d7f4fe5 tree 0b1a7f0714788d937a81e1cc49fd5a0e41002fea (card 7fe8ff98, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: cargo fmt --all -- --check
+MEM MemAvailable: 11127648 kB
+Diff in <home>/loom-judge/7fe8ff98-fmt-16743/crates/loom-session/tests/start_with.rs:648:
+     let (entered, entered_rx) = oneshot::channel();
+     let (prepare, release) = gated(None, entered);
+     let (registry_for_start, id) = (registry.clone(), "s1");
+-    let start = tokio::spawn(async move {
+-        registry_for_start.start_with(id, ClaimKey::none(), backend, SessionConfig::default(), prepare).await
+-    });
++    let start =
++        tokio::spawn(async move { registry_for_start.start_with(id, ClaimKey::none(), backend, SessionConfig::default(), prepare).await });
+     entered_rx.await.unwrap();
+     assert!(registry.get("s1").is_none(), "a start in progress has no handle");
+     for how in stops {
+EXIT-fmt=1
+EXIT=1

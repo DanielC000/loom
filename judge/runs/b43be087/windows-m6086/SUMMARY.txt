@@ -1,0 +1,6 @@
+sourceTree=b7e419cb5050f54c0b4d63f5cbc03944b7ec22b1
+completeness=UNCHECKED, a --tree run has no request to plan from
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+windows-cargo	EXIT=101	tests=0 passed, 1 failed, 0 ignored	failedTests=sys::tests::a_file_held_open_with_no_sharing_can_still_be_statted	fileSymlink=ok	dirSymlink=ok	junction=ok	image=win25-vs2026/20261129.326.1	git version 2.56.1.windows.1	node v22.23.5	pnpm 10.6.4	sourceTip=1174a2fea471b71fa04f5a3e781f2b3e7b14e378	run=47767554211.1

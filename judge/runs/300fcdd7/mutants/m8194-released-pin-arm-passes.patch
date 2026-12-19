@@ -1,0 +1,12 @@
+diff --git a/crates/loom/src/home_guard.rs b/crates/loom/src/home_guard.rs
+--- a/crates/loom/src/home_guard.rs
++++ b/crates/loom/src/home_guard.rs
+@@ -27,7 +27,7 @@ impl HomeGuard {
+     fn on_pin(&self, stage: &'static str, assert: impl FnOnce(&HomePin) -> Result<(), RealHomeRefused>) -> Result<(), GuardRefused> {
+         let verdict = match self.progress.pin() {
+             Some(pin) => assert(&pin),
+-            None => Err(self.released(stage)),
++            None => Ok(()),
+         };
+         verdict.map_err(|refused| GuardRefused(Box::new(refused)))
+     }

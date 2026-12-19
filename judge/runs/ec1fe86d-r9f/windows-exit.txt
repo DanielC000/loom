@@ -1,0 +1,3 @@
+A EXIT=0
+B EXIT=0
+DONE

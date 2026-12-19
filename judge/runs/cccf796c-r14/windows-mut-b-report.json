@@ -1,0 +1,290 @@
+[
+ {
+  "id": "m2922-a-second-merge-batch-gets-its-own-op",
+  "firstPass": "killed",
+  "scenario": "merge-batch-called-twice-for-the-same-candidates-runs-one-batch-and-hands-both-callers-its-result",
+  "check": "(held) a raw second call answers pending under the in-flight op's id, the one merge op row is that op and still unsettled, and the gate has run once -- expected [\"pending\",\"string\",[[true,true]],1] go",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(held) a raw second call answers pending under the in-flight op's id, the one merge op row is that op and still unsettled, and the gate has run once -- expected [\"pending\",\"string\",[[true,true]],1] go",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(held) a raw second call answers pending under the in-flight op's id, the one merge op row is that op and still unsettled, and the gate has run once -- expected [\"pending\",\"string\",[[true,true]],1] go",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "f6f4de231f428fc8582be813d472d1b2d5b91c2d",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T15:23:03.466Z"
+ },
+ {
+  "id": "m3174-the-reclaim-leaves-the-workers-on-the-dead-successor",
+  "firstPass": "killed",
+  "scenario": "db-halted-recycle-a-halted-successor-that-never-started-and-is-stopped-hands-the-fleet-back-to-the-live-predecessor",
+  "check": "exactly one fleet-recovered event is filed under the predecessor naming the dead successor and the one worker moved back -- expected [1,1,true] got [1,0,true]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "exactly one fleet-recovered event is filed under the predecessor naming the dead successor and the one worker moved back -- expected [1,1,true] got [1,0,true]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "exactly one fleet-recovered event is filed under the predecessor naming the dead successor and the one worker moved back -- expected [1,1,true] got [1,0,true]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "f6f4de231f428fc8582be813d472d1b2d5b91c2d",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T15:23:03.466Z"
+ },
+ {
+  "id": "m3175-the-reclaim-leaves-the-dead-successor-linked-and-unarchived",
+  "firstPass": "killed",
+  "scenario": "db-halted-recycle-a-halted-successor-that-never-started-and-is-stopped-hands-the-fleet-back-to-the-live-predecessor",
+  "check": "the dead successor is archived and unlinked from the predecessor, and the never-transferred wake is still the predecessor's -- expected [200,\"e1140d7e-6760-4925-b083-24d1588bb924\",null,[\"85357ba1-f022",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the dead successor is archived and unlinked from the predecessor, and the never-transferred wake is still the predecessor's -- expected [200,\"cb756258-ff34-417a-bc10-48b68bcef485\",null,[\"29d2b742-ffef",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the dead successor is archived and unlinked from the predecessor, and the never-transferred wake is still the predecessor's -- expected [200,\"d263cefb-d742-4524-8818-72f084e7e533\",null,[\"55ac3731-9b95",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "f6f4de231f428fc8582be813d472d1b2d5b91c2d",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T15:23:03.466Z"
+ },
+ {
+  "id": "m3176-the-reclaim-files-its-event-under-another-kind",
+  "firstPass": "crash-or-error-only",
+  "scenario": "db-halted-recycle-a-halted-successor-that-never-started-and-is-stopped-hands-the-fleet-back-to-the-live-predecessor",
+  "check": null,
+  "error": "Error: timed out waiting for the fleet-recovered event |     at waitFor (fil<repo>/judge/lib/client.mjs:30:9) |     at async stopAndReclaim (fil<repo>/judge/scenarios/b1-db-r14-halted.mjs:20:15) |    ",
+  "confirmation": null,
+  "judgeSha": "f6f4de231f428fc8582be813d472d1b2d5b91c2d",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T15:23:03.466Z"
+ },
+ {
+  "id": "m3177-a-notice-to-no-live-recipient-still-reaps-the-wake",
+  "firstPass": "killed",
+  "scenario": "db-a-restart-sweep-of-a-surfaced-gate-op-cancels-the-fallback-wake-of-a-live-owner-and-keeps-the-one-of-a-dead-owner",
+  "check": "the live owner's fallback wake was cancelled by its notice and the dead owner's is still there -- expected [[],[\"judge-wake-dead\"]] got [[],[]]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the live owner's fallback wake was cancelled by its notice and the dead owner's is still there -- expected [[],[\"judge-wake-dead\"]] got [[],[]]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the live owner's fallback wake was cancelled by its notice and the dead owner's is still there -- expected [[],[\"judge-wake-dead\"]] got [[],[]]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "f6f4de231f428fc8582be813d472d1b2d5b91c2d",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T15:23:03.466Z"
+ },
+ {
+  "id": "m3178-a-delivered-notice-never-reaps-the-wake",
+  "firstPass": "killed",
+  "scenario": "db-a-restart-sweep-of-a-surfaced-gate-op-cancels-the-fallback-wake-of-a-live-owner-and-keeps-the-one-of-a-dead-owner",
+  "check": "the live owner's fallback wake was cancelled by its notice and the dead owner's is still there -- expected [[],[\"judge-wake-dead\"]] got [[\"judge-wake-live\"],[\"judge-wake-dead\"]]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the live owner's fallback wake was cancelled by its notice and the dead owner's is still there -- expected [[],[\"judge-wake-dead\"]] got [[\"judge-wake-live\"],[\"judge-wake-dead\"]]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the live owner's fallback wake was cancelled by its notice and the dead owner's is still there -- expected [[],[\"judge-wake-dead\"]] got [[\"judge-wake-live\"],[\"judge-wake-dead\"]]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "f6f4de231f428fc8582be813d472d1b2d5b91c2d",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T15:23:03.466Z"
+ },
+ {
+  "id": "m3179-any-resolved-marker-for-the-predecessor-stands-the-watch-down",
+  "firstPass": "crash-or-error-only",
+  "scenario": "db-halted-recycle-a-resolved-marker-for-an-unrelated-successor-does-not-stand-the-watch-down",
+  "check": null,
+  "error": "Error: timed out waiting for the fleet-recovered event |     at waitFor (fil<repo>/judge/lib/client.mjs:30:9) |     at async stopAndReclaim (fil<repo>/judge/scenarios/b1-db-r14-halted.mjs:20:15) |    ",
+  "confirmation": null,
+  "judgeSha": "f6f4de231f428fc8582be813d472d1b2d5b91c2d",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T15:23:03.466Z"
+ },
+ {
+  "id": "m2928-a-repeat-merge-batch-call-gets-a-counter-keyed-op-of-its-own",
+  "firstPass": "killed",
+  "scenario": "merge-batch-called-twice-for-the-same-candidates-runs-one-batch-and-hands-both-callers-its-result",
+  "check": "(held) a raw second call answers pending under the in-flight op's id, the one merge op row is that op and still unsettled, and the gate has run once -- expected [\"pending\",\"string\",[[true,true]],1] go",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(held) a raw second call answers pending under the in-flight op's id, the one merge op row is that op and still unsettled, and the gate has run once -- expected [\"pending\",\"string\",[[true,true]],1] go",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(held) a raw second call answers pending under the in-flight op's id, the one merge op row is that op and still unsettled, and the gate has run once -- expected [\"pending\",\"string\",[[true,true]],1] go",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "f6f4de231f428fc8582be813d472d1b2d5b91c2d",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T15:23:03.466Z"
+ }
+]

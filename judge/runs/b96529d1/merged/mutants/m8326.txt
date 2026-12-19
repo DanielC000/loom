@@ -1,0 +1,54 @@
+RAM-GATE FreePhysicalMemory=7489588KB min=524288KB waited=0s at 2026-12-17T20:40:15.080Z
+DISK-FREE-KB 164013500
+MEM MemAvailable: 11298652 kB
+TREE BEFORE 06625a2cfcf72a10d0fbb789564e4e05044e3755127c58cb7e2b7b96a52c8a42
+   Compiling syn v3.0.10
+   Compiling tracing-core v0.1.36
+   Compiling log v0.4.35
+   Compiling portable-pty v0.9.0
+   Compiling tracing v0.1.44
+   Compiling tokio-macros v2.7.2
+   Compiling thiserror-impl v2.0.21
+   Compiling tokio v1.54.1
+   Compiling thiserror v2.0.21
+   Compiling loom-pty v0.0.0 (<home>/loom-judge/r-b96529d1-r10/tree/crates/loom-pty)
+   Compiling loom-session v0.0.0 (<home>/loom-judge/r-b96529d1-r10/tree/crates/loom-session)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 9.14s
+     Running unittests src/lib.rs (<home>/loom-judge/r-b96529d1-mutant-target/debug/deps/loom_session-96551da4167747c0)
+
+running 2 tests
+test tests_busy_edge::a_delivery_and_a_stop_report_the_rising_and_the_falling_edge_in_that_order ... ok
+test tests_busy_edge::a_stop_before_the_session_is_ready_reports_no_edge ... FAILED
+
+failures:
+
+---- tests_busy_edge::a_stop_before_the_session_is_ready_reports_no_edge stdout ----
+
+thread 'tests_busy_edge::a_stop_before_the_session_is_ready_reports_no_edge' (2248842) panicked at crates/loom-session/src/tests_busy_edge.rs:67:5:
+a booting session has no turn to end, so there is nothing to persist
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    tests_busy_edge::a_stop_before_the_session_is_ready_reports_no_edge
+
+test result: FAILED. 1 passed; 1 failed; 0 ignored; 0 measured; 202 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p loom-session --lib`
+     Running tests/start_with.rs (<home>/loom-judge/r-b96529d1-mutant-target/debug/deps/start_with-99c12d65182e45a4)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 23 filtered out; finished in 0.00s
+
+   Doc-tests loom_session
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: 1 target failed:
+    `-p loom-session --lib`
+TREE AFTER 06625a2cfcf72a10d0fbb789564e4e05044e3755127c58cb7e2b7b96a52c8a42
+EXIT-mutant=101
+EXIT=101

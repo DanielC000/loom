@@ -1,0 +1,13 @@
+sourceTree=506b9102ff3a237df5ff96b3192fdf1108c9b762
+completeness=UNCHECKED, a --tree run has no request to plan from
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+linux-m00-control-identity	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=97c76ddb48d20effb4494737cb7549ce3ce5fd1f	run=unset.unset
+linux-m7436-parked-lead-nudge-skipped	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=97c76ddb48d20effb4494737cb7549ce3ce5fd1f	run=unset.unset
+linux-m7437-busy-lead-told-delivered-live	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=97c76ddb48d20effb4494737cb7549ce3ce5fd1f	run=unset.unset
+linux-m7438-stale-age-check-dropped	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=97c76ddb48d20effb4494737cb7549ce3ce5fd1f	run=unset.unset
+linux-m7439-answered-also-scanned	EXIT=1	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=97c76ddb48d20effb4494737cb7549ce3ce5fd1f	run=unset.unset
+linux-m7440-event-age-zeroed	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=97c76ddb48d20effb4494737cb7549ce3ce5fd1f	run=unset.unset
+linux-m7441-control-parked	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=97c76ddb48d20effb4494737cb7549ce3ce5fd1f	run=unset.unset
+linux-m7442-control-stale	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=97c76ddb48d20effb4494737cb7549ce3ce5fd1f	run=unset.unset

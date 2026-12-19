@@ -1,0 +1,10 @@
+--- a/crates/loom-gateway/src/listener/idle.rs
++++ b/crates/loom-gateway/src/listener/idle.rs
+@@ -70,7 +70,6 @@
+     pub fn response_finished(&self) {
+         let mut state = self.lock();
+         state.kept_alive = true;
+-        state.first_byte = None;
+     }
+ 
+     pub fn upgraded(&self) {

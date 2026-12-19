@@ -1,0 +1,125 @@
+RAM-GATE FreePhysicalMemory=3867600KB min=524288KB waited=0s at 2026-12-06T05:27:00.277Z
+judgebox run, commit 10318b139b38e9ae11c012e258edeb26f817da97 tree 5bfbb18b1679ed17c5fe2b0ef1bb9a0c1b190455 (card 90098386, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 11461440 kB
+== control (unmutated): loom-gateway agent_routes::tests  ran=27 failed=0
+== a01 add-one-grant-check-skipped  file=crates/loom-gateway/src/agent_routes.rs  filter=agent_routes::tests
+-  if let Some(error) = agent_credential_grant_write_error(&existing, &after_add, facts) {
++  if let Some(error) = agent_credential_grant_write_error(&existing, &after_add, facts).filter(|_| false) {
+a01 KILLED ran=27 failed=2
+test agent_routes::tests::an_add_one_refuses_in_the_reference_order ... FAILED
+test agent_routes::tests::the_add_one_and_the_whole_list_refuse_a_codex_agent_with_capabilities_with_the_same_text ... FAILED
+test result: FAILED. 25 passed; 2 failed; 0 ignored; 0 measured; 489 filtered out; finished in 0.20s
+thread 'agent_routes::tests::an_add_one_refuses_in_the_reference_order' (216855) panicked at crates/loom-gateway/src/agent_routes/tests.rs:390:5:
+  left: 200
+ right: 400
+thread 'agent_routes::tests::the_add_one_and_the_whole_list_refuse_a_codex_agent_with_capabilities_with_the_same_text' (216895) panicked at crates/loom-gateway/src/agent_routes/tests.rs:429:5:
+== a02 add-one-connection-exists-check-removed  file=crates/loom-gateway/src/agent_routes.rs  filter=agent_routes::tests
+-  if facts.connection(connection_id).is_none() {
++  if false {
+a02 KILLED ran=27 failed=1
+test agent_routes::tests::an_add_one_refuses_in_the_reference_order ... FAILED
+test result: FAILED. 26 passed; 1 failed; 0 ignored; 0 measured; 489 filtered out; finished in 0.20s
+thread 'agent_routes::tests::an_add_one_refuses_in_the_reference_order' (217282) panicked at crates/loom-gateway/src/agent_routes/tests.rs:387:5:
+  left: (200, Object {"id": String("a54b0bdb-9126-4d90-a731-c49a41a47760"), "projectId": String("p"), "name": String("Scout"), "startupPrompt": String(""), "position": Number(0), "profileId": Null, "endpoint": Bool(false), "ioSchema": Null, "connections": Array [String("ghost")], "capabilities": Arr
+ right: (404, Object {"error": String("connection not found")})
+== control (unmutated): loom-contract agent  ran=49 failed=0
+== a03 null-profile-id-treated-as-absent  file=crates/loom-contract/src/agent_patch.rs  filter=agent
+-  Some(Value::Null) => patch.profile_id = Maybe::Null,
++  Some(Value::Null) => patch.profile_id = Maybe::Absent,
+a03 KILLED ran=49 failed=1
+test agent_patch::tests::a_profile_id_of_null_clears_the_binding_and_an_absent_one_leaves_it ... FAILED
+test result: FAILED. 48 passed; 1 failed; 0 ignored; 0 measured; 142 filtered out; finished in 0.00s
+thread 'agent_patch::tests::a_profile_id_of_null_clears_the_binding_and_an_absent_one_leaves_it' (218500) panicked at crates/loom-contract/src/agent_patch/tests.rs:38:5:
+  left: Absent
+ right: Null
+== a04 null-io-schema-treated-as-absent  file=crates/loom-contract/src/agent_patch.rs  filter=agent
+-  if schema.is_null() { Maybe::Null }
++  if schema.is_null() { Maybe::Absent }
+a04 KILLED ran=49 failed=1
+test agent_patch::tests::an_io_schema_of_null_clears_it_and_any_other_value_is_kept_whole ... FAILED
+test result: FAILED. 48 passed; 1 failed; 0 ignored; 0 measured; 142 filtered out; finished in 0.00s
+thread 'agent_patch::tests::an_io_schema_of_null_clears_it_and_any_other_value_is_kept_whole' (218850) panicked at crates/loom-contract/src/agent_patch/tests.rs:52:5:
+  left: Absent
+ right: Null
+== a05 rebind-reach-omitted  file=crates/loom-gateway/src/agent_routes.rs  filter=agent_routes::tests
+-  let (rebind_reach, audit) = rebind_audit(&existing, &patch, facts);
++  let (rebind_reach, audit): (Option<AgentRebindReach>, Option<EventInput>) = (None, None);
+a05 KILLED ran=27 failed=2
+test agent_routes::tests::a_rebind_that_widens_files_the_event_before_the_write_and_answers_the_reach_last ... FAILED
+test agent_routes::tests::clearing_a_restricted_or_roled_binding_counts_as_a_widening_of_its_role ... FAILED
+test result: FAILED. 25 passed; 2 failed; 0 ignored; 0 measured; 489 filtered out; finished in 0.19s
+thread 'agent_routes::tests::a_rebind_that_widens_files_the_event_before_the_write_and_answers_the_reach_last' (220152) panicked at crates/loom-gateway/src/agent_routes/tests.rs:302:5:
+  left: Null
+ right: Object {"addedKeys": Array [String("vaultWrite"), String("role")], "roleChange": Object {"from": Null, "to": String("manager")}}
+thread 'agent_routes::tests::clearing_a_restricted_or_roled_binding_counts_as_a_widening_of_its_role' (220207) panicked at crates/loom-gateway/src/agent_routes/tests.rs:322:5:
+== a06 rebind-event-never-filed  file=crates/loom-gateway/src/agent_routes.rs  filter=agent_routes::tests
+-  UpdatePlan { agent_id: existing.id, patch, audit, mark_bindings }
++  UpdatePlan { agent_id: existing.id, patch, audit: None, mark_bindings }
+a06 KILLED ran=27 failed=1
+test agent_routes::tests::a_rebind_that_widens_files_the_event_before_the_write_and_answers_the_reach_last ... FAILED
+test result: FAILED. 26 passed; 1 failed; 0 ignored; 0 measured; 489 filtered out; finished in 0.19s
+thread 'agent_routes::tests::a_rebind_that_widens_files_the_event_before_the_write_and_answers_the_reach_last' (220585) panicked at crates/loom-gateway/src/agent_routes/tests.rs:305:5:
+  left: 0
+ right: 1
+== a07 codex-rebind-leg-dropped  file=crates/loom-gateway/src/agent_routes.rs  filter=agent_routes::tests
+-  agent_capabilities_codex_profile_error(&existing.capabilities, facts.profile(profile_id).and_then(|p| p.harness).as_ref())
++  { let _ = profile_id; None }
+a07 KILLED ran=27 failed=1
+test agent_routes::tests::capabilities_and_a_codex_profile_never_meet_on_either_leg ... FAILED
+test result: FAILED. 26 passed; 1 failed; 0 ignored; 0 measured; 489 filtered out; finished in 0.20s
+thread 'agent_routes::tests::capabilities_and_a_codex_profile_never_meet_on_either_leg' (221049) panicked at crates/loom-gateway/src/agent_routes/tests.rs:286:5:
+  left: 200
+ right: 400
+== a08 cross-project-check-dropped  file=crates/loom-contract/src/agent_patch.rs  filter=agent
+-  if scope != agent_project_id {
++  if false && scope != agent_project_id {
+a08 KILLED ran=49 failed=3
+test agent_patch::tests::a_connection_of_another_project_is_refused_by_name ... FAILED
+test agent_patch::tests::a_capability_connection_of_another_project_is_refused_too_and_an_empty_id_is_skipped ... FAILED
+test agent_patch::tests::the_scope_error_comes_before_the_binding_error ... FAILED
+thread 'agent_patch::tests::a_connection_of_another_project_is_refused_by_name' (221399) panicked at crates/loom-contract/src/agent_patch/tests.rs:203:5:
+  left: None
+ right: Some("cannot grant connection 'theirs': it is scoped to a different project than this agent — an agent may only be granted a connection that is global or scoped to its own project")
+thread 'agent_patch::tests::a_capability_connection_of_another_project_is_refused_too_and_an_empty_id_is_skipped' (221397) panicked at crates/loom-contract/src/agent_patch/tests.rs:212:55:
+== a09 slug-twin-check-dropped  file=crates/loom-contract/src/agent_name.rs  filter=agent
+-  if !slug.is_empty() {
++  if false {
+a09 KILLED ran=49 failed=2
+test agent_name::tests::a_rename_may_not_take_a_siblings_name_or_slug ... FAILED
+test agent_name::tests::a_new_name_may_not_share_a_slug_with_a_sibling ... FAILED
+test result: FAILED. 47 passed; 2 failed; 0 ignored; 0 measured; 142 filtered out; finished in 0.00s
+thread 'agent_name::tests::a_rename_may_not_take_a_siblings_name_or_slug' (221738) panicked at crates/loom-contract/src/agent_name/tests.rs:83:51:
+thread 'agent_name::tests::a_new_name_may_not_share_a_slug_with_a_sibling' (221737) panicked at crates/loom-contract/src/agent_name/tests.rs:49:5:
+  left: Ok("Foo Bar")
+ right: Err("\"Foo Bar\" is too close to the agent \"foo-bar\": a worker spawned by name would read both as \"foo-bar\"")
+== a10 reserved-name-check-dropped  file=crates/loom-contract/src/agent_name.rs  filter=agent
+-  if reserved.iter().any(|r| r.to_lowercase() == lower) {
++  if false {
+a10 KILLED ran=49 failed=2
+test agent_name::tests::a_new_name_may_not_be_reserved_in_any_case ... FAILED
+test agent_name::tests::the_reserved_check_comes_before_the_twin_checks ... FAILED
+test result: FAILED. 47 passed; 2 failed; 0 ignored; 0 measured; 142 filtered out; finished in 0.00s
+thread 'agent_name::tests::a_new_name_may_not_be_reserved_in_any_case' (222081) panicked at crates/loom-contract/src/agent_name/tests.rs:37:5:
+  left: Ok("platform")
+ right: Err("\"platform\" is reserved for a built-in agent of this project")
+thread 'agent_name::tests::the_reserved_check_comes_before_the_twin_checks' (222088) panicked at crates/loom-contract/src/agent_name/tests.rs:64:5:
+== control (unmutated): loom-store agent_writes::tests  ran=17 failed=0
+== a11 delete-live-refusal-removed  file=crates/loom-store/src/agent_writes.rs  filter=agent_writes::tests
+-  if live > 0 {
++  if false {
+a11 KILLED ran=17 failed=1
+test agent_writes::tests::a_live_or_starting_session_refuses_the_delete_and_removes_nothing ... FAILED
+test result: FAILED. 16 passed; 1 failed; 0 ignored; 0 measured; 578 filtered out; finished in 1.06s
+thread 'agent_writes::tests::a_live_or_starting_session_refuses_the_delete_and_removes_nothing' (223630) panicked at crates/loom-store/src/agent_writes/tests.rs:274:5:
+== a12 delete-checks-liveness-in-a-separate-job  file=crates/loom-gateway/src/agent_routes.rs  filter=agent_routes::tests
+-  let (agent, deleted) = match state.store.agent_delete_if_idle(id.clone()).await {
++  let _ = state.store.agent_count_live_sessions(id.clone()).await;
+    let (agent, deleted) = match state.store.agent_delete_if_idle(id.clone()).await {
+a12 KILLED ran=27 failed=1
+test agent_routes::tests::each_write_is_one_database_job_so_no_check_can_be_split_from_its_write ... FAILED
+test result: FAILED. 26 passed; 1 failed; 0 ignored; 0 measured; 489 filtered out; finished in 0.20s
+thread 'agent_routes::tests::each_write_is_one_database_job_so_no_check_can_be_split_from_its_write' (225010) panicked at crates/loom-gateway/src/agent_routes/tests.rs:445:5:
+  left: (200, 2)
+ right: (200, 1)
+EXIT-mutants=0
+EXIT=0

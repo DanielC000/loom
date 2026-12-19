@@ -1,0 +1,44 @@
+RAM-GATE FreePhysicalMemory=2406120KB min=524288KB waited=0s at 2026-12-07T19:53:38.137Z
+judgebox run, commit 97adc45843cb8568d408a3404f53a1b7086cca18 tree 9d8e2348cb26b8f43f17605ddc01ab2c55a24134 (card 964ca6a4, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: cargo fmt --all -- --check
+MEM MemAvailable: 11373184 kB
+Diff in <home>/loom-judge/964ca6a4-fmt-37917/crates/loom-engine/src/modal/tests.rs:312:
+     let before = format!(
+         "{bg}  {w}2. Write PREDICTION first: commit each hand-derived expected value and each   {r}\r\n{bg}  {w}mutant's predicted failing assertion BEFORE the first test run. Your corpus   {r}\r\n{bg}  {w}paragraph for \""
+     );
+-    let after = format!("\" contradicts itself. Derive   {r}\r\n{bg}  {w}that row step by step from the prediction file, and report a    {r}\r\n");
++    let after =
++        format!("\" contradicts itself. Derive   {r}\r\n{bg}  {w}that row step by step from the prediction file, and report a    {r}\r\n");
+     format!("{before}{}{after}", worker_foot())
+ }
+ 
+Diff in <home>/loom-judge/964ca6a4-fmt-37917/crates/loom-engine/src/modal/tests.rs:327:
+ /// The Lead's own prose quoting the footer, with cursor-move word spacing.
+ fn lead_window() -> String {
+     let first = spaced(&["The", "modal", "alert", "is", "a", "false", "alarm,", "so", "I", "left"]);
+-    let second = spaced(&["the", "worker", "running.", "Nothing", "was", "on", "its", "screen:", "it", "read", "a", "test", "fixture", "that"]);
++    let second =
++        spaced(&["the", "worker", "running.", "Nothing", "was", "on", "its", "screen:", "it", "read", "a", "test", "fixture", "that"]);
+     let after = spaced(&["detector", "took", "that", "for", "a", "live", "dialog."]);
+-    format!("\x1b[15;1H●{ANSI_RESET}{MOVE_RIGHT}{first}\x1b[16;3H{second}\r\n  contains the text \"{}\", and Loom's modal          {after}", foot())
++    format!(
++        "\x1b[15;1H●{ANSI_RESET}{MOVE_RIGHT}{first}\x1b[16;3H{second}\r\n  contains the text \"{}\", and Loom's modal          {after}",
++        foot()
++    )
+ }
+ 
+ /// The window cut exactly at the footer's last word, before any closing quote could arrive.
+Diff in <home>/loom-judge/964ca6a4-fmt-37917/crates/loom-engine/src/modal/tests.rs:402:
+     assert!(footer_is_own_echo_fragment(&u, &f, &echo_long), "QF 98: a partial echo");
+     let unrelated = units(&collapse_boot(&format!("Completelydifferentscreentext:{}", collapse_boot(&foot()))));
+     let end = 31 + units(&collapse_boot(&foot())).len();
+-    assert!(!footer_is_own_echo_fragment(&unrelated, &span(31, end), &echo_long), "QF 99: unrelated text (the end is past the frame and clamps)");
++    assert!(
++        !footer_is_own_echo_fragment(&unrelated, &span(31, end), &echo_long),
++        "QF 99: unrelated text (the end is past the frame and clamps)"
++    );
+     assert!(!footer_is_own_echo_fragment(&u, &f, &units("short")), "QF 100: an echo under the minimum");
+     let short_flat = collapse_boot(&format!("Hi {}", foot()));
+     let (u, f) = footer_in(&short_flat);
+EXIT-fmt=1
+EXIT=1

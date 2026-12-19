@@ -1,0 +1,19 @@
+diff --git a/crates/loom-store/src/stale_generation.rs b/crates/loom-store/src/stale_generation.rs
+index e5a6b84aa..d16209e53 100644
+--- a/crates/loom-store/src/stale_generation.rs
++++ b/crates/loom-store/src/stale_generation.rs
+@@ -302,7 +302,13 @@ impl Store {
+ 
+     /// The same for the watermark tracker.
+     pub async fn stale_generation_mark_watermark_escalated(&self, session_id: String) -> Result<bool, StoreError> {
+-        self.call(move |conn| mark_watermark_escalated(conn, &session_id)).await
++        let rows = self.call(meta_blob::load::<StaleGenerationUnresolved>).await?;
++        let next = with_watermark_escalated(rows, &session_id);
++        let flipped = next.is_some();
++        if let Some(next) = next {
++            self.call(move |conn| meta_blob::store(conn, &next)).await?;
++        }
++        Ok(flipped)
+     }
+ }
+ 

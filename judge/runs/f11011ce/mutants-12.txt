@@ -1,0 +1,15 @@
+RAM-GATE FreePhysicalMemory=7066980KB min=524288KB waited=0s at 2026-12-08T20:03:59.910Z
+judgebox run, commit a7f91def83326a8a3b129cc19c06a58664379e81 tree 0552d654d9bbdbe842add521a22c53a78ad936d7 (card f11011ce, leg mutants-fix, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3400 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/f11011ce/mutants-fix.json m6566
+MEM MemAvailable: 11532876 kB
+== control (unmutated): loom-session start_with a_panicking_facts_closure  ran=1 failed=0
+== m6566 a-panicking-facts-closure-is-swallowed  file=crates/loom-session/src/registry.rs  filter=a_panicking_facts_closure
+-  if let Some(refusal) = facts.and_then(|facts| facts()) {
++  if let Some(refusal) = facts.and_then(|facts| std::panic::catch_unwind(std::panic::AssertUnwindSafe(facts)).ok().flatten()) {
+m6566 KILLED ran=1 failed=1
+test a_panicking_facts_closure_frees_the_id_and_the_prepare_step_never_runs ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 18 filtered out; finished in 0.00s
+thread 'tokio-rt-worker' (624947) panicked at crates/loom-session/tests/start_with.rs:611:55:
+thread 'a_panicking_facts_closure_frees_the_id_and_the_prepare_step_never_runs' (624946) panicked at crates/loom-session/tests/start_with.rs:618:5:
+EXIT-mutants-fix=0
+EXIT=0

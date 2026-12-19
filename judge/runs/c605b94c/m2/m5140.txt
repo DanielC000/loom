@@ -1,0 +1,13 @@
+RAM-GATE FreePhysicalMemory=1339128KB min=524288KB waited=0s at 2026-12-05T22:47:43.696Z
+mutant m5140: file=crates/loom-gateway/src/listener/mod.rs filter=listener:: fleet::
+find:    DrainingListener::new(listener, &LOOPBACK_DRAINS).tap_io(|_| {})
+replace: listener.tap_io(|_| {})
+find-count=1
+warning: unused imports: `DrainingListener` and `LOOPBACK_DRAINS`
+test listener::tests::an_oversize_frame_on_the_loopback_listener_gets_its_1009_and_ends_without_a_reset ... FAILED
+thread 'listener::tests::an_oversize_frame_on_the_loopback_listener_gets_its_1009_and_ends_without_a_reset' (2921028) panicked at crates/loom-gateway/src/listener/tests.rs:579:9:
+test result: FAILED. 60 passed; 1 failed; 0 ignored; 0 measured; 240 filtered out; finished in 3.31s
+error: test failed, to rerun pass `-p loom-gateway --lib`
+CARGO-EXIT=101
+restored-diff=none
+EXIT=0

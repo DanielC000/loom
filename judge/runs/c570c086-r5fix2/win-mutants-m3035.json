@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m3035-landing-a-worker-drops-every-workers-queued-report-copies",
+  "firstPass": "killed",
+  "scenario": "report-nudge-held-for-a-busy-manager-is-dropped-for-every-report-of-a-worker-once-its-branch-lands-and-not-for-another-worker",
+  "check": "(a) both copies of the landed worker left the queue and the other worker's copy stayed -- expected [0,0,1] got [0,0,0]",
+  "error": "Error: timed out waiting for the held report reaching the woken manager |     at waitFor (fil<repo>/judge/lib/client.mjs:30:9) |     at async receivedThrough (fil<repo>/judge/scenarios/b1-idle-r5-purg",
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(a) both copies of the landed worker left the queue and the other worker's copy stayed -- expected [0,0,1] got [0,0,0]",
+     "error": "Error: timed out waiting for the held report reaching the woken manager |     at waitFor (fil<repo>/judge/lib/client.mjs:30:9) |     at async receivedThrough (fil<repo>/judge/scenarios/b1-idle-r5-purg"
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(a) both copies of the landed worker left the queue and the other worker's copy stayed -- expected [0,0,1] got [0,0,0]",
+     "error": "Error: timed out waiting for the held report reaching the woken manager |     at waitFor (fil<repo>/judge/lib/client.mjs:30:9) |     at async receivedThrough (fil<repo>/judge/scenarios/b1-idle-r5-purg"
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "2342772b7080c577a16cd30ab559cbe11a94e0cd",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T00:44:14.447Z"
+ }
+]

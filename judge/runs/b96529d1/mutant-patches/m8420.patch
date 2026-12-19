@@ -1,0 +1,31 @@
+diff --git a/crates/loom-store/src/session_write.rs b/crates/loom-store/src/session_write.rs
+index dfdc2a09a..823aa1914 100644
+--- a/crates/loom-store/src/session_write.rs
++++ b/crates/loom-store/src/session_write.rs
+@@ -68,17 +68,15 @@ pub(crate) fn set_busy_edge(conn: &Connection, id: &str, busy: bool) -> Result<b
+     if !busy {
+         return set_busy(conn, id, false);
+     }
+-    in_tx(conn, |tx| {
+-        let rose = changed(
+-            tx,
+-            "UPDATE sessions SET busy = 1, last_activity = ? WHERE id = ? AND process_state != 'exited'",
+-            params![iso_now(), id],
+-        )?;
+-        if rose {
+-            clear_context_exhausted_on_resume(tx, id)?;
+-        }
+-        Ok(rose)
+-    })
++    let rose = changed(
++        conn,
++        "UPDATE sessions SET busy = 1, last_activity = ? WHERE id = ? AND process_state != 'exited'",
++        params![iso_now(), id],
++    )?;
++    if rose {
++        clear_context_exhausted_on_resume(conn, id)?;
++    }
++    Ok(rose)
+ }
+ 
+ /// The dedup digests are internal bookkeeping: no `last_activity` bump, and a missing session reads as never delivered.

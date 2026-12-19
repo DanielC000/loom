@@ -1,0 +1,41 @@
+judge: target=unset elements=2 daemon=C:\hostedtoolcache\windows\node\22.23.5\x64\node.exe D:\a\loom\loom\packages\daemon\.judge-mutant-m00-control-identity\index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+margin: before the reset 1 ms after the read was held (the daemon's own bound on it is 10000 ms)
+margin: after the reset's answer 86 ms after the read was held (the daemon's own bound on it is 10000 ms)
+margin: before the release 88 ms after the read was held (the daemon's own bound on it is 10000 ms)
+PASS  boot-files-nothing-off-the-old-watermark-when-a-human-reset-is-answered-during-its-held-head-read  a boot whose mainline check's head read is held, with the branch renamed since the watermark, while the human reset is answered, files no divert event and leaves the adopted watermark  (15 checks, 6686ms)
+margin: before the reset 0 ms after the read was held (the daemon's own bound on it is 10000 ms)
+margin: after the reset's answer 58 ms after the read was held (the daemon's own bound on it is 10000 ms)
+margin: before the release 59 ms after the read was held (the daemon's own bound on it is 10000 ms)
+landing verdict: {"merged":false,"reason":"canonical repo is checked out on \"trunk\", not the expected mainline branch \"master\" — something diverted the checkout (a human REST GitWriter checkout/branch create, the Platform Lead's own git_checkout/git_create_branch, or a stray manual checkout) since this project's mainline baseline was established. If this switch was deliberate, a manager declares it with `project_checkout_branch` (switch to an existing branch, or `create:true` for a new one; pass `repoKey` on a multi-repo project) — a raw `git checkout`/`git branch -m` is never adopted. Otherwise, check out \"master\" again in the canonical repo and re-confirm; if \"trunk\" is actually a deliberate mainli
+PASS  landing-files-nothing-off-the-old-watermark-when-a-human-reset-is-answered-during-its-held-head-read  a landing whose mainline check's head read is held, with the branch renamed since the watermark, while the human reset is answered, files no divert event and no nudge, leaves the adopted watermark and ends in the landing's own branch refusal  (14 checks, 53569ms)
+margin: before the rebind 2 ms after the read was held (the daemon's own bound on it is 10000 ms)
+margin: after the rebind's answer 123 ms after the read was held (the daemon's own bound on it is 10000 ms)
+PASS  boot-first-sight-stores-nothing-when-the-repopath-is-rebound-during-its-held-resolver-read  a boot whose first-sight resolver read is held, with the project PATCHed to another repo meanwhile, stores no watermark under the key that now names the other repo  (11 checks, 3673ms)
+margin: after the checkout 46 ms after the read was held (the daemon's own bound on it is 10000 ms)
+margin: before the reset 48 ms after the read was held (the daemon's own bound on it is 10000 ms)
+margin: after the reset's answer 106 ms after the read was held (the daemon's own bound on it is 10000 ms)
+margin: before the release 108 ms after the read was held (the daemon's own bound on it is 10000 ms)
+PASS  landing-keeps-a-concurrent-watermark-when-its-first-sight-resolver-read-is-held-and-the-human-reset-lands-on-another-branch  a first landing whose origin/HEAD read is held, with the checkout moved to another branch and the human reset answered meanwhile, leaves that reset's watermark and not its own  (13 checks, 35180ms)
+margin: after the checkout 51 ms after the read was held (the daemon's own bound on it is 10000 ms)
+margin: before the reset 54 ms after the read was held (the daemon's own bound on it is 10000 ms)
+margin: after the reset's answer 112 ms after the read was held (the daemon's own bound on it is 10000 ms)
+margin: before the release 115 ms after the read was held (the daemon's own bound on it is 10000 ms)
+        > callSettled b1-fsgit-r39-landing-held-git-read-vs-human-reset.mjs:239<-b1-fsgit-r39-landing-held-git-read-vs-human-reset.mjs:69 merge_batch: went pending (op 29563595-9c56-4f04-a97a-3325081e0755) 13121ms
+PASS  merge-batch-keeps-a-concurrent-watermark-when-its-first-sight-resolver-read-is-held-and-the-human-reset-lands-on-another-branch  a first batch whose origin/HEAD read is held, with the checkout moved to another branch and the human reset answered meanwhile, leaves that reset's watermark and not its own  (14 checks, 59822ms)
+margin: before the reset 46 ms after the read was held (the daemon's own bound on it is 10000 ms)
+margin: after the reset's answer 103 ms after the read was held (the daemon's own bound on it is 10000 ms)
+margin: before the release 104 ms after the read was held (the daemon's own bound on it is 10000 ms)
+landing verdict: {"merged":true}
+PASS  landing-files-no-seeded-stray-notice-when-the-human-reset-lands-during-its-held-resolver-read-and-the-default-branch-disagrees  a first landing whose origin/HEAD read is held, with a declined default branch and the human reset answered meanwhile, leaves the reset's watermark and files no seeded-stray event or nudge  (14 checks, 37547ms)
+PASS  landing-files-no-seeded-stray-notice-when-the-project-is-rebound-during-its-held-resolver-read-and-the-default-branch-disagrees  a first landing whose origin/HEAD read is held, with a declined default branch and the project PATCHed to another repo meanwhile, seeds nothing and files no seeded-stray event or nudge  (10 checks, 35579ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+7/7 scenarios green, 91 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:3732) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=0

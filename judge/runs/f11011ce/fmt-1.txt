@@ -1,0 +1,262 @@
+RAM-GATE FreePhysicalMemory=4948528KB min=524288KB waited=0s at 2026-12-08T17:46:17.019Z
+judgebox run, commit cd97b5cc1971cfc32c9bac3e374ac118584a9394 tree 773162cf55dacaecb94b6d84ca9ed43b27bb4934 (card f11011ce, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: cargo fmt --all -- --check
+MEM MemAvailable: 10593492 kB
+Diff in <home>/loom-judge/f11011ce-fmt-48597/crates/loom/src/spawn/skill_scan/tests.rs:125:
+     let result = scan(&scratch);
+     assert!(result.incomplete(), "a SKILL.md that exists but cannot be read is a scan gap, never clean");
+     assert_eq!(result.incomplete_entries.iter().map(|e| e.name.as_deref()).collect::<Vec<_>>(), [Some("odd")]);
+-    assert_eq!(result.incomplete_entries[0].errno, None, "a SKILL.md that is not a regular file is refused before it is opened, so there is no OS error");
++    assert_eq!(
++        result.incomplete_entries[0].errno, None,
++        "a SKILL.md that is not a regular file is refused before it is opened, so there is no OS error"
++    );
+     assert!(result.findings.is_empty());
+ }
+ 
+Diff in <home>/loom-judge/f11011ce-fmt-48597/crates/loom/src/spawn/skill_scan.rs:171:
+     Missing,
+     /// `errno` is `None` for a file that is not a regular file.
+     Unreadable(Option<String>),
+-    Read { content: String, truncated: bool, size: u64, mtime_ms: Option<f64> },
++    Read {
++        content: String,
++        truncated: bool,
++        size: u64,
++        mtime_ms: Option<f64>,
++    },
+ }
+ 
+ /// At most [`MAX_READ_BYTES`] of `file`, decoded as Node decodes a cut multi-byte sequence (U+FFFD). `truncated` is true when the real size, read
+Diff in <home>/loom-judge/f11011ce-fmt-48597/crates/loom/src/spawn/skill_scan.rs:193:
+     };
+     let (size, mtime_ms) = match handle.metadata() {
+         Ok(meta) if !meta.is_file() => return Head::Unreadable(None),
+-        Ok(meta) => (
+-            meta.len(),
+-            meta.modified().ok().and_then(|time| time.duration_since(UNIX_EPOCH).ok()).map(|age| age.as_secs_f64() * 1000.0),
+-        ),
++        Ok(meta) => {
++            (meta.len(), meta.modified().ok().and_then(|time| time.duration_since(UNIX_EPOCH).ok()).map(|age| age.as_secs_f64() * 1000.0))
++        }
+         Err(error) => return Head::Unreadable(errno_of(&error)),
+     };
+     let mut buffer = Vec::new();
+Diff in <home>/loom-judge/f11011ce-fmt-48597/crates/loom/src/spawn/skill_scan.rs:238:
+             Truncation::Entries { names, skipped } => ("entries", names.clone(), Some(*skipped)),
+             Truncation::ReadBytes { name, .. } => ("readBytes", vec![name.clone()], None),
+         };
+-        let named = if names.is_empty() { "none named".to_owned() } else { names.iter().map(|name| shown(name)).collect::<Vec<_>>().join(", ") };
++        let named =
++            if names.is_empty() { "none named".to_owned() } else { names.iter().map(|name| shown(name)).collect::<Vec<_>>().join(", ") };
+         let total = skipped.filter(|count| *count > 0).map(|count| format!(" ({count} total skipped)")).unwrap_or_default();
+         lines.push(format!("{PREFIX} {session_id}: scan truncated at the {cap} cap ({SCOPE}) — {named}{total} may hide an undetected finding, see card 015fdb23"));
+     }
+Diff in <home>/loom-judge/f11011ce-fmt-48597/crates/loom/src/spawn/skill_warning.rs:34:
+ /// `JSON.stringify` of the incomplete entries, sorted by name then errno (a missing one first, as `?? ""` puts it).
+ fn incomplete_key(entries: &[IncompleteEntry]) -> String {
+     let mut sorted: Vec<&IncompleteEntry> = entries.iter().collect();
+-    sorted.sort_by(|a, b| (a.name.as_deref().unwrap_or(""), a.errno.as_deref().unwrap_or("")).cmp(&(b.name.as_deref().unwrap_or(""), b.errno.as_deref().unwrap_or(""))));
++    sorted.sort_by(|a, b| {
++        (a.name.as_deref().unwrap_or(""), a.errno.as_deref().unwrap_or(""))
++            .cmp(&(b.name.as_deref().unwrap_or(""), b.errno.as_deref().unwrap_or("")))
++    });
+     let items: Vec<String> = sorted
+         .iter()
+         .map(|entry| format!(r#"{{"name":{},"errno":{}}}"#, optional_text(entry.name.as_deref()), optional_text(entry.errno.as_deref())))
+Diff in <home>/loom-judge/f11011ce-fmt-48597/crates/loom/src/spawn/skill_warning.rs:47:
+ fn findings_key(scan: &ScanResult) -> String {
+     let mut findings: Vec<(&str, &str)> = scan.findings.iter().map(|f| (f.name.as_str(), f.content_hash.as_str())).collect();
+     findings.sort_by_key(|(name, _)| *name);
+-    let findings: Vec<String> = findings.iter().map(|(name, hash)| format!(r#"{{"name":{},"hash":{}}}"#, quoted(name), quoted(hash))).collect();
++    let findings: Vec<String> =
++        findings.iter().map(|(name, hash)| format!(r#"{{"name":{},"hash":{}}}"#, quoted(name), quoted(hash))).collect();
+     let mut truncated: Vec<(&'static str, String)> = scan
+         .truncated
+         .iter()
+Diff in <home>/loom-judge/f11011ce-fmt-48597/crates/loom/src/spawn/skill_warning.rs:56:
+                 let mut names = names.clone();
+                 names.sort();
+                 let names: Vec<String> = names.iter().map(|name| quoted(name)).collect();
+-                ("entries", format!(r#"{{"cap":"entries","names":[{}],"skippedCount":{skipped},"size":null,"mtimeMs":null}}"#, names.join(",")))
++                (
++                    "entries",
++                    format!(r#"{{"cap":"entries","names":[{}],"skippedCount":{skipped},"size":null,"mtimeMs":null}}"#, names.join(",")),
++                )
+             }
+             Truncation::ReadBytes { name, size, mtime_ms } => (
+                 "readBytes",
+Diff in <home>/loom-judge/f11011ce-fmt-48597/crates/loom/src/spawn/skill_warning.rs:128:
+     }
+     if scan.incomplete() {
+         detail["incomplete"] = Value::Bool(true);
+-        detail["incompleteEntries"] = json!(scan.incomplete_entries.iter().map(|e| json!({ "name": e.name, "errno": e.errno })).collect::<Vec<_>>());
++        detail["incompleteEntries"] =
++            json!(scan.incomplete_entries.iter().map(|e| json!({ "name": e.name, "errno": e.errno })).collect::<Vec<_>>());
+     }
+     if assistant {
+         detail["isRepeat"] = Value::Bool(is_repeat);
+Diff in <home>/loom-judge/f11011ce-fmt-48597/crates/loom/src/start/tests.rs:59:
+     let runs = Arc::new(SessionRuns::default());
+     let late: LateRegistry = Arc::new(OnceLock::new());
+     let exited = Arc::new(Notify::new());
+-    let recorder: Arc<dyn SessionRecorder> = Arc::new(RunEndRecorder::new(Arc::new(Noting(Arc::clone(&exited))), Arc::clone(&runs), Arc::clone(&late)));
++    let recorder: Arc<dyn SessionRecorder> =
++        Arc::new(RunEndRecorder::new(Arc::new(Noting(Arc::clone(&exited))), Arc::clone(&runs), Arc::clone(&late)));
+     let registry = SessionRegistry::new(recorder);
+     late.set(registry.clone()).ok();
+     let backend = Arc::new(FakeBackend::new());
+Diff in <home>/loom-judge/f11011ce-fmt-48597/crates/loom/src/start/tests.rs:118:
+ #[tokio::test]
+ async fn a_failed_spawn_withdraws_its_token_and_leaves_no_file() {
+     let rig = rig("start-fails").await;
+-    let start = StartCtx::new(rig.start.registry.clone(), Arc::new(Failing), Arc::clone(&rig.start.prepare), Arc::clone(&rig.runs), rig.store.clone());
++    let start = StartCtx::new(
++        rig.start.registry.clone(),
++        Arc::new(Failing),
++        Arc::clone(&rig.start.prepare),
++        Arc::clone(&rig.runs),
++        rig.store.clone(),
++    );
+     let refused = start.start_claude_session(resolved(&rig.fx, "s1", "tok-1")).await.err().expect("the start fails");
+     assert!(matches!(refused, ClaudeStartError::Start(StartError::Spawn(_))), "{refused:?}");
+     assert!(!rig.runs.verify_hook_token("s1", "tok-1"));
+Diff in <home>/loom-judge/f11011ce-fmt-48597/crates/loom/src/start.rs:10:
+ use loom_engine::{collect_mcp_env_secrets, ClaudeDirs, EnvPlatform, HostLockPlatform, TrustLock};
+ use loom_gateway::HookIngress;
+ use loom_pty::{KillMode, PtyBackend};
+-use loom_session::{ClaimKey, SessionConfig, SessionHandle, SessionRecorder, SessionRegistry, StartError, StartWithError, Started, Written};
++use loom_session::{
++    ClaimKey, SessionConfig, SessionHandle, SessionRecorder, SessionRegistry, StartError, StartWithError, Started, Written,
++};
+ use loom_skills::inject::{InjectEnv, Injector};
+ use loom_skills::SkillStore;
+ use loom_store::{EventInput, Store, StoreError};
+Diff in <home>/loom-judge/f11011ce-fmt-48597/crates/loom/src/start.rs:152:
+             tracing::warn!("[skills] {}: skill delivery failed, the spawn went on: {failed}", owner.session_id);
+         }
+         if !report.dropped_hooks.is_empty() {
+-            tracing::warn!("[settings] {}: {} advisory hook(s) were left out of the settings file", owner.session_id, report.dropped_hooks.len());
++            tracing::warn!(
++                "[settings] {}: {} advisory hook(s) were left out of the settings file",
++                owner.session_id,
++                report.dropped_hooks.len()
++            );
+         }
+     }
+ 
+Diff in <home>/loom-judge/f11011ce-fmt-48597/crates/loom/src/start.rs:159:
+     /// The cwd skill permission scan (decision 015fdb23): a log line per finding and one durable event when there is something to report. A failed
+     /// scan task or event write is logged and never refuses the start.
+     async fn scan_skills(&self, owner: &Owner<'_>, role: Option<&SessionRole>, cwd: &Path, report: &PrepareReport) {
+-        let (scan_role, scan_cwd, scan_report) = (role.cloned(), cwd.to_path_buf(), PrepareReport {
+-            claimed_names: report.claimed_names.clone(),
+-            claimed_fingerprints: report.claimed_fingerprints.clone(),
+-            ..PrepareReport::default()
+-        });
+-        let Ok(Some(scan)) = tokio::task::spawn_blocking(move || scan_for_role(scan_role.as_ref(), &scan_cwd, &scan_report)).await else { return };
++        let (scan_role, scan_cwd, scan_report) = (
++            role.cloned(),
++            cwd.to_path_buf(),
++            PrepareReport {
++                claimed_names: report.claimed_names.clone(),
++                claimed_fingerprints: report.claimed_fingerprints.clone(),
++                ..PrepareReport::default()
++            },
++        );
++        let Ok(Some(scan)) = tokio::task::spawn_blocking(move || scan_for_role(scan_role.as_ref(), &scan_cwd, &scan_report)).await else {
++            return;
++        };
+         for line in scan_log_lines(owner.session_id, &scan) {
+             tracing::warn!("{line}");
+         }
+Diff in <home>/loom-judge/f11011ce-fmt-48597/crates/loom/src/start.rs:210:
+ }
+ 
+ /// The one boot-time construction. `signals` is what a committed session end tells the rest of the daemon; `runtime` runs a `SessionStart`'s effects.
+-pub fn build(env: &Env, store: &Store, skills: &SkillStore, signals: Arc<dyn RecorderSignals>, backend: Arc<dyn PtyBackend>, runtime: Handle) -> StartParts {
++pub fn build(
++    env: &Env,
++    store: &Store,
++    skills: &SkillStore,
++    signals: Arc<dyn RecorderSignals>,
++    backend: Arc<dyn PtyBackend>,
++    runtime: Handle,
++) -> StartParts {
+     let runs = Arc::new(SessionRuns::default());
+     let late: LateRegistry = Arc::new(OnceLock::new());
+     let recorder: Arc<dyn SessionRecorder> =
+Diff in <home>/loom-judge/f11011ce-fmt-48597/crates/loom/src/wiring.rs:20:
+     pub started: Instant,
+ }
+ 
+-pub fn app_state(env: &Env, store: Store, skills: SkillStore, secret: LoopbackSecret, stop: Stop, facts: Facts, hooks: HookIngress) -> AppState {
++pub fn app_state(
++    env: &Env,
++    store: Store,
++    skills: SkillStore,
++    secret: LoopbackSecret,
++    stop: Stop,
++    facts: Facts,
++    hooks: HookIngress,
++) -> AppState {
+     let Facts { web, version, started } = facts;
+     let projects = ProjectDirs::under(&env.home, &env.project_work_root);
+     AppState {
+Diff in <home>/loom-judge/f11011ce-fmt-48597/crates/loom/tests/skill_warning.rs:48:
+     file_skill_warning(&store, &session(&SessionRole::Worker, "/repo"), &scan).await?;
+     let rows = store.events_since(0, 100).await?;
+     let event = &rows.iter().find(|row| row.event.kind == "skill_permission_frontmatter_warning").ok_or("no event")?.event;
+-    assert_eq!((event.manager_session_id.as_str(), event.worker_session_id.as_deref(), event.task_id.as_deref()), ("m1", Some("s1"), Some("t1")));
+     assert_eq!(
++        (event.manager_session_id.as_str(), event.worker_session_id.as_deref(), event.task_id.as_deref()),
++        ("m1", Some("s1"), Some("t1"))
++    );
++    assert_eq!(
+         event.detail,
+         Some(json!({ "role": "worker", "scope": "<cwd>/.claude/skills", "findings": [{ "name": "wide", "fields": ["allowed-tools"] }] })),
+         "the content hash is the dedupe key's input and is never persisted; a worker has no isRepeat"
+Diff in <home>/loom-judge/f11011ce-fmt-48597/crates/loom/tests/skill_warning.rs:133:
+     }
+     let repeats: Vec<Value> = events(&store).await?.into_iter().map(|detail| detail["isRepeat"].clone()).collect();
+     assert_eq!(repeats, [json!(false), json!(true), json!(false)]);
++    assert_eq!(store.meta_get("skill-perm-incomplete-last:/repo".to_owned()).await?.as_deref(), Some(r#"[{"name":"odd","errno":"13"}]"#));
+     assert_eq!(
+-        store.meta_get("skill-perm-incomplete-last:/repo".to_owned()).await?.as_deref(),
+-        Some(r#"[{"name":"odd","errno":"13"}]"#)
++        store.meta_get("skill-perm-warn-last:/repo".to_owned()).await?,
++        None,
++        "an incomplete scan never touches the findings baseline"
+     );
+-    assert_eq!(store.meta_get("skill-perm-warn-last:/repo".to_owned()).await?, None, "an incomplete scan never touches the findings baseline");
+     store.close().await;
+     Ok(())
+ }
+Diff in <home>/loom-judge/f11011ce-fmt-48597/crates/loom/tests/skill_warning.rs:153:
+         };
+         file_skill_warning(&store, &session(&role, "/repo"), &scan).await?;
+         let key = store.meta_get("skill-perm-warn-last:/repo".to_owned()).await?.ok_or("no baseline")?;
+-        assert_eq!(key, format!(r#"{{"findings":[],"truncated":[{{"cap":"readBytes","names":["big"],"skippedCount":null,"size":9000,"mtimeMs":{printed}}}]}}"#));
++        assert_eq!(
++            key,
++            format!(
++                r#"{{"findings":[],"truncated":[{{"cap":"readBytes","names":["big"],"skippedCount":null,"size":9000,"mtimeMs":{printed}}}]}}"#
++            )
++        );
+     }
+     let detail = events(&store).await?.remove(0);
+     assert_eq!(detail["truncated"], json!([{ "cap": "readBytes", "names": ["big"], "size": 9000, "mtimeMs": 1_700_000_000_123.5 }]));
+Diff in <home>/loom-judge/f11011ce-fmt-48597/crates/loom-skills/src/permission_widening/tests.rs:217:
+ fn every_vector_the_detector_returns_has_both_wordings() {
+     let content = "---\nallowed-tools: Bash\nhooks: x\n---\n\n!`ls`\n\n```!\nls\n```\n";
+     let detected = found(content);
+-    assert!(detected.contains(&"allowed-tools") && detected.contains(&"shell-inline") && detected.contains(&"shell-fenced"), "{detected:?}");
++    assert!(
++        detected.contains(&"allowed-tools") && detected.contains(&"shell-inline") && detected.contains(&"shell-fenced"),
++        "{detected:?}"
++    );
+     for id in detected.iter().copied().chain(["frontmatter-unrecognized", "frontmatter-fence-unrecognized"]) {
+         let text = vector_text(id).unwrap_or_else(|| panic!("no wording for {id}"));
+         assert!(!text.terse.is_empty() && !text.verbose.is_empty(), "{id}");
+EXIT-fmt=1
+EXIT=1

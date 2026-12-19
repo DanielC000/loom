@@ -1,0 +1,70 @@
+RAM-GATE FreePhysicalMemory=3641668KB min=524288KB waited=1s at 2026-12-08T11:24:35.411Z
+judgebox run, commit 0a3ea49ea77342140f112d3b1e3c8a1c04819317 tree 334eeb4381854416b327ba25e443b750f5456465 (card 263146cc, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/263146cc/mutants.json m6409 m6410 m6411 m6412 m6413 m6414 m6415
+MEM MemAvailable: 11425340 kB
+== control (unmutated): loom-session lib a_call_whose_actor_dies  ran=1 failed=0
+== m6409 a-call-whose-actor-died-surfaces-actor-gone  file=crates/loom-session/src/handle.rs  filter=a_call_whose_actor_dies
+-  Err(SessionError::ActorGone) => Ok(exited),
++  Err(SessionError::ActorGone) => Err(SessionError::ActorGone),
+m6409 KILLED ran=1 failed=1
+test tests::a_call_whose_actor_dies_before_it_answers_gets_the_exited_answer_per_method ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 169 filtered out; finished in 0.00s
+thread 'tests::a_call_whose_actor_dies_before_it_answers_gets_the_exited_answer_per_method' (3257907) panicked at crates/loom-session/src/tests.rs:673:9:
+== control (unmutated): loom-session lib a_later_session_of_the_same_id  ran=1 failed=0
+== m6410 the-mcp-census-ignores-the-registry-clock  file=crates/loom-session/src/registry.rs  filter=a_later_session_of_the_same_id
+-  let now_ms = self.inner.clock.now_ms();
++  let now_ms = 0;
+m6410 KILLED ran=1 failed=1
+test registry::tests::a_later_session_of_the_same_id_neither_inherits_nor_loses_census_rows ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 169 filtered out; finished in 0.00s
+thread 'registry::tests::a_later_session_of_the_same_id_neither_inherits_nor_loses_census_rows' (3258505) panicked at crates/loom-session/src/registry.rs:622:9:
+  left: Some(McpSeen { count: 1, first_ms: 0, last_ms: 0 })
+ right: Some(McpSeen { count: 1, first_ms: 1200, last_ms: 1200 })
+== control (unmutated): loom session_recorder the_daemons_session_config  ran=1 failed=0
+== m6411 the-daemons-session-config-does-not-wire-the-memory-probe  file=crates/loom/src/session_recorder.rs  filter=the_daemons_session_config
+-  SessionConfig { free_mem_bytes: host_available_memory, ..SessionConfig::default() }
++  SessionConfig::default()
+m6411 KILLED ran=1 failed=1
+test the_daemons_session_config_wires_the_host_memory_probe ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 6 filtered out; finished in 0.00s
+thread 'the_daemons_session_config_wires_the_host_memory_probe' (3263795) panicked at crates/loom/tests/session_recorder.rs:252:5:
+== control (unmutated): loom lib cap_queue::tests  ran=17 failed=0
+== m6412 a-requeued-entry-gets-a-new-op-id  file=crates/loom/src/cap_queue.rs  filter=cap_queue::tests
+-  self.removed.retain(|r| r.op_id != entry.queued.op_id);
++  let mut entry = entry;
+        entry.queued.op_id = Uuid::new_v4().to_string();
+        self.removed.retain(|r| r.op_id != entry.queued.op_id);
+m6412 KILLED ran=17 failed=2
+test cap_queue::tests::a_requeued_entry_keeps_its_op_id_and_the_front_of_the_queue ... FAILED
+test cap_queue::tests::a_requeued_taskless_entry_goes_in_front_of_the_taskless_entries_behind_it ... FAILED
+test result: FAILED. 15 passed; 2 failed; 0 ignored; 0 measured; 69 filtered out; finished in 0.00s
+thread 'cap_queue::tests::a_requeued_entry_keeps_its_op_id_and_the_front_of_the_queue' (3264422) panicked at crates/loom/src/cap_queue/tests.rs:106:5:
+  left: ["0bd49fd8-5ded-4316-8189-08795b95ea4f", "5cc280c9-eddc-44c2-8a57-6ef367395e27"]
+ right: ["85367206-0893-4411-939f-2fad91706b9a", "5cc280c9-eddc-44c2-8a57-6ef367395e27"]
+thread 'cap_queue::tests::a_requeued_taskless_entry_goes_in_front_of_the_taskless_entries_behind_it' (3264423) panicked at crates/loom/src/cap_queue/tests.rs:118:5:
+== control (unmutated): loom lib a_suppressed_manager_is_not_drained  ran=1 failed=0
+== m6413 the-drain-ignores-a-recycles-suppression  file=crates/loom/src/cap_drain.rs  filter=a_suppressed_manager_is_not_drained
+-  if self.suppression.is_suppressed(manager_id) {
++  if false {
+m6413 KILLED ran=1 failed=1
+test cap_drain::tests::a_suppressed_manager_is_not_drained_until_the_guard_drops ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 85 filtered out; finished in 0.00s
+thread 'cap_drain::tests::a_suppressed_manager_is_not_drained_until_the_guard_drops' (3265025) panicked at crates/loom/src/cap_drain/tests.rs:97:5:
+== control (unmutated): loom lib overlapping_suppressions  ran=1 failed=0
+== m6414 the-first-guard-to-drop-lifts-every-suppression  file=crates/loom/src/cap_drain.rs  filter=overlapping_suppressions
+-  if *count == 0 {
++  if *count <= 1 {
+m6414 KILLED ran=1 failed=1
+test cap_drain::tests::overlapping_suppressions_of_one_manager_end_one_at_a_time ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 85 filtered out; finished in 0.00s
+thread 'cap_drain::tests::overlapping_suppressions_of_one_manager_end_one_at_a_time' (3265621) panicked at crates/loom/src/cap_drain/tests.rs:112:5:
+== control (unmutated): loom lib an_entry_is_reaped_at_exactly_the_ttl  ran=1 failed=0
+== m6415 an-entry-is-reaped-one-millisecond-late  file=crates/loom/src/cap_queue.rs  filter=an_entry_is_reaped_at_exactly_the_ttl
+-  >= CAP_QUEUE_TTL_MS
++  > CAP_QUEUE_TTL_MS
+m6415 KILLED ran=1 failed=1
+test cap_queue::tests::an_entry_is_reaped_at_exactly_the_ttl_by_every_kind_of_call_and_the_notifier_is_told ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 85 filtered out; finished in 0.00s
+thread 'cap_queue::tests::an_entry_is_reaped_at_exactly_the_ttl_by_every_kind_of_call_and_the_notifier_is_told' (3266217) panicked at crates/loom/src/cap_queue/tests.rs:147:9:
+EXIT-mutants=0
+EXIT=0

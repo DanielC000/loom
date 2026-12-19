@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m3604-an-event-trigger-advances-its-watermark-only-past-its-first-match",
+  "firstPass": "killed",
+  "scenario": "pty-event-trigger-wakes-or-spawns-with-the-matched-events-whole-once-for-a-burst-and-skips-another-project-a-disabled-trigger-an-unrelated-kind-and-history",
+  "check": "on that later tick no matched trigger fired or was throttled for the same three reports again, and none was woken or started twice -- expected [0,[1,1,1],1,1,1] got [0,[2,2,1],2,2,2]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "on that later tick no matched trigger fired or was throttled for the same three reports again, and none was woken or started twice -- expected [0,[1,1,1],1,1,1] got [0,[2,2,1],2,2,2]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "on that later tick no matched trigger fired or was throttled for the same three reports again, and none was woken or started twice -- expected [0,[1,1,1],1,1,1] got [0,[2,2,1],2,2,2]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "6e510dbb132084bb18fad54923a2e30ef90c128d",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-01T13:58:33.376Z"
+ }
+]

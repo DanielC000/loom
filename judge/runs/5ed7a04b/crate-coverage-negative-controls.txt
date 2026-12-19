@@ -1,0 +1,5 @@
+REFUSED [nonexistent Rust test (prefix of a real one)] exit 2: crate-coverage.tsv row skill-permission-widening-yaml-shapes.mjs: crates/loom-skills/src/permission_widening/tests.rs::every_measured_loader_shape_still_fails_closed_with_the_reference_vector: no `fn every_measured_loade
+REFUSED [wrong bucket] exit 2: crate-coverage.tsv row skill-permission-widening-yaml-shapes.mjs says B3, classification-v2.csv says B2
+REFUSED [a B1 test in the table] exit 2: crate-coverage.tsv row skills-adopt-fastforward.mjs is a B1 test: record it in a b1 round file | crate-coverage.tsv row skills-adopt-fastforward.mjs has bucket B1
+REFUSED [covered with no Rust test] exit 2: crate-coverage.tsv row skill-permission-widening-yaml-shapes.mjs is covered but names no Rust test
+restored: positive control exit 0

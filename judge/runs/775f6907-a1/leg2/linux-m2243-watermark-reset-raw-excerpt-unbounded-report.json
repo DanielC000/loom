@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m2243-watermark-reset-raw-excerpt-unbounded",
+  "firstPass": "killed",
+  "scenario": "rest-mainline-watermark-reset-clears-audits-and-adopts-the-live-head",
+  "check": "(G) a long unparseable row is carried truncated to 200 characters -- expected [1,200,true] got [1,250,false]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(G) a long unparseable row is carried truncated to 200 characters -- expected [1,200,true] got [1,250,false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(G) a long unparseable row is carried truncated to 200 characters -- expected [1,200,true] got [1,250,false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "4abf3632a6ac7f93050cbf81299bf5180b2a9845",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-04T19:04:23.118Z"
+ }
+]

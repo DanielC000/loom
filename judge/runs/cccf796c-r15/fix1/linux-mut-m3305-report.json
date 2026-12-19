@@ -1,0 +1,90 @@
+[
+ {
+  "id": "m3305-only-the-primary-repo-key-resets-at-a-path-change",
+  "firstPass": "killed",
+  "scenario": "db-mainline-repos-registry-repath-resets-only-that-keys-baseline-and-removing-a-key-drops-its-baseline",
+  "check": "the repath resets x only and files one event naming x and the new path -- expected [null,\"c0a41a72ccf406a3b2a4bf2aaf72e5103ba289da\",1,\"x\",\"/tmp/ljr-qXzxJ9\"] got [{\"branch\":\"master\",\"sha\":\"c0a41a72ccf4",
+  "error": "Error: ENOENT: no such file or directory, realpath '<home>/cccf796c-r15fix/t-2/undefined' |     at Function.native (node:fs:2853:18) |     at normPath (fil<repo>/judge/lib/mainline.mjs:22:60) |     at",
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the repath resets x only and files one event naming x and the new path -- expected [null,\"6032fc69c58a647f26c5705406b7140cedba2fe7\",1,\"x\",\"/tmp/ljr-OHqb2k\"] got [{\"branch\":\"master\",\"sha\":\"6032fc69c58a",
+     "error": "Error: ENOENT: no such file or directory, realpath '<home>/cccf796c-r15fix/t-2/undefined' |     at Function.native (node:fs:2853:18) |     at normPath (fil<repo>/judge/lib/mainline.mjs:22:60) |     at"
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the repath resets x only and files one event naming x and the new path -- expected [null,\"c5d80abb4b5e638a9ffe2ab9c6d0def5958035a3\",1,\"x\",\"/tmp/ljr-20nVMo\"] got [{\"branch\":\"master\",\"sha\":\"c5d80abb4b5e",
+     "error": "Error: ENOENT: no such file or directory, realpath '<home>/cccf796c-r15fix/t-2/undefined' |     at Function.native (node:fs:2853:18) |     at normPath (fil<repo>/judge/lib/mainline.mjs:22:60) |     at"
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "b07794305880f186df3e68d14b822e0456b76e43",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T15:07:24.142Z"
+ },
+ {
+  "id": "m3306-the-boot-pass-reads-a-projects-registry-keys-before-its-primary-repo",
+  "firstPass": "killed",
+  "scenario": "db-mainline-boot-alert-is-filed-once-per-move-across-restarts-and-a-different-move-files-again",
+  "check": "(setup) the pass read the project's primary repo before its registry key, the order every later boot read is anchored on -- expected [\"primary\",\"zz-tail\"] got [\"zz-tail\",\"primary\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(setup) the pass read the project's primary repo before its registry key, the order every later boot read is anchored on -- expected [\"primary\",\"zz-tail\"] got [\"zz-tail\",\"primary\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(setup) the pass read the project's primary repo before its registry key, the order every later boot read is anchored on -- expected [\"primary\",\"zz-tail\"] got [\"zz-tail\",\"primary\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "b07794305880f186df3e68d14b822e0456b76e43",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T15:07:24.142Z"
+ }
+]

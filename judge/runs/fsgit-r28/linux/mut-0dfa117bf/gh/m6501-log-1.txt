@@ -1,0 +1,24 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-307957c32a2c6c89b2039e231b6db86ad2b62ecc-7b35e298-lane2/packages/daemon/.judge-mutant-m6501-control-identity-fsgit-r28-new-scenarios/index.js
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+        > callSettled b1-fsgit-r28-batch-lock.mjs:26<-runner.mjs:280 merge_batch: answered 1115ms
+        > callSettled b1-fsgit-r28-batch-lock.mjs:37<-runner.mjs:280 merge_batch: answered 1414ms
+PASS  merge-batch-refuses-an-index-lock-that-appears-during-its-gate-with-the-real-gate-verdict-and-lands-on-a-re-call  a canonical index.lock written by the batch's own gate run refuses the batch as indexLockPresent after a passing gate, moves nothing, and the same batch lands both branches with a second gate run once the lock is removed  (8 checks, 45721ms)
+PASS  merge-confirm-after-a-restart-of-an-already-merged-worker-whose-worktree-directory-is-back-mints-a-fresh-op-that-reports-merged-without-the-gate  a re-confirm after the daemon restarted, with an empty worktree directory planted after the boot, is a fresh op that reports merged true, runs no gate and adds no commit  (4 checks, 27482ms)
+PASS  git-writer-commit-during-a-merge-queues-behind-it-and-finds-nothing-staged-to-steal  a REST git commit sent while a solo merge's own commit is held in a pre-commit hook answers only after the merge landed, with nothing to commit, and no stray commit lands  (4 checks, 29235ms)
+PASS  git-writer-create-branch-during-a-merge-queues-behind-it-and-the-landing-stays-on-the-mainline-branch  a REST create-branch sent while a solo merge's own commit is held in a pre-commit hook answers only after the merge landed, and the merge's commit is on the mainline branch  (4 checks, 29216ms)
+        > callSettled b1-fsgit-r28-watermark-pin.mjs:31<-runner.mjs:280 merge_batch: answered 1028ms
+PASS  merge-batch-refuses-a-divert-that-predates-the-batch-and-names-the-watermarks-branch-as-expected  a canonical checkout switched to a stray branch by hand before the batch is dispatched refuses the batch, with the watermark's branch as the expected one and the stray branch as the observed one  (8 checks, 62604ms)
+        > callSettled b1-fsgit-r28-watermark-pin.mjs:47<-runner.mjs:280 merge_batch: answered 888ms
+PASS  merge-batch-refuses-a-divert-made-by-its-own-gate-run-and-leaves-main-and-the-stray-branch-untouched  a canonical checkout switched to a stray branch while the batch's gate runs refuses the batch as a branch divert, and neither main nor the stray branch advances  (6 checks, 62461ms)
+PASS  two-worker-spawns-into-one-repository-cut-their-worktrees-one-after-the-other  two workers spawned at once into one repository each run their checkout hook from its start to its end before the other one starts  (4 checks, 7620ms)
+PASS  a-workers-worktree-is-cut-in-a-sibling-of-the-daemon-home-never-inside-the-home-s-own-git-repository  with the daemon home itself a git repository, a spawned worker's worktree lies under the home's sibling folder, outside the home, and git resolves no toplevel to the home from that folder  (3 checks, 5656ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+8/8 scenarios green, 41 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:3731037) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=0

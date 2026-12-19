@@ -1,0 +1,13 @@
+diff --git a/crates/loom-store/src/crash_recovery.rs b/crates/loom-store/src/crash_recovery.rs
+index a0a761408..b51c09085 100644
+--- a/crates/loom-store/src/crash_recovery.rs
++++ b/crates/loom-store/src/crash_recovery.rs
+@@ -108,7 +108,7 @@ fn close_open_episode<R: AsRef<str>>(conn: &Connection, session: &Session, roles
+     let events = events_of(conn, &session.id)?;
+     let Some(episode) = open_episode(&events) else { return Ok(false) };
+     let attempts = episode.iter().filter(|e| e.kind == "session_resume_attempt").count();
+-    file(conn, session, "session_recovered", json!({ "afterAttempts": attempts, "reason": SESSION_RECOVERED_REASON_INTENDED_STOP }))?;
++    file(conn, session, "session_recovered", json!({ "afterAttempts": attempts, "reason": "intended_stop" }))?;
+     if session.last_error.as_deref().is_some_and(|banner| banner.starts_with("[loom:crash-loop]")) {
+         set_last_error(conn, &session.id, None)?;
+     }

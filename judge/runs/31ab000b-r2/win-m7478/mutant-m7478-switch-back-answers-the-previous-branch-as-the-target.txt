@@ -1,0 +1,18 @@
+judge: target=unset elements=2 daemon=C:\Program Files\nodejs\node.exe <home>\.loom-worktrees\c36e8691-44d8-44ae-91ed-1bae3c632b33\rust-port\4ec14ab22ae7\packages\daemon\.judge-mutant-m7478-switch-back-answers-the-previous-branch-as-the-target\index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+FAIL  manager-checkout-refuses-a-branch-name-that-collides-by-case-or-directory  project_checkout_branch refuses to create or switch to a name that differs from an existing branch only by case (packed or loose) and a new name whose directory spelling collides with an existing branch, naming the real branch, without moving HEAD or creating a ref, while the exact spelling and a non-colliding sibling still work  (30 checks, 40308ms)
+        x setup: the switch back answers master at its checked-out tip, with feat as the previous branch -- expected [false,"master","711375f470566e9a0178f65df7211565adcb3673","feat"] got [false,"feat","711375f470566e9a0178f65df7211565adcb3673","feat"]
+        x setup: the switch back answers master at its checked-out tip, with loose as the previous branch -- expected [false,"master","711375f470566e9a0178f65df7211565adcb3673","loose"] got [false,"loose","711375f470566e9a0178f65df7211565adcb3673","loose"]
+        x setup: the switch back answers master at its checked-out tip, with dd/x as the previous branch -- expected [false,"master","711375f470566e9a0178f65df7211565adcb3673","dd/x"] got [false,"dd/x","711375f470566e9a0178f65df7211565adcb3673","dd/x"]
+        x setup: the switch back answers master at its checked-out tip, with dir/y as the previous branch -- expected [false,"master","711375f470566e9a0178f65df7211565adcb3673","dir/y"] got [false,"dir/y","711375f470566e9a0178f65df7211565adcb3673","dir/y"]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 30 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:19588) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] manager-checkout-refuses-a-branch-name-that-collides-by-case-or-directory: kept <home>\AppData\Local\Temp\judge-failures\manager-checkout-refuses-a-branch-name-that-collides-by-case-or-directory-1797226410354.log
+
+EXIT=1

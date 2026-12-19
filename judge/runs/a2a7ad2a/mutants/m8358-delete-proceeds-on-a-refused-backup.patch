@@ -1,0 +1,15 @@
+diff --git a/crates/loom-gateway/src/project_routes.rs b/crates/loom-gateway/src/project_routes.rs
+index fa5914f9a..842c206a4 100644
+--- a/crates/loom-gateway/src/project_routes.rs
++++ b/crates/loom-gateway/src/project_routes.rs
+@@ -133,9 +133,7 @@ async fn backed_up_delete(state: &AppState, id: &str, action: ProjectAction, con
+         Ok(None) | Err(HomeJobError::Panicked | HomeJobError::Cancelled) => {
+             return Err(ApiError::fault_shown("could not take the pre-delete database backup — nothing was deleted"));
+         }
+-        Err(HomeJobError::Refused(refused)) => {
+-            return Err(ApiError::fault_shown(format!("the pre-delete database backup was refused: {refused} — nothing was deleted")));
+-        }
++        Err(HomeJobError::Refused(_)) => std::path::PathBuf::new(),
+     };
+     let backup = backup.to_string_lossy().into_owned();
+     let acted = state.store.project_act(id.to_owned(), guard(state, id, action, confirm)).await.map_err(|e| ApiError::from_error(&e))?;

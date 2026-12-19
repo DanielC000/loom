@@ -1,0 +1,21 @@
+judge: target=unset elements=2 daemon=C:\Program Files\nodejs\node.exe <home>\.loom-worktrees\c36e8691-44d8-44ae-91ed-1bae3c632b33\rust-port\79193176150c\packages\daemon\.judge-mutant-m6056-a-clear-by-path-lists-nothing-as-lifted\index.js
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+FAIL  merge-quarantine-clear-by-path-of-one-of-two-missing-folders-sharing-a-torn-json-latch-reports-only-the-cleared-folder-as-lifted  a clear by path of one of two missing folders sharing a torn json latch file lists only that folder as lifted, never the one that still holds the file, and both folders are listed again with the same whole reason after a restart  (4 checks, 5269ms)
+        x (clear w2 alone) the whole liftedRepoPaths is the cleared folder alone (the kept sibling is not reported lifted) -- expected ["<home>\\AppData\\Local\\Temp\\ljr-ZJ2foF\\b"] got []
+FAIL  merge-quarantine-clear-by-path-of-one-of-two-missing-folders-sharing-a-torn-tmp-latch-reports-only-the-cleared-folder-as-lifted  a clear by path of one of two missing folders sharing a torn tmp latch file lists only that folder as lifted, never the one that still holds the file  (1 checks, 3771ms)
+        x (clear w2 alone) the whole liftedRepoPaths is the cleared folder alone (the kept sibling is not reported lifted) -- expected ["<home>\\AppData\\Local\\Temp\\ljr-xUFusg\\b"] got []
+FAIL  merge-quarantine-clear-by-path-of-one-of-two-missing-folders-sharing-a-torn-safety-tmp-latch-reports-only-the-cleared-folder-as-lifted  a clear by path of one of two missing folders sharing a torn safety-tmp latch file lists only that folder as lifted, never the one that still holds the file  (1 checks, 3942ms)
+        x (clear w2 alone) the whole liftedRepoPaths is the cleared folder alone (the kept sibling is not reported lifted) -- expected ["<home>\\AppData\\Local\\Temp\\ljr-pvxmkO\\b"] got []
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/3 scenarios green, 6 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:32276) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] merge-quarantine-clear-by-path-of-one-of-two-missing-folders-sharing-a-torn-json-latch-reports-only-the-cleared-folder-as-lifted: kept <home>\AppData\Local\Temp\judge-failures\merge-quarantine-clear-by-path-of-one-of-two-missing-folders-sharing-a-torn-json-1796623264299.log
+[diag] merge-quarantine-clear-by-path-of-one-of-two-missing-folders-sharing-a-torn-tmp-latch-reports-only-the-cleared-folder-as-lifted: kept <home>\AppData\Local\Temp\judge-failures\merge-quarantine-clear-by-path-of-one-of-two-missing-folders-sharing-a-torn-tmp--1796623268066.log
+[diag] merge-quarantine-clear-by-path-of-one-of-two-missing-folders-sharing-a-torn-safety-tmp-latch-reports-only-the-cleared-folder-as-lifted: kept <home>\AppData\Local\Temp\judge-failures\merge-quarantine-clear-by-path-of-one-of-two-missing-folders-sharing-a-torn-safe-1796623271975.log
+
+EXIT=1

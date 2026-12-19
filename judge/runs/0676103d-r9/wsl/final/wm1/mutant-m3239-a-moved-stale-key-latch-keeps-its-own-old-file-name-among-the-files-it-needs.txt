@@ -1,0 +1,15 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  merge-quarantine-boot-moves-a-stale-key-latch-and-drops-its-own-file-name-from-the-files-its-entry-still-needs  a latch filed under the old key of a subfolder project, whose entry also lists that same file name as one it still needs, is moved at boot to the key of the enclosing repository: the old file is gone, the moved file and the listed entry no longer name the old file, and a clear of the project lifts it for good  (9 checks, 3317ms)
+        x (selfref) the project is listed once, armed at the enclosing key, with no needed file named -- expected [1,["5be6aea9dd5144800572f8c3"],[]] got [1,["5be6aea9dd5144800572f8c3"],["e9e3ef528e5ae6db832c0ae7.json"]]
+        x (selfref) the moved file does not name the old file as one it needs -- expected false got true
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 9 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:14517) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] merge-quarantine-boot-moves-a-stale-key-latch-and-drops-its-own-file-name-from-the-files-its-entry-still-needs: kept /tmp/judge-failures/merge-quarantine-boot-moves-a-stale-key-latch-and-drops-its-own-file-name-from-t-1795901418889.log
+
+EXIT=1

@@ -1,0 +1,25 @@
+RAM-GATE FreePhysicalMemory=3898116KB min=524288KB waited=0s at 2026-12-15T13:07:27.471Z
+# MemAvailable=11053844kB min=6815744kB
+# source sha (git get-tar-commit-id of the uploaded archive): 5afc6800b85d8bc648615c93688f353c4d2bba57
+# leg: mutants  args: 
+# rustc 1.99.0 (b940084d7 2026-09-28)
+TREE BEFORE
+tree-hash-1 (sha1 of git ls-files -s): 2977f3cb5028a39df7f7e9976cd85965221eda06
+tree-hash-2 (sha256 of sorted per-file sha256 of crates/**/*.rs): 028a7a01be52aa6a70df72b058cfc217fb724ce9e410cd1d94ce8c6f3ef15dbd
++ node judge/tools/scheduler-mutate.mjs owner-gate-holds-auditors,owner-gate-never-asked,staleness-read-for-auditors,staleness-note-reaches-auditors,staleness-failure-says-nothing,no-due-reread-after-the-read,any-creator-is-human,next-fire-from-the-epoch,reconcile-treats-a-disabled-schedule-as-missed,reconcile-records-a-disabled-miss
+RED       owner-gate-holds-auditors  [predicted-killer-failed] <- scheduler::tests::a_manager_schedule_on_a_board_gated_by_the_owner_is_deferred_and_an_auditor_is_not
+RED       owner-gate-never-asked  [predicted-killer-failed] <- scheduler::tests::a_manager_schedule_on_a_board_gated_by_the_owner_is_deferred_and_an_auditor_is_not
+RED       staleness-read-for-auditors  [predicted-killer-failed] <- scheduler::tests::the_staleness_is_read_once_per_tick_for_managers_only_and_a_failing_read_never_fails_a_fire
+RED       staleness-note-reaches-auditors  [predicted-killer-failed] <- scheduler::tests::the_staleness_is_read_once_per_tick_for_managers_only_and_a_failing_read_never_fails_a_fire
+RED       staleness-failure-says-nothing  [predicted-killer-failed] <- scheduler::tests::the_staleness_is_read_once_per_tick_for_managers_only_and_a_failing_read_never_fails_a_fire
+RED       no-due-reread-after-the-read  [predicted-killer-failed] <- scheduler::tests::a_schedule_another_pass_claimed_during_the_staleness_read_is_not_started_again
+RED       any-creator-is-human  [predicted-killer-failed] <- scheduler::tests::only_a_schedule_a_human_created_vouches_for_the_human
+RED       next-fire-from-the-epoch  [predicted-killer-failed] <- scheduler::tests::a_due_schedule_starts_its_session_claims_its_slot_and_files_one_fired_event
+RED       reconcile-treats-a-disabled-schedule-as-missed  [predicted-killer-failed] <- scheduler::tests::the_boot_reconcile_skips_a_missed_slot_and_records_it_for_an_enabled_schedule_only
+RED       reconcile-records-a-disabled-miss  [predicted-killer-failed] <- scheduler::tests::the_boot_reconcile_skips_a_missed_slot_and_records_it_for_an_enabled_schedule_only
+EXIT=0
+TREE AFTER
+tree-hash-1 (sha1 of git ls-files -s): 2977f3cb5028a39df7f7e9976cd85965221eda06
+tree-hash-2 (sha256 of sorted per-file sha256 of crates/**/*.rs): 028a7a01be52aa6a70df72b058cfc217fb724ce9e410cd1d94ce8c6f3ef15dbd
+GIT-DIFF-LINES=0
+EXIT=0

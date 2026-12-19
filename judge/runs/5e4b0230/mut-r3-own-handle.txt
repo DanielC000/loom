@@ -1,0 +1,15 @@
+RAM-GATE FreePhysicalMemory=2451240KB min=524288KB waited=0s at 2026-12-09T12:58:49.435Z
+judgebox run, commit 9f079b82924b55a1a7712c201571bd438b7dd09b tree 99461186a738862bbd83322569e4e5e6fde79466 (card 5e4b0230, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout -k 30 7200 nice -n 10 node judge/runs/5e4b0230/mutate.mjs judge/runs/5e4b0230/mutants-r2-own-handle.json m6660
+MEM MemAvailable: 11326928 kB
+== control (unmutated): loom a_start_task_that_fails_while_another_run_holds_the_id  ran=1 failed=0
+== m6660 a-join-error-reports-any-live-slot-of-the-id-as-this-starts-run  file=crates/loom/src/start.rs  filter=a_start_task_that_fails_while_another_run_holds_the_id
+-  Err(error) => match registered.get() {
++  Err(error) => match self.registry.get(&session_id).as_ref() {
+m6660 KILLED ran=1 failed=1
+test start::tests::a_start_task_that_fails_while_another_run_holds_the_id_does_not_report_that_run_as_its_own ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 375 filtered out; finished in 0.20s
+thread 'start::tests::a_start_task_that_fails_while_another_run_holds_the_id_does_not_report_that_run_as_its_own' (3587220) panicked at crates/loom/src/start/tests.rs:403:36:
+thread 'start::tests::a_start_task_that_fails_while_another_run_holds_the_id_does_not_report_that_run_as_its_own' (3587220) panicked at crates/loom/src/start/tests.rs:404:69:
+EXIT-mutants=0
+EXIT=0

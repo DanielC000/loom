@@ -1,0 +1,46 @@
+RAM-GATE FreePhysicalMemory=30316872KB min=524288KB waited=0s at 2026-12-19T08:05:23.476Z
+judgebox run, commit 0b6a505ab026e6130a2c3ac21f9c2b83748c571b tree 6a70a92b8b6a177e4476a1ad7c7388ef801c45eb (card 2ed7a0d0, leg loom-dropped, fresh git archive via box-cargo-leg.sh, --locked, nice 10)
+DISK-FREE-KB 89484636
+MEM MemAvailable: 11262724 kB
+   Compiling loom-fspath v0.0.0 (<home>/loom-judge/2ed7a0d0-loom-dropped-0b6a505ab026/crates/loom-fspath)
+   Compiling loom-pty v0.0.0 (<home>/loom-judge/2ed7a0d0-loom-dropped-0b6a505ab026/crates/loom-pty)
+   Compiling loom-sqlite-handle v0.0.0 (<home>/loom-judge/2ed7a0d0-loom-dropped-0b6a505ab026/crates/loom-sqlite-handle)
+   Compiling loom-authz v0.0.0 (<home>/loom-judge/2ed7a0d0-loom-dropped-0b6a505ab026/crates/loom-authz)
+   Compiling loom-contract v0.0.0 (<home>/loom-judge/2ed7a0d0-loom-dropped-0b6a505ab026/crates/loom-contract)
+   Compiling loom v0.0.0 (<home>/loom-judge/2ed7a0d0-loom-dropped-0b6a505ab026/crates/loom)
+   Compiling loom-session v0.0.0 (<home>/loom-judge/2ed7a0d0-loom-dropped-0b6a505ab026/crates/loom-session)
+   Compiling loom-skills v0.0.0 (<home>/loom-judge/2ed7a0d0-loom-dropped-0b6a505ab026/crates/loom-skills)
+   Compiling loom-setup-host v0.0.0 (<home>/loom-judge/2ed7a0d0-loom-dropped-0b6a505ab026/crates/loom-setup-host)
+   Compiling loom-store v0.0.0 (<home>/loom-judge/2ed7a0d0-loom-dropped-0b6a505ab026/crates/loom-store)
+   Compiling loom-keys v0.0.0 (<home>/loom-judge/2ed7a0d0-loom-dropped-0b6a505ab026/crates/loom-keys)
+   Compiling loom-engine v0.0.0 (<home>/loom-judge/2ed7a0d0-loom-dropped-0b6a505ab026/crates/loom-engine)
+   Compiling loom-mcp v0.0.0 (<home>/loom-judge/2ed7a0d0-loom-dropped-0b6a505ab026/crates/loom-mcp)
+   Compiling loom-gateway v0.0.0 (<home>/loom-judge/2ed7a0d0-loom-dropped-0b6a505ab026/crates/loom-gateway)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3m 21s
+     Running unittests src/lib.rs (<home>/loom-judge/2ed7a0d0-target/debug/deps/loom-d4c6d81e9ff8f20a)
+
+running 1 test
+test resume::tests::a_caller_that_is_dropped_after_the_flip_still_gets_its_session_started_and_its_bookkeeping_done ... FAILED
+
+failures:
+
+---- resume::tests::a_caller_that_is_dropped_after_the_flip_still_gets_its_session_started_and_its_bookkeeping_done stdout ----
+
+thread 'resume::tests::a_caller_that_is_dropped_after_the_flip_still_gets_its_session_started_and_its_bookkeeping_done' (279727) panicked at crates/loom/src/resume/tests.rs:714:5:
+assertion `left == right` failed
+  left: ("live", None, "dead")
+ right: ("live", None, "resumable")
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    resume::tests::a_caller_that_is_dropped_after_the_flip_still_gets_its_session_started_and_its_bookkeeping_done
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1320 filtered out; finished in 32.03s
+
+error: test failed, to rerun pass `-p loom --lib`
+error: 1 target failed:
+    `-p loom --lib`
+EXIT-loom-dropped=101
+EXIT-leg-loom-dropped=101
+EXIT=101

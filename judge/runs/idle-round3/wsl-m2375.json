@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m2375-a-taskless-child-is-told-it-has-a-task-in-its-notice",
+  "firstPass": "killed",
+  "scenario": "idle-notice-for-a-taskless-child-of-a-manager-that-a-boot-demoted-from-the-retired-operator-role-says-it-has-no-card",
+  "check": "one notice for each role-less child and no spawn-broken notice for any -- expected [[1,false]] got [[0,false]]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "one notice for each role-less child and no spawn-broken notice for any -- expected [[1,false]] got [[0,false]]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "one notice for each role-less child and no spawn-broken notice for any -- expected [[1,false]] got [[0,false]]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "9cbc14935422315eac5f1390445e0bad2351c4d4",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-22T19:29:10.425Z"
+ }
+]

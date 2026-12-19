@@ -1,0 +1,14 @@
+[
+ {
+  "id": "m7727-a-message-sent-to-a-parked-idle-session-is-typed-at-once",
+  "firstPass": "survived",
+  "scenario": null,
+  "check": null,
+  "error": null,
+  "confirmation": null,
+  "judgeSha": "8b76b1f1f93e4a2b1103365862c6ca8ce4649f72",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-17T03:59:03.779Z"
+ }
+]

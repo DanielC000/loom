@@ -1,0 +1,16 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  pty-worker-report-held-behind-a-recycling-manager-reaches-its-successor-once-after-the-successors-kickoff-turn-ends-and-the-retired-manager-never  a worker report queued behind a busy manager that then recycles is delivered once to the successor, as its own turn after the successor's kickoff turn ended, together with a held human composer line (also once); the retired manager's prompts do not carry it once its engine exited (no mutant kills that last check)  (11 checks, 43644ms)
+        x the report reached the successor exactly once -- expected 1 got 2
+        x the report is a turn of its own after the successor's kickoff turn ended, not part of the kickoff -- {"reportTurns":[0,2],"first":"[loom:worker-report] worker 9dfd5024-372d-40ed-aa29-51a7c3fe6fac (task dea52d1d-2c04-4389-ac99-aed3320e5510) — done: REPORT-HELD-ACROSS-RECYCLE-JUDGE | ctx: unknown | auto-retired (declared no-op done"}
+        x no byte of the report reached the retired manager's terminal, read once its engine had exited (its sleep command, in the same log, is the control) -- expected [false,true] got [true,true]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 11 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:12695) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] pty-worker-report-held-behind-a-recycling-manager-reaches-its-successor-once-after-the-successors-kickoff-turn-ends-and-the-retired-manager-never: kept /tmp/judge-failures/pty-worker-report-held-behind-a-recycling-manager-reaches-its-successor-once-aft-1795907057347.log
+
+EXIT=1

@@ -1,0 +1,6 @@
+collected 25 files into <home>\.loom\tmp\scratch\243d946c-bab8-4fba-93e5-837c9bdef87a/col-m
+linux-m00-control-identity	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=302b6166cea42f6c01b91e949fd97dba0df5008a	run=unset.unset
+linux-m7289-solo-guard-normalises-only-the-projects-path-noop-order-r39	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=302b6166cea42f6c01b91e949fd97dba0df5008a	run=unset.unset
+linux-m7290-solo-guard-normalises-only-the-callers-path-noop-order-r39	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=302b6166cea42f6c01b91e949fd97dba0df5008a	run=unset.unset
+linux-m7291-rebind-reset-compares-the-raw-repopath-strings-r39	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=302b6166cea42f6c01b91e949fd97dba0df5008a	run=unset.unset
+EXIT=0

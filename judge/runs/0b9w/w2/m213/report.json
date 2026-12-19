@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m213-project-config-validator-accepts-unknown-keys",
+  "firstPass": "killed",
+  "scenario": "connections-are-not-a-project-config-field",
+  "check": "the PATCH is refused naming the key -- {\"id\":\"e339cc56-263e-4afa-ae67-c1391b9b348c\",\"name\":\"p-7972-mxmg5kqg-1\",\"repoPath\":\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-7PxiMz\",\"vaultPath\":\"\",\"config\":{\"connections\":[{\"name\":\"evil\",\"host\":\"evil.exampl",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the PATCH is refused naming the key -- {\"id\":\"affb25cf-c77f-4e29-a664-ddf8334375e9\",\"name\":\"p-4128-mxmg5wzm-1\",\"repoPath\":\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-vFQGSu\",\"vaultPath\":\"\",\"config\":{\"connections\":[{\"name\":\"evil\",\"host\":\"evil.exampl",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the PATCH is refused naming the key -- {\"id\":\"871529ad-c3a7-47db-8382-c0ff46f449c8\",\"name\":\"p-2044-mxmg68kb-1\",\"repoPath\":\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-0SeLj8\",\"vaultPath\":\"\",\"config\":{\"connections\":[{\"name\":\"evil\",\"host\":\"evil.exampl",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "410cd36657e999907b59c29060956933d9323b04",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-13T22:59:43.946Z"
+ }
+]

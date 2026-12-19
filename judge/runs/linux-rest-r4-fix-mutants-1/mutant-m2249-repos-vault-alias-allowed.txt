@@ -1,0 +1,14 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  rest-project-repos-registry-round-trips-and-refuses-bad-entries-on-create-update-and-init  the human project create and update routes store a repos registry with per-entry gate settings and answer it back, default it to empty, and refuse a non-repo or relative path, the reserved or malformed keys, duplicates, a case-only twin, a path that aliases the project's own repo, vault or another entry, and a bad per-entry gate setting, each with a 400 naming the rule and no project written  (22 checks, 1544ms)
+        x (A3c-A10) every bad registry is a 400 naming its rule and creates no project -- expected [] got [["A9 a path aliasing the vault path",400,"got \"vaultPath equals/aliases the code repo at /tmp/ljr-Bx1fMz — the vault auto-committer would commit into the code repo\"",true]]
+        x (A12b) an update whose entry aliases the project's vault is a 400 naming the vault alias rule and the registry is unchanged -- expected [400,true,2] got [400,false,2]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 22 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+
+--- stderr ---
+(node:7205) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

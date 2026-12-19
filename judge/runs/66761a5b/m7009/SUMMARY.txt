@@ -1,0 +1,6 @@
+sourceTree=4294a1f85a7bf2a499a6b51d829576a6bf8f728a
+completeness=UNCHECKED, a --tree run has no request to plan from
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+windows-cargo	EXIT=101	tests=0 passed, 1 failed, 0 ignored	failedTests=a_cmd_program_runs_and_its_child_sees_the_exact_argv	fileSymlink=ok	dirSymlink=ok	junction=ok	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=84ee56dea3b21d06f103588669ab0fb98b66f090	run=48717578730.1

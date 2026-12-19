@@ -1,0 +1,21 @@
+RAM-GATE FreePhysicalMemory=1997908KB min=524288KB waited=1s at 2026-12-08T11:46:17.433Z
+judgebox run, commit e02e36b465156e648178a9933374b7323c8e0296 tree 0c86cf00ac19750c35900f5109d5a89770e67d84 (card fa1ec761, leg mutants-loom, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: for f in crates/loom-engine/src/env.rs crates/loom-engine/src/env_warnings.rs; do tr -d '\r' < $f > $f.lf && mv $f.lf $f; done; LOOM_TEST_NO_SKIP=1 timeout 1500 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/fa1ec761/mutants-loom.json 
+MEM MemAvailable: 11115016 kB
+== control (unmutated): loom lib spawn_env::tests  ran=25 failed=0
+== m6419 the-spawn-env-debug-prints-the-values  file=crates/loom-engine/src/env.rs  filter=spawn_env::tests
+-  .map(|(name, _)| name.as_str())
++  .map(|(_, value)| value.as_str())
+m6419 KILLED ran=25 failed=1
+test spawn_env::tests::a_spawn_env_never_prints_a_secret_in_debug_and_has_no_whole_value_equality ... FAILED
+test result: FAILED. 24 passed; 1 failed; 0 ignored; 0 measured; 59 filtered out; finished in 0.00s
+thread 'spawn_env::tests::a_spawn_env_never_prints_a_secret_in_debug_and_has_no_whole_value_equality' (3340578) panicked at crates/loom/src/spawn_env/tests.rs:123:9:
+== m6432 a-dropped-unspawnable-entry-has-no-log-line  file=crates/loom-engine/src/env_warnings.rs  filter=spawn_env::tests
+-  for key in &notes.dropped_invalid_session_env {
++  for key in notes.dropped_invalid_session_env.iter().take(0) {
+m6432 KILLED ran=25 failed=1
+test spawn_env::tests::the_log_lines_for_a_session_env_entry_the_spawn_drops_never_carry_its_value ... FAILED
+test result: FAILED. 24 passed; 1 failed; 0 ignored; 0 measured; 59 filtered out; finished in 0.00s
+thread 'spawn_env::tests::the_log_lines_for_a_session_env_entry_the_spawn_drops_never_carry_its_value' (3341128) panicked at crates/loom/src/spawn_env/tests.rs:139:5:
+EXIT-mutants-loom=0
+EXIT=0

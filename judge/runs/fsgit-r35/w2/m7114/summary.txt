@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=13625736KB min=2621440KB waited=3s at 2026-12-12T15:23:32.557Z
+OK   m7114-tracked-claude-edit-is-noise-r35  exit=1  killed (rule-3 confirmed) by boot-reconcile-classifies-a-stopped-worktree-by-the-shape-of-its-git-status: x the workers with a tracked edit, a mixed tree and a tracked .claude edit keep their directory and their branch -- expected [[true,true,true],[true,t  226s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

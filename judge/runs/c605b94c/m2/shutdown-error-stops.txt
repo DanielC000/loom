@@ -1,0 +1,12 @@
+RAM-GATE FreePhysicalMemory=1294052KB min=524288KB waited=0s at 2026-12-05T22:48:50.828Z
+mutant shutdown-error-stops: file=crates/loom-gateway/src/listener/drain.rs filter=listener:: fleet::
+find:    let _ = stream.shutdown().await;
+replace: if stream.shutdown().await.is_err() { return Ended::Error; }
+find-count=1
+test listener::drain::tests::a_failed_shutdown_still_reads_what_the_peer_sends_until_it_closes ... FAILED
+thread 'listener::drain::tests::a_failed_shutdown_still_reads_what_the_peer_sends_until_it_closes' (2929559) panicked at crates/loom-gateway/src/listener/drain.rs:241:9:
+test result: FAILED. 60 passed; 1 failed; 0 ignored; 0 measured; 240 filtered out; finished in 3.28s
+error: test failed, to rerun pass `-p loom-gateway --lib`
+CARGO-EXIT=101
+restored-diff=none
+EXIT=0

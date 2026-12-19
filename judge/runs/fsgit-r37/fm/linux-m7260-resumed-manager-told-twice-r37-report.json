@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7260-resumed-manager-told-twice-r37",
+  "firstPass": "killed",
+  "scenario": "boot-filed-first-sight-defer-notice-reaches-a-manager-resumed-at-boot-on-its-first-engine-mcp-call-and-only-once",
+  "check": "after the boot check finished the full notice text appeared in the manager's stdin exactly once, read after a later marker line had arrived -- expected [\"4\",true,1] got [\"4\",true,2]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "after the boot check finished the full notice text appeared in the manager's stdin exactly once, read after a later marker line had arrived -- expected [\"4\",true,1] got [\"4\",true,2]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "after the boot check finished the full notice text appeared in the manager's stdin exactly once, read after a later marker line had arrived -- expected [\"4\",true,1] got [\"4\",true,2]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "903087f13bf35ba2ab1698b92b730ca68b5e41ae",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-13T05:28:13.788Z"
+ }
+]

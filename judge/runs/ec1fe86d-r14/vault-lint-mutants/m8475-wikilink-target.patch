@@ -1,0 +1,13 @@
+diff --git a/packages/daemon/assets/vault-lint.mjs b/packages/daemon/assets/vault-lint.mjs
+index b85a7f0cd..2cd98af46 100644
+--- a/packages/daemon/assets/vault-lint.mjs
++++ b/packages/daemon/assets/vault-lint.mjs
+@@ -98,7 +98,7 @@ function checkBrokenWikilinks(content, vaultPath) {
+   for (const t of targets) {
+     const key = t.replace(/\\/g, "/").replace(/\.md$/i, "").toLowerCase();
+     const base = key.split("/").pop();
+-    if (!keys.has(key) && !keys.has(base)) broken.push(t);
++    if (false) broken.push(t);
+   }
+   return broken.length ? [`broken wikilink(s): ${[...new Set(broken)].map((t) => `[[${t}]]`).join(", ")}`] : [];
+ }

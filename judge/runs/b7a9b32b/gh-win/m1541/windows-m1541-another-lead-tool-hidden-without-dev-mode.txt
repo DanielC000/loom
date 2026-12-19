@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=13739428KB min=2621440KB waited=3s at 2026-12-04T21:45:12.854Z
+OK   m1541-another-lead-tool-hidden-without-dev-mode  exit=1  killed (rule-3 confirmed) by mcp-end-user-lead-surface-is-the-dev-surface-minus-daemon-restart: x (1) the missing tools against the dev surface minus daemon_restart -- expected [] got ["agent_clone"]  50s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

@@ -1,0 +1,612 @@
+RAM-GATE FreePhysicalMemory=13108896KB min=2621440KB waited=3s at 2026-12-19T10:23:32.206Z
+    Updating crates.io index
+ Downloading crates ...
+  Downloaded ctr v0.9.2
+  Downloaded const-oid v0.10.3
+  Downloaded atomic-waker v1.1.2
+  Downloaded ref-cast v1.0.27
+  Downloaded cpufeatures v0.3.1
+  Downloaded asn1-rs-impl v0.2.0
+  Downloaded crypto-common v0.1.7
+  Downloaded futures-core v0.3.34
+  Downloaded polyval v0.6.2
+  Downloaded rand_core v0.9.5
+  Downloaded generic-array v0.14.7
+  Downloaded http-body v1.1.0
+  Downloaded opaque-debug v0.3.1
+  Downloaded potential_utf v0.1.6
+  Downloaded writeable v0.6.4
+  Downloaded ghash v0.5.1
+  Downloaded itoa v1.0.19
+  Downloaded futures-macro v0.3.34
+  Downloaded futures-task v0.3.34
+  Downloaded powerfmt v0.2.1
+  Downloaded zerofrom-derive v0.1.8
+  Downloaded inout v0.1.4
+  Downloaded futures-io v0.3.34
+  Downloaded lazy_static v1.5.1
+  Downloaded percent-encoding v2.3.2
+  Downloaded yoke-derive v0.8.4
+  Downloaded ppv-lite86 v0.2.21
+  Downloaded rand_chacha v0.9.0
+  Downloaded thiserror v2.0.21
+  Downloaded cpufeatures v0.2.17
+  Downloaded rusticata-macros v4.1.0
+  Downloaded sha1 v0.10.7
+  Downloaded ref-cast-impl v1.0.27
+  Downloaded stable_deref_trait v1.2.1
+  Downloaded tower-service v0.3.3
+  Downloaded serde_urlencoded v0.7.1
+  Downloaded thread_local v1.1.10
+  Downloaded cfg-if v1.0.5
+  Downloaded windows-numerics v0.3.1
+  Downloaded sync_wrapper v1.0.2
+  Downloaded utf8_iter v1.1.0
+  Downloaded block-buffer v0.10.4
+  Downloaded equivalent v1.0.3
+  Downloaded time-core v0.1.9
+  Downloaded subtle v2.6.1
+  Downloaded tower-layer v0.3.3
+  Downloaded universal-hash v0.5.1
+  Downloaded pkg-config v0.3.34
+  Downloaded pin-project-lite v0.2.17
+  Downloaded quote v1.0.47
+  Downloaded pastey v0.2.3
+  Downloaded pem v4.0.0
+  Downloaded windows-link v0.2.1
+  Downloaded yoke v0.8.4
+  Downloaded windows-collections v0.3.2
+  Downloaded zerofrom v0.1.8
+  Downloaded dyn-clone v1.0.20
+  Downloaded rand_core v0.10.1
+  Downloaded schemars_derive v1.2.3
+  Downloaded untrusted v0.9.0
+  Downloaded utf_types v1.0.0
+  Downloaded zerovec-derive v0.11.7
+  Downloaded serde_path_to_error v0.1.20
+  Downloaded matchers v0.2.0
+  Downloaded num-conv v0.2.2
+  Downloaded tokio-macros v2.7.2
+  Downloaded sse-stream v0.2.6
+  Downloaded tokio-rustls v0.26.6
+  Downloaded zmij v1.0.23
+  Downloaded synstructure v0.13.2
+  Downloaded tokio-tungstenite v0.29.0
+  Downloaded tracing-log v0.2.0
+  Downloaded shlex v2.0.1
+  Downloaded slab v0.4.12
+  Downloaded thiserror-impl v2.0.21
+  Downloaded synstructure v0.14.0
+  Downloaded yasna v0.6.0
+  Downloaded windows-future v0.3.2
+  Downloaded windows-interface v0.59.3
+  Downloaded tinystr v0.8.5
+  Downloaded serde_derive_internals v0.30.0
+  Downloaded sha2 v0.11.1
+  Downloaded smallvec v1.16.5
+  Downloaded time-macros v0.2.32
+  Downloaded tokio-stream v0.1.19
+  Downloaded tracing-attributes v0.1.31
+  Downloaded unicode-ident v1.0.27
+  Downloaded block-buffer v0.12.1
+  Downloaded httpdate v1.0.3
+  Downloaded ryu v1.0.23
+  Downloaded zeroize v1.9.2
+  Downloaded proc-macro2 v1.0.107
+  Downloaded rustls-pki-types v1.16.0
+  Downloaded serde_derive v1.0.229
+  Downloaded socket2 v0.6.5
+  Downloaded rcgen v0.14.11
+  Downloaded tinyvec v1.13.3
+  Downloaded tracing-core v0.1.36
+  Downloaded unicode-general-category v1.1.0
+  Downloaded serde_core v1.0.229
+  Downloaded sharded-slab v0.1.7
+  Downloaded futures-sink v0.3.34
+  Downloaded x509-parser v0.18.1
+  Downloaded rustls-webpki v0.103.17
+  Downloaded zerotrie v0.2.5
+  Downloaded schemars v1.2.3
+  Downloaded serde v1.0.229
+  Downloaded tungstenite v0.29.0
+  Downloaded url v2.5.8
+  Downloaded rand v0.9.5
+  Downloaded typenum v1.20.1
+  Downloaded tower v0.5.3
+  Downloaded rand v0.10.4
+  Downloaded zerovec v0.11.9
+  Downloaded unicode-normalization v0.1.24
+  Downloaded serde_json v1.0.154
+  Downloaded tokio-util v0.7.20
+  Downloaded tracing-subscriber v0.3.23
+  Downloaded rusqlite v0.43.0
+  Downloaded time v0.3.55
+  Downloaded zerocopy v0.8.66
+  Downloaded syn v3.0.10
+  Downloaded syn v2.0.119
+  Downloaded rustls v0.23.47
+  Downloaded sysinfo v0.40.5
+  Downloaded idna_adapter v1.2.2
+  Downloaded regex-syntax v0.8.11
+  Downloaded tracing v0.1.44
+  Downloaded regex-automata v0.4.18
+  Downloaded rmcp v3.10.0
+  Downloaded tokio v1.54.1
+  Downloaded winapi v0.3.9
+  Downloaded aead v0.5.2
+  Downloaded crypto-common v0.2.2
+  Downloaded ring v0.17.14
+  Downloaded form_urlencoded v1.2.2
+  Downloaded fallible-streaming-iterator v0.1.9
+  Downloaded autocfg v1.5.1
+  Downloaded windows-result v0.4.1
+  Downloaded windows-implement v0.60.2
+  Downloaded version_check v0.9.5
+  Downloaded windows-threading v0.2.1
+  Downloaded digest v0.10.7
+  Downloaded displaydoc v0.2.7
+  Downloaded find-msvc-tools v0.1.15
+  Downloaded http-body-util v0.1.5
+  Downloaded mime v0.3.18
+  Downloaded nu-ansi-term v0.50.3
+  Downloaded fallible-iterator v0.3.0
+  Downloaded num-integer v0.1.47
+  Downloaded futures-executor v0.3.34
+  Downloaded bit-vec v0.9.1
+  Downloaded asn1-rs-derive v0.6.0
+  Downloaded axum-core v0.5.6
+  Downloaded async-trait v0.1.92
+  Downloaded data-encoding v2.11.1
+  Downloaded foldhash v0.2.0
+  Downloaded digest v0.11.3
+  Downloaded cipher v0.4.4
+  Downloaded anyhow v1.0.104
+  Downloaded futures-channel v0.3.34
+  Downloaded litemap v0.8.3
+  Downloaded hybrid-array v0.4.15
+  Downloaded hashlink v0.12.2
+  Downloaded oid-registry v0.8.1
+  Downloaded once_cell v1.21.4
+  Downloaded deranged v0.5.9
+  Downloaded windows-strings v0.5.1
+  Downloaded windows-core v0.62.2
+  Downloaded getrandom v0.2.17
+  Downloaded chacha20 v0.10.2
+  Downloaded bitflags v2.13.2
+  Downloaded log v0.4.35
+  Downloaded getrandom v0.3.4
+  Downloaded matchit v0.8.4
+  Downloaded getrandom v0.4.3
+  Downloaded httparse v1.10.1
+  Downloaded num-traits v0.2.19
+  Downloaded futures v0.3.34
+  Downloaded icu_provider v2.4.0
+  Downloaded asn1-rs v0.7.2
+  Downloaded der-parser v10.0.0
+  Downloaded bytes v1.12.1
+  Downloaded icu_locale_core v2.4.0
+  Downloaded icu_normalizer_data v2.4.0
+  Downloaded uuid v1.29.2
+  Downloaded base64 v0.22.1
+  Downloaded icu_collections v2.4.0
+  Downloaded minimal-lexical v0.2.1
+  Downloaded base64 v0.23.1
+  Downloaded num-bigint v0.4.8
+  Downloaded indexmap v2.14.2
+  Downloaded memchr v2.8.3
+  Downloaded mio v1.2.5
+  Downloaded nom v7.1.3
+  Downloaded hyper-util v0.1.21
+  Downloaded ntapi v0.4.3
+  Downloaded aes v0.8.4
+  Downloaded aes-gcm v0.10.3
+  Downloaded cc v1.11.2
+  Downloaded icu_properties v2.4.0
+  Downloaded http v1.5.0
+  Downloaded hashbrown v0.17.1
+  Downloaded axum v0.8.9
+  Downloaded hyper v1.12.0
+  Downloaded futures-util v0.3.34
+  Downloaded idna v1.1.0
+  Downloaded aho-corasick v1.1.5
+  Downloaded icu_properties_data v2.4.0
+  Downloaded chrono v0.4.45
+  Downloaded vcpkg v0.2.15
+  Downloaded icu_normalizer v2.4.0
+  Downloaded libc v0.2.191
+  Downloaded windows-sys v0.61.2
+  Downloaded libsqlite3-sys v0.40.0
+  Downloaded windows v0.62.2
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling windows-link v0.2.1
+   Compiling cfg-if v1.0.5
+   Compiling typenum v1.20.1
+   Compiling pin-project-lite v0.2.17
+   Compiling itoa v1.0.19
+   Compiling bytes v1.12.1
+   Compiling version_check v0.9.5
+   Compiling stable_deref_trait v1.2.1
+   Compiling windows-sys v0.61.2
+   Compiling generic-array v0.14.7
+   Compiling memchr v2.8.3
+   Compiling syn v3.0.10
+   Compiling syn v2.0.119
+   Compiling serde_core v1.0.229
+   Compiling smallvec v1.16.5
+   Compiling foldhash v0.2.0
+   Compiling shlex v2.0.1
+   Compiling find-msvc-tools v0.1.15
+   Compiling futures-core v0.3.34
+   Compiling cc v1.11.2
+   Compiling hashbrown v0.17.1
+   Compiling socket2 v0.6.5
+   Compiling synstructure v0.14.0
+   Compiling mio v1.2.5
+   Compiling crypto-common v0.1.7
+   Compiling once_cell v1.21.4
+   Compiling serde v1.0.229
+   Compiling writeable v0.6.4
+   Compiling utf_types v1.0.0
+   Compiling litemap v0.8.3
+   Compiling icu_normalizer_data v2.4.0
+   Compiling utf8_iter v1.1.0
+   Compiling autocfg v1.5.1
+   Compiling zmij v1.0.23
+   Compiling icu_properties_data v2.4.0
+   Compiling tracing-core v0.1.36
+   Compiling equivalent v1.0.3
+   Compiling zerofrom-derive v0.1.8
+   Compiling yoke-derive v0.8.4
+   Compiling zerovec-derive v0.11.7
+   Compiling displaydoc v0.2.7
+   Compiling tokio-macros v2.7.2
+   Compiling serde_derive v1.0.229
+   Compiling num-traits v0.2.19
+   Compiling zerofrom v0.1.8
+   Compiling serde_json v1.0.154
+   Compiling yoke v0.8.4
+   Compiling zerovec v0.11.9
+   Compiling zerotrie v0.2.5
+   Compiling tokio v1.54.1
+   Compiling thiserror v2.0.21
+   Compiling tinystr v0.8.5
+   Compiling potential_utf v0.1.6
+   Compiling icu_collections v2.4.0
+   Compiling icu_locale_core v2.4.0
+   Compiling thiserror-impl v2.0.21
+   Compiling icu_provider v2.4.0
+   Compiling indexmap v2.14.2
+   Compiling tracing-attributes v0.1.31
+   Compiling http v1.5.0
+   Compiling futures-sink v0.3.34
+   Compiling percent-encoding v2.3.2
+   Compiling form_urlencoded v1.2.2
+   Compiling futures-channel v0.3.34
+   Compiling icu_properties v2.4.0
+   Compiling icu_normalizer v2.4.0
+   Compiling tracing v0.1.44
+   Compiling futures-macro v0.3.34
+   Compiling slab v0.4.12
+   Compiling cpufeatures v0.2.17
+   Compiling getrandom v0.3.4
+   Compiling futures-io v0.3.34
+   Compiling futures-task v0.3.34
+   Compiling chrono v0.4.45
+   Compiling idna_adapter v1.2.2
+   Compiling unicode-general-category v1.1.0
+   Compiling futures-util v0.3.34
+   Compiling zeroize v1.9.2
+   Compiling idna v1.1.0
+   Compiling http-body v1.1.0
+   Compiling hybrid-array v0.4.15
+   Compiling getrandom v0.4.3
+   Compiling tinyvec v1.13.3
+   Compiling zerocopy v0.8.66
+   Compiling subtle v2.6.1
+   Compiling rand_core v0.10.1
+   Compiling unicode-normalization v0.1.24
+   Compiling url v2.5.8
+   Compiling ring v0.17.14
+   Compiling cpufeatures v0.3.1
+   Compiling loom-fspath v0.0.0 (D:\a\loom\loom\crates\loom-fspath)
+   Compiling vcpkg v0.2.15
+   Compiling pkg-config v0.3.34
+   Compiling httparse v1.10.1
+   Compiling loom-contract v0.0.0 (D:\a\loom\loom\crates\loom-contract)
+   Compiling libsqlite3-sys v0.40.0
+   Compiling crypto-common v0.2.2
+   Compiling block-buffer v0.12.1
+   Compiling inout v0.1.4
+   Compiling tower-service v0.3.3
+   Compiling base64 v0.23.1
+   Compiling const-oid v0.10.3
+   Compiling digest v0.11.3
+   Compiling cipher v0.4.4
+   Compiling ppv-lite86 v0.2.21
+   Compiling universal-hash v0.5.1
+   Compiling http-body-util v0.1.5
+   Compiling rand_core v0.9.5
+   Compiling block-buffer v0.10.4
+   Compiling getrandom v0.2.17
+   Compiling untrusted v0.9.0
+   Compiling ref-cast v1.0.27
+   Compiling log v0.4.35
+   Compiling opaque-debug v0.3.1
+   Compiling polyval v0.6.2
+   Compiling digest v0.10.7
+   Compiling rand_chacha v0.9.0
+   Compiling sha2 v0.11.1
+   Compiling uuid v1.29.2
+   Compiling rustls-pki-types v1.16.0
+   Compiling ref-cast-impl v1.0.27
+   Compiling serde_derive_internals v0.30.0
+   Compiling hashlink v0.12.2
+   Compiling fallible-iterator v0.3.0
+   Compiling fallible-streaming-iterator v0.1.9
+   Compiling bitflags v2.13.2
+   Compiling rand v0.9.5
+   Compiling sha1 v0.10.7
+   Compiling schemars_derive v1.2.3
+   Compiling ghash v0.5.1
+   Compiling aes v0.8.4
+   Compiling rusqlite v0.43.0
+   Compiling ctr v0.9.2
+   Compiling futures-executor v0.3.34
+   Compiling chacha20 v0.10.2
+   Compiling aead v0.5.2
+   Compiling serde_path_to_error v0.1.20
+   Compiling dyn-clone v1.0.20
+   Compiling atomic-waker v1.1.2
+   Compiling data-encoding v2.11.1
+   Compiling httpdate v1.0.3
+   Compiling rmcp v3.10.0
+   Compiling sync_wrapper v1.0.2
+   Compiling rustls v0.23.47
+   Compiling tower-layer v0.3.3
+   Compiling schemars v1.2.3
+   Compiling tungstenite v0.29.0
+   Compiling hyper v1.12.0
+   Compiling loom-sqlite-handle v0.0.0 (D:\a\loom\loom\crates\loom-sqlite-handle)
+   Compiling aes-gcm v0.10.3
+   Compiling rand v0.10.4
+   Compiling futures v0.3.34
+   Compiling rustls-webpki v0.103.17
+   Compiling sse-stream v0.2.6
+   Compiling tokio-util v0.7.20
+   Compiling loom-pty v0.0.0 (D:\a\loom\loom\crates\loom-pty)
+   Compiling tokio-stream v0.1.19
+   Compiling async-trait v0.1.92
+   Compiling windows-interface v0.59.3
+   Compiling windows-implement v0.60.2
+   Compiling windows-strings v0.5.1
+   Compiling windows-result v0.4.1
+   Compiling mime v0.3.18
+   Compiling ryu v1.0.23
+   Compiling regex-syntax v0.8.11
+   Compiling pastey v0.2.3
+   Compiling serde_urlencoded v0.7.1
+   Compiling axum-core v0.5.6
+   Compiling windows-core v0.62.2
+   Compiling regex-automata v0.4.18
+   Compiling hyper-util v0.1.21
+   Compiling loom-keys v0.0.0 (D:\a\loom\loom\crates\loom-keys)
+   Compiling tokio-tungstenite v0.29.0
+   Compiling loom-store v0.0.0 (D:\a\loom\loom\crates\loom-store)
+   Compiling tower v0.5.3
+   Compiling loom-skills v0.0.0 (D:\a\loom\loom\crates\loom-skills)
+   Compiling loom-setup-host v0.0.0 (D:\a\loom\loom\crates\loom-setup-host)
+   Compiling lazy_static v1.5.1
+   Compiling base64 v0.22.1
+   Compiling matchit v0.8.4
+   Compiling sharded-slab v0.1.7
+   Compiling axum v0.8.9
+   Compiling tokio-rustls v0.26.6
+   Compiling matchers v0.2.0
+   Compiling loom-engine v0.0.0 (D:\a\loom\loom\crates\loom-engine)
+   Compiling loom-mcp v0.0.0 (D:\a\loom\loom\crates\loom-mcp)
+   Compiling tracing-log v0.2.0
+   Compiling nu-ansi-term v0.50.3
+   Compiling thread_local v1.1.10
+   Compiling winapi v0.3.9
+   Compiling loom-authz v0.0.0 (D:\a\loom\loom\crates\loom-authz)
+   Compiling tracing-subscriber v0.3.23
+   Compiling windows-threading v0.2.1
+   Compiling ntapi v0.4.3
+   Compiling libc v0.2.191
+   Compiling windows-future v0.3.2
+   Compiling loom-gateway v0.0.0 (D:\a\loom\loom\crates\loom-gateway)
+   Compiling windows-numerics v0.3.1
+   Compiling windows-collections v0.3.2
+   Compiling anyhow v1.0.104
+   Compiling windows v0.62.2
+   Compiling loom v0.0.0 (D:\a\loom\loom\crates\loom)
+   Compiling loom-session v0.0.0 (D:\a\loom\loom\crates\loom-session)
+   Compiling num-conv v0.2.2
+   Compiling time-core v0.1.9
+   Compiling powerfmt v0.2.1
+   Compiling deranged v0.5.9
+   Compiling time v0.3.55
+   Compiling pem v4.0.0
+   Compiling yasna v0.6.0
+   Compiling rcgen v0.14.11
+   Compiling sysinfo v0.40.5
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2m 10s
+     Running unittests src\lib.rs (target\debug\deps\loom-4d47707352051112.exe)
+
+running 1 test
+test boot::tests::the_key_write_is_retried_as_often_as_the_environments_retry_limit ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1321 filtered out; finished in 0.79s
+
+     Running unittests src\main.rs (target\debug\deps\loom-548e66c7c67ee696.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\boot_order.rs (target\debug\deps\boot_order-b61c3d0e08ca53d6.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 57 filtered out; finished in 0.00s
+
+     Running tests\build_script.rs (target\debug\deps\build_script-e60f17a4468a5074.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s
+
+     Running tests\cap_drain_registry.rs (target\debug\deps\cap_drain_registry-bfe0ee4724eb1b48.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+     Running tests\claim_builder.rs (target\debug\deps\claim_builder-0e92e93e61ebf735.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 21 filtered out; finished in 0.00s
+
+     Running tests\close_releases_home.rs (target\debug\deps\close_releases_home-7be8b26dc4f02e33.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running tests\crash_surface.rs (target\debug\deps\crash_surface-5c820ce0a1e5ee9d.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+     Running tests\env_manifest.rs (target\debug\deps\env_manifest-5901d8e5c48ea55d.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s
+
+     Running tests\failed_boot_release.rs (target\debug\deps\failed_boot_release-afa35cdc2103238c.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running tests\fleet_signals.rs (target\debug\deps\fleet_signals-2009f1ed67f613fe.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+     Running tests\gitignore.rs (target\debug\deps\gitignore-47badba160b50301.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+
+     Running tests\home_normalised_once.rs (target\debug\deps\home_normalised_once-7a65be0872129bf1.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+
+     Running tests\real_home_precheck.rs (target\debug\deps\real_home_precheck-6933fe7e37906278.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+
+     Running tests\recycle_carry.rs (target\debug\deps\recycle_carry-8ea5de919e3422ac.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 17 filtered out; finished in 0.00s
+
+     Running tests\recycle_late.rs (target\debug\deps\recycle_late-63971ec19610b41c.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 30 filtered out; finished in 0.00s
+
+     Running tests\resolve_spawn.rs (target\debug\deps\resolve_spawn-9d8dea49143d4e8b.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s
+
+     Running tests\scheduler_surface.rs (target\debug\deps\scheduler_surface-dfb3b44bb5a18eb0.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running tests\session_recorder.rs (target\debug\deps\session_recorder-392c916e2f7ffc76.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 29 filtered out; finished in 0.00s
+
+     Running tests\skill_warning.rs (target\debug\deps\skill_warning-e8edb273e80fb50b.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s
+
+     Running tests\spawn_world.rs (target\debug\deps\spawn_world-631923779bec4a5e.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs (target\debug\deps\loom_gateway-6fb4ad75e7dfc8e2.exe)
+
+running 25 tests
+test secret::tests::a_failure_that_is_not_transient_is_not_retried ... ok
+test secret::tests::a_dangling_symlink_is_replaced_and_its_target_is_never_created ... ok
+test secret::tests::a_file_symlink_to_an_empty_outside_file_is_replaced_not_written_through ... ok
+test secret::tests::a_directory_link_at_the_key_is_never_written_through ... ok
+test secret::tests::a_link_is_refused_at_the_link_check_before_any_open ... ok
+test secret::tests::a_hard_link_to_an_empty_outside_file_is_replaced_not_written_through ... ok
+test secret::tests::a_link_is_removed_once_and_the_rename_tried_again_and_its_target_is_left_alone ... ok
+test secret::tests::a_link_is_seen_as_no_key_even_when_it_points_at_a_valid_one ... ok
+test secret::tests::a_link_that_blocks_the_rename_is_removed_and_the_rename_then_lands ... ok
+test secret::tests::a_missing_directory_is_made ... ok
+test secret::tests::a_real_directory_in_the_key_slot_is_the_one_refusal_and_is_left_untouched ... ok
+test secret::tests::a_second_boot_reuses_the_secret_instead_of_rotating_it ... ok
+test secret::tests::a_transient_failure_is_retried_with_the_shared_backoff_and_then_lands ... ok
+test secret::tests::a_transient_failure_that_never_passes_is_given_up_on_after_the_shared_limit_and_leaves_no_temp ... ok
+test secret::tests::a_symlink_to_an_outside_file_holding_a_valid_key_is_not_adopted ... ok
+test secret::tests::a_valid_key_is_not_warned_about ... ok
+test secret::tests::a_valid_key_is_used_and_left_byte_for_byte_alone ... ok
+test secret::tests::the_configured_retry_limit_decides_how_often_a_transient_failure_is_retried ... ok
+test secret::tests::every_key_that_is_replaced_is_warned_about_without_its_content ... ok
+test secret::tests::a_temp_name_that_is_taken_is_skipped_for_a_fresh_one_and_never_written_through ... ok
+test secret::tests::the_key_is_opened_without_following_a_link ... ok
+test secret::tests::the_written_secret_matches_and_nothing_else_does ... ok
+test secret::tests::the_retry_limit_handed_to_load_or_create_is_the_one_the_rename_uses ... ok
+test secret::tests::when_every_temp_name_is_taken_the_write_fails_and_nothing_is_written_through ... ok
+test secret::tests::a_file_that_is_not_exactly_a_key_is_replaced_by_a_real_one ... ok
+
+test result: ok. 25 passed; 0 failed; 0 ignored; 0 measured; 699 filtered out; finished in 0.24s
+
+     Running tests\gateway.rs (target\debug\deps\gateway-a9fbaf142691662b.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 17 filtered out; finished in 0.00s
+
+   Doc-tests loom
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests loom_gateway
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+EXIT=0

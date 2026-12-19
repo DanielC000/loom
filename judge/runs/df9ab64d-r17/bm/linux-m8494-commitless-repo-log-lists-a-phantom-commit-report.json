@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m8494-commitless-repo-log-lists-a-phantom-commit",
+  "firstPass": "killed",
+  "scenario": "rest-git-log-answers-a-commitless-repository-with-an-empty-list-under-a-foreign-host-locale",
+  "check": "(1) the project's own commitless repository answers 200 with an empty list -- expected [200,[]] got [200,[{\"hash\":\"0\",\"date\":\"\",\"message\":\"phantom\",\"author\":\"\"}]]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) the project's own commitless repository answers 200 with an empty list -- expected [200,[]] got [200,[{\"hash\":\"0\",\"date\":\"\",\"message\":\"phantom\",\"author\":\"\"}]]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) the project's own commitless repository answers 200 with an empty list -- expected [200,[]] got [200,[{\"hash\":\"0\",\"date\":\"\",\"message\":\"phantom\",\"author\":\"\"}]]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "6420f8f912e45936e549f92384b0af28d6cc2aaa",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-17T23:59:51.541Z"
+ }
+]

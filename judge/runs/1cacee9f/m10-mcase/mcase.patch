@@ -1,0 +1,11 @@
+--- a/crates/loom-contract/src/worktree_identity.rs	2026-12-15 10:41:15.020482000 +0100
++++ b/crates/loom-contract/src/worktree_identity.rs	2026-12-15 10:41:15.069475300 +0100
+@@ -46,7 +46,7 @@
+     let resolved = resolve(Path::new(&input)).to_string_lossy().into_owned();
+     let trimmed = resolved.trim_end_matches(['/', '\\']);
+     if cfg!(windows) {
+-        trimmed.to_lowercase()
++        trimmed.to_owned()
+     } else {
+         trimmed.to_owned()
+     }

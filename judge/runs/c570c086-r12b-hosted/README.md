@@ -1,0 +1,11 @@
+Hosted runs of round 12b, collected with `judge/ci/collect.mjs --snapshot` (card c570c086). Both ran at source tip 30d01b049 (the round 12b request commit), whose scenario files for every mutant except the holdoff ones are byte-identical to this branch's (hashes in `../c570c086-r12c/README.md` and in `traceability/b1-idle-round12.tsv`).
+
+- `mut/`: mutants run 50485404369, snapshot 6ea29aa19c28b43061e50de2e4acadfd0d2f88ab, linux and windows, 46 jobs, complete. The collector accepted the run from this tree. The 282 files were re-homed here verbatim under short folder names (`<os>-<mutant number>/`: `log.txt`, `provenance.txt`, `report.json`, `mutant.txt`, `failure-N.txt`) because the collector's original names exceed 200 characters; `map-sha.txt` gives each new path, the original relative path and the first 16 hex characters of the sha256 of the file's bytes. The `repo=` lines of the provenance files are unchanged.
+- `scn/`: scenarios run 50485405929, snapshot 36a92575cfd958e59737675c8c086f120eeb8e74, linux and windows, collected as is.
+
+Verdicts read from `mut/*/report.json` and `log.txt`:
+- WINDOWS: every mutant rule-3 confirmed (m7436, m7437, m8535, m8536, m8537, m8538, m8539, m8540, m8541, m8581, m8700, m8701, m8702, m8704, m8751); all controls green (m00, m8546, m8548, m8706, m8707, m8708, m8709, m8710).
+- LINUX: rule-3 confirmed for m7436, m7437, m8535, m8536, m8537, m8538, m8539, m8540, m8541, m8581, m8700, m8704; controls m8546, m8548, m8706, m8707, m8708, m8709 green. NOT valid on linux: m8701, m8702 and m8751 are `unmutated-red`, and the controls m00 and m8710 are red, because the holdoff scenario failed unmutated at its round 12b setup check (see `../c570c086-r12c/README.md`). Their verdicts were re-measured in the round 12c hosted run (`../c570c086-r12c-hosted/`), against a later scenario file that round 12d then superseded again.
+- Scenarios (run 50485405929): windows 5/5 green; linux 4/5, the holdoff scenario red unmutated.
+
+Only the notes of mutants whose scenario file is byte-identical to the one this run measured are upgraded to "rule-3 confirmed" (m7436, m7437, m8535-m8541, m8581, m8700, m8704, on linux and windows). m8701, m8702, m8751 and control m8710 are not.

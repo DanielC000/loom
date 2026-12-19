@@ -1,0 +1,16 @@
+judge: target=unset elements=2 daemon=/opt/hostedtoolcache/node/22.23.5/x64/bin/node <home>/work/loom/loom/packages/daemon/.judge-mutant-m750-deny-glob-matches-anywhere-in-the-path/index.js
+reference TS contract: primary main 011789bcace073c480903e597e6c820d759b50d5 (fix(orchestration): keep the parked notice for a resent wedged message), fork point 934382b4
+FAIL  mcp-merge-review-flags-files-added-under-a-deny-glob-without-blocking  worker_merge's review warns, naming the file, when a branch adds a file under the project's deny glob (also a non-ASCII name), records it on the merge request event, and stays silent for a non-matching add, a modified file, a rename into the folder and a folder that only shares a prefix  (27 checks, 115629ms)
+        x (E) my-mockups/ is not under mockups/, so no warning -- "DENY-GLOB: branch adds 1 file(s) under a project-configured deny path (mockups/**): my-mockups/z.png. This commonly means a mockup or other deliverable landed in the code repo instead of the vault. Not a hard block — confirming will merge it as-is; verify that's intended before proceeding."
+        x the event of (E) carries no deniedAdds -- [{"id":"4e50fe3d-a23c-445c-b165-63dff4a867f6","ts":"2026-12-19T04:12:09.253Z","kind":"merge_request","detail":{"branch":"loom/5addc067ecbe","filesChanged":1,"tip":"ebf0e396cf3dcd1dd283a24bbd8718141ca5d3bf","repoKey":null,"filesChangedPaths":["my-mockups/z.png"],"deniedAdds":1,"projectId":"5e377804-7
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 27 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:3828) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] mcp-merge-review-flags-files-added-under-a-deny-glob-without-blocking: kept <home>/work/loom/loom/out-kept-failures-linux-m750-deny-glob-matches-anywhere-in-the-path/mcp-merge-review-flags-files-added-under-a-deny-glob-without-blocking-1797653547309.log
+
+EXIT=1

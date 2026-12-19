@@ -1,0 +1,15 @@
+judge: target=unset elements=2 daemon=/opt/hostedtoolcache/node/22.23.5/x64/bin/node <home>/work/loom/loom/packages/daemon/.judge-mutant-m2553-retained-worktree-with-both-reads-dirty-tree/index.js
+reference TS contract: primary main 011789bcace073c480903e597e6c820d759b50d5 (fix(orchestration): keep the parked notice for a resent wedged message), fork point 934382b4
+FAIL  rest-retained-worktrees-lists-stopped-workers-that-hold-work-with-their-reason-and-excludes-a-clean-one  after a restart, the retained-worktree list names a stopped worker's worktree that holds an unmerged commit, one that holds only an uncommitted file and one that holds both, each with its reason, commits ahead, branch, task, project and an age of zero days, leaves out a stopped worker whose worktree is clean, narrows to a project and is empty for another  (18 checks, 12722ms)
+        x (b2) the worker with both is listed as both, one ahead -- expected {"worktreePath":"/tmp/lj-Jx8ZZI/h-worktrees/36326993-f37b-4ff5-ac98-4029e9671c49/10f546e1e0d1","branch":"loom/10f546e1e0d1","sessionId":"02dff391-3a90-4f44-879c-39c50d4b2169","taskId":"70f41b61-073c-4ccb-9fa5-5ed58f053665","projectId":"36326993-f37b-4ff5-ac98-4029e9671c49","projectName":"p-3549-mxsz got {"worktreePath":"/tmp/lj-Jx8ZZI/h-worktrees/36326993-f37b-4ff5-ac98-4029e9671c49/10f546e1e0d1","branch":"loom/10f546e1e0d1","sessionId":"02dff391-3a90-4f44-879c-39c50d4b2169","taskId":"70f41b61-073c-4ccb-9fa5-5ed58f053665","projectId":"36326993-f37b-4ff5-ac98-4029e9671c49","projectName":"p-3549-mxsz
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 18 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:3549) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] rest-retained-worktrees-lists-stopped-workers-that-hold-work-with-their-reason-and-excludes-a-clean-one: kept <home>/work/loom/loom/out-kept-failures-linux-m2553-retained-worktree-with-both-reads-dirty-tree/rest-retained-worktrees-lists-stopped-workers-that-hold-work-with-their-reason-a-1797597288548.log
+
+EXIT=1

@@ -1,0 +1,17 @@
+RAM-GATE FreePhysicalMemory=2741296KB min=524288KB waited=1s at 2026-12-05T11:50:26.115Z
+# command: nice -n 10 env MUT_ONLY=m13 bash <home>/loom-judge/mut-a1cbff43.sh r-a1cbff43-47140725213
+# cwd: <home>/loom-judge/r-a1cbff43-47140725213
+# TMPDIR: <home>/loom-judge/r-a1cbff43-47140725213-tmp
+# source sha: 9cbc8c1a9f00b618aed9293eac8e6cbd5d5cfde5 tree: a1a952e5476ebfa29204629ea15fa09c0e9c327c
+# MemAvailable kB at start: 11543632
+# baseline
+test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 198 filtered out; finished in 0.22s
+baseline-exit=0
+=== m13: m13-the-wall-reads-a-cached-copy-of-the-records.diff 
+test listener::tests::the_wall_reads_the_same_store_as_the_sockets_so_a_rotated_secret_opens_and_the_old_one_does_not ... FAILED
+test result: FAILED. 18 passed; 1 failed; 0 ignored; 0 measured; 198 filtered out; finished in 0.21s
+error: test failed, to rerun pass `-p loom-gateway --lib`
+exit=101
+DONE
+EXIT=0
+EXIT=0

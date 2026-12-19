@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m2120-a-moved-branch-tip-after-the-gate-is-not-refused-before-the-squash",
+  "firstPass": "killed",
+  "scenario": "merge-confirm-refuses-a-pass-when-a-commit-landed-on-the-branch-during-the-gate",
+  "check": "(A) the refusal names the gated and the live tip, before the squash, and they differ -- {\"phase\":\"in-lock\",\"gated\":\"e714fc32fdbf1ce1ce7f9a491b1493d59707c7d9\",\"live\":\"283edea99d3d4c5732bdaaa0c652cdd64f",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(A) the refusal names the gated and the live tip, before the squash, and they differ -- {\"phase\":\"in-lock\",\"gated\":\"1fe1546e583de70d5d1d28a7d986ce2da4f1d1c2\",\"live\":\"0eb1baa4f19d698863cb3bf5f8f49de3fc",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(A) the refusal names the gated and the live tip, before the squash, and they differ -- {\"phase\":\"in-lock\",\"gated\":\"e2cd05083064caa903f159c4815aff91bafd1b05\",\"live\":\"1f777a7ef136dd3dd630020ff8d8db6432",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "64324706fff5c9a1f70565684a7d6f95a0993ba8",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-21T20:59:33.437Z"
+ }
+]

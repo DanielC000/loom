@@ -1,0 +1,17 @@
+sourceTree=59eadb20985f5425d0db8e3481a9ce2ab6836797
+snapshotTree=1f6061f9e89ef435edceaad44d2ae0e2181a57c3
+jobsPlanned=1
+mode=cargo
+tag=4deac1f1-r4-store
+oses=windows
+packages=loom-store
+locked=true
+testFilter=session_exit::tests,crash_recovery
+expectTests=session_exit::tests::an_exit_clears_the_usage_limit_episode_and_keeps_the_last_error,session_exit::tests::an_unexpected_exit_files_its_death_in_the_transaction_of_the_exit_row
+expectOses=windows
+coverage=PARTIAL, the listed packages or filter only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+windows-cargo	EXIT=0	tests=24 passed, 0 failed, 0 ignored	fileSymlink=ok	dirSymlink=ok	junction=ok	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=b0de142c3413ae6ea110ae580c99901b504af754	run=50020812735.1

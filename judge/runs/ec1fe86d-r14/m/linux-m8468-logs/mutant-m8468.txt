@@ -1,0 +1,16 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-d65fd8db3078464a8ed2470e492f51ee341a3862-9378e409-lane2/packages/daemon/.judge-mutant-m8468-a-rate-limit-clear-replays-the-killed-turn-into-a-session-being-stopped/index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+FAIL  pty-rate-limit-clear-on-a-parked-session-that-is-being-stopped-holds-the-killed-turn-and-types-nothing-while-an-unstopped-one-replays-it  POST /api/sessions/:id/rate-limit/clear on a session parked by a weekly cap replays its killed turn into the engine, but on a session whose graceful stop is under way it answers 200, types nothing and holds the turn in the queue  (13 checks, 37419ms)
+        x the killed turn is held in the queue and the park is lifted -- expected [true,false] got [false,false]
+        x the killed turn was never typed again and the engine never started a second sleep -- expected [1,1] got [2,2]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 13 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:2498539) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] pty-rate-limit-clear-on-a-parked-session-that-is-being-stopped-holds-the-killed-turn-and-types-nothing-while-an-unstopped-one-replays-it: kept <home>/loom-judge/r-d65fd8db3078464a8ed2470e492f51ee341a3862-9378e409/out-kept-failures-linux-m8468-a-rate-limit-clear-replays-the-killed-turn-into-a-session-being-stop/pty-rate-limit-clear-on-a-parked-session-that-is-being-stopped-holds-the-killed--1797546830783.log
+
+EXIT=1

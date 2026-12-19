@@ -1,0 +1,17 @@
+sourceTree=9ce1ee63dceacb170a29004069234ce245f9f76b
+snapshotTree=f82bc6bbf71a58ec1d59d0723682b8935ec443d6
+jobsPlanned=1
+mode=cargo
+tag=4deac1f1-r2-loom
+oses=windows
+packages=loom
+locked=true
+testFilter=rate_limit,spawn::hook_consumer,resume::tests
+expectTests=rate_limit::tests::clear::a_global_clear_of_an_armed_record_files_the_latch_event_even_when_no_session_was_resumed,rate_limit::tests::clear::a_global_clear_whose_record_cannot_be_dropped_fails_closed_before_touching_any_session,rate_limit::tests::clear::a_session_clear_whose_record_cannot_be_dropped_leaves_the_sessions_park_and_files_nothing,rate_limit::tests::clear::a_global_clear_lifts_an_empty_directory_at_the_record_path_and_files_the_latch_event,rate_limit::tests::cap::a_record_that_cannot_be_written_is_named_in_the_event_and_the_session_is_parked_all_the_same,rate_limit::tests::cap::a_bailed_cap_still_arms_the_record_and_the_event_and_leaves_the_session_bailed_not_parked,rate_limit::tests::one_session_whose_step_fails_stalls_neither_the_resume_nor_the_bail_of_the_sessions_after_it,rate_limit::tests::a_session_whose_cap_is_being_handled_is_neither_recovered_nor_replayed,rate_limit::tests::the_watcher_reads_the_live_session_for_busy_never_the_store_column,rate_limit::tests::clear::a_global_clear_with_a_row_that_cannot_be_cleared_answers_an_error_naming_it_and_still_clears_the_others,rate_limit::tests::cap::a_store_failure_before_the_park_still_arms_the_account_record,rate_limit::cap::tests::a_link_is_never_retried_because_a_link_stays_a_link,spawn::hook_consumer::tests::the_rate_limit_host_reads_busy_and_the_cap_hold_from_the_live_session,resume::tests::a_resume_flips_the_row_live_spawns_with_the_engine_id_and_clears_what_it_must
+expectOses=windows
+coverage=PARTIAL, the listed packages or filter only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+windows-cargo	EXIT=0	tests=375 passed, 0 failed, 0 ignored	fileSymlink=ok	dirSymlink=ok	junction=ok	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=d8e3d98648d649e2659cf4bc90d2a15fb9d97de0	run=49997146036.1

@@ -1,0 +1,15 @@
+// Mutants for the fs-git B1 mapping round 33 boot keep-work scenario (TS test boot-reconcile-keep-work): used m6840, m6841, m6842 and the control m6779.
+// ROUND 33 first pass: m6841 SURVIVED because the scenario's only noise was an UNTRACKED skill file, which the work filter's first clause (an untracked injected-artifact path) already skips. The fix round added a TRACKED skill file, modified in a landed worker's worktree, which only the skills-subtree clause skips.
+// PREDICTIONS (m6840 and m6842 before the first pass; m6841's rewritten before the fix round's run):
+//  m6840 the dirty-tree read in worktreeHasWorkDetailed (the TS line (a) reads: an uncommitted file keeps the worktree) never reports work: the uncommitted-only worker is 0 commits ahead, so Pass B removes its worktree; the retained-list and "kept" checks go false, the finalize check stays green.
+//  m6841 the daemon-injected skills subtree is no longer skipped by the work filter (the TS line (d), L170: a TRACKED modified skill file is noise): the landed worker whose tracked skill file is modified keeps its worktree, so only the "finalized" check goes false (the untracked-file worker is still skipped by the first clause); the kept and retained checks stay green (the kept workers are not landed, so nothing changes for them).
+//  m6842 removes BOTH clauses, so an untracked injected skill file reads as work too: the finalized check goes false with both noisy workers kept.
+//  m6779 is the control (unchanged daemon).
+const KEEP = "boot-reconcile-keeps-uncommitted-and-unmerged-worktrees";
+
+export default [
+  { id: "m6840-the-boot-gc-never-reads-a-dirty-worktree-as-work-r33", file: "git/worktrees.js", filter: KEEP, find: "if (worktreeStatusHasWork(porcelainZ))\n            return { hasWork: true };", replace: "if (false)\n            return { hasWork: true };", what: "worktreeHasWorkDetailed ignores the dirty-tree read, so a stopped worker holding only uncommitted files (no commit ahead) reads as holding no work" },
+  { id: "m6841-the-injected-skills-subtree-counts-as-work-r33", file: "git/worktrees.js", filter: KEEP, find: "if (isDoctrineSkillsPath(e.path))\n            continue;", replace: "if (false)\n            continue;", what: "the work filter no longer skips the daemon-injected .claude/skills subtree, so a modified tracked skill file reads as real work" },
+  { id: "m6842-neither-doctrine-filter-clause-skips-an-untracked-skill-file-r33", file: "git/worktrees.js", filter: KEEP, edits: [{ find: "if (e.untracked && isDoctrineArtifactPath(e.path))\n            continue;", replace: "if (false)\n            continue;" }, { find: "if (isDoctrineSkillsPath(e.path))\n            continue;", replace: "if (false)\n            continue;" }], what: "both work-filter clauses that skip the daemon-injected skills files are removed, so an untracked skill file reads as real work" },
+  { id: "m6779-control-identity-fsgit-r33-keep-work", control: true, file: "index.js", find: "", replace: "", filter: KEEP, what: "an unchanged daemon, to prove the keep-work scenario is green on it" },
+];

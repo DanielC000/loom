@@ -1,0 +1,11 @@
+--- a/crates/loom/src/env.rs
++++ b/crates/loom/src/env.rs
+@@ -221,7 +221,7 @@
+
+ /// The Windows-only refusal of a path `std::fs` cannot address as written (see `unaddressable_segment`).
+ fn require_addressable(var: &'static str, path: &Path) -> Result<(), EnvError> {
+-    match cfg!(windows).then(|| unaddressable_segment(path)).flatten() {
++    match (cfg!(windows) && path.as_os_str().is_empty()).then(|| unaddressable_segment(path)).flatten() {
+         Some(segment) => Err(EnvError::TrailingDotOrSpace { var, segment }),
+         None => Ok(()),
+     }

@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=9947576KB min=2621440KB waited=0s at 2026-12-10T22:43:28.954Z
+OK   m6912-a-settled-no-default-read-no-longer-allows-the-seed-r34  exit=1  killed (rule-3 confirmed) by boot-first-sight-defer-streak-restarts-after-a-settled-read-and-a-settled-no-default-read-seeds: x a settled no-default read seeds the watermark, clears the streak row and files nothing more -- expected [true,null,1,1] got [false,null,1,1]  230s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

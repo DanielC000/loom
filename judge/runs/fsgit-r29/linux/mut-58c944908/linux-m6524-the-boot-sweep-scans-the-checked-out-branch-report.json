@@ -1,0 +1,14 @@
+[
+ {
+  "id": "m6524-the-boot-sweep-scans-the-checked-out-branch",
+  "firstPass": "survived",
+  "scenario": null,
+  "check": null,
+  "error": null,
+  "confirmation": null,
+  "judgeSha": "eb58bf49e7e9475831acf9ae737a19f71ff9ed9d",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-08T17:29:17.733Z"
+ }
+]

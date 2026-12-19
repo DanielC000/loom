@@ -1,0 +1,15 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-fe85c97e4c81ee47758563ae41c2ade683734a9a-e5d10494/packages/daemon/.judge-mutant-m7014-a-rebind-to-another-scope-keeps-the-flag/index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+FAIL  db-companion-a-same-route-rebind-keeps-a-planted-non-private-flag-and-a-changed-route-clears-it  a telegram binding whose flag is PLANTED stays flagged through repeated same-chat same-scope re-binds, a re-bind to another chat or to the group scope clears it, an unflagged re-bind stays unflagged and a fresh dm bind of a group-shaped chat id is flagged by its shape  (12 checks, 1168ms)
+        x a re-bind of the flagged binding to the same chat with scope group clears the flag -- expected [201,["999999999","group",false],["999999999","group",false]] got [201,["999999999","group",true],["999999999","group",true]]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 12 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:794415) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] db-companion-a-same-route-rebind-keeps-a-planted-non-private-flag-and-a-changed-route-clears-it: kept <home>/loom-judge/r-fe85c97e4c81ee47758563ae41c2ade683734a9a-e5d10494/t/judge-failures/db-companion-a-same-route-rebind-keeps-a-planted-non-private-flag-and-a-changed--1797050631908.log
+
+EXIT=1

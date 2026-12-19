@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m1884-exited-worker-note-is-sent-twice",
+  "firstPass": "killed",
+  "scenario": "db-worker-dying-in-progress-is-recorded-and-the-manager-told-but-a-reported-or-stopped-worker-is-not",
+  "check": "the worker that reported done before exiting recorded no event, and its manager's only nudge is for the lost worker -- expected [0,1,true] got [0,2,true]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the worker that reported done before exiting recorded no event, and its manager's only nudge is for the lost worker -- expected [0,1,true] got [0,2,true]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the worker that reported done before exiting recorded no event, and its manager's only nudge is for the lost worker -- expected [0,1,true] got [0,2,true]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "7cd63fa033230093ab19c11edc05e34a3851d9f0",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-13T22:48:08.929Z"
+ }
+]

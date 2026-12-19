@@ -1,0 +1,121 @@
+RAM-GATE FreePhysicalMemory=2464448KB min=524288KB waited=0s at 2026-12-07T05:10:18.980Z
+judgebox run, commit 613cadb43ed61a007e55b9ccca1b0eeb6970d3e2 tree 1952dc125157ebc5a23cba62a7091d1f640e10db (card 916002c3, leg mutants, fresh git archive, --locked except the lock leg, nice 10, TMPDIR outside the checkout)
+COMMAND: nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/916002c3/mutants.json 
+MEM MemAvailable: 11344008 kB
+== control (unmutated): loom-session lib actor::tests  ran=16 failed=0
+== m5987 the-plan-counts-the-stored-text-not-the-written-text  file=crates/loom-session/src/actor.rs  filter=actor::tests
+-  utf16_len(&annotated_message_text(&mut messages[index], generation))
++  utf16_len(&messages[index].text)
+m5987 KILLED ran=16 failed=1
+test actor::tests::the_byte_bound_is_measured_at_plan_time_not_at_enqueue ... FAILED
+test result: FAILED. 15 passed; 1 failed; 0 ignored; 0 measured; 90 filtered out; finished in 0.00s
+thread 'actor::tests::the_byte_bound_is_measured_at_plan_time_not_at_enqueue' (304986) panicked at crates/loom-session/src/actor.rs:573:9:
+  left: 3
+ right: 4
+== m5988 the-plan-reads-the-generation-after-the-increment  file=crates/loom-session/src/actor.rs  filter=actor::tests
+-  let generation = self.submit_generation;
++  let generation = self.submit_generation + 1;
+m5988 SURVIVED ran=16
+== m5989 the-system-sender-keeps-an-identity  file=crates/loom-session/src/entry.rs  filter=actor::tests
+-  sender_id: sender_identity(sender).map(str::to_string),
++  sender_id: sender.map(str::to_string),
+m5989 KILLED ran=16 failed=1
+test actor::tests::two_system_messages_never_share_a_turn ... FAILED
+test result: FAILED. 15 passed; 1 failed; 0 ignored; 0 measured; 90 filtered out; finished in 0.00s
+thread 'actor::tests::two_system_messages_never_share_a_turn' (305530) panicked at crates/loom-session/src/actor.rs:544:9:
+  left: ["system", "system"]
+ right: ["", ""]
+== m5990 the-leapfrog-is-not-counted  file=crates/loom-session/src/plan_insert.rs  filter=actor::tests
+-  displaced.leapfrog_count += 1;
++  displaced.leapfrog_count += 0;
+m5990 KILLED ran=16 failed=1
+test actor::tests::a_same_sender_arrival_is_spliced_next_to_its_sender_and_the_run_drains_as_one_turn ... FAILED
+test result: FAILED. 15 passed; 1 failed; 0 ignored; 0 measured; 90 filtered out; finished in 0.00s
+thread 'actor::tests::a_same_sender_arrival_is_spliced_next_to_its_sender_and_the_run_drains_as_one_turn' (305794) panicked at crates/loom-session/src/actor.rs:530:9:
+  left: [0, 0, 0]
+ right: [0, 0, 1]
+== m5991 the-message-goes-to-the-tail-while-its-entry-is-spliced  file=crates/loom-session/src/actor.rs  filter=actor::tests
+-  let at = plan.insert_at.min(self.entries.len());
++  let at = self.entries.len();
+m5991 KILLED ran=16 failed=1
+test actor::tests::a_same_sender_arrival_is_spliced_next_to_its_sender_and_the_run_drains_as_one_turn ... FAILED
+test result: FAILED. 15 passed; 1 failed; 0 ignored; 0 measured; 90 filtered out; finished in 0.00s
+thread 'actor::tests::a_same_sender_arrival_is_spliced_next_to_its_sender_and_the_run_drains_as_one_turn' (306060) panicked at crates/loom-session/src/actor.rs:533:9:
+  left: ["busy", "a1\n\n────────\n\nb1"]
+ right: ["busy", "a1\n\n────────\n\na2"]
+== m5992 the-expired-human-submit-deadline-is-never-cleared  file=crates/loom-session/src/actor.rs  filter=actor::tests
+-  holds.expire_human_submit(now);
++  holds.expire_human_submit(0);
+m5992 KILLED ran=16 failed=1
+test actor::tests::the_drain_clears_an_expired_human_submit_deadline_and_the_viewers_read_does_not ... FAILED
+test result: FAILED. 15 passed; 1 failed; 0 ignored; 0 measured; 90 filtered out; finished in 0.00s
+thread 'actor::tests::the_drain_clears_an_expired_human_submit_deadline_and_the_viewers_read_does_not' (306333) panicked at crates/loom-session/src/actor.rs:607:9:
+  left: Some(1000100)
+ right: None
+== control (unmutated): loom-session lib phase::tests  ran=10 failed=0
+== m5993 the-viewer-holds-at-the-deadline-itself  file=crates/loom-session/src/phase.rs  filter=phase::tests
+-  self.human_submit_held_until_ms.is_some_and(|until| now_ms < until)
++  self.human_submit_held_until_ms.is_some_and(|until| now_ms <= until)
+m5993 KILLED ran=10 failed=1
+test phase::tests::an_expired_human_submit_deadline_is_cleared_by_the_clear_and_not_by_the_read ... FAILED
+test result: FAILED. 9 passed; 1 failed; 0 ignored; 0 measured; 96 filtered out; finished in 0.00s
+thread 'phase::tests::an_expired_human_submit_deadline_is_cleared_by_the_clear_and_not_by_the_read' (306852) panicked at crates/loom-session/src/phase.rs:326:9:
+  left: Some(HumanSubmit)
+ right: None
+== control (unmutated): loom-session lib the_command_channel  ran=1 failed=0
+== m5994 the-command-channel-holds-one-more  file=crates/loom-session/src/actor.rs  filter=the_command_channel
+-  pub const COMMAND_QUEUE: usize = 256;
++  pub const COMMAND_QUEUE: usize = 257;
+m5994 SURVIVED ran=1
+== control (unmutated): loom-session lib a_panic_in_one_actor  ran=1 failed=0
+== m5995 a-panicked-session-stays-in-the-registry  file=crates/loom-session/src/registry.rs  filter=a_panic_in_one_actor
+-  sessions.remove(&*s.id);
++  drop(sessions.get(&*s.id));
+m5995 KILLED ran=1 failed=1
+test tests::a_panic_in_one_actor_ends_that_session_and_nothing_else ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 105 filtered out; finished in 4.80s
+thread 'tests::a_panic_in_one_actor_ends_that_session_and_nothing_else' (307875) panicked at crates/loom-session/src/tests.rs:67:5:
+== m5996 a-panicked-sessions-tree-is-not-killed-before-it-is-reported  file=crates/loom-session/src/registry.rs  filter=a_panic_in_one_actor
+-  let _ = tokio::task::spawn_blocking(move || tree.kill(KillMode::Hard)).await;
++  drop(tree);
+m5996 KILLED ran=1 failed=1
+test tests::a_panic_in_one_actor_ends_that_session_and_nothing_else ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 105 filtered out; finished in 0.00s
+thread 'tests::a_panic_in_one_actor_ends_that_session_and_nothing_else' (308168) panicked at crates/loom-session/src/tests.rs:162:5:
+== m5997 a-command-left-at-the-end-gets-no-answer  file=crates/loom-session/src/actor.rs  filter=actor::tests
+-  let _ = reply.send(Ok(EnqueueOutcome::Dropped(DropReason::SessionDead)));
++  drop(reply);
+m5997 KILLED ran=16 failed=1
+test actor::tests::a_command_left_in_the_channel_at_the_end_gets_the_dead_session_answer ... FAILED
+test result: FAILED. 15 passed; 1 failed; 0 ignored; 0 measured; 90 filtered out; finished in 0.00s
+thread 'actor::tests::a_command_left_in_the_channel_at_the_end_gets_the_dead_session_answer' (308420) panicked at crates/loom-session/src/actor.rs:717:9:
+  left: Err(Closed)
+ right: Ok(Ok(Dropped(SessionDead)))
+== m5998 the-immediate-gate-ignores-the-exhaustion-hold  file=crates/loom-session/src/phase.rs  filter=phase::tests
+-  let context_exhausted_hold = gates.context_exhausted && exhaustion_hold_applies_to(sender_id);
++  let context_exhausted_hold = false;
+m5998 KILLED ran=10 failed=2
+test phase::tests::the_immediate_gate_exempts_the_composer_from_exhaustion_and_honours_the_arrivals_own_hold ... FAILED
+test phase::tests::the_immediate_gate_refuses_what_the_drain_refuses ... FAILED
+test result: FAILED. 8 passed; 2 failed; 0 ignored; 0 measured; 96 filtered out; finished in 0.00s
+thread 'phase::tests::the_immediate_gate_exempts_the_composer_from_exhaustion_and_honours_the_arrivals_own_hold' (308698) panicked at crates/loom-session/src/phase.rs:383:9:
+thread 'phase::tests::the_immediate_gate_refuses_what_the_drain_refuses' (308699) panicked at crates/loom-session/src/phase.rs:366:13:
+== m5999 the-immediate-gate-ignores-the-arrivals-own-give-up-hold  file=crates/loom-session/src/phase.rs  filter=phase::tests
+-  && !context_exhausted_hold && !arrival_give_up_held
++  && !context_exhausted_hold
+m5999 KILLED ran=10 failed=1
+test phase::tests::the_immediate_gate_exempts_the_composer_from_exhaustion_and_honours_the_arrivals_own_hold ... FAILED
+test result: FAILED. 9 passed; 1 failed; 0 ignored; 0 measured; 96 filtered out; finished in 0.00s
+thread 'phase::tests::the_immediate_gate_exempts_the_composer_from_exhaustion_and_honours_the_arrivals_own_hold' (308957) panicked at crates/loom-session/src/phase.rs:385:9:
+== control (unmutated): loom-session lib the_bounds_come  ran=1 failed=0
+== m6000 a-fractional-count-bound-rounds-down  file=crates/loom-session/src/plan_drain.rs  filter=the_bounds_come
+-  max_count: max_count.ceil().max(0.0) as usize,
++  max_count: max_count.floor().max(0.0) as usize,
+m6000 KILLED ran=1 failed=1
+test tests::the_bounds_come_from_the_javascript_numbers_the_knobs_hold ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 105 filtered out; finished in 0.00s
+thread 'tests::the_bounds_come_from_the_javascript_numbers_the_knobs_hold' (309467) panicked at crates/loom-session/src/tests.rs:117:5:
+  left: (2, 40, true)
+ right: (3, 40, true)
+EXIT-mutants=0
+EXIT=0

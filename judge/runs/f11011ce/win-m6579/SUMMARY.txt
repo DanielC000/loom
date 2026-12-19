@@ -1,0 +1,6 @@
+sourceTree=54b192c73e92cfb200c3a71c9702192dbe5474ca
+completeness=UNCHECKED, a --tree run has no request to plan from
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+windows-cargo	EXIT=101	tests=0 passed, 1 failed, 0 ignored	failedTests=spawn::node_code::tests::a_read_dir_of_a_regular_file_is_enotdir_on_both_oses	fileSymlink=ok	dirSymlink=ok	junction=ok	image=win25-vs2026/20261129.326.1	git version 2.56.1.windows.1	node v22.23.5	pnpm 10.6.4	sourceTip=3dd65fd2890f2fdc5d4838c7879bf6a654ed4aa0	run=48161189560.1

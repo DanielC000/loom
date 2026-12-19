@@ -1,0 +1,16 @@
+judge: target=unset elements=2 daemon=C:\Program Files\nodejs\node.exe <home>\.loom-worktrees\c36e8691-44d8-44ae-91ed-1bae3c632b33\rust-port\79193176150c\packages\daemon\.judge-mutant-m6567-the-stale-branch-is-landed-though-its-content-is-already-on-main\index.js
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+        > callSettled b1-fsgit-r29-batch-assembly.mjs:60<-runner.mjs:280 merge_batch: went pending (op 4bce1864-7450-4e86-b726-042c7db63e64) 12502ms
+FAIL  merge-batch-drops-a-stale-branch-whose-content-main-already-holds-and-leaves-the-new-branch-untouched  a branch whose content main already holds under other commits, batched after a branch cut once main held it, is dropped at assembly with an empty-commit reason and the new branch's commit keeps its own trailer  (4 checks, 61493ms)
+        x one drop event names the stale branch with the empty-commit reason, not a conflict -- expected [1,"loom/136629428d67: cherry-pick of b753714 produced an empty commit — its content was already present in the batch tree; dropping this branch rather than risk amending an unrelated commit",false] got [1,"loom/136629428d67: commit failed while landing commit b753714: On branch loom/4477c2cec0bb\nnothing to commit, working tree clean",false]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green, 4 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:34752) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] merge-batch-drops-a-stale-branch-whose-content-main-already-holds-and-leaves-the-new-branch-untouched: kept <home>\AppData\Local\Temp\judge-failures\merge-batch-drops-a-stale-branch-whose-content-main-already-holds-and-leaves-the-1796771968604.log
+
+EXIT=1

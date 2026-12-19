@@ -1,0 +1,3 @@
+OK   m2966-purge-removes-every-queued-entry  exit=1  killed (rule-3 confirmed) by mcp-question-pull-drops-the-queued-answer-nudges-of-the-questions-it-consumes-and-keeps-every-other-queued-entry-while-a-lone-answer-nudge-is-delivered: x (2) only the human entry is still queued, byte for byte as it was: the three nudges of the consumed questions are gone -- expected ["UNRELATED HUMAN  132s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)

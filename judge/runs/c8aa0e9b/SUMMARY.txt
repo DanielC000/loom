@@ -1,0 +1,18 @@
+sourceTree=59a7af0a7c5f9a7e6420a532634ee79c37079834
+snapshotTree=965501c3bd16f7913cacb9fca46c588c8fc100f1
+jobsPlanned=2
+mode=cargo
+tag=c8aa0e9b-windows
+oses=windows,linux
+packages=loom
+locked=true
+testFilter=spawn::claude_version::tests::
+expectTests=spawn::claude_version::tests::a_cancel_ends_a_probe_in_flight_within_the_stop_bound_and_reaps_the_child,spawn::claude_version::tests::a_cancelled_cmd_probe_takes_down_the_process_it_started
+expectOses=windows
+coverage=PARTIAL, the listed packages or filter only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+linux-cargo	EXIT=0	tests=12 passed, 0 failed, 0 ignored	fileSymlink=ok	dirSymlink=ok	junction=ok	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=c78cab788e0047ceab53b5c0689a842128c5dccc	run=49518910078.1
+windows-cargo	EXIT=0	tests=15 passed, 0 failed, 0 ignored	fileSymlink=ok	dirSymlink=ok	junction=ok	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=c78cab788e0047ceab53b5c0689a842128c5dccc	run=49518910078.1

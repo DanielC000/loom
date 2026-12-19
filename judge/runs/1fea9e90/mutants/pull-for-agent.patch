@@ -1,0 +1,12 @@
+diff --git a/crates/loom-store/src/question_pull.rs b/crates/loom-store/src/question_pull.rs
+index 0d202ee80..a25a4dac8 100644
+--- a/crates/loom-store/src/question_pull.rs
++++ b/crates/loom-store/src/question_pull.rs
+@@ -51,7 +51,6 @@ pub(crate) fn pull_for_session(conn: &Connection, session_id: &str, consumed_at:
+ pub(crate) fn pull_for_agent(conn: &Connection, agent_id: &str, consumed_at: &str) -> Result<Vec<QuestionRow>, StoreError> {
+     in_tx(conn, |tx| {
+         let rows = answered_for_agent(tx, agent_id)?;
+-        consume(tx, &rows, consumed_at)?;
+         Ok(rows)
+     })
+ }

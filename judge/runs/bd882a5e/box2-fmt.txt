@@ -1,0 +1,17 @@
+RAM-GATE FreePhysicalMemory=4949016KB min=524288KB waited=0s at 2026-12-13T06:01:03.725Z
+judgebox run, commit 0eac728227ae2b578ab6268adae6eec502a43a41 tree a87efb65264141fac8fe7e1f1d8593bf7fe0d195 (card bd882a5e, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: cargo fmt --all -- --check
+MEM MemAvailable: 11216120 kB
+Diff in <home>/loom-judge/bd882a5e-fmt-1871/crates/loom-store/src/lib.rs:136:
+ pub use question_insert::{Filing, NewQuestion, NoticeCap};
+ pub use queued_messages::{NewNudge, Remint, Reminted, Resolution};
+ pub use recycle::{HaltedReparent, PendingLineage};
+-pub use recycle_guard::{banner_on_record, recovered_for, resolved_for, Blocked, Claim, RECOVERED as RECOVERED_KIND, RESOLVED as RESOLVED_KIND};
++pub use recycle_guard::{
++    banner_on_record, recovered_for, resolved_for, Blocked, Claim, RECOVERED as RECOVERED_KIND, RESOLVED as RESOLVED_KIND,
++};
+ pub use reserved_home::{HomePage, SetupFacts};
+ pub use run_events::RUN_EVENTS_DEFAULT_LIMIT;
+ pub use runs::{RunClaim, RunFailure, RunInsertError, RunTeardown};
+EXIT-fmt=1
+EXIT=1

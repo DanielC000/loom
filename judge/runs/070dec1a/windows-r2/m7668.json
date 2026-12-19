@@ -1,0 +1,23 @@
+{
+  "mode": "cargo",
+  "oses": [
+    "windows"
+  ],
+  "packages": [
+    "loom"
+  ],
+  "testFilter": [
+    "boot::pin_tests::",
+    "shutdown_marker::",
+    "stopping::"
+  ],
+  "expectTests": [
+    "boot::pin_tests::a_stop_after_a_pin_refusal_writes_no_marker",
+    "shutdown_marker::tests::a_refused_write_touches_no_filesystem_entry_not_even_the_directory"
+  ],
+  "expectOses": [
+    "windows"
+  ],
+  "tag": "070dec1a-m7668",
+  "retention_days": 7
+}

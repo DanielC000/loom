@@ -1,0 +1,36 @@
+# card 016eacf5 run 'patch-integrations-one-level', commit b5b10ab7a57f98078caac1c818f99700ad9446f0, patch mutant-patch-integrations-one-level.diff
+# box MemAvailable: 11238292 kB
+## cargo test --locked -p loom-contract --lib config::patch
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.95s
+     Running unittests src/lib.rs (<home>/loom-judge/r-016eacf5-157959147-target/debug/deps/loom_contract-f8b4bf3d13ef0ac3)
+
+running 9 tests
+test config::patch::tests::a_merge_recurses_into_objects_and_replaces_arrays_and_scalars ... ok
+test config::patch::tests::an_absent_path_changes_nothing_and_prunes_nothing ... ok
+test config::patch::tests::an_all_null_group_patch_leaves_an_empty_group_and_a_whole_group_null_deletes_it ... ok
+test config::patch::tests::collisions_name_every_unset_path_the_patch_also_writes ... ok
+test config::patch::tests::the_deny_guard_only_adds ... ok
+test config::patch::tests::a_platform_patch_sets_deletes_and_merges_groups_field_by_field ... FAILED
+test config::patch::tests::the_rotation_guard_only_lets_markers_grow_and_the_floor_rise ... ok
+test config::patch::tests::unset_removes_the_leaf_and_prunes_only_emptied_parents ... ok
+test config::patch::tests::the_union_of_markers_is_capped ... ok
+
+failures:
+
+---- config::patch::tests::a_platform_patch_sets_deletes_and_merges_groups_field_by_field stdout ----
+
+thread 'config::patch::tests::a_platform_patch_sets_deletes_and_merges_groups_field_by_field' (548833) panicked at crates/loom-contract/src/config/patch.rs:223:9:
+assertion `left == right` failed
+  left: "{\"backup\":{\"keep\":4},\"integrations\":{\"codescape\":{\"memoryCeilingMb\":2}},\"rateLimit\":{\"a\":1},\"attachmentRetentionDays\":9}"
+ right: "{\"backup\":{\"keep\":4},\"integrations\":{\"codescape\":{\"path\":\"p\",\"memoryCeilingMb\":2}},\"rateLimit\":{\"a\":1},\"attachmentRetentionDays\":9}"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    config::patch::tests::a_platform_patch_sets_deletes_and_merges_groups_field_by_field
+
+test result: FAILED. 8 passed; 1 failed; 0 ignored; 0 measured; 75 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p loom-contract --lib`
+test exit=101
+# run dir removed

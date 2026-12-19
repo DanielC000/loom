@@ -1,0 +1,34 @@
+{
+  "mode": "cargo",
+  "oses": ["windows", "linux"],
+  "packages": ["loom", "loom-gateway", "loom-store", "loom-session"],
+  "testFilter": [
+    "resume::tests::stop::",
+    "session_routes::stop_tests::",
+    "wakes::tests::cancelling_a_sessions_wakes",
+    "a_hard_stop_during_a_start_kills_the_engine",
+    "a_graceful_stop_during_a_start_reaches_the_engine",
+    "a_hard_stop_outranks_a_graceful_one_recorded",
+    "a_start_that_fails_after_a_pending_stop"
+  ],
+  "expectTests": [
+    "resume::tests::stop::a_hard_stop_kills_the_tree_at_once_and_the_session_leaves_the_registry",
+    "resume::tests::stop::a_graceful_stop_sends_ctrl_c_and_does_not_kill_a_session_that_exits_on_it",
+    "resume::tests::stop::a_hard_stop_during_a_graceful_one_kills_promptly",
+    "resume::tests::stop::an_unknown_session_is_answered_and_leaves_no_trace",
+    "resume::tests::stop::stopping_a_worker_cancels_its_wakes_and_files_the_retirement_before_the_answer",
+    "resume::tests::stop::stopping_anything_but_a_worker_retires_nothing",
+    "resume::tests::stop::the_shutdown_waits_for_a_stop_that_was_answered_but_has_not_finished",
+    "session_routes::stop_tests::only_a_body_mode_of_hard_is_a_hard_stop",
+    "session_routes::stop_tests::an_unknown_session_is_not_an_error",
+    "session_routes::stop_tests::a_failed_retirement_is_the_default_500",
+    "wakes::tests::cancelling_a_sessions_wakes_removes_exactly_that_sessions_and_counts_them",
+    "a_hard_stop_during_a_start_kills_the_engine_once_it_is_up",
+    "a_graceful_stop_during_a_start_reaches_the_engine_once_it_is_up",
+    "a_hard_stop_outranks_a_graceful_one_recorded_for_the_same_start",
+    "a_start_that_fails_after_a_pending_stop_ends_clean_and_leaves_no_stop_behind",
+    "resume::tests::stop::a_stop_during_a_resumes_start_kills_the_engine_that_comes_up_and_files_the_retirement_first"
+  ],
+  "tag": "cargo",
+  "retention_days": 7
+}

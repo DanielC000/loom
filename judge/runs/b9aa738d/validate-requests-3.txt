@@ -1,0 +1,4 @@
+RAM-GATE FreePhysicalMemory=3516148KB min=2621440KB waited=0s at 2026-12-13T12:24:20.372Z
+request-cargo.json: REFUSED ["expectTests must be 1-16 distinct names of [A-Za-z0-9_:]"]
+request-scenarios.json: valid
+EXIT=1

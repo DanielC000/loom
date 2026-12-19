@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m4311-worker-park-me-and-job-tools-are-not-registered-inbox-pull",
+  "firstPass": "killed",
+  "scenario": "mcp-inbox-pull-returns-and-clears-the-queued-messages-in-order-and-pulled-ones-never-reach-the-engine",
+  "check": "(T) the worker surface is exactly the twelve worker tools -- expected [\"directive_status\",\"gate_cancel\",\"gate_queue\",\"gate_status\",\"job_cancel\",\"job_list\",\"job_result\",\"job_run\",\"my_context\",\"park_me\",\"run_gate\",\"worker_report\"] got [\"directive_status\",\"gate_ca",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(T) the worker surface is exactly the twelve worker tools -- expected [\"directive_status\",\"gate_cancel\",\"gate_queue\",\"gate_status\",\"job_cancel\",\"job_list\",\"job_result\",\"job_run\",\"my_context\",\"park_me\",\"run_gate\",\"worker_report\"] got [\"directive_status\",\"gate_ca",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(T) the worker surface is exactly the twelve worker tools -- expected [\"directive_status\",\"gate_cancel\",\"gate_queue\",\"gate_status\",\"job_cancel\",\"job_list\",\"job_result\",\"job_run\",\"my_context\",\"park_me\",\"run_gate\",\"worker_report\"] got [\"directive_status\",\"gate_ca",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "b70027d8c0369dad28aa07a5fe7574958d0af04c",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-04T21:10:32.354Z"
+ }
+]

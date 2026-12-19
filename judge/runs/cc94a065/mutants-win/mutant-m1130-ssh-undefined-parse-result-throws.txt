@@ -1,0 +1,16 @@
+judge: target=unset elements=2 daemon=C:\Program Files\nodejs\node.exe <home>\.loom-worktrees\c36e8691-44d8-44ae-91ed-1bae3c632b33\rust-port\f8ebe6791977\packages\daemon\.judge-mutant-m1130-ssh-undefined-parse-result-throws\index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+FAIL  rest-ssh-connection-refuses-a-pasted-public-key-with-fixed-text  creating an SSH connection from a pasted public key (OpenSSH line or SPKI PEM) is a 400 with the fixed public-key text, and from a malformed envelope or another PEM type a 400 with a clean error, none of them echoing any part of what was submitted, naming an exception or a stack, or storing a row; a real private key still creates, and a wrong-length secret key is a 409 SECRET_KEY_UNREADABLE naming no path  (46 checks, 2878ms)
+        x ssh2 keyCount=0 envelope: 400 with a clean non-empty error string -- expected [400,true] got [500,true]
+        x ssh2 keyCount=0 envelope: the exact fixed error text -- expected "invalid private key: could not read this private key" got "could not save the connection"
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 46 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:12500) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] rest-ssh-connection-refuses-a-pasted-public-key-with-fixed-text: kept <home>\AppData\Local\Temp\judge-failures\rest-ssh-connection-refuses-a-pasted-public-key-with-fixed-text-1796876910232.log
+
+EXIT=1

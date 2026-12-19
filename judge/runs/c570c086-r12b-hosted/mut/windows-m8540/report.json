@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m8540-boot-escalation-then-continuation-nudge",
+  "firstPass": "killed",
+  "scenario": "mcp-parked-large-kickoff-is-escalated-at-the-next-boot-and-never-twice",
+  "check": "(3) the parked worker, resumed in the same boot, was handed no continuation nudge in its turns -- expected [] got [\"[loom:daemon-restarted] (origin: unknown — no restart-intent was captured, so this could be a deliberate stop or a crash; the daemon cannot tell which, and it was NOT triggered by an",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(3) the parked worker, resumed in the same boot, was handed no continuation nudge in its turns -- expected [] got [\"[loom:daemon-restarted] (origin: unknown — no restart-intent was captured, so this could be a deliberate stop or a crash; the daemon cannot tell which, and it was NOT triggered by an",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(3) the parked worker, resumed in the same boot, was handed no continuation nudge in its turns -- expected [] got [\"[loom:daemon-restarted] (origin: unknown — no restart-intent was captured, so this could be a deliberate stop or a crash; the daemon cannot tell which, and it was NOT triggered by an",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "6ea29aa19c28b43061e50de2e4acadfd0d2f88ab",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-19T12:11:59.852Z"
+ }
+]

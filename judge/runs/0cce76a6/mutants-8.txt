@@ -1,0 +1,72 @@
+RAM-GATE FreePhysicalMemory=5249736KB min=524288KB waited=0s at 2026-12-16T14:37:11.340Z
+judgebox run, commit 7886ba109e045a2a75e20e1eaaf5a76b725feb1f tree 6aa0f2cbc5bb6bfa61d87946df2d4ae707d4ea90 (card 0cce76a6, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 11206968 kB
+== control (unmutated): loom lib a_park_wake_that_lost_the_resume_lock  ran=1 failed=0
+== w19 a-park-wake-that-lost-the-lock-still-queues-the-plan  file=crates/loom/src/wake/park.rs  filter=a_park_wake_that_lost_the_resume_lock
+-  Ok(Resumed::AlreadyLive(_)) => Ok(WakeResume::Superseded),
++  Ok(Resumed::AlreadyLive(_)) => { self.queue_plan(session, project.as_ref()).await; Ok(WakeResume::Superseded) }
+w19 KILLED ran=1 failed=1
+test resume::tests::park_wake::a_park_wake_that_lost_the_resume_lock_to_another_start_queues_no_plan_and_is_superseded ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1097 filtered out; finished in 0.49s
+thread 'resume::tests::park_wake::a_park_wake_that_lost_the_resume_lock_to_another_start_queues_no_plan_and_is_superseded' (1523245) panicked at crates/loom/src/resume/tests/park_wake.rs:138:5:
+  left: 1
+ right: 0
+== control (unmutated): loom lib a_park_wake_whose_session_another_path_brought_back  ran=1 failed=0
+== w20 a-superseded-park-wake-still-sends-its-note  file=crates/loom/src/wake.rs  filter=a_park_wake_whose_session_another_path_brought_back
+-                              return Outcome::Superseded;
++                              drop(self.host.nudge(Nudge { session_id: wake.session_id.clone(), role: None, text: framed_note(wake), task_id: None, kind: NudgeKind::Agent })); return Outcome::Superseded;
+w20 KILLED ran=1 failed=1
+test wake::tests::a_park_wake_whose_session_another_path_brought_back_is_spent_and_sends_nothing ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1097 filtered out; finished in 0.14s
+thread 'wake::tests::a_park_wake_whose_session_another_path_brought_back_is_spent_and_sends_nothing' (1523925) panicked at crates/loom/src/wake/tests.rs:231:5:
+== control (unmutated): loom lib a_wake_me_on_a_session_another_path  ran=1 failed=0
+== w21 every-superseded-wake-is-spent-a-wake-me-too  file=crates/loom/src/wake.rs  filter=a_wake_me_on_a_session_another_path
+-  if self.store.wake_is_park_own(wake.clone()).await.unwrap_or(false) {
++  if true {
+w21 KILLED ran=1 failed=1
+test wake::tests::a_wake_me_on_a_session_another_path_brought_back_still_delivers_its_note ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1097 filtered out; finished in 0.15s
+thread 'wake::tests::a_wake_me_on_a_session_another_path_brought_back_still_delivers_its_note' (1524609) panicked at crates/loom/src/wake/tests.rs:244:5:
+  left: []
+ right: ["w2"]
+== control (unmutated): loom lib a_stop_after_the_claim_and_before_the_resume  ran=1 failed=0
+== w22 a-stop-before-the-resume-still-resumes  file=crates/loom/src/wake.rs  filter=a_stop_after_the_claim_and_before_the_resume
+-                  if self.cancel.is_cancelled() {
+                    return Outcome::Deferred;
+                }
+                match self.host.resume
++                  match self.host.resume
+w22 KILLED ran=1 failed=1
+test wake::tests::a_stop_after_the_claim_and_before_the_resume_puts_the_wake_back_and_resumes_nothing ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1097 filtered out; finished in 0.15s
+thread 'wake::tests::a_stop_after_the_claim_and_before_the_resume_puts_the_wake_back_and_resumes_nothing' (1525293) panicked at crates/loom/src/wake/tests.rs:258:5:
+  left: []
+ right: ["w1"]
+== control (unmutated): loom lib a_start_refused_because_the_daemon_is_stopping  ran=1 failed=0
+== w23 a-stopping-daemon-drops-the-wake  file=crates/loom/src/wake/park.rs  filter=a_start_refused_because_the_daemon_is_stopping
+-  start.is_transient() || matches!(start, StartError::Closed)
++  start.is_transient()
+w23 KILLED ran=1 failed=1
+test resume::tests::park_wake::a_start_refused_because_the_daemon_is_stopping_defers_the_wake_on_both_paths ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1097 filtered out; finished in 0.23s
+thread 'resume::tests::park_wake::a_start_refused_because_the_daemon_is_stopping_defers_the_wake_on_both_paths' (1525965) panicked at crates/loom/src/resume/tests/park_wake.rs:154:9:
+== control (unmutated): loom lib a_wake_for_a_session_inside_its_exit_window  ran=1 failed=0
+== w24 the-exit-window-check-is-gone-from-the-host  file=crates/loom/src/wake/park.rs  filter=a_wake_for_a_session_inside_its_exit_window
+-          if self.resume.is_exiting(session_id) {
+            return Err(
++          if false {
+            return Err(
+w24 KILLED ran=1 failed=1
+test resume::tests::park_wake::a_wake_for_a_session_inside_its_exit_window_defers_on_both_paths ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1097 filtered out; finished in 0.17s
+thread 'resume::tests::park_wake::a_wake_for_a_session_inside_its_exit_window_defers_on_both_paths' (1526646) panicked at crates/loom/src/resume/tests/park_wake.rs:179:9:
+== control (unmutated): loom lib a_resume_that_lost_the_lock_to_a_start  ran=1 failed=0
+== w18 a-resume-that-found-the-session-live-reports-started  file=crates/loom/src/resume.rs  filter=a_resume_that_lost_the_lock_to_a_start
+-  return Ok(Resumed::AlreadyLive(session));
++  return Ok(Resumed::Started(session));
+w18 KILLED ran=1 failed=1
+test resume::tests::a_resume_that_lost_the_lock_to_a_start_reports_already_live_and_the_one_that_started_reports_started ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1097 filtered out; finished in 0.15s
+thread 'resume::tests::a_resume_that_lost_the_lock_to_a_start_reports_already_live_and_the_one_that_started_reports_started' (1527828) panicked at crates/loom/src/resume/tests.rs:648:5:
+EXIT-mutants=0
+EXIT=0

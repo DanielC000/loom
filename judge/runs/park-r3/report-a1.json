@@ -1,0 +1,266 @@
+[
+ {
+  "id": "m4903-an-automatic-resume-lifts-a-workers-retirement",
+  "firstPass": "killed",
+  "scenario": "worker-an-automatic-resume-through-an-event-trigger-wake-is-refused-for-a-stopped-worker-and-resumes-a-parked-one",
+  "check": "the stopped worker's trigger fired nothing, the worker booted no engine, filed no lift and is as it was: exited, archived and retired -- expected [0,{\"listed\":true,\"processState\":\"dangling\",\"parked\":null,\"parkedWakeAt\":null,\"wakes\":[],\"events\":[\"4de59e7d-a1bd-47b2-bc9c-ff5dbc6eb92a\"],\"boots\":1,\"archived\":true},0] got [1,{\"listed\":true,",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the stopped worker's trigger fired nothing, the worker booted no engine, filed no lift and is as it was: exited, archived and retired -- expected [0,{\"listed\":true,\"processState\":\"dangling\",\"parked\":null,\"parkedWakeAt\":null,\"wakes\":[],\"events\":[\"ed349334-7c70-473f-872c-cdaa489f95ff\"],\"boots\":1,\"archived\":true},0] got [1,{\"listed\":true,",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the stopped worker's trigger fired nothing, the worker booted no engine, filed no lift and is as it was: exited, archived and retired -- expected [0,{\"listed\":true,\"processState\":\"dangling\",\"parked\":null,\"parkedWakeAt\":null,\"wakes\":[],\"events\":[\"611e6ba4-5280-411f-82e5-b392ebbcc5c3\"],\"boots\":1,\"archived\":true},0] got [1,{\"listed\":true,",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "a43e8ea89fd11671433c569f4a0fde24a41205d3",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-05T00:40:26.262Z"
+ },
+ {
+  "id": "m4908-crash-recovery-resumes-a-parked-worker",
+  "firstPass": "killed",
+  "scenario": "worker-crash-inside-the-parks-stop-window-resumes-the-un-parked-twin-but-neither-resumes-nor-archives-the-parked-worker",
+  "check": "the parked worker was not resumed, archived or unparked by the recovery, and still holds its wake -- expected [1,\"exited\",false,0,[\"5dad714e-b22d-477b-a220-5572bdab2f55\"]] got [2,\"live\",false,1,[]]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the parked worker was not resumed, archived or unparked by the recovery, and still holds its wake -- expected [1,\"exited\",false,0,[\"1eed0113-62ce-4871-a468-1af28afde50f\"]] got [2,\"live\",false,1,[]]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the parked worker was not resumed, archived or unparked by the recovery, and still holds its wake -- expected [1,\"exited\",false,0,[\"ba707db8-bfca-4ae8-b11a-e5dbbc21a610\"]] got [2,\"live\",false,1,[]]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "a43e8ea89fd11671433c569f4a0fde24a41205d3",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-05T00:40:26.262Z"
+ },
+ {
+  "id": "m4909-the-boot-backstop-archives-a-parked-worker",
+  "firstPass": "killed",
+  "scenario": "worker-crash-inside-the-parks-stop-window-resumes-the-un-parked-twin-but-neither-resumes-nor-archives-the-parked-worker",
+  "check": "the parked worker was not resumed, archived or unparked by the recovery, and still holds its wake -- expected [1,\"exited\",false,0,[\"9ce761ac-e900-4040-a278-8f4d2fa80dd2\"]] got [1,null,true,0,[\"9ce761ac-e900-4040-a278-8f4d2fa80dd2\"]]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the parked worker was not resumed, archived or unparked by the recovery, and still holds its wake -- expected [1,\"exited\",false,0,[\"16ea2006-24b0-4257-a6d2-2ff73f2ae2fb\"]] got [1,null,true,0,[\"16ea2006-24b0-4257-a6d2-2ff73f2ae2fb\"]]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the parked worker was not resumed, archived or unparked by the recovery, and still holds its wake -- expected [1,\"exited\",false,0,[\"278029c3-87e2-4629-aa57-b10570eeed9a\"]] got [1,null,true,0,[\"278029c3-87e2-4629-aa57-b10570eeed9a\"]]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "a43e8ea89fd11671433c569f4a0fde24a41205d3",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-05T00:40:26.262Z"
+ },
+ {
+  "id": "m4920-a-stop-does-not-end-the-park-epoch",
+  "firstPass": "killed",
+  "scenario": "worker-stop-of-a-parked-worker-ends-the-park-and-after-worker-resume-a-later-park-really-parks",
+  "check": "worker_resume of the parked-then-stopped worker resumed it, retired and not parked, and the row reads live and not parked -- expected [false,true,false,true,\"live\",false] got [false,true,true,true,\"live\",false]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "worker_resume of the parked-then-stopped worker resumed it, retired and not parked, and the row reads live and not parked -- expected [false,true,false,true,\"live\",false] got [false,true,true,true,\"live\",false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "worker_resume of the parked-then-stopped worker resumed it, retired and not parked, and the row reads live and not parked -- expected [false,true,false,true,\"live\",false] got [false,true,true,true,\"live\",false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "a43e8ea89fd11671433c569f4a0fde24a41205d3",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-05T00:40:26.262Z"
+ },
+ {
+  "id": "m4921-a-park-without-a-window-is-only-an-hour",
+  "firstPass": "killed",
+  "scenario": "worker-park-without-a-window-files-the-bounded-day-wake-the-row-reports-the-parks-own-wake-and-a-human-resume-deletes-only-that-wake",
+  "check": "a park with no window is a park whose wake lies just under 24 hours out -- expected [false,true,true] got [false,true,false]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a park with no window is a park whose wake lies just under 24 hours out -- expected [false,true,true] got [false,true,false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a park with no window is a park whose wake lies just under 24 hours out -- expected [false,true,true] got [false,true,false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "a43e8ea89fd11671433c569f4a0fde24a41205d3",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-05T00:40:26.262Z"
+ },
+ {
+  "id": "m4922-worker-list-reports-the-earliest-wake-as-the-park-wake",
+  "firstPass": "killed",
+  "scenario": "worker-park-without-a-window-files-the-bounded-day-wake-the-row-reports-the-parks-own-wake-and-a-human-resume-deletes-only-that-wake",
+  "check": "the row reports the park's own wake, which is not the earlier wake_me -- expected [true,true,2] got [false,false,2]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the row reports the park's own wake, which is not the earlier wake_me -- expected [true,true,2] got [false,false,2]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the row reports the park's own wake, which is not the earlier wake_me -- expected [true,true,2] got [false,false,2]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "a43e8ea89fd11671433c569f4a0fde24a41205d3",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-05T00:40:26.262Z"
+ }
+]

@@ -1,0 +1,17 @@
+sourceTree=5388e1c7fe7e6e4b4d176cc9bf1d21b63da5302d
+snapshotTree=ed21782cc072b41e9600d95c3fbd740956a8c737
+jobsPlanned=1
+mode=cargo
+tag=4deac1f1-loom-r3
+oses=windows
+packages=loom
+locked=true
+testFilter=rate_limit,spawn::hook_consumer,resume::tests,start::tests
+expectTests=start::tests::the_mark_a_cap_takes_in_the_hook_consumer_is_the_one_the_watcher_is_given,spawn::hook_consumer::tests::the_cap_ticket_is_taken_before_the_hold_is_delivered,spawn::hook_consumer::tests::the_rate_limit_host_reads_busy_and_the_cap_hold_from_the_live_session,resume::tests::fresh::a_manager_start_inserts_a_live_row_and_spawns_a_fresh_claude,resume::tests::recycle::a_recycle_starts_a_linked_marked_successor_one_generation_on_and_hands_it_the_handoff,resume::tests::a_resume_flips_the_row_live_spawns_with_the_engine_id_and_clears_what_it_must,rate_limit::tests::cap::a_record_that_cannot_be_written_is_named_in_the_event_and_the_session_is_parked_all_the_same,rate_limit::tests::the_watcher_reads_the_live_session_for_busy_never_the_store_column
+expectOses=windows
+coverage=PARTIAL, the listed packages or filter only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+windows-cargo	EXIT=0	tests=406 passed, 0 failed, 0 ignored	fileSymlink=ok	dirSymlink=ok	junction=ok	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=205710097417d5f69fc4fc75783ff3f51316e080	run=50009495478.1

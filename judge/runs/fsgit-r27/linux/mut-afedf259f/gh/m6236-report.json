@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m6236-the-owed-landing-commit-gets-no-fallback-identity",
+  "firstPass": "killed",
+  "scenario": "merge-main-into-the-worktree-of-a-held-branch-with-no-git-identity-commits-under-the-fallback-identity",
+  "check": "the worktree's head is a merge commit whose parents are the branch tip and main's head -- expected [\"21fccc35caa9d2f0a72e6cc203dcdb8d3c36647e\",\"2afa7f8dd7a3c8c36089b7ca14c792ec11757274\"] got [\"9cbd878db18c713cf68bdbc7636f1f24ca183e67\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the worktree's head is a merge commit whose parents are the branch tip and main's head -- expected [\"30274e2a1e2bf4fa5cc20a1287ab607c0c656983\",\"709e5d308d6963a96d396bc2ae69747dc2527e28\"] got [\"c7548b9a4d33b10e1380ed63ec6e1094f0ad95a5\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the worktree's head is a merge commit whose parents are the branch tip and main's head -- expected [\"1f5f76b429d178db81623f3554b15d9bf9cec8c9\",\"7d097378637f43817a45dd91241ed2345a803d6b\"] got [\"044872d918442643a703f3b568782d8459871f2c\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "f244c5ca5c7ab89ad9fcb91ce73f4c59bc6fdfc6",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-08T08:05:16.714Z"
+ }
+]

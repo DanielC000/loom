@@ -1,0 +1,39 @@
+RAM-GATE FreePhysicalMemory=5390544KB min=524288KB waited=0s at 2026-12-15T22:02:12.656Z
+judgebox run, commit 22e44f57185cf0c265788278af6b3dac22cb79e5 tree 29e87675e8e37c34e2e30d026a1a89778b039760 (card 8d661ee4 round 3, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 11286748 kB
+== control (unmutated): loom lib no_attempt_is_filed_and_nothing_is_resumed  ran=1 failed=0
+== m8d6308 a-resume-goes-ahead-when-the-attempt-was-refused  file=crates/loom/src/crash_watch.rs  filter=no_attempt_is_filed_and_nothing_is_resumed
+-          if !self.store.file_attempt(filed, episode.last_seq, &session.process_state).await? {
++          if !self.store.file_attempt(filed, episode.last_seq, &session.process_state).await? && false {
+m8d6308 KILLED ran=1 failed=1
+test crash_watch::tests::no_attempt_is_filed_and_nothing_is_resumed_when_a_human_acted_on_the_session_after_the_read ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 944 filtered out; finished in 0.00s
+thread 'crash_watch::tests::no_attempt_is_filed_and_nothing_is_resumed_when_a_human_acted_on_the_session_after_the_read' (2079800) panicked at crates/loom/src/crash_watch/tests.rs:474:9:
+  left: 1
+ right: 0
+== control (unmutated): loom-store lib an_attempt_is_refused_when_the_row_changed  ran=1 failed=0
+== m8d6309 an-attempt-ignores-a-newer-event  file=crates/loom-store/src/crash_recovery.rs  filter=an_attempt_is_refused_when_the_row_changed
+-          if !unchanged || event_after(tx, id, last_seq)? {
++          if !unchanged {
+m8d6309 KILLED ran=1 failed=1
+test crash_recovery::tests::an_attempt_is_refused_when_the_row_changed_or_any_event_is_newer_than_the_read_and_filed_otherwise ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1201 filtered out; finished in 0.05s
+thread 'crash_recovery::tests::an_attempt_is_refused_when_the_row_changed_or_any_event_is_newer_than_the_read_and_filed_otherwise' (2081626) panicked at crates/loom-store/src/crash_recovery/tests.rs:134:5:
+== m8d6310 an-attempt-ignores-a-changed-row-state  file=crates/loom-store/src/crash_recovery.rs  filter=an_attempt_is_refused_when_the_row_changed
+-          if !unchanged || event_after(tx, id, last_seq)? {
++          if event_after(tx, id, last_seq)? {
+m8d6310 KILLED ran=1 failed=1
+test crash_recovery::tests::an_attempt_is_refused_when_the_row_changed_or_any_event_is_newer_than_the_read_and_filed_otherwise ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1201 filtered out; finished in 0.05s
+thread 'crash_recovery::tests::an_attempt_is_refused_when_the_row_changed_or_any_event_is_newer_than_the_read_and_filed_otherwise' (2081952) panicked at crates/loom-store/src/crash_recovery/tests.rs:128:5:
+== control (unmutated): loom-store lib a_filing_that_fails_is_undone_alone  ran=1 failed=0
+== m8d6311 a-filing-that-fails-aborts-the-exit-row  file=crates/loom-store/src/crash_recovery.rs  filter=a_filing_that_fails_is_undone_alone
+-              tracing::error!(%error, "[crash-recovery-watcher] the exit of {id} could not be filed for recovery");
++              tracing::error!(%error, "[crash-recovery-watcher] the exit of {id} could not be filed for recovery");
+            return Err(error);
+m8d6311 KILLED ran=1 failed=1
+test session_exit::tests::a_filing_that_fails_is_undone_alone_and_the_exit_row_still_commits ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1201 filtered out; finished in 0.05s
+thread 'session_exit::tests::a_filing_that_fails_is_undone_alone_and_the_exit_row_still_commits' (2082590) panicked at crates/loom-store/src/session_exit.rs:206:80:
+EXIT-mutants=0
+EXIT=0

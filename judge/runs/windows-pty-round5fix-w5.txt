@@ -1,0 +1,7 @@
+winmem=7491576
+OK   m2509-broken-spawn-note-drops-the-no-session-cause  exit=1  killed (rule-3 confirmed) by pty-worker-whose-engine-never-reported-a-session-draws-a-broken-spawn-note-with-or-without-a-card: x the note of the worker with a card names it, calls it not benign, says no engine session was established, reports none, does not claim it will not r  187s
+OK   m2510-taskless-worker-draws-no-broken-spawn-note  exit=1  killed (rule-3 confirmed) by pty-worker-whose-engine-never-reported-a-session-draws-a-broken-spawn-note-with-or-without-a-card: x the note of the worker without a card says the same, with no card named -- expected [true,true,true,true,false,true,true,true,false] got [false,fals  470s
+OK   m2511-broken-spawn-note-allows-messaging-before-verifying  exit=1  killed (rule-3 confirmed) by pty-worker-whose-engine-never-reported-a-session-draws-a-broken-spawn-note-with-or-without-a-card: x the note of the worker with a card names it, calls it not benign, says no engine session was established, reports none, does not claim it will not r  111s
+
+3/3 mutants killed (rule-3 confirmed) [3 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+exit=0

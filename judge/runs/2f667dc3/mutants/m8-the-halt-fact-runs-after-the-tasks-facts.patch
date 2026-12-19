@@ -1,0 +1,13 @@
+diff --git a/crates/loom/src/spawn/claim.rs b/crates/loom/src/spawn/claim.rs
+index 567c6ca27..3a9d1dd2a 100644
+--- a/crates/loom/src/spawn/claim.rs
++++ b/crates/loom/src/spawn/claim.rs
+@@ -166,7 +166,7 @@ impl ClaimBuilder {
+             key = key.excluding(exclude);
+         }
+         key.with_facts(match facts {
+-            Some(facts) => Box::new(move || halt().or_else(facts)),
++            Some(facts) => Box::new(move || facts().or_else(halt)),
+             None => halt,
+         })
+     }

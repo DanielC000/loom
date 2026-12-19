@@ -1,0 +1,78 @@
+# Route searches of round 14 (card ec1fe86d), run over the reference copy (judge/reference.json sha 313af381655078fe7b7ad1956e0cdafe2132f7bc).
+# Coverage: every file of packages/daemon/src/gateway and packages/daemon/src/mcp; listed below with the count of files.
+gateway files: 8
+packages/daemon/src/gateway/fleet-hub.ts
+packages/daemon/src/gateway/loopback-secret.ts
+packages/daemon/src/gateway/remote-listener.ts
+packages/daemon/src/gateway/remote-rate-limit.ts
+packages/daemon/src/gateway/server.ts
+packages/daemon/src/gateway/slow-socket.ts
+packages/daemon/src/gateway/token-sockets.ts
+packages/daemon/src/gateway/trust-tier.ts
+mcp files: 27
+packages/daemon/src/mcp/agentView.ts
+packages/daemon/src/mcp/arg-alias.ts
+packages/daemon/src/mcp/attachment-gc.ts
+packages/daemon/src/mcp/attachments.ts
+packages/daemon/src/mcp/audit.ts
+packages/daemon/src/mcp/call-record.ts
+packages/daemon/src/mcp/decisions.ts
+packages/daemon/src/mcp/duplicateDetection.ts
+packages/daemon/src/mcp/entityRowFields.ts
+packages/daemon/src/mcp/eventsSearch.ts
+packages/daemon/src/mcp/inbound-log.ts
+packages/daemon/src/mcp/memory.ts
+packages/daemon/src/mcp/orchestration.ts
+packages/daemon/src/mcp/platform.ts
+packages/daemon/src/mcp/projectMemorySearch.ts
+packages/daemon/src/mcp/promptSearch.ts
+packages/daemon/src/mcp/questionTool.ts
+packages/daemon/src/mcp/repo-read.ts
+packages/daemon/src/mcp/run.ts
+packages/daemon/src/mcp/server.ts
+packages/daemon/src/mcp/sessionView.ts
+packages/daemon/src/mcp/setup.ts
+packages/daemon/src/mcp/skillTools.ts
+packages/daemon/src/mcp/spawnable-role.ts
+packages/daemon/src/mcp/tasks.ts
+packages/daemon/src/mcp/transcript-read.ts
+packages/daemon/src/mcp/user-audit.ts
+
+## 1. resume-after-rate-limit-stop-gate: grep -rn 'resumeAfterRateLimit(' gateway mcp (code calls, comment lines excluded by the open paren)
+packages/daemon/src/gateway/server.ts:1232:      if (s.processState === "live" && deps.pty.resumeAfterRateLimit(s.id)) {
+packages/daemon/src/gateway/server.ts:7422:    const resumed = deps.pty.resumeAfterRateLimit(id); // re-submits the held turn; false (no-op) if not live
+## 1b. other callers outside the routers (not routes: a 60s watcher tick)
+packages/daemon/src/orchestration/rate-limit-watcher.ts:11:  resumeAfterRateLimit(sessionId: string): boolean;
+packages/daemon/src/orchestration/rate-limit-watcher.ts:84:    this.deps.pty.resumeAfterRateLimit(s.id);
+## 1c. the route lines: the two REST clear routes
+570:  //           (/api/orchestration/kill, /api/usage/clear-hold, /api/sessions/:id/stop); a no-cors request
+1214:  // AND resumes the LIVE ones — per-session this is exactly the proven /api/sessions/:id/rate-limit/clear
+1220:  app.post("/api/usage/clear-hold", async () => {
+7401:  app.post("/api/sessions/:id/rate-limit/clear", async (req, reply) => {
+7426:    // card 902d089f: mirrors the /api/usage/clear-hold cascade above — drain a resumed manager's own
+## 1d. CONTROL (known present): grep -rn 'worker_report' mcp, first 3 hits
+packages/daemon/src/mcp/orchestration.ts:205: * worker_report seen after delivery, once at least this many of the worker's OWN turns have completed
+packages/daemon/src/mcp/orchestration.ts:216: * for the opposite direction: a worker_report sitting `awaitingReview:true` while the MANAGER's own
+packages/daemon/src/mcp/orchestration.ts:390:      "`worker_report progress` with `awaiting:\"background\"`, and END your turn — the `[loom:gate-done]`/" +
+
+## 2. project-memory-cited-reserve: grep -rn 'composeProjectMemoryDigest\|retrieveProjectMemoryForKickoff\|project-memory-recall' gateway mcp
+packages/daemon/src/mcp/memory.ts:8:import { computeFloorTierStatus, computeRestTierStatus, NEVER_DROP_TAG } from "../sessions/project-memory-recall.js";
+packages/daemon/src/mcp/memory.ts:52: * in project-memory-recall.ts) — such a note rides EVERY future kickoff unconditionally, so its byte
+packages/daemon/src/mcp/memory.ts:60: * unpinned note is INERT in the packer (confirmed by reading project-memory-recall.ts directly, not the
+packages/daemon/src/mcp/memory.ts:515:  // Same annotate as the real kickoff digest (project-memory-recall.ts) so this status sizes what is injected.
+packages/daemon/src/mcp/memory.ts:550:  // Same annotate as the real kickoff digest (project-memory-recall.ts) so this status sizes what is injected.
+packages/daemon/src/mcp/projectMemorySearch.ts:22:// `retrievalCount:0` is measured-ambiguous (see project-memory-recall.ts / the card's own triage): it
+packages/daemon/src/mcp/server.ts:423:      // one card, not a colliding id with project-memory-recall.ts's own decision anchor for it.)
+(no hits above this line = no router calls it directly)
+## 2b. the callers, all of them (sessions/, which every kickoff route goes through)
+packages/daemon/src/sessions/service.ts:4628:      const projectMemoryFramed = retrieveProjectMemoryForKickoff(this.db, project.id, opts.kickoffPrompt ?? startupPrompt ?? "");
+packages/daemon/src/sessions/service.ts:4771:          const projectMemoryFramed = retrieveProjectMemoryForKickoff(this.db, project.id, prompt ?? startupPrompt ?? "");
+packages/daemon/src/sessions/service.ts:5458:        const projectRecall = retrieveProjectMemoryForKickoff(this.db, session.projectId, kickoffText);
+packages/daemon/src/sessions/service.ts:5855:    const projectRecall = retrieveProjectMemoryForKickoff(this.db, project.id, spawn.startupPrompt ?? "");
+packages/daemon/src/sessions/service.ts:10627:    const forkProjectMemoryFramed = retrieveProjectMemoryForKickoff(this.db, project.id, forkKickoffText);
+packages/daemon/src/sessions/service.ts:11533:        workerProjectMemoryFramed = retrieveProjectMemoryForKickoff(this.db, project.id, opts.kickoffPrompt, { taskTitle });
+packages/daemon/src/sessions/service.ts:18228:        const recycleProjectMemoryFramed = retrieveProjectMemoryForKickoff(this.db, project.id, framed);
+packages/daemon/src/sessions/service.ts:19725:      const recycleManagerProjectMemoryFramed = retrieveProjectMemoryForKickoff(this.db, project.id, continuationPrompt);
+## 2c. CONTROL (known present): grep -rn 'memory_write' mcp, first 2 hits
+packages/daemon/src/mcp/memory.ts:35: *  few KB so an accidental memory_write-in-a-loop (or a large paste) can't bloat every future kickoff or
+packages/daemon/src/mcp/memory.ts:104:  /** The `version` the caller last read for this key (memory_read/memory_list/a prior memory_write

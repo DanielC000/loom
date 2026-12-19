@@ -1,0 +1,22 @@
+RAM-GATE FreePhysicalMemory=2931164KB min=524288KB waited=1s at 2026-12-17T00:42:34.106Z
+# MemAvailable=11119076kB min=6815744kB
+# source sha (git get-tar-commit-id of the uploaded archive): 91089f2d9db1ab87fbd64a43145f321d107871ad
+# leg: fmt  args: 
+# rustc 1.99.0 (b940084d7 2026-09-28)
++ cargo fmt --all --check
+Diff in <home>/loom-judge/r-4deac1f1-r4/tree/crates/loom-session/src/hook.rs:35:
+     /// in the gateway and droppable here (record 4e4df2a2, section 6).
+     pub fn never_dropped(self) -> bool {
+         match self {
+-            Self::SessionStart | Self::UserPromptSubmit | Self::Stop | Self::StopFailure { .. } | Self::SubagentStart | Self::SubagentStop => true,
++            Self::SessionStart
++            | Self::UserPromptSubmit
++            | Self::Stop
++            | Self::StopFailure { .. }
++            | Self::SubagentStart
++            | Self::SubagentStop => true,
+             Self::PreToolUse { watched } => watched,
+             Self::Other => false,
+         }
+EXIT=1
+EXIT=0

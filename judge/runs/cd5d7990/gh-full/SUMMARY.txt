@@ -1,0 +1,17 @@
+sourceTree=a45e03c4536449f9558f6389ef1a777f417188cb
+snapshotTree=40bdc1c8e4c2e01c062740ee7c38944ed6564ac8
+jobsPlanned=1
+mode=cargo
+tag=cd5d7990-loom-full
+oses=linux
+packages=loom
+locked=true
+testFilter=none
+expectTests=none
+expectOses=linux
+coverage=PARTIAL, the listed packages or filter only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+linux-cargo	EXIT=0	tests=1546 passed, 0 failed, 0 ignored	fileSymlink=ok	dirSymlink=ok	junction=ok	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=c6cd5a6298cb543a42eef576b2ea293c14a04768	run=50463608844.1

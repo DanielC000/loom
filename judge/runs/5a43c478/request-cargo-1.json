@@ -1,0 +1,31 @@
+{
+  "mode": "cargo",
+  "tag": "5a43c478-cargo-1",
+  "oses": ["windows", "linux"],
+  "packages": ["loom"],
+  "testFilter": [
+    "deploy_staleness::tests::",
+    "resume::tests::deploy_staleness::",
+    "a_checkout_bakes_its_head_sha",
+    "a_tree_that_is_no_checkout_bakes_unknown",
+    "a_machine_with_no_git_bakes_unknown"
+  ],
+  "expectTests": [
+    "deploy_staleness::tests::real_git_counts_only_the_daemon_commits_after_the_built_commit",
+    "deploy_staleness::tests::real_git_reads_a_divergent_build_with_the_same_shipped_tree_as_current",
+    "deploy_staleness::tests::real_git_reports_an_unknown_built_sha_as_could_not_measure",
+    "deploy_staleness::tests::real_git_that_passes_its_bound_is_a_failed_read_not_a_hang",
+    "deploy_staleness::tests::real_git_in_a_directory_that_is_no_checkout_is_a_failed_read_with_git_s_own_message",
+    "deploy_staleness::tests::the_checkout_is_the_nearest_ancestor_of_the_executable_with_a_dot_git",
+    "deploy_staleness::tests::an_executable_modified_after_the_process_started_reads_as_ahead_of_the_process",
+    "deploy_staleness::tests::a_throwing_read_degrades_to_not_measured_and_never_fails_the_start",
+    "deploy_staleness::tests::the_stale_notice_names_the_head_the_count_and_the_build_and_points_at_daemon_restart",
+    "build_script::a_checkout_bakes_its_head_sha_and_watches_head_the_ref_and_packed_refs",
+    "build_script::a_tree_that_is_no_checkout_bakes_unknown_and_the_build_does_not_fail",
+    "build_script::a_machine_with_no_git_bakes_unknown_and_the_build_does_not_fail",
+    "resume::tests::deploy_staleness::a_stale_daemon_opens_a_manager_prompt_with_the_notice_before_the_where_things_live_block",
+    "resume::tests::deploy_staleness::a_read_that_fails_starts_the_manager_with_the_not_measured_notice",
+    "resume::tests::deploy_staleness::a_read_that_fails_on_a_packaged_install_starts_the_manager_with_no_notice",
+    "resume::tests::deploy_staleness::a_start_that_is_not_a_manager_never_reads_staleness"
+  ]
+}

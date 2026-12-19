@@ -1,0 +1,17 @@
+[
+  {"id":"m6386","name":"the-token-rides-when-it-should-not","file":"crates/loom/src/spawn_env.rs","old":".filter(|t| rides_env && !t.as_str().is_empty())","new":".filter(|t| !rides_env && !t.as_str().is_empty())","crate":"loom","filter":"spawn_env"},
+  {"id":"m6387","name":"a-credential-beats-a-session-env-entry","file":"crates/loom/src/spawn_env.rs","old":"Some(entry) => entry.1.clone_from(value),","new":"Some(_) => {}","crate":"loom","filter":"spawn_env"},
+  {"id":"m6388","name":"the-pinned-names-keep-their-inherited-spellings","file":"crates/loom/src/spawn_env.rs","old":"        remove_env_name(env, name, platform);\n","new":"        let _ = (&env, name, platform);\n","crate":"loom","filter":"spawn_env"},
+  {"id":"m6389","name":"pin-env-no-longer-removes-the-old-spellings","file":"crates/loom-engine/src/env.rs","old":"    remove_env_name(env, key, platform);\n    env.push","new":"    env.push","crate":"loom","filter":"spawn_env"},
+  {"id":"m6390","name":"the-windows-removal-is-case-sensitive","file":"crates/loom-engine/src/env.rs","old":"env.retain(|(k, _)| k.to_uppercase() != upper);\n        }\n        EnvPlatform::Posix","new":"env.retain(|(k, _)| k != key);\n        }\n        EnvPlatform::Posix","crate":"loom","filter":"spawn_env"},
+  {"id":"m6391","name":"pwd-is-not-set-on-posix","file":"crates/loom/src/spawn_env.rs","old":"        pin_env(env, \"PWD\", input.cwd, platform);\n","new":"","crate":"loom","filter":"spawn_env"},
+  {"id":"m6392","name":"term-is-not-set-on-posix","file":"crates/loom/src/spawn_env.rs","old":"        pin_env(env, \"TERM\", TERM_NAME, platform);\n","new":"","crate":"loom","filter":"spawn_env"},
+  {"id":"m6393","name":"term-and-pwd-are-set-on-windows-too","file":"crates/loom/src/spawn_env.rs","old":"    if platform == EnvPlatform::Posix {","new":"    if true {","crate":"loom","filter":"spawn_env"},
+  {"id":"m6394","name":"the-project-work-dir-is-not-pinned","file":"crates/loom/src/spawn_env.rs","old":"        pin_env(env, PROJECT_WORK_DIR_ENV_VAR, dir, platform);\n","new":"        let _ = dir;\n","crate":"loom","filter":"spawn_env"},
+  {"id":"m6395","name":"the-daemon-home-is-not-pinned","file":"crates/loom/src/spawn_env.rs","old":"    pin_env(env, DAEMON_HOME_ENV_VAR, input.loom_home, platform);\n","new":"","crate":"loom","filter":"spawn_env"},
+  {"id":"m6396","name":"a-session-env-real-home-opt-in-is-carried","file":"crates/loom-engine/src/env.rs","old":"} else if is_allow_real_home_env_key(key, input.platform) {","new":"} else if false {","crate":"loom","filter":"spawn_env"},
+  {"id":"m6397","name":"a-nameless-call-writes-a-marker","file":"crates/loom/src/spawn_env.rs","old":"project_name.filter(|n| !n.is_empty())","new":"Some(project_name.unwrap_or(\"\"))","crate":"loom","filter":"spawn_env"},
+  {"id":"m6398","name":"a-claude-child-scrubs-openai-names","file":"crates/loom/src/spawn_env.rs","old":"Harness::Claude => OpenAiMode::Off,","new":"Harness::Claude => OpenAiMode::Scrub,","crate":"loom","filter":"spawn_env"},
+  {"id":"m6399","name":"the-codex-hatch-reads-the-wrong-variable","file":"crates/loom/src/spawn_env.rs","old":"is_pass_openai_env_enabled(hatch(PASS_OPENAI_ENV_VAR))","new":"is_pass_openai_env_enabled(hatch(PASS_ANTHROPIC_ENV_VAR))","crate":"loom","filter":"spawn_env"},
+  {"id":"m6400","name":"the-windows-hatch-lookup-is-case-sensitive","file":"crates/loom/src/spawn_env.rs","old":"EnvPlatform::Windows => key.eq_ignore_ascii_case(name),","new":"EnvPlatform::Windows => key == name,","crate":"loom","filter":"spawn_env"}
+]

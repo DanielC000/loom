@@ -1,0 +1,4 @@
+RAM-GATE MemAvailable=11304412KB min=2621440KB waited=0s at 2026-12-04T16:53:22.376Z
+NON-UNIQUE FIND m244-batch-quarantined-outcome-is-cached: 0 match(es) in sessions/service.js, need exactly 1
+refusing to run: a find that is not unique mutates the wrong site
+EXIT=2

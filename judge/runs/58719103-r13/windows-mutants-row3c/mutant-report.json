@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m3786-the-roster-read-never-carries-a-mid-turn-verdict",
+  "firstPass": "killed",
+  "scenario": "mcp-ctx-mid-turn-is-true-only-while-busy-with-a-reading-at-or-after-the-turn-start-on-all-three-reads",
+  "check": "an idle worker reads ctxMidTurn false on all three reads even with a reading after its last activity -- expected [false,false,false] got [null,false,false]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "an idle worker reads ctxMidTurn false on all three reads even with a reading after its last activity -- expected [false,false,false] got [null,false,false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "an idle worker reads ctxMidTurn false on all three reads even with a reading after its last activity -- expected [false,false,false] got [null,false,false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "dd796132c503cfc80a219b593ef9a5e0bb1a8134",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-01T08:45:27.984Z"
+ }
+]

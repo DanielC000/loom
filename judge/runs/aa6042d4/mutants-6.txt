@@ -1,0 +1,46 @@
+RAM-GATE FreePhysicalMemory=3064848KB min=524288KB waited=0s at 2026-12-06T15:48:24.374Z
+# MemAvailable=10892504kB min=6815744kB
+# source sha (git get-tar-commit-id of the uploaded archive): c257e7c6c878392acbc33ee11199a8048178aaf0
+# leg: mutants  args: 
+# rustc 1.99.0 (b940084d7 2026-09-28)
+TREE BEFORE
+tree-hash-1 (sha1 of git ls-files -s): 9e1baa1421b6ef664681c09326be6f54742a9ffa
+tree-hash-2 (sha256 of sorted per-file sha256 of crates/**/*.rs): aa2dbdfc34762d19a17aef629976d713e5223c6be25c9a8998db9a8b8e417e82
+== control (unmutated): loom-mcp setup_tools::tests::skills::  ran=16 failed=0
+== m5640 the-guard-runs-before-the-store-lock-job-and-not-inside-it  file=crates/loom-mcp/src/setup_tools/skill_tools.rs  filter=setup_tools::tests::skills::
+-      if let Err(refusal) = store.agent_write_guard(name) {
++      if false {
+        let refusal = String::new();
+-          let SkillWrite { name, content, .. } = a;
++          let SkillWrite { name, content, .. } = a;
+        if let Err(r) = self.skills.agent_write_guard(&name) {
+            return Ok(refusal(r.to_string()));
+        }
+m5640 KILLED ran=16 failed=1
+test setup_tools::tests::skills::the_bundled_check_and_the_write_are_one_store_call_so_a_seed_cannot_land_between_them ... FAILED
+test result: FAILED. 15 passed; 1 failed; 0 ignored; 0 measured; 110 filtered out; finished in 0.10s
+thread 'setup_tools::tests::skills::the_bundled_check_and_the_write_are_one_store_call_so_a_seed_cannot_land_between_them' (2411697) panicked at crates/loom-mcp/src/setup_tools/tests/skills.rs:269:5:
+  left: Null
+ right: "\"note\" is a bundled Loom skill — skill_write is bounded to USER skills and cannot modify the bundled/dev skill set. Edit a bundled skill via the Skills UI."
+== m5641 the-guard-and-the-write-are-two-separate-store-jobs  file=crates/loom-mcp/src/setup_tools/skill_tools.rs  filter=setup_tools::tests::skills::
+-      if let Err(refusal) = store.agent_write_guard(name) {
++      if false {
+        let refusal = String::new();
+-          Ok(match locked(&self.skills, move |store| skill_write_job(store, &name, &content)).await {
++          let guarded = name.clone();
+        match locked(&self.skills, move |store| store.agent_write_guard(&guarded).map_err(|r| r.to_string())).await {
+            Ok(Err(error)) => return Ok(refusal(error)),
+            Ok(Ok(())) => {}
+            Err(output) => return Ok(output),
+        }
+        Ok(match locked(&self.skills, move |store| skill_write_job(store, &name, &content)).await {
+m5641 KILLED ran=16 failed=1
+test setup_tools::tests::skills::each_skill_call_takes_the_store_lock_exactly_once_and_a_refused_write_never_takes_it ... FAILED
+test result: FAILED. 15 passed; 1 failed; 0 ignored; 0 measured; 110 filtered out; finished in 0.10s
+thread 'setup_tools::tests::skills::each_skill_call_takes_the_store_lock_exactly_once_and_a_refused_write_never_takes_it' (2412038) panicked at crates/loom-mcp/src/setup_tools/tests/skills.rs:220:5:
+  left: 2
+ right: 1
+TREE AFTER
+tree-hash-1 (sha1 of git ls-files -s): 9e1baa1421b6ef664681c09326be6f54742a9ffa
+tree-hash-2 (sha256 of sorted per-file sha256 of crates/**/*.rs): aa2dbdfc34762d19a17aef629976d713e5223c6be25c9a8998db9a8b8e417e82
+EXIT=0

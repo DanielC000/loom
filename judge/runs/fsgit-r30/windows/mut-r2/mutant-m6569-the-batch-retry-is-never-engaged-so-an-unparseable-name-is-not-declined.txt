@@ -1,0 +1,16 @@
+judge: target=unset elements=2 daemon=C:\Program Files\nodejs\node.exe <home>\.loom-worktrees\c36e8691-44d8-44ae-91ed-1bae3c632b33\rust-port\79193176150c\packages\daemon\.judge-mutant-m6569-the-batch-retry-is-never-engaged-so-an-unparseable-name-is-not-declined\index.js
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+        > callSettled b1-fsgit-r29-batch-retry.mjs:59<-runner.mjs:280 merge_batch: answered 11903ms
+FAIL  merge-batch-never-retries-a-failure-whose-name-cannot-be-a-test-file-and-records-why  a batch gate failing on a name that is a path, not a bare file name, is never retried, and the history row records that the name could not be parsed  (2 checks, 60344ms)
+        x the row says the retry never engaged and why -- expected [false,null,null,"unparseable-name"] got [false,null,null,"no-fail-tier-match"]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green, 2 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:16748) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] merge-batch-never-retries-a-failure-whose-name-cannot-be-a-test-file-and-records-why: kept <home>\AppData\Local\Temp\judge-failures\merge-batch-never-retries-a-failure-whose-name-cannot-be-a-test-file-and-records-1796772743135.log
+
+EXIT=1

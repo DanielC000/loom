@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=13658924KB min=2621440KB waited=3s at 2026-12-12T10:24:56.650Z
+OK   m7079-the-alert-marker-is-never-written  exit=1  killed (rule-3 confirmed) by vault-ticker-files-one-stale-lock-event-per-lock-for-an-idle-vault-and-one-cleared-event-when-it-goes-and-never-removes-a-lock-or-flags-a-fresh-one: x (S) B's stale lock filed one stale event and, once removed, one cleared event naming the project and the repository -- expected [1,1,"b2486f0a-0a1a-  450s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

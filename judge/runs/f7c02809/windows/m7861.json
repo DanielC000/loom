@@ -1,0 +1,13 @@
+{
+  "mode": "cargo",
+  "oses": ["windows"],
+  "packages": ["loom"],
+  "testFilter": ["boot::pin_tests::"],
+  "expectTests": [
+    "boot::pin_tests::a_store_opened_in_another_home_while_the_link_was_away_is_refused_after_the_link_comes_back",
+    "boot::pin_tests::a_backup_source_opened_in_another_home_while_the_link_was_away_is_refused_after_the_link_comes_back"
+  ],
+  "expectOses": ["windows"],
+  "tag": "f7c02809-m7861",
+  "retention_days": 7
+}

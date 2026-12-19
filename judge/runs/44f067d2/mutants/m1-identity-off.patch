@@ -1,0 +1,10 @@
+--- a/crates/loom/src/real_home.rs
++++ b/crates/loom/src/real_home.rs
+@@ -55,6 +55,6 @@
+ /// closed on `Env::user_home` instead, so a failed lookup never leaves the default home unprotected.
+ pub fn refusal(env: &Env, account: Option<&Path>, canonical: &dyn Fn(&Path) -> PathBuf) -> Option<RealHomeRefused> {
+-    decide(env, account, canonical, Some(&path_identity))
++    decide(env, account, canonical, None)
+ }
+
+ /// `identity` is the test seam: `None` turns the identity fallback off, so a test can show the string compare alone misses an alias. Production passes `path_identity`.

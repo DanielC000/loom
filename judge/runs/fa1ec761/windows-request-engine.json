@@ -1,0 +1,26 @@
+{
+  "mode": "cargo",
+  "oses": ["windows", "linux"],
+  "packages": ["loom-engine"],
+  "testFilter": ["deny_rules::tests", "permission_rules::tests", "loom_home_registry::tests", "fspath::tests", "env::tests", "env_warnings::tests", "disallow::tests"],
+  "expectTests": [
+    "deny_rules::tests::a_relocated_root_is_folded_the_way_node_path_join_folds_it_on_posix",
+    "deny_rules::tests::a_relocated_root_is_folded_the_way_node_path_join_folds_it_on_windows",
+    "deny_rules::tests::another_projects_absolute_rules_use_the_folded_root_too",
+    "deny_rules::tests::two_projects_whose_repo_paths_encode_alike_yield_the_rule_twice_as_the_reference_does",
+    "deny_rules::tests::on_windows_a_rebound_root_that_differs_from_the_home_only_in_case_or_slashes_adds_nothing",
+    "deny_rules::tests::a_relocated_root_adds_its_absolute_forms_beside_the_home_relative_rule_never_instead_of_it",
+    "deny_rules::tests::on_windows_the_two_spellings_are_one_when_only_the_case_or_the_slashes_differ",
+    "deny_rules::tests::on_windows_a_home_rule_has_both_forms_and_a_trailing_slash_on_the_home_is_not_doubled",
+    "permission_rules::tests::the_union_appends_what_the_list_lacked_before_the_batch_in_order_and_keeps_the_batchs_own_duplicates",
+    "permission_rules::tests::a_windows_path_gets_the_lowercase_drive_and_no_colon_whatever_its_slashes",
+    "fspath::tests::a_posix_join_folds_dots_and_repeated_separators_the_way_node_does_and_never_makes_a_path_absolute",
+    "fspath::tests::a_windows_join_reads_drives_and_unc_shares_and_treats_both_slashes_as_separators",
+    "fspath::tests::the_verbatim_prefix_is_stripped_for_a_drive_and_for_a_unc_path_and_nothing_else_changes",
+    "fspath::tests::an_existing_path_canonicalizes_to_a_stable_real_dir_and_a_missing_one_keeps_its_resolved_spelling",
+    "env::tests::a_name_matches_by_any_case_on_windows_and_exactly_on_posix",
+    "fspath::tests::a_join_with_an_empty_base_is_the_rest_alone_as_node_has_it"
+  ],
+  "tag": "fa1ec761-engine",
+  "retention_days": 7
+}

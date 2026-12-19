@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m3792-my-context-never-reads-mid-turn-on-a-measured-worker",
+  "firstPass": "killed",
+  "scenario": "mcp-ctx-mid-turn-is-true-only-while-busy-with-a-reading-at-or-after-the-turn-start-on-all-three-reads",
+  "check": "a busy worker with a reading an hour after its last activity reads true on all three reads -- expected [true,true,true] got [true,true,false]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a busy worker with a reading an hour after its last activity reads true on all three reads -- expected [true,true,true] got [true,true,false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a busy worker with a reading an hour after its last activity reads true on all three reads -- expected [true,true,true] got [true,true,false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "bd26903acf58cec5bfa28679da72c19e630e0904",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-01T08:45:27.984Z"
+ }
+]

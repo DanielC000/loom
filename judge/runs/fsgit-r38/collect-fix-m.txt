@@ -1,0 +1,11 @@
+collected 60 files into judge/runs/fsgit-r38/fm
+linux-m00-control-identity	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=a8c594eafd774e9f20f9ef52e695f7cd77c3b9ca	run=unset.unset
+linux-m7281-solo-first-sight-ignores-a-rebind-to-another-repo-r38	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=a8c594eafd774e9f20f9ef52e695f7cd77c3b9ca	run=unset.unset
+linux-m7282-batch-first-sight-ignores-a-rebind-to-another-repo-r38	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=a8c594eafd774e9f20f9ef52e695f7cd77c3b9ca	run=unset.unset
+linux-m7283-solo-first-sight-compares-raw-repopath-strings-r38	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=a8c594eafd774e9f20f9ef52e695f7cd77c3b9ca	run=unset.unset
+linux-m7284-batch-first-sight-compares-raw-repopath-strings-r38	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=a8c594eafd774e9f20f9ef52e695f7cd77c3b9ca	run=unset.unset
+linux-m7285-solo-guard-normalises-only-the-projects-path-r38	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=a8c594eafd774e9f20f9ef52e695f7cd77c3b9ca	run=unset.unset
+linux-m7286-batch-guard-normalises-only-the-projects-path-r38	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=a8c594eafd774e9f20f9ef52e695f7cd77c3b9ca	run=unset.unset
+linux-m7287-solo-guard-normalises-only-the-callers-path-r38	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=a8c594eafd774e9f20f9ef52e695f7cd77c3b9ca	run=unset.unset
+linux-m7288-batch-guard-normalises-only-the-callers-path-r38	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=a8c594eafd774e9f20f9ef52e695f7cd77c3b9ca	run=unset.unset
+EXIT=0

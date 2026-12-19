@@ -1,0 +1,6 @@
+OK   m787-tool-arguments-not-strict  exit=1  killed by mcp-tools-reject-an-unknown-argument-before-running: x memory_write with an extra argument is a hard rejection -- {"id":"8c9f365d-0083-4e1d-b51e-06f45f1219bb","projectId":"ff22ca6f-c3ab-4886-9f91-7de8f9e  17s
+OK   m788-wake-echo-drops-the-local-wake-time  exit=1  killed by mcp-wake-me-echoes-the-server-clock: x it adds a non-empty local rendering of the wake time -- {"wakeId":"2b4cf701-898d-4d7c-b6da-c946ef7abb85","wakeAt":"2026-11-17T05:05:23.490Z","now":"  7s
+OK   m789-time-echo-drops-the-now-stamp  exit=1  killed by mcp-wake-me-echoes-the-server-clock: x it adds the server's now as UTC ISO, within the span of the call -- [null,1794891811878,1794891811914]  7s
+OK   m790-time-echo-now-is-not-the-call-moment  exit=1  killed by mcp-wake-me-echoes-the-server-clock: x it adds the server's now as UTC ISO, within the span of the call -- ["2026-11-17T04:03:40.202Z",1794891820181,1794891820217]  7s
+
+4/4 mutants killed; 0 no-op rewrite(s) 0 green; control NOT green / not run

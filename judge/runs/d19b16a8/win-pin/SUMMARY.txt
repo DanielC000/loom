@@ -1,0 +1,17 @@
+sourceTree=db204456b494638e8ded2aea1d6136b5d4b81fed
+snapshotTree=1b566875efa3b724a456e4ddfc441b6a6d772e33
+jobsPlanned=1
+mode=cargo
+tag=d19b16a8-pin
+oses=windows
+packages=loom-fspath
+locked=true
+testFilter=a_dotdot_above_a_verbatim_unc_share_stops_at_the_share_root_unlike_node
+expectTests=tests::a_dotdot_above_a_verbatim_unc_share_stops_at_the_share_root_unlike_node
+expectOses=windows
+coverage=PARTIAL, the listed packages or filter only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+windows-cargo	EXIT=0	tests=1 passed, 0 failed, 0 ignored	fileSymlink=ok	dirSymlink=ok	junction=ok	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=3d052cc6dcfd70250311c478b326e4c46601f8f7	run=49822438956.1

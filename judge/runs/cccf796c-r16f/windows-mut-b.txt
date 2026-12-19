@@ -1,0 +1,5 @@
+FreePhysicalMemory=3791852 (gate >= 2621440, read immediately before the run)
+OK   m3641-the-first-boot-that-finds-main-moved-skips-its-check  exit=1  killed (rule-3 confirmed) by db-mainline-boot-alert-is-filed-once-per-move-across-restarts-and-a-different-move-files-again: x the first boot after the move files one high alert from the watermark to the new tip -- expected [1,"high","0aa9f8eb113ee62f75e7bf4eb25484dbfcf31080  479s
+OK   m3642-every-other-boot-that-finds-main-moved-skips-its-check  exit=1  killed (rule-3 confirmed) by db-mainline-boot-alert-is-filed-once-per-move-across-restarts-and-a-different-move-files-again: x the first boot after the move files one high alert from the watermark to the new tip -- expected [1,"high","d1e98941d4200f31376c0ca3758d273596177eee  471s
+
+2/2 mutants killed (rule-3 confirmed) [2 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)

@@ -1,0 +1,200 @@
+RAM-GATE FreePhysicalMemory=5166352KB min=524288KB waited=0s at 2026-12-12T19:26:25.907Z
+judgebox run, commit 2b391b6967b255ecbdff9befc15b3233c90a4031 tree f202b7ab104edd92c072f7f47ee9ee82c882f20b (card 01f6bce7, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: cargo fmt --all -- --check
+MEM MemAvailable: 10937644 kB
+Diff in <home>/loom-judge/01f6bce7-fmt-14175/crates/loom-mcp/src/question_ask/tests.rs:371:
+     let old = id_of(&w.ask(json!({ "title": "old", "body": "b" })).await);
+     w.exec("CREATE TRIGGER refuse_boom BEFORE INSERT ON questions WHEN NEW.title = 'boom' BEGIN SELECT RAISE(ABORT, 'boom'); END;").await;
+     let out = w.try_ask_as(SessionRole::Manager, json!({ "title": "boom", "body": "b", "supersedes": old })).await;
+-    assert_eq!(out.map_err(|e| e.code.0), Ok(json!({ "error": STORE_FAULT })), "an ordinary refusal, not a protocol error, and no cause text");
++    assert_eq!(
++        out.map_err(|e| e.code.0),
++        Ok(json!({ "error": STORE_FAULT })),
++        "an ordinary refusal, not a protocol error, and no cause text"
++    );
+     assert_eq!(w.question(&old).await[0].as_deref(), Some("pending"), "insert first, cancel second: a failed insert loses nothing");
+     assert_eq!(w.question_count().await, 1, "the failed ask filed nothing");
+ }
+Diff in <home>/loom-judge/01f6bce7-fmt-14175/crates/loom-mcp/src/question_ask/tests.rs:430:
+ async fn each_type_files_its_whole_row_with_the_project_the_filer_and_the_payload_that_belongs_to_it() {
+     let w = world().await;
+     let (s, p) = (w.session.as_str(), w.project.as_str());
+-    let decision = id_of(&w.ask(json!({ "title": "D", "body": "db", "options": ["a", "b"], "recommendation": "a", "taskId": w.child_task })).await);
++    let decision =
++        id_of(&w.ask(json!({ "title": "D", "body": "db", "options": ["a", "b"], "recommendation": "a", "taskId": w.child_task })).await);
+     assert_eq!(
+         full_row(&w, &decision).await,
+         row_of([
+Diff in <home>/loom-judge/01f6bce7-fmt-14175/crates/loom-mcp/src/question_ask/tests.rs:437:
+-            Some(s), Some(s), Some(p), Some("decision"), Some("D"), Some("db"), Some(r#"["a","b"]"#), Some("a"), Some(w.child_task.as_str()),
+-            None, None, None, None, None, None, Some("pending"), None, None, None, None, Some("0")
++            Some(s),
++            Some(s),
++            Some(p),
++            Some("decision"),
++            Some("D"),
++            Some("db"),
++            Some(r#"["a","b"]"#),
++            Some("a"),
++            Some(w.child_task.as_str()),
++            None,
++            None,
++            None,
++            None,
++            None,
++            None,
++            Some("pending"),
++            None,
++            None,
++            None,
++            None,
++            Some("0")
+         ])
+     );
+     let input = id_of(&w.ask(json!({ "type": "input", "title": "I", "body": "ib" })).await);
+Diff in <home>/loom-judge/01f6bce7-fmt-14175/crates/loom-mcp/src/question_ask/tests.rs:442:
+     assert_eq!(
+         full_row(&w, &input).await,
+         row_of([
+-            Some(s), Some(s), Some(p), Some("input"), Some("I"), Some("ib"), None, None, None,
+-            None, None, None, None, None, None, Some("pending"), None, None, None, None, Some("0")
++            Some(s),
++            Some(s),
++            Some(p),
++            Some("input"),
++            Some("I"),
++            Some("ib"),
++            None,
++            None,
++            None,
++            None,
++            None,
++            None,
++            None,
++            None,
++            None,
++            Some("pending"),
++            None,
++            None,
++            None,
++            None,
++            Some("0")
+         ])
+     );
+     let permission = id_of(
+Diff in <home>/loom-judge/01f6bce7-fmt-14175/crates/loom-mcp/src/question_ask/tests.rs:454:
+     assert_eq!(
+         full_row(&w, &permission).await,
+         row_of([
+-            Some(s), Some(s), Some(p), Some("permission"), Some("P"), Some("pb"), None, None, None,
+-            Some("deploy"), Some("standing"), Some("2027-02-03T04:05:06.000Z"), None, None,
+-            Some(r#"{"profileId":"pr","key":"k","expectedValue":3}"#), Some("pending"), None, None, None, None, Some("0")
++            Some(s),
++            Some(s),
++            Some(p),
++            Some("permission"),
++            Some("P"),
++            Some("pb"),
++            None,
++            None,
++            None,
++            Some("deploy"),
++            Some("standing"),
++            Some("2027-02-03T04:05:06.000Z"),
++            None,
++            None,
++            Some(r#"{"profileId":"pr","key":"k","expectedValue":3}"#),
++            Some("pending"),
++            None,
++            None,
++            None,
++            None,
++            Some("0")
+         ])
+     );
+     let credential = id_of(&w.ask(json!({ "type": "credential", "title": "C", "body": "cb", "envVar": " TOKEN_X " })).await);
+Diff in <home>/loom-judge/01f6bce7-fmt-14175/crates/loom-mcp/src/question_ask/tests.rs:463:
+     assert_eq!(
+         full_row(&w, &credential).await,
+         row_of([
+-            Some(s), Some(s), Some(p), Some("credential"), Some("C"), Some("cb"), None, None, None,
+-            None, None, None, Some("TOKEN_X"), None, None, Some("pending"), None, None, None, None, Some("0")
++            Some(s),
++            Some(s),
++            Some(p),
++            Some("credential"),
++            Some("C"),
++            Some("cb"),
++            None,
++            None,
++            None,
++            None,
++            None,
++            None,
++            Some("TOKEN_X"),
++            None,
++            None,
++            Some("pending"),
++            None,
++            None,
++            None,
++            None,
++            Some("0")
+         ])
+     );
+     let notice = id_of(&w.ask(json!({ "type": "notice", "title": "N", "body": "nb" })).await);
+Diff in <home>/loom-judge/01f6bce7-fmt-14175/crates/loom-mcp/src/question_ask/tests.rs:471:
+     assert_eq!(
+         full_row(&w, &notice).await,
+         row_of([
+-            Some(s), Some(s), Some(p), Some("notice"), Some("N"), Some("nb"), None, None, None,
+-            None, None, None, None, None, None, Some("notice"), None, None, None, None, Some("1")
++            Some(s),
++            Some(s),
++            Some(p),
++            Some("notice"),
++            Some("N"),
++            Some("nb"),
++            None,
++            None,
++            None,
++            None,
++            None,
++            None,
++            None,
++            None,
++            None,
++            Some("notice"),
++            None,
++            None,
++            None,
++            None,
++            Some("1")
+         ])
+     );
+ }
+Diff in <home>/loom-judge/01f6bce7-fmt-14175/crates/loom-mcp/src/question_ask/tests.rs:481:
+ async fn a_null_for_an_optional_argument_is_a_schema_error_and_files_nothing_while_an_unknown_value_is_still_kept() {
+     let w = world().await;
+     let optional = [
+-        "type", "body", "detail", "options", "recommendation", "taskId", "action", "scope", "expiresAt", "envVar", "supersedes", "provisionTo",
+-        "fulfillmentTarget", "attachments",
++        "type",
++        "body",
++        "detail",
++        "options",
++        "recommendation",
++        "taskId",
++        "action",
++        "scope",
++        "expiresAt",
++        "envVar",
++        "supersedes",
++        "provisionTo",
++        "fulfillmentTarget",
++        "attachments",
+     ];
+     for field in optional {
+         let mut args = json!({ "title": "T", "body": "b" });
+EXIT-fmt=1
+EXIT=1

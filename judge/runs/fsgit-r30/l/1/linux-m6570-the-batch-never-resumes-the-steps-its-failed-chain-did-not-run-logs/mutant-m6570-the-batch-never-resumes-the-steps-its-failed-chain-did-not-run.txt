@@ -1,0 +1,17 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-597e3f5759ad45b0f1e42bda04b99fd22a6fc51a-2fe83b5c-lane1/packages/daemon/.judge-mutant-m6570-the-batch-never-resumes-the-steps-its-failed-chain-did-not-run/index.js
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+        > callSettled b1-fsgit-r29-batch-retry.mjs:72<-runner.mjs:280 merge_batch: answered 2643ms
+FAIL  merge-batch-resumes-only-the-steps-its-failed-chain-never-ran-after-a-passing-retry-and-lands-both  a three-step gate failing on its second step is retried for that file, then the third step alone is run, and only then are both branches landed  (5 checks, 47109ms)
+        x the steps ran once each, in order (the resume ran the third step alone), and the retry ran once -- expected [["1","2","3"],["--only=flaky-batch-mid"]] got [["1","2"],["--only=flaky-batch-mid"]]
+        x the settled op's steps are all three configured steps, in order -- expected ["node \"<home>/loom-judge/r-597e3f5759ad45b0f1e42bda04b99fd22a6fc51a-2fe83b5c/t/lj3-H0qc9m/step.cjs\" \"<home>/loom-judge/r-597e3f5759ad45b0f1e42bda04b99fd22a6fc51a-2fe83b5c/t/lj3-H0qc9m\" 1","node \"<home>/loom-judge/r-597e3f5759ad45b0f1e42bda04b99fd22a6fc51a-2fe83b5c/t/lj3-H0qc9 got ["node \"<home>/loom-judge/r-597e3f5759ad45b0f1e42bda04b99fd22a6fc51a-2fe83b5c/t/lj3-H0qc9m/step.cjs\" \"<home>/loom-judge/r-597e3f5759ad45b0f1e42bda04b99fd22a6fc51a-2fe83b5c/t/lj3-H0qc9m\" 1","node \"<home>/loom-judge/r-597e3f5759ad45b0f1e42bda04b99fd22a6fc51a-2fe83b5c/t/lj3-H0qc9
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 5 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:1820813) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] merge-batch-resumes-only-the-steps-its-failed-chain-never-ran-after-a-passing-retry-and-lands-both: kept <home>/loom-judge/r-597e3f5759ad45b0f1e42bda04b99fd22a6fc51a-2fe83b5c/t/judge-failures/merge-batch-resumes-only-the-steps-its-failed-chain-never-ran-after-a-passing-re-1796780223561.log
+
+EXIT=1

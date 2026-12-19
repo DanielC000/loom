@@ -1,0 +1,16 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  merge-quarantine-boot-keeps-a-parent-repository-blocked-when-the-subfolder-that-raised-its-latch-gets-a-repository-of-its-own  a latch of a plain subfolder filed under its parent repository's key stays armed at the parent's key after the subfolder gets its own repository and the daemon boots again, whether or not the latch records the parent's key itself, on the boot and on a later one, and a clear of the parent lifts it  (13 checks, 7083ms)
+        x (boot, plain) the latch is armed at the parent's key and at the subfolder's own key -- expected ["35634b0420cb847b32e926a3","99dd08886bc6546bcefb64a1"] got ["35634b0420cb847b32e926a3"]
+        x (reboot, plain) the latch is armed at the parent's key and at the subfolder's own key -- expected ["35634b0420cb847b32e926a3","99dd08886bc6546bcefb64a1"] got ["35634b0420cb847b32e926a3"]
+        x (plain) a clear of the other repository is answered as quarantined by the owner's latch and lifts nothing -- expected [true,false,true,[],"repoPath is quarantined by ANOTHER repo's own, separate quarantine (repoPath '<home>\\AppData\\Local\\Temp\\ljr-OSeFnX\\teamA', latch id '35634b0420cb847b32e926a3') that this clear never addressed — use POST /internal/merge-quarantine/clear-by-path with {\"repoPath\":\ got [true,false,null,[],"no active or pending quarantine is stored under the exact repoPath '<home>\\AppData\\Local\\Temp\\ljr-OSeFnX' — see GET /internal/merge-quarantine/list (every /internal route needs the header `Authorization: Bearer <contents of <LOOM_HOME>/gateway-loopback.key>`) for t
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 13 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:21100) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] merge-quarantine-boot-keeps-a-parent-repository-blocked-when-the-subfolder-that-raised-its-latch-gets-a-repository-of-its-own: kept <home>\AppData\Local\Temp\judge-failures\merge-quarantine-boot-keeps-a-parent-repository-blocked-when-the-subfolder-that--1795869710110.log
+
+EXIT=1

@@ -1,0 +1,78 @@
+RAM-GATE FreePhysicalMemory=13630924KB min=2621440KB waited=3s at 2026-12-10T06:26:27.188Z
+chunk 19/40: 32 of 1272 scenarios
+project-git-log-routes
+db-legacy-event-log-indexes-return-at-boot
+db-mainline-boot-alert-is-filed-once-per-move-across-restarts-and-a-different-move-files-again
+db-board-read-snapshots-are-purged-with-their-session
+db-escalation-still-reaches-the-platform-home-after-the-owner-renames-it
+db-a-a-rebind-onto-the-workspace-home-path-is-refused-while-a-manager-is-live-and-allowed-once-none-is
+merge-leftover-merge-state-is-cleared-and-unstaged-work-is-never-touched
+db-backup-c-a-backup-directory-that-cannot-be-made-does-not-stop-the-daemon
+merge-quarantine-failed-migrate-keeps-the-stale-latch-as-owned-so-a-clear-by-its-id-keeps-it-and-a-restart-moves-it
+merge-batch-keeps-a-repository-identity-as-the-committer
+mcp-tasks-get-spills-an-oversized-body-as-title-blank-line-body-keyed-by-the-card-and-leaves-a-small-read-inline
+merge-confirm-names-the-commit-that-introduced-the-content-when-a-later-main-commit-re-uses-the-branch-trailer
+merge-quarantine-boot-keeps-a-latch-armed-at-the-key-of-a-missing-repository-it-records-after-promoting-a-leftover-temp-file-of-it-over-three-boots
+worker-report-repeated-byte-for-byte-after-a-crash-recovery-resume-is-dropped-but-not-one-that-changes-its-flag
+mcp-lead-reserved-home-refuses-a-manager-profile-on-every-route
+mcp-worker-merge-gives-a-taskless-worker-no-retracted-premise-warning-and-composes-it-with-the-deny-glob-warning
+mcp-agent-get-spills-an-oversized-prompt-to-the-callers-scratch-dir-on-the-manager-lead-and-setup-surfaces
+mcp-merge-gate-provenance-of-a-landed-card-names-the-gate-that-ran-or-the-skip-and-the-same-op-is-on-its-history-row
+worker-an-automatic-resume-through-an-event-trigger-wake-is-refused-for-a-stopped-worker-and-resumes-a-parked-one
+pty-message-queued-behind-a-turn-and-a-human-line-typed-during-it-is-delivered-only-after-the-humans-own-turn-has-ended
+pty-composer-entries-queued-behind-a-busy-session-drain-as-one-turn-in-send-order
+pty-worker-redirect-writes-one-escape-to-a-busy-worker-and-none-to-an-idle-one-and-delivers-the-redirect-as-a-turn-either-way
+rest-merge-gate-interval-is-human-only-bounded-and-clears-a-gate-owed-on-a-cadence-change
+rest-credential-answer-provisions-a-connection-and-never-returns-the-secret
+rest-usage-limits-serves-an-unpolled-status-when-the-usage-poller-is-suppressed
+rest-skill-adopt-fast-forwards-a-never-edited-copy-keeps-a-real-edit-and-reset-recovers-a-copy-behind-both
+contract-solo-landing-commit-message
+e2e-fleet-event-push-and-resync
+mcp-engine-driven-tool-call
+worker-spawn-report-merge
+rest-git-readonly
+tasks-requests-reads-and-decision-index
+
+(node:1828) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  project-git-log-routes  the repos and reference-repos log routes answer 404 for an index with no registered repo, and a reference repo's log lists its commits  (7 checks, 2301ms)
+PASS  db-legacy-event-log-indexes-return-at-boot  an event log whose worker and kind indexes are missing gets them back at boot, exactly once, over the same rows  (3 checks, 11168ms)
+PASS  db-mainline-boot-alert-is-filed-once-per-move-across-restarts-and-a-different-move-files-again  a move of main outside Loom is alerted on at the next boot and not again at the next two boots while the watermark stays put, and a later different move files a second alert naming the new tip  (9 checks, 10389ms)
+PASS  db-board-read-snapshots-are-purged-with-their-session  a retired session's board-read snapshots never outlive it, whichever way it goes: archived when its engine exits, permanently deleted from the archive, or taken by an agent or project delete; a live session's snapshot survives all four  (12 checks, 30305ms)
+PASS  db-escalation-still-reaches-the-platform-home-after-the-owner-renames-it  on a dev install a manager's platform_escalate files its card on the reserved Loom Platform home, and after the owner renames that home a second escalation with a different title lands on the same home as a separate card  (4 checks, 7335ms)
+PASS  db-a-a-rebind-onto-the-workspace-home-path-is-refused-while-a-manager-is-live-and-allowed-once-none-is  rebinding a project's repo path to the workspace home path is refused with the live manager named while a manager session is live, rebinding it to an ordinary repo is not, and the same home path target is accepted once the manager has stopped  (5 checks, 6787ms)
+PASS  merge-leftover-merge-state-is-cleared-and-unstaged-work-is-never-touched  a merge left conflicted in the canonical checkout (with or without MERGE_HEAD) is cleared by the next confirm, which still lands its branch, while an unrelated unstaged edit survives untouched  (12 checks, 61245ms)
+PASS  db-backup-c-a-backup-directory-that-cannot-be-made-does-not-stop-the-daemon  when the backups path is a plain file the boot snapshot fails and the daemon still comes up and keeps answering  (4 checks, 2782ms)
+PARTIAL  merge-quarantine-failed-migrate-keeps-the-stale-latch-as-owned-so-a-clear-by-its-id-keeps-it-and-a-restart-moves-it  a stale-key latch whose move to the new key could not be written is still listed, a clear by the stale file's id keeps it and names the project, and a restart then moves it  (1 checks, 1 SKIPPED, 1371ms)
+        ~ SKIPPED (failed migrate, s1) -- win32: directory permission bits do not stop a file create there
+        > callSettled b1-fsgit-r27-batch-identity.mjs:19<-runner.mjs:281 merge_batch: answered 5804ms
+PASS  merge-batch-keeps-a-repository-identity-as-the-committer  a merge_batch in a repository that has its own identity lands the commit with that identity as committer, never the fallback  (3 checks, 49931ms)
+PASS  mcp-tasks-get-spills-an-oversized-body-as-title-blank-line-body-keyed-by-the-card-and-leaves-a-small-read-inline  tasks_get on a card whose body is far past the inline budget keeps the card's other fields inline and answers bodyFile, bodyChars and a note instead of body, the file lies under the caller's own scratch directory and holds the title, a blank line and the body byte for byte, a repeat read reuses the same file, a second oversized card gets its own file and leaves the first untouched, a small card is read inline with no pointer fields, and the Lead's project_task_get does the same on both its single and its batch path  (17 checks, 13023ms)
+PASS  merge-confirm-names-the-commit-that-introduced-the-content-when-a-later-main-commit-re-uses-the-branch-trailer  when a later main commit re-uses the branch trailer over an unrelated path, the already-landed finish still skips the gate and reports the commit that introduced the content as landedSha and in its warning, while the card's recorded merge commit stays the newest trailer commit  (4 checks, 30605ms)
+PASS  merge-quarantine-boot-keeps-a-latch-armed-at-the-key-of-a-missing-repository-it-records-after-promoting-a-leftover-temp-file-of-it-over-three-boots  a latch of a repository that records the key of a missing repository W stays armed at W's key, listed under the same ids, on the boot and on two later boots, whether the record sits in a leftover temp file alone, in a temp file of a registered repository, in two sibling temp files recording two different missing repositories, or in a final file beside an unrelated temp file, and a clear of W is answered as held by the repository's latch  (26 checks, 6465ms)
+PASS  worker-report-repeated-byte-for-byte-after-a-crash-recovery-resume-is-dropped-but-not-one-that-changes-its-flag  after its worker crashed and the watchdog resumed it, an identical re-report is acknowledged and dropped without a second notice to the manager, while the same report re-sent with only the background flag added is accepted and delivered, and an identical re-report with no resume between is delivered too  (8 checks, 42320ms)
+PASS  mcp-lead-reserved-home-refuses-a-manager-profile-on-every-route  the Lead cannot put a manager-role agent in the reserved home by create, clone, agent_update, profile_assign, a profile role flip or a template, while worker-role and profile-less agents and ordinary projects still work, and a reserved project keeps its name  (29 checks, 8762ms)
+PASS  mcp-worker-merge-gives-a-taskless-worker-no-retracted-premise-warning-and-composes-it-with-the-deny-glob-warning  worker_merge on a worker with no card answers no warning and no subject preview, and on a card with a standalone won't-do line whose branch adds a mockup answers the retracted-premise and the deny-glob warnings in one string, with the merge request event counting one denied add  (5 checks, 45604ms)
+PASS  mcp-agent-get-spills-an-oversized-prompt-to-the-callers-scratch-dir-on-the-manager-lead-and-setup-surfaces  agent_get on the manager, Lead and Setup Assistant surfaces keeps every other field inline and replaces an over-budget startupPrompt with a file pointer, a character count and a note, the file being the exact prompt under the caller's own scratch directory and the same path on a repeat pull, while a short prompt stays inline with no pointer fields  (25 checks, 16286ms)
+PASS  mcp-merge-gate-provenance-of-a-landed-card-names-the-gate-that-ran-or-the-skip-and-the-same-op-is-on-its-history-row  with the gate off and an interval of one, the first landing is skipped and its card's mergeGate says gateRan false with the interval reason and no op or head, its history row is skipped, and the second landing runs the gate so its card's mergeGate carries the merge's own op id and the 40-hex head the gate ran on, which are the same on its history row  (12 checks, 55350ms)
+PASS  worker-an-automatic-resume-through-an-event-trigger-wake-is-refused-for-a-stopped-worker-and-resumes-a-parked-one  an event trigger wake aimed at a stopped worker fires nothing, boots no engine, files no lift and leaves it archived and exited, while the same trigger aimed at a parked worker resumes it as the same engine session and ends its park  (7 checks, 121752ms)
+PASS  pty-message-queued-behind-a-turn-and-a-human-line-typed-during-it-is-delivered-only-after-the-humans-own-turn-has-ended  a manager's message queued behind a worker's sleeping turn, after a human typed a sleeping line into its terminal, reaches the engine only once the human's own turn has ended  (8 checks, 44617ms)
+PASS  pty-composer-entries-queued-behind-a-busy-session-drain-as-one-turn-in-send-order  two messages typed into a busy session through the web composer's input route wait in its queue as two entries and reach the engine as ONE turn, in send order, joined by the visible separator bar  (14 checks, 23650ms)
+PASS  pty-worker-redirect-writes-one-escape-to-a-busy-worker-and-none-to-an-idle-one-and-delivers-the-redirect-as-a-turn-either-way  worker_redirect to a worker in a long turn writes exactly one bare ESC byte to its terminal and its redirect text is delivered once as a turn of its own after the interrupt settles, while a redirect to an idle worker writes no ESC and is delivered at once  (8 checks, 50888ms)
+PASS  rest-merge-gate-interval-is-human-only-bounded-and-clears-a-gate-owed-on-a-cadence-change  mergeGateInterval accepts 1..1000 integers over the human PATCH and refuses 0, 1001, 1.5, a string and null without changing the stored value, neither operator surface may set it or clear it by unset, prefix or replace, the status reports the resulting cadence, and a human cadence change (but not a no-op or an interval edit while the gate is on) clears a gate-next owed  (50 checks, 11114ms)
+PASS  rest-credential-answer-provisions-a-connection-and-never-returns-the-secret  answering a provisioning credential ask creates its Connection first (a refused target or a same-named api-key or oauth connection leaves the request pending and the connections untouched), records the connection and a pending or none binding state, reads answered while pulling back honest acknowledgement texts and the non-secret provisioning fields, and the plaintext is in none of the responses  (35 checks, 6351ms)
+PASS  rest-usage-limits-serves-an-unpolled-status-when-the-usage-poller-is-suppressed  a daemon started with LOOM_SUPPRESS_USAGE_POLLER=1 answers GET /api/usage/limits 200 with available false, the never-polled reason and no fetch time, so it never reads or serves the host's plan usage  (1 checks, 1332ms)
+PASS  rest-skill-adopt-fast-forwards-a-never-edited-copy-keeps-a-real-edit-and-reset-recovers-a-copy-behind-both  for a bundled skill whose store copy differs from its base only cosmetically the merge preview is clean and equals the shipped text and adopt writes it verbatim, advances the base and clears both flags; a real edit near the top is kept beside a shipped addition at the end; a copy behind a base that already equals the shipped text reads customized with no update, is refused by merge-preview and adopt, shows its divergence in update-diff and is recovered by reset; an unknown skill is a 404 on update-diff and reset  (19 checks, 1613ms)
+        > callSettled contract-landings.mjs:28<-runner.mjs:281 worker_merge_confirm: answered 4681ms
+PASS  contract-solo-landing-commit-message  a solo-landed worker branch becomes one squash commit whose full message (card title subject, worker-commit body, reserved trailers) is pinned  (3 checks, 31252ms)
+PASS  e2e-fleet-event-push-and-resync  /ws/fleet pushes each orchestration event as it is appended, the frame equals the REST row, and a reconnect resyncs missed events from REST  (15 checks, 7898ms)
+PASS  mcp-engine-driven-tool-call  a prompt typed into the engine PTY drives a real MCP tool call that lands on the REST board  (3 checks, 8108ms)
+PASS  worker-spawn-report-merge  a manager spawns a worker on a card; its done report moves the card to review; the confirmed merge lands one conventional commit and retires the worker  (18 checks, 30304ms)
+PASS  rest-git-readonly  git log/branches read-only views reflect the repo  (6 checks, 270ms)
+PASS  tasks-requests-reads-and-decision-index  task_requests_list and task_request_get read a card's Requests without consuming them and scope by task and project, and decisions_for indexes the anchors and records in the project's own repo  (19 checks, 13455ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+32/32 scenarios green, 392 checks, 1 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+CHUNK 19/40 EXIT=0
+EXIT=0

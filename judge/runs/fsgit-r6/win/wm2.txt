@@ -1,0 +1,5 @@
+mem=4805568
+OK   m2614-the-late-range-replays-the-union-of-main-the-branch-made-earlier  exit=1  killed (rule-3 confirmed) by merge-batch-retained-branch-reconfirmed-after-main-reverted-keeps-main-s-revert: x (review) the late range lists only what will land: the one file the branch's late commit deleted -- expected [1,["extra-a.txt"],1,0] got [2,["extra-  346s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

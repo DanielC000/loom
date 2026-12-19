@@ -1,0 +1,4 @@
+tag	run	snapshot
+ec1fe86d-r13b-scenarios	50058308856	b0187ceee42042041aa59c8ebca0da33b8b58f0c
+ec1fe86d-r13b-mutants	50058305283	d0314f8e94ee5cf4b58eff69f2ac59c84b95fcf9
+# source: tip ac601af33; scenarios 2/2 (11 checks) windows+linux; m8029/m8030/m8031 KILLED rule-3 windows+linux; m00 green

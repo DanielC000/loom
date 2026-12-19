@@ -1,0 +1,94 @@
+RAM-GATE FreePhysicalMemory=3110540KB min=524288KB waited=1s at 2026-12-10T23:16:15.080Z
+judgebox run, commit 8b4f586cb03cb767a4e5db63801f7debcb44f864 tree 62afc0772577495a6bcd21dc48be9e705a406bcd (card e9ba867f, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: cargo fmt --all -- --check
+MEM MemAvailable: 10704500 kB
+Diff in <home>/loom-judge/e9ba867f-fmt-43151/crates/loom/src/resume/error.rs:129:
+             ResumeError::SecondLiveManager { ref holder } => {
+                 StartFailure::SecondLiveManager { holder_session_id: holder.clone(), message: self.to_string() }
+             }
+-            ResumeError::Store(_) => StartFailure::Other("the session could not be started: its record could not be read or written".to_owned()),
++            ResumeError::Store(_) => {
++                StartFailure::Other("the session could not be started: its record could not be read or written".to_owned())
++            }
+             ResumeError::TaskFailed => StartFailure::Other("the session could not be started: the start task failed".to_owned()),
+             other => StartFailure::Other(other.to_string()),
+         }
+Diff in <home>/loom-judge/e9ba867f-fmt-43151/crates/loom/src/resume/tests/fresh.rs:67:
+     assert_eq!(holder_session_id, first.id);
+     assert_eq!(
+         message,
+-        format!("a live or starting manager session already exists for this agent ({}) — stop it, or recycle it, before starting another", first.id)
++        format!(
++            "a live or starting manager session already exists for this agent ({}) — stop it, or recycle it, before starting another",
++            first.id
++        )
+     );
+     assert_eq!((session_count(&rig).await, rig.backend.fake.spawns()), (1, 1));
+ }
+Diff in <home>/loom-judge/e9ba867f-fmt-43151/crates/loom/src/resume/tests/fresh.rs:120:
+     rig.backend.fail.store(true, Ordering::SeqCst);
+     let error = rig.svc.start("a", StartKind::Manager).await.expect_err("refused");
+     assert!(matches!(error, ResumeError::Launch(_) | ResumeError::Start(_)), "{error:?}");
+-    let ids: Vec<String> = rig.store.call(|conn| Ok(conn.prepare("SELECT id FROM sessions")?.query_map([], |r| r.get(0))?.collect::<Result<_, _>>()?)).await.unwrap();
++    let ids: Vec<String> = rig
++        .store
++        .call(|conn| Ok(conn.prepare("SELECT id FROM sessions")?.query_map([], |r| r.get(0))?.collect::<Result<_, _>>()?))
++        .await
++        .unwrap();
+     assert_eq!(ids.len(), 1, "the row of a failed start stays");
+     let stored = get(&rig, &ids[0]).await;
+     assert_eq!(stored.process_state, "exited");
+Diff in <home>/loom-judge/e9ba867f-fmt-43151/crates/loom/src/resume/tests/fresh.rs:140:
+         ResumeError::Store(loom_store::StoreError::ThreadGone).into_start_failure(),
+         StartFailure::Other("the session could not be started: its record could not be read or written".to_owned())
+     );
+-    assert_eq!(ResumeError::TaskFailed.into_start_failure(), StartFailure::Other("the session could not be started: the start task failed".to_owned()));
++    assert_eq!(
++        ResumeError::TaskFailed.into_start_failure(),
++        StartFailure::Other("the session could not be started: the start task failed".to_owned())
++    );
+ }
+ 
+Diff in <home>/loom-judge/e9ba867f-fmt-43151/crates/loom/src/resume.rs:358:
+ 
+     fn start(&self, agent_id: String, kind: StartKind) -> ControlFuture<Result<Session, StartFailure>> {
+         let service = self.clone();
+-        Box::pin(async move { detached(async move { service.start(&agent_id, kind).await }).await.map_err(ResumeError::into_start_failure) })
++        Box::pin(
++            async move { detached(async move { service.start(&agent_id, kind).await }).await.map_err(ResumeError::into_start_failure) },
++        )
+     }
+ }
+ 
+Diff in <home>/loom-judge/e9ba867f-fmt-43151/crates/loom-gateway/src/session_control.rs:44:
+     /// The agent is unknown: a 404 with the reference's own text.
+     AgentNotFound,
+     /// A second live or starting manager of the agent: a 409 carrying the holder.
+-    SecondLiveManager {
+-        message: String,
+-        holder_session_id: String,
+-    },
++    SecondLiveManager { message: String, holder_session_id: String },
+     /// Anything else the reference throws out of the route: Fastify's default 500 with this message.
+     Other(String),
+     /// No session layer is wired into this gateway.
+Diff in <home>/loom-judge/e9ba867f-fmt-43151/crates/loom-gateway/src/session_routes.rs:19:
+     (status, Json(json!({ "error": message }))).into_response()
+ }
+ 
+-
+ fn held(message: &str, holder_session_id: &str) -> Response {
+     (StatusCode::CONFLICT, Json(json!({ "error": message, "holderSessionId": holder_session_id }))).into_response()
+ }
+Diff in <home>/loom-judge/e9ba867f-fmt-43151/crates/loom-gateway/src/session_routes.rs:64:
+     let kind = match dispatch(members.get("role").and_then(Value::as_str)) {
+         Dispatch::Refused(message) => return body(StatusCode::BAD_REQUEST, message),
+         Dispatch::NotBuilt(role) => {
+-            return ApiError::new(ErrorKind::Unsupported, format!("not supported by this build yet: starting a {role} session")).into_response()
++            return ApiError::new(ErrorKind::Unsupported, format!("not supported by this build yet: starting a {role} session"))
++                .into_response()
+         }
+         Dispatch::Start(kind) => kind,
+     };
+EXIT-fmt=1
+EXIT=1

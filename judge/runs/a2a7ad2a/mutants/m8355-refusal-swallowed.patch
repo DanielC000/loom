@@ -1,0 +1,13 @@
+diff --git a/crates/loom-store/src/backup.rs b/crates/loom-store/src/backup.rs
+index e96bb5f78..05b6ba99e 100644
+--- a/crates/loom-store/src/backup.rs
++++ b/crates/loom-store/src/backup.rs
+@@ -87,7 +87,7 @@ async fn take_backup_for_home_within(
+         snapshot_asserted(&src, &dest_dir, keep, reason, &iso, &guard_at, &opened_at)
+     });
+     let taken = match tokio::time::timeout(limit, job).await {
+-        Ok(Ok(taken)) => taken.map_err(HomeJobError::Refused),
++        Ok(Ok(taken)) => Ok(taken.unwrap_or_default()),
+         Ok(Err(failed)) => Err(failed),
+         Err(_) => {
+             tracing::warn!(reason, limit_s = limit.as_secs(), "database backup did not finish in time; abandoned, continuing");

@@ -1,0 +1,7 @@
+{
+  "mode": "mutants",
+  "oses": ["windows"],
+  "mutants": ["m7281*", "m7282*", "m7283*", "m7284*", "m7285*", "m7286*", "m7287*", "m7288*"],
+  "tag": "r38-fix-mut",
+  "retention_days": 7
+}

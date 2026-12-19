@@ -1,0 +1,16 @@
+RAM-GATE FreePhysicalMemory=873676KB min=524288KB waited=1s at 2026-12-06T13:53:19.547Z
+judgebox run, commit ba77bc701244602b431ae5a8f8ff6348652e4219 tree 66873a8d2249f6b8a4e0f3c6916b2caa2582662a (card eb30b066, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 11382912 kB
+Diff in <home>/loom-judge/eb30b066-fmt-471/crates/loom-contract/src/number.rs:452:
+     /// Characterizes `serde_json`/`zmij` output, which `JsNumber` relies on for every non-integral value.
+     #[test]
+     fn a_fraction_below_1e_5_prints_as_javascript_does_except_in_the_1e_6_decade() {
+-        for (v, js, written) in [(1e-6, "0.000001", "1e-6"), (2.5e-6, "0.0000025", "2.5e-6"), (1e-7, "1e-7", "1e-7"), (1.5e-7, "1.5e-7", "1.5e-7")] {
++        for (v, js, written) in
++            [(1e-6, "0.000001", "1e-6"), (2.5e-6, "0.0000025", "2.5e-6"), (1e-7, "1e-7", "1e-7"), (1.5e-7, "1.5e-7", "1.5e-7")]
++        {
+             assert_eq!(js_number_text(v), js, "{v:e}");
+             assert_eq!(render(v), written, "{v:e}");
+         }
+EXIT-fmt=1
+EXIT=1

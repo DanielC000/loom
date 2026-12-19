@@ -1,0 +1,13 @@
+diff --git a/crates/loom-gateway/src/secret.rs b/crates/loom-gateway/src/secret.rs
+index 4580cb928..f19e87b24 100644
+--- a/crates/loom-gateway/src/secret.rs
++++ b/crates/loom-gateway/src/secret.rs
+@@ -32,7 +32,7 @@ const TEMP_ATTEMPTS: usize = 8;
+ pub struct LoopbackSecret(Arc<str>);
+ 
+ fn is_key(text: &str) -> bool {
+-    text.len() == KEY_LEN && text.bytes().all(|b| matches!(b, b'0'..=b'9' | b'a'..=b'f'))
++    text.bytes().all(|b| matches!(b, b'0'..=b'9' | b'a'..=b'f'))
+ }
+ 
+ /// The white space JavaScript's `trimEnd` strips (the TS twin's rule): Unicode white space and the byte-order mark, but not U+0085 (NEL), which

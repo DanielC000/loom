@@ -1,0 +1,39 @@
+{
+  "mode": "cargo",
+  "oses": [
+    "windows",
+    "linux"
+  ],
+  "packages": [
+    "loom",
+    "loom-store",
+    "loom-gateway"
+  ],
+  "testFilter": [
+    "boot::pin_tests::backup_guard::",
+    "backup::tests::a_refused",
+    "backup::tests::an_abandoned_backup_job",
+    "home_job::tests::",
+    "a_pre_delete_backup_the_home_guard_refuses"
+  ],
+  "expectTests": [
+    "boot::pin_tests::backup_guard::a_periodic_tick_after_the_home_went_away_and_back_copies_and_rotates_nothing",
+    "boot::pin_tests::backup_guard::a_periodic_tick_while_the_home_leads_elsewhere_is_refused_at_the_first_assertion",
+    "boot::pin_tests::backup_guard::a_periodic_tick_after_the_store_closed_is_refused_as_a_released_pin",
+    "boot::pin_tests::backup_guard::a_pre_purge_backup_after_the_home_went_away_and_back_is_refused_and_writes_nothing",
+    "boot::pin_tests::backup_guard::a_claim_taken_before_the_store_closed_keeps_the_home_locked_until_it_is_dropped",
+    "backup::tests::a_refused_backup_copies_nothing_and_rotates_nothing",
+    "backup::tests::a_refused_pre_purge_backup_writes_nothing_and_is_an_error",
+    "backup::tests::an_abandoned_backup_job_keeps_the_home_claimed_until_it_returns",
+    "home_job::tests::a_refused_assertion_returns_the_refusal_and_the_job_never_runs",
+    "home_job::tests::an_asserted_job_runs_and_returns_its_value",
+    "home_job::tests::the_job_holds_the_home_claim_until_it_returns",
+    "project_routes::tests::a_pre_delete_backup_the_home_guard_refuses_refuses_the_delete_and_deletes_nothing"
+  ],
+  "expectOses": [
+    "windows",
+    "linux"
+  ],
+  "tag": "a2a7ad2a-cargo",
+  "retention_days": 7
+}

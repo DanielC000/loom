@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m8561-rpr-identity-clear-sweeps-orphan",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-identity-clear-of-a-latch-strands-the-foreign-orphan-holding-its-token-and-says-so-and-clearing-the-orphan-directly-lifts-it",
+  "check": "(2) A is no longer listed and O is held -- expected [null,\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljq-orphan-ZPN9HB\\\\never-exists\"] got [null,null]",
+  "error": "Error: ENOENT: no such file or directory, open '<home>\\AppData\\Local\\Temp\\lj-v3iIYS\\h\\merge-quarantines\\4fe7b02e4e3b76e0cd463211.json' |     at Object.readFileSync (node:fs:440:20) |     at Object.run",
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(2) A is no longer listed and O is held -- expected [null,\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljq-orphan-6z4QJ7\\\\never-exists\"] got [null,null]",
+     "error": "Error: ENOENT: no such file or directory, open '<home>\\AppData\\Local\\Temp\\lj-Y2AJmk\\h\\merge-quarantines\\e96af3be502c54467cba0b69.json' |     at Object.readFileSync (node:fs:440:20) |     at Object.run"
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(2) A is no longer listed and O is held -- expected [null,\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljq-orphan-UkN3sb\\\\never-exists\"] got [null,null]",
+     "error": "Error: ENOENT: no such file or directory, open '<home>\\AppData\\Local\\Temp\\lj-TKDCmY\\h\\merge-quarantines\\7ff0aba65a1b885616158962.json' |     at Object.readFileSync (node:fs:440:20) |     at Object.run"
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "af31d7deb0d81c61b2ce49760e939650eabbe458",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-18T02:13:01.427Z"
+ }
+]

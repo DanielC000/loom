@@ -1,0 +1,6 @@
+mem=4686804
+OK   m2615-the-late-range-also-lists-what-main-already-carries  exit=1  killed (rule-3 confirmed) by merge-batch-retained-branch-reconfirmed-after-main-reverted-keeps-main-s-revert: x (review) the late range lists only what will land: the one file the branch's late commit deleted -- expected [1,["extra-a.txt"],1,0] got [1,["other.  352s
+BAD  m2616-an-assembled-tip-that-is-not-a-commit-is-read-as-a-rewritten-branch  exit=1  UNMUTATED-RED (first pass killed by merge-batch-retained-branch-with-an-unusable-hold-record-is-refused-naming-what-is-missing: x (unreadable) the review presents no late range and warns that the recorded tip could not be read as a commit -- expected [null,true] got [null,false)  531s
+
+1/2 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 1 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=1

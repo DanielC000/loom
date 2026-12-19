@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m6569-the-batch-retry-is-never-engaged-so-an-unparseable-name-is-not-declined",
+  "firstPass": "killed",
+  "scenario": "merge-batch-never-retries-a-failure-whose-name-cannot-be-a-test-file-and-records-why",
+  "check": "the row says the retry never engaged and why -- expected [false,null,null,\"unparseable-name\"] got [false,null,null,\"no-fail-tier-match\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the row says the retry never engaged and why -- expected [false,null,null,\"unparseable-name\"] got [false,null,null,\"no-fail-tier-match\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the row says the retry never engaged and why -- expected [false,null,null,\"unparseable-name\"] got [false,null,null,\"no-fail-tier-match\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "9ac9b37523297477c89cb941d4f538b57b6380e2",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-09T01:31:36.748Z"
+ }
+]

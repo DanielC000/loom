@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=13489628KB min=2621440KB waited=3s at 2026-12-13T14:15:44.940Z
+OK   m7294-solo-advance-ignores-a-concurrent-writer-during-the-resolver-r39  exit=1  killed (rule-3 confirmed) by landing-keeps-a-concurrent-watermark-when-its-first-sight-resolver-read-is-held-and-the-human-reset-lands-on-another-branch: x the watermark is exactly the concurrent winner's, not the landing's own {branch, tip} -- expected {"branch":"winner","sha":"5351d669fb0b19f84c3fbc6f  204s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

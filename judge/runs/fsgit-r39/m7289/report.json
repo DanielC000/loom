@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7289-solo-guard-normalises-only-the-projects-path-noop-order-r39",
+  "firstPass": "killed",
+  "scenario": "landing-advances-the-watermark-after-a-no-op-rebind-to-the-trailing-separator-spelling-and-back-to-the-plain-repo-while-the-gate-runs",
+  "check": "the watermark advanced from the seed tip to the landed tip -- expected [true,true,{\"branch\":\"master\",\"sha\":\"d3de5338420ac3405c6092aac9f97b7d3334bf07\"}] got [true,false,{\"branch\":\"master\",\"sha\":\"4cbf589c352d4db35963c6252171c6c2da3cbec3\"}]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the watermark advanced from the seed tip to the landed tip -- expected [true,true,{\"branch\":\"master\",\"sha\":\"f01d29defcccf57237ae52c2a4cea36cc5128e17\"}] got [true,false,{\"branch\":\"master\",\"sha\":\"132890194fcb4def2d4720fe450adfad1668bc51\"}]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the watermark advanced from the seed tip to the landed tip -- expected [true,true,{\"branch\":\"master\",\"sha\":\"51585b1d209c6c738897d7c20ca666b81fc812ba\"}] got [true,false,{\"branch\":\"master\",\"sha\":\"4c452d4871e44b84e94c576a47d329a830c8d3ab\"}]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "70231022c7ea468712cf3ed343e10b22c55078d6",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-13T09:13:29.899Z"
+ }
+]

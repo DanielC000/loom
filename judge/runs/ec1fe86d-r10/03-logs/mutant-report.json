@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m3226-an-interrupted-workers-turn-is-not-cleared-when-the-redirect-settles",
+  "firstPass": "killed",
+  "scenario": "pty-worker-redirect-writes-one-escape-to-a-busy-worker-and-none-to-an-idle-one-and-delivers-the-redirect-as-a-turn-either-way",
+  "check": "the busy worker's redirect reached its terminal before its sleep ended: the interrupt cleared the turn and drained it, not the turn's end -- expected true got false",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the busy worker's redirect reached its terminal before its sleep ended: the interrupt cleared the turn and drained it, not the turn's end -- expected true got false",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the busy worker's redirect reached its terminal before its sleep ended: the interrupt cleared the turn and drained it, not the turn's end -- expected true got false",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "e8db88935366024919f1094efb49cf3d80e36a63",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-01T13:58:33.376Z"
+ }
+]

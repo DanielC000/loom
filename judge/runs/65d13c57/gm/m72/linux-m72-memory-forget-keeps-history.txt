@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=15060828KB min=2621440KB waited=0s at 2026-12-18T12:19:06.803Z
+OK   m72-memory-forget-keeps-history  exit=1  killed (rule-3 confirmed) by tasks-memory-curation-and-wakes: x the forgotten note's history is gone with it -- expected {"entries":[]} got {"entries":[{"id":"acceaf24-e6a4-41d3-9ef6-23e2bd36a19f","projectId":"d0  49s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

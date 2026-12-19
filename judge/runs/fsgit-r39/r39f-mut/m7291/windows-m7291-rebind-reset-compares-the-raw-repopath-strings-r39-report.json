@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7291-rebind-reset-compares-the-raw-repopath-strings-r39",
+  "firstPass": "killed",
+  "scenario": "landing-advances-the-watermark-after-a-no-op-rebind-to-the-trailing-separator-spelling-and-back-to-the-plain-repo-while-the-gate-runs",
+  "check": "(setup) the PATCH to the trailing-separator spelling is answered, stores it, leaves the watermark at the seed tip and files no mainline alert -- expected [200,\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-Lq1OCz\\\\\",{\"branch\":\"master\",\"sha\":\"93980dd5fe1324cee37907f92f4b409905df3da8\"},0] got [200,\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-Lq1OCz\\\\\",null,1]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(setup) the PATCH to the trailing-separator spelling is answered, stores it, leaves the watermark at the seed tip and files no mainline alert -- expected [200,\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-B5zZgy\\\\\",{\"branch\":\"master\",\"sha\":\"69487f35063d2716e012af699769d0d36691c0b4\"},0] got [200,\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-B5zZgy\\\\\",null,1]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(setup) the PATCH to the trailing-separator spelling is answered, stores it, leaves the watermark at the seed tip and files no mainline alert -- expected [200,\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-qafmOZ\\\\\",{\"branch\":\"master\",\"sha\":\"c0bcb6e2b76a071ed500b10c987320f492681e41\"},0] got [200,\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-qafmOZ\\\\\",null,1]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "6153824084f41aa7a5b43ef4693836831b229974",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-13T12:52:24.930Z"
+ }
+]

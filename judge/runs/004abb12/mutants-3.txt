@@ -1,0 +1,60 @@
+RAM-GATE FreePhysicalMemory=3412172KB min=524288KB waited=0s at 2026-12-06T08:00:22.490Z
+judgebox run, commit 98713b69a1cf071ed290afcd39d280a208b75540 tree 5b50e869eff3b0687327e1da28ab7b1fb1c22665 (card 004abb12, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 11150332 kB
+== control (unmutated): loom-store seed::tests  ran=47 failed=0
+== n01 the-home-insert-skips-the-pin-path  file=crates/loom-store/src/seed/homes.rs  filter=seed::tests
+-  if let PinWrite::PinConflict(refusal) = project_write::insert_in_tx(conn, project, walks)? {
++  crate::projects::insert_row(conn, project)?;
+    if let PinWrite::PinConflict(refusal) = PinWrite::Done {
+n01 KILLED ran=47 failed=5
+test seed::tests::a_foreign_pin_on_the_home_refuses_the_platform_seed_and_writes_nothing_of_it ... FAILED
+test seed::tests::a_foreign_pin_on_the_home_refuses_the_setup_seed_and_writes_nothing_of_it ... FAILED
+test seed::tests::the_platform_home_of_a_git_toplevel_is_pinned_with_its_index_row ... FAILED
+thread 'seed::tests::a_foreign_pin_on_the_home_refuses_the_platform_seed_and_writes_nothing_of_it' (1187861) panicked at crates/loom-store/src/seed/tests.rs:672:82:
+thread 'seed::tests::a_foreign_pin_on_the_home_refuses_the_setup_seed_and_writes_nothing_of_it' (1187862) panicked at crates/loom-store/src/seed/tests.rs:660:77:
+thread 'seed::tests::the_platform_home_of_a_git_toplevel_is_pinned_with_its_index_row' (1187898) panicked at crates/loom-store/src/seed/tests.rs:638:34:
+thread 'seed::tests::the_second_home_on_the_same_toplevel_gets_an_index_row_and_leaves_the_pin_with_the_first' (1187903) panicked at crates/loom-store/src/seed/tests.rs:650:35:
+== n02 a-pin-conflict-does-not-refuse-the-home-seed  file=crates/loom-store/src/seed/homes.rs  filter=seed::tests
+-  return Err(StoreError::PinConflict(refusal));
++  let _ = refusal;
+n02 KILLED ran=47 failed=2
+test seed::tests::a_foreign_pin_on_the_home_refuses_the_setup_seed_and_writes_nothing_of_it ... FAILED
+test seed::tests::a_foreign_pin_on_the_home_refuses_the_platform_seed_and_writes_nothing_of_it ... FAILED
+test result: FAILED. 45 passed; 2 failed; 0 ignored; 0 measured; 618 filtered out; finished in 2.18s
+thread 'seed::tests::a_foreign_pin_on_the_home_refuses_the_setup_seed_and_writes_nothing_of_it' (1188243) panicked at crates/loom-store/src/seed/tests.rs:661:5:
+thread 'seed::tests::a_foreign_pin_on_the_home_refuses_the_platform_seed_and_writes_nothing_of_it' (1188242) panicked at crates/loom-store/src/seed/tests.rs:673:5:
+== n03 the-platform-home-binds-the-first-same-named-profile  file=crates/loom-store/src/seed/platform.rs  filter=seed::tests
+-  last_profile_id_named(tx, &spec.profile_name)?
++  super::homes::first_profile_id_named(tx, &spec.profile_name)?
+n03 KILLED ran=47 failed=1
+test seed::tests::the_platform_home_binds_the_last_of_two_same_named_profiles ... FAILED
+test result: FAILED. 46 passed; 1 failed; 0 ignored; 0 measured; 618 filtered out; finished in 2.88s
+thread 'seed::tests::the_platform_home_binds_the_last_of_two_same_named_profiles' (1188898) panicked at crates/loom-store/src/seed/tests.rs:593:5:
+  left: Some("7853bac2-7deb-4398-a95f-dfd5fd5063e1")
+ right: Some("twin")
+== n04 the-setup-home-binds-the-last-same-named-profile  file=crates/loom-store/src/seed/setup.rs  filter=seed::tests
+-  0, first_profile_id_named(tx, profile_name)?
++  0, super::homes::last_profile_id_named(tx, profile_name)?
+n04 KILLED ran=47 failed=1
+test seed::tests::the_setup_home_binds_the_first_of_two_same_named_profiles ... FAILED
+test result: FAILED. 46 passed; 1 failed; 0 ignored; 0 measured; 618 filtered out; finished in 2.92s
+thread 'seed::tests::the_setup_home_binds_the_first_of_two_same_named_profiles' (1190089) panicked at crates/loom-store/src/seed/tests.rs:583:5:
+  left: Some("twin")
+ right: Some("c108df11-e4fa-449a-81aa-9f0b812e9ae0")
+== n05 the-platform-home-seed-is-not-one-transaction  file=crates/loom-store/src/seed/platform.rs  filter=seed::tests
+-  repo::in_tx(conn, |tx| {
+        let project = reserved_home(PLATFORM_NAMES[0], home);
++  Ok::<(), StoreError>(()).and_then(|()| {
+        let tx = conn;
+        let project = reserved_home(PLATFORM_NAMES[0], home);
+n05 BAD-SPEC old occurs 0 times
+== control (unmutated): loom-store project_write::tests  ran=26 failed=0
+== n06 the-project-insert-core-skips-the-conflict-check  file=crates/loom-store/src/project_write.rs  filter=project_write::tests
+-  if let Some(error) = commondir::first_conflict(tx, &project.id, &repos, walks)? {
+        return Ok(PinWrite::PinConflict(error));
+    }
+    projects::insert_row(tx, project)?;
++  projects::insert_row(tx, project)?;
+n06 BAD-SPEC old occurs 0 times
+EXIT-mutants=0
+EXIT=0

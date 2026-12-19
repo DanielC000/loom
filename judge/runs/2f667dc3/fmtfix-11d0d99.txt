@@ -1,0 +1,23 @@
+RAM-GATE FreePhysicalMemory=4425696KB min=524288KB waited=0s at 2026-12-16T13:26:16.371Z
+# MemAvailable=9812876kB min=6815744kB
+# source sha (git get-tar-commit-id of the uploaded archive): 11d0d9931a28a34393b347de1f6da864f3f21d3d
+# leg: fmtfix  args: 
+# rustc 1.99.0 (b940084d7 2026-09-28)
++ cargo fmt --all
+FMT-PATCH-BYTES=809
+diff --git a/crates/loom/src/resume.rs b/crates/loom/src/resume.rs
+index ac16234..2f28822 100644
+--- a/crates/loom/src/resume.rs
++++ b/crates/loom/src/resume.rs
+@@ -530,9 +530,7 @@ impl SessionControl for ResumeService {
+     fn resume(&self, session_id: String) -> ControlFuture<Result<Session, ResumeFailure>> {
+         let service = self.clone();
+         let opts = service.stamped(ResumeOpts::human());
+-        Box::pin(async move {
+-            detached(async move { service.resume(&session_id, opts).await }).await.map_err(ResumeError::into_failure)
+-        })
++        Box::pin(async move { detached(async move { service.resume(&session_id, opts).await }).await.map_err(ResumeError::into_failure) })
+     }
+ 
+     fn restore(&self, session_id: String) -> ControlFuture<Result<(), ResumeFailure>> {
+EXIT=0

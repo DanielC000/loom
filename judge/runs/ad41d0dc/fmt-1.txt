@@ -1,0 +1,16 @@
+RAM-GATE FreePhysicalMemory=1989732KB min=524288KB waited=0s at 2026-12-08T10:52:10.269Z
+judgebox run, commit 62b5d46907098d92860a0e527f2bf124563d1dc4 tree 6b21e3c93f163bf3a27c1baf17403399e8d0b8f2 (card ad41d0dc, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 11415596 kB
+Diff in <home>/loom-judge/ad41d0dc-fmt-2710/crates/loom/src/spawn_env.rs:9:
+ 
+ use loom_contract::secret::Secret;
+ use loom_engine::{
+-    build_spawn_env, is_pass_anthropic_env_enabled, is_pass_openai_env_enabled, pin_env, remove_env_name, EnvPlatform, OpenAiMode, SpawnEnv,
+-    SpawnEnvInput,
++    build_spawn_env, is_pass_anthropic_env_enabled, is_pass_openai_env_enabled, pin_env, remove_env_name, EnvPlatform, OpenAiMode,
++    SpawnEnv, SpawnEnvInput,
+ };
+ use serde_json::json;
+ 
+EXIT-fmt=1
+EXIT=1

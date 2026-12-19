@@ -1,0 +1,27 @@
+{
+  "mode": "cargo",
+  "oses": ["windows"],
+  "packages": ["loom", "loom-pty"],
+  "testFilter": ["real_home::tests", "account_home::tests"],
+  "expectTests": [
+    "real_home::tests::a_trailing_separator_spelling_of_the_real_home_is_the_real_home",
+    "real_home::tests::a_relative_spelling_of_the_real_home_is_the_real_home",
+    "real_home::tests::check_is_the_refusal_with_the_real_canonicaliser",
+    "account_home::tests::the_account_home_is_an_absolute_existing_directory",
+    "account_home::tests::the_account_home_is_the_directory_the_environment_names",
+    "real_home::tests::an_8_3_short_name_of_the_real_home_is_the_real_home",
+    "real_home::tests::case_does_not_hide_the_real_home_on_windows",
+    "real_home::tests::a_marker_name_in_any_case_counts_on_windows",
+    "real_home::tests::a_lower_case_opt_in_name_opts_in_on_windows",
+    "real_home::tests::the_account_home_is_protected_when_home_is_overridden_and_the_stamp_names_another_home",
+    "real_home::tests::the_env_derived_home_is_not_protected_when_the_account_home_is_known",
+    "real_home::tests::a_failed_account_lookup_keeps_protecting_the_env_derived_home",
+    "real_home::tests::the_whole_message_is_the_ts_template",
+    "real_home::tests::an_empty_stamp_is_no_stamp",
+    "real_home::tests::a_link_to_the_real_home_is_the_real_home",
+    "real_home::tests::a_home_that_does_not_exist_yet_under_a_linked_ancestor_is_still_the_real_home"
+  ],
+  "expectOses": ["windows"],
+  "tag": "real-home-round4",
+  "retention_days": 7
+}

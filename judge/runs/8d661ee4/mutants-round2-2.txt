@@ -1,0 +1,15 @@
+RAM-GATE FreePhysicalMemory=2006336KB min=524288KB waited=1s at 2026-12-15T15:16:01.516Z
+judgebox run, commit a9d7610ff87a9423e822b281b9c690b85097dc96 tree 8318d4f5afef0734373eae3d657f75eb0ee6a344 (card 8d661ee4 round 2, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 10492020 kB
+== control (unmutated): loom lib a_tick_that_panics_ends_only_that_tick  ran=1 failed=0
+== m8d6213 a-panicking-tick-ends-the-loop  file=crates/loom/src/crash_watch.rs  filter=a_tick_that_panics_ends_only_that_tick
+-              tick.spawn(async move { running.tick(now_ms, &stopping).await });
++              tick.spawn(async move { 0_u8 });
+            running.tick(now_ms, &stopping).await;
+m8d6213 KILLED ran=1 failed=1
+test crash_watch::tests::a_tick_that_panics_ends_only_that_tick_and_the_next_one_runs ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 935 filtered out; finished in 30.00s
+thread 'crash_watch::tests::a_tick_that_panics_ends_only_that_tick_and_the_next_one_runs' (1521319) panicked at crates/loom/src/crash_watch/tests.rs:144:9:
+thread 'crash_watch::tests::a_tick_that_panics_ends_only_that_tick_and_the_next_one_runs' (1521319) panicked at crates/loom/src/crash_watch/tests.rs:443:82:
+EXIT-mutants=0
+EXIT=0

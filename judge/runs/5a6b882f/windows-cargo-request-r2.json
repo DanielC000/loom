@@ -1,0 +1,31 @@
+{
+  "mode": "cargo",
+  "oses": ["windows", "linux"],
+  "packages": ["loom"],
+  "testFilter": [
+    "scheduler::stop_tests::",
+    "scheduler::boot_tests::",
+    "stopping::tests::the_wait_for_a_signal"
+  ],
+  "expectTests": [
+    "scheduler::stop_tests::a_pass_outside_a_window_is_aborted_when_the_bound_lapses_and_the_runner_opens_no_window_after",
+    "scheduler::stop_tests::a_stop_with_only_its_first_request_does_not_return_while_a_claimed_start_is_in_flight",
+    "scheduler::stop_tests::a_further_stop_signal_abandons_a_claimed_start_and_leaves_it_pending",
+    "scheduler::stop_tests::a_signal_before_the_bound_also_abandons_a_claimed_start_and_aborts_nothing",
+    "scheduler::stop_tests::a_window_that_has_claimed_no_slot_is_never_logged_as_a_claimed_one",
+    "scheduler::stop_tests::after_a_stop_no_further_slot_is_claimed_and_the_abandoned_start_still_files_its_event_when_it_ends",
+    "scheduler::stop_tests::a_stop_with_the_pass_before_any_claim_aborts_it_and_releases_it_before_the_stop_returns",
+    "scheduler::stop_tests::a_stop_with_the_pass_inside_a_read_before_its_claim_aborts_it_on_the_first_request_and_claims_nothing",
+    "scheduler::stop_tests::a_closed_runner_writes_no_deferral_and_no_event",
+    "scheduler::stop_tests::a_closed_runner_writes_no_failure_deferral_and_no_event_for_a_schedule_whose_next_slot_cannot_be_computed",
+    "scheduler::stop_tests::a_closed_runner_moves_no_missed_slot_and_files_no_missed_event",
+    "stopping::tests::the_wait_for_a_signal_records_every_request_it_takes_and_only_a_signal_ends_it",
+    "stopping::tests::the_wait_for_a_signal_leaves_the_marker_of_the_signal_that_ended_it",
+    "scheduler::boot_tests::the_caps_are_the_platform_override_before_the_default_and_the_cadence_is_the_watcher_setting",
+    "scheduler::boot_tests::an_enabled_boot_with_no_gates_starts_nothing_and_a_disabled_one_starts_nothing_either",
+    "scheduler::boot_tests::a_due_schedule_fires_a_live_manager_through_the_start_context_the_resume_service_and_the_host_main_builds"
+  ],
+  "expectOses": ["windows", "linux"],
+  "tag": "5a6b882f-cargo-2",
+  "retention_days": 7
+}

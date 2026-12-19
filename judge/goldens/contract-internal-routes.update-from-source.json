@@ -1,0 +1,6 @@
+{
+  "status": 409,
+  "body": {
+    "error": "update is only available for a packaged (npm-installed) Loom; this is a from-source daemon — update it with git."
+  }
+}

@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m1190-hard-stop-never-kills-the-engine",
+  "firstPass": "killed",
+  "scenario": "rest-hard-stop-kills-the-engine",
+  "check": "the engine process is gone and the daemon reports the session not live within 30000ms of the hard stop -- pid 9668 running: true",
+  "error": "teardown: daemon still reports 1 stopped session(s) after 20000ms | scenario left 1 fake engine process(es) alive after teardown: 9668 [pid 9668 image=node.exe ppid=6388 created=2026-12-13T22:48:20.28",
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the engine process is gone and the daemon reports the session not live within 30000ms of the hard stop -- pid 7372 running: true",
+     "error": "teardown: daemon still reports 1 stopped session(s) after 20000ms | scenario left 1 fake engine process(es) alive after teardown: 7372 [pid 7372 image=node.exe ppid=4816 created=2026-12-13T22:49:49.35"
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the engine process is gone and the daemon reports the session not live within 30000ms of the hard stop -- pid 5740 running: true",
+     "error": "teardown: daemon still reports 1 stopped session(s) after 20000ms | scenario left 1 fake engine process(es) alive after teardown: 5740 [pid 5740 image=node.exe ppid=5380 created=2026-12-13T22:51:17.68"
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "7cd63fa033230093ab19c11edc05e34a3851d9f0",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-13T22:47:52.569Z"
+ }
+]

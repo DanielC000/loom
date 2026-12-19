@@ -1,0 +1,90 @@
+[
+ {
+  "id": "m4051-the-periodic-tick-recopies-an-archive-that-is-current",
+  "firstPass": "killed",
+  "scenario": "periodic-snapshot-tick-leaves-an-archive-that-is-already-current-alone",
+  "check": "(no-op) the same tick left the current archive as it was -- expected \"a sentinel the tick must not overwrite\\n\" got \"{\\\"type\\\":\\\"user\\\",\\\"uuid\\\":\\\"4d819b03-0883-4210-8554-b808bd16af8e\\\",\\\"timestamp\\\":\\\"2026-12-05T04:54:10.184Z\\\",\\\"sessionId\\\":\\\"a4fd9288-8b15-4",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(no-op) the same tick left the current archive as it was -- expected \"a sentinel the tick must not overwrite\\n\" got \"{\\\"type\\\":\\\"user\\\",\\\"uuid\\\":\\\"9f3dbe96-a6f0-4aec-8557-556179831ca6\\\",\\\"timestamp\\\":\\\"2026-12-05T04:54:27.458Z\\\",\\\"sessionId\\\":\\\"4a7fad11-c0dc-4",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(no-op) the same tick left the current archive as it was -- expected \"a sentinel the tick must not overwrite\\n\" got \"{\\\"type\\\":\\\"user\\\",\\\"uuid\\\":\\\"585ed4ec-17b4-4c61-8d18-9eb5c916f6fd\\\",\\\"timestamp\\\":\\\"2026-12-05T04:54:44.756Z\\\",\\\"sessionId\\\":\\\"68d4a954-08b3-4",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "cadada18b8bb2811fa42a5f336f155eb5290a3ef",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-05T04:28:54.412Z"
+ },
+ {
+  "id": "m4898-mainline-trust-read-leaves-tier-1",
+  "firstPass": "killed",
+  "scenario": "rest-remote-tier-wall-classifies-every-route",
+  "check": "every one of the 76 Tier-1 routes answers a caller with no token 401 with the token-required body -- expected [] got [\"GET /api/projects/:id/mainline-trust -> 403\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "every one of the 76 Tier-1 routes answers a caller with no token 401 with the token-required body -- expected [] got [\"GET /api/projects/:id/mainline-trust -> 403\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "every one of the 76 Tier-1 routes answers a caller with no token 401 with the token-required body -- expected [] got [\"GET /api/projects/:id/mainline-trust -> 403\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "cadada18b8bb2811fa42a5f336f155eb5290a3ef",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-05T04:28:54.412Z"
+ }
+]

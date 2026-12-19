@@ -1,0 +1,58 @@
+[
+ {
+  "id": "m6062-the-clear-no-longer-sees-an-active-entry-that-names-a-corrupt-file",
+  "firstPass": "survived",
+  "scenario": null,
+  "check": null,
+  "error": null,
+  "confirmation": null,
+  "judgeSha": "cd2b2670da8009c63d422aed47c73bb3e3b13b61",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-07T05:41:36.829Z"
+ },
+ {
+  "id": "m6063-a-kept-file-with-no-graduated-claimant-gets-the-shared-file-wording",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-clear-keeps-an-unmatched-corrupt-latch-file-the-other-repository-still-needs-and-says-the-cleared-one-will-not-re-divert",
+  "check": "(clear A) the whole reason SAYS A will not re-divert (the daemon's text for a kept file, false in this state: see the restart check) -- expected \"this identity's own quarantine is lifted and will NOT itself re-divert, but a latch file it referenced is still needed by 1 other claimant(s) that still structurally depend on it (<home>\\\\Ap",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(clear A) the whole reason SAYS A will not re-divert (the daemon's text for a kept file, false in this state: see the restart check) -- expected \"this identity's own quarantine is lifted and will NOT itself re-divert, but a latch file it referenced is still needed by 1 other claimant(s) that still structurally depend on it (<home>\\\\Ap",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(clear A) the whole reason SAYS A will not re-divert (the daemon's text for a kept file, false in this state: see the restart check) -- expected \"this identity's own quarantine is lifted and will NOT itself re-divert, but a latch file it referenced is still needed by 1 other claimant(s) that still structurally depend on it (<home>\\\\Ap",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "cd2b2670da8009c63d422aed47c73bb3e3b13b61",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-07T05:41:36.829Z"
+ }
+]

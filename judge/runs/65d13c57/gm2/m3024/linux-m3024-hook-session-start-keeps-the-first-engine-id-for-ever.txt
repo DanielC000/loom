@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=14948840KB min=2621440KB waited=0s at 2026-12-19T04:10:23.140Z
+OK   m3024-hook-session-start-keeps-the-first-engine-id-for-ever  exit=1  killed (rule-3 confirmed) by hook-engine-session-rotation-moves-the-tracked-id-files-one-event-per-rotation-and-follows-the-new-transcript: x (3) the tracked id moved and exactly one event names the old and the new id -- expected ["engine-b-3667-mxtwfrh3-5",1,{"previousEngineSessionId":"39  162s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

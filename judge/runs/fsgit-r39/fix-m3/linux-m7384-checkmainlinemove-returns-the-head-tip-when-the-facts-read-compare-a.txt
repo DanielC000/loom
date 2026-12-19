@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=10717300KB min=2621440KB waited=0s at 2026-12-13T11:06:13.009Z
+OK   m7384-checkmainlinemove-returns-the-head-tip-when-the-facts-read-compare-and-set-fails-r39  exit=1  killed (rule-3 confirmed) by landing-files-nothing-off-the-old-watermark-when-a-human-reset-is-answered-during-its-held-facts-read: x the watermark is exactly what the reset adopted -- expected {"branch":"master","sha":"000d149acc1548c8e4e6b7b9d8c8d2526b7a0a7a"} got {"branch":"mast  223s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

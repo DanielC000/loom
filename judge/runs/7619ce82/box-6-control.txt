@@ -1,0 +1,87 @@
+RAM-GATE FreePhysicalMemory=27701312KB min=524288KB waited=0s at 2026-12-19T12:45:06.089Z
+judgebox run, commit b9c1acebf4018909505a29f865391e09970dfb28 tree 47b6c7b1cf9a249c87175867a16f87a524688449 (card 7619ce82, leg control, fresh git archive via box-cargo-leg.sh, --locked, nice 10)
+DISK-FREE-KB 73845140
+MEM MemAvailable: 10666568 kB
+   Compiling loom-fspath v0.0.0 (<home>/loom-judge/7619ce82-control-64872/crates/loom-fspath)
+   Compiling loom-sqlite-handle v0.0.0 (<home>/loom-judge/7619ce82-control-64872/crates/loom-sqlite-handle)
+   Compiling loom-contract v0.0.0 (<home>/loom-judge/7619ce82-control-64872/crates/loom-contract)
+   Compiling loom-store v0.0.0 (<home>/loom-judge/7619ce82-control-64872/crates/loom-store)
+   Compiling loom-skills v0.0.0 (<home>/loom-judge/7619ce82-control-64872/crates/loom-skills)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 26.98s
+     Running unittests src/lib.rs (<home>/loom-judge/7619ce82-target/debug/deps/loom_skills-422b417740f7cb65)
+
+running 9 tests
+test home_root_tests::a_released_pin_hands_out_no_share_and_refuses_every_write ... ok
+test home_root_tests::a_call_waiting_for_the_mutex_already_holds_its_share ... ok
+test home_root_tests::the_pin_is_asserted_before_any_component_is_looked_at ... ok
+test home_root_tests::the_lock_holds_a_share_of_the_home_claim_for_the_whole_job ... ok
+test home_root_tests::a_users_directory_and_a_plain_path_are_not_asked_the_home ... ok
+test home_root_tests::an_unguarded_store_asks_no_home_and_holds_no_share ... ok
+test home_root_tests::each_fs_guard_operation_under_the_home_root_asserts_the_pin_first ... ok
+test home_root_tests::a_seed_that_only_backfills_writes_nothing_into_a_shut_home ... ok
+test home_root_tests::every_store_write_is_refused_while_the_home_is_shut_and_changes_nothing ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 279 filtered out; finished in 0.01s
+
+   Compiling tokio v1.54.1
+   Compiling loom-contract v0.0.0 (<home>/loom-judge/7619ce82-control-64872/crates/loom-contract)
+   Compiling loom-sqlite-handle v0.0.0 (<home>/loom-judge/7619ce82-control-64872/crates/loom-sqlite-handle)
+   Compiling powerfmt v0.2.1
+   Compiling time-core v0.1.9
+   Compiling num-conv v0.2.2
+   Compiling deranged v0.5.9
+   Compiling pem v4.0.0
+   Compiling tracing-subscriber v0.3.23
+   Compiling time v0.3.55
+   Compiling loom-authz v0.0.0 (<home>/loom-judge/7619ce82-control-64872/crates/loom-authz)
+   Compiling yasna v0.6.0
+   Compiling rcgen v0.14.11
+   Compiling tokio-stream v0.1.19
+   Compiling tokio-util v0.7.20
+   Compiling hyper v1.12.0
+   Compiling rmcp v3.10.0
+   Compiling loom-store v0.0.0 (<home>/loom-judge/7619ce82-control-64872/crates/loom-store)
+   Compiling hyper-util v0.1.21
+   Compiling loom-setup-host v0.0.0 (<home>/loom-judge/7619ce82-control-64872/crates/loom-setup-host)
+   Compiling loom-keys v0.0.0 (<home>/loom-judge/7619ce82-control-64872/crates/loom-keys)
+   Compiling tokio-tungstenite v0.29.0
+   Compiling loom-pty v0.0.0 (<home>/loom-judge/7619ce82-control-64872/crates/loom-pty)
+   Compiling tower v0.5.3
+   Compiling axum v0.8.9
+   Compiling loom-engine v0.0.0 (<home>/loom-judge/7619ce82-control-64872/crates/loom-engine)
+   Compiling loom-skills v0.0.0 (<home>/loom-judge/7619ce82-control-64872/crates/loom-skills)
+   Compiling tokio-rustls v0.26.6
+   Compiling loom-mcp v0.0.0 (<home>/loom-judge/7619ce82-control-64872/crates/loom-mcp)
+   Compiling loom-gateway v0.0.0 (<home>/loom-judge/7619ce82-control-64872/crates/loom-gateway)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1m 10s
+     Running unittests src/lib.rs (<home>/loom-judge/7619ce82-target/debug/deps/loom_gateway-f2875a53eafa5d8a)
+
+running 1 test
+test skills_routes::tests::a_skill_write_while_the_home_is_refused_writes_nothing_and_tells_the_client_nothing_of_the_home ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 731 filtered out; finished in 10.82s
+
+   Compiling loom-sqlite-handle v0.0.0 (<home>/loom-judge/7619ce82-control-64872/crates/loom-sqlite-handle)
+   Compiling loom-pty v0.0.0 (<home>/loom-judge/7619ce82-control-64872/crates/loom-pty)
+   Compiling loom-setup-host v0.0.0 (<home>/loom-judge/7619ce82-control-64872/crates/loom-setup-host)
+   Compiling loom v0.0.0 (<home>/loom-judge/7619ce82-control-64872/crates/loom)
+   Compiling loom-store v0.0.0 (<home>/loom-judge/7619ce82-control-64872/crates/loom-store)
+   Compiling loom-engine v0.0.0 (<home>/loom-judge/7619ce82-control-64872/crates/loom-engine)
+   Compiling loom-session v0.0.0 (<home>/loom-judge/7619ce82-control-64872/crates/loom-session)
+   Compiling loom-skills v0.0.0 (<home>/loom-judge/7619ce82-control-64872/crates/loom-skills)
+   Compiling loom-mcp v0.0.0 (<home>/loom-judge/7619ce82-control-64872/crates/loom-mcp)
+   Compiling loom-gateway v0.0.0 (<home>/loom-judge/7619ce82-control-64872/crates/loom-gateway)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1m 35s
+     Running unittests src/lib.rs (<home>/loom-judge/7619ce82-target/debug/deps/loom-56edbead389ddf3a)
+
+running 4 tests
+test boot::pin_tests::skills_guard::a_skill_write_after_the_store_closed_is_refused_as_a_released_pin_and_does_not_mark_the_home_refused ... ok
+test boot::pin_tests::skills_guard::a_skill_write_a_delete_and_the_seed_while_the_directories_were_renamed_touch_neither_home_and_work_once_they_are_back ... ok
+test boot::pin_tests::skills_guard::a_skill_write_a_delete_and_the_seed_while_the_home_led_elsewhere_touch_neither_home_and_work_once_it_is_back ... ok
+test boot::pin_tests::skills_guard::a_skill_write_in_the_booted_home_lands_there ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 1345 filtered out; finished in 6.64s
+
+EXIT-control=0
+EXIT-leg-control=0
+EXIT=0

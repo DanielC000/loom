@@ -1,0 +1,117 @@
+RAM-GATE FreePhysicalMemory=1609744KB min=524288KB waited=1s at 2026-12-12T15:43:04.988Z
+judgebox run, commit b8cee74b0c09380e8c21d88f51aff55704112065 tree 0e9438f56b7086a3499d41374a1ca46ce2a65c37 (card 587f6103, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: cargo fmt --all -- --check
+MEM MemAvailable: 11124236 kB
+Diff in <home>/loom-judge/587f6103-fmt-1457/crates/loom-engine/src/exhaustion.rs:8:
+ use std::io::{Read, Seek, SeekFrom};
+ use std::path::Path;
+ 
+-use loom_contract::js_json::parse_js_value;
+ use loom_contract::iso_date::parse_iso_ms;
++use loom_contract::js_json::parse_js_value;
+ use loom_contract::number::{is_js_space, js_trim};
+ use serde_json::Value;
+ 
+Diff in <home>/loom-judge/587f6103-fmt-1457/crates/loom-gateway/src/orchestration_mount/tests.rs:164:
+     let r = rig().await;
+     let reply = post(&r, MANAGER, &rpc(3, "tools/call", json!({ "name": "recycle_me", "arguments": { "continuationPrompt": "x" } }))).await;
+     let body = reply.json();
+-    assert_eq!((body["error"]["code"].clone(), body["error"]["message"].clone()), (json!(-32602), json!("tool 'recycle_me' not found")), "{}", reply.body);
++    assert_eq!(
++        (body["error"]["code"].clone(), body["error"]["message"].clone()),
++        (json!(-32602), json!("tool 'recycle_me' not found")),
++        "{}",
++        reply.body
++    );
+ }
+ 
+ #[tokio::test]
+Diff in <home>/loom-judge/587f6103-fmt-1457/crates/loom-gateway/src/orchestration_mount/tests.rs:174:
+         let none = request(&r, "POST", session, None, INITIALIZE).await;
+         assert_eq!((none.status, none.json()), (StatusCode::UNAUTHORIZED, json!({ "error": "unauthorized" })), "{session} without a token");
+         let wrong = request(&r, "POST", session, Some("not-the-token"), INITIALIZE).await;
+-        assert_eq!((wrong.status, wrong.json()), (StatusCode::UNAUTHORIZED, json!({ "error": "unauthorized" })), "{session} with a wrong token");
++        assert_eq!(
++            (wrong.status, wrong.json()),
++            (StatusCode::UNAUTHORIZED, json!({ "error": "unauthorized" })),
++            "{session} with a wrong token"
++        );
+     }
+ }
+ 
+Diff in <home>/loom-judge/587f6103-fmt-1457/crates/loom-mcp/src/handler.rs:165:
+         if name == "wake_me" {
+             return wake_me(&self.store, who, raw).await;
+         }
+-        let snapshot =self.store.task_context(who.project_id().to_owned()).await.map_err(|e| store_error(&e))?;
++        let snapshot = self.store.task_context(who.project_id().to_owned()).await.map_err(|e| store_error(&e))?;
+         let Some(snapshot) = snapshot else {
+             return Err(McpError::invalid_request("unknown or expired session", None));
+         };
+Diff in <home>/loom-judge/587f6103-fmt-1457/crates/loom-mcp/src/orchestration_surface.rs:34:
+ }
+ 
+ /// The service to mount at `/mcp-orch/{session_id}`, after the caller has been authorized.
+-pub fn orchestration_service(parts: OrchestrationParts) -> Result<StreamableHttpService<Served<OrchestrationTools>, NeverSessionManager>, String> {
+-    Ok(service_of(OrchestrationTools { store: parts.store, env: parts.env, supervised: parts.supervised, registry: orchestration_registry()? }))
++pub fn orchestration_service(
++    parts: OrchestrationParts,
++) -> Result<StreamableHttpService<Served<OrchestrationTools>, NeverSessionManager>, String> {
++    Ok(service_of(OrchestrationTools {
++        store: parts.store,
++        env: parts.env,
++        supervised: parts.supervised,
++        registry: orchestration_registry()?,
++    }))
+ }
+ 
+ impl OrchestrationTools {
+Diff in <home>/loom-judge/587f6103-fmt-1457/crates/loom-mcp/src/wake_me/tests.rs:24:
+     assert_eq!(refused(json!({ "delaySeconds": 60, "note": "  \u{feff}\n " })), need);
+     assert_eq!(plan(&request(json!({ "delaySeconds": 60, "reason": " r " })), NOW).unwrap().note, "r");
+     assert_eq!(plan(&request(json!({ "delaySeconds": 60, "note": "n", "reason": "r" })), NOW).unwrap().note, "n");
+-    assert_eq!(refused(json!({ "delaySeconds": 60, "note": "", "reason": "r" })), need, "an empty note is a note: `??` falls through only on absence");
++    assert_eq!(
++        refused(json!({ "delaySeconds": 60, "note": "", "reason": "r" })),
++        need,
++        "an empty note is a note: `??` falls through only on absence"
++    );
+ }
+ 
+ #[test]
+Diff in <home>/loom-judge/587f6103-fmt-1457/crates/loom-mcp/src/wake_me/tests.rs:111:
+         let rows: Vec<String> = self
+             .store
+             .call(move |c| {
+-                let mut s = c.prepare("SELECT detail_json FROM orchestration_events WHERE kind = 'wake_scheduled' AND manager_session_id = ?1 ORDER BY seq")?;
++                let mut s = c.prepare(
++                    "SELECT detail_json FROM orchestration_events WHERE kind = 'wake_scheduled' AND manager_session_id = ?1 ORDER BY seq",
++                )?;
+                 let rows = s.query_map([session], |r| r.get::<_, String>(0))?.collect::<Result<Vec<_>, _>>()?;
+                 Ok(rows)
+             })
+Diff in <home>/loom-judge/587f6103-fmt-1457/crates/loom-mcp/src/wake_me.rs:88:
+     let request: WakeArgs = args(raw)?;
+     let now = now_ms();
+     let session_id = who.session_id();
+-    if who.role() == Some(&SessionRole::Manager) && store.session_superseded_by_recycle(session_id.to_owned()).await.map_err(|e| store_error(&e))? {
++    if who.role() == Some(&SessionRole::Manager)
++        && store.session_superseded_by_recycle(session_id.to_owned()).await.map_err(|e| store_error(&e))?
++    {
+         let message = retired_caller_message(store, session_id).await.map_err(|e| store_error(&e))?;
+         return Ok(error_with_clock(message, now));
+     }
+Diff in <home>/loom-judge/587f6103-fmt-1457/crates/loom-store/src/wakes/tests.rs:66:
+ }
+ 
+ fn scheduled_events(conn: &Connection, session: &str) -> Vec<String> {
+-    let mut statement =
+-        conn.prepare("SELECT detail_json FROM orchestration_events WHERE kind = 'wake_scheduled' AND manager_session_id = ?1 ORDER BY seq").unwrap();
++    let mut statement = conn
++        .prepare("SELECT detail_json FROM orchestration_events WHERE kind = 'wake_scheduled' AND manager_session_id = ?1 ORDER BY seq")
++        .unwrap();
+     statement.query_map([session], |r| r.get::<_, String>(0)).unwrap().collect::<Result<_, _>>().unwrap()
+ }
+ 
+EXIT-fmt=1
+EXIT=1

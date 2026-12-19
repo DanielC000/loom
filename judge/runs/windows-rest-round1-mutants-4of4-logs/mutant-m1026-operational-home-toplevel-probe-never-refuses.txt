@@ -1,0 +1,15 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  rest-git-writes-refuse-the-operational-home-and-leave-it-alone  the human git routes (checkout, branch, commit, push) refuse a project whose repo is Loom's own data directory or lives inside a git repo rooted there, naming the operational home, creating no branch, staging nothing and keeping HEAD, while an ordinary project's writes work  (12 checks, 5162ms)
+        x checkout is refused with ok:false naming the operational home -- 200 {"ok":true,"branch":"main","sha":"3230d5df075b2dd3c57c4bbf15cb7e2200dce3c9"}
+        x branch is refused with ok:false naming the operational home -- 200 {"ok":true,"branch":"pwned-branch"}
+        x commit is refused with ok:false naming the operational home -- 200 {"ok":false,"error":"Author identity unknown"}
+        x push is refused with ok:false naming the operational home -- 200 {"ok":false,"error":"fatal: 'origin' does not appear to be a git repository"}
+        x no branch was created -- expected "* main" got "main\n* pwned-branch"
+
+0/1 scenarios green (stopped at first red: --bail), 12 checks, 0 skipped
+
+--- stderr ---
+(node:11616) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

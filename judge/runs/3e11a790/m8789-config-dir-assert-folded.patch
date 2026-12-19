@@ -1,0 +1,13 @@
+diff --git a/crates/loom-engine/src/deny_rules.rs b/crates/loom-engine/src/deny_rules.rs
+index 99c1b15d2..5f80e7d36 100644
+--- a/crates/loom-engine/src/deny_rules.rs
++++ b/crates/loom-engine/src/deny_rules.rs
+@@ -45,7 +45,7 @@ pub fn transcript_root_read_deny_rules(
+ 
+ /// `CLAUDE_CONFIG_DIR` and the projects root under it: the one host path a transcript rule splices, so it is checked only once it is set.
+ fn assert_config_dir_safe(dirs: &ClaudeDirs, projects_root: &str, platform: EnvPlatform, allow_unsafe: bool) -> Result<(), UnsafeDenyRoot> {
+-    assert_glob_safe_root("CLAUDE_CONFIG_DIR", &[&dirs.config_dir_text().unwrap_or_default(), projects_root], platform, allow_unsafe)
++    assert_glob_safe_root("CLAUDE_CONFIG_DIR", &[&dirs.config_dir_text().unwrap_or_default().replace('\\', "/"), &projects_root.replace('\\', "/")], platform, allow_unsafe)
+ }
+ 
+ /// A worker's rules against ONE other project's transcripts: its id, and its repository path's own directory name. Best-effort over a set the

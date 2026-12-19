@@ -1,0 +1,266 @@
+[
+ {
+  "id": "m3970-a-fire-is-not-counted-against-its-budget-within-the-pass",
+  "firstPass": "killed",
+  "scenario": "db-scheduler-the-manager-cap-and-the-auditor-budget-each-defer-only-their-own-kind-and-a-deferral-is-filed-once",
+  "check": "the second manager is deferred once, session-less, by the manager cap, and never fired -- expected [[[\"\",\"0 0 1 1 *\",\"manager\",\"manager cap (1) reached\"]],0,0] got [[],1,1]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the second manager is deferred once, session-less, by the manager cap, and never fired -- expected [[[\"\",\"0 0 1 1 *\",\"manager\",\"manager cap (1) reached\"]],0,0] got [[],1,1]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the second manager is deferred once, session-less, by the manager cap, and never fired -- expected [[[\"\",\"0 0 1 1 *\",\"manager\",\"manager cap (1) reached\"]],0,0] got [[],1,1]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-02T03:32:51.039Z"
+ },
+ {
+  "id": "m3971-a-deferral-is-filed-on-every-pass",
+  "firstPass": "killed",
+  "scenario": "db-scheduler-the-manager-cap-and-the-auditor-budget-each-defer-only-their-own-kind-and-a-deferral-is-filed-once",
+  "check": "that later pass re-read both earlier deferred schedules, filed nothing more for them and left the first one's stamp -- expected [1,1,true] got [2,2,false]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "that later pass re-read both earlier deferred schedules, filed nothing more for them and left the first one's stamp -- expected [1,1,true] got [2,2,false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "that later pass re-read both earlier deferred schedules, filed nothing more for them and left the first one's stamp -- expected [1,1,true] got [2,2,false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-02T03:32:51.039Z"
+ },
+ {
+  "id": "m3972-a-changed-deferral-reason-is-not-filed-again",
+  "firstPass": "killed",
+  "scenario": "db-scheduler-a-deferral-is-filed-again-when-its-reason-changes-between-passes-and-stamps-the-new-time",
+  "check": "two deferral events were filed, one per reason, in order -- expected [[\"manager\",\"manager cap (1) reached\"],[\"auditor\",\"auditor budget (1) reached\"]] got [[\"manager\",\"manager cap (1) reached\"]]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "two deferral events were filed, one per reason, in order -- expected [[\"manager\",\"manager cap (1) reached\"],[\"auditor\",\"auditor budget (1) reached\"]] got [[\"manager\",\"manager cap (1) reached\"]]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "two deferral events were filed, one per reason, in order -- expected [[\"manager\",\"manager cap (1) reached\"],[\"auditor\",\"auditor budget (1) reached\"]] got [[\"manager\",\"manager cap (1) reached\"]]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-02T03:32:51.039Z"
+ },
+ {
+  "id": "m3973-a-live-workspace-auditor-does-not-use-the-auditor-budget",
+  "firstPass": "killed",
+  "scenario": "db-scheduler-a-workspace-auditor-fills-the-shared-auditor-budget-and-a-manager-after-the-deferred-auditor-still-fires",
+  "check": "the auditor schedule is deferred once by the shared budget and holds no session -- expected [[[\"\",\"0 0 1 1 *\",\"auditor\",\"auditor budget (1) reached\"]],0] got [[],1]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the auditor schedule is deferred once by the shared budget and holds no session -- expected [[[\"\",\"0 0 1 1 *\",\"auditor\",\"auditor budget (1) reached\"]],0] got [[],1]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the auditor schedule is deferred once by the shared budget and holds no session -- expected [[[\"\",\"0 0 1 1 *\",\"auditor\",\"auditor budget (1) reached\"]],0] got [[],1]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-02T03:32:51.039Z"
+ },
+ {
+  "id": "m3974-the-boot-clears-an-enabled-schedules-deferral-without-recording-the-miss",
+  "firstPass": "killed",
+  "scenario": "db-scheduler-boot-replaces-an-enabled-deferral-with-the-miss-clears-a-disabled-one-and-leaves-a-not-yet-due-one",
+  "check": "the enabled schedule's due time moved to the next cron slot and its deferral became the miss, stamped later -- expected [\"2026-12-31T23:00:00.000Z\",\"missed — daemon down (was due 2026-12-02T05:17:27.515Z)\",true,null] got [\"2026-12-31T23:00:00.000Z\",null,true,null]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the enabled schedule's due time moved to the next cron slot and its deferral became the miss, stamped later -- expected [\"2026-12-31T23:00:00.000Z\",\"missed — daemon down (was due 2026-12-02T05:17:35.984Z)\",true,null] got [\"2026-12-31T23:00:00.000Z\",null,true,null]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the enabled schedule's due time moved to the next cron slot and its deferral became the miss, stamped later -- expected [\"2026-12-31T23:00:00.000Z\",\"missed — daemon down (was due 2026-12-02T05:17:44.394Z)\",true,null] got [\"2026-12-31T23:00:00.000Z\",null,true,null]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-02T03:32:51.039Z"
+ },
+ {
+  "id": "m3975-the-boot-reconciles-a-schedule-that-is-not-yet-due",
+  "firstPass": "killed",
+  "scenario": "db-scheduler-boot-replaces-an-enabled-deferral-with-the-miss-clears-a-disabled-one-and-leaves-a-not-yet-due-one",
+  "check": "the schedule whose due time is in the future keeps its deferral and its due time and has no missed event -- expected [\"manager cap (1) reached\",\"2026-12-02T05:18:18.463Z\",\"2027-01-01T23:00:00.000Z\",0] got [\"missed — daemon down (was due 2027-01-01T23:00:00.000Z)\",\"2026-12-02T05:18:19.498Z\",\"2027-01-01T23:00",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the schedule whose due time is in the future keeps its deferral and its due time and has no missed event -- expected [\"manager cap (1) reached\",\"2026-12-02T05:18:27.007Z\",\"2027-01-01T23:00:00.000Z\",0] got [\"missed — daemon down (was due 2027-01-01T23:00:00.000Z)\",\"2026-12-02T05:18:28.033Z\",\"2027-01-01T23:00",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the schedule whose due time is in the future keeps its deferral and its due time and has no missed event -- expected [\"manager cap (1) reached\",\"2026-12-02T05:18:35.406Z\",\"2027-01-01T23:00:00.000Z\",0] got [\"missed — daemon down (was due 2027-01-01T23:00:00.000Z)\",\"2026-12-02T05:18:36.423Z\",\"2027-01-01T23:00",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-02T03:32:51.039Z"
+ }
+]

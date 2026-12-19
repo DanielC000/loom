@@ -1,0 +1,157 @@
+RAM-GATE FreePhysicalMemory=3776128KB min=524288KB waited=0s at 2026-12-06T01:46:22.398Z
+judgebox run, commit df819973e81a20ae48cd0ba97bb7bcb5b24a8e53 tree 53c6e85d1b130c8898fd1c7de53a025059750193 (card 2b280a30, leg presets, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 11307900 kB
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling stable_deref_trait v1.2.1
+   Compiling litemap v0.8.3
+   Compiling writeable v0.6.4
+   Compiling utf_types v1.0.0
+   Compiling icu_normalizer_data v2.4.0
+   Compiling icu_properties_data v2.4.0
+   Compiling serde_core v1.0.229
+   Compiling utf8_iter v1.1.0
+   Compiling smallvec v1.16.5
+   Compiling foldhash v0.2.0
+   Compiling hashbrown v0.17.1
+   Compiling zmij v1.0.23
+   Compiling libc v0.2.191
+   Compiling syn v3.0.10
+   Compiling serde v1.0.229
+   Compiling itoa v1.0.19
+   Compiling percent-encoding v2.3.2
+   Compiling serde_json v1.0.154
+   Compiling equivalent v1.0.3
+   Compiling indexmap v2.14.2
+   Compiling form_urlencoded v1.2.2
+   Compiling memchr v2.8.3
+   Compiling shlex v2.0.1
+   Compiling find-msvc-tools v0.1.15
+   Compiling cc v1.11.2
+   Compiling pkg-config v0.3.34
+   Compiling vcpkg v0.2.15
+   Compiling getrandom v0.4.3
+   Compiling errno v0.3.15
+   Compiling syn v2.0.119
+   Compiling pin-project-lite v0.2.17
+   Compiling thiserror v2.0.21
+   Compiling once_cell v1.21.4
+   Compiling synstructure v0.14.0
+   Compiling libsqlite3-sys v0.40.0
+   Compiling cfg-if v1.0.5
+   Compiling unicode-general-category v1.1.0
+   Compiling tracing-core v0.1.36
+   Compiling zerofrom-derive v0.1.8
+   Compiling yoke-derive v0.8.4
+   Compiling zerofrom v0.1.8
+   Compiling zerovec-derive v0.11.7
+   Compiling yoke v0.8.4
+   Compiling displaydoc v0.2.7
+   Compiling zerotrie v0.2.5
+   Compiling zerovec v0.11.9
+   Compiling serde_derive v1.0.229
+   Compiling tinystr v0.8.5
+   Compiling icu_locale_core v2.4.0
+   Compiling potential_utf v0.1.6
+   Compiling icu_collections v2.4.0
+   Compiling tracing-attributes v0.1.31
+   Compiling icu_provider v2.4.0
+   Compiling icu_properties v2.4.0
+   Compiling icu_normalizer v2.4.0
+   Compiling tokio-macros v2.7.2
+   Compiling idna_adapter v1.2.2
+   Compiling idna v1.1.0
+   Compiling thiserror-impl v2.0.21
+   Compiling signal-hook-registry v1.4.8
+   Compiling url v2.5.8
+   Compiling socket2 v0.6.5
+   Compiling loom-contract v0.0.0 (<home>/loom-judge/2b280a30-presets-894/crates/loom-contract)
+   Compiling mio v1.2.5
+   Compiling hashlink v0.12.2
+   Compiling bytes v1.12.1
+   Compiling bitflags v2.13.2
+   Compiling fallible-streaming-iterator v0.1.9
+   Compiling fallible-iterator v0.3.0
+   Compiling tokio v1.54.1
+   Compiling tracing v0.1.44
+   Compiling rusqlite v0.43.0
+   Compiling uuid v1.29.2
+   Compiling serde_path_to_error v0.1.20
+   Compiling loom-store v0.0.0 (<home>/loom-judge/2b280a30-presets-894/crates/loom-store)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 21.33s
+     Running unittests src/lib.rs (target/debug/deps/loom_contract-21560fbcd71347a6)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 90 filtered out; finished in 0.00s
+
+     Running tests/config_tiers.rs (target/debug/deps/config_tiers-c6bcdbb93290b0f3)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 11 filtered out; finished in 0.00s
+
+     Running tests/config_vectors.rs (target/debug/deps/config_vectors-2474447083359d40)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s
+
+     Running tests/validator_vectors.rs (target/debug/deps/validator_vectors-c94b4c1a4c371087)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/loom_store-5e6a83adb296e1ab)
+
+running 25 tests
+test presets::tests::adopting_mints_a_preset_at_the_end_marks_the_suggestion_adopted_and_keeps_it_for_the_dedupe ... ok
+test presets::tests::a_prompt_already_a_preset_is_deduped_with_the_preset_reason ... ok
+test presets::tests::a_fresh_suggestion_is_pending_keeps_its_text_untrimmed_and_goes_after_every_status ... ok
+test presets::tests::a_new_preset_goes_at_the_end_and_the_first_is_zero ... ok
+test presets::tests::adopting_or_dismissing_a_suggestion_that_is_not_pending_names_its_status_and_changes_nothing ... ok
+test presets::tests::a_failure_after_the_claim_leaves_the_suggestion_pending_and_no_preset ... ok
+test presets::tests::dismissing_keeps_the_row_for_the_dedupe_and_mints_no_preset ... ok
+test presets::tests::an_update_writes_only_the_given_fields_and_an_empty_patch_writes_nothing ... ok
+test presets::tests::presets_list_by_position_then_insertion_order ... ok
+test presets::tests::deleting_a_preset_leaves_the_other_positions_alone ... ok
+test presets::tests::adopts_and_dismissals_racing_for_one_suggestion_have_one_winner_between_them ... ok
+test presets::tests::the_next_position_is_the_highest_plus_one_whatever_the_gaps_and_fractions ... ok
+test presets::tests::the_preset_reason_wins_when_both_sources_match ... ok
+test presets::tests::racing_adopts_have_exactly_one_winner_and_one_preset ... ok
+test presets::tests::racing_suggestions_of_one_prompt_have_exactly_one_fresh_and_the_rest_deduped ... ok
+test presets::tests::racing_dismissals_have_exactly_one_winner ... ok
+test presets::tests::the_split_check_then_insert_of_a_suggestion_stores_one_row_per_racer ... ok
+test presets::tests::racing_suggestions_of_distinct_prompts_take_distinct_positions ... ok
+test presets::tests::the_split_read_then_insert_of_a_create_repeats_one_position ... ok
+test presets::tests::racing_creates_take_distinct_positions ... ok
+test presets::tests::the_split_read_then_write_of_a_dismissal_reports_done_to_every_racer ... ok
+test presets::tests::a_prompt_already_suggested_in_any_status_is_deduped_with_the_suggestion_reason ... ok
+test presets::tests::the_store_methods_round_trip ... ok
+test presets::tests::the_split_read_then_write_of_an_adopt_mints_a_preset_per_racer ... ok
+test presets::tests::the_incoming_prompt_is_trimmed_like_javascript_and_the_stored_one_like_sqlite ... ok
+
+test result: ok. 25 passed; 0 failed; 0 ignored; 0 measured; 435 filtered out; finished in 1.27s
+
+     Running tests/two_process.rs (target/debug/deps/two_process-14cd387030ac80b8)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+   Doc-tests loom_contract
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests loom_store
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+EXIT-presets=0
+EXIT=0

@@ -1,0 +1,4 @@
+exit=0
+PASS  mcp-companion-new-conversation-drops-every-outstanding-proposal  a board_create, a decision_resolve and a session_spawn proposal left unconfirmed are all dead once /new has run (each stale code commits nothing), an
+1/1 scenarios green, 13 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+EXIT=0

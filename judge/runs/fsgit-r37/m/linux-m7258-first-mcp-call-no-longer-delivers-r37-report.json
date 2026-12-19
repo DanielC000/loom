@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7258-first-mcp-call-no-longer-delivers-r37",
+  "firstPass": "killed",
+  "scenario": "boot-filed-first-sight-defer-notice-reaches-a-manager-resumed-at-boot-on-its-first-engine-mcp-call-and-only-once",
+  "check": "a read was held; the notice came after the engine's worker_list call with boot four's check unfinished (streak 3) and the marker claimed -- expected [true,true,[\"3\",\"string\"]] got [true,true,[\"4\",\"string\"]]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a read was held; the notice came after the engine's worker_list call with boot four's check unfinished (streak 3) and the marker claimed -- expected [true,true,[\"3\",\"string\"]] got [true,true,[\"4\",\"string\"]]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a read was held; the notice came after the engine's worker_list call with boot four's check unfinished (streak 3) and the marker claimed -- expected [true,true,[\"3\",\"string\"]] got [true,true,[\"4\",\"string\"]]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "36ae506df8afef52e24ac147c76e8c66d2bb8ef1",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-13T04:24:59.687Z"
+ }
+]

@@ -1,0 +1,19 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-1e1fdde2ff30b787bf1a4dbcddc590d2c0e90299-eeef20ea-lane1/packages/daemon/.judge-mutant-m7618-batch-landing-records-no-ledger-row-r23/index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+        > callSettled b1-db-r23-batch-ledger.mjs:23<-runner.mjs:292 merge_batch: answered 1750ms
+FAIL  db-a-two-candidate-batch-writes-one-ledger-row-and-both-candidates-still-read-as-landed-once-their-branches-are-gone  after a warm-up landing and a two-candidate merge_batch the project has one ledger row from the warm-up and one more for the whole batch, both worker branches are gone, the batch's last landed commit is the main tip and the first is a strict ancestor of it, and a confirm on either candidate lands nothing new  (13 checks, 64392ms)
+        x the batch added exactly one ledger row, not one per candidate -- expected 2 got 1
+        x b's landed commit is the main tip and the batch row's tip -- expected ["08ed1af7e304d76418e86fd1754bbd7d30de42b6","08ed1af7e304d76418e86fd1754bbd7d30de42b6"] got ["08ed1af7e304d76418e86fd1754bbd7d30de42b6","b8860fe6a387129eee1c69e3d21ff3baa2351c94"]
+        x a confirm on candidate a (not the batch's last commit) answers from the recorded landing -- expected [true,null] got [false,null]
+        x a confirm on candidate b answers from the recorded landing -- expected [true,null] got [false,null]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 13 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:3313546) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] db-a-two-candidate-batch-writes-one-ledger-row-and-both-candidates-still-read-as-landed-once-their-branches-are-gone: kept <home>/loom-judge/r-1e1fdde2ff30b787bf1a4dbcddc590d2c0e90299-eeef20ea/out-kept-failures-linux-m7618-batch-landing-records-no-ledger-row-r23/db-a-two-candidate-batch-writes-one-ledger-row-and-both-candidates-still-read-as-1797463196913.log
+
+EXIT=1

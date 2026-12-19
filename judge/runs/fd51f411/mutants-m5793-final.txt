@@ -1,0 +1,16 @@
+RAM-GATE FreePhysicalMemory=2188624KB min=524288KB waited=1s at 2026-12-06T22:32:23.556Z
+judgebox run, commit 9e236e19ce6237173628b0c74f3e78901b90e4f2 tree c437f4b485549bbea2ec9bf9f8b71e20c3428810 (card fd51f411, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/fd51f411/mutants.json m5793
+MEM MemAvailable: 11441800 kB
+== control (unmutated): loom-store lib backup::tests  ran=18 failed=0
+== m5793 the-partial-sweep-ignores-the-prefix  file=crates/loom-store/src/backup.rs  filter=backup::tests
+-  name.starts_with(PARTIAL_PREFIX) && PARTIAL_COMPANIONS.iter().any(companion_of_partial)
++  PARTIAL_COMPANIONS.iter().any(companion_of_partial)
+m5793 KILLED ran=18 failed=1
+test backup::tests::only_an_abandoned_partial_is_swept ... FAILED
+test result: FAILED. 17 passed; 1 failed; 0 ignored; 0 measured; 762 filtered out; finished in 0.31s
+thread 'backup::tests::only_an_abandoned_partial_is_swept' (3708113) panicked at crates/loom-store/src/backup.rs:472:9:
+  left: [".partial-old.tmp-other", ".partial-old.txt", ".partial-young.tmp", ".partial-young.tmp-journal", "loom-keep.db"]
+ right: [".partial-old.tmp-other", ".partial-old.txt", ".partial-young.tmp", ".partial-young.tmp-journal", "loom-keep.db", "partial-old.tmp"]
+EXIT-mutants=0
+EXIT=0

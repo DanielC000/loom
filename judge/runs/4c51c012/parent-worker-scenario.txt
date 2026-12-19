@@ -1,0 +1,14 @@
+RAM-GATE FreePhysicalMemory=2645132KB min=524288KB waited=0s at 2026-12-13T17:35:01.248Z
+MemAvailable MemAvailable:   11359972 kB
+LEG build
+   Compiling sysinfo v0.40.5
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 44.13s
+EXIT=0
+LEG install
+Done in 1.1s using pnpm v10.6.4
+EXIT=0
+LEG scenario at the parent
+FAIL  contract-tools-list-worker  a worker session's loom-tasks and loom-orchestration tools/list are pinned in full  (0 checks, 3186ms)
+        ! Error: worker_spawn failed: null |     at Ctx.worker (file://<home>/loom-judge/4c51c012-parent/judge/lib/runner.mjs:224:62) |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5) |     at async Object.run (file://<home>/
+DONE
+EXIT=0

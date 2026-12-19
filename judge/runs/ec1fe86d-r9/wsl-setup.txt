@@ -1,0 +1,14 @@
+tar commit id: f8beddc4e1bab8df5ede6d6a41659b69545892f2
+whole-tree CR bytes before install: 7491
+files with a CR: 7
+v22.22.1
+10.6.4
+git version 2.34.1
+╭ Warning ─────────────────────────────────────────────────────────────────────╮│                                                                              ││   Ignored build scripts: cpu-features, ssh2.                                 ││   Run "pnpm approve-builds" to pick which dependencies should be allowed     ││   to run scripts.                                                            ││                                                                              │╰──────────────────────────────────────────────────────────────────────────────╯
+
+Done in 1.8s using pnpm v10.6.4
+Cached:    0 cached, 7 total
+  Time:    32.139s 
+
+setup done
+EXIT=0

@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m2238-gate-child-env-override-clobbers-the-git-prompt-guard",
+  "firstPass": "killed",
+  "scenario": "pty-merge-gate-child-gets-its-own-op-id-the-test-lane-pin-the-project-work-dir-and-keeps-git-prompts-off",
+  "check": "the merge's gate child saw git prompts off, the merge kind and a batch of one, and no test-lane pin (only a worker's own self-check is pinned) -- expected [\"0\",\"merge\",\"1\",null] got [null,\"merge\",\"1\",",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the merge's gate child saw git prompts off, the merge kind and a batch of one, and no test-lane pin (only a worker's own self-check is pinned) -- expected [\"0\",\"merge\",\"1\",null] got [null,\"merge\",\"1\",",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the merge's gate child saw git prompts off, the merge kind and a batch of one, and no test-lane pin (only a worker's own self-check is pinned) -- expected [\"0\",\"merge\",\"1\",null] got [null,\"merge\",\"1\",",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "8be200d0e6408e755f98eaae17c5324e9d019d5b",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T05:38:22.095Z"
+ }
+]

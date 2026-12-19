@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m4080-a-background-park-goes-stale-after-twenty-four-minutes",
+  "firstPass": "killed",
+  "scenario": "idle-notice-for-a-worker-parked-on-a-background-task-turns-stale-after-twenty-minutes-and-not-before",
+  "check": "(a) the manager's queue holds the 22-minute worker's stale notice, whole, and the 18-minute worker's none -- expected [1,true,0] got [0,false,0]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(a) the manager's queue holds the 22-minute worker's stale notice, whole, and the 18-minute worker's none -- expected [1,true,0] got [0,false,0]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(a) the manager's queue holds the 22-minute worker's stale notice, whole, and the 18-minute worker's none -- expected [1,true,0] got [0,false,0]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-02T11:04:15.836Z"
+ }
+]

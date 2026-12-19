@@ -1,0 +1,17 @@
+sourceTree=362363211b27c4e374d47047e141e7d3668b7acc
+snapshotTree=3e2342dbb3fbda514810e9d6d4369d193085a3f3
+jobsPlanned=1
+mode=cargo
+tag=070dec1a-r3-m7800
+oses=windows
+packages=loom
+locked=true
+testFilter=boot::pin_tests::,shutdown_marker::,stopping::
+expectTests=boot::pin_tests::a_stop_after_a_pin_refusal_writes_no_marker,shutdown_marker::tests::a_refused_write_touches_no_filesystem_entry_not_even_the_directory
+expectOses=windows
+coverage=PARTIAL, the listed packages or filter only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+windows-cargo	EXIT=101	tests=48 passed, 11 failed, 0 ignored	failedTests=boot::pin_tests::a_boot_cancelled_while_the_migrations_run_leaves_the_connection_open,boot::pin_tests::a_stop_after_a_pin_refusal_writes_no_marker,boot::pin_tests::a_stop_between_two_stages_after_a_swap_writes_no_marker_into_the_swapped_home,boot::pin_tests::a_refused_stop_after_the_store_opened_does_not_close_the_store,shutdown_marker::tests::a_guard_that_panics_refuses_and_a_later_write_still_lands,shutdown_marker::tests::a_refused_write_touches_no_filesystem_entry_not_even_the_directory,shutdown_marker::tests::the_guard_is_asked_when_the_write_runs_not_when_it_is_requested,stopping::tests::a_signal_during_a_pending_boot_before_the_lock_writes_nothing,stopping::tests::a_signal_during_the_recheck_window_writes_no_marker,boot::pin_tests::a_teardown_stop_after_a_swap_to_the_protected_home_writes_no_marker_and_leaves_its_wal_alone,boot::pin_tests::a_teardown_stop_after_a_swap_to_another_plain_home_writes_no_marker_and_leaves_that_home_alone	fileSymlink=ok	dirSymlink=ok	junction=ok	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=3afe17cfadaee34376d25f76f4a7cda7c39893b9	run=49981123367.1

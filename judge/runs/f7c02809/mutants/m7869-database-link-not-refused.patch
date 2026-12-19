@@ -1,0 +1,13 @@
+diff --git a/crates/loom/src/real_home.rs b/crates/loom/src/real_home.rs
+index 880f43493..f0ecd6e83 100644
+--- a/crates/loom/src/real_home.rs
++++ b/crates/loom/src/real_home.rs
+@@ -295,7 +295,7 @@ impl HomePin {
+ 
+ #[allow(clippy::disallowed_methods, reason = "blocking by contract: the boot runs this on the blocking pool")]
+ fn database_is_link(home: &Path) -> bool {
+-    std::fs::symlink_metadata(home.join(DB_FILE)).is_ok_and(|meta| meta.file_type().is_symlink())
++    std::fs::symlink_metadata(home.join(DB_FILE)).is_ok_and(|meta| meta.file_type().is_symlink() && false)
+ }
+ 
+ /// POSIX: SQLite computes the canonical path BEFORE it opens, so a stat of that path's parent alone cannot tell a home whose directories were renamed

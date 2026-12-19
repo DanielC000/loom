@@ -1,0 +1,84 @@
+RAM-GATE FreePhysicalMemory=13498540KB min=2621440KB waited=4s at 2026-12-18T12:51:06.299Z
+judge: target=unset elements=2 daemon=C:\hostedtoolcache\windows\node\22.24.0\x64\node.exe D:\a\loom\loom\packages\daemon\dist\index.js
+chunk 1/40: 35 of 1386 scenarios
+session-engine-runs-in-the-projects-pinned-pty-grid
+companion-lead-mode-flag-rules
+db-spawn-an-event-trigger-spawn-aimed-at-an-agent-with-a-live-manager-is-delivered-to-that-manager-and-mints-no-second-one
+db-recycle-resolved-a-halted-successor-resumed-after-a-crash-with-its-alert-still-open-files-one-resolved-when-it-is-ready-again
+db-a-plain-start-persists-forced-plain-and-resume-and-fork-never-adopt-a-reassigned-profile
+db-first-run-launch-starts-the-lead-once-and-never-again-after-a-restart-or-deleting-every-project
+db-a-platform-lead-recycle-that-throws-keeps-the-old-lead-live-and-archives-the-dead-successor
+merge-batch-refuses-a-shallow-canonical-repo-before-assembly-and-lands-on-a-full-clone
+skill-boot-refills-a-hollow-skill-directory-and-backfills-a-new-bundled-file-without-touching-an-edited-skill-md
+merge-quarantine-clear-by-id-records-a-cleared-token-durably-unless-a-temp-file-in-a-strict-name-still-holds-it-active-tier
+merge-main-into-the-worktree-with-no-git-identity-commits-under-the-fallback-identity
+daemon-home-gitignore-hides-the-key-and-certificate-files-and-keeps-what-the-user-already-listed
+landing-advances-the-watermark-after-a-no-op-rebind-to-the-trailing-separator-spelling-and-back-to-the-plain-repo-while-the-gate-runs
+merge-confirm-never-finishes-a-branch-as-already-landed-when-it-carries-work-main-lacks
+merge-quarantine-boot-unions-several-temp-latches-of-one-repository-whatever-order-they-are-read-in-and-ignores-a-temp-name-with-a-non-hex-suffix
+idle-notice-fires-at-the-end-of-a-workers-very-first-turn
+mcp-gate-status-redacts-another-projects-settled-op
+mcp-a-request-attachment-named-with-its-path-case-flipped-is-read-as-the-same-root-on-windows
+mcp-card-repo-key-is-checked-against-the-project-registry-on-every-write-and-set-only-by-a-manager
+mcp-companion-skill-store-rejects-a-near-duplicate-new-name-and-bad-names-and-spills-an-oversized-read
+platform-adopt-orphaned-workers-takes-a-stopped-managers-parked-workers-and-the-new-manager-can-unpark-and-resume-them
+pty-peer-letter-sent-before-the-sender-has-had-one-delivered-says-none-twice-and-one-sent-after-says-when-the-held-letter-drained
+pty-idle-manager-with-only-a-held-card-or-a-disabled-watcher-or-a-pause-is-skipped
+pty-merge-gate-child-gets-its-own-op-id-the-test-lane-pin-the-project-work-dir-and-keeps-git-prompts-off
+setup-templates-human-apply-onto-the-reserved-project-keeps-the-manager-role
+rest-loopback-listener-refuses-cross-origin-and-rebound-requests
+cli-update-stops-a-daemon-with-no-pid-record-through-the-hook-and-goes-on-to-the-install
+rest-web-shell-is-served-with-an-spa-fallback-and-api-misses-stay-json
+rest-project-patch-edits-the-vault-path-and-refuses-a-vault-only-unbind-a-blank-name-and-a-non-string
+companion-prompt-skills-memory-reminders
+e2e-board-done-window
+preset-suggestions-dedupe-adopt-dismiss
+orch-companion-surface-and-skills
+rest-project-lifecycle
+ws-term-attach
+
+(node:7604) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  session-engine-runs-in-the-projects-pinned-pty-grid  the engine's own terminal is the project's pinned cols x rows, a plain session and a worker alike, and a project without a pin gets the platform grid  (4 checks, 20975ms)
+PASS  companion-lead-mode-flag-rules  lead mode toggles on and off, is per companion, validates its body and target, and takes effect on the very next lever call  (13 checks, 13534ms)
+PASS  db-spawn-an-event-trigger-spawn-aimed-at-an-agent-with-a-live-manager-is-delivered-to-that-manager-and-mints-no-second-one  an event trigger in spawn mode whose agent already has a live manager does not start a second manager: the matched events are sent to the live manager as its next prompt, the trigger is filed as fired under it and a spawn redirect is on record  (8 checks, 61801ms)
+PASS  db-recycle-resolved-a-halted-successor-resumed-after-a-crash-with-its-alert-still-open-files-one-resolved-when-it-is-ready-again  a halted recycle whose successor was silent past the watch's timeout (one unresolved alert, the halted watch asleep) and then reached ready, with the daemon killed before anything resolved the alert, files exactly one resolved event naming the successor once the restarted daemon has resumed it and it is ready again, and reclaims nothing  (10 checks, 18759ms)
+PASS  db-a-plain-start-persists-forced-plain-and-resume-and-fork-never-adopt-a-reassigned-profile  a plain start of an agent whose profile has a role records the session as forced plain with no role; after the agent is moved to another profile a resume and a fork of it do not pick up that profile's allowlist, and a stopped role-less session that was not forced plain is not given a reassigned profile's allowlist either; a fork of a row with no stored flag is stamped forced plain  (15 checks, 13461ms)
+PASS  db-first-run-launch-starts-the-lead-once-and-never-again-after-a-restart-or-deleting-every-project  on a fresh install with the flag off the first boot starts one live Platform Lead session on the home operator and stamps the marker, a restart starts no second one and keeps the marker, and neither does a restart after the owner creates and deletes a project  (6 checks, 14836ms)
+PASS  db-a-platform-lead-recycle-that-throws-keeps-the-old-lead-live-and-archives-the-dead-successor  a Platform Lead recycle whose successor cannot start answers an error, leaves the old Lead live, leaves the dead successor exited, unlinked and archived with the failed-start error, files one recycle_failed event under the old Lead, leaves the old Lead's own wake in place, and a second recycle once the engine launches succeeds  (8 checks, 6634ms)
+        > callSettled b1-fsgit-r1-refusals.mjs:210<-runner.mjs:292 merge_batch: answered 25ms
+        > callSettled b1-fsgit-r1-refusals.mjs:223<-runner.mjs:292 merge_batch: answered 5707ms
+PASS  merge-batch-refuses-a-shallow-canonical-repo-before-assembly-and-lands-on-a-full-clone  merge_batch on a depth-limited clone refuses before the gate with canonicalRepoShallow, no fallback attempt and nothing landed, while the same two-branch batch on a full clone lands both  (8 checks, 99721ms)
+PASS  skill-boot-refills-a-hollow-skill-directory-and-backfills-a-new-bundled-file-without-touching-an-edited-skill-md  a boot restores the SKILL.md of an empty store directory, keeps an edited SKILL.md, and gives a skill seeded before a script shipped that script without changing its edited SKILL.md  (4 checks, 2882ms)
+PASS  merge-quarantine-clear-by-id-records-a-cleared-token-durably-unless-a-temp-file-in-a-strict-name-still-holds-it-active-tier  a clear by the id of the latch of an existing registered repository records the cleared token in the daemon's cleared-tokens file when the temp file left beside it, at another hash, has a name of no latch writer, and withholds it when the name is a writer's  (21 checks, 3613ms)
+PASS  merge-main-into-the-worktree-with-no-git-identity-commits-under-the-fallback-identity  the union merge commit of main into a worktree on a host with no git identity is made under Loom's fallback identity  (3 checks, 28144ms)
+PASS  daemon-home-gitignore-hides-the-key-and-certificate-files-and-keeps-what-the-user-already-listed  the daemon's home directory carries a .gitignore naming secret.key, *.key and *.pem after a first start, none listed twice after further starts, a user's own lines are kept in order with the missing defaults added after them even when the file had no final newline, and a file that already lists one default gets only the missing ones  (5 checks, 6629ms)
+PASS  landing-advances-the-watermark-after-a-no-op-rebind-to-the-trailing-separator-spelling-and-back-to-the-plain-repo-while-the-gate-runs  a landing that began after a no-op PATCH to the trailing-separator spelling, whose project is PATCHed back to the plain repo while its gate runs, merges and advances the watermark  (10 checks, 54014ms)
+PASS  merge-confirm-never-finishes-a-branch-as-already-landed-when-it-carries-work-main-lacks  a branch landed by hand that then gains a commit on a new path still runs the gate and is not a gate-skipped finish, and one that gains a new edit of a landed path is not finished as already landed, with its branch and worktree untouched  (3 checks, 58692ms)
+PASS  merge-quarantine-boot-unions-several-temp-latches-of-one-repository-whatever-order-they-are-read-in-and-ignores-a-temp-name-with-a-non-hex-suffix  two leftover temp latches of one repository, one holding a shared and a foreign token and one holding only the shared token, are folded at boot into one final latch holding the union of their tokens with no temp left, whichever of the two sorts first, while a lone temp whose suffix is not hex is neither armed nor touched and a different repository's record under a hex suffix is armed  (8 checks, 3420ms)
+PASS  idle-notice-fires-at-the-end-of-a-workers-very-first-turn  a worker whose kickoff turn is its first and ends with no report draws the did-NOT-report notice at that very edge, and no spawn-broken notice, delivered to a manager that was busy when the worker was spawned  (7 checks, 46597ms)
+PASS  mcp-gate-status-redacts-another-projects-settled-op  gate_status answers a manager of another project for a settled op with its outcome only: steps, gateDetail, reason and validatedHead stay with the owning project, and an op that never existed reads the same to both  (12 checks, 32708ms)
+PASS  mcp-a-request-attachment-named-with-its-path-case-flipped-is-read-as-the-same-root-on-windows  question_ask accepts an image attachment under the project's repository named exactly as it is on disk, filing one request with the stored label and the PNG's dimensions, and refuses the repository directory itself, named in its exact spelling, as a root itself in those whole words, and on Windows the same for its upper-case spelling; elsewhere the upper-case spelling is a different path and is not asserted  (4 checks, 8351ms)
+PASS  mcp-card-repo-key-is-checked-against-the-project-registry-on-every-write-and-set-only-by-a-manager  tasks_create, tasks_update, the Lead's project_task_create and project_task_update and the human routes round-trip a registered repoKey, store null for primary or null, refuse an unknown key whole (nothing created or changed), and a worker may name a repoKey when creating a card but not set or clear one  (35 checks, 31910ms)
+PASS  mcp-companion-skill-store-rejects-a-near-duplicate-new-name-and-bad-names-and-spills-an-oversized-read  a companion's skill_author refuses a reworded near-duplicate under a new name with the exact similarity message and writes nothing, accepts a distinct skill, a same-name refine and two short skills that only share boilerplate, refuses every traversal or non-slug name on author, read and remove, spills an oversized skill_read to a file holding the whole text, and never touches the shared skill list  (62 checks, 3470ms)
+PASS  platform-adopt-orphaned-workers-takes-a-stopped-managers-parked-workers-and-the-new-manager-can-unpark-and-resume-them  session_adopt_orphaned_workers of a stopped manager whose only worker is parked is accepted and answers that worker, re-parents it to the new manager (parked and unarchived), the new manager unparks it, and after a worker_stop the new manager's worker_resume of it is accepted  (6 checks, 40740ms)
+PASS  pty-peer-letter-sent-before-the-sender-has-had-one-delivered-says-none-twice-and-one-sent-after-says-when-the-held-letter-drained  a manager whose peer's letter is still held for its busy session sends a letter of its own that carries last-inbound none for its session and its project, and once the held letter has drained a third letter carries the time of the held letter's delivery event, for both its session and its project  (11 checks, 47138ms)
+PASS  pty-idle-manager-with-only-a-held-card-or-a-disabled-watcher-or-a-pause-is-skipped  an idle manager is not nudged while its board holds only a held card, while its project turned the idle nudge off, or while its own scope is paused, each skip named on the watcher's own line, and the paused one is nudged once resumed  (12 checks, 26810ms)
+PASS  pty-merge-gate-child-gets-its-own-op-id-the-test-lane-pin-the-project-work-dir-and-keeps-git-prompts-off  the gate command of a worker's merge confirm is started with LOOM_GATE_OP_ID naming that merge's own gate op (a second merge gets another), no LOOM_GATE_TEST_CONCURRENCY pin (only a worker's own run_gate self-check is pinned, to 3, with the worker kind), GIT_TERMINAL_PROMPT 0 still set beside them, LOOM_PROJECT_WORK_DIR exactly the project's own work directory (a second project gets its own), a merge kind and a batch size of one  (14 checks, 94769ms)
+PASS  setup-templates-human-apply-onto-the-reserved-project-keeps-the-manager-role  a human template apply onto the reserved setup home succeeds with its manager-role Orchestrator agent  (3 checks, 1515ms)
+PASS  rest-loopback-listener-refuses-cross-origin-and-rebound-requests  a present non-loopback or null Origin, a non-loopback Host and an absent-Origin Sec-Fetch-Site: cross-site /api request (any method, also through a percent-encoded path) are refused 403 before the handler runs, while loopback origins (also the dev proxy's), an absent Origin, other Sec-Fetch-Site values and a key-bearing client pass  (27 checks, 1446ms)
+PASS  cli-update-stops-a-daemon-with-no-pid-record-through-the-hook-and-goes-on-to-the-install  loom update against a daemon that answers on the port, has no PID record and honours the shutdown hook stops it through the hook alone, says so, then reaches the npm install step with the channel's package spec; the install stand-in fails, so update exits 1 saying the daemon was not restarted, and nothing is listening afterwards and no PID record was written  (9 checks, 383ms)
+PASS  rest-web-shell-is-served-with-an-spa-fallback-and-api-misses-stay-json  with a built web dist the daemon serves its index shell at the root, a built asset with the javascript content type and its exact bytes, the shell again for an unknown client route and a nested deep link, a JSON 404 (never the shell) for an unknown /api path, and a registered API route still answers beside it  (10 checks, 1419ms)
+PASS  rest-project-patch-edits-the-vault-path-and-refuses-a-vault-only-unbind-a-blank-name-and-a-non-string  the project PATCH trims a name, unbinds a repo-bound project's vault with an empty vaultPath and leaves it when the field is omitted, and refuses a blank name, a non-string vaultPath and an unbind on a vault-only project, which stays unchanged  (10 checks, 224ms)
+PASS  companion-prompt-skills-memory-reminders  a companion's prompt is editable with a length cap and the base brief shown, and its skills, memory and reminders list empty with 404 for a name that is not there  (16 checks, 7898ms)
+PASS  e2e-board-done-window  GET board?doneLimit=N windows only the done lane, reports the true doneTotal and effective doneLimit, and fails open on garbage  (11 checks, 304ms)
+PASS  preset-suggestions-dedupe-adopt-dismiss  a suggestion is deduped against presets and other suggestions, adopting mints a preset once, dismissing hides it, and stale ids conflict  (18 checks, 34ms)
+PASS  orch-companion-surface-and-skills  an enabled companion's orchestration mount carries the companion tools and no manager tools, and its self-authored skills create, refine in place, list, read and remove  (13 checks, 8539ms)
+PASS  rest-project-lifecycle  project create/list/archive/restore/delete lifecycle  (7 checks, 229ms)
+PASS  ws-term-attach  /ws/term streams the engine's PTY bytes and control frames to an authenticated viewer  (3 checks, 7734ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+35/35 scenarios green, 416 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+CHUNK 1/40 EXIT=0
+EXIT=0

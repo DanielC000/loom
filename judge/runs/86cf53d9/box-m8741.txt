@@ -1,0 +1,146 @@
+RAM-GATE FreePhysicalMemory=27657300KB min=524288KB waited=0s at 2026-12-19T11:37:36.770Z
+# source sha (git get-tar-commit-id of the uploaded archive): e0e1fe4189366949821f8c83991c1aac23a8379a
+# leg: mutant-engine  args: m8741-open-bracket-not-flagged.patch permission_rules::
+DISK-FREE-KB 71930400
+MEM MemAvailable: 8132816 kB
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling stable_deref_trait v1.2.1
+   Compiling libc v0.2.191
+   Compiling litemap v0.8.3
+   Compiling writeable v0.6.4
+   Compiling utf_types v1.0.0
+   Compiling icu_normalizer_data v2.4.0
+   Compiling utf8_iter v1.1.0
+   Compiling icu_properties_data v2.4.0
+   Compiling thiserror v1.0.69
+   Compiling smallvec v1.16.5
+   Compiling syn v3.0.10
+   Compiling syn v2.0.119
+   Compiling serde_core v1.0.229
+   Compiling cfg_aliases v0.1.1
+   Compiling autocfg v1.5.1
+   Compiling num-traits v0.2.19
+   Compiling nix v0.28.0
+   Compiling zmij v1.0.23
+   Compiling anyhow v1.0.104
+   Compiling cfg-if v1.0.5
+   Compiling errno v0.3.15
+   Compiling synstructure v0.14.0
+   Compiling thiserror-impl v1.0.69
+   Compiling unicode-general-category v1.1.0
+   Compiling zerofrom-derive v0.1.8
+   Compiling yoke-derive v0.8.4
+   Compiling zerovec-derive v0.11.7
+   Compiling displaydoc v0.2.7
+   Compiling bitflags v2.13.2
+   Compiling zerofrom v0.1.8
+   Compiling pin-project-lite v0.2.17
+   Compiling serde v1.0.229
+   Compiling hashbrown v0.17.1
+   Compiling yoke v0.8.4
+   Compiling percent-encoding v2.3.2
+   Compiling equivalent v1.0.3
+   Compiling serde_json v1.0.154
+   Compiling thiserror v2.0.21
+   Compiling zerovec v0.11.9
+   Compiling zerotrie v0.2.5
+   Compiling once_cell v1.21.4
+   Compiling tracing-core v0.1.36
+   Compiling indexmap v2.14.2
+   Compiling form_urlencoded v1.2.2
+   Compiling tinystr v0.8.5
+   Compiling potential_utf v0.1.6
+   Compiling icu_locale_core v2.4.0
+   Compiling icu_collections v2.4.0
+   Compiling filedescriptor v0.8.3
+   Compiling thiserror-impl v2.0.21
+   Compiling icu_provider v2.4.0
+   Compiling icu_normalizer v2.4.0
+   Compiling icu_properties v2.4.0
+   Compiling serde_derive v1.0.229
+   Compiling tokio-macros v2.7.2
+   Compiling tracing-attributes v0.1.31
+   Compiling signal-hook-registry v1.4.8
+   Compiling idna_adapter v1.2.2
+   Compiling idna v1.1.0
+   Compiling serial2 v0.2.39
+   Compiling mio v1.2.5
+   Compiling socket2 v0.6.5
+   Compiling log v0.4.35
+   Compiling shell-words v1.1.1
+   Compiling foldhash v0.2.0
+   Compiling downcast-rs v1.2.1
+   Compiling tinyvec v1.13.3
+   Compiling memchr v2.8.3
+   Compiling iana-time-zone v0.1.65
+   Compiling itoa v1.0.19
+   Compiling unicode-normalization v0.1.24
+   Compiling portable-pty v0.9.0
+   Compiling chrono v0.4.45
+   Compiling tokio v1.54.1
+   Compiling tracing v0.1.44
+   Compiling url v2.5.8
+   Compiling loom-fspath v0.0.0 (<home>/loom-judge/86cf53d9-r3/tree-mutant/crates/loom-fspath)
+   Compiling loom-contract v0.0.0 (<home>/loom-judge/86cf53d9-r3/tree-mutant/crates/loom-contract)
+   Compiling base64 v0.23.1
+   Compiling loom-pty v0.0.0 (<home>/loom-judge/86cf53d9-r3/tree-mutant/crates/loom-pty)
+   Compiling loom-engine v0.0.0 (<home>/loom-judge/86cf53d9-r3/tree-mutant/crates/loom-engine)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 46.79s
+     Running unittests src/lib.rs (<home>/loom-judge/86cf53d9-mutant-target/debug/deps/loom_engine-c6df2f5e6aec3901)
+
+running 14 tests
+test permission_rules::tests::a_posix_path_gets_the_double_slash_and_never_the_inert_single_slash ... ok
+test permission_rules::tests::a_drive_pattern_needs_a_letter_then_colon_slash_and_no_line_break_in_the_rest ... ok
+test permission_rules::tests::a_character_hit_wins_over_a_segment_hit ... FAILED
+test permission_rules::tests::a_rule_wraps_every_form_and_never_holds_a_backslash ... ok
+test permission_rules::tests::a_windows_path_gets_the_lowercase_drive_and_no_colon_whatever_its_slashes ... ok
+test permission_rules::tests::a_segment_starting_with_hash_or_bang_or_ending_in_a_space_is_a_hit_but_only_at_its_segment_edge ... ok
+test permission_rules::tests::a_windows_separator_is_no_hit_and_braces_and_parentheses_are_literal ... ok
+test permission_rules::tests::posix_emits_only_the_documented_form_and_windows_adds_the_plain_one ... ok
+test permission_rules::tests::each_glob_character_is_named_and_a_posix_backslash_is_one ... FAILED
+test permission_rules::tests::the_opt_out_passes_every_unsafe_path_and_a_safe_or_empty_one_never_needs_it ... ok
+test permission_rules::tests::the_refusal_text_is_the_references_and_names_the_opt_out ... FAILED
+test permission_rules::tests::the_second_form_of_a_root_is_checked_too ... ok
+test permission_rules::tests::the_union_appends_what_the_list_lacked_before_the_batch_in_order_and_keeps_the_batchs_own_duplicates ... ok
+test permission_rules::tests::the_windows_plain_form_is_never_the_universal_one_so_both_are_always_emitted ... ok
+
+failures:
+
+---- permission_rules::tests::a_character_hit_wins_over_a_segment_hit stdout ----
+
+thread 'permission_rules::tests::a_character_hit_wins_over_a_segment_hit' (693146) panicked at crates/loom-engine/src/permission_rules/tests.rs:88:5:
+assertion `left == right` failed
+  left: Some("the character ']'")
+ right: Some("the character '['")
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- permission_rules::tests::each_glob_character_is_named_and_a_posix_backslash_is_one stdout ----
+
+thread 'permission_rules::tests::each_glob_character_is_named_and_a_posix_backslash_is_one' (693153) panicked at crates/loom-engine/src/permission_rules/tests.rs:65:9:
+assertion `left == right` failed: /a[b]/c
+  left: Some("the character ']'")
+ right: Some("the character '['")
+
+---- permission_rules::tests::the_refusal_text_is_the_references_and_names_the_opt_out stdout ----
+
+thread 'permission_rules::tests::the_refusal_text_is_the_references_and_names_the_opt_out' (693156) panicked at crates/loom-engine/src/permission_rules/tests.rs:94:5:
+assertion `left == right` failed
+  left: "Refusing to spawn: the configured LOOM_HOME \"/a[b]/.loom\" contains the character ']'. Claude Code reads permission-rule paths as gitignore patterns, so a deny rule built from this path would silently stop matching the real directory and FAIL OPEN. Move or rename it to a path without [ ] * ? \\ , segments starting with # or !, or segments ending in a space. To spawn anyway, start the daemon with LOOM_ALLOW_UNSAFE_DENY_ROOTS=1: the deny rule for \"/a[b]/.loom\" may then not match, and agents may be able to write there."
+ right: "Refusing to spawn: the configured LOOM_HOME \"/a[b]/.loom\" contains the character '['. Claude Code reads permission-rule paths as gitignore patterns, so a deny rule built from this path would silently stop matching the real directory and FAIL OPEN. Move or rename it to a path without [ ] * ? \\ , segments starting with # or !, or segments ending in a space. To spawn anyway, start the daemon with LOOM_ALLOW_UNSAFE_DENY_ROOTS=1: the deny rule for \"/a[b]/.loom\" may then not match, and agents may be able to write there."
+
+
+failures:
+    permission_rules::tests::a_character_hit_wins_over_a_segment_hit
+    permission_rules::tests::each_glob_character_is_named_and_a_posix_backslash_is_one
+    permission_rules::tests::the_refusal_text_is_the_references_and_names_the_opt_out
+
+test result: FAILED. 11 passed; 3 failed; 0 ignored; 0 measured; 539 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p loom-engine --lib`
+error: 1 target failed:
+    `-p loom-engine --lib`
+EXIT-mutant-m8741-open-bracket-not-flagged.patch=101
+EXIT=101
+EXIT=0

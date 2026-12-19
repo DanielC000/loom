@@ -1,0 +1,37 @@
+{
+  "mode": "cargo",
+  "oses": [
+    "windows",
+    "linux"
+  ],
+  "packages": [
+    "loom",
+    "loom-store"
+  ],
+  "testFilter": [
+    "boot::",
+    "real_home::",
+    "stopping::",
+    "backup::",
+    "db_thread::"
+  ],
+  "expectTests": [
+    "boot::pin_tests::a_boot_with_no_swap_asserts_at_every_stage_in_order",
+    "boot::pin_tests::a_swap_to_the_protected_home_before_ensure_dirs_is_refused",
+    "boot::pin_tests::a_swap_that_stays_in_place_through_the_db_open_is_refused_before_any_statement",
+    "boot::pin_tests::a_swap_to_another_plain_home_is_refused_by_the_pin_after_the_db_open",
+    "boot::pin_tests::a_held_lock_moved_along_with_a_retargeted_home_is_refused_by_the_pin_alone",
+    "boot::pin_tests::the_claim_checks_and_the_pin_are_one_awaited_job",
+    "stopping::tests::a_signal_during_a_pending_boot_after_the_lock_ends_it_with_a_signal_marker",
+    "stopping::tests::a_signal_during_the_recheck_window_writes_no_marker",
+    "stopping::tests::a_signal_during_a_pending_boot_before_the_lock_writes_nothing",
+    "boot::tests::a_plain_home_boots_through_the_lock_identity_check",
+    "boot::tests::a_home_reached_through_a_link_that_stays_boots"
+  ],
+  "expectOses": [
+    "windows",
+    "linux"
+  ],
+  "tag": "070dec1a-cargo-d",
+  "retention_days": 7
+}

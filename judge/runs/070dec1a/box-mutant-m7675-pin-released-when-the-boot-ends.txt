@@ -1,0 +1,165 @@
+RAM-GATE FreePhysicalMemory=4541668KB min=524288KB waited=0s at 2026-12-17T01:20:25.719Z
+judgebox run, commit 77826cb8d843d0c8cc8497a60048044d75c16671 tree d158268d1e2b8b1cfa4bfa40856b70c66253b0cd (card 070dec1a, leg mutant-m7675-pin-released-when-the-boot-ends, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+/dev/nvme0n1p2  468G  396G   49G  90% /
+MEM MemAvailable: 11320052 kB
+patching file crates/loom/src/boot.rs
+   Compiling loom-fspath v0.0.0 (<home>/loom-judge/070dec1a-mutant-m7675-pin-released-when-the-boot-ends-1067/crates/loom-fspath)
+   Compiling loom-pty v0.0.0 (<home>/loom-judge/070dec1a-mutant-m7675-pin-released-when-the-boot-ends-1067/crates/loom-pty)
+   Compiling loom-authz v0.0.0 (<home>/loom-judge/070dec1a-mutant-m7675-pin-released-when-the-boot-ends-1067/crates/loom-authz)
+   Compiling loom v0.0.0 (<home>/loom-judge/070dec1a-mutant-m7675-pin-released-when-the-boot-ends-1067/crates/loom)
+   Compiling loom-contract v0.0.0 (<home>/loom-judge/070dec1a-mutant-m7675-pin-released-when-the-boot-ends-1067/crates/loom-contract)
+   Compiling loom-session v0.0.0 (<home>/loom-judge/070dec1a-mutant-m7675-pin-released-when-the-boot-ends-1067/crates/loom-session)
+   Compiling loom-skills v0.0.0 (<home>/loom-judge/070dec1a-mutant-m7675-pin-released-when-the-boot-ends-1067/crates/loom-skills)
+   Compiling loom-setup-host v0.0.0 (<home>/loom-judge/070dec1a-mutant-m7675-pin-released-when-the-boot-ends-1067/crates/loom-setup-host)
+   Compiling loom-keys v0.0.0 (<home>/loom-judge/070dec1a-mutant-m7675-pin-released-when-the-boot-ends-1067/crates/loom-keys)
+   Compiling loom-store v0.0.0 (<home>/loom-judge/070dec1a-mutant-m7675-pin-released-when-the-boot-ends-1067/crates/loom-store)
+   Compiling loom-engine v0.0.0 (<home>/loom-judge/070dec1a-mutant-m7675-pin-released-when-the-boot-ends-1067/crates/loom-engine)
+   Compiling loom-mcp v0.0.0 (<home>/loom-judge/070dec1a-mutant-m7675-pin-released-when-the-boot-ends-1067/crates/loom-mcp)
+   Compiling loom-gateway v0.0.0 (<home>/loom-judge/070dec1a-mutant-m7675-pin-released-when-the-boot-ends-1067/crates/loom-gateway)
+warning: unused variable: `clearance`
+   --> crates/loom/src/boot.rs:410:9
+    |
+410 |     let clearance = progress.mark_home_cleared(pin.clone());
+    |         ^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_clearance`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: `loom` (lib test) generated 1 warning (run `cargo fix --lib -p loom --tests` to apply 1 suggestion)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1m 13s
+     Running unittests src/lib.rs (<home>/loom-judge/070dec1a-target/debug/deps/loom-9574401243ffe6d6)
+
+running 109 tests
+test boot::pin_tests::a_held_lock_moved_along_with_a_retargeted_home_is_refused_by_the_pin_alone ... ok
+test boot::pin_tests::a_stop_between_two_stages_after_a_swap_writes_no_marker_into_the_swapped_home ... ok
+test boot::pin_tests::a_swap_to_another_plain_home_is_refused_by_the_pin_before_the_skill_seed ... ok
+test boot::pin_tests::a_lock_file_swapped_for_a_link_to_the_protected_lock_is_refused_before_the_skill_seed ... ok
+test boot::pin_tests::a_stop_after_a_pin_refusal_writes_no_marker ... ok
+test boot::pin_tests::a_stop_between_two_stages_of_an_unswapped_boot_writes_the_marker ... ok
+test boot::pin_tests::a_swap_to_the_protected_home_before_ensure_dirs_is_refused ... ok
+test boot::pin_tests::a_swap_to_the_protected_home_after_the_backup_source_opens_is_refused ... ok
+test boot::pin_tests::a_swap_to_the_protected_home_before_the_skill_seed_is_refused ... ok
+test boot::pin_tests::a_swap_to_the_protected_home_before_the_backup_is_refused ... ok
+test boot::pin_tests::the_claim_checks_and_the_pin_are_one_awaited_job ... ok
+test boot::tests::a_held_job_keeps_the_home_claimed_after_its_caller_is_gone_until_it_returns ... ok
+test boot::pin_tests::a_swap_that_stays_in_place_through_the_db_open_is_refused_before_any_statement ... ok
+test boot::pin_tests::a_swap_to_another_plain_home_is_refused_by_the_pin_after_the_db_open ... ok
+test boot::pin_tests::a_swap_to_the_protected_home_after_the_db_open_is_refused_before_any_statement ... ok
+test boot::pin_tests::a_swap_to_the_protected_home_before_the_db_open_is_refused ... ok
+test boot::tests::a_home_swapped_for_a_link_between_the_check_and_the_claim_is_refused_before_any_store_opens ... ok
+test boot::tests::a_lock_file_replaced_by_a_link_after_the_claim_is_refused ... ok
+test boot::tests::a_lock_file_that_is_a_hard_link_to_a_protected_lock_is_refused ... ok
+test boot::tests::a_lock_file_that_is_a_link_to_a_protected_lock_is_refused_at_the_claim ... ok
+test boot::tests::a_swap_in_and_out_around_the_claim_that_leaves_another_lock_file_is_refused ... ok
+test real_home::identity::tests::a_local_path_and_its_unc_alias_are_one_directory_on_windows_though_their_devices_differ ... ok
+test boot::tests::a_swap_in_and_out_around_the_claim_that_leaves_no_lock_file_is_refused ... ok
+test real_home::identity::tests::a_missing_path_keeps_its_existing_ancestor_and_the_missing_tail ... ok
+test real_home::identity::tests::a_tail_that_differs_only_in_case_is_another_directory_on_posix ... ok
+test real_home::identity::tests::a_path_below_a_file_cannot_be_resolved ... ok
+test real_home::identity::tests::another_index_or_another_tail_is_another_directory ... ok
+test real_home::identity::tests::only_unc_spellings_are_unc ... ok
+test real_home::identity::tests::the_production_rule_on_posix_compares_devices_strictly ... ok
+test real_home::identity::tests::windows_compares_devices_only_when_both_are_comparable ... ok
+test real_home::identity::tests::two_directories_have_two_indexes ... ok
+test real_home::tests::a_custom_home_is_refused_only_when_it_is_the_stamped_daemon_home ... ok
+test real_home::tests::a_different_directory_is_not_the_real_home ... ok
+test real_home::tests::a_dotted_spelling_is_the_same_home ... ok
+test real_home::tests::a_failed_account_lookup_keeps_protecting_the_env_derived_home ... ok
+test real_home::tests::a_home_that_does_not_exist_yet_under_a_linked_ancestor_is_still_the_real_home ... ok
+test real_home::tests::a_link_to_the_real_home_is_refused_by_identity_when_the_string_compare_misses_it ... ok
+test real_home::tests::a_lower_case_opt_in_name_does_not_opt_in_on_posix ... ok
+test real_home::tests::a_link_to_the_real_home_is_the_real_home ... ok
+test real_home::tests::a_marker_name_in_another_case_is_no_marker_on_posix ... ok
+test real_home::tests::a_real_home_that_does_not_exist_yet_is_refused_through_its_existing_ancestor ... ok
+test real_home::tests::a_relative_spelling_of_the_real_home_is_the_real_home ... ok
+test real_home::tests::an_ambiguous_home_is_refused_with_the_ts_second_message ... ok
+test real_home::tests::a_trailing_separator_spelling_of_the_real_home_is_the_real_home ... ok
+test real_home::tests::an_empty_stamp_is_no_stamp ... ok
+test real_home::tests::check_is_the_refusal_with_the_real_canonicaliser ... ok
+test real_home::tests::each_marker_alone_refuses_the_default_real_home ... ok
+test real_home::tests::no_marker_or_an_empty_marker_goes_on ... ok
+test real_home::tests::only_the_literal_one_opts_in ... ok
+test real_home::tests::physical::posix::a_dotdot_in_the_missing_tail_is_refused ... ok
+test real_home::tests::physical::posix::a_home_the_kernel_cannot_resolve_is_refused_not_compared_as_a_string ... ok
+test real_home::tests::physical::posix::a_home_under_an_unreadable_directory_is_refused ... ok
+test real_home::tests::physical::posix::a_symlink_then_dotdot_spelling_of_the_real_home_is_ambiguous_under_a_marker ... ok
+test real_home::tests::physical::posix::a_symlink_dotdot_spelling_contends_with_the_plain_home_it_names_lexically ... ok
+test real_home::tests::physical::posix::an_ambiguous_home_is_refused_though_it_names_no_protected_home ... ok
+test real_home::tests::physical::posix::an_injected_canonicaliser_cannot_hide_a_mismatch ... ok
+test real_home::tests::physical::posix::plain_spellings_keep_their_verdicts ... ok
+test real_home::tests::physical::posix::the_canonical_form_is_the_directory_the_daemon_locks_and_puts_its_database_in ... ok
+test real_home::tests::physical::posix::the_check_reads_the_raw_default_home_and_a_relative_spelling ... ok
+test real_home::tests::the_account_home_is_protected_when_home_is_overridden_and_the_stamp_names_another_home ... ok
+test real_home::tests::the_env_derived_home_is_not_protected_when_the_account_home_is_known ... ok
+test real_home::tests::physical::posix::the_walk_resolves_the_existing_prefix_and_folds_the_missing_tail ... ok
+test real_home::tests::the_message_names_the_marker_the_home_and_the_opt_in ... ok
+test real_home::tests::the_whole_message_is_the_ts_template ... ok
+test shutdown_marker::tests::a_field_of_the_wrong_type_reads_as_empty_and_a_record_that_is_not_text_is_still_deleted ... ok
+test shutdown_marker::tests::a_directory_in_the_marker_slot_is_no_marker_and_a_failed_write_is_swallowed ... ok
+test shutdown_marker::tests::a_hard_link_planted_at_the_marker_is_replaced_and_its_target_is_left_alone ... ok
+test shutdown_marker::tests::a_guard_that_panics_refuses_and_a_later_write_still_lands ... ok
+test shutdown_marker::tests::a_read_that_runs_after_a_newer_write_leaves_that_record_alone ... ok
+test shutdown_marker::tests::a_reason_that_is_not_a_signal_name_is_an_intentional_stop_with_no_signal ... ok
+test shutdown_marker::tests::a_refused_write_touches_no_filesystem_entry_not_even_the_directory ... ok
+test shutdown_marker::tests::a_second_write_replaces_the_first_and_makes_a_missing_home ... ok
+test shutdown_marker::tests::a_write_that_runs_after_a_newer_read_leaves_no_record ... ok
+test shutdown_marker::tests::a_write_that_runs_late_never_replaces_a_newer_record ... ok
+test shutdown_marker::tests::a_written_marker_is_read_back_whole_and_the_file_is_gone ... ok
+test shutdown_marker::tests::the_boot_deletes_a_record_it_cannot_use_and_reports_none ... ok
+test shutdown_marker::tests::the_boot_deletes_a_valid_signal_record_and_reads_it ... ok
+test shutdown_marker::tests::the_guard_is_asked_when_the_write_runs_not_when_it_is_requested ... ok
+test shutdown_marker::tests::the_record_is_five_fields_in_order_pretty_printed_with_a_closing_newline ... ok
+test shutdown_marker::tests::writes_waiting_behind_a_busy_file_leave_the_newest_whatever_order_the_pool_runs_them_in ... ok
+test stopping::tests::a_boot_that_finishes_is_handed_back ... ok
+test stopping::tests::a_gateway_that_ends_by_itself_still_records_what_was_asked_before_it_ended ... ok
+test stopping::tests::a_request_that_arrives_during_a_write_is_recorded_after_it ... ok
+test stopping::tests::a_request_that_arrives_during_the_final_write_is_recorded_after_it ... ok
+test stopping::tests::a_route_a_signal_and_a_later_signal_leave_the_later_signals_marker ... ok
+test stopping::tests::a_route_stop_leaves_an_intentional_marker_and_a_signal_after_it_ends_the_wait_with_its_own_record ... ok
+test stopping::tests::a_second_route_stop_is_recorded_and_the_wait_goes_on ... ok
+test stopping::tests::a_signal_during_a_pending_boot_after_the_lock_ends_it_with_a_signal_marker ... ok
+test stopping::tests::a_signal_during_a_pending_boot_before_the_lock_writes_nothing ... ok
+test stopping::tests::a_signal_during_the_recheck_window_writes_no_marker ... ok
+test stopping::tests::a_write_stuck_on_the_blocking_pool_is_bounded_and_the_stop_still_goes_through ... ok
+test stopping::tests::requests_queued_while_the_stop_is_held_up_leave_the_newest_and_write_only_it ... ok
+test shutdown_marker::tests::a_reader_never_sees_half_a_record_while_writers_replace_it ... ok
+test stopping::tests::the_marker_is_on_disk_before_the_drain_begins ... ok
+test stopping::tests::the_wait_for_a_signal_leaves_the_marker_of_the_signal_that_ended_it ... ok
+test stopping::tests::the_wait_for_a_signal_records_every_request_it_takes_and_only_a_signal_ends_it ... ok
+test stopping::tests::the_writer_records_the_reason_this_process_and_a_stamp_from_the_stop ... ok
+test stopping::tests::two_signals_queued_at_once_leave_the_marker_of_the_last_one ... ok
+test stopping::tests::requests_that_keep_arriving_cannot_keep_the_final_flush_going ... ok
+test boot::pin_tests::a_refused_stop_after_the_store_opened_does_not_close_the_store ... ok
+test boot::pin_tests::a_teardown_stop_after_a_swap_to_another_plain_home_writes_no_marker_and_leaves_that_home_alone ... ok
+test boot::pin_tests::a_teardown_stop_after_a_swap_to_the_protected_home_writes_no_marker_and_leaves_its_wal_alone ... ok
+test boot::tests::a_missing_home_created_between_the_check_and_the_claim_still_boots ... ok
+test boot::tests::a_plain_home_boots_through_the_lock_identity_check ... ok
+test boot::pin_tests::a_boot_with_no_swap_asserts_at_every_stage_in_order ... ok
+test boot::pin_tests::a_teardown_stop_on_an_unswapped_home_writes_the_marker_and_the_close_removes_the_wal ... FAILED
+test boot::tests::a_home_reached_through_a_link_that_stays_boots ... ok
+test boot::pin_tests::a_stop_after_a_clean_boot_writes_the_marker ... FAILED
+test boot::pin_tests::a_store_closed_after_a_swap_leaves_the_protected_wal_alone_with_no_stop_involved ... ok
+
+failures:
+
+---- boot::pin_tests::a_teardown_stop_on_an_unswapped_home_writes_the_marker_and_the_close_removes_the_wal stdout ----
+
+thread 'boot::pin_tests::a_teardown_stop_on_an_unswapped_home_writes_the_marker_and_the_close_removes_the_wal' (3577620) panicked at crates/loom/src/boot/pin_tests.rs:490:63:
+the control: a cleared, unswapped home gets its teardown marker
+
+---- boot::pin_tests::a_stop_after_a_clean_boot_writes_the_marker stdout ----
+
+thread 'boot::pin_tests::a_stop_after_a_clean_boot_writes_the_marker' (3577572) panicked at crates/loom/src/boot/pin_tests.rs:235:72:
+the control: a cleared home gets its marker
+
+
+failures:
+    boot::pin_tests::a_stop_after_a_clean_boot_writes_the_marker
+    boot::pin_tests::a_teardown_stop_on_an_unswapped_home_writes_the_marker_and_the_close_removes_the_wal
+
+test result: FAILED. 107 passed; 2 failed; 0 ignored; 0 measured; 1074 filtered out; finished in 3.47s
+
+error: test failed, to rerun pass `-p loom --lib`
+error: 1 target failed:
+    `-p loom --lib`
+EXIT-mutant-m7675-pin-released-when-the-boot-ends=101
+EXIT=101

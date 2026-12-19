@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7477-composer-line-is-queued-live-with-the-system-source",
+  "firstPass": "killed",
+  "scenario": "db-a-report-held-for-a-recycled-manager-follows-it-to-its-successor",
+  "check": "(L135) the sleeping manager's live queue holds the composer line once as human and the report once as system and agent, with the stored text -- expected [1,\"human\",1,\"system\",\"agent\",\"[loom:worker-report] worker a4aec3bb-520f-45ab-b295-b2c71e33b1e3 (task a957c3c0-9c40-4bda-ac46-a4af6c3c6838) — done: CARRY ME | ctx: unknown | auto-retired (dec",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(L135) the sleeping manager's live queue holds the composer line once as human and the report once as system and agent, with the stored text -- expected [1,\"human\",1,\"system\",\"agent\",\"[loom:worker-report] worker e040f85c-66d5-4033-a28f-10ecc4a18d04 (task 621fa9fe-18c3-4fbf-a9d9-52976f6d2509) — done: CARRY ME | ctx: unknown | auto-retired (dec",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(L135) the sleeping manager's live queue holds the composer line once as human and the report once as system and agent, with the stored text -- expected [1,\"human\",1,\"system\",\"agent\",\"[loom:worker-report] worker ad7ce1f5-d9c1-4522-a5e4-1eaea1aacd5b (task c74b2027-688b-4774-9e80-500f062516ae) — done: CARRY ME | ctx: unknown | auto-retired (dec",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "4bfbdb6be352e30a32b8deb1372e6fc05c3bb974",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-14T04:06:11.773Z"
+ }
+]

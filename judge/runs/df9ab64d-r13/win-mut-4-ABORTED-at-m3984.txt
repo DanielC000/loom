@@ -1,0 +1,4 @@
+RAM-GATE FreePhysicalMemory=4702552KB min=2621440KB waited=0s at 2026-12-02T02:20:51.843Z
+OK   m3983-day-buckets-descending  exit=1  killed (rule-3 confirmed) by rest-usage-history-buckets-by-day-keeps-a-thirty-day-window-and-the-tick-prunes-past-the-configured-retention: x (2) byDay is one bucket per day, ascending, the two samples of one day summed -- expected [{"day":"2026-11-12","samples":1,"inputTokens":300,"output  329s
+RUN-TIMEOUT after 580000ms
+EXIT=124

@@ -1,0 +1,13 @@
+RAM-GATE FreePhysicalMemory=4315928KB min=2621440KB waited=0s at 2026-12-08T09:42:21.916Z
+OK   m6236-the-owed-landing-commit-gets-no-fallback-identity  exit=1  killed (rule-3 confirmed) by merge-main-into-the-worktree-of-a-held-branch-with-no-git-identity-commits-under-the-fallback-identity: x the failing gate refuses the confirm of the held branch (reason: build gate failed) and keeps the worktree -- expected [false,"build gate failed",tr  386s
+OK   m6237-the-owed-landing-commit-keeps-the-ambient-transport-variables  exit=1  killed (rule-3 confirmed) by merge-main-into-the-worktree-of-a-held-branch-survives-an-ambient-askpass-variable: x the failing gate refuses the confirm of the held branch (reason: build gate failed) and keeps the worktree -- expected [false,"build gate failed",tr  378s
+OK   m6238-the-owed-landing-commit-has-its-parents-swapped  exit=1  killed (rule-3 confirmed) by merge-main-into-the-worktree-of-a-held-branch-with-no-git-identity-commits-under-the-fallback-identity: x the worktree's head is a merge commit whose parents are the branch tip and main's head -- expected ["8ec5c0acb9819248a764583665e67fa5dc2c1c98","6e75  277s
+OK   m6239-control-identity-fsgit-r27-new-scenarios  exit=0  (control: must be green)  168s
+OK   m6240-the-solo-squash-merges-the-bare-branch-name  exit=1  killed (rule-3 confirmed) by merge-confirm-lands-the-workers-commit-when-a-tag-named-like-its-branch-points-at-an-unrelated-commit: x (PLANTED tag) the confirm merges and main carries the worker's file and not the tag's -- expected [true,true,false] got [true,false,true]  209s
+OK   m6329-the-batch-lands-the-bare-branch-name  exit=1  killed (rule-3 confirmed) by merge-batch-lands-the-workers-commit-when-a-tag-named-like-its-branch-points-at-an-unrelated-commit: x (PLANTED tag) the batch lands both candidates and main carries the tagged one's file and not the tag's -- expected [true,2,true,true,false] got [tru  275s
+BAD  m6330-a-merged-worker-with-a-lingering-worktree-directory-is-not-idempotent  exit=0  SURVIVED  34s
+OK   m6331-the-batch-does-not-skip-a-policy-blocked-candidate  exit=1  killed (rule-3 confirmed) by merge-batch-lands-the-unblocked-candidates-and-reports-the-policy-blocked-one-not-started-until-its-policy-is-met: x the unblocked candidates landed and the blocked one did not -- expected [["loom/3ecb52f4619f","loom/bc7cef9f61da"],false,true,true] got [["loom/3ecb  451s
+OK   m6333-control-identity-fsgit-r27-batch-and-landing-scenarios  exit=0  (control: must be green)  500s
+
+6/7 mutants killed (rule-3 confirmed) [6 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control green; 0 skipped (platform), 0 skipped (requirement)
+EXIT=1

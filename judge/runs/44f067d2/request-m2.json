@@ -1,0 +1,9 @@
+{
+  "mode": "cargo",
+  "oses": ["windows", "linux"],
+  "packages": ["loom"],
+  "testFilter": ["a_local_path_and_its_unc_alias_are_one_directory_on_windows_though_their_devices_differ"],
+  "expectTests": ["real_home::identity::tests::a_local_path_and_its_unc_alias_are_one_directory_on_windows_though_their_devices_differ"],
+  "tag": "44f067d2-m2",
+  "retention_days": 7
+}

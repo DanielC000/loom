@@ -1,0 +1,12 @@
+diff --git a/crates/loom-engine/src/claude_usage.rs b/crates/loom-engine/src/claude_usage.rs
+index 7e1c64e70..1dde7f982 100644
+--- a/crates/loom-engine/src/claude_usage.rs
++++ b/crates/loom-engine/src/claude_usage.rs
+@@ -227,7 +227,6 @@ impl ClaudeUsageFile {
+     /// is the record's: a legacy temp that cannot be removed is logged, not returned, since the record is what gates the account.
+     /// @decision 4deac1f1 — the clear never follows a link and never empties a directory.
+     pub fn clear(&self) -> io::Result<()> {
+-        let _home = self.admit(CLEAR_STAGE).map_err(refused_clear)?;
+         let _write = WRITE_LOCK.lock().unwrap_or_else(PoisonError::into_inner);
+         self.clear_locked()
+     }

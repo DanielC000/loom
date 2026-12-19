@@ -1,0 +1,13 @@
+diff --git a/crates/loom-gateway/src/secret.rs b/crates/loom-gateway/src/secret.rs
+index f58ce78a5..4f0b37d17 100644
+--- a/crates/loom-gateway/src/secret.rs
++++ b/crates/loom-gateway/src/secret.rs
+@@ -109,7 +109,7 @@ fn rename_over(
+             _ => Err(error),
+         }
+     };
+-    rename_retrying(temp, path, DEFAULT_RETRY_LIMIT, &mut attempt, sleep)
++    rename_retrying(temp, path, 0, &mut attempt, sleep)
+ }
+ 
+ /// Writes `secret` to `temp` (created exclusively), syncs it and renames it over `path`. The temp is removed when any step fails.

@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=10756672KB min=2621440KB waited=0s at 2026-12-07T19:21:03.362Z
+OK   m5978-a-clear-by-path-lists-the-second-and-later-kept-claimants-as-lifted  exit=1  killed (rule-3 confirmed) by merge-quarantine-clear-by-path-of-the-last-of-3-missing-folders-sharing-torn-json-latch-files-keeps-them-and-all-return-on-a-restart: x (clear last alone) the whole liftedRepoPaths is the cleared folder alone -- expected ["<home>/loom-judge/r-259584b0bd2ca98a82a5d06f53855c127e7cd915-  21s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

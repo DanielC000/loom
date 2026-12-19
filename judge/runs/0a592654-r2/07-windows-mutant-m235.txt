@@ -1,0 +1,5 @@
+Windows, tip 7d5f4884, mutant m235-cleanup-retry, free RAM KB 7373736
+OK   m235-cleanup-retry-failure-not-transient  exit=1  killed (rule-3 confirmed) by merge-quarantine-solo-transient: x the confirm was rejected as a transient squash failure -- expected ["2a00a07f-afc3-4509-9da0-7ef4f58cabcd","solo_merge_transient"] got ["2a00a07f-af  460s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

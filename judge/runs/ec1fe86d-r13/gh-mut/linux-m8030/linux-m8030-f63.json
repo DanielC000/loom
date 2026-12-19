@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m8030-a-newer-directive-never-supersedes-an-older-wedged-one",
+  "firstPass": "killed",
+  "scenario": "pty-wedged-message-superseded-by-a-newer-directive-parks-without-a-notice-while-the-newer-one-still-gets-its-own",
+  "check": "each directive's own chain parked: the older with its notice suppressed as superseded, the newer without a marker -- expected [\"superseded-by-newer-directive\",true,false] got [null,null,false]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "each directive's own chain parked: the older with its notice suppressed as superseded, the newer without a marker -- expected [\"superseded-by-newer-directive\",true,false] got [null,null,false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "each directive's own chain parked: the older with its notice suppressed as superseded, the newer without a marker -- expected [\"superseded-by-newer-directive\",true,false] got [null,null,false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "226434a327e90f359e3f3e33641a128aa5bbabb8",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-17T11:54:03.266Z"
+ }
+]

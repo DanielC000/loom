@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m8561-rpr-identity-clear-sweeps-orphan",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-identity-clear-of-a-latch-strands-the-foreign-orphan-holding-its-token-and-says-so-and-clearing-the-orphan-directly-lifts-it",
+  "check": "(2) A is no longer listed and O is held -- expected [null,\"<home>/loom-judge/r-bfd4244d58e4c9e45dd1e9bc35adcbbe65434205-a1b90cdb/t/ljq-orphan-2Tra6z/never-exists\"] got [null,null]",
+  "error": "Error: ENOENT: no such file or directory, open '<home>/loom-judge/r-bfd4244d58e4c9e45dd1e9bc35adcbbe65434205-a1b90cdb/t/lj-S9vuLl/h/merge-quarantines/fee887a7a9ac68b8be9babe3.json' |     at Object.rea",
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(2) A is no longer listed and O is held -- expected [null,\"<home>/loom-judge/r-bfd4244d58e4c9e45dd1e9bc35adcbbe65434205-a1b90cdb/t/ljq-orphan-ZHkQ6s/never-exists\"] got [null,null]",
+     "error": "Error: ENOENT: no such file or directory, open '<home>/loom-judge/r-bfd4244d58e4c9e45dd1e9bc35adcbbe65434205-a1b90cdb/t/lj-ViNz0p/h/merge-quarantines/3572de87f36ad4f629c8aeed.json' |     at Object.rea"
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(2) A is no longer listed and O is held -- expected [null,\"<home>/loom-judge/r-bfd4244d58e4c9e45dd1e9bc35adcbbe65434205-a1b90cdb/t/ljq-orphan-M54Fkm/never-exists\"] got [null,null]",
+     "error": "Error: ENOENT: no such file or directory, open '<home>/loom-judge/r-bfd4244d58e4c9e45dd1e9bc35adcbbe65434205-a1b90cdb/t/lj-b40NwP/h/merge-quarantines/c56b5183088273a99b0d2726.json' |     at Object.rea"
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "8798dd95718211e7b12578bb9c384f0f0276f1aa",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-18T01:45:57.542Z"
+ }
+]

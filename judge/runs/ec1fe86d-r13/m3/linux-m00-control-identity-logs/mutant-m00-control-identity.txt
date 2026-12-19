@@ -1,0 +1,16 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-03215ee10edc6f3d0c1a158a4ed48641b6a5846a-27edea8f/packages/daemon/.judge-mutant-m00-control-identity/index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+PASS  pty-manager-idle-tick-never-reads-the-repo-of-a-landed-fix-linked-to-an-escalation-relocated-onto-its-board  a manager's idle ticks never read the git repo of the project holding the landed fix of an escalation relocated onto the manager's board, while the Lead's ticks do read the repo of the fix of the escalation on the Platform board  (11 checks, 47035ms)
+PASS  pty-worker-idle-while-its-verdict-reusing-merge-confirm-is-in-flight-never-has-its-merge-parked-notice-reach-the-manager  a worker that goes idle while its worker_merge_confirm, reusing the passing self-check, is held in flight at the squash draws a merge-parked notice that is purged when the confirm returns merged inline, so the manager's next turn carries no notice for that worker while a sibling's wake-parked notice still arrives  (10 checks, 81191ms)
+PASS  pty-message-never-confirmed-after-every-redelivery-parks-and-its-sender-is-told-once  a worker_message whose text the worker's engine never confirms is re-delivered until its budget is spent, then recorded as parked and its manager is sent one redelivery-parked notice  (4 checks, 80004ms)
+PASS  pty-wedged-message-superseded-by-a-newer-directive-parks-without-a-notice-while-the-newer-one-still-gets-its-own  a wedging message followed by a different wedging directive to the same worker parks twice, the older one with its notice suppressed as superseded, and the manager is sent one notice  (6 checks, 101837ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+4/4 scenarios green, 31 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:767753) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=0

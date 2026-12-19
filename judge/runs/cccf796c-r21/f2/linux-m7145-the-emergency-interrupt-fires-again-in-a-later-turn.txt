@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=10645288KB min=2621440KB waited=0s at 2026-12-12T19:14:04.884Z
+OK   m7145-the-emergency-interrupt-fires-again-in-a-later-turn  exit=1  killed (rule-3 confirmed) by db-context-emergency-interrupt-fires-once-per-manager-while-it-is-measured-in-every-new-turn-over-the-floor: x the new turn measured at 95% draws no second interrupt: still one event, the first one's -- expected [[90]] got [[95,95,90,90,90,90,90,90,90,90,90]]  322s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

@@ -1,0 +1,77 @@
+RAM-GATE FreePhysicalMemory=2883308KB min=524288KB waited=1s at 2026-12-04T13:10:43.192Z
+RAM-GATE box MemAvailable=11398808kB min=6815744kB
+# card 48987a1d, merged tip, judgebox, fresh git archive of commit 71948599b54abbfac42aaff1a4afbc29f76812e0
+MemAvailable:   11275288 kB
+## cargo fmt --all -- --check
+FMT-EXIT=0
+## cargo clippy --workspace --all-targets -- -D warnings
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 21.59s
+CLIPPY-EXIT=0
+## cargo test --workspace
+     Running unittests src/lib.rs (target/debug/deps/loom-eddc92dc87859d0b)
+test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+     Running unittests src/main.rs (target/debug/deps/loom-141d6c39a946478a)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/boot_order.rs (target/debug/deps/boot_order-6d21a5adb2e28317)
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.21s
+     Running tests/env_manifest.rs (target/debug/deps/env_manifest-3b4a82c89bc17f87)
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.18s
+     Running tests/gitignore.rs (target/debug/deps/gitignore-bf0b70c953bd23f1)
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/lib.rs (target/debug/deps/loom_authz-185255d569f3ed7d)
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/lib.rs (target/debug/deps/loom_contract-55be4b8e81ab199b)
+test result: ok. 69 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/config_tiers.rs (target/debug/deps/config_tiers-0edcc5d87e1beaa9)
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+     Running tests/config_vectors.rs (target/debug/deps/config_vectors-1c1fadc5cfaf147e)
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.18s
+     Running tests/validator_vectors.rs (target/debug/deps/validator_vectors-7b9bd7ea2d4f0831)
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.18s
+     Running unittests src/lib.rs (target/debug/deps/loom_gateway-193cb5157d8fc89e)
+test result: ok. 99 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.19s
+     Running tests/gateway.rs (target/debug/deps/gateway-715fbfd526d9b045)
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+     Running unittests src/lib.rs (target/debug/deps/loom_keys-460d0c4d1ccd106e)
+test result: ok. 52 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+     Running unittests src/lib.rs (target/debug/deps/loom_mcp-cca97645607b6826)
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/lib.rs (target/debug/deps/loom_pty-be8033e7b87d2071)
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+     Running tests/containment.rs (target/debug/deps/containment-7d523ac202b3ee9f)
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.23s
+     Running tests/windows_console_helper.rs (target/debug/deps/windows_console_helper-82d7a1ab2bd68309)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/windows_containment.rs (target/debug/deps/windows_containment-80e68578d1a36128)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/lib.rs (target/debug/deps/loom_store-07e3925f528b889f)
+test result: ok. 354 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 13.97s
+     Running tests/two_process.rs (target/debug/deps/two_process-6a84b3771e1b65bd)
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.19s
+     Running unittests src/main.rs (target/debug/deps/xtask-2f33d1e4877bd5dc)
+test result: ok. 53 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+   Doc-tests loom
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+   Doc-tests loom_authz
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+   Doc-tests loom_contract
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+   Doc-tests loom_gateway
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+   Doc-tests loom_keys
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+   Doc-tests loom_mcp
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+   Doc-tests loom_pty
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+   Doc-tests loom_store
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+TEST-EXIT=0
+## cargo xtask ci (the lockfile is checked with --locked by xtask itself)
+xtask check: ok
+xtask ci: cargo check -p loom-gateway alone: ok
+xtask ci cargo steps: ok
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.11s
+xtask ci: ok
+XTASK-EXIT=0
+EXIT=0

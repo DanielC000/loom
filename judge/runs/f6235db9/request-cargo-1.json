@@ -1,0 +1,22 @@
+{
+  "mode": "cargo",
+  "oses": ["windows", "linux"],
+  "packages": ["loom-session"],
+  "testFilter": ["claim::tests::", "spawn_failure::tests::", "tests_exit_write::"],
+  "expectTests": [
+    "claim::tests::a_resume_refused_for_a_live_holder_says_what_both_judge_scenarios_assert",
+    "claim::tests::every_refusal_carries_the_reference_wording_for_its_path",
+    "claim::tests::only_a_claim_that_clears_on_its_own_is_transient",
+    "claim::tests::the_409_mapping_and_the_boot_skip_read_the_prefix_and_nothing_looser",
+    "claim::tests::the_skip_log_lines_name_eight_characters_of_the_session",
+    "spawn_failure::tests::the_connect_timeout_hint_has_exact_edges_and_is_windows_only",
+    "spawn_failure::tests::the_description_and_last_error_carry_the_reference_wording",
+    "tests_exit_write::an_id_stays_held_after_the_bound_until_the_slow_write_has_ended",
+    "tests_exit_write::a_writer_that_is_gone_ends_the_write_and_frees_the_id",
+    "tests_exit_write::a_runtime_dropped_with_an_exit_write_pending_does_not_wait_for_it",
+    "tests_exit_write::an_unrequested_exit_with_no_pid_is_reported_after_the_exit_row",
+    "tests_exit_write::an_exit_with_a_pid_or_after_a_stop_is_no_spawn_failure"
+  ],
+  "tag": "cargo-f6235db9-1",
+  "retention_days": 7
+}

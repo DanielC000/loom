@@ -1,0 +1,17 @@
+sourceTree=bad5bade3cc953aa4934d3bd9fc0e65fd49435c6
+snapshotTree=48869cfff8c2bacc02efd065e13140569bf21280
+jobsPlanned=1
+mode=cargo
+tag=d19b16a8-rejoin-mutant
+oses=windows
+packages=loom-setup-host
+locked=true
+testFilter=a_drive_like_segment_in_the_missing_tail_is_rejoined_as_a_name
+expectTests=project_validate::paths::tests::windows::a_drive_like_segment_in_the_missing_tail_is_rejoined_as_a_name
+expectOses=windows
+coverage=PARTIAL, the listed packages or filter only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+windows-cargo	EXIT=101	tests=0 passed, 1 failed, 0 ignored	failedTests=project_validate::paths::tests::windows::a_drive_like_segment_in_the_missing_tail_is_rejoined_as_a_name	fileSymlink=ok	dirSymlink=ok	junction=ok	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=afc978387d224e7e0bf043e36c710551a4898a1f	run=49835970868.1

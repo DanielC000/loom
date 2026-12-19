@@ -1,0 +1,14 @@
+Card 30858f4f: tracked paths over 200 characters.
+
+xtask-evidence.txt: output of a judgebox run on a fresh git archive of source tip 594f2e9771578f6f3c6e055b953f967161b03f2b (git init copy, Linux). Raw output, only the working-copy line-ending warnings dropped, the home directory path and the temp directory name masked by a pipe filter; never hand-edited. Sections: xtask check green, planted 201-character tracked path red, green again after removal, xtask ci, cargo test -p xtask (58 passed), cargo fmt --check, clippy -D warnings, and the negative control (path.len() instead of path.chars().count(): length_counts_characters_not_bytes fails, 57 passed 1 failed).
+
+xtask-evidence-r2.txt: round 2 at source tip 015ec525ab0335a3fce635db1e323eec9869c1c0, with the literal commands (git archive, git init -q, git add -A, 15505 tracked files): an empty tracked-file listing is now refused; cargo test -p xtask 59 passed, fmt, clippy -D warnings, xtask check green, the negative control (the Err seeded off: an_empty_listing_is_refused_not_passed fails, 58 passed 1 failed), restored green, and an emptied index refused with exit 1.
+
+GitHub run 47369832090, workflow "Judge (remote run)", branch judge-run/30858f4f-checkout.
+Snapshot 6fb10c4e1a1dff66dd58478e116a58a6de97711e, source tip 594f2e9771578f6f3c6e055b953f967161b03f2b. The snapshot is parentless and adds one file, judge/ci/run-request.json.
+Job: run (windows, windows-2025, chunk, 1, 256, windows-chunk-1-of-256).
+Step "Run git config --global core.longpaths true": success.
+Step "Run actions/checkout@v7": success.
+The run was cancelled after checkout; no judge result is claimed.
+
+What the run proves: a hosted Windows checkout of the renamed tree succeeds. It does not prove the longpaths step is needed, because the tree is under the limit without it (longest tracked path 179 characters).

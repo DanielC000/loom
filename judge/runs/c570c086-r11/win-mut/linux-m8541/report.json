@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m8541-boot-escalation-recorded-as-timer",
+  "firstPass": "killed",
+  "scenario": "mcp-parked-large-kickoff-is-escalated-at-the-next-boot-instead-of-nudged-and-never-twice",
+  "check": "(1) its source is boot -- expected \"boot\" got \"timer\"",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) its source is boot -- expected \"boot\" got \"timer\"",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) its source is boot -- expected \"boot\" got \"timer\"",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "14eb3953888a3c58ce43d43dff89812ee5653817",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-18T02:58:23.309Z"
+ }
+]

@@ -1,0 +1,28 @@
+{
+  "mode": "cargo",
+  "oses": ["windows", "linux"],
+  "packages": ["loom"],
+  "testFilter": [
+    "spawn::mcp_servers::tests::"
+  ],
+  "expectTests": [
+    "spawn::mcp_servers::tests::every_role_mounts_the_servers_the_reference_gives_it_at_the_reference_urls",
+    "spawn::mcp_servers::tests::a_run_session_never_mounts_the_task_server",
+    "spawn::mcp_servers::tests::only_the_companion_preloads_its_orchestration_tools",
+    "spawn::mcp_servers::tests::the_token_rides_a_header_as_a_placeholder_where_it_rides_the_environment_and_as_the_value_where_it_does_not",
+    "spawn::mcp_servers::tests::no_token_and_an_empty_token_add_no_header_at_all",
+    "spawn::mcp_servers::tests::a_map_of_first_party_mounts_without_a_token_stays_off_the_file_and_a_token_sends_it_there",
+    "spawn::mcp_servers::tests::the_mount_order_is_the_reference_insertion_order",
+    "spawn::mcp_servers::tests::a_catalog_row_cannot_take_a_reserved_name_and_the_legacy_grants_keep_theirs",
+    "spawn::mcp_servers::tests::a_legacy_grant_that_names_another_key_and_a_mount_that_is_not_an_object_are_skipped",
+    "spawn::mcp_servers::tests::a_capability_that_could_not_be_resolved_is_skipped_and_never_fails_the_spawn",
+    "spawn::mcp_servers::tests::every_subprocess_mount_is_wrapped_and_has_its_token_blanked_and_an_http_mount_is_left_alone",
+    "spawn::mcp_servers::tests::a_mount_with_no_type_field_is_a_subprocess_too_and_gets_the_blank",
+    "spawn::mcp_servers::tests::the_launcher_allows_the_names_a_server_declares_but_never_the_tokens_own_name",
+    "spawn::mcp_servers::tests::a_pass_through_name_that_is_reserved_is_dropped_and_any_other_is_kept",
+    "spawn::mcp_servers::tests::a_subprocess_mount_with_no_command_string_is_refused_never_emitted_unwrapped",
+    "spawn::mcp_servers::tests::a_subprocess_without_a_launcher_is_refused_and_so_is_a_malformed_args_field"
+  ],
+  "tag": "cargo",
+  "retention_days": 7
+}

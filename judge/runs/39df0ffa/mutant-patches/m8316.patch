@@ -1,0 +1,11 @@
+--- a/crates/loom/src/rate_limit/watcher.rs
++++ b/crates/loom/src/rate_limit/watcher.rs
+@@ -148,5 +148,5 @@
+         let reads = self.episode_reads(id).await?;
+-        let window = self.recovery_window(id, now_ms, deadline, reads.grace_ms).await?;
+-        self.store.session_set_rate_limited_until(id.to_owned(), None, None).await?;
+-        tracing::info!("[rate-limit-watcher] {id} resume reset={until}");
++        self.store.session_set_rate_limited_until(id.to_owned(), None, None).await?;
++        let window = self.recovery_window(id, now_ms, deadline, reads.grace_ms).await?;
++        tracing::info!("[rate-limit-watcher] {id} resume reset={until}");
+         self.replay(id, role, now_ms, reads, window).await

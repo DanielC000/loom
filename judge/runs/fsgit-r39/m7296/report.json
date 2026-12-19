@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7296-boot-first-sight-ignores-a-rebind-during-the-resolver-r39",
+  "firstPass": "killed",
+  "scenario": "boot-first-sight-stores-nothing-when-the-repopath-is-rebound-during-its-held-resolver-read",
+  "check": "no watermark was stored under the primary key, which now names the other repo, and no mainline event was filed -- expected [null,[]] got [{\"branch\":\"master\",\"sha\":\"3b828a02c0d59dd96e3e53bbfb873574fb36f231\"},[]]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "no watermark was stored under the primary key, which now names the other repo, and no mainline event was filed -- expected [null,[]] got [{\"branch\":\"master\",\"sha\":\"7f62deac5abe7c11b03ed3bdcc87ac6a9cd67907\"},[]]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "no watermark was stored under the primary key, which now names the other repo, and no mainline event was filed -- expected [null,[]] got [{\"branch\":\"master\",\"sha\":\"296d594e4ca3663ceb6ee71fdd23b0b83cc840f5\"},[]]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "210d06b720f8beea7fbd67e47341664cc921b843",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-13T10:07:08.870Z"
+ }
+]

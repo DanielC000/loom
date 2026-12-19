@@ -1,0 +1,36 @@
+RAM-GATE FreePhysicalMemory=5218380KB min=524288KB waited=0s at 2026-12-06T19:28:20.639Z
+judgebox run, commit decdc4d698ea3e446f3afd42ff4c8e2b031a053d tree 3cc52ebf70e51dd694a7357ce1c1b9fa27e9c53c (card c2d3a68f, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 10631108 kB
+Scope: all 4 workspace projects
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +433
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 433, reused 433, downloaded 0, added 433, done
+
+devDependencies:
++ @modelcontextprotocol/conformance 0.1.16
++ @types/node 22.19.19
++ turbo 2.9.14
++ typescript 5.9.3
+
+╭ Warning ─────────────────────────────────────────────────────────────────────╮│                                                                              ││   Ignored build scripts: cpu-features, ssh2.                                 ││   Run "pnpm approve-builds" to pick which dependencies should be allowed     ││   to run scripts.                                                            ││                                                                              │╰──────────────────────────────────────────────────────────────────────────────╯
+
+Done in 1.2s using pnpm v10.6.4
+== control (unmutated): scenarios shutdown-marker-records-an-intentional-stop-with-its-reason-and-pid-and-the-next-boot-consumes-any-marker-valid-or-not  ran=1 failed=0
+== m5778 main-ignores-a-signal-while-serving  file=crates/loom/src/main.rs  scenarios=shutdown-marker-records-an-intentional-stop-with-its-reason-and-pid-and-the-next-boot-consumes-any-marker-valid-or-not
+-  Some(signal) = signals.next() => stopping::request(&gateway, signal),
++  Some(_signal) = signals.next() => {}
+m5778 KILLED ran=1 failed=1
+FAIL  shutdown-marker-records-an-intentional-stop-with-its-reason-and-pid-and-the-next-boot-consumes-any-marker-valid-or-not  a graceful stop through POST /internal/shutdown leaves last-shutdown.json 
+== m5779 main-does-not-wire-the-marker-hook  file=crates/loom/src/main.rs  scenarios=shutdown-marker-records-an-intentional-stop-with-its-reason-and-pid-and-the-next-boot-consumes-any-marker-valid-or-not
+-  state.stop = MarkerWriter::stop_for(env.home.clone());
++  let _ = MarkerWriter::stop_for(env.home.clone());
+m5779 KILLED ran=1 failed=1
+FAIL  shutdown-marker-records-an-intentional-stop-with-its-reason-and-pid-and-the-next-boot-consumes-any-marker-valid-or-not  a graceful stop through POST /internal/shutdown leaves last-shutdown.json 
+        x (stop) the marker holds exactly the five fields -- expected ["at","detail","pid","reason","signal"] got []
+        x (stop) it names an intentional stop through the shutdown route, no signal, and the daemon's pid -- expected ["intentional","POST /internal/shutdown",null,3197915] got [null,null,null,null]
+        x (stop) its time is an ISO stamp taken during the stop -- undefined not within 2026-12-06T19:31:35.651Z..2026-12-06T19:31:35.754Z
+        x (signal) a SIGTERM left a signal-kind record naming the signal and the pid -- expected ["signal","SIGTERM","SIGTERM",3198013] got [null,null,null,null]
+EXIT-mutants=0
+EXIT=0

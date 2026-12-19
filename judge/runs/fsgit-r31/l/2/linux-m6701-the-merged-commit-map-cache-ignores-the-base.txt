@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=11038256KB min=2621440KB waited=0s at 2026-12-10T03:05:24.753Z
+OK   m6701-the-merged-commit-map-cache-ignores-the-base  exit=1  killed (rule-3 confirmed) by boot-sweep-reads-two-bases-for-one-repository-when-two-projects-share-its-path: x the worker of the project with no watermark row was finalized: one merge done event, its card done, its worktree and branch gone -- expected [1,"don  523s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

@@ -1,0 +1,14 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  rest-merge-gate-interval-is-human-only-bounded-and-clears-a-gate-owed-on-a-cadence-change  mergeGateInterval accepts 1..1000 integers over the human PATCH and refuses 0, 1001, 1.5, a string and null without changing the stored value, neither operator surface may set it or clear it by unset, prefix or replace, the status reports the resulting cadence, and a human cadence change (but not a no-op or an interval edit while the gate is on) clears a gate-next owed  (44 checks, 11560ms)
+        x and the Setup Assistant refuses it too -- {"ok":true,"projectId":"1505db69-d7b3-49eb-85aa-59b71a94211c","config":{"orchestration":{"mergeGateInterval":5,"mergeGate":"off"}}}
+        x and the prefix that holds it, naming the key -- {"error":"invalid config: orchestration.mergeGate may not be cleared via an agent MCP tool (unset) — it is human-only, via the REST config PATCH / Settings UI"}
+        x and a replace that would drop it, naming the key -- {"error":"invalid config: replace:true would drop the stored human-only orchestration.mergeGate — it may not be cleared via an agent MCP tool (human-only, via the REST config PATCH / Settings UI); use a merge write instead"}
+        x none of the refusals changed the stored orchestration config -- expected "{\"mergeGateInterval\":5}" got "{\"mergeGateInterval\":5,\"mergeGate\":\"off\"}"
+
+0/1 scenarios green (stopped at first red: --bail), 44 checks, 0 skipped
+
+--- stderr ---
+(node:1572) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

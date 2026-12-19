@@ -1,0 +1,11 @@
+{
+  "mode": "mutants",
+  "oses": ["windows", "linux"],
+  "mutants": [
+    "m8029-every-parked-chain-has-its-notice-suppressed-as-a-duplicate",
+    "m8030-a-newer-directive-never-supersedes-an-older-wedged-one",
+    "m8031-a-chain-with-no-moot-reason-is-never-recorded-as-parked"
+  ],
+  "tag": "ec1fe86d-r13b-mut",
+  "retention_days": 7
+}

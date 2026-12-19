@@ -1,0 +1,4 @@
+RAM-GATE FreePhysicalMemory=4613796KB min=524288KB waited=1s at 2026-12-05T12:39:15.783Z
+collected 2 files into judge/runs/26ff2ea5/box-leg
+linux-scenarios	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=3b5c663aa25604875753494befe2acd30777a222	run=unset.unset
+EXIT=0

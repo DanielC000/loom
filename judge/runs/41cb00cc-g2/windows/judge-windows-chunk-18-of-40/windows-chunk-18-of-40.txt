@@ -1,0 +1,67 @@
+RAM-GATE FreePhysicalMemory=13733204KB min=2621440KB waited=4s at 2026-12-03T00:50:55.246Z
+chunk 18/40: 28 of 1118 scenarios
+released-skills-views
+db-legacy-companion-messages-gain-conversations-at-boot
+db-mainline-ledger-worker-tip-columns-are-added-once-to-a-table-that-predates-both-and-a-landing-then-fills-them
+db-companion-unbind-clears-that-channels-allowlist-codes-and-the-sessions-grants
+db-template-apply-adds-only-the-agents-and-starter-cards-a-project-lacks
+db-a-a-manager-recycled-twice-before-its-successor-started-keeps-the-link-of-the-middle-manager
+merge-solo-landing-strips-reserved-looking-worker-subjects-from-the-body
+taskless-guard-list-is-validated-for-the-human-and-refused-to-a-manager
+merge-confirm-on-a-project-without-a-gate-refuses-a-branch-whose-landing-main-reverted-and-brings-nothing-back
+merge-quarantine-boot-unions-the-latch-of-a-folder-that-lost-its-repository-into-its-enclosing-repository-latch-so-both-stay-held
+wake-that-has-fired-no-longer-parks-its-worker-as-wake-parked
+mcp-operators-refuse-the-human-only-merge-gate-keys
+mcp-worker-merge-warns-of-a-retracted-premise-only-for-a-fix-card-whose-body-declares-it-on-a-line-of-its-own
+mcp-manager-agent-update-appends-replaces-one-clause-or-rewrites-and-agent-reads-carry-resolved-flags
+mcp-fields-projection-gate-history-keeps-exactly-the-asked-keys-pages-from-the-full-set-and-ignores-an-unknown-name-and-never-adds-an-id
+pty-peer-letter-sent-before-the-sender-has-had-one-delivered-says-none-twice-and-one-sent-after-says-when-the-held-letter-drained
+pty-manager-turn-carries-the-project-paths-resume-doc-config-reference-repos-and-the-size-note-and-a-recycle-successor-keeps-them
+pty-held-fyi-of-a-still-idle-worker-is-superseded-by-the-watchers-renudge-not-added-to
+cli-open-print-url-prints-the-credential-url-only-on-request
+rest-usage-history-buckets-by-day-keeps-a-thirty-day-window-and-the-tick-prunes-past-the-configured-retention
+rest-project-create-validates-config-and-normalises-what-it-stores
+ws-fleet-questions-signal-is-one-contentless-frame-per-inbox-change-and-none-for-a-no-op
+companion-prompt-skills-memory-reminders
+e2e-board-relation-edits-and-released-edges
+mcp-protocol-edges
+merge-gate-interval-and-ungated-landing-check
+rest-profiles-seeded
+setup-templates-and-end-me
+
+(node:3840) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  released-skills-views  a project with no released skills lists none, a diff or readopt for a skill that is not released is refused, and an unknown project is 404  (6 checks, 2548ms)
+PASS  db-legacy-companion-messages-gain-conversations-at-boot  companion messages written before conversations existed get conversation 1 at boot: the column and its index are added back, every old row reads 1, and one open conversation per session starts at that session's earliest message  (4 checks, 26852ms)
+PASS  db-mainline-ledger-worker-tip-columns-are-added-once-to-a-table-that-predates-both-and-a-landing-then-fills-them  a ledger table from before the worker tip and worker branch columns opens in place: both columns are added once, the old row keeps its commit ids with both null, a further boot changes nothing, and a real landing afterwards writes the squash commit, the worker's head and its branch  (5 checks, 45201ms)
+PASS  db-companion-unbind-clears-that-channels-allowlist-codes-and-the-sessions-grants  a per-channel companion unbind clears only that channel's allowed senders and unredeemed pairing codes (the other channel's and another session's survive) and keeps the capability grants; a full unbind clears the codes, senders and grants of that session alone, is safe to repeat, and a re-bind starts with no allowlist and no grants; deleting a project removes the grants scoped to it  (23 checks, 5917ms)
+PASS  db-template-apply-adds-only-the-agents-and-starter-cards-a-project-lacks  applying the larger template onto a project that ran the smaller one adds only the missing agents after the highest position, reports each shared agent as skipped with whether its prompt or profile differs and never its text, leaves the existing agent untouched, dedupes the starter card by trimmed case-insensitive title in any column, matches agent names case-insensitively, brings back one deleted agent on a re-apply, and refuses a re-apply that adds nothing, a slug twin and a template that names an agent twice  (30 checks, 1648ms)
+PASS  db-a-a-manager-recycled-twice-before-its-successor-started-keeps-the-link-of-the-middle-manager  a manager recycled into a successor that never sent SessionStart, which recycles itself again, keeps its own link to the first manager when it is stopped before its predecessor's deferred stop and no recycle failure is filed  (8 checks, 8152ms)
+PASS  merge-solo-landing-strips-reserved-looking-worker-subjects-from-the-body  worker commit subjects shaped like reserved trailers (a forged base, landed tip, another branch's quoted name, a lower-case variant) never reach the landed message, the plain subject survives as a bullet, a visible marker counts what was removed, only the four genuine trailers are in the message and another branch's own landing still resolves  (16 checks, 58595ms)
+PASS  taskless-guard-list-is-validated-for-the-human-and-refused-to-a-manager  the human config route accepts a well-formed guard list and the empty list and refuses each malformed shape with a 400 naming the rule while keeping the stored list, and a manager's project_update refuses the key and leaves the config unchanged  (8 checks, 8386ms)
+PASS  merge-confirm-on-a-project-without-a-gate-refuses-a-branch-whose-landing-main-reverted-and-brings-nothing-back  on a project with no gate command, a confirm of a branch landed by hand whose landing main then reverted is refused as landedContentDiverged: merged is false, the reverted file stays absent, main stays on the revert commit and the canonical index is clean  (4 checks, 30588ms)
+PASS  merge-quarantine-boot-unions-the-latch-of-a-folder-that-lost-its-repository-into-its-enclosing-repository-latch-so-both-stay-held  the latch of a plain subfolder S filed under a key that was its own before it lost its repository is moved at boot to the key it now shares with the enclosing repository R and joined with R's genuine latch: one entry holding both tokens, held for R and for S, lifted together by one clear  (4 checks, 3856ms)
+PASS  wake-that-has-fired-no-longer-parks-its-worker-as-wake-parked  a worker that reported progress and one that never reported, each holding a wake, get the wake's note once when it fires and find the wake gone from their lists, and their next idle edges draw the parked-awaiting-your-reply notice for the reported one and the did-NOT-report notice for the unreported one, neither saying own scheduled wake, delivered to a manager that was busy at those edges  (16 checks, 112785ms)
+PASS  mcp-operators-refuse-the-human-only-merge-gate-keys  the Lead and the Setup Assistant refuse orchestration.mergeGate and keep a stored one through unset and replace, the Setup Assistant also refuses ungatedLandingCheckCommand, and the Lead may set but never clear that command  (26 checks, 12360ms)
+PASS  mcp-worker-merge-warns-of-a-retracted-premise-only-for-a-fix-card-whose-body-declares-it-on-a-line-of-its-own  worker_merge on one worker whose card is rewritten case by case answers a RETRACTED-PREMISE warning naming the marker for each declared retraction under a fix( title and no warning for a mid-sentence mention, a quoted template, a checklist verdict, an empty body or a title that is not fix(, leaving the subject preview unchanged  (75 checks, 40807ms)
+PASS  mcp-manager-agent-update-appends-replaces-one-clause-or-rewrites-and-agent-reads-carry-resolved-flags  a manager's agent_update appends to a prompt with a blank line (bare onto an empty one) or replaces it whole, refuses two prompt modes in one call and an empty, absent or repeated replace target without writing, applies a single replace byte for byte, and agent_get and agent_list carry browserTesting, documentConversion, restrictedTools and the harness resolved from the bound profile (false and null for no profile)  (34 checks, 8504ms)
+PASS  mcp-fields-projection-gate-history-keeps-exactly-the-asked-keys-pages-from-the-full-set-and-ignores-an-unknown-name-and-never-adds-an-id  gate_history returns the full rows by default, and with a fields list its rows carry exactly the named keys with the real values, the total and the next offset still counting the whole set, an unknown field name is silently dropped and the id is never added on its own  (16 checks, 46170ms)
+PASS  pty-peer-letter-sent-before-the-sender-has-had-one-delivered-says-none-twice-and-one-sent-after-says-when-the-held-letter-drained  a manager whose peer's letter is still held for its busy session sends a letter of its own that carries last-inbound none for its session and its project, and once the held letter has drained a third letter carries the time of the held letter's delivery event, for both its session and its project  (11 checks, 47092ms)
+PASS  pty-manager-turn-carries-the-project-paths-resume-doc-config-reference-repos-and-the-size-note-and-a-recycle-successor-keeps-them  a manager's first turn names the repo and vault paths, the resume doc under the project's own filename override, the resolved worker cap and gate timeout and no gate-slot number, the reference repos as read-only, the agent's own prompt, and a size note naming the oversized resume doc ahead of the paths block; a recycle successor's turn carries the paths block, the resume doc path, the handoff text and the agent's own prompt again  (14 checks, 39311ms)
+PASS  pty-held-fyi-of-a-still-idle-worker-is-superseded-by-the-watchers-renudge-not-added-to  a wake-parked worker that stays idle past a one-minute window gets the idle watcher's periodic re-nudge of the same notice, and the block the manager's next turn carries still holds exactly one line for that worker  (13 checks, 99584ms)
+PASS  cli-open-print-url-prints-the-credential-url-only-on-request  loom open --print-url prints exactly one line, the tokenized URL for the chosen host and port with the token URL-encoded, and warns on stderr that it is a live credential, refuses any host but 127.0.0.1 and localhost with exit 2, exits 1 with nothing on stdout when the credential is missing or unreadable, and loom status never prints the token  (39 checks, 3910ms)
+PASS  rest-usage-history-buckets-by-day-keeps-a-thirty-day-window-and-the-tick-prunes-past-the-configured-retention  with samples of six past days planted, GET /api/usage/sessions/history buckets them by day in ascending order with same-day samples summed, the default window leaves out samples older than thirty days while a wider since includes them, and after the sampler's first tick with a thirty-day retention and a sixty-second interval configured the samples older than the retention are gone from the wide read and the rest are unchanged  (7 checks, 65220ms)
+PASS  rest-project-create-validates-config-and-normalises-what-it-stores  POST /api/projects and POST /api/setup/project-init validate a config field like a config PATCH: a dotted sessionEnv key, CLAUDE_CONFIG_DIR and an unknown top-level key are each a 400 with an invalid config: prefix naming the cause that creates nothing, a create without config stores an empty config, and a valid config is stored with obsidian.path tilde-expanded and an emptied codescape block pruned  (10 checks, 80ms)
+PASS  ws-fleet-questions-signal-is-one-contentless-frame-per-inbox-change-and-none-for-a-no-op  on /ws/fleet a new Request, a mark-read, an acknowledge, an answer and a dismiss each push exactly one frame that is only {t:questions}, and a repeated mark-read, an unknown acknowledge and dismiss and an empty notice dismiss push none  (13 checks, 8349ms)
+PASS  companion-prompt-skills-memory-reminders  a companion's prompt is editable with a length cap and the base brief shown, and its skills, memory and reminders list empty with 404 for a name that is not there  (16 checks, 7977ms)
+PASS  e2e-board-relation-edits-and-released-edges  relation sets are whole-set replaces: edges clear on edit, a released edge stays history and is never re-declared  (19 checks, 425ms)
+PASS  mcp-protocol-edges  an MCP mount negotiates the protocol version, answers unknown methods, malformed bodies, missing params, a missing Accept, batches, notifications, GET and DELETE as recorded (deviations from the spec, findings F2 to F5, are pinned here)  (18 checks, 8160ms)
+PASS  merge-gate-interval-and-ungated-landing-check  with a merge-gate interval N the first N landings skip the gate and the next runs it; the ungated-landing safety net can refuse an ungated landing without spending its turn  (9 checks, 84510ms)
+PASS  rest-profiles-seeded  bundled profiles are seeded with stable names and roles  (2 checks, 1844ms)
+PASS  setup-templates-and-end-me  template_list and template_apply stand up a template in a user project once and refuse the reserved home; end_me stops the calling session  (12 checks, 11735ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+28/28 scenarios green, 458 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+CHUNK 18/40 EXIT=0
+EXIT=0

@@ -1,0 +1,13 @@
+{
+  "mode": "cargo",
+  "oses": ["windows"],
+  "packages": ["loom"],
+  "testFilter": ["a_windows_home_or_work_root", "a_refused_windows_home"],
+  "expectTests": [
+    "env::tests::a_windows_home_or_work_root_with_a_segment_ending_in_a_dot_or_space_is_refused",
+    "a_refused_windows_home_never_creates_a_directory"
+  ],
+  "expectOses": ["windows"],
+  "tag": "home-refusal-7dcabe6d-d",
+  "retention_days": 7
+}

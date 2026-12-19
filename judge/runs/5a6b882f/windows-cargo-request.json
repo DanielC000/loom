@@ -1,0 +1,25 @@
+{
+  "mode": "cargo",
+  "oses": ["windows", "linux"],
+  "packages": ["loom"],
+  "testFilter": [
+    "scheduler::stop_tests::",
+    "scheduler::boot_tests::"
+  ],
+  "expectTests": [
+    "scheduler::stop_tests::a_pass_at_a_read_only_point_is_aborted_when_the_bound_lapses_and_the_runner_opens_no_window_after",
+    "scheduler::stop_tests::a_stop_with_only_its_first_request_does_not_return_while_a_claimed_start_is_in_flight",
+    "scheduler::stop_tests::a_second_stop_request_abandons_a_claimed_start_and_leaves_it_pending",
+    "scheduler::stop_tests::a_second_request_before_the_bound_also_abandons_a_claimed_start_and_aborts_nothing",
+    "scheduler::stop_tests::after_a_stop_no_further_slot_is_claimed_and_the_abandoned_start_still_files_its_event_when_it_ends",
+    "scheduler::stop_tests::a_stop_with_the_pass_before_any_claim_aborts_it_and_claims_nothing",
+    "scheduler::boot_tests::the_gate_is_the_env_flag_or_the_resolved_flag_and_the_env_flag_is_only_the_literal_one",
+    "scheduler::boot_tests::the_caps_are_the_platform_override_before_the_default_and_the_cadence_is_the_watcher_setting",
+    "scheduler::boot_tests::an_unusable_cadence_reads_as_the_default",
+    "scheduler::boot_tests::an_enabled_boot_with_no_gates_starts_nothing_and_a_disabled_one_starts_nothing_either",
+    "scheduler::boot_tests::a_due_schedule_fires_a_live_manager_through_the_start_context_the_resume_service_and_the_host_main_builds"
+  ],
+  "expectOses": ["windows", "linux"],
+  "tag": "5a6b882f-cargo-1",
+  "retention_days": 7
+}

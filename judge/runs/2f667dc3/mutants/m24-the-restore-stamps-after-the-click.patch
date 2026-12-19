@@ -1,0 +1,14 @@
+diff --git a/crates/loom/src/resume.rs b/crates/loom/src/resume.rs
+index c9a9dcb9e..b12bc6721 100644
+--- a/crates/loom/src/resume.rs
++++ b/crates/loom/src/resume.rs
+@@ -549,7 +549,8 @@ impl SessionControl for ResumeService {
+         let service = self.clone();
+         let decided_at = service.kill_epoch();
+         Box::pin(async move {
+-            detached(async move { service.restore_at(&session_id, decided_at).await }).await.map_err(ResumeError::into_failure)
++            let _ = decided_at;
++            detached(async move { service.restore(&session_id).await }).await.map_err(ResumeError::into_failure)
+         })
+     }
+ 

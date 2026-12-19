@@ -1,0 +1,14 @@
+[
+ {
+  "id": "m7730-the-persona-reinject-reports-success-and-types-nothing",
+  "firstPass": "crash-or-error-only",
+  "scenario": "pty-companion-refresh-types-the-persona-again-with-no-clear-and-leaves-history-and-viewer-untouched",
+  "check": null,
+  "error": "Error: timed out waiting for the persona typed again behind the reinject tag |     at waitFor (fil<repo>/judge/lib/client.mjs:32:9) |     at async afterCommand (fil<repo>/judge/scenarios/b1-pty-r14-pe",
+  "confirmation": null,
+  "judgeSha": "dcba11fedecedc9b0b35d299af8762e286a0c826",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-17T04:07:05.960Z"
+ }
+]

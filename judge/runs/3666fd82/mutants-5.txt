@@ -1,0 +1,54 @@
+RAM-GATE FreePhysicalMemory=2894156KB min=524288KB waited=0s at 2026-12-11T05:48:31.632Z
+judgebox run, commit 4af921ed0762a10d49e38ff02a9aea8f7499a1be tree d14126e0249b51ef5ab275cf95b108d852b7168e (card 3666fd82, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 7000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/3666fd82/mutants.json m6960 m6961 m6962 m6963 m6964
+MEM MemAvailable: 11428872 kB
+== control (unmutated): loom lib mcp_gate::  ran=8 failed=0
+== m6960 authorize-drops-the-liveness-check  file=crates/loom-mcp/src/auth.rs  filter=mcp_gate::
+-  if !tokens.verify(session_id, token) || !liveness.is_reachable(session_id) {
++  if !tokens.verify(session_id, token) {
+m6960 KILLED ran=8 failed=6
+test resume::tests::mcp_gate::a_session_in_its_exit_window_is_refused_while_the_registry_still_holds_the_id ... FAILED
+test resume::tests::mcp_gate::a_bad_token_and_a_dead_process_are_refused_with_the_same_answer ... FAILED
+test resume::tests::mcp_gate::a_session_whose_spawn_is_still_in_flight_is_refused_and_is_served_once_live ... FAILED
+thread 'resume::tests::mcp_gate::a_session_in_its_exit_window_is_refused_while_the_registry_still_holds_the_id' (3515905) panicked at crates/loom/src/resume/tests/mcp_gate.rs:76:5:
+thread 'resume::tests::mcp_gate::a_bad_token_and_a_dead_process_are_refused_with_the_same_answer' (3515904) panicked at crates/loom/src/resume/tests/mcp_gate.rs:135:93:
+thread 'resume::tests::mcp_gate::a_session_whose_spawn_is_still_in_flight_is_refused_and_is_served_once_live' (3515906) panicked at crates/loom/src/resume/tests/mcp_gate.rs:122:5:
+thread 'resume::tests::mcp_gate::an_unknown_session_is_refused_as_unauthorized_not_as_unknown' (3515921) panicked at crates/loom/src/resume/tests/mcp_gate.rs:83:5:
+== control (unmutated): loom-mcp lib session_spawn_refuses_an_agent_of_another_project  ran=1 failed=0
+== m6961 session-spawn-skips-the-agent-belongs-to-project-check  file=crates/loom-mcp/src/setup_tools/session_spawn.rs  filter=session_spawn_refuses_an_agent_of_another_project
+-  if agent.project_id != project.id {
++  if false && agent.project_id != project.id {
+m6961 KILLED ran=1 failed=1
+test setup_tools::tests::session_spawn_refuses_an_agent_of_another_project_and_never_asks_the_spawner ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 183 filtered out; finished in 0.02s
+thread 'setup_tools::tests::session_spawn_refuses_an_agent_of_another_project_and_never_asks_the_spawner' (3517945) panicked at crates/loom-mcp/src/setup_tools/tests.rs:743:5:
+  left: ""
+ right: "agent does not belong to the given project"
+== control (unmutated): loom-mcp lib session_spawn_refuses_every_role_but_manager_and_plain  ran=1 failed=0
+== m6962 session-spawn-accepts-any-role  file=crates/loom-mcp/src/setup_tools/session_spawn.rs  filter=session_spawn_refuses_every_role_but_manager_and_plain
+-  if let Some(refused) = spawnable_role_error(&a.role) {
++  if let Some(refused) = spawnable_role_error("manager") {
+m6962 KILLED ran=1 failed=1
+test setup_tools::tests::session_spawn_refuses_every_role_but_manager_and_plain ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 183 filtered out; finished in 0.03s
+thread 'setup_tools::tests::session_spawn_refuses_every_role_but_manager_and_plain' (3518552) panicked at crates/loom-mcp/src/setup_tools/tests.rs:626:9:
+== control (unmutated): loom-gateway lib session_spawn_starts_a_manager_as_the_agent_driven_kind  ran=1 failed=0
+== m6963 the-setup-spawner-starts-a-manager-as-the-human-rest-kind  file=crates/loom-gateway/src/setup_mount/spawner.rs  filter=session_spawn_starts_a_manager_as_the_agent_driven_kind
+-  SpawnRole::Manager => StartKind::ManagerByAgent,
++  SpawnRole::Manager => StartKind::Manager,
+m6963 KILLED ran=1 failed=1
+test setup_mount::tests::session_spawn_starts_a_manager_as_the_agent_driven_kind_and_never_the_human_rest_one ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 621 filtered out; finished in 0.03s
+thread 'setup_mount::tests::session_spawn_starts_a_manager_as_the_agent_driven_kind_and_never_the_human_rest_one' (3520685) panicked at crates/loom-gateway/src/setup_mount/tests.rs:279:5:
+  left: [("18b84ef4-2748-4042-aec5-836fe77e51bc", Manager), ("18b84ef4-2748-4042-aec5-836fe77e51bc", Plain)]
+ right: [("18b84ef4-2748-4042-aec5-836fe77e51bc", ManagerByAgent), ("18b84ef4-2748-4042-aec5-836fe77e51bc", Plain)]
+== control (unmutated): loom lib an_agent_driven_manager_start_of_a_worker_profile_with_a_human_grant_is_refused  ran=1 failed=0
+== m6964 the-agent-driven-manager-start-vouches-for-the-human  file=crates/loom/src/resume/fresh.rs  filter=an_agent_driven_manager_start_of_a_worker_profile_with_a_human_grant_is_refused
+-  StartKind::ManagerByAgent => (Some(SessionRole::Manager), false, GrantCheck::Enforce),
++  StartKind::ManagerByAgent => (Some(SessionRole::Manager), false, GrantCheck::HumanAuthorized(HumanAuthority::from_human_rest())),
+m6964 KILLED ran=1 failed=1
+test resume::tests::fresh::an_agent_driven_manager_start_of_a_worker_profile_with_a_human_grant_is_refused ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 617 filtered out; finished in 0.17s
+thread 'resume::tests::fresh::an_agent_driven_manager_start_of_a_worker_profile_with_a_human_grant_is_refused' (3523231) panicked at crates/loom/src/resume/tests/fresh.rs:129:73:
+EXIT-mutants=0
+EXIT=0

@@ -1,0 +1,266 @@
+[
+ {
+  "id": "m3205-a-recycled-managers-successor-lists-no-placeholder-of-its-predecessor",
+  "firstPass": "killed",
+  "scenario": "mcp-worker-list-dangling-placeholder-of-a-stopped-worker-follows-its-managers-recycle-to-the-successor-and-never-reaches-another-manager",
+  "check": "(G) the successor lists the placeholder of a worker its predecessor stopped, with its own branch and task -- expected [\"loom/0969969665f8\",\"019cc1c1-d351-4e29-9113-246f2799d2e8\"] got [null,null]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(G) the successor lists the placeholder of a worker its predecessor stopped, with its own branch and task -- expected [\"loom/d6334f06a6c4\",\"1b903cec-9f90-4f09-911c-e75d084e1ac1\"] got [null,null]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(G) the successor lists the placeholder of a worker its predecessor stopped, with its own branch and task -- expected [\"loom/5fa4eccf13a9\",\"7571b5ce-e8da-4caf-b955-bea4ef4fe846\"] got [null,null]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-11-29T19:07:08.627Z"
+ },
+ {
+  "id": "m3206-every-manager-lists-every-placeholder-of-the-project",
+  "firstPass": "killed",
+  "scenario": "mcp-worker-list-dangling-placeholder-of-a-stopped-worker-follows-its-managers-recycle-to-the-successor-and-never-reaches-another-manager",
+  "check": "(control) before any recycle the first manager lists its own placeholder and not the second manager's -- expected [\"loom/31c4ea77f5ce\",null] got [\"loom/31c4ea77f5ce\",{\"workerSessionId\":\"25e915a4-842a-",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(control) before any recycle the first manager lists its own placeholder and not the second manager's -- expected [\"loom/e9878f789045\",null] got [\"loom/e9878f789045\",{\"workerSessionId\":\"0c6ad8e1-115f-",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(control) before any recycle the first manager lists its own placeholder and not the second manager's -- expected [\"loom/ff7674056932\",null] got [\"loom/ff7674056932\",{\"workerSessionId\":\"d8c6a20b-a1c0-",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-11-29T19:07:08.627Z"
+ },
+ {
+  "id": "m3406-a-stale-repo-key-breaks-the-card-read",
+  "firstPass": "killed",
+  "scenario": "mcp-a-card-whose-repo-key-was-removed-from-the-registry-still-reads-whole-and-does-not-break-the-board-list",
+  "check": "(1) tasks_get on the stale card answers no error and its own id, title and repoKey as stored -- expected [null,\"5c61b581-ee7b-4fd9-adb1-a1e00a57d16d\",\"feat(judge): card targeting svc-a\",\"svc-a\"] got [",
+  "error": "SyntaxError: Unexpected token 'r', \"repoKey \"s\"... is not valid JSON |     at JSON.parse (<anonymous>) |     at fil<repo>/judge/scenarios/b1-mcp-r12-stale-repo-key.mjs:22:71 |     at Array.map (<anony",
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) tasks_get on the stale card answers no error and its own id, title and repoKey as stored -- expected [null,\"67b93ee6-ef55-4459-b6ea-de82f75f9018\",\"feat(judge): card targeting svc-a\",\"svc-a\"] got [",
+     "error": "SyntaxError: Unexpected token 'r', \"repoKey \"s\"... is not valid JSON |     at JSON.parse (<anonymous>) |     at fil<repo>/judge/scenarios/b1-mcp-r12-stale-repo-key.mjs:22:71 |     at Array.map (<anony"
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) tasks_get on the stale card answers no error and its own id, title and repoKey as stored -- expected [null,\"429cde59-d4dc-4372-8cb6-1317b56f9a76\",\"feat(judge): card targeting svc-a\",\"svc-a\"] got [",
+     "error": "SyntaxError: Unexpected token 'r', \"repoKey \"s\"... is not valid JSON |     at JSON.parse (<anonymous>) |     at fil<repo>/judge/scenarios/b1-mcp-r12-stale-repo-key.mjs:22:71 |     at Array.map (<anony"
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-11-29T19:07:08.627Z"
+ },
+ {
+  "id": "m3407-a-stale-card-reads-a-shipped-state",
+  "firstPass": "killed",
+  "scenario": "mcp-a-card-whose-repo-key-was-removed-from-the-registry-still-reads-whole-and-does-not-break-the-board-list",
+  "check": "(1) its ship state degrades to null -- expected null got {\"sha\":\"0000000\",\"date\":\"2026-01-01T00:00:00.000Z\"}",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) its ship state degrades to null -- expected null got {\"sha\":\"0000000\",\"date\":\"2026-01-01T00:00:00.000Z\"}",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) its ship state degrades to null -- expected null got {\"sha\":\"0000000\",\"date\":\"2026-01-01T00:00:00.000Z\"}",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-11-29T19:07:08.627Z"
+ },
+ {
+  "id": "m3408-an-unset-harness-is-dropped-from-the-full-row",
+  "firstPass": "killed",
+  "scenario": "mcp-the-full-session-lists-read-an-unset-harness-as-null-and-a-set-one-as-stored-and-the-summary-omits-it",
+  "check": "list_all_sessions full:true: the set harness reads as stored and the unset one reads null -- expected [\"codex\",null] got [\"codex\",null]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "list_all_sessions full:true: the set harness reads as stored and the unset one reads null -- expected [\"codex\",null] got [\"codex\",null]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "list_all_sessions full:true: the set harness reads as stored and the unset one reads null -- expected [\"codex\",null] got [\"codex\",null]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-11-29T19:07:08.627Z"
+ },
+ {
+  "id": "m3409-a-set-harness-reads-null-on-the-full-row",
+  "firstPass": "killed",
+  "scenario": "mcp-the-full-session-lists-read-an-unset-harness-as-null-and-a-set-one-as-stored-and-the-summary-omits-it",
+  "check": "list_all_sessions full:true: the set harness reads as stored and the unset one reads null -- expected [\"codex\",null] got [null,null]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "list_all_sessions full:true: the set harness reads as stored and the unset one reads null -- expected [\"codex\",null] got [null,null]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "list_all_sessions full:true: the set harness reads as stored and the unset one reads null -- expected [\"codex\",null] got [null,null]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-11-29T19:07:08.627Z"
+ }
+]

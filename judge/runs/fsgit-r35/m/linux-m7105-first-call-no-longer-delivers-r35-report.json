@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7105-first-call-no-longer-delivers-r35",
+  "firstPass": "killed",
+  "scenario": "boot-filed-first-sight-defer-notice-is-delivered-to-a-manager-on-its-first-mcp-call-and-only-once",
+  "check": "the first manager's first MCP call delivers exactly one notice, with its own wording and not the bypass framing -- expected [1,1,false,true] got [0,0,false,false]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the first manager's first MCP call delivers exactly one notice, with its own wording and not the bypass framing -- expected [1,1,false,true] got [0,0,false,false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the first manager's first MCP call delivers exactly one notice, with its own wording and not the bypass framing -- expected [1,1,false,true] got [0,0,false,false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "2ee7f12279414a8392149cf652d518131e097dc4",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-12T14:35:52.898Z"
+ }
+]

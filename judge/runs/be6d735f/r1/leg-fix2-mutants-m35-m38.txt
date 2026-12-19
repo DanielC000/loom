@@ -1,0 +1,42 @@
+RAM-GATE FreePhysicalMemory=2248376KB min=524288KB waited=1s at 2026-12-05T14:44:11.734Z
+# command: nice -n 10 cargo test -j 4 --locked <filter> per mutant
+# source sha: 83a79697decdf562fd385b55ff2c587849f38564
+== mutants
+TREE BEFORE (index crates): c0efc326d51df643 bacc4a412a6a6cd0
+m35 archive-does-not-read-the-body KILLED exit=101 file=crates/loom-gateway/src/project_routes.rs
+   test project_routes::tests::a_body_the_reference_refuses_is_refused_before_archive_restore_or_a_permanent_delete_acts ... FAILED
+   > thread 'project_routes::tests::a_body_the_reference_refuses_is_refused_before_archive_restore_or_a_permanent_delete_acts' (2129482) panicked at crates/loom-gateway/src/lib.rs:283:17:
+   > assertion `left == right` failed: DELETE /api/projects/0f8fad5b-d9cb-469f-a165-70867728950e with "{nope"
+   >   left: (200, Object {"ok": Bool(true), "workDir": Object {"bytes": Number(5), "truncated": Bool(false)}})
+   >  right: (400, Object {"statusCode": Number(400), "code": String("FST_ERR_CTP_INVALID_JSON_BODY"), "error": String("Bad Request"), "message": String("Body is not valid JSON but content-type is set to 'application/json'")})
+m36 restore-does-not-read-the-body KILLED exit=101 file=crates/loom-gateway/src/project_routes.rs
+   test project_routes::tests::a_body_the_reference_refuses_is_refused_before_archive_restore_or_a_permanent_delete_acts ... FAILED
+   > thread 'project_routes::tests::a_body_the_reference_refuses_is_refused_before_archive_restore_or_a_permanent_delete_acts' (2129848) panicked at crates/loom-gateway/src/lib.rs:283:17:
+   > assertion `left == right` failed: POST /api/projects/0f8fad5b-d9cb-469f-a165-70867728950e/restore with "{nope"
+   >   left: (200, Object {"id": String("0f8fad5b-d9cb-469f-a165-70867728950e"), "name": String("p"), "repoPath": String("/repo"), "vaultPath": String(""), "config": Object {}, "createdAt": String("2026-01-01T00:00:00.000Z"), "archivedAt": Null, "reserved": Bool(false), "referenceRepos": Array [], "noGateByDesign": Bool(false), "denyGlobs": Array [], "repos": Array [], "vaultOnly": Bool(false)})
+   >  right: (400, Object {"statusCode": Number(400), "code": String("FST_ERR_CTP_INVALID_JSON_BODY"), "error": String("Bad Request"), "message": String("Body is not valid JSON but content-type is set to 'application/json'")})
+m37 permanent-does-not-read-the-body KILLED exit=101 file=crates/loom-gateway/src/project_routes.rs
+   test project_routes::tests::a_body_the_reference_refuses_is_refused_before_archive_restore_or_a_permanent_delete_acts ... FAILED
+   > thread 'project_routes::tests::a_body_the_reference_refuses_is_refused_before_archive_restore_or_a_permanent_delete_acts' (2130214) panicked at crates/loom-gateway/src/lib.rs:283:17:
+   > assertion `left == right` failed: DELETE /api/projects/0f8fad5b-d9cb-469f-a165-70867728950e/permanent with "{nope"
+   >   left: (200, Object {"ok": Bool(true), "backup": String("<home>/loom-judge/r-be6d735f-q1485729369-tmp/loom-gw-unit-2130213-2/backups/pre-purge/loom-2026-12-05T14-44-20.443Z.db"), "deleted": Object {"project": String("0f8fad5b-d9cb-469f-a165-70867728950e"), "agents": Bool(true), "sessions": Number(0)}})
+   >  right: (400, Object {"statusCode": Number(400), "code": String("FST_ERR_CTP_INVALID_JSON_BODY"), "error": String("Bad Request"), "message": String("Body is not valid JSON but content-type is set to 'application/json'")})
+m38 link-delete-does-not-read-the-body KILLED exit=101 file=crates/loom-gateway/src/link_routes.rs
+   test link_routes::tests::a_body_the_reference_refuses_is_refused_before_a_link_is_deleted ... FAILED
+   > thread 'link_routes::tests::a_body_the_reference_refuses_is_refused_before_a_link_is_deleted' (2130580) panicked at crates/loom-gateway/src/lib.rs:283:17:
+   > assertion `left == right` failed: DELETE /api/project-links/f5d67923-eac2-49fe-b870-8c8bbf0f2e3c with "{nope"
+   >   left: (200, Object {"ok": Bool(true)})
+   >  right: (400, Object {"statusCode": Number(400), "code": String("FST_ERR_CTP_INVALID_JSON_BODY"), "error": String("Bad Request"), "message": String("Body is not valid JSON but content-type is set to 'application/json'")})
+TREE AFTER (index crates): c0efc326d51df643 bacc4a412a6a6cd0
+A  .cargo/config.toml
+A  .gitattributes
+A  .github/ISSUE_TEMPLATE/bug_report.md
+A  .github/ISSUE_TEMPLATE/config.yml
+A  .github/ISSUE_TEMPLATE/feature_request.md
+A  .github/PULL_REQUEST_TEMPLATE.md
+A  .github/workflows/ci.yml
+A  .github/workflows/judge-remote.yml
+A  .github/workflows/pages.yml
+A  .github/workflows/release.yml
+DONE
+EXIT=0

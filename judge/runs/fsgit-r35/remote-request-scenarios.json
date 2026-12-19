@@ -1,0 +1,15 @@
+{
+  "mode": "scenarios",
+  "oses": ["windows", "linux"],
+  "target": "ts",
+  "scenarios": [
+    "boot-filed-first-sight-defer-notice-is-delivered-to-a-manager-on-its-first-mcp-call-and-only-once",
+    "boot-reconcile-classifies-a-stopped-worktree-by-the-shape-of-its-git-status",
+    "boot-reconcile-keeps-a-clean-worktree-whose-dirty-tree-read-hangs-or-cannot-be-read",
+    "mcp-worker-merge-review-is-bounded-when-a-git-call-it-makes-hangs",
+    "merge-quarantine-solo-transient",
+    "merge-quarantine-leaked-index-lock-removed-and-retried"
+  ],
+  "tag": "r35-scn",
+  "retention_days": 7
+}

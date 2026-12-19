@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m1803-spawn-env-session-env-never-wins-over-the-pager",
+  "firstPass": "killed",
+  "scenario": "pty-spawn-env-carries-the-safety-recipe-and-a-project-override-wins",
+  "check": "the sessionEnv values win for the variables it names -- expected [[\"more\"],\"1\",\"/overridden\",\"cp1252\",\"0\"] got [[\"cat\"],\"1\",\"/overridden\",\"cp1252\",\"0\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the sessionEnv values win for the variables it names -- expected [[\"more\"],\"1\",\"/overridden\",\"cp1252\",\"0\"] got [[\"cat\"],\"1\",\"/overridden\",\"cp1252\",\"0\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the sessionEnv values win for the variables it names -- expected [[\"more\"],\"1\",\"/overridden\",\"cp1252\",\"0\"] got [[\"cat\"],\"1\",\"/overridden\",\"cp1252\",\"0\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "ee3611d263644912e9799a0a36bb614ac5633e46",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-13T21:36:13.303Z"
+ }
+]

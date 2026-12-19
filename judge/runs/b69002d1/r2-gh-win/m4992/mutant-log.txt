@@ -1,0 +1,18 @@
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+FAIL  db-task-claim-restore-and-resume-of-a-stopped-worker-are-refused-while-another-worker-holds-its-task-and-allowed-once-it-stops  an archived worker whose task has since been given to another live worker is refused by both human doors (archive restore and REST resume, each of which passes allowSuperseded) with the same 409 naming the holder, stays archived with no new engine, and is restored once the holder stops  (13 checks, 50629ms)
+        x (restore) the archived worker is refused with 409 and the whole reason naming the holder -- expected [409,"cannot resume this worker: its task already has a live worker (128dbc76-d880-4e66-9547-00a84836461d); stop or recycle it before resuming"] got [200,null]
+        x (resume) the same worker through the REST resume gets the same 409 and the same whole reason -- expected [409,"cannot resume this worker: its task already has a live worker (128dbc76-d880-4e66-9547-00a84836461d); stop or recycle it before resuming"] got [200,null]
+        x the refused worker is still on the archive, exited, with no engine started for it -- expected ["exited",null,1] got [null,{"id":"ba26b5de-c238-4b48-b531-7ff27ccf5a44","projectId":"0bdfe0aa-4c1a-42f8-a0d8-4ef1d50d359a","agentId":"371e9729-a0c9-4314-a8a7-443fc5a36a5f","engineSessionId":"c9c3e4d5-8368-4ff9-92e4-9d5bee48417e","title":null,"reachedReadyAt":"2026-12-05T13:01:53.351Z","cwd":"<home>\\AppD
+        x the holder is still the only live worker on the task -- expected ["128dbc76-d880-4e66-9547-00a84836461d"] got ["ba26b5de-c238-4b48-b531-7ff27ccf5a44","128dbc76-d880-4e66-9547-00a84836461d"]
+        x (control) with the holder stopped no worker is live on the task -- expected [] got ["ba26b5de-c238-4b48-b531-7ff27ccf5a44"]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 13 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:4440) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] db-task-claim-restore-and-resume-of-a-stopped-worker-are-refused-while-another-worker-holds-its-task-and-allowed-once-it-stops: kept <home>\AppData\Local\Temp\judge-failures\db-task-claim-restore-and-resume-of-a-stopped-worker-are-refused-while-another-w-1796475748159.log
+
+EXIT=1

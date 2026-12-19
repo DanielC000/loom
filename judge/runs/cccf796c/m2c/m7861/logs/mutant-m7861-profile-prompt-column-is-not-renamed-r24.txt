@@ -1,0 +1,21 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-2eac83b723b0c49d9f9fc6efbad6081421d68c1f-488f1e3d-lane1/packages/daemon/.judge-mutant-m7861-profile-prompt-column-is-not-renamed-r24/index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+FAIL  db-a-database-with-the-old-topics-table-and-startup-prompt-column-opens-in-place-and-the-bundled-profiles-seed-once  a database holding only an old topics table and a profiles table with a startup_prompt column opens in place with the topic as an agent, the prompt as the profile's description and a null profile on the agent, a second boot changes nothing, and the bundled profiles carry their roles and opt-in flags without duplicates  (1 checks, 3073ms)
+        ! Error: daemon exited early ({"code":1,"sig":null}): [boot] sharedVaultRoots NOT seeded: no shared notes-vault root found — the seed is one-shot and will not run again; add one under Settings if you use a shared vault | [vault-versioner] project a941c9e0-a26c-4020-b99b-c740512f52cf vault (<home>/loom-judge/r-2eac83b723b0c49d9f9fc6efbad6081421d68c1f-488f1e3d/t/lj-k7uoRx/h) is an operational/daemon-home dir (loom.db/worktrees/LOOM_HOME) — skipping; not a docs vault. | [vault-versioner] project 9116fcd2-01bc-4296-abf0-f41753a82e93 vault (<home>/loom-judge/r-2eac83b723b0c49d9f9fc6efbad6081421d68c1f-488f1e3d/t/lj-k7uoRx/h) is an operational/daemon-home dir (loom.db/worktrees/LOOM_HOME) — skipping; not a docs vault. | [boot] sharedVaultRoots NOT seeded: no shared notes-vault root found — the seed is one-shot and will not run again; add one under Settings if you use a shared vault
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 1 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:160073) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] db-a-database-with-the-old-topics-table-and-startup-prompt-column-opens-in-place-and-the-bundled-profiles-seed-once: the daemon exited (code 1, signal null); stderr tail: //<home>/loom-judge/r-2eac83b723b0c49d9f9fc6efbad6081421d68c1f-488f1e3d-lane1/packages/daemon/.judge-mutant-m7861-profile-prompt-column-is-not-renamed-r24/db.js:6826:17)
+    at seedDefaultProfiles (file://<home>/loom-judge/r-2eac83b723b0c49d9f9fc6efbad6081421d68c1f-488f1e3d-lane1/packages/daemon/.judge-mutant-m7861-profile-prompt-column-is-not-renamed-r24/profiles/seed.js:237:12)
+    at main (file://<home>/loom-judge/r-2eac83b723b0c49d9f9fc6efbad6081421d68c1f-488f1e3d-lane1/packages/daemon/.judge-mutant-m7861-profile-prompt-column-is-not-renamed-r24/index.js:267:28) {
+  code: 'SQLITE_ERROR'
+}
+
+[diag] db-a-database-with-the-old-topics-table-and-startup-prompt-column-opens-in-place-and-the-bundled-profiles-seed-once: kept <home>/loom-judge/r-2eac83b723b0c49d9f9fc6efbad6081421d68c1f-488f1e3d/out-kept-failures-linux-m7861-profile-prompt-column-is-not-renamed-r24/db-a-database-with-the-old-topics-table-and-startup-prompt-column-opens-in-place-1797489250069.log
+
+EXIT=1

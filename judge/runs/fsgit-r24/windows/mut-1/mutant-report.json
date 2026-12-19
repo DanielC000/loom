@@ -1,0 +1,134 @@
+[
+ {
+  "id": "m6055-a-clear-by-path-lists-the-kept-claimant-as-lifted",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-clear-by-path-of-one-of-two-missing-folders-sharing-a-torn-json-latch-reports-only-the-cleared-folder-as-lifted",
+  "check": "(clear w2 alone) the whole liftedRepoPaths is the cleared folder alone (the kept sibling is not reported lifted) -- expected [\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-TOYVgl\\\\b\"] got [\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-TOYVgl\\\\b\",\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-TOYVgl\\\\a\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(clear w2 alone) the whole liftedRepoPaths is the cleared folder alone (the kept sibling is not reported lifted) -- expected [\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-p3HtHs\\\\b\"] got [\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-p3HtHs\\\\b\",\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-p3HtHs\\\\a\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(clear w2 alone) the whole liftedRepoPaths is the cleared folder alone (the kept sibling is not reported lifted) -- expected [\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-FUUDmH\\\\b\"] got [\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-FUUDmH\\\\b\",\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-FUUDmH\\\\a\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "8eab6da9be87ee5730ef844fe54a7f5f0595460e",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-07T05:41:36.829Z"
+ },
+ {
+  "id": "m6056-a-clear-by-path-lists-nothing-as-lifted",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-clear-by-path-of-one-of-two-missing-folders-sharing-a-torn-json-latch-reports-only-the-cleared-folder-as-lifted",
+  "check": "(clear w2 alone) the whole liftedRepoPaths is the cleared folder alone (the kept sibling is not reported lifted) -- expected [\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-ZJ2foF\\\\b\"] got []",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(clear w2 alone) the whole liftedRepoPaths is the cleared folder alone (the kept sibling is not reported lifted) -- expected [\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-ULpmu5\\\\b\"] got []",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(clear w2 alone) the whole liftedRepoPaths is the cleared folder alone (the kept sibling is not reported lifted) -- expected [\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-QCYlbS\\\\b\"] got []",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "8eab6da9be87ee5730ef844fe54a7f5f0595460e",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-07T05:41:36.829Z"
+ },
+ {
+  "id": "m6057-a-clear-by-project-lists-nothing-as-lifted",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-clear-by-project-of-one-of-two-missing-folders-sharing-a-torn-latch-keeps-the-file-and-reports-only-the-cleared-folder-as-lifted",
+  "check": "(clear project w2) the whole liftedRepoPaths is the cleared folder alone -- expected [\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-01rjWM\\\\b\"] got []",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(clear project w2) the whole liftedRepoPaths is the cleared folder alone -- expected [\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-aB4kwj\\\\b\"] got []",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(clear project w2) the whole liftedRepoPaths is the cleared folder alone -- expected [\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-A9ExtK\\\\b\"] got []",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "8eab6da9be87ee5730ef844fe54a7f5f0595460e",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-07T05:41:36.829Z"
+ }
+]

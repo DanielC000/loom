@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=14798892KB min=2621440KB waited=0s at 2026-12-19T04:12:30.648Z
+OK   m1508-single-star-crosses-directories  exit=1  killed (rule-3 confirmed) by mcp-merge-review-pathglob-crosses-directories-for-a-bare-star-and-hints-on-a-miss: x (C) a glob with a slash and no double star does not cross into sessions/ -- {"filesChanged":1,"insertions":1,"deletions":0,"files":[{"file":"package  129s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

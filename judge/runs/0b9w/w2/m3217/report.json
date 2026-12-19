@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m3217-a-redirect-to-an-idle-worker-interrupts-the-turn-it-just-started",
+  "firstPass": "killed",
+  "scenario": "pty-worker-redirect-writes-one-escape-to-a-busy-worker-and-none-to-an-idle-one-and-delivers-the-redirect-as-a-turn-either-way",
+  "check": "the busy worker was sent exactly one bare ESC byte and the idle worker none -- expected [1,0] got [1,1]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the busy worker was sent exactly one bare ESC byte and the idle worker none -- expected [1,0] got [1,1]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the busy worker was sent exactly one bare ESC byte and the idle worker none -- expected [1,0] got [1,1]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "410cd36657e999907b59c29060956933d9323b04",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-13T22:59:36.980Z"
+ }
+]

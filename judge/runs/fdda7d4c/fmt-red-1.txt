@@ -1,0 +1,341 @@
+RAM-GATE FreePhysicalMemory=5012280KB min=524288KB waited=0s at 2026-12-08T08:47:13.476Z
+judgebox run, commit 1a47e086a0558d9d841b59394148f7bc84ba463d tree ae979b5839afb659b00f1d3b212b82a808e8a7b0 (card fdda7d4c, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: cargo fmt --all -- --check
+MEM MemAvailable: 11362644 kB
+Diff in <home>/loom-judge/fdda7d4c-fmt-49601/crates/loom-contract/src/task_write.rs:44:
+     /// The scan proved the card never landed: the whole stamp and the marker go.
+     Dropped,
+     /// Only the verification tier was scan-filled and the scan now disowns it: the landing's sha, repo and date stay.
+-    TierDropped { merged_sha: String, merged_repo_key: Option<String>, merged_date: Option<String> },
++    TierDropped {
++        merged_sha: String,
++        merged_repo_key: Option<String>,
++        merged_date: Option<String>,
++    },
+ }
+ 
+ #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+Diff in <home>/loom-judge/fdda7d4c-fmt-49601/crates/loom-contract/src/task_write.rs:102:
+ #[derive(Debug, Clone)]
+ pub enum CheckedUpdate {
+     /// Written; the card as it now reads, and whether its title or column changed (the caller then signals the Requests that join them).
+-    Applied { task: Box<Task>, questions_changed: bool },
++    Applied {
++        task: Box<Task>,
++        questions_changed: bool,
++    },
+     /// The base version is not the stored one, or none was given; nothing written. The card as it reads now.
+     Stale(Box<Task>),
+     NotFound,
+Diff in <home>/loom-judge/fdda7d4c-fmt-49601/crates/loom-store/src/task_edges/tests.rs:132:
+     apply(&conn, "other", &patch("c", Some(&["b"]), None, None));
+     apply(&conn, "p", &patch("t", Some(&["c"]), None, None));
+     insert_relation(&conn, "p", "a", "t", EdgeKind::Related).unwrap();
+-    let pairs = |rows: Vec<RelationRow>| -> Vec<String> { rows.into_iter().map(|r| format!("{}>{}", r.relation.from, r.relation.to)).collect() };
+-    assert_eq!(pairs(blocks_reachable_from(&conn, &ids(&["b"]), None).unwrap()), ["b>c", "c>t"], "a related edge and the upstream a>b are not reachable forward");
++    let pairs =
++        |rows: Vec<RelationRow>| -> Vec<String> { rows.into_iter().map(|r| format!("{}>{}", r.relation.from, r.relation.to)).collect() };
++    assert_eq!(
++        pairs(blocks_reachable_from(&conn, &ids(&["b"]), None).unwrap()),
++        ["b>c", "c>t"],
++        "a related edge and the upstream a>b are not reachable forward"
++    );
+     assert_eq!(pairs(blocks_reachable_from(&conn, &[], Some("b")).unwrap()), ["a>b", "b>c"], "a card's own rows come even with no seed");
+ }
+ 
+Diff in <home>/loom-judge/fdda7d4c-fmt-49601/crates/loom-store/src/task_edges/tests.rs:165:
+     let refused = store.task_blocks_apply("p".into(), patch("t", Some(&["b"]), None, None)).await;
+     assert!(refused.is_err(), "the insert of b>t hits the injected fault");
+     let kept = store.task_relations_list("p".into()).await.unwrap();
+-    assert_eq!(kept.iter().map(|r| (r.relation.from.as_str(), r.relation.declared)).collect::<Vec<_>>(), [("a", true)], "the delete of a>t rolled back with it");
++    assert_eq!(
++        kept.iter().map(|r| (r.relation.from.as_str(), r.relation.declared)).collect::<Vec<_>>(),
++        [("a", true)],
++        "the delete of a>t rolled back with it"
++    );
+ }
+ 
+ #[tokio::test]
+Diff in <home>/loom-judge/fdda7d4c-fmt-49601/crates/loom-store/src/task_edges.rs:167:
+ 
+ /// True when this call removed the edge.
+ pub(crate) fn delete_relation(conn: &Connection, from: &str, to: &str, kind: EdgeKind) -> Result<bool, StoreError> {
+-    changed(conn, "DELETE FROM task_relations WHERE from_task_id = ? AND to_task_id = ? AND type = ?", rusqlite::params![from, to, loose(kind)?])
++    changed(
++        conn,
++        "DELETE FROM task_relations WHERE from_task_id = ? AND to_task_id = ? AND type = ?",
++        rusqlite::params![from, to, loose(kind)?],
++    )
+ }
+ 
+ /// A plain persist: a parent change is not a title or body edit, so it touches neither `updatedAt` nor `version`.
+Diff in <home>/loom-judge/fdda7d4c-fmt-49601/crates/loom-store/src/task_write/tests.rs:94:
+ #[test]
+ fn a_title_or_body_patch_advances_the_version_by_one_and_strips_control_bytes() {
+     let conn = seeded();
+-    update_task(&conn, "c1", &TaskPatch { title: Some("new\u{1b}[31m".into()), body: Some("a\u{0}b".into()), ..TaskPatch::default() }).unwrap();
++    update_task(&conn, "c1", &TaskPatch { title: Some("new\u{1b}[31m".into()), body: Some("a\u{0}b".into()), ..TaskPatch::default() })
++        .unwrap();
+     let c = card(&conn, "c1");
+     assert_eq!((c.version, c.title.as_str(), c.body.as_str()), (2, "new[31m", "ab"));
+     update_task(&conn, "c1", &TaskPatch { body: Some("only the body".into()), ..TaskPatch::default() }).unwrap();
+Diff in <home>/loom-judge/fdda7d4c-fmt-49601/crates/loom-store/src/task_write/tests.rs:157:
+ fn a_patch_that_does_not_name_the_sha_carries_the_marker_forward() {
+     let conn = seeded();
+     rewrite_merged_stamp(&conn, "c1", &backfilled(StampSource::BackfillVerification)).unwrap();
+-    update_task(&conn, "c1", &TaskPatch { merged_verification: Maybe::Value("pathset".into()), column_key: Some("done".into()), ..TaskPatch::default() }).unwrap();
++    update_task(
++        &conn,
++        "c1",
++        &TaskPatch { merged_verification: Maybe::Value("pathset".into()), column_key: Some("done".into()), ..TaskPatch::default() },
++    )
++    .unwrap();
+     assert_eq!(card(&conn, "c1").merged_stamp_source.as_deref(), Some("backfill-verification"));
+ }
+ 
+Diff in <home>/loom-judge/fdda7d4c-fmt-49601/crates/loom-store/src/task_write/tests.rs:175:
+     let conn = seeded();
+     assert!(rewrite_merged_stamp(&conn, "c1", &backfilled(StampSource::Backfill)).unwrap());
+     let c = card(&conn, "c1");
+-    assert_eq!((c.merged_sha.as_deref(), c.merged_repo_key.as_deref(), c.merged_verification.as_deref()), (Some("abc"), Some("r"), Some("content")));
++    assert_eq!(
++        (c.merged_sha.as_deref(), c.merged_repo_key.as_deref(), c.merged_verification.as_deref()),
++        (Some("abc"), Some("r"), Some("content"))
++    );
+     assert_eq!((c.merged_stamp_source.as_deref(), c.updated_at.as_str(), c.version), (Some("backfill"), SEEDED_AT, 1));
+     assert!(!rewrite_merged_stamp(&conn, "missing", &backfilled(StampSource::Backfill)).unwrap());
+ }
+Diff in <home>/loom-judge/fdda7d4c-fmt-49601/crates/loom-store/src/task_write/tests.rs:193:
+ fn a_dropped_stamp_loses_everything_and_a_tier_drop_keeps_the_landing() {
+     let conn = seeded();
+     rewrite_merged_stamp(&conn, "c1", &backfilled(StampSource::BackfillVerification)).unwrap();
+-    rewrite_merged_stamp(&conn, "c1", &StampRewrite::TierDropped { merged_sha: "abc".into(), merged_repo_key: Some("r".into()), merged_date: None }).unwrap();
++    rewrite_merged_stamp(
++        &conn,
++        "c1",
++        &StampRewrite::TierDropped { merged_sha: "abc".into(), merged_repo_key: Some("r".into()), merged_date: None },
++    )
++    .unwrap();
+     let kept = card(&conn, "c1");
+-    assert_eq!((kept.merged_sha.as_deref(), kept.merged_repo_key.as_deref(), kept.merged_verification, kept.merged_stamp_source), (Some("abc"), Some("r"), None, None));
++    assert_eq!(
++        (kept.merged_sha.as_deref(), kept.merged_repo_key.as_deref(), kept.merged_verification, kept.merged_stamp_source),
++        (Some("abc"), Some("r"), None, None)
++    );
+     rewrite_merged_stamp(&conn, "c1", &StampRewrite::Dropped).unwrap();
+     let gone = card(&conn, "c1");
+     assert_eq!((gone.merged_sha, gone.merged_repo_key, gone.merged_date, gone.merged_stamp_source), (None, None, None, None));
+Diff in <home>/loom-judge/fdda7d4c-fmt-49601/crates/loom-store/src/task_write/tests.rs:206:
+     let conn = seeded();
+     assert!(matches!(update_task_checked(&conn, "missing", &titled("x"), Some(1)).unwrap(), CheckedUpdate::NotFound));
+     assert!(matches!(update_task_checked(&conn, "c1", &titled("x"), Some(7)).unwrap(), CheckedUpdate::Stale(t) if t.version == 1));
+-    assert!(matches!(update_task_checked(&conn, "c1", &titled("x"), None).unwrap(), CheckedUpdate::Stale(_)), "no base is refused like a stale one");
++    assert!(
++        matches!(update_task_checked(&conn, "c1", &titled("x"), None).unwrap(), CheckedUpdate::Stale(_)),
++        "no base is refused like a stale one"
++    );
+     assert_eq!(card(&conn, "c1").title, "c1", "a refusal writes nothing");
+     match update_task_checked(&conn, "c1", &titled("fresh"), Some(1)).unwrap() {
+-        CheckedUpdate::Applied { task, questions_changed } => assert_eq!((task.title.as_str(), task.version, questions_changed), ("fresh", 2, true)),
++        CheckedUpdate::Applied { task, questions_changed } => {
++            assert_eq!((task.title.as_str(), task.version, questions_changed), ("fresh", 2, true))
++        }
+         other => panic!("{other:?}"),
+     }
+ }
+Diff in <home>/loom-judge/fdda7d4c-fmt-49601/crates/loom-store/src/task_write/tests.rs:236:
+ #[test]
+ fn an_item_status_change_keeps_the_item_s_other_keys_and_reports_the_misses() {
+     let conn = seeded();
+-    conn.execute("UPDATE tasks SET deferred_items = ? WHERE id = 'c1'", [r#"[{"id":"i1","extra":1,"status":"open","updatedAt":"old"}]"#]).unwrap();
+-    let ItemChange::Updated(item) = set_deferred_item_status(&conn, "c1", "i1", DeferredItemStatus::Declined).unwrap() else { panic!("updated") };
++    conn.execute("UPDATE tasks SET deferred_items = ? WHERE id = 'c1'", [r#"[{"id":"i1","extra":1,"status":"open","updatedAt":"old"}]"#])
++        .unwrap();
++    let ItemChange::Updated(item) = set_deferred_item_status(&conn, "c1", "i1", DeferredItemStatus::Declined).unwrap() else {
++        panic!("updated")
++    };
+     assert_eq!((item["status"].as_str(), item["extra"].as_i64()), (Some("declined"), Some(1)));
+     assert_ne!(item["updatedAt"], json!("old"));
+     assert_eq!(card(&conn, "c1").deferred_items, vec![item]);
+Diff in <home>/loom-judge/fdda7d4c-fmt-49601/crates/loom-store/src/task_write/tests.rs:244:
+-    assert_eq!(set_deferred_item_status(&conn, "c1", "nope", DeferredItemStatus::Open).unwrap(), ItemChange::NoSuchItem("no deferred item \"nope\" on task c1".into()));
++    assert_eq!(
++        set_deferred_item_status(&conn, "c1", "nope", DeferredItemStatus::Open).unwrap(),
++        ItemChange::NoSuchItem("no deferred item \"nope\" on task c1".into())
++    );
+     assert_eq!(set_deferred_item_status(&conn, "missing", "i1", DeferredItemStatus::Open).unwrap(), ItemChange::NoTask);
+ }
+ 
+Diff in <home>/loom-judge/fdda7d4c-fmt-49601/crates/loom-store/src/task_write/tests.rs:263:
+     crate::task_edges::apply_blocks_patch(
+         &conn,
+         "p",
+-        &loom_contract::edge_state::EdgePatch { task_id: "abcdefgh-1111".into(), blocked_by: Some(vec!["a".into()]), blocks: Some(vec!["z".into()]), deferral: Some(vec!["b".into()]) },
++        &loom_contract::edge_state::EdgePatch {
++            task_id: "abcdefgh-1111".into(),
++            blocked_by: Some(vec!["a".into()]),
++            blocks: Some(vec!["z".into()]),
++            deferral: Some(vec!["b".into()]),
++        },
+     )
+     .unwrap();
+     insert_row(&conn, "questions", &[("id", "q-full"), ("project_id", "p"), ("task_id", "abcdefgh-1111")]);
+Diff in <home>/loom-judge/fdda7d4c-fmt-49601/crates/loom-store/src/task_write/tests.rs:277:
+     let conn = relocation_fixture();
+     assert!(relocate_task(&conn, "abcdefgh-1111", "q", "done", JsNumber(5.0)).unwrap());
+     let moved = card(&conn, "abcdefgh-1111");
+-    assert_eq!((moved.project_id.as_str(), moved.column_key.as_str(), moved.position.0, moved.repo_key, moved.parent_id), ("q", "done", 5.0, None, None));
++    assert_eq!(
++        (moved.project_id.as_str(), moved.column_key.as_str(), moved.position.0, moved.repo_key, moved.parent_id),
++        ("q", "done", 5.0, None, None)
++    );
+     assert_eq!(card(&conn, "kid").parent_id, None);
+-    assert_eq!(count(&conn, "SELECT count(*) FROM questions WHERE project_id = 'q' AND id IN ('q-full', 'q-legacy')"), 2, "the legacy 8-character link follows too");
++    assert_eq!(
++        count(&conn, "SELECT count(*) FROM questions WHERE project_id = 'q' AND id IN ('q-full', 'q-legacy')"),
++        2,
++        "the legacy 8-character link follows too"
++    );
+     assert_eq!(count(&conn, "SELECT count(*) FROM questions WHERE project_id = 'p'"), 1);
+     assert_eq!(count(&conn, "SELECT count(*) FROM task_relations"), 1, "only the alias edge survives");
+-    assert_eq!(count(&conn, "SELECT count(*) FROM task_relations WHERE from_task_id = 'b' AND declared = 0 AND gates_deferral = 1 AND project_id = 'q'"), 1);
++    assert_eq!(
++        count(
++            &conn,
++            "SELECT count(*) FROM task_relations WHERE from_task_id = 'b' AND declared = 0 AND gates_deferral = 1 AND project_id = 'q'"
++        ),
++        1
++    );
+ }
+ 
+ #[test]
+Diff in <home>/loom-judge/fdda7d4c-fmt-49601/crates/loom-store/src/task_write/tests.rs:450:
+     let (store, _home) = seeded_store("status-race").await;
+     let mut ids = Vec::new();
+     for i in 0..8 {
+-        ids.push(store.task_deferred_item_append("c1".into(), format!("n{i}"), "o".into()).await.unwrap().unwrap()["id"].as_str().unwrap().to_owned());
++        ids.push(
++            store.task_deferred_item_append("c1".into(), format!("n{i}"), "o".into()).await.unwrap().unwrap()["id"]
++                .as_str()
++                .unwrap()
++                .to_owned(),
++        );
+     }
+     released_together(8, |i, gate| {
+         let store = store.clone();
+Diff in <home>/loom-judge/fdda7d4c-fmt-49601/crates/loom-store/src/task_write/tests.rs:470:
+     let (store, _home) = seeded_store("status-split").await;
+     let mut ids = Vec::new();
+     for i in 0..8 {
+-        ids.push(store.task_deferred_item_append("c1".into(), format!("n{i}"), "o".into()).await.unwrap().unwrap()["id"].as_str().unwrap().to_owned());
++        ids.push(
++            store.task_deferred_item_append("c1".into(), format!("n{i}"), "o".into()).await.unwrap().unwrap()["id"]
++                .as_str()
++                .unwrap()
++                .to_owned(),
++        );
+     }
+     released_together(8, |i, gate| {
+         let store = store.clone();
+Diff in <home>/loom-judge/fdda7d4c-fmt-49601/crates/loom-store/src/task_write.rs:136:
+ 
+ /// The version-guarded update: applies the patch only when `base_version` is the stored version. An omitted base is refused like a
+ /// stale one, since it cannot be told from a blind overwrite (d0978321).
+-pub(crate) fn update_task_checked(conn: &Connection, id: &str, patch: &TaskPatch, base_version: Option<i64>) -> Result<CheckedUpdate, StoreError> {
++pub(crate) fn update_task_checked(
++    conn: &Connection,
++    id: &str,
++    patch: &TaskPatch,
++    base_version: Option<i64>,
++) -> Result<CheckedUpdate, StoreError> {
+     in_tx(conn, |tx| {
+         let Some(existing) = get_task(tx, id)? else {
+             return Ok(CheckedUpdate::NotFound);
+Diff in <home>/loom-judge/fdda7d4c-fmt-49601/crates/loom-store/src/task_write.rs:151:
+ }
+ 
+ fn stored_items(conn: &Connection, task_id: &str) -> Result<Option<Vec<Value>>, StoreError> {
+-    let raw: Option<Option<String>> = conn.query_row("SELECT deferred_items FROM tasks WHERE id = ?", [task_id], |r| r.get(0)).optional()?;
++    let raw: Option<Option<String>> =
++        conn.query_row("SELECT deferred_items FROM tasks WHERE id = ?", [task_id], |r| r.get(0)).optional()?;
+     Ok(raw.map(|raw| json_column(raw, Vec::new)))
+ }
+ 
+Diff in <home>/loom-judge/fdda7d4c-fmt-49601/crates/loom-store/src/task_write.rs:158:
+ fn store_items(conn: &Connection, task_id: &str, items: &[Value], now: &str) -> Result<(), StoreError> {
+-    conn.execute("UPDATE tasks SET deferred_items = ?, updated_at = ? WHERE id = ?", rusqlite::params![serde_json::to_string(items)?, now, task_id])?;
++    conn.execute(
++        "UPDATE tasks SET deferred_items = ?, updated_at = ? WHERE id = ?",
++        rusqlite::params![serde_json::to_string(items)?, now, task_id],
++    )?;
+     Ok(())
+ }
+ 
+Diff in <home>/loom-judge/fdda7d4c-fmt-49601/crates/loom-store/src/task_write.rs:176:
+ }
+ 
+ /// Flips one item's status, addressed by its own id (an index would shift under a concurrent append).
+-pub(crate) fn set_deferred_item_status(conn: &Connection, task_id: &str, item_id: &str, status: DeferredItemStatus) -> Result<ItemChange, StoreError> {
++pub(crate) fn set_deferred_item_status(
++    conn: &Connection,
++    task_id: &str,
++    item_id: &str,
++    status: DeferredItemStatus,
++) -> Result<ItemChange, StoreError> {
+     in_tx(conn, |tx| {
+         let Some(mut items) = stored_items(tx, task_id)? else {
+             return Ok(ItemChange::NoTask);
+Diff in <home>/loom-judge/fdda7d4c-fmt-49601/crates/loom-store/src/task_write.rs:197:
+ /// opening an old card cannot reorder the done lane. Only a backfilled value takes a marker.
+ pub(crate) fn rewrite_merged_stamp(conn: &Connection, id: &str, rewrite: &StampRewrite) -> Result<bool, StoreError> {
+     let (sha, repo_key, date, verification, source) = match rewrite {
+-        StampRewrite::Backfilled(b) => (b.merged_sha.clone(), b.merged_repo_key.clone(), b.merged_date.clone(), b.merged_verification.clone(), Some(b.source.as_str())),
++        StampRewrite::Backfilled(b) => {
++            (b.merged_sha.clone(), b.merged_repo_key.clone(), b.merged_date.clone(), b.merged_verification.clone(), Some(b.source.as_str()))
++        }
+         StampRewrite::Dropped => (None, None, None, None, None),
+         StampRewrite::TierDropped { merged_sha, merged_repo_key, merged_date } => {
+             (Some(merged_sha.clone()), merged_repo_key.clone(), merged_date.clone(), None, None)
+Diff in <home>/loom-judge/fdda7d4c-fmt-49601/crates/loom-store/src/task_write.rs:213:
+ /// Moves a card to another project's board in one transaction: its column and position, its Requests, its children and its
+ /// relation edges follow or detach together (card 3df86c87, e7591ed2). Returns whether any Request moved with it (the caller
+ /// signals the inbox). Resets `repo_key`: a registry key is scoped to one project's repos.
+-pub(crate) fn relocate_task(conn: &Connection, id: &str, project_id: &str, column_key: &str, position: JsNumber) -> Result<bool, StoreError> {
++pub(crate) fn relocate_task(
++    conn: &Connection,
++    id: &str,
++    project_id: &str,
++    column_key: &str,
++    position: JsNumber,
++) -> Result<bool, StoreError> {
+     in_tx(conn, |tx| relocate_steps(tx, id, project_id, column_key, position))
+ }
+ 
+Diff in <home>/loom-judge/fdda7d4c-fmt-49601/crates/loom-store/src/task_write.rs:227:
+     conn.execute("UPDATE task_relations SET declared = 0 WHERE (from_task_id = ?1 OR to_task_id = ?1) AND gates_deferral = 1", [id])?;
+     conn.execute("DELETE FROM task_relations WHERE (from_task_id = ?1 OR to_task_id = ?1) AND gates_deferral = 0", [id])?;
+     // an alias edge's project is its target card's: the moved card's own deferral edges follow it, edges where it is only the blocker stay
+-    conn.execute("UPDATE task_relations SET project_id = ? WHERE to_task_id = ? AND type = 'blocks' AND gates_deferral = 1", [project_id, id])?;
++    conn.execute(
++        "UPDATE task_relations SET project_id = ? WHERE to_task_id = ? AND type = 'blocks' AND gates_deferral = 1",
++        [project_id, id],
++    )?;
+     let moved = conn.execute(
+         "UPDATE questions SET project_id = ?1 WHERE task_id = ?2 OR (length(task_id) = 8 AND ?2 LIKE task_id || '-%')",
+         [project_id, id],
+Diff in <home>/loom-judge/fdda7d4c-fmt-49601/crates/loom-store/src/task_write.rs:280:
+         self.call(move |conn| append_deferred_item(conn, &task_id, &text, &to_task_id)).await
+     }
+ 
+-    pub async fn task_deferred_item_status(&self, task_id: String, item_id: String, status: DeferredItemStatus) -> Result<ItemChange, StoreError> {
++    pub async fn task_deferred_item_status(
++        &self,
++        task_id: String,
++        item_id: String,
++        status: DeferredItemStatus,
++    ) -> Result<ItemChange, StoreError> {
+         self.call(move |conn| set_deferred_item_status(conn, &task_id, &item_id, status)).await
+     }
+ 
+EXIT-fmt=1
+EXIT=1

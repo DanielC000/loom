@@ -1,0 +1,15 @@
+judge: target=unset elements=2 daemon=/opt/hostedtoolcache/node/22.23.5/x64/bin/node <home>/work/loom/loom/packages/daemon/.judge-mutant-m1400-taskless-guard-matches-case-sensitively/index.js
+reference TS contract: primary main 011789bcace073c480903e597e6c820d759b50d5 (fix(orchestration): keep the parked notice for a resent wedged message), fork point 934382b4
+FAIL  merge-taskless-guarded-paths-refuse-a-taskless-landing-only  with orchestration.tasklessGuardedPaths set, a worker spawned without a card is refused when its branch changes a guarded path (matched case-insensitively, a rename into or out of the path included) with a reason naming the path and the card remedy, an unguarded taskless worker lands, a carded worker on the same path lands, and clearing the list lets the refused worker land  (18 checks, 141399ms)
+        x (B3) the guard Secret/** matches secret/b3.md case-insensitively -- expected [false,"taskless-guarded-paths",false] got [true,null,true]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 18 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:3800) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] merge-taskless-guarded-paths-refuse-a-taskless-landing-only: kept <home>/work/loom/loom/out-kept-failures-linux-m1400-taskless-guard-matches-case-sensitively/merge-taskless-guarded-paths-refuse-a-taskless-landing-only-1797653578442.log
+
+EXIT=1

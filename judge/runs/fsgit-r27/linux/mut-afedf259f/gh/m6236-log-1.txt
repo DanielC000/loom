@@ -1,0 +1,18 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-5970c05ac5d9a0924c2b87b7f8dc6a228d4aaa3c-0bdf4131-lane1/packages/daemon/.judge-mutant-m6236-the-owed-landing-commit-gets-no-fallback-identity/index.js
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+        > callSettled b1-fsgit-r27-owed.mjs:25<-runner.mjs:280 merge_batch: answered 1441ms
+FAIL  merge-main-into-the-worktree-of-a-held-branch-with-no-git-identity-commits-under-the-fallback-identity  the owed-landing commit of a held branch on a host with no git identity is made under Loom's fallback identity as author and committer  (7 checks, 43396ms)
+        x the worktree's head is a merge commit whose parents are the branch tip and main's head -- expected ["21fccc35caa9d2f0a72e6cc203dcdb8d3c36647e","2afa7f8dd7a3c8c36089b7ca14c792ec11757274"] got ["9cbd878db18c713cf68bdbc7636f1f24ca183e67"]
+        x the owed-landing commit's author and committer -- expected ["Loom <loom@localhost>","Loom <loom@localhost>"] got ["judge <judge@loom.test>","judge <judge@loom.test>"]
+        x the worktree holds the late commit and main's work -- expected [true,true] got [true,false]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 7 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:2505464) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] merge-main-into-the-worktree-of-a-held-branch-with-no-git-identity-commits-under-the-fallback-identity: kept <home>/loom-judge/r-5970c05ac5d9a0924c2b87b7f8dc6a228d4aaa3c-0bdf4131/t/judge-failures/merge-main-into-the-worktree-of-a-held-branch-with-no-git-identity-commits-under-1796717168412.log
+
+EXIT=1

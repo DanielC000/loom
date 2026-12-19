@@ -1,0 +1,20 @@
+{
+  "isError": false,
+  "data": {
+    "id": "<id:1>",
+    "name": "Contract Setup Project",
+    "repoPath": "<repo>",
+    "vaultPath": "",
+    "referenceRepos": [],
+    "repos": [],
+    "config": {},
+    "createdAt": "<ts>",
+    "archivedAt": null,
+    "reserved": false,
+    "noGateByDesign": false,
+    "denyGlobs": [
+      "mockups/**"
+    ],
+    "vaultOnly": false
+  }
+}

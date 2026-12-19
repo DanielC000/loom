@@ -1,0 +1,23 @@
+{
+  "mode": "cargo",
+  "oses": ["windows", "linux"],
+  "packages": ["loom", "loom-sqlite-handle"],
+  "testFilter": ["boot::pin_tests::", "tests::a_file_database", "tests::an_in_memory"],
+  "expectTests": [
+    "boot::pin_tests::a_boot_with_no_swap_asserts_at_every_stage_in_order",
+    "boot::pin_tests::a_store_opened_in_another_home_while_the_link_was_away_is_refused_after_the_link_comes_back",
+    "boot::pin_tests::a_backup_source_opened_in_another_home_while_the_link_was_away_is_refused_after_the_link_comes_back",
+    "boot::pin_tests::a_store_opened_while_the_link_was_away_really_holds_the_other_homes_file",
+    "boot::pin_tests::a_backup_source_opened_while_the_link_was_away_really_holds_the_other_homes_file",
+    "boot::pin_tests::a_swap_that_stays_in_place_through_the_db_open_is_refused_before_any_statement",
+    "boot::pin_tests::a_loom_db_that_is_a_link_is_refused_with_its_own_reason",
+    "boot::pin_tests::a_swap_to_the_protected_home_after_the_db_open_is_refused_before_any_statement",
+    "boot::pin_tests::a_boot_cancelled_while_the_migrations_run_leaves_the_connection_open",
+    "boot::pin_tests::a_store_closed_after_a_swap_leaves_the_protected_wal_alone_with_no_stop_involved",
+    "tests::a_file_database_reports_the_file_it_opened",
+    "tests::an_in_memory_database_has_no_path"
+  ],
+  "expectOses": ["windows", "linux"],
+  "tag": "f7c02809-cargo",
+  "retention_days": 7
+}

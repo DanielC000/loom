@@ -1,0 +1,16 @@
+judge: target=unset elements=2 daemon=C:\hostedtoolcache\windows\node\22.23.5\x64\node.exe D:\a\loom\loom\packages\daemon\.judge-mutant-m7727-a-message-sent-to-a-parked-idle-session-is-typed-at-once\index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+FAIL  pty-usage-cap-park-with-an-empty-queue-holds-a-message-sent-while-parked-until-the-killed-turn-is-replayed  a session parked by a usage cap with nothing queued holds a message sent while parked, and types it only after the resume has typed the killed turn again  (8 checks, 21542ms)
+        x a message sent to a parked session with an empty queue is queued -- expected 1 got 0
+        x the held message is typed after the replay of the killed turn -- -1 60
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 8 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:7232) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] pty-usage-cap-park-with-an-empty-queue-holds-a-message-sent-while-parked-until-the-killed-turn-is-replayed: kept D:\a\loom\loom\out-kept-failures-windows-m7727-a-message-sent-to-a-parked-idle-session-is-typed-at-once\pty-usage-cap-park-with-an-empty-queue-holds-a-message-sent-while-parked-until-t-1797493113676.log
+
+EXIT=1

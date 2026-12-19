@@ -1,0 +1,134 @@
+[
+ {
+  "id": "m3122-a-stale-claim-on-another-registered-repository-s-key-is-no-longer-declined-at-boot",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-boot-keeps-a-contaminated-latch-and-a-genuine-latch-of-two-registered-repositories-apart-when-the-genuine-one-is-read-first",
+  "check": "(boot) both repositories are listed once, F armed at its own key alone and Y at its own key alone -- expected [[\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-VrGAyD\",\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-yK57jl\"],[",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(boot) both repositories are listed once, F armed at its own key alone and Y at its own key alone -- expected [[\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-9t2hQY\",\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-QIHDeD\"],[",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(boot) both repositories are listed once, F armed at its own key alone and Y at its own key alone -- expected [[\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-0BJZMF\",\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-NwUROz\"],[",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "c75f50bdbc84b534581731c890ad4c8229eb3937",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T11:18:21.897Z"
+ },
+ {
+  "id": "m3123-a-genuine-latch-no-longer-evicts-a-stale-claim-on-its-key-at-boot",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-boot-keeps-a-contaminated-latch-and-a-genuine-latch-of-two-registered-repositories-apart-when-the-contaminated-one-is-read-first",
+  "check": "(boot) both repositories are listed once, F armed at its own key alone and Y at its own key alone -- expected [[\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-3wu19x\",\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-mJ6L5t\"],[",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(boot) both repositories are listed once, F armed at its own key alone and Y at its own key alone -- expected [[\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-B0S83v\",\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-THcPmN\"],[",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(boot) both repositories are listed once, F armed at its own key alone and Y at its own key alone -- expected [[\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-0P8kbJ\",\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-kjvg9T\"],[",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "c75f50bdbc84b534581731c890ad4c8229eb3937",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T11:18:21.897Z"
+ },
+ {
+  "id": "m3124-two-genuine-claims-on-one-key-no-longer-union-at-boot",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-boot-unions-the-latch-of-a-folder-that-lost-its-repository-into-its-enclosing-repository-latch-so-both-stay-held",
+  "check": "(boot) one entry is listed, for S or for R, armed at R's key and still at the old key S's latch was filed under -- expected [1,true,[\"46a2db80a394abb579fa5c5a\",\"732a821448aad7d74aa3a19b\"]] got [2,true",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(boot) one entry is listed, for S or for R, armed at R's key and still at the old key S's latch was filed under -- expected [1,true,[\"4ec6219d50a65b17ca56b638\",\"955fb7877ea6d4945762efdb\"]] got [2,true",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(boot) one entry is listed, for S or for R, armed at R's key and still at the old key S's latch was filed under -- expected [1,true,[\"cc956d1d69b7b14ee35fc6ba\",\"d875f8d1234948fb492823d1\"]] got [2,true",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "c75f50bdbc84b534581731c890ad4c8229eb3937",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T11:18:21.897Z"
+ }
+]

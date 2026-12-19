@@ -1,0 +1,18 @@
+RAM-GATE FreePhysicalMemory=2464172KB min=524288KB waited=0s at 2026-12-12T12:53:12.881Z
+judgebox run, commit 1cf7327f81ce8ec87a105a8e7ae9aad34f77dc35 tree d2604dcf3e583d3886296b0640077978fbd25331 (card 4e4df2a2, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: cargo fmt --all -- --check
+MEM MemAvailable: 11108316 kB
+Diff in <home>/loom-judge/4e4df2a2-fmt-1156/crates/loom-gateway/src/hook_queue.rs:107:
+     /// `MAX_SHRUNK_BYTES`, whatever the hook carried.
+     fn shrink(&mut self) {
+         let mut kept = serde_json::Map::new();
+-        let name = ["PreToolUse"].into_iter().chain(NEVER_DROPPED).find(|known| Some(*known) == self.hook.get("hook_event_name").and_then(Value::as_str));
++        let name = ["PreToolUse"]
++            .into_iter()
++            .chain(NEVER_DROPPED)
++            .find(|known| Some(*known) == self.hook.get("hook_event_name").and_then(Value::as_str));
+         if let Some(name) = name {
+             kept.insert("hook_event_name".to_owned(), Value::from(name));
+             match (name, Self::watched_name(&self.hook)) {
+EXIT-fmt=1
+EXIT=1

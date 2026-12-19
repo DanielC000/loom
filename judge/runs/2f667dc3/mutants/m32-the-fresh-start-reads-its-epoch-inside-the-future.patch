@@ -1,0 +1,15 @@
+diff --git a/crates/loom/src/resume.rs b/crates/loom/src/resume.rs
+index 08d85be52..3a23f4615 100644
+--- a/crates/loom/src/resume.rs
++++ b/crates/loom/src/resume.rs
+@@ -562,9 +562,8 @@ impl SessionControl for ResumeService {
+ 
+     fn start(&self, agent_id: String, kind: StartKind) -> ControlFuture<Result<Session, StartFailure>> {
+         let service = self.clone();
+-        let decided_at = service.kill_epoch();
+         Box::pin(async move {
+-            detached(async move { service.start_at(&agent_id, kind, decided_at).await }).await.map_err(ResumeError::into_start_failure)
++            detached(async move { service.start(&agent_id, kind).await }).await.map_err(ResumeError::into_start_failure)
+         })
+     }
+ }

@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=14967780KB min=2621440KB waited=0s at 2026-12-19T11:29:48.501Z
+OK   m8581-restart-intent-boot-never-escalates-a-parked-kickoff  exit=1  killed (rule-3 confirmed) by mcp-parked-large-kickoff-is-escalated-once-at-a-restart-intent-boot-and-nudged-only-at-the-next: x (2) the intent boot escalated the parked kickoff with a kickoff_confirm_escalated event -- no event within 90 s of the boot  1034s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

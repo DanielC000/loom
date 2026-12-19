@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m1495-a-card-with-a-live-worker-is-claimed-again-by-an-id-prefix",
+  "firstPass": "killed",
+  "scenario": "worker-spawn-on-a-card-with-a-live-worker-is-replayed-for-the-same-manager-refused-for-another-and-new-once-the-worker-is-stopped",
+  "check": "(1p) the same manager's spawn by id prefix is refused with the live-worker text naming the full card id and the first worker -- expected \"worker_spawn taskId '96f32894-48e9-4502-b7d6-9bf27344899f' already has a live worker (d777fd1e-9fad-426a-a3c7-e8db89630b34); stop or recycle it before re-spawning\" got \"\"",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1p) the same manager's spawn by id prefix is refused with the live-worker text naming the full card id and the first worker -- expected \"worker_spawn taskId 'e5f5550b-c1cf-4b63-9b37-5931a70bd926' already has a live worker (f8cae3a8-0e99-431c-8e24-8c1d3a81e75d); stop or recycle it before re-spawning\" got \"\"",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1p) the same manager's spawn by id prefix is refused with the live-worker text naming the full card id and the first worker -- expected \"worker_spawn taskId '890a974b-1326-4530-9ab4-c76805cac524' already has a live worker (3e8caecc-8814-4a4a-8d06-4405d454b512); stop or recycle it before re-spawning\" got \"\"",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "ee3611d263644912e9799a0a36bb614ac5633e46",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-13T21:35:55.563Z"
+ }
+]

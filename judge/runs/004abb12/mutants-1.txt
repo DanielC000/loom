@@ -1,0 +1,417 @@
+RAM-GATE FreePhysicalMemory=2267672KB min=524288KB waited=0s at 2026-12-06T07:22:02.185Z
+judgebox run, commit 81cc8a49e5263a94d93f893d46f2485d09568a88 tree b74ac6dabb9ca991855bd18a70a1b394e4dbc9ff (card 004abb12, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 10334928 kB
+== control (unmutated): loom-store seed::tests  ran=38 failed=0
+== s01 profiles-seed-ignores-an-existing-name  file=crates/loom-store/src/seed/profiles.rs  filter=seed::tests
+-  if existing.iter().any(|name| name == bundled.name) {
++  if false {
+s01 KILLED ran=38 failed=4
+test seed::tests::a_customized_profile_is_never_overwritten_and_a_removed_one_is_seeded_again ... FAILED
+test seed::tests::a_user_made_profile_with_a_bundled_name_blocks_the_seed_of_that_name ... FAILED
+test seed::tests::seeding_the_profiles_twice_adds_nothing_the_second_time ... FAILED
+thread 'seed::tests::a_customized_profile_is_never_overwritten_and_a_removed_one_is_seeded_again' (975895) panicked at crates/loom-store/src/seed/tests.rs:75:5:
+  left: ["Orchestrator", "Planning & Triage", "Dev", "Bugfix", "QA Tester", "Web Designer", "Code Reviewer", "Docs & Vault", "Content Strategy", "Companion", "Setup Assistant", "Workspace Auditor", "Platform-lead"]
+ right: ["Bugfix"]
+thread 'seed::tests::a_user_made_profile_with_a_bundled_name_blocks_the_seed_of_that_name' (975944) panicked at crates/loom-store/src/seed/tests.rs:85:5:
+== s02 a-customized-profile-is-deleted-and-seeded-again  file=crates/loom-store/src/seed/profiles.rs  filter=seed::tests
+-  if existing.iter().any(|name| name == bundled.name) {
++  if existing.iter().any(|name| name == bundled.name) && conn.execute("DELETE FROM profiles WHERE name = ?", [bundled.name]).is_err() {
+s02 KILLED ran=38 failed=4
+test seed::tests::a_customized_profile_is_never_overwritten_and_a_removed_one_is_seeded_again ... FAILED
+test seed::tests::a_user_made_profile_with_a_bundled_name_blocks_the_seed_of_that_name ... FAILED
+test seed::tests::seeding_the_profiles_twice_adds_nothing_the_second_time ... FAILED
+thread 'seed::tests::a_customized_profile_is_never_overwritten_and_a_removed_one_is_seeded_again' (976518) panicked at crates/loom-store/src/seed/tests.rs:75:5:
+  left: ["Orchestrator", "Planning & Triage", "Dev", "Bugfix", "QA Tester", "Web Designer", "Code Reviewer", "Docs & Vault", "Content Strategy", "Companion", "Setup Assistant", "Workspace Auditor", "Platform-lead"]
+ right: ["Bugfix"]
+thread 'seed::tests::a_user_made_profile_with_a_bundled_name_blocks_the_seed_of_that_name' (976558) panicked at crates/loom-store/src/seed/tests.rs:85:5:
+== s03 the-dev-gate-of-the-profiles-is-ignored  file=crates/loom-store/src/seed/profiles.rs  filter=seed::tests
+-  if !dev && dev_only(bundled.role) {
++  if false && dev_only(bundled.role) {
+s03 KILLED ran=38 failed=3
+test seed::tests::a_non_dev_boot_seeds_every_bundled_profile_but_platform_audit ... FAILED
+test seed::tests::a_seed_step_the_reference_guards_warns_and_the_boot_goes_on ... FAILED
+test seed::tests::two_boots_in_each_dev_state_seed_the_same_rows_and_the_second_writes_nothing ... FAILED
+thread 'seed::tests::a_non_dev_boot_seeds_every_bundled_profile_but_platform_audit' (977119) panicked at crates/loom-store/src/seed/tests.rs:43:5:
+  left: ["Orchestrator", "Planning & Triage", "Dev", "Bugfix", "QA Tester", "Web Designer", "Code Reviewer", "Docs & Vault", "Content Strategy", "Companion", "Setup Assistant", "Workspace Auditor", "Platform-lead", "Platform-audit"]
+ right: ["Orchestrator", "Planning & Triage", "Dev", "Bugfix", "QA Tester", "Web Designer", "Code Reviewer", "Docs & Vault", "Content Strategy", "Companion", "Setup Assistant", "Workspace Auditor", "Platform-lead"]
+thread 'seed::tests::a_seed_step_the_reference_guards_warns_and_the_boot_goes_on' (977130) panicked at crates/loom-store/src/seed/tests.rs:584:5:
+== s04 the-dev-gate-also-withholds-platform-lead  file=crates/loom-store/src/seed/profiles.rs  filter=seed::tests
+-  role == Some("auditor")
++  role == Some("auditor") || role == Some("platform")
+s04 KILLED ran=38 failed=4
+test seed::tests::a_fresh_non_dev_boot_seeds_the_home_with_the_lead_operator_marker_and_checklist ... FAILED
+test seed::tests::a_non_dev_boot_seeds_every_bundled_profile_but_platform_audit ... FAILED
+test seed::tests::a_seed_step_the_reference_guards_warns_and_the_boot_goes_on ... FAILED
+thread 'seed::tests::a_fresh_non_dev_boot_seeds_the_home_with_the_lead_operator_marker_and_checklist' (977665) panicked at crates/loom-store/src/seed/tests.rs:33:94:
+thread 'seed::tests::a_non_dev_boot_seeds_every_bundled_profile_but_platform_audit' (977667) panicked at crates/loom-store/src/seed/tests.rs:43:5:
+  left: ["Orchestrator", "Planning & Triage", "Dev", "Bugfix", "QA Tester", "Web Designer", "Code Reviewer", "Docs & Vault", "Content Strategy", "Companion", "Setup Assistant", "Workspace Auditor"]
+ right: ["Orchestrator", "Planning & Triage", "Dev", "Bugfix", "QA Tester", "Web Designer", "Code Reviewer", "Docs & Vault", "Content Strategy", "Companion", "Setup Assistant", "Workspace Auditor", "Platform-lead"]
+== s05 an-existing-base-snapshot-is-overwritten  file=crates/loom-store/src/seed/profiles.rs  filter=seed::tests
+-  if profiles::base_snapshot(conn, &profile.id)?.is_some() {
++  if false {
+s05 KILLED ran=38 failed=3
+test seed::tests::a_base_snapshot_already_stored_is_kept_and_a_user_made_profile_gets_none ... FAILED
+test seed::tests::every_bundled_profile_gets_its_shipped_base_snapshot_once ... FAILED
+test seed::tests::two_boots_in_each_dev_state_seed_the_same_rows_and_the_second_writes_nothing ... FAILED
+thread 'seed::tests::a_base_snapshot_already_stored_is_kept_and_a_user_made_profile_gets_none' (978327) panicked at crates/loom-store/src/seed/tests.rs:111:5:
+thread 'seed::tests::every_bundled_profile_gets_its_shipped_base_snapshot_once' (978355) panicked at crates/loom-store/src/seed/tests.rs:100:5:
+  left: ["Bugfix", "Code Reviewer", "Companion", "Content Strategy", "Dev", "Docs & Vault", "Orchestrator", "Planning & Triage", "Platform-audit", "Platform-lead", "QA Tester", "Setup Assistant", "Web Designer", "Workspace Auditor"]
+ right: []
+== s06 a-user-made-profile-gets-a-snapshot  file=crates/loom-store/src/seed/profiles.rs  filter=seed::tests
+-  let Some(shipped) = bundled_profile_by_name(&profile.name) else { continue };
++  let Some(shipped) = bundled_profile_by_name(&profile.name).or_else(|| bundled_profile_by_name("Dev")) else { continue };
+s06 KILLED ran=38 failed=1
+test seed::tests::a_base_snapshot_already_stored_is_kept_and_a_user_made_profile_gets_none ... FAILED
+test result: FAILED. 37 passed; 1 failed; 0 ignored; 0 measured; 618 filtered out; finished in 1.96s
+thread 'seed::tests::a_base_snapshot_already_stored_is_kept_and_a_user_made_profile_gets_none' (978695) panicked at crates/loom-store/src/seed/tests.rs:111:5:
+== s07 the-operator-always-takes-the-lead-shape  file=crates/loom-store/src/seed/setup.rs  filter=seed::tests
+-  let (profile_name, prompt) = if dev {
++  let (profile_name, prompt) = if false {
+s07 KILLED ran=38 failed=3
+test seed::tests::a_dev_operator_on_the_assistant_prompt_is_not_refreshed_to_the_lead_text ... FAILED
+test seed::tests::a_fresh_dev_boot_seeds_the_setup_assistant_operator_and_no_lead_marker ... FAILED
+test seed::tests::the_legacy_operator_agent_is_renamed_only_when_it_runs_a_setup_role_profile ... FAILED
+thread 'seed::tests::a_dev_operator_on_the_assistant_prompt_is_not_refreshed_to_the_lead_text' (979083) panicked at crates/loom-store/src/seed/tests.rs:413:5:
+  left: "Load your **/platform-lead** doctrine skill first — it is your operating manual (identity, the full platform tool surface, the safety posture, and your operating loop). This prompt adds only the specifics on top of it.\n\nYou are your workspace's **Platform** — a warm operator with full, hu
+ right: "Load your **/setup-assistant** doctrine skill first — it is your operating manual (your operator identity, the curated loom-setup tool surface, the confirm-first posture, and what you are NOT). This prompt adds only the specifics on top of it.\n\nYou are your workspace's **Platform** operat
+thread 'seed::tests::a_fresh_dev_boot_seeds_the_setup_assistant_operator_and_no_lead_marker' (979086) panicked at crates/loom-store/src/seed/tests.rs:142:5:
+== s08 the-lead-marker-is-stamped-on-a-dev-install-too  file=crates/loom-store/src/seed/setup.rs  filter=seed::tests
+-          if !dev {
++          if true {
+s08 KILLED ran=38 failed=1
+test seed::tests::a_fresh_dev_boot_seeds_the_setup_assistant_operator_and_no_lead_marker ... FAILED
+test result: FAILED. 37 passed; 1 failed; 0 ignored; 0 measured; 618 filtered out; finished in 1.96s
+thread 'seed::tests::a_fresh_dev_boot_seeds_the_setup_assistant_operator_and_no_lead_marker' (979483) panicked at crates/loom-store/src/seed/tests.rs:144:5:
+  left: Some("62597286-aa84-46c4-9513-3005348b6983")
+ right: None
+== s09 the-lead-marker-is-never-stamped  file=crates/loom-store/src/seed/setup.rs  filter=seed::tests
+-  meta::set(tx, LEAD_AGENT_MARKER, &agent.id)?;
++  let _ = &agent.id;
+s09 KILLED ran=38 failed=1
+test seed::tests::a_fresh_non_dev_boot_seeds_the_home_with_the_lead_operator_marker_and_checklist ... FAILED
+test result: FAILED. 37 passed; 1 failed; 0 ignored; 0 measured; 618 filtered out; finished in 2.05s
+thread 'seed::tests::a_fresh_non_dev_boot_seeds_the_home_with_the_lead_operator_marker_and_checklist' (979864) panicked at crates/loom-store/src/seed/tests.rs:132:5:
+  left: None
+ right: Some("adf72278-7c28-4e0b-b2cb-2919722dad0e")
+== s10 the-home-marker-is-never-stamped  file=crates/loom-store/src/seed/homes.rs  filter=seed::tests
+-  meta::set(conn, marker_key, &project.id)
++  Ok(())
+s10 KILLED ran=38 failed=1
+test seed::tests::the_setup_home_is_not_seeded_again_whatever_became_of_it ... FAILED
+test result: FAILED. 37 passed; 1 failed; 0 ignored; 0 measured; 618 filtered out; finished in 1.90s
+thread 'seed::tests::the_setup_home_is_not_seeded_again_whatever_became_of_it' (980301) panicked at crates/loom-store/src/seed/tests.rs:186:9:
+  left: ["project:Platform", "agent:Platform", "checklist:5"]
+ right: []
+== s11 the-setup-home-is-seeded-even-when-one-exists  file=crates/loom-store/src/seed/setup.rs  filter=seed::tests
+-  if setup_home(conn)?.is_some() {
++  if false {
+s11 KILLED ran=38 failed=4
+test seed::tests::an_archived_home_with_no_marker_counts_as_seeded_and_no_live_twin_is_minted ... FAILED
+test seed::tests::the_legacy_home_is_renamed_before_the_seed_so_no_twin_is_minted ... FAILED
+test seed::tests::the_setup_home_is_not_seeded_again_whatever_became_of_it ... FAILED
+thread 'seed::tests::an_archived_home_with_no_marker_counts_as_seeded_and_no_live_twin_is_minted' (981137) panicked at crates/loom-store/src/seed/tests.rs:196:5:
+  left: ["project:Platform", "agent:Platform", "checklist:5"]
+ right: []
+thread 'seed::tests::the_legacy_home_is_renamed_before_the_seed_so_no_twin_is_minted' (981190) panicked at crates/loom-store/src/seed/tests.rs:224:5:
+== s12 the-checklist-lands-in-the-wrong-column  file=crates/loom-store/src/seed/setup.rs  filter=seed::tests
+-  column_key_for_role(&columns, "defaultLanding")
++  column_key_for_role(&columns, "intake")
+s12 KILLED ran=38 failed=1
+test seed::tests::the_checklist_is_five_p2_cards_in_the_default_landing_column_in_order ... FAILED
+test result: FAILED. 37 passed; 1 failed; 0 ignored; 0 measured; 618 filtered out; finished in 2.39s
+thread 'seed::tests::the_checklist_is_five_p2_cards_in_the_default_landing_column_in_order' (982171) panicked at crates/loom-store/src/seed/tests.rs:164:9:
+  left: ("Pick what you want to build", "inbox", 0.0, "p2", "Tell Platform your goal — a code repo to work on, a research/notes vault, or a personal project. It will translate that into a concrete first setup.", 1)
+ right: ("Pick what you want to build", "backlog", 0.0, "p2", "Tell Platform your goal — a code repo to work on, a research/notes vault, or a personal project. It will translate that into a concrete first setup.", 1)
+== s13 every-checklist-card-takes-position-zero  file=crates/loom-store/src/seed/setup.rs  filter=seed::tests
+-  &column, i, &project.created_at
++  &column, 0, &project.created_at
+s13 KILLED ran=38 failed=1
+test seed::tests::the_checklist_is_five_p2_cards_in_the_default_landing_column_in_order ... FAILED
+test result: FAILED. 37 passed; 1 failed; 0 ignored; 0 measured; 618 filtered out; finished in 2.51s
+thread 'seed::tests::the_checklist_is_five_p2_cards_in_the_default_landing_column_in_order' (983041) panicked at crates/loom-store/src/seed/tests.rs:164:9:
+  left: ("Create your first project", "backlog", 0.0, "p2", "Have an existing repo or notes folder? Platform binds it. Starting from nothing? Platform initializes a fresh project (a git repo, or a plain vault for research/notes) for you.", 1)
+ right: ("Create your first project", "backlog", 1.0, "p2", "Have an existing repo or notes folder? Platform binds it. Starting from nothing? Platform initializes a fresh project (a git repo, or a plain vault for research/notes) for you.", 1)
+== s14 the-legacy-rename-ignores-the-setup-marker  file=crates/loom-store/src/seed/setup.rs  filter=seed::tests
+-  if meta::get(conn, SETUP_MARKER)?.is_some() {
++  if false {
+s14 KILLED ran=38 failed=1
+test seed::tests::the_legacy_home_rename_stops_once_the_setup_marker_exists ... FAILED
+test result: FAILED. 37 passed; 1 failed; 0 ignored; 0 measured; 618 filtered out; finished in 2.53s
+thread 'seed::tests::the_legacy_home_rename_stops_once_the_setup_marker_exists' (983852) panicked at crates/loom-store/src/seed/tests.rs:233:5:
+  left: Some("Platform")
+ right: None
+== s15 the-legacy-rename-ignores-the-platform-marker  file=crates/loom-store/src/seed/setup.rs  filter=seed::tests
+-  if meta::get(conn, PLATFORM_MARKER)?.as_deref() == Some(home.id.as_str()) {
++  if false {
+s15 KILLED ran=38 failed=1
+test seed::tests::the_legacy_home_is_left_alone_when_platform_is_taken_it_is_the_platform_home_or_it_is_not_reserved_or_not_exact ... FAILED
+test result: FAILED. 37 passed; 1 failed; 0 ignored; 0 measured; 618 filtered out; finished in 2.44s
+thread 'seed::tests::the_legacy_home_is_left_alone_when_platform_is_taken_it_is_the_platform_home_or_it_is_not_reserved_or_not_exact' (984402) panicked at crates/loom-store/src/seed/tests.rs:247:5:
+  left: Some("Platform")
+ right: None
+== s16 the-legacy-rename-ignores-a-taken-name  file=crates/loom-store/src/seed/setup.rs  filter=seed::tests
+-  || projects::has_reserved(conn, Some(current))? {
++  || false {
+s16 KILLED ran=38 failed=1
+test seed::tests::the_legacy_home_is_left_alone_when_platform_is_taken_it_is_the_platform_home_or_it_is_not_reserved_or_not_exact ... FAILED
+test result: FAILED. 37 passed; 1 failed; 0 ignored; 0 measured; 618 filtered out; finished in 1.99s
+thread 'seed::tests::the_legacy_home_is_left_alone_when_platform_is_taken_it_is_the_platform_home_or_it_is_not_reserved_or_not_exact' (984786) panicked at crates/loom-store/src/seed/tests.rs:242:5:
+  left: Some("Platform")
+ right: None
+== s17 the-agent-rename-ignores-the-profile-role  file=crates/loom-store/src/seed/setup.rs  filter=seed::tests
+-  if crate::profiles::get(conn, profile_id)?.and_then(|p| p.role) != Some(SessionRole::Setup) {
++  if false {
+s17 KILLED ran=38 failed=1
+test seed::tests::the_legacy_operator_agent_is_renamed_only_when_it_runs_a_setup_role_profile ... FAILED
+test result: FAILED. 37 passed; 1 failed; 0 ignored; 0 measured; 618 filtered out; finished in 2.07s
+thread 'seed::tests::the_legacy_operator_agent_is_renamed_only_when_it_runs_a_setup_role_profile' (985193) panicked at crates/loom-store/src/seed/tests.rs:285:5:
+  left: Some("Platform")
+ right: None
+== s18 the-name-sentinel-is-never-recorded  file=crates/loom-store/src/seed/homes.rs  filter=seed::tests
+-  meta::set(tx, &sentinel, &iso_now())
++  Ok(())
+s18 KILLED ran=38 failed=2
+test seed::tests::an_install_from_before_the_marker_pins_its_same_named_agent_once_and_never_adopts_a_later_one ... FAILED
+test seed::tests::the_sentinel_is_recorded_even_when_nothing_matched ... FAILED
+test result: FAILED. 36 passed; 2 failed; 0 ignored; 0 measured; 618 filtered out; finished in 2.02s
+thread 'seed::tests::an_install_from_before_the_marker_pins_its_same_named_agent_once_and_never_adopts_a_later_one' (985755) panicked at crates/loom-store/src/seed/tests.rs:370:5:
+  left: None
+ right: Some(false)
+thread 'seed::tests::the_sentinel_is_recorded_even_when_nothing_matched' (985794) panicked at crates/loom-store/src/seed/tests.rs:382:5:
+== s19 a-pre-marker-agent-is-never-pinned  file=crates/loom-store/src/seed/homes.rs  filter=seed::tests
+-  meta::set(tx, marker_key, &first.id)?;
++  let _ = &first.id;
+s19 KILLED ran=38 failed=1
+test seed::tests::an_install_from_before_the_marker_pins_its_same_named_agent_once_and_never_adopts_a_later_one ... FAILED
+test result: FAILED. 37 passed; 1 failed; 0 ignored; 0 measured; 618 filtered out; finished in 1.98s
+thread 'seed::tests::an_install_from_before_the_marker_pins_its_same_named_agent_once_and_never_adopts_a_later_one' (986318) panicked at crates/loom-store/src/seed/tests.rs:368:5:
+  left: Some("Companion 2")
+ right: None
+== s20 a-standing-agent-is-seeded-on-every-boot  file=crates/loom-store/src/seed/setup.rs  filter=seed::tests
+-  if seeded_agent(conn, &home, marker)?.is_some() {
++  if false {
+s20 KILLED ran=38 failed=4
+test seed::tests::a_renamed_standing_agent_is_found_by_its_marker_so_no_second_copy_is_seeded ... FAILED
+test seed::tests::an_install_from_before_the_marker_pins_its_same_named_agent_once_and_never_adopts_a_later_one ... FAILED
+test seed::tests::the_standing_agents_are_not_seeded_twice_and_not_before_a_home_exists ... FAILED
+thread 'seed::tests::a_renamed_standing_agent_is_found_by_its_marker_so_no_second_copy_is_seeded' (987198) panicked at crates/loom-store/src/seed/tests.rs:341:5:
+  left: Some("Workspace Auditor")
+ right: None
+thread 'seed::tests::an_install_from_before_the_marker_pins_its_same_named_agent_once_and_never_adopts_a_later_one' (987253) panicked at crates/loom-store/src/seed/tests.rs:368:5:
+== s21 a-seeded-standing-agent-is-never-marked  file=crates/loom-store/src/seed/setup.rs  filter=seed::tests
+-  meta::set(tx, marker, &agent.id)?;
++  let _ = &agent.id;
+s21 KILLED ran=38 failed=6
+test seed::tests::a_deleted_standing_agent_is_seeded_again_under_a_free_name_and_re_marked ... FAILED
+test seed::tests::a_pristine_operator_and_standing_agents_move_to_the_current_prompt_and_a_customized_one_stays ... FAILED
+test seed::tests::a_renamed_standing_agent_is_found_by_its_marker_so_no_second_copy_is_seeded ... FAILED
+thread 'seed::tests::a_deleted_standing_agent_is_seeded_again_under_a_free_name_and_re_marked' (988163) panicked at crates/loom-store/src/seed/tests.rs:361:5:
+  left: None
+ right: Some("20803bf9-3286-4120-b23c-eaf9c59ad655")
+thread 'seed::tests::a_pristine_operator_and_standing_agents_move_to_the_current_prompt_and_a_customized_one_stays' (988222) panicked at crates/loom-store/src/seed/tests.rs:401:5:
+== s22 a-taken-name-is-not-numbered  file=crates/loom-store/src/seed/homes.rs  filter=seed::tests
+-  .or_else(|_| unique_agent_name(name, &scope, 2))
++  .or_else(|_| Ok::<String, String>(name.to_owned()))
+s22 KILLED ran=38 failed=2
+test seed::tests::a_deleted_standing_agent_is_seeded_again_under_a_free_name_and_re_marked ... FAILED
+test seed::tests::an_install_from_before_the_marker_pins_its_same_named_agent_once_and_never_adopts_a_later_one ... FAILED
+test result: FAILED. 36 passed; 2 failed; 0 ignored; 0 measured; 618 filtered out; finished in 2.45s
+thread 'seed::tests::a_deleted_standing_agent_is_seeded_again_under_a_free_name_and_re_marked' (989148) panicked at crates/loom-store/src/seed/tests.rs:354:5:
+  left: Some("Workspace Auditor")
+ right: Some("Workspace Auditor 2")
+thread 'seed::tests::an_install_from_before_the_marker_pins_its_same_named_agent_once_and_never_adopts_a_later_one' (989257) panicked at crates/loom-store/src/seed/tests.rs:375:5:
+== s23 a-standing-agent-takes-position-zero  file=crates/loom-store/src/seed/setup.rs  filter=seed::tests
+-  let position = agents::list(tx, &home.id)?.len() as i64;
++  let position = 0_i64;
+s23 KILLED ran=38 failed=1
+test seed::tests::the_auditor_and_companion_seed_after_the_operator_bound_to_their_profiles_and_marked ... FAILED
+test result: FAILED. 37 passed; 1 failed; 0 ignored; 0 measured; 618 filtered out; finished in 2.47s
+thread 'seed::tests::the_auditor_and_companion_seed_after_the_operator_bound_to_their_profiles_and_marked' (989929) panicked at crates/loom-store/src/seed/tests.rs:307:5:
+  left: (0, 0)
+ right: (1, 2)
+== s24 the-refresh-rewrites-a-customized-prompt  file=crates/loom-store/src/seed/homes.rs  filter=seed::tests
+-  if agent.startup_prompt == spec.current || !spec.prior.contains(&agent.startup_prompt) {
++  if agent.startup_prompt == spec.current {
+s24 KILLED ran=38 failed=3
+test seed::tests::a_dev_operator_on_the_assistant_prompt_is_not_refreshed_to_the_lead_text ... FAILED
+test seed::tests::a_pristine_operator_and_standing_agents_move_to_the_current_prompt_and_a_customized_one_stays ... FAILED
+test seed::tests::the_platform_pristine_refresh_moves_a_prior_text_and_leaves_the_rest ... FAILED
+thread 'seed::tests::a_dev_operator_on_the_assistant_prompt_is_not_refreshed_to_the_lead_text' (990408) panicked at crates/loom-store/src/seed/tests.rs:412:5:
+  left: ["Platform"]
+ right: []
+thread 'seed::tests::a_pristine_operator_and_standing_agents_move_to_the_current_prompt_and_a_customized_one_stays' (990438) panicked at crates/loom-store/src/seed/tests.rs:401:5:
+== s25 the-refresh-finds-a-marked-agent-by-name  file=crates/loom-store/src/seed/homes.rs  filter=seed::tests
+-  Some(key) => meta::get(conn, key)?.as_deref() == Some(agent.id.as_str()),
++  Some(_) => spec.agent_name == agent.name,
+s25 KILLED ran=38 failed=1
+test seed::tests::a_pristine_operator_and_standing_agents_move_to_the_current_prompt_and_a_customized_one_stays ... FAILED
+test result: FAILED. 37 passed; 1 failed; 0 ignored; 0 measured; 618 filtered out; finished in 1.92s
+thread 'seed::tests::a_pristine_operator_and_standing_agents_move_to_the_current_prompt_and_a_customized_one_stays' (990823) panicked at crates/loom-store/src/seed/tests.rs:401:5:
+  left: ["Platform"]
+ right: ["Platform", "Renamed"]
+== s26 the-platform-home-ignores-the-dev-gate  file=crates/loom-store/src/seed/platform.rs  filter=seed::tests
+-  if !dev || platform_home(conn)?.is_some() {
++  if platform_home(conn)?.is_some() {
+s26 KILLED ran=38 failed=2
+test seed::tests::a_non_dev_boot_seeds_no_platform_home_and_a_dev_boot_seeds_it_once_with_both_agents ... FAILED
+test seed::tests::two_boots_in_each_dev_state_seed_the_same_rows_and_the_second_writes_nothing ... FAILED
+test result: FAILED. 36 passed; 2 failed; 0 ignored; 0 measured; 618 filtered out; finished in 1.79s
+thread 'seed::tests::a_non_dev_boot_seeds_no_platform_home_and_a_dev_boot_seeds_it_once_with_both_agents' (991203) panicked at crates/loom-store/src/seed/tests.rs:437:5:
+  left: ["project:Loom Platform", "agent:Platform Lead", "agent:Platform Auditor"]
+ right: []
+thread 'seed::tests::two_boots_in_each_dev_state_seed_the_same_rows_and_the_second_writes_nothing' (991297) panicked at crates/loom-store/src/seed/tests.rs:563:9:
+== s27 the-platform-home-is-seeded-twice  file=crates/loom-store/src/seed/platform.rs  filter=seed::tests
+-  if !dev || platform_home(conn)?.is_some() {
++  if !dev {
+s27 KILLED ran=38 failed=3
+test seed::tests::a_non_dev_boot_seeds_no_platform_home_and_a_dev_boot_seeds_it_once_with_both_agents ... FAILED
+test seed::tests::an_archived_platform_home_with_no_marker_counts_as_seeded ... FAILED
+test seed::tests::two_boots_in_each_dev_state_seed_the_same_rows_and_the_second_writes_nothing ... FAILED
+thread 'seed::tests::a_non_dev_boot_seeds_no_platform_home_and_a_dev_boot_seeds_it_once_with_both_agents' (992320) panicked at crates/loom-store/src/seed/tests.rs:453:5:
+  left: ["project:Loom Platform", "agent:Platform Lead", "agent:Platform Auditor"]
+ right: []
+thread 'seed::tests::an_archived_platform_home_with_no_marker_counts_as_seeded' (992437) panicked at crates/loom-store/src/seed/tests.rs:465:5:
+== s28 the-platform-migration-is-never-stamped  file=crates/loom-store/src/seed/platform.rs  filter=seed::tests
+-  meta::set(tx, &text.migration_key, &iso_now())?;
++  let _ = &text.migration_key;
+s28 KILLED ran=38 failed=1
+test seed::tests::the_platform_prompt_migration_rewrites_a_noted_prompt_once_and_stamps_last ... FAILED
+test result: FAILED. 37 passed; 1 failed; 0 ignored; 0 measured; 618 filtered out; finished in 3.35s
+thread 'seed::tests::the_platform_prompt_migration_rewrites_a_noted_prompt_once_and_stamps_last' (994239) panicked at crates/loom-store/src/seed/tests.rs:496:5:
+== s29 the-platform-migration-stamps-with-no-home  file=crates/loom-store/src/seed/platform.rs  filter=seed::tests
+-  let Some(home) = platform_home(conn)? else { return Ok(0) };
++  let Some(home) = platform_home(conn)? else { meta::set(conn, &text.migration_key, "x")?; return Ok(0) };
+s29 KILLED ran=38 failed=1
+test seed::tests::the_platform_prompt_migration_rewrites_a_noted_prompt_once_and_stamps_last ... FAILED
+test result: FAILED. 37 passed; 1 failed; 0 ignored; 0 measured; 618 filtered out; finished in 3.34s
+thread 'seed::tests::the_platform_prompt_migration_rewrites_a_noted_prompt_once_and_stamps_last' (995677) panicked at crates/loom-store/src/seed/tests.rs:490:5:
+  left: Some("x")
+ right: None
+== s30 the-platform-migration-rewrites-an-edited-prompt  file=crates/loom-store/src/seed/platform.rs  filter=seed::tests
+-  if agent.startup_prompt != refresh.prior {
++  if false {
+s30 KILLED ran=38 failed=1
+test seed::tests::the_platform_prompt_migration_never_touches_an_edited_or_renamed_agent ... FAILED
+test result: FAILED. 37 passed; 1 failed; 0 ignored; 0 measured; 618 filtered out; finished in 3.47s
+thread 'seed::tests::the_platform_prompt_migration_never_touches_an_edited_or_renamed_agent' (997018) panicked at crates/loom-store/src/seed/tests.rs:511:5:
+  left: 1
+ right: 0
+== s31 the-platform-migration-runs-again-once-stamped  file=crates/loom-store/src/seed/platform.rs  filter=seed::tests
+-  if meta::get(conn, &text.migration_key)?.is_some() {
++  if false {
+s31 KILLED ran=38 failed=1
+test seed::tests::the_platform_prompt_migration_rewrites_a_noted_prompt_once_and_stamps_last ... FAILED
+test result: FAILED. 37 passed; 1 failed; 0 ignored; 0 measured; 618 filtered out; finished in 3.38s
+thread 'seed::tests::the_platform_prompt_migration_rewrites_a_noted_prompt_once_and_stamps_last' (998500) panicked at crates/loom-store/src/seed/tests.rs:500:5:
+  left: 1
+ right: 0
+== s32 a-guarded-step-fails-the-boot  file=crates/loom-store/src/seed.rs  filter=seed::tests
+-  let renamed_setup_home = best_effort(&mut warnings, "setup-home rename", || setup::rename_legacy_home(conn));
++  let renamed_setup_home = setup::rename_legacy_home(conn)?;
+s32 KILLED ran=38 failed=1
+test seed::tests::a_seed_step_the_reference_guards_warns_and_the_boot_goes_on ... FAILED
+test result: FAILED. 37 passed; 1 failed; 0 ignored; 0 measured; 618 filtered out; finished in 2.77s
+thread 'seed::tests::a_seed_step_the_reference_guards_warns_and_the_boot_goes_on' (1000331) panicked at crates/loom-store/src/seed/tests.rs:580:60:
+== s33 the-boot-skips-the-auditor  file=crates/loom-store/src/seed.rs  filter=seed::tests
+-  let auditor_agent = setup::seed_auditor_agent(conn)?;
++  let auditor_agent: Option<String> = None;
+s33 KILLED ran=38 failed=1
+test seed::tests::two_boots_in_each_dev_state_seed_the_same_rows_and_the_second_writes_nothing ... FAILED
+test result: FAILED. 37 passed; 1 failed; 0 ignored; 0 measured; 618 filtered out; finished in 2.64s
+thread 'seed::tests::two_boots_in_each_dev_state_seed_the_same_rows_and_the_second_writes_nothing' (1002167) panicked at crates/loom-store/src/seed/tests.rs:563:9:
+  left: (1, 2, 5)
+ right: (1, 3, 5)
+== s34 the-boot-skips-the-base-snapshots  file=crates/loom-store/src/seed.rs  filter=seed::tests
+-  let profile_bases = profiles::seed_profile_base_snapshots(conn)?;
++  let profile_bases: Vec<String> = Vec::new();
+s34 SURVIVED ran=38
+== control (unmutated): loom-store tasks::tests  ran=22 failed=0
+== s35 a-card-insert-ignores-the-priority  file=crates/loom-store/src/tasks.rs  filter=tasks::tests
+-  "@priority": t.priority,
++  "@priority": "p0",
+s35 KILLED ran=22 failed=1
+test tasks::tests::an_inserted_card_reads_back_with_its_columns_stripped_text_and_the_default_version ... FAILED
+test result: FAILED. 21 passed; 1 failed; 0 ignored; 0 measured; 634 filtered out; finished in 0.26s
+thread 'tasks::tests::an_inserted_card_reads_back_with_its_columns_stripped_text_and_the_default_version' (1005522) panicked at crates/loom-store/src/tasks.rs:622:9:
+  left: ("a", 3.0, "p0")
+ right: ("a", 3.0, "p2")
+== s36 a-card-insert-keeps-control-bytes-in-the-title  file=crates/loom-store/src/tasks.rs  filter=tasks::tests
+-  "@title": strip_control_chars(&t.title),
++  "@title": t.title,
+s36 KILLED ran=22 failed=1
+test tasks::tests::an_inserted_card_reads_back_with_its_columns_stripped_text_and_the_default_version ... FAILED
+test result: FAILED. 21 passed; 1 failed; 0 ignored; 0 measured; 634 filtered out; finished in 0.29s
+thread 'tasks::tests::an_inserted_card_reads_back_with_its_columns_stripped_text_and_the_default_version' (1007082) panicked at crates/loom-store/src/tasks.rs:624:9:
+  left: "Pick\u{1b}[31m a goal\u{7}"
+ right: "Pick[31m a goal"
+== s37 a-card-insert-drops-the-position  file=crates/loom-store/src/tasks.rs  filter=tasks::tests
+-  "@position": t.position.0,
++  "@position": 0.0,
+s37 KILLED ran=22 failed=1
+test tasks::tests::an_inserted_card_reads_back_with_its_columns_stripped_text_and_the_default_version ... FAILED
+test result: FAILED. 21 passed; 1 failed; 0 ignored; 0 measured; 634 filtered out; finished in 0.25s
+thread 'tasks::tests::an_inserted_card_reads_back_with_its_columns_stripped_text_and_the_default_version' (1007638) panicked at crates/loom-store/src/tasks.rs:622:9:
+  left: ("a", 0.0, "p2")
+ right: ("a", 3.0, "p2")
+== control (unmutated): loom-contract agent_name  ran=14 failed=0
+== u01 the-suffix-walk-is-one-short  file=crates/loom-contract/src/agent_name.rs  filter=agent_name
+-  for n in start..start + AGENT_NAME_SUFFIX_LIMIT {
++  for n in start..start + AGENT_NAME_SUFFIX_LIMIT - 1 {
+u01 KILLED ran=14 failed=1
+test agent_name::tests::a_unique_name_refuses_an_empty_base_and_gives_up_after_the_suffix_limit ... FAILED
+test result: FAILED. 13 passed; 1 failed; 0 ignored; 0 measured; 243 filtered out; finished in 0.00s
+thread 'agent_name::tests::a_unique_name_refuses_an_empty_base_and_gives_up_after_the_suffix_limit' (1009448) panicked at crates/loom-contract/src/agent_name/tests.rs:117:5:
+  left: Err("no free name found for \"Scout\" after 100 numbered attempts")
+ right: Ok("Scout 101")
+== u02 the-unique-name-base-is-not-trimmed  file=crates/loom-contract/src/agent_name.rs  filter=agent_name
+-  let base = js_trim(base);
++  let base = base;
+u02 KILLED ran=14 failed=2
+test agent_name::tests::a_unique_name_is_always_numbered_and_skips_taken_names_and_slug_twins ... FAILED
+test agent_name::tests::a_unique_name_refuses_an_empty_base_and_gives_up_after_the_suffix_limit ... FAILED
+test result: FAILED. 12 passed; 2 failed; 0 ignored; 0 measured; 243 filtered out; finished in 0.00s
+thread 'agent_name::tests::a_unique_name_is_always_numbered_and_skips_taken_names_and_slug_twins' (1009813) panicked at crates/loom-contract/src/agent_name/tests.rs:106:5:
+  left: Ok("Scout  4")
+ right: Ok("Scout 4")
+thread 'agent_name::tests::a_unique_name_refuses_an_empty_base_and_gives_up_after_the_suffix_limit' (1009814) panicked at crates/loom-contract/src/agent_name/tests.rs:112:5:
+== u03 the-unique-name-walk-starts-at-one  file=crates/loom-contract/src/agent_name.rs  filter=agent_name
+-  for n in start..start + AGENT_NAME_SUFFIX_LIMIT {
++  for n in 1..1 + AGENT_NAME_SUFFIX_LIMIT {
+u03 KILLED ran=14 failed=2
+test agent_name::tests::a_unique_name_is_always_numbered_and_skips_taken_names_and_slug_twins ... FAILED
+test agent_name::tests::a_unique_name_refuses_an_empty_base_and_gives_up_after_the_suffix_limit ... FAILED
+test result: FAILED. 12 passed; 2 failed; 0 ignored; 0 measured; 243 filtered out; finished in 0.00s
+thread 'agent_name::tests::a_unique_name_is_always_numbered_and_skips_taken_names_and_slug_twins' (1010169) panicked at crates/loom-contract/src/agent_name/tests.rs:105:5:
+  left: Ok("Scout 1")
+ right: Ok("Scout 2")
+thread 'agent_name::tests::a_unique_name_refuses_an_empty_base_and_gives_up_after_the_suffix_limit' (1010170) panicked at crates/loom-contract/src/agent_name/tests.rs:115:5:
+== control (unmutated): loom-contract seed_text  ran=4 failed=0
+== t01 a-checklist-title-changes  file=crates/loom-contract/src/seed_text.json  filter=seed_text
+-  "Add your agents"
++  "Add your agent"
+t01 KILLED ran=4 failed=1
+test seed_text::tests::the_setup_checklist_is_the_five_cards_in_order ... FAILED
+test result: FAILED. 3 passed; 1 failed; 0 ignored; 0 measured; 253 filtered out; finished in 0.00s
+thread 'seed_text::tests::the_setup_checklist_is_the_five_cards_in_order' (1010854) panicked at crates/loom-contract/src/seed_text/tests.rs:33:5:
+  left: ["Pick what you want to build", "Create your first project", "Add your agent", "Choose your skills", "Spawn a manager and go"]
+ right: ["Pick what you want to build", "Create your first project", "Add your agents", "Choose your skills", "Spawn a manager and go"]
+== t02 the-migration-key-changes  file=crates/loom-contract/src/seed_text.json  filter=seed_text
+-  "migrationKey": "platform.promptStripPhaseNote"
++  "migrationKey": "platform.promptStripNote"
+t02 KILLED ran=4 failed=1
+test seed_text::tests::the_platform_agents_carry_their_prompts_and_the_refresh_table_maps_the_noted_text_to_the_clean_one ... FAILED
+test result: FAILED. 3 passed; 1 failed; 0 ignored; 0 measured; 253 filtered out; finished in 0.00s
+thread 'seed_text::tests::the_platform_agents_carry_their_prompts_and_the_refresh_table_maps_the_noted_text_to_the_clean_one' (1011187) panicked at crates/loom-contract/src/seed_text/tests.rs:42:5:
+  left: "platform.promptStripNote"
+ right: "platform.promptStripPhaseNote"
+== t03 a-platform-agent-is-bound-to-the-wrong-profile  file=crates/loom-contract/src/seed_text.json  filter=seed_text
+-  "profileName": "Platform-audit"
++  "profileName": "Platform-lead"
+t03 KILLED ran=4 failed=1
+test seed_text::tests::the_platform_agents_carry_their_prompts_and_the_refresh_table_maps_the_noted_text_to_the_clean_one ... FAILED
+test result: FAILED. 3 passed; 1 failed; 0 ignored; 0 measured; 253 filtered out; finished in 0.00s
+thread 'seed_text::tests::the_platform_agents_carry_their_prompts_and_the_refresh_table_maps_the_noted_text_to_the_clean_one' (1011525) panicked at crates/loom-contract/src/seed_text/tests.rs:44:5:
+  left: [("Platform Lead", "Platform-lead"), ("Platform Auditor", "Platform-lead")]
+ right: [("Platform Lead", "Platform-lead"), ("Platform Auditor", "Platform-audit")]
+EXIT-mutants=0
+EXIT=0

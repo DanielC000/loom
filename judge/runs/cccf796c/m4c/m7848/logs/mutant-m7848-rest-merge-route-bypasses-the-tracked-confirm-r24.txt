@@ -1,0 +1,15 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-b00b5f1ca9e987b5822cb372b87c1eb6383c5461-a6dc968e/packages/daemon/.judge-mutant-m7848-rest-merge-route-bypasses-the-tracked-confirm-r24/index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+FAIL  db-a-merge-through-the-rest-route-leaves-one-settled-pass-row-for-the-workers-merge-key  a worker merged only through the REST merge route has no pending_gate_ops row before the call and exactly one settled row with a pass verdict under its merge key after it, and the merge landed  (3 checks, 37547ms)
+        x (row) exactly one row exists under the worker's merge key, settled with a pass verdict (TS L109 to L111) -- expected [{"key":"merge:14311249-3f1a-4b1d-b38b-ef829da903ad","state":"settled","verdict":"pass"}] got []
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 3 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:239805) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] db-a-merge-through-the-rest-route-leaves-one-settled-pass-row-for-the-workers-merge-key: kept <home>/loom-judge/r-b00b5f1ca9e987b5822cb372b87c1eb6383c5461-a6dc968e/out-kept-failures-linux-m7848-rest-merge-route-bypasses-the-tracked-confirm-r24/db-a-merge-through-the-rest-route-leaves-one-settled-pass-row-for-the-workers-me-1797490935777.log
+
+EXIT=1

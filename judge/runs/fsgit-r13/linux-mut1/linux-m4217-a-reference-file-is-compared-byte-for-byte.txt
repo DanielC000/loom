@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=9042068KB min=2621440KB waited=0s at 2026-12-03T01:24:29.279Z
+OK   m4217-a-reference-file-is-compared-byte-for-byte  exit=1  killed (rule-3 confirmed) by skill-boot-advances-a-pristine-reference-file-with-a-backup-and-never-an-edited-binary-orphaned-or-line-ending-only-one: x (line endings) the CRLF copy of an LF shipped text is not rewritten, has no backup and reads with no update pending -- expected ["Line one.\r\nLine   18s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

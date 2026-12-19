@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m4225-the-drift-flag-compares-the-store-text-byte-for-byte",
+  "firstPass": "killed",
+  "scenario": "skill-publish-writes-the-store-text-over-a-bundled-asset-only-and-publish-and-reset-clear-the-drift-flag",
+  "check": "(drift) the skill is bundled and a line-ending and trailing-newline difference reads unedited -- expected [true,false] got [true,true]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(drift) the skill is bundled and a line-ending and trailing-newline difference reads unedited -- expected [true,false] got [true,true]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(drift) the skill is bundled and a line-ending and trailing-newline difference reads unedited -- expected [true,false] got [true,true]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-03T01:02:51.900Z"
+ }
+]

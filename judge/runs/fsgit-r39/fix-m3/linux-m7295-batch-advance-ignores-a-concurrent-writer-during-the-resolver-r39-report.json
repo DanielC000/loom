@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7295-batch-advance-ignores-a-concurrent-writer-during-the-resolver-r39",
+  "firstPass": "killed",
+  "scenario": "merge-batch-keeps-a-concurrent-watermark-when-its-first-sight-resolver-read-is-held-and-the-human-reset-lands-on-another-branch",
+  "check": "the watermark is exactly the concurrent winner's, not the batch's own {branch, tip} -- expected {\"branch\":\"winner\",\"sha\":\"9be66b17e88d1413cada546bfc5ef6b2907a40e9\"} got {\"branch\":\"master\",\"sha\":\"9be66b17e88d1413cada546bfc5ef6b2907a40e9\"}",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the watermark is exactly the concurrent winner's, not the batch's own {branch, tip} -- expected {\"branch\":\"winner\",\"sha\":\"a921f109f00385cea8c5c22c2f3394251fb5069f\"} got {\"branch\":\"master\",\"sha\":\"a921f109f00385cea8c5c22c2f3394251fb5069f\"}",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the watermark is exactly the concurrent winner's, not the batch's own {branch, tip} -- expected {\"branch\":\"winner\",\"sha\":\"bf6cf418c1bef2e76fb8f01cbf00404c63fb29aa\"} got {\"branch\":\"master\",\"sha\":\"bf6cf418c1bef2e76fb8f01cbf00404c63fb29aa\"}",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "70a3f6f62bb0134789a81917fa488d928d116445",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-13T11:02:01.666Z"
+ }
+]

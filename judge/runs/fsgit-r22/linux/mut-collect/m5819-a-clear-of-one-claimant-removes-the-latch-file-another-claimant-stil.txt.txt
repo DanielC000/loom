@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=10768692KB min=2621440KB waited=0s at 2026-12-07T03:54:19.884Z
+OK   m5819-a-clear-of-one-claimant-removes-the-latch-file-another-claimant-still-needs  exit=1  killed (rule-3 confirmed) by merge-quarantine-clear-of-one-of-two-missing-folders-sharing-a-torn-latch-keeps-the-file-and-both-return-on-a-restart-until-it-is-cleared-by-id: x (clear w2 alone) the answer says the shared latch is kept and names the other folder as still referencing it -- expected [true,true,["<home>/loom-ju  23s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

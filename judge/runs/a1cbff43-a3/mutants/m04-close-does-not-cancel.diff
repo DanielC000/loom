@@ -1,0 +1,12 @@
+diff --git a/crates/loom-gateway/src/listener/mod.rs b/crates/loom-gateway/src/listener/mod.rs
+index 339e3db78..3a8ea9fc4 100644
+--- a/crates/loom-gateway/src/listener/mod.rs
++++ b/crates/loom-gateway/src/listener/mod.rs
+@@ -64,7 +64,6 @@ pub struct Listener {
+ 
+ impl Listener {
+     pub async fn close(&self) {
+-        self.cancel.cancel();
+         self.tracker.close();
+         self.tracker.wait().await;
+     }

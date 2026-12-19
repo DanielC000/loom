@@ -1,0 +1,111 @@
+RAM-GATE FreePhysicalMemory=2369588KB min=524288KB waited=0s at 2026-12-06T02:01:19.496Z
+judgebox run, commit 64c678476b83c9a839acda17fc0c2881b0976cc9 tree 20dcbeb3176a11fed40b952fa98d60aa4bcffd9f (card d666500e, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 11281708 kB
+Diff in <home>/loom-judge/d666500e-fmt-2046/crates/loom-gateway/src/archive_routes/tests.rs:66:
+     assert_eq!(status, StatusCode::OK, "{row}");
+     let keys: Vec<&str> = row.as_object().unwrap().keys().map(String::as_str).collect();
+     assert_eq!(&keys[keys.len() - 4..], ["projectName", "agentName", "snapshotExists", "dispatchedBySessionId"], "{keys:?}");
+-    assert_eq!((&row["snapshotExists"], &row["projectName"], &row["agentName"]), (&json!(true), &json!("alpha-project"), &json!("builder")));
++    assert_eq!(
++        (&row["snapshotExists"], &row["projectName"], &row["agentName"]),
++        (&json!(true), &json!("alpha-project"), &json!("builder"))
++    );
+     assert_eq!(row["dispatchedBySessionId"], Value::Null, "no spawn event and no parent");
+     let (_, without) = r.call("GET", "/api/archived-sessions/a1", "").await;
+     assert_eq!(without["snapshotExists"], false);
+Diff in <home>/loom-judge/d666500e-fmt-2046/crates/loom-gateway/src/archive_routes/tests.rs:99:
+     assert_eq!(one("a2").await, "moved-to", "no event: the parent");
+     assert_eq!(one("a3").await, Value::Null);
+     let (_, page) = r.call("GET", &format!("/api/projects/{P}/archive"), "").await;
+-    let by_id: Vec<(&str, &Value)> = page["items"].as_array().unwrap().iter().map(|s| (s["id"].as_str().unwrap(), &s["dispatchedBySessionId"])).collect();
++    let by_id: Vec<(&str, &Value)> =
++        page["items"].as_array().unwrap().iter().map(|s| (s["id"].as_str().unwrap(), &s["dispatchedBySessionId"])).collect();
+     assert_eq!(by_id, [("a3", &Value::Null), ("a2", &json!("moved-to")), ("a1", &json!("original"))]);
+ }
+ 
+Diff in <home>/loom-judge/d666500e-fmt-2046/crates/loom-gateway/src/archive_routes/tests.rs:111:
+     assert_eq!(status, StatusCode::OK);
+     let keys: Vec<&str> = page.as_object().unwrap().keys().map(String::as_str).collect();
+     assert_eq!(keys, ["items", "total", "limit"]);
+-    assert_eq!((ids(&page), &page["total"], &page["limit"]), (vec!["a3", "a2", "a1"], &json!(3), &json!(100)), "live and other projects' rows are not here");
++    assert_eq!(
++        (ids(&page), &page["total"], &page["limit"]),
++        (vec!["a3", "a2", "a1"], &json!(3), &json!(100)),
++        "live and other projects' rows are not here"
++    );
+     let flags: Vec<bool> = page["items"].as_array().unwrap().iter().map(|s| s["snapshotExists"].as_bool().unwrap()).collect();
+     assert_eq!(flags, [true, false, false]);
+     let (status, body) = r.call("GET", "/api/projects/ghost/archive", "").await;
+Diff in <home>/loom-judge/d666500e-fmt-2046/crates/loom-gateway/src/archive_routes/tests.rs:171:
+     };
+     let every = all("").await;
+     assert_eq!((ids(&every), &every["total"], &every["limit"]), (vec!["b1", "a3", "a2", "a1"], &json!(4), &json!(100)));
+-    let snaps: Vec<(&str, bool)> = every["items"].as_array().unwrap().iter().map(|s| (s["id"].as_str().unwrap(), s["snapshotExists"].as_bool().unwrap())).collect();
++    let snaps: Vec<(&str, bool)> =
++        every["items"].as_array().unwrap().iter().map(|s| (s["id"].as_str().unwrap(), s["snapshotExists"].as_bool().unwrap())).collect();
+     assert_eq!(snaps, [("b1", true), ("a3", false), ("a2", false), ("a1", true)], "each project's own directory is read once");
+     let managers = all("?role=manager").await;
+     assert_eq!((ids(&managers), &managers["total"]), (vec!["a2"], &json!(1)));
+Diff in <home>/loom-judge/d666500e-fmt-2046/crates/loom-gateway/src/archive_routes.rs:68:
+             return HashSet::new();
+         }
+         let Ok(entries) = std::fs::read_dir(root.join(project_id)) else { return HashSet::new() };
+-        entries
+-            .flatten()
+-            .filter_map(|e| e.file_name().to_str().and_then(|n| n.strip_suffix(".jsonl")).map(str::to_owned))
+-            .collect()
++        entries.flatten().filter_map(|e| e.file_name().to_str().and_then(|n| n.strip_suffix(".jsonl")).map(str::to_owned)).collect()
+     }
+ 
+     /// Whether a snapshot exists for the session. False when either id is not one segment or the file resolves outside the root (a link out).
+Diff in <home>/loom-judge/d666500e-fmt-2046/crates/loom-gateway/src/preset_routes/tests.rs:50:
+     assert_eq!(order, ["two", "New"], "the list is ordered by position");
+     assert_eq!(r.call("DELETE", &format!("/api/preset-prompts/{id}"), "").await, (StatusCode::OK, json!({ "ok": true })));
+     assert_eq!(r.call("GET", "/api/preset-prompts", "").await.1.as_array().unwrap().len(), 1);
+-    assert_eq!(r.call("DELETE", &format!("/api/preset-prompts/{id}"), "").await, (StatusCode::OK, json!({ "ok": true })), "no 404 on a delete");
++    assert_eq!(
++        r.call("DELETE", &format!("/api/preset-prompts/{id}"), "").await,
++        (StatusCode::OK, json!({ "ok": true })),
++        "no 404 on a delete"
++    );
+ }
+ 
+ #[tokio::test]
+Diff in <home>/loom-judge/d666500e-fmt-2046/crates/loom-gateway/src/preset_routes/tests.rs:97:
+         assert_eq!((status, error(&body)), (StatusCode::BAD_REQUEST, "position must be a finite number"), "{position}");
+     }
+     let (status, body) = r.call("PUT", &path, r#"{"position":1e999}"#).await;
+-    assert_eq!((status, error(&body)), (StatusCode::BAD_REQUEST, "position must be a finite number"), "an Infinity the reference parses is refused as one");
++    assert_eq!(
++        (status, error(&body)),
++        (StatusCode::BAD_REQUEST, "position must be a finite number"),
++        "an Infinity the reference parses is refused as one"
++    );
+     let (_, unchanged) = r.call("GET", "/api/preset-prompts", "").await;
+     assert_eq!(unchanged[0], row, "a refused update writes nothing, the valid label before the bad position included");
+ }
+Diff in <home>/loom-judge/d666500e-fmt-2046/crates/loom-gateway/src/preset_routes/tests.rs:162:
+     .await;
+     assert_eq!(status, StatusCode::CREATED);
+     assert_eq!(keys(&fresh), ["id", "label", "prompt", "rationale", "status", "position", "createdAt", "updatedAt"]);
+-    assert_eq!((&fresh["label"], &fresh["rationale"], &fresh["status"]), (&json!("Ship it"), &json!("you keep typing it"), &json!("pending")));
++    assert_eq!(
++        (&fresh["label"], &fresh["rationale"], &fresh["status"]),
++        (&json!("Ship it"), &json!("you keep typing it"), &json!("pending"))
++    );
+     let (_, none) = post(&r, "/api/preset-prompt-suggestions", json!({ "label": "l", "prompt": "second", "rationale": null })).await;
+     assert_eq!(none["rationale"], Value::Null);
+     let (_, blank) = post(&r, "/api/preset-prompt-suggestions", json!({ "label": "l", "prompt": "third", "rationale": "   " })).await;
+Diff in <home>/loom-judge/d666500e-fmt-2046/crates/loom-gateway/src/preset_routes.rs:10:
+ use axum::Json;
+ use loom_contract::error::ErrorKind;
+ use loom_contract::number::js_trim;
+-use loom_contract::preset::{
+-    validate_preset_field, validate_preset_suggestion, PRESET_LABEL_MAX, PRESET_PROMPT_MAX,
+-};
++use loom_contract::preset::{validate_preset_field, validate_preset_suggestion, PRESET_LABEL_MAX, PRESET_PROMPT_MAX};
+ use loom_store::{Adopt, Dismiss, PresetPatch, Suggested};
+ use serde_json::{json, Map, Value};
+ 
+EXIT-fmt=1
+EXIT=1

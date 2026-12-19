@@ -1,0 +1,26 @@
+diff --git a/crates/loom/src/home_guard.rs b/crates/loom/src/home_guard.rs
+--- a/crates/loom/src/home_guard.rs
++++ b/crates/loom/src/home_guard.rs
+@@ -24,7 +24,7 @@ impl HomeGuard {
+     /// Blocking, like `HomePin::assert`.
+     pub fn assert(&self, stage: &'static str) -> Result<(), RealHomeRefused> {
+         match self.progress.pin() {
+-            Some(pin) => pin.assert(stage),
++            Some(pin) => pin.retaken().and_then(|fresh| fresh.assert(stage)),
+             None => Err(self.released(stage)),
+         }
+     }
+diff --git a/crates/loom/src/real_home.rs b/crates/loom/src/real_home.rs
+--- a/crates/loom/src/real_home.rs
++++ b/crates/loom/src/real_home.rs
+@@ -248,6 +248,10 @@ impl HomePin {
+         }
+     }
+
++    pub fn retaken(&self) -> Result<Self, RealHomeRefused> {
++        Self::take(&self.env, &self.lock, self.on_refusal.clone())
++    }
++
+     fn moved(env: &Env, stage: &'static str) -> RealHomeRefused {
+         Self::refused(env, RefusalKind::HomeMoved, stage)
+     }

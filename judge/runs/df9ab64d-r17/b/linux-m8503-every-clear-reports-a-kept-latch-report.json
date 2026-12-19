@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m8503-every-clear-reports-a-kept-latch",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-clear-of-a-latch-no-orphan-references-reports-no-kept-latch-and-no-reason",
+  "check": "(1) the clear lifts A and reports no kept latch, no co-occupant and no reason -- expected [true,true,[\"<home>/loom-judge/r-3ad1cd2ef4706e23ab152b4a16826ac2ea4fae59-4b08927f/t/ljr-Voko0P\"],false,[],null] got [true,true,[\"<home>/loom-judge/r-3ad1cd2ef4706e23ab152b4a16826ac2ea4fae59-",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) the clear lifts A and reports no kept latch, no co-occupant and no reason -- expected [true,true,[\"<home>/loom-judge/r-3ad1cd2ef4706e23ab152b4a16826ac2ea4fae59-4b08927f/t/ljr-torLOj\"],false,[],null] got [true,true,[\"<home>/loom-judge/r-3ad1cd2ef4706e23ab152b4a16826ac2ea4fae59-",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) the clear lifts A and reports no kept latch, no co-occupant and no reason -- expected [true,true,[\"<home>/loom-judge/r-3ad1cd2ef4706e23ab152b4a16826ac2ea4fae59-4b08927f/t/ljr-udHEvC\"],false,[],null] got [true,true,[\"<home>/loom-judge/r-3ad1cd2ef4706e23ab152b4a16826ac2ea4fae59-",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "05350fcd73a6905530e4b3854c1fcdc468371a02",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-18T00:21:33.408Z"
+ }
+]

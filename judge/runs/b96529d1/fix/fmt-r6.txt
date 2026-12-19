@@ -1,0 +1,18 @@
+RAM-GATE FreePhysicalMemory=2794076KB min=524288KB waited=1s at 2026-12-17T17:24:42.094Z
+DISK-FREE-KB 131917784
+MEM MemAvailable: 11405136 kB
++ cargo fmt --all --check
+Diff in <home>/loom-judge/r-b96529d1-r6/tree/crates/loom/src/start/tests.rs:339:
+     let handle = parts.ctx.registry().get("s1").expect("the started session is in the registry");
+     handle.mark_ready().await.unwrap();
+     handle.enqueue(Queued::new("go", Kind::Agent), false).await.unwrap();
+-    assert!(store.session_get("s1".to_owned()).await.unwrap().unwrap().busy, "the rising edge went through the run-end wrapper to the store");
++    assert!(
++        store.session_get("s1".to_owned()).await.unwrap().unwrap().busy,
++        "the rising edge went through the run-end wrapper to the store"
++    );
+ }
+ 
+ /// The draining token `main` passes (`stop.draining()`) reaches the recorder: an exit after it fires is the daemon's own and files no death. The row
+EXIT-fmt=1
+EXIT=1

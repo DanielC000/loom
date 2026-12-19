@@ -1,0 +1,15 @@
+sourceTree=e3b4224ad5341b04c1fbd201222dafa0025b0392
+snapshotTree=ef2075c6d92fb36b35890d1d752a34db3bc38652
+jobsPlanned=2
+mode=scenarios
+tag=r36-scn
+oses=windows,linux
+target=ts
+scenarios=boot-filed-first-sight-defer-notice-reaches-a-manager-that-is-live-at-boot-without-any-mcp-call-and-only-once,boot-reconcile-classifies-a-stopped-worktree-by-the-shape-of-its-git-status,boot-reconcile-keeps-a-clean-worktree-whose-dirty-tree-read-hangs-or-cannot-be-read
+coverage=PARTIAL, the listed scenarios only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+linux-scenarios	EXIT=0	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=e0ab522ae8a5ed57e27d2bd375902a0bfca9f4bc	run=49056416452.1
+windows-scenarios	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=e0ab522ae8a5ed57e27d2bd375902a0bfca9f4bc	run=49056416452.1

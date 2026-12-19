@@ -1,0 +1,23 @@
+{
+  "mode": "cargo",
+  "oses": ["windows", "linux"],
+  "packages": ["loom-engine", "loom"],
+  "testFilter": [
+    "claude_usage::tests::",
+    "rate_limit::tests::",
+    "usage::tests::"
+  ],
+  "expectTests": [
+    "claude_usage::tests::a_symlink_at_the_path_is_held_on_windows_even_when_it_points_at_a_regular_file",
+    "claude_usage::tests::a_dangling_symlink_is_held_on_windows_and_a_record_over_a_symlink_is_refused_and_its_target_untouched",
+    "claude_usage::tests::only_a_record_that_cannot_be_read_or_is_a_link_refuses_a_new_record",
+    "claude_usage::tests::a_hit_beyond_the_time_range_is_refused_and_the_record_is_left_as_it_was",
+    "rate_limit::tests::a_stop_aborts_a_pass_that_is_hung_in_the_host_once_the_grace_is_over",
+    "rate_limit::tests::a_stop_lets_a_pass_that_is_slow_but_finishing_complete_within_the_grace",
+    "rate_limit::tests::a_stop_during_a_pass_starts_no_further_session_and_lets_the_one_in_flight_finish",
+    "rate_limit::tests::the_first_pass_comes_one_interval_after_the_start_the_rest_no_sooner_and_a_cancel_ends_it"
+  ],
+  "expectOses": ["windows"],
+  "tag": "43808cfa-cargo-4",
+  "retention_days": 7
+}

@@ -1,0 +1,17 @@
+judge: target=unset elements=2 daemon=C:\hostedtoolcache\windows\node\22.23.5\x64\node.exe D:\a\loom\loom\packages\daemon\.judge-mutant-m7111-every-status-reads-as-work-r35\index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+FAIL  boot-reconcile-classifies-a-stopped-worktree-by-the-shape-of-its-git-status  after a restart, stopped workers with a tracked edit, a mixed tree or a tracked .claude edit keep their worktree; a clean one, a staged skill file or an untracked .claude path do not  (6 checks, 193612ms)
+        x the boot's worktree pass finished: the three clean workers' worktrees and then their merged branches are gone -- expected true got false
+        x the clean worker, the one with a staged skill file and the one with an untracked .claude path lose their directory and their branch -- expected [[false,false,false],[true,true,true]] got [[true,true,true],[false,false,false]]
+        x the retained list names exactly the three kept workers -- expected ["11f504af-37ac-44f3-af88-8d705f922a58","238fdd9a-cf2e-4351-8b25-0cf94a873122","4fe48242-c606-405c-9acf-bbf71f1602ff"] got ["11f504af-37ac-44f3-af88-8d705f922a58","238fdd9a-cf2e-4351-8b25-0cf94a873122","4fe48242-c606-405c-9acf-bbf71f1602ff","57e643c4-ca16-4400-9686-50331a53419e","7a0e55da-8720-4a6b-8a6d-9ab90d99c506","f7c64e13-920d-4710-83c6-b79cded70101"]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 6 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:8128) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] boot-reconcile-classifies-a-stopped-worktree-by-the-shape-of-its-git-status: kept D:\a\loom\loom\out-kept-failures\boot-reconcile-classifies-a-stopped-worktree-by-the-shape-of-its-git-status-1797089215691.log
+
+EXIT=1

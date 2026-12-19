@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7624-platform-prompt-migration-never-rewrites-a-prior-row-r23",
+  "firstPass": "killed",
+  "scenario": "db-platform-prompt-migration-refreshes-an-unedited-prior-prompt-leaves-an-edited-one-and-never-runs-twice",
+  "check": "(b) the unedited Lead prompt is refreshed to the seeded text, which carries no banned phrase -- expected [true,false] got [false,true]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(b) the unedited Lead prompt is refreshed to the seeded text, which carries no banned phrase -- expected [true,false] got [false,true]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(b) the unedited Lead prompt is refreshed to the seeded text, which carries no banned phrase -- expected [true,false] got [false,true]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "947d92d0ae4150b59fe9e5e96a94204f73c8c5c7",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-16T23:54:34.410Z"
+ }
+]

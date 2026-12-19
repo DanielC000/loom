@@ -1,0 +1,11 @@
+--- a/judge/ci/job-steps.mjs
++++ b/judge/ci/job-steps.mjs
+@@ -27,7 +27,7 @@
+     if (!rust) return [run];
+     return [
+       { log: log("-build"), runS: CARGO_BUILD_S, cmd: "cargo", args: ["build", "--locked", "--color", "never", "-p", "loom"], env: CARGO_ENV, stopOnFail: true },
+-      { ...run, env: { JUDGE_TARGET: "rust", JUDGE_DAEMON_CMD: JSON.stringify([rustBinary(root, platform)]) } },
++      { ...run, env: { JUDGE_DAEMON_CMD: JSON.stringify([rustBinary(root, platform)]) } },
+     ];
+   }
+   if (job.kind === "only") return [{ log: log(), runS: RUN_S, cmd: node, args: [judge("run.mjs"), "--jobs", filterJobs, "--filter", job.filter] }];

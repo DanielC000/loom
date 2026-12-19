@@ -1,0 +1,6 @@
+node v22.22.1
+git git version 2.34.1
+pnpm 10.6.4
+tip tree: 40d07fafacbd21230892c70d0ed83cb05e6b9c89 (git archive of 11589260d462d80aa4009beb3704fa4a7bfadbec, core.autocrlf=false core.eol=lf)
+whole-tree files carrying CR: 7
+install+build ok

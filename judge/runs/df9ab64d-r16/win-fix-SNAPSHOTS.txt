@@ -1,0 +1,4 @@
+tag	run	snapshot
+df9ab64d-r16fix-scenarios	50059101684	102beaabca304d36d09d83fad5d9b90fb0e19c03
+df9ab64d-r16fix-mutants	50059098240	944064c81e3bc1ae13498f8685d1493a54f6eba1
+# source: tip 08f88d5f1; windows scenarios 5/5 (51 checks, 0 skipped: usage ran for real); m8211-m8217 KILLED rule-3 windows; m00/m8210 green

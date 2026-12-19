@@ -1,0 +1,21 @@
+{
+  "mode": "mutants",
+  "oses": [
+    "windows"
+  ],
+  "mutants": [
+    "m4990-control-identity-task-claim-scenarios",
+    "m4991-restore-route-maps-no-claim-refusal-to-409",
+    "m4992-allow-superseded-lifts-the-task-claim",
+    "m4993-allow-superseded-lifts-the-claim-seen-by-seq",
+    "m4994-live-holder-reason-says-re-spawning",
+    "m4995-merge-in-flight-does-not-refuse-the-resume",
+    "m4996-merge-in-flight-reason-says-re-spawn",
+    "m4997-spawn-in-flight-does-not-refuse-the-resume",
+    "m4998-boot-fleet-resume-files-a-claim-refusal-as-a-failure",
+    "m4999-crash-recovery-counts-a-claim-refusal-as-a-failure",
+    "m5001-resuming-the-live-holder-is-not-a-no-op"
+  ],
+  "tag": "b69002d1-task-claim-r2",
+  "retention_days": 7
+}

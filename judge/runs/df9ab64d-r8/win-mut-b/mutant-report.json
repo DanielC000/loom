@@ -1,0 +1,178 @@
+[
+ {
+  "id": "m3010-released-readopt-ignores-a-stale-fingerprint",
+  "firstPass": "killed",
+  "scenario": "rest-released-skills-list-diff-and-readopt-a-hand-edited-doctrine-copy-and-refuse-a-stale-fingerprint-a-tracked-or-unverifiable-copy-and-a-junction-escape",
+  "check": "(6) a wrong fingerprint is a 409 that names the change and leaves the disk untouched -- expected [409,{\"error\":\"the on-disk copy has changed since you reviewed it — re-open the diff and try again\"},\"H",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(6) a wrong fingerprint is a 409 that names the change and leaves the disk untouched -- expected [409,{\"error\":\"the on-disk copy has changed since you reviewed it — re-open the diff and try again\"},\"H",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(6) a wrong fingerprint is a 409 that names the change and leaves the disk untouched -- expected [409,{\"error\":\"the on-disk copy has changed since you reviewed it — re-open the diff and try again\"},\"H",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "2bfdf504d1e69e2f5bbea6cb7f723c1f1592f0fc",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-27T14:12:42.641Z"
+ },
+ {
+  "id": "m3011-released-readopt-overwrites-a-git-tracked-copy",
+  "firstPass": "killed",
+  "scenario": "rest-released-skills-list-diff-and-readopt-a-hand-edited-doctrine-copy-and-refuse-a-stale-fingerprint-a-tracked-or-unverifiable-copy-and-a-junction-escape",
+  "check": "(8) a git-tracked edit reads tracked and the readopt is a 409 that names it, the disk untouched -- expected [\"tracked\",409,{\"error\":\"'orchestrate' at this project has at least one git-tracked file und",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(8) a git-tracked edit reads tracked and the readopt is a 409 that names it, the disk untouched -- expected [\"tracked\",409,{\"error\":\"'orchestrate' at this project has at least one git-tracked file und",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(8) a git-tracked edit reads tracked and the readopt is a 409 that names it, the disk untouched -- expected [\"tracked\",409,{\"error\":\"'orchestrate' at this project has at least one git-tracked file und",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "2bfdf504d1e69e2f5bbea6cb7f723c1f1592f0fc",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-27T14:12:42.641Z"
+ },
+ {
+  "id": "m3012-released-readopt-overwrites-an-unverifiable-copy",
+  "firstPass": "killed",
+  "scenario": "rest-released-skills-list-diff-and-readopt-a-hand-edited-doctrine-copy-and-refuse-a-stale-fingerprint-a-tracked-or-unverifiable-copy-and-a-junction-escape",
+  "check": "(9) a repo whose git state cannot be read reads unknown and the readopt is a 409 that says so, the disk untouched -- expected [\"unknown\",409,{\"error\":\"'orchestrate' at this project: could not verify w",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(9) a repo whose git state cannot be read reads unknown and the readopt is a 409 that says so, the disk untouched -- expected [\"unknown\",409,{\"error\":\"'orchestrate' at this project: could not verify w",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(9) a repo whose git state cannot be read reads unknown and the readopt is a 409 that says so, the disk untouched -- expected [\"unknown\",409,{\"error\":\"'orchestrate' at this project: could not verify w",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "2bfdf504d1e69e2f5bbea6cb7f723c1f1592f0fc",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-27T14:12:42.641Z"
+ },
+ {
+  "id": "m3013-released-diff-marks-every-file-as-differing",
+  "firstPass": "killed",
+  "scenario": "rest-released-skills-list-diff-and-readopt-a-hand-edited-doctrine-copy-and-refuse-a-stale-fingerprint-a-tracked-or-unverifiable-copy-and-a-junction-escape",
+  "check": "(4) the diff lists SKILL.md first as the only differing file and each other store file as equal -- expected [{\"path\":\"SKILL.md\",\"differs\":true},true,[\"SKILL.md\",\"references/deployed-instance-and-resta",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(4) the diff lists SKILL.md first as the only differing file and each other store file as equal -- expected [{\"path\":\"SKILL.md\",\"differs\":true},true,[\"SKILL.md\",\"references/deployed-instance-and-resta",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(4) the diff lists SKILL.md first as the only differing file and each other store file as equal -- expected [{\"path\":\"SKILL.md\",\"differs\":true},true,[\"SKILL.md\",\"references/deployed-instance-and-resta",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "2bfdf504d1e69e2f5bbea6cb7f723c1f1592f0fc",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-27T14:12:42.641Z"
+ }
+]

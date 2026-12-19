@@ -1,0 +1,16 @@
+judge: target=unset elements=2 daemon=/opt/hostedtoolcache/node/22.23.5/x64/bin/node <home>/work/loom/loom/packages/daemon/.judge-mutant-m8701-broken-spawn-holdoff-always-elapsed/index.js
+reference TS contract: primary main 011789bcace073c480903e597e6c820d759b50d5 (fix(orchestration): keep the parked notice for a resent wedged message), fork point 934382b4
+FAIL  mcp-never-started-worker-draws-no-broken-spawn-notice-before-the-holdoff-and-one-from-the-recheck-timer-after-it  a tasked worker with an established engine session and no completed turn that goes idle several times inside the first minute has exactly one never-started notice delivered to its manager, reporting at least the 60 s holdoff since the pty last started and drawn by the kickoff-confirm recheck timer (a timer-sourced escalation event)  (6 checks, 57407ms)
+        x (4) every never-started notice reports an age, and at least the 60 s holdoff since the pty last started -- [22]
+        x (4b) the notice came from the kickoff-confirm recheck timer: a timer-sourced kickoff_confirm_escalated event exists for the worker -- no timer-sourced event within 30 s of the notice
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 6 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries, 57 s wall
+
+--- stderr ---
+(node:3596) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] mcp-never-started-worker-draws-no-broken-spawn-notice-before-the-holdoff-and-one-from-the-recheck-timer-after-it: kept <home>/work/loom/loom/out-kept-failures-linux-m8701-broken-spawn-holdoff-always-elapsed/mcp-never-started-worker-draws-no-broken-spawn-notice-before-the-holdoff-and-one-1797685979484.log
+
+EXIT=1

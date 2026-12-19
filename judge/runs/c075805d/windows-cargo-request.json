@@ -1,0 +1,20 @@
+{
+  "mode": "cargo",
+  "oses": ["windows", "linux"],
+  "packages": ["loom-engine", "loom"],
+  "testFilter": ["claude_usage::tests::", "rate_limit::tests::", "usage::tests::"],
+  "expectTests": [
+    "claude_usage::tests::a_symlink_at_the_path_is_held_on_windows_even_when_it_points_at_a_regular_file",
+    "claude_usage::tests::a_dangling_symlink_is_held_on_windows_and_a_record_over_a_symlink_is_refused_and_its_target_untouched",
+    "claude_usage::tests::only_a_record_that_cannot_be_read_or_is_a_link_refuses_a_new_record",
+    "claude_usage::tests::a_record_that_cannot_be_read_within_bounds_is_kept_never_cleared",
+    "claude_usage::tests::a_hit_at_the_edge_of_the_time_range_drops_a_reset_the_range_cannot_hold",
+    "claude_usage::tests::a_symlink_at_the_path_is_kept_by_the_compare_and_clear_and_its_target_untouched",
+    "rate_limit::tests::a_failed_read_before_the_resume_leaves_the_park_in_place_so_the_next_tick_retries",
+    "rate_limit::tests::another_sessions_later_reset_survives_this_sessions_resume_and_files_no_latch_cleared",
+    "rate_limit::tests::a_no_reset_hit_merged_under_an_earlier_reset_is_held_until_its_own_window_ends"
+  ],
+  "expectOses": ["windows"],
+  "tag": "c075805d-cargo-2",
+  "retention_days": 7
+}

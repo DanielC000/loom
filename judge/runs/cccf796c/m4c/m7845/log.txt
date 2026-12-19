@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=10694808KB min=2621440KB waited=0s at 2026-12-17T07:01:08.006Z
+OK   m7845-skill-scan-runs-for-every-role-r24  exit=1  killed (rule-3 confirmed) by db-a-worker-spawned-over-skills-with-permission-frontmatter-gets-one-warning-naming-exactly-those-skills-and-fields: x the repo's manager session, which runs in the same skills, has no warning of its own -- expected 0 got 1  31s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

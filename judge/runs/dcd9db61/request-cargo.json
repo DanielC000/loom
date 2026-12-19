@@ -1,0 +1,14 @@
+{
+  "mode": "cargo",
+  "oses": ["windows", "linux"],
+  "packages": ["loom", "loom-store"],
+  "expectTests": [
+    "every_boot_that_fails_after_the_claim_has_freed_the_home_when_prepare_returns",
+    "a_boot_that_fails_after_the_claim_frees_the_home",
+    "a_boot_dropped_after_the_claim_frees_the_home",
+    "home_lock::tests::the_lock_is_released_when_its_holder_drops",
+    "home_lock::tests::a_second_holder_on_the_same_home_is_refused"
+  ],
+  "tag": "dcd9db61-cargo",
+  "retention_days": 7
+}

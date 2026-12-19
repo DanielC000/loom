@@ -1,0 +1,5 @@
+OK   m3030-reading-a-report-no-longer-drops-its-queued-copy  exit=1  killed (rule-3 confirmed) by report-nudge-held-for-a-busy-manager-is-dropped-when-it-reads-that-exact-report-and-not-an-unread-earlier-one: x (a) its copy left the queue and the earlier report's copy, the direction and the control's copy stayed -- expected [0,1,1,1] got [1,1,1,1]  471s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+
+EXIT=0 freeBefore=3404368

@@ -1,0 +1,3 @@
+[
+  {"id":"m7257","name":"a-null-minutes-is-accepted-by-wake-me","file":"crates/loom-mcp/src/wake_me.rs","old":"    minutes: Option<f64>,","new":"    _shifted: Option<f64>,\n    #[serde(default)]\n    minutes: Option<f64>,","crate":"loom-mcp","filter":"wake_me"}
+]

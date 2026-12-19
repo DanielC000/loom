@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=13483636KB min=2621440KB waited=5s at 2026-12-17T13:05:31.377Z
+OK   m8213-terminal-stop-runs-after-the-codex-dispatch  exit=1  killed (rule-3 confirmed) by rest-a-terminal-stop-on-a-codex-agent-session-is-refused-and-a-real-shell-still-stops: x (1) the codex session is not exited and its engine process is alive after the refused stop -- {"pid":5448}  22s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

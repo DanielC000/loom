@@ -1,0 +1,9 @@
+RAM-GATE FreePhysicalMemory=5055436KB min=524288KB waited=0s at 2026-12-18T00:01:12.048Z
+LANE-HELD lane 5 after 0s
+box-run: no mutant matches m8525
+tar: <home>/loom-judge/r-43e1d878635572dd0d4f867e5078b5085f9df86f-cf10542e/out: Cannot open: No such file or directory
+tar: Error is not recoverable: exiting now
+tar: This does not look like a tar archive
+tar: Exiting with failure status due to previous errors
+ssh-run: judge exit 2, logs NOT fetched, tree 43e1d878635572dd0d4f867e5078b5085f9df86f, kept $HOME/loom-judge/r-43e1d878635572dd0d4f867e5078b5085f9df86f-cf10542e on the box
+EXIT=2

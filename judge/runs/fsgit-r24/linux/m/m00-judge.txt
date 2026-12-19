@@ -1,0 +1,18 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-7954f6916181ed64eff753f0f1c7811658a348fe-fd109d42/packages/daemon/.judge-mutant-m00-control-identity/index.js
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+PASS  merge-quarantine-failed-migrate-keeps-the-stale-latch-as-owned-so-a-clear-by-its-id-keeps-it-and-a-restart-moves-it  a stale-key latch whose move to the new key could not be written is still listed, a clear by the stale file's id keeps it and names the project, and a restart then moves it  (6 checks, 3841ms)
+PASS  merge-quarantine-failed-migrate-then-a-clear-of-the-project-deletes-the-stale-latch-so-it-does-not-come-back  a stale-key latch whose move to the new key could not be written is deleted by a clear of its project, and nothing is armed after a restart  (5 checks, 3654ms)
+PASS  merge-quarantine-clear-by-path-of-one-of-two-missing-folders-sharing-a-torn-json-latch-reports-only-the-cleared-folder-as-lifted  a clear by path of one of two missing folders sharing a torn json latch file lists only that folder as lifted, never the one that still holds the file, and both folders are listed again with the same whole reason after a restart  (4 checks, 3719ms)
+PASS  merge-quarantine-clear-by-path-of-one-of-two-missing-folders-sharing-a-torn-tmp-latch-reports-only-the-cleared-folder-as-lifted  a clear by path of one of two missing folders sharing a torn tmp latch file lists only that folder as lifted, never the one that still holds the file  (1 checks, 2468ms)
+PASS  merge-quarantine-clear-by-path-of-one-of-two-missing-folders-sharing-a-torn-safety-tmp-latch-reports-only-the-cleared-folder-as-lifted  a clear by path of one of two missing folders sharing a torn safety-tmp latch file lists only that folder as lifted, never the one that still holds the file  (1 checks, 2361ms)
+PASS  merge-quarantine-clear-by-project-of-one-of-two-missing-folders-sharing-a-torn-latch-keeps-the-file-and-reports-only-the-cleared-folder-as-lifted  a clear by project of one of two missing folders sharing a torn latch file answers that the file is kept for the other, and lists only the cleared folder as lifted  (4 checks, 2692ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+6/6 scenarios green, 21 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:479453) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=0

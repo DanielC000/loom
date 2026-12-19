@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=13706788KB min=2621440KB waited=3s at 2026-12-04T18:27:32.481Z
+OK   m2194-the-sweep-marks-the-sibling-exited-without-stopping-its-engine  exit=1  killed (rule-3 confirmed) by db-a-recycle-retires-a-second-live-session-bound-to-the-same-task: x the sibling's engine process has ended, not only its row -- pid 9948  219s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

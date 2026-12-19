@@ -1,0 +1,90 @@
+[
+ {
+  "id": "m2163-the-late-range-replays-the-workers-own-merge-commits",
+  "firstPass": "killed",
+  "scenario": "merge-batch-retained-branch-late-revert-still-lands-after-the-worker-merged-main-into-it",
+  "check": "(older) the review's late-range subjects are the landing's: the revert and the new file's commit -- expected [\"feat(judge): late-revert\",\"feat(judge): late-z\"] got [\"feat(judge): late-revert\",\"feat(ju",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(older) the review's late-range subjects are the landing's: the revert and the new file's commit -- expected [\"feat(judge): late-revert\",\"feat(judge): late-z\"] got [\"feat(judge): late-revert\",\"feat(ju",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(older) the review's late-range subjects are the landing's: the revert and the new file's commit -- expected [\"feat(judge): late-revert\",\"feat(judge): late-z\"] got [\"feat(judge): late-revert\",\"feat(ju",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "13620a3c0692f3cb403329162a736c94a492c8c9",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T18:05:04.324Z"
+ },
+ {
+  "id": "m2164-a-held-branch-whose-ref-is-gone-is-released",
+  "firstPass": "killed",
+  "scenario": "merge-batch-keeps-reporting-a-retained-branch-held-after-its-branch-is-deleted-by-hand",
+  "check": "(gone) a hand-deleted branch does not release the hold: still reported held and not started -- expected [false,true,true] got [true,false,false]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(gone) a hand-deleted branch does not release the hold: still reported held and not started -- expected [false,true,true] got [true,false,false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(gone) a hand-deleted branch does not release the hold: still reported held and not started -- expected [false,true,true] got [true,false,false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "13620a3c0692f3cb403329162a736c94a492c8c9",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T18:05:04.324Z"
+ }
+]

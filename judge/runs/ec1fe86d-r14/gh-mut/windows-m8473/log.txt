@@ -1,0 +1,16 @@
+judge: target=unset elements=2 daemon=C:\hostedtoolcache\windows\node\22.24.0\x64\node.exe D:\a\loom\loom\packages\daemon\.judge-mutant-m8473-every-platform-lead-lineage-claims-the-plain-resume-doc\index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+FAIL  pty-platform-lead-lineages-each-get-their-own-resume-doc-in-their-first-turn-and-a-recycle-successor-keeps-it  the first Platform Lead the install runs is told the plain resume doc file, as is its recycle successor; a Lead started afterwards as a new lineage is told a file named after its own session, as is its successor, and neither names the other's  (7 checks, 39075ms)
+        x a Lead of a new lineage is told a file named after its own session and not the plain file -- expected [true,false] got [false,true]
+        x its recycle successor is told the same file, the handoff, and not the plain file -- expected [true,true,false] got [false,true,true]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 7 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:8644) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] pty-platform-lead-lineages-each-get-their-own-resume-doc-in-their-first-turn-and-a-recycle-successor-keeps-it: kept D:\a\loom\loom\out-kept-failures-windows-m8473-every-platform-lead-lineage-claims-the-plain-resume-doc\pty-platform-lead-lineages-each-get-their-own-resume-doc-in-their-first-turn-and-1797549943296.log
+
+EXIT=1

@@ -1,0 +1,7 @@
+--- a/crates/loom/src/rate_limit/watcher.rs
++++ b/crates/loom/src/rate_limit/watcher.rs
+@@ -135,3 +135,3 @@
+                 () = self.cancel.cancelled() => return,
+-                () = tokio::time::sleep(interval) => {}
++                () = tokio::time::sleep(std::time::Duration::from_millis(interval.as_millis() as u64 / 100)) => {}
+             }

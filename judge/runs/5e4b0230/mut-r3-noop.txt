@@ -1,0 +1,11 @@
+RAM-GATE FreePhysicalMemory=2826640KB min=524288KB waited=0s at 2026-12-09T12:57:05.973Z
+judgebox run, commit 9f079b82924b55a1a7712c201571bd438b7dd09b tree 99461186a738862bbd83322569e4e5e6fde79466 (card 5e4b0230, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout -k 30 7200 nice -n 10 node judge/runs/5e4b0230/mutate.mjs judge/runs/5e4b0230/mutants-r2-noop.json m6677
+MEM MemAvailable: 11187376 kB
+== control (unmutated): loom a_resume_that_arrives_while_the_first_is_still_starting  ran=1 failed=0
+== m6677 the-already-alive-no-op-ignores-a-starting-slot  file=crates/loom/src/resume.rs  filter=a_resume_that_arrives_while_the_first_is_still_starting
+-  if inner.start.registry().is_live_or_starting(&session.id) {
++  if inner.start.registry().is_reachable(&session.id) {
+m6677 SURVIVED ran=1
+EXIT-mutants=0
+EXIT=0

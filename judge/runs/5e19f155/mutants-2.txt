@@ -1,0 +1,18 @@
+RAM-GATE FreePhysicalMemory=6674884KB min=524288KB waited=0s at 2026-12-10T10:34:41.493Z
+judgebox run, commit 7a207540ce20da7ee026a20110bb411dbc640927 tree 51e4fcf17d778db46200c8bf8ed1b7b08d28bb1e (card 5e19f155, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3400 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/5e19f155/mutants.json m6801
+MEM MemAvailable: 10668688 kB
+== control (unmutated): loom-gateway lib secret_key_routes::tests::every_observation_is_one_store_job  ran=1 failed=0
+== m6801 an-observation-is-issued-as-two-store-jobs  file=crates/loom-gateway/src/secret_key_health.rs  filter=secret_key_routes::tests::every_observation_is_one_store_job
+-      let now = loom_store::iso_now();
++      let now = loom_store::iso_now();
+    let (second_path, second_now) = (key_path.clone(), now.clone());
+    let _ = store.secret_key_job(move |s| loom_keys::observe_key_health(s, &second_path, &second_now)).await;
+m6801 KILLED ran=1 failed=1
+test secret_key_routes::tests::every_observation_is_one_store_job_so_two_observers_cannot_both_raise ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 615 filtered out; finished in 0.03s
+thread 'secret_key_routes::tests::every_observation_is_one_store_job_so_two_observers_cannot_both_raise' (3168816) panicked at crates/loom-gateway/src/secret_key_routes/tests.rs:151:5:
+  left: (2, None)
+ right: (1, Some(Raised))
+EXIT-mutants=0
+EXIT=0

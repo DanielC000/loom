@@ -1,0 +1,114 @@
+[
+ {
+  "id": "m6906-a-failed-dirty-tree-read-reads-as-no-work-r34",
+  "firstPass": "killed",
+  "scenario": "boot-reconcile-keeps-a-clean-worktree-whose-dirty-tree-read-hangs-or-whose-gitdir-is-corrupt",
+  "check": "the retained list names the corrupt-gitdir worker (the hung worker's entry is classified again when read, and that read finds it clean) -- expected true got false",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the retained list names the corrupt-gitdir worker (the hung worker's entry is classified again when read, and that read finds it clean) -- expected true got false",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the retained list names the corrupt-gitdir worker (the hung worker's entry is classified again when read, and that read finds it clean) -- expected true got false",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "ea87ba03ccb4223d837ad5acb9d71770c924f39a",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-10T22:05:10.014Z"
+ },
+ {
+  "id": "m6907-a-timed-out-dirty-tree-read-reads-as-no-work-r34",
+  "firstPass": "survived",
+  "scenario": null,
+  "check": null,
+  "error": null,
+  "confirmation": null,
+  "judgeSha": "ea87ba03ccb4223d837ad5acb9d71770c924f39a",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-10T22:05:10.014Z"
+ },
+ {
+  "id": "m6908-a-non-timeout-dirty-tree-read-failure-reads-as-no-work-r34",
+  "firstPass": "killed",
+  "scenario": "boot-reconcile-keeps-a-clean-worktree-whose-dirty-tree-read-hangs-or-whose-gitdir-is-corrupt",
+  "check": "the retained list names the corrupt-gitdir worker (the hung worker's entry is classified again when read, and that read finds it clean) -- expected true got false",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the retained list names the corrupt-gitdir worker (the hung worker's entry is classified again when read, and that read finds it clean) -- expected true got false",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the retained list names the corrupt-gitdir worker (the hung worker's entry is classified again when read, and that read finds it clean) -- expected true got false",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "ea87ba03ccb4223d837ad5acb9d71770c924f39a",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-10T22:05:10.014Z"
+ },
+ {
+  "id": "m6909-the-outer-time-bound-on-the-dirty-tree-read-is-lifted-r34",
+  "firstPass": "survived",
+  "scenario": null,
+  "check": null,
+  "error": null,
+  "confirmation": null,
+  "judgeSha": "ea87ba03ccb4223d837ad5acb9d71770c924f39a",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-10T22:05:10.014Z"
+ }
+]

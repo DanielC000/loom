@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m3037-a-merge-review-drops-the-workers-queued-report-copies",
+  "firstPass": "killed",
+  "scenario": "worker-merge-review-alone-does-not-drop-the-report-copy-a-busy-manager-holds",
+  "check": "(a) the report copy is still queued after the review -- expected 1 got 0",
+  "error": "Error: timed out waiting for the held report reaching the woken manager |     at waitFor (fil<repo>/judge/lib/client.mjs:30:9) |     at async receivedThrough (fil<repo>/judge/scenarios/b1-idle-r5-purg",
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(a) the report copy is still queued after the review -- expected 1 got 0",
+     "error": "Error: timed out waiting for the held report reaching the woken manager |     at waitFor (fil<repo>/judge/lib/client.mjs:30:9) |     at async receivedThrough (fil<repo>/judge/scenarios/b1-idle-r5-purg"
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(a) the report copy is still queued after the review -- expected 1 got 0",
+     "error": "Error: timed out waiting for the held report reaching the woken manager |     at waitFor (fil<repo>/judge/lib/client.mjs:30:9) |     at async receivedThrough (fil<repo>/judge/scenarios/b1-idle-r5-purg"
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "0094b32527e269ddabe8eace4f42c7b8fdbfbe85",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T16:08:54.854Z"
+ }
+]

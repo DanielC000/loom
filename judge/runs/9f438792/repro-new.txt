@@ -1,0 +1,31 @@
+RAM-GATE FreePhysicalMemory=3076184KB min=524288KB waited=0s at 2026-12-17T15:20:35.218Z
+DISK-FREE-KB 99954064
+MEM MemAvailable: 10500356 kB
+== mode new (-x -m on the re-extract)
+-- variant 1: same crate
+    cargo: Compiling a v0.1.0 (<home>/loom-judge/9f438792-repro-new/tree/a)
+    cargo: Compiling b v0.1.0 (<home>/loom-judge/9f438792-repro-new/tree/b)
+step1 extract A, build -> clean b-word=b-orig
+    cargo: Dirty a v0.1.0 (<home>/loom-judge/9f438792-repro-new/tree/a): the file `a/src/lib.rs` has changed (1797520835.660592217s, 99650637ns after last build at 1797520835.560941580s)
+    cargo: Compiling a v0.1.0 (<home>/loom-judge/9f438792-repro-new/tree/a)
+    cargo: Dirty b v0.1.0 (<home>/loom-judge/9f438792-repro-new/tree/b): the dependency `a` was rebuilt
+    cargo: Compiling b v0.1.0 (<home>/loom-judge/9f438792-repro-new/tree/b)
+step2 mutate a, build -> mutant b-word=b-orig
+    cargo: Dirty a v0.1.0 (<home>/loom-judge/9f438792-repro-new/tree/a): the file `a/src/lib.rs` has changed (1797520835.781938919s, 105998724ns after last build at 1797520835.675940195s)
+    cargo: Compiling a v0.1.0 (<home>/loom-judge/9f438792-repro-new/tree/a)
+    cargo: Dirty b v0.1.0 (<home>/loom-judge/9f438792-repro-new/tree/b): the dependency `a` was rebuilt
+    cargo: Compiling b v0.1.0 (<home>/loom-judge/9f438792-repro-new/tree/b)
+step3 re-extract A, build -> clean b-word=b-orig
+-- variant 2: cross crate (after the re-extract only b is edited)
+    cargo: Dirty a v0.1.0 (<home>/loom-judge/9f438792-repro-new/tree/a): the file `a/src/lib.rs` has changed (1797520835.918591136s, 118652434ns after last build at 1797520835.799938702s)
+    cargo: Compiling a v0.1.0 (<home>/loom-judge/9f438792-repro-new/tree/a)
+    cargo: Dirty b v0.1.0 (<home>/loom-judge/9f438792-repro-new/tree/b): the dependency `a` was rebuilt
+    cargo: Compiling b v0.1.0 (<home>/loom-judge/9f438792-repro-new/tree/b)
+step4 mutate a, build -> mutant b-word=b-orig
+    cargo: Dirty a v0.1.0 (<home>/loom-judge/9f438792-repro-new/tree/a): the file `a/src/lib.rs` has changed (1797520836.061935547s, 1s after last build at 1797520835.937937040s)
+    cargo: Compiling a v0.1.0 (<home>/loom-judge/9f438792-repro-new/tree/a)
+    cargo: Dirty b v0.1.0 (<home>/loom-judge/9f438792-repro-new/tree/b): the dependency `a` was rebuilt
+    cargo: Compiling b v0.1.0 (<home>/loom-judge/9f438792-repro-new/tree/b)
+step5 re-extract A, edit only b, build -> clean b-word=b-edit
+EXIT=0
+EXIT=0

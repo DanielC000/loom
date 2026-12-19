@@ -1,0 +1,15 @@
+sourceTree=7ac6a46e96a7824365c931e934539dcbb95fd20c
+snapshotTree=c30867d97df4fb46ea8629455009fc9808c802cd
+jobsPlanned=2
+mode=scenarios
+tag=587f6103-scen
+oses=windows,linux
+target=rust
+scenarios=mcp-wake-me-echoes-the-server-clock
+coverage=PARTIAL, the listed scenarios only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+linux-scenarios	EXIT=0	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=88b8bc1721ef1b31068593ae71881a28100a6b23	run=48996834017.1
+windows-scenarios	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=88b8bc1721ef1b31068593ae71881a28100a6b23	run=48996834017.1

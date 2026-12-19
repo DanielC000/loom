@@ -1,0 +1,15 @@
+sourceTree=24fa72fcee1d1c04b0a2656ee62623f13f6b4060
+snapshotTree=abed78804183eb96909b7fc883a50080a71cae2e
+jobsPlanned=2
+mode=scenarios
+tag=r38-scn
+oses=windows,linux
+target=ts
+scenarios=landing-advances-the-watermark-when-the-repopath-is-rebound-to-its-trailing-separator-spelling-while-the-gate-runs,landing-first-sight-seeds-nothing-when-the-repopath-is-rebound-to-another-repo-while-the-gate-runs,merge-batch-advances-the-watermark-when-the-repopath-is-rebound-to-its-trailing-separator-spelling-while-the-gate-runs,merge-batch-first-sight-seeds-nothing-when-the-repopath-is-rebound-to-another-repo-while-the-gate-runs
+coverage=PARTIAL, the listed scenarios only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+linux-scenarios	EXIT=0	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=19748772a5d7ed8c6477bf231f706507045e8508	run=49078367797.1
+windows-scenarios	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=19748772a5d7ed8c6477bf231f706507045e8508	run=49078367797.1

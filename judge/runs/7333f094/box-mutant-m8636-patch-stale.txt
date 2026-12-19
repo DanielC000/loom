@@ -1,0 +1,11 @@
+RAM-GATE FreePhysicalMemory=27913024KB min=524288KB waited=0s at 2026-12-19T04:54:37.448Z
+# source sha (git get-tar-commit-id of the uploaded archive): 3ce811caa66e94c46a9aa113b217815a79830a61
+# leg: mutant  args: m8636-failed-write-leaves-its-temp.patch
+DISK-FREE-KB 132764584
+MEM MemAvailable: 11171056 kB
+error: patch failed: crates/loom-gateway/src/secret.rs:89
+error: crates/loom-gateway/src/secret.rs: patch does not apply
+PATCH-FAILED
+EXIT-mutant-m8636-failed-write-leaves-its-temp.patch=6
+EXIT=6
+EXIT=0

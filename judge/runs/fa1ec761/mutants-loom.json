@@ -1,0 +1,4 @@
+[
+  {"id":"m6419","name":"the-spawn-env-debug-prints-the-values","file":"crates/loom-engine/src/env.rs","old":".map(|(name, _)| name.as_str())","new":".map(|(_, value)| value.as_str())","crate":"loom","filter":"spawn_env::tests"},
+  {"id":"m6432","name":"a-dropped-unspawnable-entry-has-no-log-line","file":"crates/loom-engine/src/env_warnings.rs","old":"for key in &notes.dropped_invalid_session_env {","new":"for key in notes.dropped_invalid_session_env.iter().take(0) {","crate":"loom","filter":"spawn_env::tests"}
+]

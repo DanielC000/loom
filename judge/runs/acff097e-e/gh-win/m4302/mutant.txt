@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=13780336KB min=2621440KB waited=5s at 2026-12-04T17:51:11.307Z
+OK   m4302-batch-commit-latch-carries-no-op-id  exit=1  killed (rule-3 confirmed) by merge-quarantine-batch-candidate-commit-raise: x the latch carries the op id of the batch that raised it (pinned to primary 16a82d114, record 6f5a5505) -- expected "c48baf3c-b33d-49ca-9d75-30cea5dc  616s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

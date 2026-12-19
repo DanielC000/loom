@@ -1,0 +1,14 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  pty-held-fyi-rides-the-drained-turn-of-a-busy-manager-first-with-the-queued-text-last  a wake-parked idle notice held while the manager sleeps is carried, at the end of that turn, by the turn that drains the one line queued behind it, in one block ahead of that line  (9 checks, 52403ms)
+        x (drain) the drained turn carries the block, counting one notice, ahead of the queued line -- DRAIN-42996-mx0v4c6p-3
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 9 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:42996) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] pty-held-fyi-rides-the-drained-turn-of-a-busy-manager-first-with-the-queued-text-last: kept <home>\AppData\Local\Temp\judge-failures\pty-held-fyi-rides-the-drained-turn-of-a-busy-manager-first-with-the-queued-text-1795897712098.log
+
+EXIT=1

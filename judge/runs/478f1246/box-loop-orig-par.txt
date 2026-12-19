@@ -1,0 +1,17 @@
+RAM-GATE FreePhysicalMemory=3764092KB min=524288KB waited=1s at 2026-12-16T16:07:24.776Z
+judgebox run, commit d4a5118b9e8d5e3a30dc9df08338679f865230d9 (card 478f1246, leg loop par 200, --locked, nice 10, TMPDIR outside the checkout)
+/dev/nvme0n1p2  468G  327G  118G  74% /
+MEM MemAvailable: 11061804 kB
+bin=target/debug/deps/start_with-99c12d65182e45a4 nproc=12
+load pids: 1898322 1898323 1898324 1898325 1898326 1898327 1898328 1898329 1898330 1898331 1898332 1898333 1898334 1898335 1898336 1898337 1898338 1898339 1898340 1898341 1898342 1898343 1898344 1898345
+run 55.6 exit=101
+thread 'an_abandoned_successful_start_releases_its_child_on_a_blocking_thread' (1900198) panicked at crates/loom-session/tests/start_with.rs:570:5:
+assertion failed: start.as_mut().poll(&mut Context::from_waker(&waker)).is_pending()
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+run 111.1 exit=101
+thread 'an_abandoned_successful_start_releases_its_child_on_a_blocking_thread' (1902121) panicked at crates/loom-session/tests/start_with.rs:570:5:
+assertion failed: start.as_mut().poll(&mut Context::from_waker(&waker)).is_pending()
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+REDS=2 of 1600 runs mode=par
+EXIT-loop=0
+EXIT=0

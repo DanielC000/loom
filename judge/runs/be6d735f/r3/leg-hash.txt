@@ -1,0 +1,7 @@
+RAM-GATE FreePhysicalMemory=3529032KB min=524288KB waited=1s at 2026-12-05T15:27:30.850Z
+# source sha (git get-tar-commit-id of the uploaded archive): 3e50e4e49170879a1be52769b08a2e34fad5ab57
+# leg: hash  args: 
+# rustc 1.99.0 (b940084d7 2026-09-28)
+tree-hash-1 (sha1 of git ls-files -s): 636333b8a1c8e6879226c6ca8fbeb97f4caf63f4
+tree-hash-2 (sha256 of sorted per-file sha256 of crates/**/*.rs): 1b2f48b98eaf445f7b16547b2edd5c7874476be503c6d1058f6b33d67f9aa8af
+EXIT=0

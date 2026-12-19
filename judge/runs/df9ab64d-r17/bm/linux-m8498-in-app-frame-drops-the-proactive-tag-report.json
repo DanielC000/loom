@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m8498-in-app-frame-drops-the-proactive-tag",
+  "firstPass": "killed",
+  "scenario": "ws-companion-reply-in-a-daemon-started-heartbeat-turn-is-tagged-proactive-in-the-frame-and-the-history-and-an-owner-turn-reply-is-not",
+  "check": "(a) the frame of a reply given inside the heartbeat turn carries proactive true -- expected true got undefined",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(a) the frame of a reply given inside the heartbeat turn carries proactive true -- expected true got undefined",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(a) the frame of a reply given inside the heartbeat turn carries proactive true -- expected true got undefined",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "6420f8f912e45936e549f92384b0af28d6cc2aaa",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-17T23:59:51.541Z"
+ }
+]

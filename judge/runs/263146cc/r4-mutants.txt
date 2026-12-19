@@ -1,0 +1,14 @@
+RAM-GATE FreePhysicalMemory=3138292KB min=524288KB waited=0s at 2026-12-08T12:13:57.689Z
+judgebox run, commit 24cc971a38a4c8bb78513ba77ba0df3980b8cee9 tree a9225e25336f4dfe33849e2c52cbfb8defc46d45 (card 263146cc, leg mutants4, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/263146cc/mutants-r4.json m6465
+MEM MemAvailable: 11486492 kB
+== control (unmutated): loom session_recorder a_start_of_the_id_is_exit_pending_while_its_exit_write_is_still_queued  ran=1 failed=0
+== m6465 the-registry-treats-a-dead-session-with-a-pending-write-as-free  file=crates/loom-session/src/registry.rs  filter=a_start_of_the_id_is_exit_pending_while_its_exit_write_is_still_queued
+-  return Err(StartError::ExitPending(session_id.to_owned()))
++  {}
+m6465 KILLED ran=1 failed=1
+test a_start_of_the_id_is_exit_pending_while_its_exit_write_is_still_queued_and_the_live_row_is_the_last ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 13 filtered out; finished in 0.23s
+thread 'a_start_of_the_id_is_exit_pending_while_its_exit_write_is_still_queued_and_the_live_row_is_the_last' (3447234) panicked at crates/loom/tests/session_recorder.rs:215:5:
+EXIT-mutants4=0
+EXIT=0

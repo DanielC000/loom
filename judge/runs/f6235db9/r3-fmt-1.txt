@@ -1,0 +1,16 @@
+RAM-GATE FreePhysicalMemory=1509548KB min=524288KB waited=0s at 2026-12-08T08:36:45.429Z
+judgebox run, commit 63784616e61cdfda4a93504c1fca84642c6fc4bd tree d3961aef8bde1f6766ac408a0d2389436fe3babd (card f6235db9, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: cargo fmt --all -- --check
+MEM MemAvailable: 11382936 kB
+Diff in <home>/loom-judge/f6235db9-fmt-48529/crates/loom-session/src/registry.rs:113:
+     };
+     let cap_full = || {
+         let cap = claim.cap.as_ref()?;
+-        (cap_slots_in_use(sessions, &cap.manager_id) >= cap.limit)
+-            .then(|| ClaimRefused::cap_full(claim.mode, cap.limit))
++        (cap_slots_in_use(sessions, &cap.manager_id) >= cap.limit).then(|| ClaimRefused::cap_full(claim.mode, cap.limit))
+     };
+     type Check<'a> = &'a dyn Fn() -> Option<ClaimRefused>;
+     let in_order: [Check; 3] = match (claim.mode.is_resume(), claim.mode.cap_before_claim()) {
+EXIT-fmt=1
+EXIT=1

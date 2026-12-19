@@ -1,0 +1,3 @@
+OK   m1236-unstaged-edits-count-as-staged-dirt  exit=1  killed by merge-unstaged-edits-and-a-moved-submodule-never-block-a-landing-and-survive-a-conflict-cleanup: x (1) the landing succeeds -- expected true got false  123s
+
+1/1 mutants killed; 0 no-op rewrite(s) 0 green; control NOT green / not run

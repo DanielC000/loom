@@ -1,0 +1,15 @@
+judge: target=unset elements=2 daemon=/opt/hostedtoolcache/node/22.23.5/x64/bin/node <home>/work/loom/loom/packages/daemon/.judge-mutant-m8701-broken-spawn-holdoff-always-elapsed/index.js
+reference TS contract: primary main 011789bcace073c480903e597e6c820d759b50d5 (fix(orchestration): keep the parked notice for a resent wedged message), fork point 934382b4
+FAIL  mcp-worker-idle-at-turn-zero-draws-no-broken-spawn-notice-inside-the-holdoff-and-one-past-it  a tasked worker with an established engine session and no completed turn that goes idle several times inside the first minute draws no never-started notice for those edges, and exactly one, reporting at least the 60 s holdoff, once an edge lands past it  (5 checks, 27176ms)
+        x (4) that notice reports at least the 60 s holdoff since the pty last started -- [loom:worker-spawn-broken] worker 29a7ee79-456d-4c95-a8da-c00132e5aecc (task 16f1ba7d-cd7e-4623-a8f9-330f00ee3f77) went idle WITHOUT ever starting a turn (~22s 
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 5 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries, 27 s wall
+
+--- stderr ---
+(node:3603) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] mcp-worker-idle-at-turn-zero-draws-no-broken-spawn-notice-inside-the-holdoff-and-one-past-it: kept <home>/work/loom/loom/out-kept-failures-linux-m8701-broken-spawn-holdoff-always-elapsed/mcp-worker-idle-at-turn-zero-draws-no-broken-spawn-notice-inside-the-holdoff-and-1797679431903.log
+
+EXIT=1

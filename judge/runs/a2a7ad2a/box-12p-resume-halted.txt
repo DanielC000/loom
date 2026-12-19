@@ -1,0 +1,36 @@
+RAM-GATE FreePhysicalMemory=3927384KB min=524288KB waited=0s at 2026-12-17T21:38:30.637Z
+judgebox run, commit e020e62449d7a6193b9816db874c24ec9511e529 tree 3b2b0273e9725221c75859f2c139c69cac0a509e (card a2a7ad2a, leg resume-halted, fresh git archive via box-cargo-leg.sh, --locked, nice 10)
+DISK-FREE-KB 155085568
+MEM MemAvailable: 10665224 kB
+   Compiling loom-fspath v0.0.0 (<home>/loom-judge/a2a7ad2a-resume-halted-5981/crates/loom-fspath)
+   Compiling loom-pty v0.0.0 (<home>/loom-judge/a2a7ad2a-resume-halted-5981/crates/loom-pty)
+   Compiling loom-sqlite-handle v0.0.0 (<home>/loom-judge/a2a7ad2a-resume-halted-5981/crates/loom-sqlite-handle)
+   Compiling loom-authz v0.0.0 (<home>/loom-judge/a2a7ad2a-resume-halted-5981/crates/loom-authz)
+   Compiling loom v0.0.0 (<home>/loom-judge/a2a7ad2a-resume-halted-5981/crates/loom)
+   Compiling loom-contract v0.0.0 (<home>/loom-judge/a2a7ad2a-resume-halted-5981/crates/loom-contract)
+   Compiling loom-session v0.0.0 (<home>/loom-judge/a2a7ad2a-resume-halted-5981/crates/loom-session)
+   Compiling loom-skills v0.0.0 (<home>/loom-judge/a2a7ad2a-resume-halted-5981/crates/loom-skills)
+   Compiling loom-setup-host v0.0.0 (<home>/loom-judge/a2a7ad2a-resume-halted-5981/crates/loom-setup-host)
+   Compiling loom-store v0.0.0 (<home>/loom-judge/a2a7ad2a-resume-halted-5981/crates/loom-store)
+   Compiling loom-keys v0.0.0 (<home>/loom-judge/a2a7ad2a-resume-halted-5981/crates/loom-keys)
+   Compiling loom-engine v0.0.0 (<home>/loom-judge/a2a7ad2a-resume-halted-5981/crates/loom-engine)
+   Compiling loom-mcp v0.0.0 (<home>/loom-judge/a2a7ad2a-resume-halted-5981/crates/loom-mcp)
+   Compiling loom-gateway v0.0.0 (<home>/loom-judge/a2a7ad2a-resume-halted-5981/crates/loom-gateway)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 47.28s
+     Running unittests src/lib.rs (<home>/loom-judge/a2a7ad2a-target/debug/deps/loom-d4c6d81e9ff8f20a)
+
+running 8 tests
+test resume::tests::recycle_settle::halted::hand_back::a_store_fault_inside_a_recycle_answers_the_store_fault_through_the_tool ... ok
+test resume::tests::recycle_settle::halted::hand_back::a_reattempt_runs_on_a_tracked_task_that_a_stop_waits_for ... ok
+test resume::tests::recycle_settle::halted::hand_back::a_recycle_runs_on_a_tracked_task_that_a_stop_waits_for ... ok
+test resume::tests::recycle_settle::halted::hand_back::a_reattempt_whose_hand_back_marker_cannot_be_filed_answers_the_store_fault ... ok
+test resume::tests::recycle_settle::halted::hand_back::a_successor_brought_back_while_the_watch_waits_for_the_lineage_is_never_reclaimed ... ok
+test resume::tests::recycle_settle::halted::hand_back::an_already_retired_successor_of_a_dead_predecessor_with_an_unfinished_hand_back_is_reported ... ok
+test resume::tests::recycle_settle::halted::hand_back::a_hand_back_whose_completion_marker_cannot_be_filed_is_tried_again_and_files_everything_once ... ok
+test resume::tests::recycle_settle::halted::hand_back::the_watch_retries_a_refused_hand_back_marker_on_its_next_tick_and_files_everything_once ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 1300 filtered out; finished in 0.61s
+
+EXIT-resume-halted=0
+EXIT-leg-resume-halted=0
+EXIT=0

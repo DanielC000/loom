@@ -1,0 +1,12 @@
+{
+  "mode": "scenarios",
+  "oses": ["windows", "linux"],
+  "target": "rust",
+  "scenarios": [
+    "db-backup-b-the-periodic-snapshot-keeps-only-the-newest-by-modified-time-and-never-touches-another-file-and-is-off-when-disabled",
+    "db-backup-c-a-backup-directory-that-cannot-be-made-does-not-stop-the-daemon",
+    "shutdown-marker-records-an-intentional-stop-with-its-reason-and-pid-and-the-next-boot-consumes-any-marker-valid-or-not"
+  ],
+  "tag": "efa88b56-scenarios",
+  "retention_days": 7
+}

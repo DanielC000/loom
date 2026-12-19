@@ -1,0 +1,24 @@
+RAM-GATE FreePhysicalMemory=5154792KB min=524288KB waited=0s at 2026-12-06T16:30:36.645Z
+judgebox run, commit 62572140a5f69829137e48263f1e748790565e30 tree 0932840287e451884b5fa4200e07ba62033da26c (card 82301263, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 11439948 kB
+== control (unmutated): loom-mcp lib setup_tools::tests  ran=127 failed=0
+== m5649 create-vault-root-made-before-the-triple-check  file=crates/loom-mcp/src/setup_tools/project_writers.rs  filter=setup_tools::tests
+-                  if let Err(error) = self.triple_check(None, (repo.clone(), vault.clone(), Vec::new()), false).await? {
+                    return Ok(refusal(error));
+                }
+                if !vault.is_empty() {
+                    let root = vault.clone();
+                    on_pool(move || ensure_vault_root(Path::new(&root))).await?;
+                }
+
++                  if !vault.is_empty() {
+                    let root = vault.clone();
+                    on_pool(move || ensure_vault_root(Path::new(&root))).await?;
+                }
+                if let Err(error) = self.triple_check(None, (repo.clone(), vault.clone(), Vec::new()), false).await? {
+                    return Ok(refusal(error));
+                }
+
+m5649 BAD-SPEC old occurs 0 times
+EXIT-mutants=0
+EXIT=0

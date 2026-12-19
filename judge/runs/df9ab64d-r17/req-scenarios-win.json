@@ -1,0 +1,19 @@
+{
+  "mode": "scenarios",
+  "oses": [
+    "windows"
+  ],
+  "target": "ts",
+  "scenarios": [
+    "cli-start-detach-refuses-while-another-launcher-holds-the-start-guard-for-the-same-home-and-port",
+    "cli-start-detach-keys-the-start-guard-on-the-real-home-through-a-symlinked-ancestor-whether-or-not-the-home-exists",
+    "cli-start-detach-keys-the-start-guard-on-the-long-spelling-of-an-8dot3-short-home",
+    "rest-git-log-answers-a-commitless-repository-with-an-empty-list-under-a-foreign-host-locale",
+    "merge-quarantine-clear-of-one-of-two-folders-sharing-a-torn-latch-hands-back-the-other-with-a-route-by-the-latch-id-and-following-it-lifts-it",
+    "merge-quarantine-identity-clear-of-a-latch-strands-the-foreign-orphan-holding-its-token-and-says-so-and-clearing-the-orphan-directly-lifts-it",
+    "merge-quarantine-clear-of-a-latch-no-orphan-references-reports-no-kept-latch-and-no-reason",
+    "ws-companion-reply-in-a-daemon-started-heartbeat-turn-is-tagged-proactive-in-the-frame-and-the-history-and-an-owner-turn-reply-is-not"
+  ],
+  "tag": "r17-scenarios",
+  "retention_days": 7
+}

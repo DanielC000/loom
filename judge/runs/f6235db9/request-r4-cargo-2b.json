@@ -1,0 +1,17 @@
+{
+  "mode": "cargo",
+  "oses": ["windows", "linux"],
+  "packages": ["loom-session"],
+  "expectTests": [
+    "a_full_cap_gives_way_to_a_refusal_of_the_claims_facts",
+    "a_recycles_starting_successor_and_its_live_predecessor_are_one_cap_seat",
+    "a_recycle_with_a_start_in_flight_and_another_live_holder_names_the_live_holder",
+    "an_abandoned_successful_start_releases_its_child_on_a_blocking_thread",
+    "a_resume_in_prepare_holds_its_own_cap_seat",
+    "a_recycle_is_refused_while_its_predecessor_is_being_resumed",
+    "a_recycle_naming_its_own_id_holds_a_cap_seat_of_its_own",
+    "a_managers_resume_refused_for_a_merge_says_what_the_reference_says"
+  ],
+  "tag": "cargo-f6235db9-r4-2b",
+  "retention_days": 7
+}

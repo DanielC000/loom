@@ -1,0 +1,13 @@
+diff --git a/crates/loom-skills/src/inject/place.rs b/crates/loom-skills/src/inject/place.rs
+index ef7844ede..63fda99e9 100644
+--- a/crates/loom-skills/src/inject/place.rs
++++ b/crates/loom-skills/src/inject/place.rs
+@@ -157,7 +157,7 @@ impl Probe {
+     }
+ 
+     fn create_named(root: &HomeRoot, suffix: &mut dyn FnMut() -> String) -> Option<Self> {
+-        create_dir(root, &[PROBE_AREA]).ok()?;
++        fs::create_dir_all(root.join(PROBE_AREA)).ok()?;
+         for _ in 0..PROBE_ATTEMPTS {
+             let name = format!("loom-skill-wouldplace-{}", suffix());
+             match create_new_dir(root, &[PROBE_AREA, &name]) {

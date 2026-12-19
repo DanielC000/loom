@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m6234-an-already-landed-branch-takes-the-ordinary-path",
+  "firstPass": "killed",
+  "scenario": "merge-union-gate-finishes-an-already-landed-branch-without-a-union-merge-or-a-gate",
+  "check": "(D) main did not move and the configured gate never ran -- expected [\"82ab8da2fbd0ef7af62752d76f630c4a67752aaa\",false] got [\"82ab8da2fbd0ef7af62752d76f630c4a67752aaa\",true]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(D) main did not move and the configured gate never ran -- expected [\"9e91330ca0edfbbf1838ebc40d425786c6d43005\",false] got [\"9e91330ca0edfbbf1838ebc40d425786c6d43005\",true]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(D) main did not move and the configured gate never ran -- expected [\"515e64857251ea84374ca006919f876b44b9bffe\",false] got [\"515e64857251ea84374ca006919f876b44b9bffe\",true]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "73ef6b5e53f016d1b39350286a06e9851fa44835",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-08T03:48:39.344Z"
+ }
+]

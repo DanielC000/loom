@@ -1,0 +1,11 @@
+--- a/crates/loom/src/real_home.rs
++++ b/crates/loom/src/real_home.rs
+@@ -79,7 +79,7 @@
+     let identity_of = identity?;
+     let Some(mine) = identity_of(&env.home_raw) else {
+         // A UNC spelling that cannot be resolved cannot be vouched for either way; a local one behaves as before.
+-        return is_unc_spelling(&env.home_raw).then(|| refused(RefusalKind::Ambiguous(AmbiguousReason::UncUnresolvable)));
++        return None;
+     };
+     protected.iter().filter_map(|real| identity_of(real)).any(|theirs| mine.same_directory(&theirs)).then(|| refused(RefusalKind::RealHome))
+ }

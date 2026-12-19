@@ -1,0 +1,14 @@
+sourceTree=307957c32a2c6c89b2039e231b6db86ad2b62ecc
+completeness=UNCHECKED, a --tree run has no request to plan from
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+linux-m00-control-identity	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=0dfa117bff944487dbe996e27f30bc2ac9435614	run=unset.unset
+linux-m6494-a-restarted-daemon-does-not-treat-a-terminal-card-as-a-finished-merg	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=0dfa117bff944487dbe996e27f30bc2ac9435614	run=unset.unset
+linux-m6495-the-git-writer-commit-is-not-admitted-through-the-canonical-index-lo	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=0dfa117bff944487dbe996e27f30bc2ac9435614	run=unset.unset
+linux-m6496-the-git-writer-create-branch-is-not-admitted-through-the-canonical-i	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=0dfa117bff944487dbe996e27f30bc2ac9435614	run=unset.unset
+linux-m6497-the-batch-fast-forward-does-not-check-for-an-index-lock	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=0dfa117bff944487dbe996e27f30bc2ac9435614	run=unset.unset
+linux-m6498-the-worktree-cut-is-not-admitted-through-the-canonical-index-lock	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=0dfa117bff944487dbe996e27f30bc2ac9435614	run=unset.unset
+linux-m6499-the-batch-pin-follows-the-live-checkout-instead-of-the-watermark	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=0dfa117bff944487dbe996e27f30bc2ac9435614	run=unset.unset
+linux-m6500-the-worktrees-folder-is-nested-inside-the-daemon-home	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=0dfa117bff944487dbe996e27f30bc2ac9435614	run=unset.unset
+linux-m6501-control-identity-fsgit-r28-new-scenarios	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=0dfa117bff944487dbe996e27f30bc2ac9435614	run=unset.unset

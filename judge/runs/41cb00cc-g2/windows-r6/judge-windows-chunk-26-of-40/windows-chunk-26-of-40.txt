@@ -1,0 +1,74 @@
+RAM-GATE FreePhysicalMemory=13852300KB min=2621440KB waited=2s at 2026-12-03T09:51:54.612Z
+chunk 26/40: 28 of 1118 scenarios
+audit-surface-and-role-gate
+db-legacy-sessions-columns-migrate-in-place
+db-mainline-batch-landings-start-silent-and-alert-once-on-a-move-made-between-batches-with-a-trust-freeze
+db-scheduler-off-leaves-a-due-schedule-alone
+db-a-stored-message-without-a-route-key-is-redriven-as-a-plain-nudge
+db-a-a-held-message-redriven-into-an-idle-resumed-manager-is-resolved-at-once-and-not-redriven-by-the-next-boot
+merge-quarantine-boot-unions-a-registered-repository-latch-and-an-unresolvable-path-latch-that-both-claim-the-key-of-a-third-registered-repository-when-the-unresolvable-one-is-read-first
+skills-a-skill-added-mid-session-is-hidden-from-a-later-workers-worktree-and-git-never-stages-claudes-local-settings
+merge-batch-retained-branch-late-commit-main-changed-is-refused-by-name-and-one-main-already-made-lands-nothing
+merge-quarantine-clear-of-a-missing-repository-releases-its-latch-file-although-a-token-in-it-is-uncovered-while-a-real-repository-naming-its-key-stays-held
+idle-notice-of-a-usage-capped-worker-that-never-reported-reaches-its-manager-at-the-turn-end-the-cap-ended
+mcp-question-pull-drops-the-queued-answer-nudges-of-the-questions-it-consumes-and-keeps-every-other-queued-entry-while-a-lone-answer-nudge-is-delivered
+mcp-deferral-behind-a-request-marks-an-unfireable-one-stuck
+mcp-memory-write-refuses-control-bytes-in-every-free-text-field-and-keeps-tabs-and-newlines
+mcp-a-done-report-to-a-live-busy-manager-is-queued-and-files-no-wake-trigger
+pty-message-queued-behind-a-turn-and-a-human-line-typed-during-it-is-delivered-only-after-the-humans-own-turn-has-ended
+pty-composer-entries-queued-behind-a-busy-session-drain-as-one-turn-in-send-order
+pty-worker-redirect-writes-one-escape-to-a-busy-worker-and-none-to-an-idle-one-and-delivers-the-redirect-as-a-turn-either-way
+rest-sessionenv-claude-config-dir-and-dotted-keys-are-refused
+rest-proxy-listener-checks-host-origin-funnel-and-credential
+rest-transcript-classifies-tool-results-and-keeps-image-only-turns
+rest-usage-sessions-history-aggregates-the-exit-samples-by-project-agent-day-and-session-and-clamps-its-window
+contract-batch-landing-commit-messages
+e2e-fleet-requests-signal-push
+mcp-manager-surface
+worker-worktree-is-provisioned-per-worktree-without-secrets
+rest-orchestration-status
+tasks-vault-write-grant
+
+(node:1088) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  audit-surface-and-role-gate  an auditor session mounts exactly the audit tools, and no other role reaches the audit router  (12 checks, 28646ms)
+PASS  db-legacy-sessions-columns-migrate-in-place  a sessions table without context_exhausted_at, rate_limit_bailed_at, turn_seq, halted_recycle_pending_for and cut_base_sha opens in place: the new columns read null or 0 on the old rows, nothing else on them changes, a worker spawned afterwards records its cut base, and a further boot adds no column twice  (12 checks, 11084ms)
+        > callSettled b1-db-r16-batch.mjs:24<-b1-db-r16-batch.mjs:34 merge_batch: answered 5152ms
+        > callSettled b1-db-r16-batch.mjs:24<-b1-db-r16-batch.mjs:44 merge_batch: answered 5226ms
+        > callSettled b1-db-r16-batch.mjs:24<-b1-db-r16-batch.mjs:52 merge_batch: answered 4982ms
+        > callSettled b1-db-r16-batch.mjs:24<-b1-db-r16-batch.mjs:56 merge_batch: answered 5531ms
+PASS  db-mainline-batch-landings-start-silent-and-alert-once-on-a-move-made-between-batches-with-a-trust-freeze  a first batch files nothing and stores the landed tip, a worker's bare update-ref of main between batches gives the next batch exactly one move event carrying both evidences and one trust-freeze event with a nudge each while it still lands, and the batch after and one after a human commit file nothing  (13 checks, 194211ms)
+PASS  db-scheduler-off-leaves-a-due-schedule-alone  with the scheduler off (the judge's default) the status reports it, and a schedule that falls due while the daemon is up is neither fired nor given a manager nor rescheduled over two tick intervals after it fell due (the enabled sibling scenario, same cadence, fires it)  (3 checks, 38232ms)
+PASS  db-a-stored-message-without-a-route-key-is-redriven-as-a-plain-nudge  a queued message stored by an older release, with no route key at all, is handed to its recipient exactly once when the daemon boots over it, the recipient being resumed meanwhile, and its stored message is marked delivered  (1 checks, 16260ms)
+PASS  db-a-a-held-message-redriven-into-an-idle-resumed-manager-is-resolved-at-once-and-not-redriven-by-the-next-boot  a worker's report held behind a busy manager is handed to the manager once when the daemon crashes and restarts, the resumed manager takes it up at its turn boundary and its stored copy is marked delivered once, and a second crash and restart hands nothing over again and marks nothing again  (6 checks, 32515ms)
+PASS  merge-quarantine-boot-unions-a-registered-repository-latch-and-an-unresolvable-path-latch-that-both-claim-the-key-of-a-third-registered-repository-when-the-unresolvable-one-is-read-first  the latch of a registered repository x that names the key of another registered repository sub as a secondary, and the latch of a path that never resolves whose recorded key is sub's key too, read first, are joined at boot into one entry holding both tokens, which is of unknown provenance: a clear by id is refused, a clear by x's path lifts it, every latch file of it goes, and a later boot holds nothing  (6 checks, 9724ms)
+PASS  skills-a-skill-added-mid-session-is-hidden-from-a-later-workers-worktree-and-git-never-stages-claudes-local-settings  a user skill made after the manager started is delivered into a later worker's linked worktree and excluded through the repository's shared exclude file (the worktree has none of its own), the exclude file also names the local-settings file and the quarantine directory whatever skills exist, a file under that directory is ignored by git, and a local-settings file written afterwards is neither listed as untracked nor staged by git add -A while the repo's tracked settings file is left alone  (11 checks, 9359ms)
+        > callSettled b1-fsgit-r5-latelanding.mjs:30<-b1-fsgit-r5-latelanding.mjs:108 merge_batch: answered 5342ms
+        > callSettled b1-fsgit-r5-latelanding.mjs:30<-b1-fsgit-r5-latelanding.mjs:122 merge_batch: answered 5081ms
+PASS  merge-batch-retained-branch-late-commit-main-changed-is-refused-by-name-and-one-main-already-made-lands-nothing  when main edited the file a retained branch's late commit deletes, the review shows no late range and names the commit that does not apply, and the confirm is refused by name with main and the branch unchanged; when main itself deleted that file the review lists the late commit as empty on main with no diff and the confirm lands nothing  (15 checks, 108706ms)
+PASS  merge-quarantine-clear-of-a-missing-repository-releases-its-latch-file-although-a-token-in-it-is-uncovered-while-a-real-repository-naming-its-key-stays-held  a registered repository D whose folder is gone, read before a real repository Z whose latch names D's key in its list field, is held at its own latch beside Z's; once D's latch file also holds a token the daemon never read, a clear of D by its project or by its path still removes D's file, and after a restart Z is still held and D is not, as it is when D's file holds nothing uncovered  (18 checks, 4449ms)
+PASS  idle-notice-of-a-usage-capped-worker-that-never-reported-reaches-its-manager-at-the-turn-end-the-cap-ended  a worker that never reported and whose engine hit its usage cap is parked until the cap resets: its manager, asleep, is told once, when the turn the cap ended finished (the park lands after the turn ends); the whole run is under the daemon-wide usage latch the hook arms, which keeps the periodic watcher from walking any worker, so it says nothing of the watcher  (4 checks, 28084ms)
+PASS  mcp-question-pull-drops-the-queued-answer-nudges-of-the-questions-it-consumes-and-keeps-every-other-queued-entry-while-a-lone-answer-nudge-is-delivered  with a manager mid-turn, three answered questions each queue one nudge naming its title among a human entry, question_pull returns all three as consumed and leaves only the human entry queued, a repeat pull is empty, and a lone answer to an idle manager's question is delivered as a turn naming its title with nothing queued and pulled whole  (14 checks, 21252ms)
+PASS  mcp-deferral-behind-a-request-marks-an-unfireable-one-stuck  a card deferred until a request is answered reads stuck when that request was dismissed, never existed or is a notice, and not stuck while it is pending or once it is answered, and a gate-fail-naming deferral is never stuck even with a dismissed request's id as its key  (25 checks, 8133ms)
+PASS  mcp-memory-write-refuses-control-bytes-in-every-free-text-field-and-keeps-tabs-and-newlines  memory_write refuses an ESC, C0 or C1 byte in text, title, a tag, triggerGlob or a request id naming the field and the byte class but never echoing the content, writes nothing, answers a bad key with the slug rule instead, still accepts tab, newline and carriage return, and tells a refusal apart from a version conflict  (32 checks, 7743ms)
+PASS  mcp-a-done-report-to-a-live-busy-manager-is-queued-and-files-no-wake-trigger  a worker's done report whose manager is live and in the middle of a turn is answered queued, still moves the card to review and files no worker_report_undelivered event, the same report to an exited manager having filed one  (5 checks, 36334ms)
+PASS  pty-message-queued-behind-a-turn-and-a-human-line-typed-during-it-is-delivered-only-after-the-humans-own-turn-has-ended  a manager's message queued behind a worker's sleeping turn, after a human typed a sleeping line into its terminal, reaches the engine only once the human's own turn has ended  (8 checks, 44080ms)
+PASS  pty-composer-entries-queued-behind-a-busy-session-drain-as-one-turn-in-send-order  two messages typed into a busy session through the web composer's input route wait in its queue as two entries and reach the engine as ONE turn, in send order, joined by the visible separator bar  (14 checks, 23436ms)
+PASS  pty-worker-redirect-writes-one-escape-to-a-busy-worker-and-none-to-an-idle-one-and-delivers-the-redirect-as-a-turn-either-way  worker_redirect to a worker in a long turn writes exactly one bare ESC byte to its terminal and its redirect text is delivered once as a turn of its own after the interrupt settles, while a redirect to an idle worker writes no ESC and is delivered at once  (8 checks, 50346ms)
+PASS  rest-sessionenv-claude-config-dir-and-dotted-keys-are-refused  a sessionEnv key named CLAUDE_CONFIG_DIR or containing a dot, or an own __proto__ key, fails the whole config PATCH with a 400 naming the key and the reason, and nothing of that write is stored  (18 checks, 3217ms)
+PASS  rest-proxy-listener-checks-host-origin-funnel-and-credential  every request on the trusted-proxy listener is remote-class whatever its Host: the loopback secret is no credential and opens no write, a Host that is not the trusted entry (a loopback one, a trailing dot, userinfo, another or no port) is refused host-header-not-allowed, an Origin that is not the entry's own is refused cross-origin, an absent Origin passes with a token, a Funnel-fronted request is refused, and the same checks hold on a WebSocket upgrade  (27 checks, 2444ms)
+PASS  rest-transcript-classifies-tool-results-and-keeps-image-only-turns  a transcript route read classifies an engine-submitted tool_result as role tool_result and not user, keeps its body, renders an image-only human turn as an [image] placeholder, marks a tool_result with an image sub-block with [image], and pairs a tool_use with its tool_result through the same short correlation tag  (10 checks, 7572ms)
+PASS  rest-usage-sessions-history-aggregates-the-exit-samples-by-project-agent-day-and-session-and-clamps-its-window  after three sessions of two projects append usage lines to their own engine transcripts and exit, GET /api/usage/sessions/history reports each breakdown with its exact token sums, cost and cache hit ratio, counts a repeated message id once, ranks by cost, narrows to a project, answers an empty window with zeroed totals and a null ratio, and adds the task partition only for a project that exists  (21 checks, 15980ms)
+        > callSettled contract-landings.mjs:45<-runner.mjs:280 merge_batch: answered 5866ms
+PASS  contract-batch-landing-commit-messages  a batch landing keeps each branch's own commits, and the full message of every landed commit (the tip with its reserved trailers) is pinned  (3 checks, 50816ms)
+PASS  e2e-fleet-requests-signal-push  /ws/fleet pushes a contentless {t:questions} frame on a new Request and again when it is answered  (7 checks, 6412ms)
+PASS  mcp-manager-surface  a manager session mounts the orchestration router with its documented tool set  (5 checks, 12304ms)
+PASS  worker-worktree-is-provisioned-per-worktree-without-secrets  a fresh worker worktree installs the project's dependencies in itself through the lockfile's package manager and never receives a gitignored secret file  (16 checks, 18402ms)
+PASS  rest-orchestration-status  orchestration status and gate queue report an idle fresh daemon  (3 checks, 23ms)
+PASS  tasks-vault-write-grant  vault_write appears only under a profile that grants it, writes and commits a note inside the project's vault, and refuses escapes, backslashes, directories and a project with no vault  (15 checks, 18010ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+28/28 scenarios green, 332 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+CHUNK 26/40 EXIT=0
+EXIT=0

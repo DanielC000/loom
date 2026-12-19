@@ -1,0 +1,37 @@
+{
+  "isError": false,
+  "data": [
+    {
+      "id": "<id:1>",
+      "projectId": "<id:2>",
+      "name": "Contract Setup Agent",
+      "position": 0,
+      "profileId": null,
+      "endpoint": false
+    },
+    {
+      "id": "<id:3>",
+      "projectId": "<id:4>",
+      "name": "Platform",
+      "position": 0,
+      "profileId": "<id:5>",
+      "endpoint": false
+    },
+    {
+      "id": "<id:6>",
+      "projectId": "<id:4>",
+      "name": "Workspace Auditor",
+      "position": 1,
+      "profileId": "<id:7>",
+      "endpoint": false
+    },
+    {
+      "id": "<id:8>",
+      "projectId": "<id:4>",
+      "name": "Companion",
+      "position": 2,
+      "profileId": "<id:9>",
+      "endpoint": false
+    }
+  ]
+}

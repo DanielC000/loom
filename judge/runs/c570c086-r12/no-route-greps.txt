@@ -1,0 +1,115 @@
+# c570c086 round 12, row idle-watcher-mcp-silence.mjs: the greps that back the REASONED (not built) verdict. Coverage: packages/daemon/src (gateway/, mcp/, sessions/, pty/, orchestration/, db.ts, paths.ts, every other directory) and packages/shared/src (config.ts). Reference copy at the sha in judge/reference.json.
+## pattern A (an env knob for the silence floor, multiplier, confirmation gap or tick lag): LOOM_[A-Z_]*(SILENCE|STALE|CADENCE|LAG)[A-Z_]*
+packages/daemon/src/pty/host.ts:99: *  fedef6a0) so a hermetic test can shrink it BELOW `LOOM_CODEX_BUSY_STALE_MS` without inverting their real
+packages/daemon/src/pty/host.ts:103: *  the staleness window too, mirroring `CODEX_BUSY_STALE_MS`'s own `LOOM_CODEX_BUSY_STALE_MS` convention. */
+packages/daemon/src/pty/host.ts:133:const CODEX_BUSY_STALE_MS = Number(process.env.LOOM_CODEX_BUSY_STALE_MS) || 3_000;
+packages/daemon/src/pty/host.ts:143: * the per-attempt window (`LOOM_CODEX_BUSY_STALE_MS`).
+packages/daemon/src/pty/host.ts:2243:const FIRST_TURN_STALE_MS = Number(process.env.LOOM_FIRST_TURN_STALE_MS) || 30_000;
+(end of pattern A hits)
+## pattern B (any environment read inside the watcher): process.env in packages/daemon/src/orchestration/idle-watcher.ts
+(end of pattern B hits)
+## pattern C (the thresholds are module constants, not settings): MCP_SILENCE_[A-Z_]* *= 
+packages/daemon/src/orchestration/idle-watcher.ts:161:export const MCP_SILENCE_STALE_MULTIPLIER = 3;
+packages/daemon/src/orchestration/idle-watcher.ts:162:export const MCP_SILENCE_STALE_FLOOR_MS = 10 * 60_000;
+packages/daemon/src/orchestration/idle-watcher.ts:173:const MCP_SILENCE_ALL_SILENT_MAX_DORMANT_MINUTES = 120;
+packages/daemon/src/orchestration/idle-watcher.ts:178:export const MCP_SILENCE_LAG_MULTIPLIER = 3;
+## pattern D (a config key or HTTP/MCP surface that sets them): mcpSilence|mcp_silence|silenceFloor in gateway, mcp, shared config
+packages/shared/src/types.ts:1557:  | "mcp_silence_detected"
+packages/shared/src/types.ts:2528:  give_up_recovery_escalated: true, worker_stuck: true, mcp_silence_detected: true,
+(end of pattern D hits)
+## control 1 (pattern A's own shape finds a known-present env knob in the same coverage set): LOOM_[A-Z_]*(READY|IDLE)_[A-Z_]*MS
+packages/daemon/src/orchestration/gate-runner.ts:470:export const GATE_EXTEND_IDLE_MS = Number(process.env.LOOM_GATE_EXTEND_IDLE_MS) || 60_000;
+packages/daemon/src/pty/host.ts:158:export const CODEX_BOOT_READY_TIMEOUT_MS = Number(process.env.LOOM_CODEX_BOOT_READY_TIMEOUT_MS) || 45_000;
+packages/daemon/src/pty/host.ts:2161:export const READY_FALLBACK_MS = Number(process.env.LOOM_READY_FALLBACK_MS) || 20_000;
+packages/daemon/src/pty/host.ts:2177:export const READY_FALLBACK_ABSOLUTE_CEILING_MS = Number(process.env.LOOM_READY_FALLBACK_ABSOLUTE_CEILING_MS) || 45_000;
+## control 2 (pattern B's own shape finds a known-present env read in a sibling orchestration file): process.env in packages/daemon/src/orchestration/gate-runner.ts
+11: *  (applied last so it wins), MINUS the human-only real-home opt-in in every case spelling on win32 (a `{...process.env}`
+470:export const GATE_EXTEND_IDLE_MS = Number(process.env.LOOM_GATE_EXTEND_IDLE_MS) || 60_000;
+475:export const GATE_TIMEOUT_EXTEND_ENABLED = process.env.LOOM_GATE_TIMEOUT_EXTEND_ENABLED !== "0";
+
+## ROUND 12b ADDITIONS (card c570c086): the rest of the no-route coverage. Reference copy at the sha in judge/reference.json.
+## pattern E (event-detail writers of the silence event): mcp_silence_detected in packages/daemon/src and packages/shared/src
+packages/daemon/src/orchestration/idle-watcher.ts:98:   * the durable `mcp_silence_detected` event's `detail.notifiedParent`. Optional for the SAME reason as
+packages/daemon/src/orchestration/idle-watcher.ts:110:   * Returns `leadBoardTaskId` so the caller can record it in `mcp_silence_detected`'s own detail — the
+packages/daemon/src/orchestration/idle-watcher.ts:276:   * elsewhere (see `mcp_silence_detected`'s own doc, `packages/shared/src/types.ts`). Deleted once the
+packages/daemon/src/orchestration/idle-watcher.ts:1230:      kind: "mcp_silence_detected",
+packages/daemon/src/sessions/service.ts:14974:   * whether the nudge was accepted so the caller can record it in the durable `mcp_silence_detected`
+packages/daemon/src/sessions/service.ts:14988:   * UNCHANGED re-notify, to here, keyed off the durable `mcp_silence_detected` event history — so a
+packages/daemon/src/sessions/service.ts:14997:    // Reuse the latest still-open task THIS session's own prior mcp_silence_detected events filed —
+packages/daemon/src/sessions/service.ts:15002:      (e) => e.kind === "mcp_silence_detected" && typeof (e.detail as Record<string, unknown> | undefined)?.leadBoardTaskId === "string",
+packages/shared/src/types.ts:1557:  | "mcp_silence_detected"
+packages/shared/src/types.ts:2528:  give_up_recovery_escalated: true, worker_stuck: true, mcp_silence_detected: true,
+(end of pattern E hits)
+## pattern F (tool results and gateway answers that carry silence state): mcpSilence|silenceEpisode|staleRouters in packages/daemon/src/mcp and packages/daemon/src/gateway
+(end of pattern F hits)
+## pattern G (background watchers and tickers that construct or drive the IdleWatcher): new IdleWatcher( and idleWatchMs in packages/daemon/src and packages/shared/src
+packages/daemon/src/index.ts:1732:  const idleWatchMs = watchers.idleWatchMs;
+packages/daemon/src/index.ts:1733:  const idleWatcher = new IdleWatcher({
+packages/daemon/src/index.ts:1734:    db, pty, control, recycleRatio, intervalMs: idleWatchMs,
+packages/daemon/src/index.ts:1747:  console.log(`[boot] idle-manager watcher on (tick ${idleWatchMs}ms)`);
+packages/daemon/src/index.ts:1753:  const busyWorkerWatcher = new BusyWorkerWatcher({ db, pty, control, intervalMs: idleWatchMs });
+packages/daemon/src/index.ts:1755:  console.log(`[boot] busy-worker stuck watchdog on (tick ${idleWatchMs}ms)`);
+packages/daemon/src/index.ts:1763:  const worktreeVanishedWatcher = new WorktreeVanishedWatcher({ db, pty, control, intervalMs: idleWatchMs });
+packages/daemon/src/index.ts:1765:  console.log(`[boot] worktree-vanished watchdog on (tick ${idleWatchMs}ms)`);
+packages/daemon/src/index.ts:1771:  const resumeDocWatcher = new ResumeDocWatcher({ db, pty, intervalMs: idleWatchMs });
+packages/daemon/src/index.ts:1773:  console.log(`[boot] resume-doc-size watcher on (tick ${idleWatchMs}ms)`);
+packages/daemon/src/mcp/platform.ts:1045:  idleWatchMs: msBounded(PLATFORM_MS_BOUNDS.watchers.idleWatchMs),
+packages/daemon/src/orchestration/resume-doc-watcher.ts:16:  /** Tick cadence; defaults to 60s. Callers wire this to the resolved `idleWatchMs` cadence (no
+packages/shared/src/config.ts:460:    idleWatchMs: WATCHER_MS_BOUNDS,
+packages/shared/src/config.ts:1112:  idleWatchMs: number;
+packages/shared/src/config.ts:1979:    watchers: { contextWatchMs: 60000, idleWatchMs: 60000, rateLimitWatchMs: 60000, usagePollMs: 60000, wakeMs: 60000, schedulerMs: 60000, reconcileMs: 100
+packages/shared/src/config.ts:2370:      idleWatchMs: po?.watchers?.idleWatchMs ?? envWatcherIntervalMs("LOOM_IDLE_WATCH_INTERVAL_MS") ?? d.watchers.idleWatchMs,
+(end of pattern G hits)
+## pattern H (the LOOM_IDLE_WATCH_INTERVAL_MS claim: it is only the tick interval): LOOM_IDLE_WATCH_INTERVAL_MS and envWatcherIntervalMs
+packages/shared/src/config.ts:1111:  /** IdleWatcher tick (LOOM_IDLE_WATCH_INTERVAL_MS). Default 60000. */
+packages/shared/src/config.ts:2328:function envWatcherIntervalMs(name: string): number | undefined {
+packages/shared/src/config.ts:2369:      contextWatchMs: po?.watchers?.contextWatchMs ?? envWatcherIntervalMs("LOOM_CONTEXT_WATCH_INTERVAL_MS") ?? d.watchers.contextWatchMs,
+packages/shared/src/config.ts:2370:      idleWatchMs: po?.watchers?.idleWatchMs ?? envWatcherIntervalMs("LOOM_IDLE_WATCH_INTERVAL_MS") ?? d.watchers.idleWatchMs,
+packages/shared/src/config.ts:2371:      rateLimitWatchMs: po?.watchers?.rateLimitWatchMs ?? envWatcherIntervalMs("LOOM_RATE_LIMIT_WATCH_INTERVAL_MS") ?? d.watchers.rateLimitWatchMs,
+packages/shared/src/config.ts:2372:      usagePollMs: po?.watchers?.usagePollMs ?? envWatcherIntervalMs("LOOM_USAGE_POLL_INTERVAL_MS") ?? d.watchers.usagePollMs,
+packages/shared/src/config.ts:2373:      wakeMs: po?.watchers?.wakeMs ?? envWatcherIntervalMs("LOOM_WAKE_INTERVAL_MS") ?? d.watchers.wakeMs,
+packages/shared/src/config.ts:2374:      schedulerMs: po?.watchers?.schedulerMs ?? envWatcherIntervalMs("LOOM_SCHEDULER_INTERVAL_MS") ?? d.watchers.schedulerMs,
+packages/shared/src/config.ts:2375:      reconcileMs: po?.watchers?.reconcileMs ?? envWatcherIntervalMs("LOOM_RECONCILE_INTERVAL_MS") ?? d.watchers.reconcileMs,
+packages/shared/src/config.ts:2376:      snapshotMs: po?.watchers?.snapshotMs ?? envWatcherIntervalMs("LOOM_SNAPSHOT_INTERVAL_MS") ?? d.watchers.snapshotMs,
+packages/shared/src/config.ts:2377:      crashRecoveryWatchMs: po?.watchers?.crashRecoveryWatchMs ?? envWatcherIntervalMs("LOOM_CRASH_RECOVERY_WATCH_INTERVAL_MS") ?? d.watchers.crashRecovery
+packages/shared/src/config.ts:2378:      pollMs: po?.watchers?.pollMs ?? envWatcherIntervalMs("LOOM_POLL_INTERVAL_MS") ?? d.watchers.pollMs,
+(end of pattern H hits)
+## pattern I (constructor injection, IdleWatcherDeps: what a caller can inject): IdleWatcherDeps
+packages/daemon/src/orchestration/idle-watcher.ts:57:export interface IdleWatcherDeps {
+packages/daemon/src/orchestration/idle-watcher.ts:307:  constructor(private deps: IdleWatcherDeps) {}
+packages/daemon/src/orchestration/idle-watcher.ts:386:    // EventTriggerService already use (see IdleWatcherDeps' own doc) — defaults to the real awareness
+(end of pattern I hits)
+## control for pattern D (its own shape finds a known-present event kind name in the same coverage set): give_up_recovery_escalated
+packages/shared/src/types.ts:1496:  | "give_up_recovery_escalated"
+packages/shared/src/types.ts:2528:  give_up_recovery_escalated: true, worker_stuck: true, mcp_silence_detected: true,
+## control for pattern F (its own shape, in the same directories, finds a known-present tool-result field): neverCompletedTurn in packages/daemon/src/mcp and packages/daemon/src/gateway
+packages/daemon/src/mcp/orchestration.ts:3209:          // harness" instead of the ambiguous "not yet measured" a bare null (or `neverCompletedTurn`,
+packages/daemon/src/mcp/orchestration.ts:3212:          neverCompletedTurn: (w.turnSeq ?? 0) === 0,
+packages/daemon/src/mcp/orchestration.ts:3271:        neverCompletedTurn: true,
+## pattern I detail (the field names of IdleWatcherDeps, packages/daemon/src/orchestration/idle-watcher.ts lines 57 to the closing brace; none names a floor, multiplier, cadence or lag) and the real call site's arguments (index.ts)
+  db: Db;
+  pty: IdlePty;
+  resolveLinkedFixes?: (platformProjectId: string) => Promise<string[]>;
+  control: OrchestrationControl;
+  recycleRatio: number;
+  notifyIdleWorker: (workerSessionId: string) => IdleWorkerNotifyOutcome | void;
+  isWorkerStranded: (workerSessionId: string) => boolean;
+  notifyMcpSilenceParent?: (parentSessionId: string, text: string, taskId: string | null) => { notifiedParent: boolean }
+  notifyMcpSilenceLead?: (sessionId: string, text: string) => { leadNotified: boolean; leadBoardTaskId?: string };
+  intervalMs?: number;
+  isUsageLimited?: (now: Date, recencyWindowMs?: number) => boolean;
+}
+  const idleWatcher = new IdleWatcher({
+    db, pty, control, recycleRatio, intervalMs: idleWatchMs,
+    // Idle-WORKER coverage (board card b9d479b0): re-fire the SAME reconciled edge nudge periodically —
+    // never a second, drifted reconciliation (board card 99efaab3 requirement).
+    notifyIdleWorker: (workerSessionId) => sessions.notifyManagerOfIdleWorker(workerSessionId),
+    // Single-sources the SAME reconciliation for the manager loop's own idle message (CR blocker #2).
+    isWorkerStranded: (workerSessionId) => sessions.isWorkerGenuinelyStranded(workerSessionId),
+    // MCP-silence watchdog (card d1521fca) — a LIVE session's MCP traffic going quiet one-sidedly
+    // (worker shape) or entirely (manager/Lead shape). Delivery lives in SessionService (board task +
+    // durable nudge machinery); IdleWatcher owns only the classification + message text.
+    notifyMcpSilenceParent: (parentSessionId, text, taskId) => sessions.notifyMcpSilenceParent(parentSessionId, text, taskId),
+    notifyMcpSilenceLead: (sessionId, text) => sessions.notifyMcpSilenceLead(sessionId, text),
+  });
+  idleWatcher.start();

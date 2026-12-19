@@ -1,0 +1,12 @@
+After the collect commit (cc2f00af9), each run through judge/tools/gated-run.mjs:
+map-b1 --check: exit 0
+build-matrix --check: exit 0
+working-tree-eol-guard (non-fix): exit 0
+NUL-stripped privacy scan of judge/runs/587f6103 (35 files), matches per category:
+box home path: 0
+box login user as a whole word: 0
+Windows profile path: 0
+laptop LAN subnet: 0
+Same scan after the round 2 logs were added (51 files): all four categories 0.
+Same scan after the round 2 Windows collect (gh-cargo-2, 56 files): all four categories 0.
+Round 2 close, each through gated-run: check-row-notes, map-b1 --check, build-matrix --check, then the EOL guard (non-fix) last: results in the commit message.

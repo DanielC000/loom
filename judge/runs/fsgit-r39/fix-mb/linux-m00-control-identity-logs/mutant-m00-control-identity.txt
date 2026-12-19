@@ -1,0 +1,17 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-bebd96d2009f5021936ffb65fa0a31c828bf2761-0aba2268/packages/daemon/.judge-mutant-m00-control-identity/index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+margin: before the reset 0 ms after the read was held (the daemon's own bound on it is 10000 ms)
+margin: after the reset's answer 16 ms after the read was held (the daemon's own bound on it is 10000 ms)
+margin: before the release 17 ms after the read was held (the daemon's own bound on it is 10000 ms)
+landing verdict: {"merged":true}
+PASS  landing-files-nothing-off-the-old-watermark-when-a-human-reset-is-answered-during-its-held-facts-read  a landing whose facts read is held, with the tip moved by a bare ref write since the watermark, while the human reset is answered, files no alert and no nudge and leaves the adopted watermark  (12 checks, 44530ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+1/1 scenarios green, 12 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:1816318) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=0

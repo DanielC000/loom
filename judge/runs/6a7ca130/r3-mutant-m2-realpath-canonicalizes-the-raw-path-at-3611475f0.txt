@@ -1,0 +1,93 @@
+RAM-GATE FreePhysicalMemory=7765752KB min=524288KB waited=0s at 2026-12-16T06:44:56.224Z
+judgebox run, commit 3611475f0a6c64be1cf9c02f499d0b26aa5dafea tree f59cb6f5f4907dcc6fc9b7a52b5fa4eef6f4c4f1 (card 6a7ca130, leg mutant, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 11187388 kB
+patching file crates/loom-setup-host/src/project_validate/probe.rs
+Hunk #1 succeeded at 145 with fuzz 1.
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling stable_deref_trait v1.2.1
+   Compiling litemap v0.8.3
+   Compiling utf_types v1.0.0
+   Compiling writeable v0.6.4
+   Compiling icu_properties_data v2.4.0
+   Compiling utf8_iter v1.1.0
+   Compiling icu_normalizer_data v2.4.0
+   Compiling serde_core v1.0.229
+   Compiling smallvec v1.16.5
+   Compiling autocfg v1.5.1
+   Compiling zmij v1.0.23
+   Compiling num-traits v0.2.19
+   Compiling serde v1.0.229
+   Compiling syn v3.0.10
+   Compiling hashbrown v0.17.1
+   Compiling equivalent v1.0.3
+   Compiling percent-encoding v2.3.2
+   Compiling serde_json v1.0.154
+   Compiling unicode-general-category v1.1.0
+   Compiling indexmap v2.14.2
+   Compiling form_urlencoded v1.2.2
+   Compiling syn v2.0.119
+   Compiling foldhash v0.2.0
+   Compiling once_cell v1.21.4
+   Compiling itoa v1.0.19
+   Compiling synstructure v0.14.0
+   Compiling iana-time-zone v0.1.65
+   Compiling tinyvec v1.13.3
+   Compiling memchr v2.8.3
+   Compiling unicode-normalization v0.1.24
+   Compiling zerofrom-derive v0.1.8
+   Compiling yoke-derive v0.8.4
+   Compiling zerovec-derive v0.11.7
+   Compiling zerofrom v0.1.8
+   Compiling displaydoc v0.2.7
+   Compiling yoke v0.8.4
+   Compiling serde_derive v1.0.229
+   Compiling zerovec v0.11.9
+   Compiling zerotrie v0.2.5
+   Compiling tinystr v0.8.5
+   Compiling icu_locale_core v2.4.0
+   Compiling potential_utf v0.1.6
+   Compiling icu_collections v2.4.0
+   Compiling icu_provider v2.4.0
+   Compiling tracing-attributes v0.1.31
+   Compiling chrono v0.4.45
+   Compiling icu_properties v2.4.0
+   Compiling icu_normalizer v2.4.0
+   Compiling tracing-core v0.1.36
+   Compiling idna_adapter v1.2.2
+   Compiling idna v1.1.0
+   Compiling pin-project-lite v0.2.17
+   Compiling tracing v0.1.44
+   Compiling loom-fspath v0.0.0 (<home>/loom-judge/6a7ca130-mutant-3503/crates/loom-fspath)
+   Compiling url v2.5.8
+   Compiling loom-contract v0.0.0 (<home>/loom-judge/6a7ca130-mutant-3503/crates/loom-contract)
+   Compiling loom-setup-host v0.0.0 (<home>/loom-judge/6a7ca130-mutant-3503/crates/loom-setup-host)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 10.89s
+     Running unittests src/lib.rs (target/debug/deps/loom_setup_host-5f097ac29f8cf1ce)
+
+running 13 tests
+test project_validate::probe::tests::a_dot_git_directory_with_its_own_commondir_is_refused ... ok
+test project_validate::probe::tests::a_dot_git_file_is_a_pointer_not_a_toplevel ... ok
+test project_validate::probe::tests::a_dot_dot_after_a_symlink_follows_the_link_off_windows ... ok
+test project_validate::probe::tests::a_verbatim_prefix_is_dropped_the_way_node_reports_a_real_path ... ok
+test project_validate::probe::tests::a_path_that_is_not_a_real_directory_has_no_trusted_toplevel ... ok
+test project_validate::probe::tests::a_walk_that_reaches_the_filesystem_root_finds_no_toplevel ... ok
+test project_validate::probe::tests::a_symlinked_dot_git_is_refused ... ok
+test project_validate::probe::tests::is_dir_follows_the_filesystem_and_refuses_a_file_a_missing_path_and_an_empty_one ... ok
+test project_validate::probe::tests::realpath_resolves_what_exists_and_has_no_verbatim_prefix ... ok
+test project_validate::probe::tests::the_trusted_toplevel_is_the_first_directory_up_that_holds_a_plain_dot_git ... ok
+test project_validate::probe::tests::the_git_dir_itself_is_not_inside_a_work_tree ... ok
+test project_validate::probe::tests::the_toplevel_of_a_subdirectory_is_the_repo_root_and_a_plain_directory_has_none ... ok
+test project_validate::probe::tests::a_git_work_tree_is_a_repo_and_nothing_else_is ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 72 filtered out; finished in 0.04s
+
+   Doc-tests loom_setup_host
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+MUTANT mutant-m2-realpath-canonicalizes-the-raw-path.patch SURVIVED
+EXIT=1

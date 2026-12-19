@@ -1,0 +1,7 @@
+OK   m2318-control-identity-rest-r5-scenarios  exit=0  (control: must be green)  82s
+OK   m2328-idle-report-surfaces-the-episode-every-park  exit=1  killed (rule-3 confirmed) by rest-owner-message-episode-opens-on-the-composer-surfaces-once-at-park-and-is-closed-by-a-disposition: x (S3) a second park with no new owner message surfaces nothing -- expected true got false  88s
+OK   m2329-working-report-surfaces-the-episode  exit=1  killed (rule-3 confirmed) by rest-owner-message-episode-opens-on-the-composer-surfaces-once-at-park-and-is-closed-by-a-disposition: x (S6) working neither surfaces the episode -- expected true got false  52s
+OK   m2353-idle-report-audit-carries-the-raw-excerpt  exit=1  killed (rule-3 confirmed) by rest-owner-message-episode-opens-on-the-composer-surfaces-once-at-park-and-is-closed-by-a-disposition: x (S8) the audit row for that report carries the excerpt's length and age and never its text -- expected [1,15,0,false] got [1,15,0,true]  52s
+OK   m2371-waiting-report-audit-carries-the-raw-excerpt  exit=1  killed (rule-3 confirmed) by rest-owner-message-episode-opens-on-the-composer-surfaces-once-at-park-and-is-closed-by-a-disposition: x (S8) across every idle_report audit row of this manager, whatever its state, none carries any owner text, the 400 character one included -- expected  53s
+
+4/4 mutants killed (rule-3 confirmed) [4 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control green; 0 skipped (platform), 0 skipped (requirement)

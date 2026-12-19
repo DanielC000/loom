@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7018-an-unflagged-same-route-rebind-gains-the-flag",
+  "firstPass": "killed",
+  "scenario": "db-companion-a-same-route-rebind-keeps-a-planted-non-private-flag-and-a-changed-route-clears-it",
+  "check": "(control) an unflagged binding re-bound to the same route stays unflagged -- expected [false,201,[\"444444444\",\"dm\",false],[\"444444444\",\"dm\",false]] got [false,201,[\"444444444\",\"dm\",true],[\"444444444\",\"dm\",true]]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(control) an unflagged binding re-bound to the same route stays unflagged -- expected [false,201,[\"444444444\",\"dm\",false],[\"444444444\",\"dm\",false]] got [false,201,[\"444444444\",\"dm\",true],[\"444444444\",\"dm\",true]]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(control) an unflagged binding re-bound to the same route stays unflagged -- expected [false,201,[\"444444444\",\"dm\",false],[\"444444444\",\"dm\",false]] got [false,201,[\"444444444\",\"dm\",true],[\"444444444\",\"dm\",true]]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "ab5cccbad3e83d08801bf9733042347e46fb1ddd",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-12T04:43:38.898Z"
+ }
+]

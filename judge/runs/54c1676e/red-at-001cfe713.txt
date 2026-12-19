@@ -1,0 +1,154 @@
+=== MUTANT env-ban-all-six-methods
+--- diff
+diff -ru <home>/loom-judge/r-54c1676e-<rand>/crates/loom/src/lib.rs <home>/loom-judge/r-54c1676e-<rand>-red/crates/loom/src/lib.rs
+--- <home>/loom-judge/r-54c1676e-<rand>/crates/loom/src/lib.rs	2026-12-04 04:16:02.000000000 +0100
++++ <home>/loom-judge/r-54c1676e-<rand>-red/crates/loom/src/lib.rs	2026-12-04 04:16:50.428106923 +0100
+@@ -2,6 +2,7 @@
+ 
+ pub mod boot;
+ pub mod env;
+-mod knobs;
++mod knobs;
++mod seed;
+ 
+ pub use knobs::Knobs;
+Only in <home>/loom-judge/r-54c1676e-<rand>-red/crates/loom/src: seed.rs
+--- run: cargo clippy -p loom --all-targets -- -D warnings
+error: function `seeded` is never used
+error: use of a disallowed method `std::env::var`
+  = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#disallowed_methods
+  = note: `-D clippy::disallowed-methods` implied by `-D warnings`
+  = help: to override `-D warnings` add `#[allow(clippy::disallowed_methods)]`
+error: use of a disallowed method `std::env::var_os`
+  = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#disallowed_methods
+error: use of a disallowed method `std::env::vars`
+  = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#disallowed_methods
+error: use of a disallowed method `std::env::vars_os`
+  = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#disallowed_methods
+error: use of a disallowed method `std::env::set_var`
+  = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#disallowed_methods
+error: use of a disallowed method `std::env::remove_var`
+  = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#disallowed_methods
+error: could not compile `loom` (lib) due to 7 previous errors
+error: could not compile `loom` (lib test) due to 7 previous errors
+EXIT=101 mutant env-ban-all-six-methods
+=== MUTANT manifest-row-removed
+--- diff
+diff -ru <home>/loom-judge/r-54c1676e-<rand>/crates/loom/tests/env-vars.tsv <home>/loom-judge/r-54c1676e-<rand>-red/crates/loom/tests/env-vars.tsv
+--- <home>/loom-judge/r-54c1676e-<rand>/crates/loom/tests/env-vars.tsv	2026-12-04 04:16:02.000000000 +0100
++++ <home>/loom-judge/r-54c1676e-<rand>-red/crates/loom/tests/env-vars.tsv	2026-12-04 04:16:57.302810574 +0100
+@@ -35,7 +35,6 @@
+ LOOM_COMPANION_SESSION_ID	later	P8-10 companion: single-companion bootstrap config read by readCompanionConfig; the companion card adds the Env field with its trim rules
+ LOOM_CONTEXT_WATCH_INTERVAL_MS	read	Env.layer (loom-contract EnvLayer): the config layer between the platform default and the override
+ LOOM_CRASH_RECOVERY_WATCH_INTERVAL_MS	read	Env.layer (loom-contract EnvLayer): the config layer between the platform default and the override
+-LOOM_DEV	read	Env flag; `=== "1"` (LOOM_GATE_TIMEOUT_EXTEND_ENABLED is `!== "0"`, LOOM_TEST also accepts NODE_ENV=test)
+ LOOM_DRIVEN_ROLES	internal	a TS constant, global or error code that merely contains the prefix; not an environment variable
+ LOOM_EXCLUDE_HEADER	internal	a TS constant, global or error code that merely contains the prefix; not an environment variable
+ LOOM_FIRST_PARTY_SERVER_IDS	internal	a TS constant, global or error code that merely contains the prefix; not an environment variable
+--- run: cargo test -p loom --test env_manifest
+test the_read_rows_are_exactly_the_variables_env_consults ... FAILED
+test the_manifest_names_exactly_the_loom_variables_in_the_ts_reference ... FAILED
+---- the_read_rows_are_exactly_the_variables_env_consults stdout ----
+thread 'the_read_rows_are_exactly_the_variables_env_consults' (2130591) panicked at crates/loom/tests/env_manifest.rs:143:5:
+---- the_manifest_names_exactly_the_loom_variables_in_the_ts_reference stdout ----
+thread 'the_manifest_names_exactly_the_loom_variables_in_the_ts_reference' (2130590) panicked at crates/loom/tests/env_manifest.rs:108:5:
+test result: FAILED. 3 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.17s
+error: test failed, to rerun pass `-p loom --test env_manifest`
+EXIT=101 mutant manifest-row-removed
+=== MUTANT manifest-read-row-marked-internal
+--- diff
+diff -ru <home>/loom-judge/r-54c1676e-<rand>/crates/loom/tests/env-vars.tsv <home>/loom-judge/r-54c1676e-<rand>-red/crates/loom/tests/env-vars.tsv
+--- <home>/loom-judge/r-54c1676e-<rand>/crates/loom/tests/env-vars.tsv	2026-12-04 04:16:02.000000000 +0100
++++ <home>/loom-judge/r-54c1676e-<rand>-red/crates/loom/tests/env-vars.tsv	2026-12-04 04:17:12.402211436 +0100
+@@ -108,7 +108,7 @@
+ LOOM_PLACED_FINGERPRINTS_MAX_CWDS	internal	a TS constant, global or error code that merely contains the prefix; not an environment variable
+ LOOM_PLATFORM_SERVER_ID	internal	a TS constant, global or error code that merely contains the prefix; not an environment variable
+ LOOM_POLL_INTERVAL_MS	read	Env.layer. C05 poll jobs are dropped, but loom-contract's watcher override still carries pollMs, so the variable is read and unused until that key is removed
+-LOOM_PORT	read	Env path or port; empty falls back (`||`), LOOM_PORT=0 is a port
++LOOM_PORT	internal	Env path or port; empty falls back (`||`), LOOM_PORT=0 is a port
+ LOOM_POSIX_CREATION_TIME_MATCH_TOLERANCE_MS	read	Env.knobs: `Number(x) || default` in the session, pty and gate code; blank, 0 and NaN fall back to the default
+ LOOM_POSIX_ROOT_CREATION_CAPTURE_SLACK_MS	read	Env.knobs: `Number(x) || default` in the session, pty and gate code; blank, 0 and NaN fall back to the default
+ LOOM_PREFIX	internal	a TS constant, global or error code that merely contains the prefix; not an environment variable
+--- run: cargo test -p loom --test env_manifest
+test the_read_rows_are_exactly_the_variables_env_consults ... FAILED
+---- the_read_rows_are_exactly_the_variables_env_consults stdout ----
+thread 'the_read_rows_are_exactly_the_variables_env_consults' (2130627) panicked at crates/loom/tests/env_manifest.rs:143:5:
+test result: FAILED. 4 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.18s
+error: test failed, to rerun pass `-p loom --test env_manifest`
+EXIT=101 mutant manifest-read-row-marked-internal
+=== MUTANT env-reads-an-unlisted-name
+--- diff
+diff -ru <home>/loom-judge/r-54c1676e-<rand>/crates/loom/src/env.rs <home>/loom-judge/r-54c1676e-<rand>-red/crates/loom/src/env.rs
+--- <home>/loom-judge/r-54c1676e-<rand>/crates/loom/src/env.rs	2026-12-04 04:16:02.000000000 +0100
++++ <home>/loom-judge/r-54c1676e-<rand>-red/crates/loom/src/env.rs	2026-12-04 04:17:13.443665885 +0100
+@@ -182,7 +182,7 @@
+             port: port(get)?,
+             project_work_root: path(get, "LOOM_PROJECT_WORK_ROOT").unwrap_or_else(|| sibling_of(&home, "-projects")),
+             home,
+-            dev: flag(get, "LOOM_DEV"),
++            dev: flag(get, "LOOM_DEV") || flag(get, "LOOM_NEW_THING"),
+             test: flag(get, "LOOM_TEST") || get("NODE_ENV").as_deref() == Some("test"),
+             log_message_content: flag(get, "LOOM_LOG_MESSAGE_CONTENT"),
+             supervised: flag(get, "LOOM_SUPERVISED"),
+--- run: cargo test -p loom --test env_manifest
+test the_read_rows_are_exactly_the_variables_env_consults ... FAILED
+---- the_read_rows_are_exactly_the_variables_env_consults stdout ----
+thread 'the_read_rows_are_exactly_the_variables_env_consults' (2130999) panicked at crates/loom/tests/env_manifest.rs:143:5:
+test result: FAILED. 4 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.20s
+error: test failed, to rerun pass `-p loom --test env_manifest`
+EXIT=101 mutant env-reads-an-unlisted-name
+=== MUTANT secret-before-bind
+--- diff
+--- run: cargo test -p loom --test boot_order
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.21s
+EXIT=0 mutant secret-before-bind
+=== MUTANT knob-replaces-only-nan
+--- diff
+diff -ru <home>/loom-judge/r-54c1676e-<rand>/crates/loom/src/env.rs <home>/loom-judge/r-54c1676e-<rand>-red/crates/loom/src/env.rs
+--- <home>/loom-judge/r-54c1676e-<rand>/crates/loom/src/env.rs	2026-12-04 04:16:02.000000000 +0100
++++ <home>/loom-judge/r-54c1676e-<rand>-red/crates/loom/src/env.rs	2026-12-04 04:17:16.486175823 +0100
+@@ -92,7 +92,7 @@
+ /// `Number(x) || default`.
+ pub(crate) fn falsy_or(get: Get<'_>, name: &str, default: f64) -> f64 {
+     let n = number_of(get(name));
+-    if n.is_nan() || n == 0.0 {
++    if n.is_nan() {
+         default
+     } else {
+         n
+--- run: cargo test -p loom --lib
+test env::tests::a_numeric_knob_replaces_zero_and_blank_but_keeps_a_real_value ... FAILED
+---- env::tests::a_numeric_knob_replaces_zero_and_blank_but_keeps_a_real_value stdout ----
+thread 'env::tests::a_numeric_knob_replaces_zero_and_blank_but_keeps_a_real_value' (2131483) panicked at crates/loom/src/env.rs:278:13:
+  left: 0.0
+test result: FAILED. 5 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+error: test failed, to rerun pass `-p loom --lib`
+EXIT=101 mutant knob-replaces-only-nan
+
+=== MUTANT secret-before-bind
+--- diff
+--- <home>/loom-judge/r-54c1676e-<rand>/crates/loom/src/boot.rs	2026-12-04 04:16:02.000000000 +0100
++++ crates/loom/src/boot.rs	2026-12-04 04:17:40.982701248 +0100
+@@ -104,11 +104,12 @@
+     let config = resolve_config(None, None, &env.layer);
+     trace.push(Step::ResolveConfig);
+ 
++    let secret = LoopbackSecret::load_or_create(&env.home.join("gateway-loopback.key")).context("writing the loopback secret")?;
++    trace.push(Step::WriteLoopbackSecret);
++
+     let listener = TcpListener::bind(SocketAddr::from((Ipv4Addr::LOCALHOST, env.port))).await.context("binding the loopback port")?;
+     trace.push(Step::BindListener);
+ 
+-    let secret = LoopbackSecret::load_or_create(&env.home.join("gateway-loopback.key")).context("writing the loopback secret")?;
+-    trace.push(Step::WriteLoopbackSecret);
+ 
+     Ok(Prepared { store, listener, secret, config, trace })
+ }
+--- run: cargo test -p loom --test boot_order
+test the_ported_steps_run_in_the_documented_order ... FAILED
+---- the_ported_steps_run_in_the_documented_order stdout ----
+thread 'the_ported_steps_run_in_the_documented_order' (2132416) panicked at crates/loom/tests/boot_order.rs:46:5:
+  left: [ReadEnv, EnsureDirs, OpenStore, ResolveConfig, WriteLoopbackSecret, BindListener]
+test result: FAILED. 2 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.20s
+error: test failed, to rerun pass `-p loom --test boot_order`
+EXIT=101 mutant secret-before-bind

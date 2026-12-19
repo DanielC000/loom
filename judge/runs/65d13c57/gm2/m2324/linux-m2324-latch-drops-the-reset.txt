@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=15115192KB min=2621440KB waited=0s at 2026-12-19T04:10:34.924Z
+OK   m2324-latch-drops-the-reset  exit=1  killed (rule-3 confirmed) by hook-usage-limit-detect-parks-only-a-rate-limit-failure-for-the-default-window-or-the-reset-plus-buffer: x (4) the latch file now records that far reset, exactly, and the latch is armed -- expected ["2026-12-19T12:11:11.000Z",true] got [null,true]  181s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=13696688KB min=2621440KB waited=3s at 2026-12-03T05:47:29.393Z
+OK   m4247-control-identity-fsgit-r13-session-copy-scenario  exit=0  (control: must be green)  6s
+
+0/0 mutants killed (rule-3 confirmed); 0 no-op rewrite(s) 0 green; control green; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

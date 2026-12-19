@@ -1,0 +1,65 @@
+{
+ "a-sidecar-with-every-reserved-key-in-insertion-order": {
+  "value": {
+   "__pendingReclaim": {
+    "zeta-skill": {
+     "deadFingerprints": [
+      "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+     ],
+     "firstSeenAt": 1700000000000
+    },
+    "alpha-skill": {
+     "deadFingerprints": [
+      "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+     ],
+     "firstSeenAt": 5
+    }
+   },
+   "__lastPlaced": {
+    "zeta-skill": [
+     "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+     "0000000000000000000000000000000000000000000000000000000000000000"
+    ],
+    "alpha-skill": [
+     "1111111111111111111111111111111111111111111111111111111111111111"
+    ]
+   },
+   "__released": {
+    "loom-pickup": {
+     "reason": "modified",
+     "firstSeenAt": 1700000000123
+    },
+    "orchestrate": {
+     "reason": "unverifiable-legacy",
+     "firstSeenAt": 0
+    }
+   },
+   "__readopted": {
+    "worker": {
+     "firstSeenAt": 1700000000001
+    }
+   }
+  },
+  "text": "{\n  \"__pendingReclaim\": {\n    \"zeta-skill\": {\n      \"deadFingerprints\": [\n        \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"\n      ],\n      \"firstSeenAt\": 1700000000000\n    },\n    \"alpha-skill\": {\n      \"deadFingerprints\": [\n        \"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\"\n      ],\n      \"firstSeenAt\": 5\n    }\n  },\n  \"__lastPlaced\": {\n    \"zeta-skill\": [\n      \"ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff\",\n      \"0000000000000000000000000000000000000000000000000000000000000000\"\n    ],\n    \"alpha-skill\": [\n      \"1111111111111111111111111111111111111111111111111111111111111111\"\n    ]\n  },\n  \"__released\": {\n    \"loom-pickup\": {\n      \"reason\": \"modified\",\n      \"firstSeenAt\": 1700000000123\n    },\n    \"orchestrate\": {\n      \"reason\": \"unverifiable-legacy\",\n      \"firstSeenAt\": 0\n    }\n  },\n  \"__readopted\": {\n    \"worker\": {\n      \"firstSeenAt\": 1700000000001\n    }\n  }\n}"
+ },
+ "a-manifest-with-an-empty-list-and-session-ids-with-astral-and-escaped-text": {
+  "value": {
+   "s2": [
+    "b-skill",
+    "a-skill"
+   ],
+   "s1": [],
+   "café": [
+    "a-skill"
+   ],
+   "𝒜": [
+    "a-skill"
+   ],
+   "tab\there": [],
+   "quote\"and\\slash": [],
+   "line\nbreak": [],
+   "\u0001": []
+  },
+  "text": "{\n  \"s2\": [\n    \"b-skill\",\n    \"a-skill\"\n  ],\n  \"s1\": [],\n  \"café\": [\n    \"a-skill\"\n  ],\n  \"𝒜\": [\n    \"a-skill\"\n  ],\n  \"tab\\there\": [],\n  \"quote\\\"and\\\\slash\": [],\n  \"line\\nbreak\": [],\n  \"\\u0001\": []\n}"
+ }
+}

@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=13403036KB min=2621440KB waited=2s at 2026-12-17T07:18:14.147Z
+OK   m7811-seeded-platform-auditor-prompt-carries-a-phase-sentence-r24  exit=1  killed (rule-3 confirmed) by db-platform-prompt-migration-refreshes-an-unedited-prior-prompt-leaves-an-edited-one-and-never-runs-twice: x (a) the seeded Lead and Auditor prompts carry no phase-gated time-bomb sentence -- expected [false,false] got [false,true]  18s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

@@ -1,0 +1,178 @@
+[
+ {
+  "id": "m2319-usage-text-backstop-gone",
+  "firstPass": "killed",
+  "scenario": "hook-usage-limit-detect-parks-only-a-rate-limit-failure-for-the-default-window-or-the-reset-plus-buffer",
+  "check": "(2) the text-matched failure parks the session for the five-hour default from the hook, to within a second of the window of the call -- null vs 2026-11-23T19:16:18.979Z..2026-11-23T19:16:27.092Z",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(2) the text-matched failure parks the session for the five-hour default from the hook, to within a second of the window of the call -- null vs 2026-11-23T19:17:05.518Z..2026-11-23T19:17:13.621Z",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(2) the text-matched failure parks the session for the five-hour default from the hook, to within a second of the window of the call -- null vs 2026-11-23T19:17:52.032Z..2026-11-23T19:18:00.142Z",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "fa733eac1bb05c8ce45ada9586cfc0e3126b6996",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T12:58:02.849Z"
+ },
+ {
+  "id": "m2320-billing-error-counts-as-a-usage-limit",
+  "firstPass": "killed",
+  "scenario": "hook-usage-limit-detect-parks-only-a-rate-limit-failure-for-the-default-window-or-the-reset-plus-buffer",
+  "check": "(1) neither parks the session, leaves an error on it, arms the latch or writes the latch file -- expected [[null,false,null],false,false] got [[\"2026-11-23T19:19:57.203Z\",false,\"usage limit — resumes ",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) neither parks the session, leaves an error on it, arms the latch or writes the latch file -- expected [[null,false,null],false,false] got [[\"2026-11-23T19:20:35.681Z\",false,\"usage limit — resumes ",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) neither parks the session, leaves an error on it, arms the latch or writes the latch file -- expected [[null,false,null],false,false] got [[\"2026-11-23T19:21:14.025Z\",false,\"usage limit — resumes ",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "fa733eac1bb05c8ce45ada9586cfc0e3126b6996",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T12:58:02.849Z"
+ },
+ {
+  "id": "m2325-latch-ignores-the-recency-floor",
+  "firstPass": "killed",
+  "scenario": "hook-usage-limit-detect-parks-only-a-rate-limit-failure-for-the-default-window-or-the-reset-plus-buffer",
+  "check": "(3) a reset inside the six hour recency window is not written to the latch file, which stays armed by its hit time -- expected [true,false] got [true,true]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(3) a reset inside the six hour recency window is not written to the latch file, which stays armed by its hit time -- expected [true,false] got [true,true]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(3) a reset inside the six hour recency window is not written to the latch file, which stays armed by its hit time -- expected [true,false] got [true,true]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "fa733eac1bb05c8ce45ada9586cfc0e3126b6996",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T12:58:02.849Z"
+ },
+ {
+  "id": "m2326-park-error-text-loses-the-resume-instant",
+  "firstPass": "killed",
+  "scenario": "hook-usage-limit-detect-parks-only-a-rate-limit-failure-for-the-default-window-or-the-reset-plus-buffer",
+  "check": "(2) the parked session stays not busy and its error names the usage limit and its resume instant -- expected [false,\"usage limit — resumes 2026-11-23T19:23:49.580Z\"] got [false,\"usage limit\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(2) the parked session stays not busy and its error names the usage limit and its resume instant -- expected [false,\"usage limit — resumes 2026-11-23T19:24:27.940Z\"] got [false,\"usage limit\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(2) the parked session stays not busy and its error names the usage limit and its resume instant -- expected [false,\"usage limit — resumes 2026-11-23T19:25:06.385Z\"] got [false,\"usage limit\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "fa733eac1bb05c8ce45ada9586cfc0e3126b6996",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T12:58:02.849Z"
+ }
+]

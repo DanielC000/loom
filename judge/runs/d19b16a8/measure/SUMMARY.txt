@@ -1,0 +1,17 @@
+sourceTree=55077ae595fefabd0ac86303e7c331c4a96af204
+snapshotTree=071f02674095e6b7e579d7a242d2f9dab60ebece
+jobsPlanned=1
+mode=cargo
+tag=d19b16a8-measure
+oses=windows
+packages=loom-fspath
+locked=true
+testFilter=measure_d19b16a8_resolve_spellings
+expectTests=tests::measure_d19b16a8_resolve_spellings
+expectOses=windows
+coverage=PARTIAL, the listed packages or filter only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+windows-cargo	EXIT=101	tests=0 passed, 1 failed, 0 ignored	failedTests=tests::measure_d19b16a8_resolve_spellings	fileSymlink=ok	dirSymlink=ok	junction=ok	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=0b57a796998aa415b1406d8307f376878b2a9fd1	run=49759612491.1

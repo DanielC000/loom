@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=14796040KB min=2621440KB waited=0s at 2026-12-17T11:58:15.230Z
+OK   m8029-every-parked-chain-has-its-notice-suppressed-as-a-duplicate  exit=1  killed (rule-3 confirmed) by pty-message-never-confirmed-after-every-redelivery-parks-and-its-sender-is-told-once: x one chain parked, with no suppression marker -- expected [1,[[false,null]]] got [1,[[true,"duplicate-parked"]]]  280s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

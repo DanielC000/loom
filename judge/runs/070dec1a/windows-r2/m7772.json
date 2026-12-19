@@ -1,0 +1,22 @@
+{
+  "mode": "cargo",
+  "oses": [
+    "windows"
+  ],
+  "packages": [
+    "loom"
+  ],
+  "testFilter": [
+    "boot::pin_tests::",
+    "shutdown_marker::",
+    "stopping::"
+  ],
+  "expectTests": [
+    "shutdown_marker::tests::a_hard_link_planted_at_the_temp_name_is_never_written_through"
+  ],
+  "expectOses": [
+    "windows"
+  ],
+  "tag": "070dec1a-m7772",
+  "retention_days": 7
+}

@@ -1,0 +1,13 @@
+--- a/crates/loom/src/rate_limit/watcher.rs
++++ b/crates/loom/src/rate_limit/watcher.rs
+@@ -119,6 +119,6 @@
+                 report.resumed.push(id.clone());
+-            } else if deadline_passed {
+-                self.bail(id, deadline).await?;
+-                report.bailed.push(id.clone());
+-            }
++            } else if false {
++                self.bail(id, deadline).await?;
++                report.bailed.push(id.clone());
++            }
+         } else if !(self.host.is_busy(id) || self.host.is_held(id)) {

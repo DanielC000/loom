@@ -1,0 +1,14 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  mcp-a-pending-question-follows-its-managers-recycle-so-the-answer-nudge-reaches-the-successor-and-its-question-pull-consumes-it  a question a manager filed and left pending moves onto the successor when the manager recycles, is gone from the predecessor, is answered after the recycle with the nudge reaching the successor and not the retired manager, and the successor's question_pull returns it with the human's answer and consumes it  (7 checks, 29758ms)
+        x (1) the question now belongs to the successor and is still pending -- expected ["271ef2e9-1d27-4ccf-8377-16084962fd32","pending"] got ["40236c27-3597-44e2-aeb3-bb0ece4ecbec","pending"]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 7 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:20494) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] mcp-a-pending-question-follows-its-managers-recycle-so-the-answer-nudge-reaches-the-successor-and-its-question-pull-consumes-it: kept /tmp/judge-failures/mcp-a-pending-question-follows-its-managers-recycle-so-the-answer-nudge-reaches--1795980977770.log
+
+EXIT=1

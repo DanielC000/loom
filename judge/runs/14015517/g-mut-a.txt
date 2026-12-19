@@ -1,0 +1,31 @@
+RAM-GATE FreePhysicalMemory=2432880KB min=524288KB waited=11s at 2026-12-10T21:53:00.099Z
+judgebox run, commit 4c4f0eaa3831a2f49c2984e35c27b7fc7d6e789a tree 9f5753e8f6d13fdbbb1ecf374be8feec3cad0488 (card 14015517, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 11385752 kB
+== control (unmutated): loom-contract lib current_plan::  ran=28 failed=0
+== m6830 the-strip-keeps-every-invisible-char-but-del  file=crates/loom-contract/src/current_plan/neutralise.rs  filter=current_plan::
+-      c == DEL || get_general_category(c) == GeneralCategory::Format || is_default_ignorable(c)
++      c == DEL
+m6830 KILLED ran=28 failed=8
+test current_plan::neutralise::tests::an_invisible_char_inside_the_opener_is_stripped_and_the_frame_escaped ... FAILED
+test current_plan::neutralise::tests::combining_marks_and_blanks_between_the_parts_do_not_hide_a_frame ... FAILED
+test current_plan::neutralise::tests::a_forged_paste_placeholder_is_escaped_like_a_loom_frame ... FAILED
+thread 'current_plan::neutralise::tests::an_invisible_char_inside_the_opener_is_stripped_and_the_frame_escaped' (1135730) panicked at crates/loom-contract/src/current_plan/neutralise/tests.rs:38:9:
+  left: "[\u{ad}loom:x] [/lo\u{ad}om:y]"
+ right: "\\[loom:x] \\[/loom:y]"
+thread 'current_plan::neutralise::tests::combining_marks_and_blanks_between_the_parts_do_not_hide_a_frame' (1135731) panicked at crates/loom-contract/src/current_plan/neutralise/tests.rs:60:5:
+== m6831 the-confusable-table-finds-nothing  file=crates/loom-contract/src/current_plan/neutralise.rs  filter=current_plan::
+-      FRAME_CONFUSABLES.binary_search_by_key(&cp, |&(source, _)| source).ok().map(|at| FRAME_CONFUSABLES[at].1)
++      FRAME_CONFUSABLES.binary_search_by_key(&cp, |&(source, _)| source).ok().filter(|_| false).map(|at| FRAME_CONFUSABLES[at].1)
+m6831 KILLED ran=28 failed=6
+test current_plan::neutralise::tests::a_forged_paste_placeholder_is_escaped_like_a_loom_frame ... FAILED
+test current_plan::neutralise::tests::pixel_identical_confusables_composed_forms_and_a_table_source_that_is_a_mark_are_escaped ... FAILED
+test current_plan::neutralise::tests::every_confusable_table_source_is_escaped_in_its_target_position ... FAILED
+thread 'current_plan::neutralise::tests::a_forged_paste_placeholder_is_escaped_like_a_loom_frame' (1277522) panicked at crates/loom-contract/src/current_plan/neutralise/tests.rs:197:31:
+  left: "[Pаsted text #1 +348 lines]"
+ right: "\\[Pаsted text #1 +348 lines]"
+thread 'current_plan::neutralise::tests::pixel_identical_confusables_composed_forms_and_a_table_source_that_is_a_mark_are_escaped' (1277532) panicked at crates/loom-contract/src/current_plan/neutralise/tests.rs:77:5:
+== m6832 opening-punctuation-is-the-closing-category  file=crates/loom-contract/src/current_plan/neutralise.rs  filter=current_plan::
+-      !c.is_ascii() && get_general_category(c) == GeneralCategory::OpenPunctuation
++      !c.is_ascii() && get_general_category(c) == GeneralCategory::ClosePunctuation
+RUN-TIMEOUT after 5400000ms
+EXIT=124

@@ -1,0 +1,19 @@
+sourceTree=2c2cc35903d447cfa925adb4431abf47ce190400
+completeness=UNCHECKED, a --tree run has no request to plan from
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+linux-m00-control-identity	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=c369960286856c61492a81db1f9fb2e449a64e65	run=unset.unset
+linux-m805-question-type-defaults-to-input	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=c369960286856c61492a81db1f9fb2e449a64e65	run=unset.unset
+linux-m8055-control-identity-rest-r16-scenarios	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=c369960286856c61492a81db1f9fb2e449a64e65	run=unset.unset
+linux-m8056-remote-listener-speaks-plain-http	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=c369960286856c61492a81db1f9fb2e449a64e65	run=unset.unset
+linux-m8057-remote-listener-requests-are-not-marked-remote	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=c369960286856c61492a81db1f9fb2e449a64e65	run=unset.unset
+linux-m8058-remote-listener-drops-websocket-upgrades	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=c369960286856c61492a81db1f9fb2e449a64e65	run=unset.unset
+linux-m8059-remote-listener-opens-without-a-gateway-token	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=c369960286856c61492a81db1f9fb2e449a64e65	run=unset.unset
+linux-m806-mark-read-restamps	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=c369960286856c61492a81db1f9fb2e449a64e65	run=unset.unset
+linux-m8060-wildcard-bind-needs-no-allowed-hosts	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=c369960286856c61492a81db1f9fb2e449a64e65	run=unset.unset
+linux-m8061-source-daemon-asks-the-registry	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=c369960286856c61492a81db1f9fb2e449a64e65	run=unset.unset
+linux-m8062-update-check-ignores-the-channel	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=c369960286856c61492a81db1f9fb2e449a64e65	run=unset.unset
+linux-m8063-update-available-whenever-a-tag-exists	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=c369960286856c61492a81db1f9fb2e449a64e65	run=unset.unset
+linux-m8064-registry-error-status-is-taken-as-tags	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=c369960286856c61492a81db1f9fb2e449a64e65	run=unset.unset
+linux-m8065-session-log-error-has-no-listener	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=c369960286856c61492a81db1f9fb2e449a64e65	run=unset.unset

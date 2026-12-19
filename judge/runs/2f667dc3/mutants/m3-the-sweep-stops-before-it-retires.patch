@@ -1,0 +1,14 @@
+diff --git a/crates/loom/src/session_stop.rs b/crates/loom/src/session_stop.rs
+index d5c9db654..ee2d1aeb9 100644
+--- a/crates/loom/src/session_stop.rs
++++ b/crates/loom/src/session_stop.rs
+@@ -122,8 +122,8 @@ pub(crate) async fn kill_workers_with(host: &impl KillHost) -> Result<usize, Sto
+     for id in held {
+         match host.session(&id).await {
+             Ok(Some(held)) if held.role.as_deref() == Some("worker") => {
+-                retire_or_warn(host, &id).await;
+                 host.stop(&id);
++                retire_or_warn(host, &id).await;
+                 handled.insert(id);
+             }
+             Ok(_) => {}

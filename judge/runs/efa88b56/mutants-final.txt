@@ -1,0 +1,184 @@
+RAM-GATE FreePhysicalMemory=2864528KB min=524288KB waited=1s at 2026-12-07T01:05:31.235Z
+judgebox run, commit 2058e33bec2a6d7d42be49c68342eb553ce89375 tree 94d75b456463af58878fb20be376c8cc22b54da3 (card efa88b56, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/efa88b56/mutants.json m5846 m5847 m5848 m5849 m5850 m5851 m5852 m5853 m5854 m5855
+MEM MemAvailable: 11306132 kB
+== control (unmutated): loom boot_order   ran=28 failed=0
+== m5846 the-home-lock-is-taken-late-again  file=crates/loom/src/boot.rs  filter=
+-      let lock = HomeLock::acquire(&env.home).await.context("claiming the home")?;
+    progress.mark_home_locked();
+    trace.push(Step::ClaimHome);
+
+    let (to_make, home_dir) = (dirs(env), env.home.clone());
+    held(&lock, move || make_home(&to_make, &home_dir)).await.context("making the home directories")??;
+    trace.push(Step::EnsureDirs);
+
+    let skills = SkillStore::new(env.home.clone(), discover::asset_skills(env).await);
+    let seeding = skills.clone();
+    let seeded = held(&lock, move || seeding.lock().run(|| seeding.seed_global_skills()))
+        .await
+        .context("seeding the global skills")?
+        .context("copying a bundled skill or its base snapshot into the store")?;
+    if !seeded.is_empty() {
+        tracing::info!("[boot] seeded global skill(s): {}", seeded.join(", "));
+    }
+    trace.push(Step::SeedGlobalSkills);
+
+    backup::before_migration(env, lock.clone()).await;
+    trace.push(Step::PreMigrationBackup);
+
+    let store = Store::boot_locked(lock).await.context("opening loom.db")?;
+
++      let lock = HomeLock::acquire(&std::env::temp_dir().join(format!("loom-late-decoy-{}", std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_nanos())))).await.context("claiming the home")?;
+    trace.push(Step::ClaimHome);
+
+    let (to_make, home_dir) = (dirs(env), env.home.clone());
+    held(&lock, move || make_home(&to_make, &home_dir)).await.context("making the home directories")??;
+    trace.push(Step::EnsureDirs);
+
+    let skills = SkillStore::new(env.home.clone(), discover::asset_skills(env).await);
+    let seeding = skills.clone();
+    let seeded = held(&lock, move || seeding.lock().run(|| seeding.seed_global_skills()))
+        .await
+        .context("seeding the global skills")?
+        .context("copying a bundled skill or its base snapshot into the store")?;
+    if !seeded.is_empty() {
+        tracing::info!("[boot] seeded global skill(s): {}", seeded.join(", "));
+    }
+    trace.push(Step::SeedGlobalSkills);
+
+    backup::before_migration(env, lock.clone()).await;
+    trace.push(Step::PreMigrationBackup);
+
+    let store = Store::boot(&env.home).await.context("opening loom.db")?;
+    progress.mark_home_locked();
+
+m5846 KILLED ran=28 failed=5
+test a_boot_refused_on_a_fresh_home_creates_no_directory ... FAILED
+test a_boot_that_fails_after_the_claim_frees_the_home ... FAILED
+test a_boot_refused_by_the_home_lock_writes_nothing_under_the_home ... FAILED
+thread 'a_boot_refused_on_a_fresh_home_creates_no_directory' (3953982) panicked at crates/loom/tests/boot_order.rs:219:5:
+  left: {"<home>/loom-judge/efa88b56-mutants-597/target/tmp/boot-refused-fresh-3953978": (0, SystemTime { tv_sec: 1796605595, tv_nsec: 207181557 }), "<home>/loom-judge/efa88b56-mutants-597/target/tmp/boot-refused-fresh-3953978/.gitignore": (23, SystemTime { tv_sec: 1796605595, tv_nsec: 2
+ right: {"<home>/loom-judge/efa88b56-mutants-597/target/tmp/boot-refused-fresh-3953978": (0, SystemTime { tv_sec: 1796605595, tv_nsec: 206473366 }), "<home>/loom-judge/efa88b56-mutants-597/target/tmp/boot-refused-fresh-3953978/daemon.lock": (0, SystemTime { tv_sec: 1796605595, tv_nsec: 2
+thread 'a_boot_that_fails_after_the_claim_frees_the_home' (3953987) panicked at crates/loom/tests/boot_order.rs:263:5:
+== m5847 the-lock-is-released-before-the-store-takes-it-again  file=crates/loom/src/boot.rs  filter=
+-  Store::boot_locked(lock).await
++  { drop(lock); Store::boot(&env.home) }.await
+m5847 KILLED ran=28 failed=1
+test at_every_pause_a_probe_is_refused_exactly_when_the_boot_marks_the_home_locked ... FAILED
+test result: FAILED. 27 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.43s
+thread 'at_every_pause_a_probe_is_refused_exactly_when_the_boot_marks_the_home_locked' (3954649) panicked at crates/loom/tests/boot_order.rs:304:17:
+  left: false
+ right: true
+== m5848 the-boot-marks-the-home-locked-after-the-dirs-job  file=crates/loom/src/boot.rs  filter=
+-      progress.mark_home_locked();
+    trace.push(Step::ClaimHome);
+
+    let (to_make, home_dir) = (dirs(env), env.home.clone());
+    held(&lock, move || make_home(&to_make, &home_dir)).await.context("making the home directories")??;
+
++      trace.push(Step::ClaimHome);
+
+    let (to_make, home_dir) = (dirs(env), env.home.clone());
+    held(&lock, move || make_home(&to_make, &home_dir)).await.context("making the home directories")??;
+    progress.mark_home_locked();
+
+m5848 KILLED ran=28 failed=2
+test a_boot_that_fails_after_the_claim_frees_the_home ... FAILED
+test at_every_pause_a_probe_is_refused_exactly_when_the_boot_marks_the_home_locked ... FAILED
+test result: FAILED. 26 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.41s
+thread 'a_boot_that_fails_after_the_claim_frees_the_home' (3955236) panicked at crates/loom/tests/boot_order.rs:263:5:
+thread 'at_every_pause_a_probe_is_refused_exactly_when_the_boot_marks_the_home_locked' (3955274) panicked at crates/loom/tests/boot_order.rs:304:17:
+  left: true
+ right: false
+== m5849 the-boot-never-marks-the-home-locked  file=crates/loom/src/boot.rs  filter=
+-      progress.mark_home_locked();
+    trace.push(Step::ClaimHome);
++      trace.push(Step::ClaimHome);
+m5849 KILLED ran=28 failed=4
+test a_boot_that_fails_after_the_claim_frees_the_home ... FAILED
+test a_boot_dropped_after_the_claim_frees_the_home ... FAILED
+test at_every_pause_a_probe_is_refused_exactly_when_the_boot_marks_the_home_locked ... FAILED
+thread 'a_boot_that_fails_after_the_claim_frees_the_home' (3955861) panicked at crates/loom/tests/boot_order.rs:263:5:
+thread 'a_boot_dropped_after_the_claim_frees_the_home' (3955852) panicked at crates/loom/tests/boot_order.rs:238:9:
+thread 'at_every_pause_a_probe_is_refused_exactly_when_the_boot_marks_the_home_locked' (3955898) panicked at crates/loom/tests/boot_order.rs:304:17:
+  left: true
+== m5850 the-lock-is-claimed-after-the-dirs-are-made  file=crates/loom/src/boot.rs  filter=
+-      let lock = HomeLock::acquire(&env.home).await.context("claiming the home")?;
+    progress.mark_home_locked();
+    trace.push(Step::ClaimHome);
+
+    let (to_make, home_dir) = (dirs(env), env.home.clone());
+    held(&lock, move || make_home(&to_make, &home_dir)).await.context("making the home directories")??;
+
++      let (to_make, home_dir) = (dirs(env), env.home.clone());
+    make_home(&to_make, &home_dir)?;
+    let lock = HomeLock::acquire(&env.home).await.context("claiming the home")?;
+    progress.mark_home_locked();
+    trace.push(Step::ClaimHome);
+
+m5850 KILLED ran=28 failed=3
+test a_boot_refused_on_a_fresh_home_creates_no_directory ... FAILED
+test a_boot_that_fails_after_the_claim_frees_the_home ... FAILED
+test a_boot_refused_by_the_home_lock_writes_nothing_under_the_home ... FAILED
+thread 'a_boot_refused_on_a_fresh_home_creates_no_directory' (3956480) panicked at crates/loom/tests/boot_order.rs:219:5:
+  left: {"<home>/loom-judge/efa88b56-mutants-597/target/tmp/boot-refused-fresh-3956476": (0, SystemTime { tv_sec: 1796605611, tv_nsec: 413305424 }), "<home>/loom-judge/efa88b56-mutants-597/target/tmp/boot-refused-fresh-3956476/.gitignore": (23, SystemTime { tv_sec: 1796605611, tv_nsec: 4
+ right: {"<home>/loom-judge/efa88b56-mutants-597/target/tmp/boot-refused-fresh-3956476": (0, SystemTime { tv_sec: 1796605611, tv_nsec: 412285461 }), "<home>/loom-judge/efa88b56-mutants-597/target/tmp/boot-refused-fresh-3956476/daemon.lock": (0, SystemTime { tv_sec: 1796605611, tv_nsec: 4
+thread 'a_boot_that_fails_after_the_claim_frees_the_home' (3956486) panicked at crates/loom/tests/boot_order.rs:263:5:
+== control (unmutated): loom-store lib db_thread::tests  ran=8 failed=0
+== m5851 the-store-drops-the-lock-it-was-given  file=crates/loom-store/src/db_thread.rs  filter=db_thread::tests
+-          Self::start(conn, Some(lock))
+    }
+
+    fn start
++          drop(lock);
+        Self::start(conn, None)
+    }
+
+    fn start
+m5851 KILLED ran=8 failed=2
+test db_thread::tests::a_store_booted_under_a_held_lock_keeps_that_lock_until_close ... FAILED
+test db_thread::tests::the_lock_outlives_the_last_handle_until_the_thread_closes_the_connection ... FAILED
+test result: FAILED. 6 passed; 2 failed; 0 ignored; 0 measured; 774 filtered out; finished in 0.44s
+thread 'db_thread::tests::a_store_booted_under_a_held_lock_keeps_that_lock_until_close' (3958251) panicked at crates/loom-store/src/db_thread.rs:256:9:
+thread 'db_thread::tests::the_lock_outlives_the_last_handle_until_the_thread_closes_the_connection' (3958258) panicked at crates/loom-store/src/db_thread.rs:227:9:
+== m5852 the-claim-leaks-on-every-path  file=crates/loom/src/boot.rs  filter=
+-      progress.mark_home_locked();
+    trace.push(Step::ClaimHome);
++      std::mem::forget(lock.clone());
+    progress.mark_home_locked();
+    trace.push(Step::ClaimHome);
+m5852 KILLED ran=28 failed=9
+test a_boot_that_fails_after_the_claim_frees_the_home ... FAILED
+test a_boot_refused_by_the_home_lock_writes_nothing_under_the_home ... FAILED
+test a_boot_dropped_while_its_snapshot_job_runs_keeps_the_home_claimed_until_the_job_returns ... FAILED
+thread 'a_boot_that_fails_after_the_claim_frees_the_home' (3959499) panicked at crates/loom/tests/boot_order.rs:265:5:
+thread 'a_boot_dropped_while_its_snapshot_job_runs_keeps_the_home_claimed_until_the_job_returns' (3959491) panicked at crates/loom/tests/boot_order.rs:340:9:
+thread 'a_boot_dropped_after_the_claim_frees_the_home' (3959490) panicked at crates/loom/tests/boot_order.rs:251:9:
+== m5853 the-snapshot-job-holds-no-share  file=crates/loom/src/backup.rs  filter=
+-          take_backup_holding(env.home.join(DB_FILE), auto_backup_dir(&env.home), keep(&config), "boot", held).await;
++          drop(held);
+        take_backup_holding(env.home.join(DB_FILE), auto_backup_dir(&env.home), keep(&config), "boot", ()).await;
+m5853 KILLED ran=28 failed=1
+test a_boot_dropped_while_its_snapshot_job_runs_keeps_the_home_claimed_until_the_job_returns ... FAILED
+test result: FAILED. 27 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.46s
+thread 'a_boot_dropped_while_its_snapshot_job_runs_keeps_the_home_claimed_until_the_job_returns' (3960502) panicked at crates/loom/tests/boot_order.rs:350:5:
+== control (unmutated): loom lib boot::tests  ran=1 failed=0
+== m5854 the-held-helper-drops-its-share-before-the-job-runs  file=crates/loom/src/boot.rs  filter=boot::tests
+-      tokio::task::spawn_blocking(move || {
+        let _share = share;
+        job()
+    })
++      drop(share);
+    tokio::task::spawn_blocking(move || {
+        job()
+    })
+m5854 KILLED ran=1 failed=1
+test boot::tests::a_held_job_keeps_the_home_claimed_after_its_caller_is_gone_until_it_returns ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 57 filtered out; finished in 0.00s
+thread 'boot::tests::a_held_job_keeps_the_home_claimed_after_its_caller_is_gone_until_it_returns' (3961200) panicked at crates/loom/src/boot.rs:331:9:
+== m5855 the-dirs-job-is-not-held  file=crates/loom/src/boot.rs  filter=
+-      held(&lock, move || make_home(&to_make, &home_dir)).await.context("making the home directories")??;
++      tokio::task::spawn_blocking(move || make_home(&to_make, &home_dir)).await.context("making the home directories")??;
+m5855 SURVIVED ran=28
+EXIT-mutants=0
+EXIT=0

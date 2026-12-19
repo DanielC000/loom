@@ -1,0 +1,442 @@
+[
+ {
+  "id": "m6567-the-stale-branch-is-landed-though-its-content-is-already-on-main",
+  "firstPass": "killed",
+  "scenario": "merge-batch-drops-a-stale-branch-whose-content-main-already-holds-and-leaves-the-new-branch-untouched",
+  "check": "one drop event names the stale branch with the empty-commit reason, not a conflict -- expected [1,\"loom/136629428d67: cherry-pick of b753714 produced an empty commit — its content was already present in the batch tree; dropping this branch rather than risk amending an unrelated commit\"",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "one drop event names the stale branch with the empty-commit reason, not a conflict -- expected [1,\"loom/0b985aab8ca1: cherry-pick of 7868e30 produced an empty commit — its content was already present in the batch tree; dropping this branch rather than risk amending an unrelated commit\"",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "one drop event names the stale branch with the empty-commit reason, not a conflict -- expected [1,\"loom/f567e0baa3bb: cherry-pick of 3d857ee produced an empty commit — its content was already present in the batch tree; dropping this branch rather than risk amending an unrelated commit\"",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "4cb4c4d9bcbdd806eb860c039ea0dd21ff1b6f69",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-08T20:05:59.780Z"
+ },
+ {
+  "id": "m6568-the-batch-has-no-empty-stage-probe",
+  "firstPass": "killed",
+  "scenario": "merge-batch-drops-a-multi-commit-branch-whole-when-one-of-its-commits-is-already-in-the-batch-tree",
+  "check": "one drop event names the mixed branch with the same reason, not a conflict -- expected [1,\"loom/844f6b509cba: cherry-pick of 9592a75 produced an empty commit — its content was already present in the batch tree; dropping this branch rather than risk amending an unrelated commit\"",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "one drop event names the mixed branch with the same reason, not a conflict -- expected [1,\"loom/d6863ec6df92: cherry-pick of 5fa6474 produced an empty commit — its content was already present in the batch tree; dropping this branch rather than risk amending an unrelated commit\"",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "one drop event names the mixed branch with the same reason, not a conflict -- expected [1,\"loom/e96e70109868: cherry-pick of 6a07485 produced an empty commit — its content was already present in the batch tree; dropping this branch rather than risk amending an unrelated commit\"",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "4cb4c4d9bcbdd806eb860c039ea0dd21ff1b6f69",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-08T20:05:59.780Z"
+ },
+ {
+  "id": "m6569-the-batch-retry-is-never-engaged-so-an-unparseable-name-is-not-declined",
+  "firstPass": "killed",
+  "scenario": "merge-batch-never-retries-a-failure-whose-name-cannot-be-a-test-file-and-records-why",
+  "check": "the row says the retry never engaged and why -- expected [false,null,null,\"unparseable-name\"] got [false,null,null,\"no-fail-tier-match\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the row says the retry never engaged and why -- expected [false,null,null,\"unparseable-name\"] got [false,null,null,\"no-fail-tier-match\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the row says the retry never engaged and why -- expected [false,null,null,\"unparseable-name\"] got [false,null,null,\"no-fail-tier-match\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "4cb4c4d9bcbdd806eb860c039ea0dd21ff1b6f69",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-08T20:05:59.780Z"
+ },
+ {
+  "id": "m6570-the-batch-never-resumes-the-steps-its-failed-chain-did-not-run",
+  "firstPass": "killed",
+  "scenario": "merge-batch-resumes-only-the-steps-its-failed-chain-never-ran-after-a-passing-retry-and-lands-both",
+  "check": "the steps ran once each, in order (the resume ran the third step alone), and the retry ran once -- expected [[\"1\",\"2\",\"3\"],[\"--only=flaky-batch-mid\"]] got [[\"1\",\"2\"],[\"--only=flaky-batch-mid\"]]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the steps ran once each, in order (the resume ran the third step alone), and the retry ran once -- expected [[\"1\",\"2\",\"3\"],[\"--only=flaky-batch-mid\"]] got [[\"1\",\"2\"],[\"--only=flaky-batch-mid\"]]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the steps ran once each, in order (the resume ran the third step alone), and the retry ran once -- expected [[\"1\",\"2\",\"3\"],[\"--only=flaky-batch-mid\"]] got [[\"1\",\"2\"],[\"--only=flaky-batch-mid\"]]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "4cb4c4d9bcbdd806eb860c039ea0dd21ff1b6f69",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-08T20:05:59.780Z"
+ },
+ {
+  "id": "m6571-the-batch-op-says-it-landed-after-a-clean-gate-forfeit",
+  "firstPass": "killed",
+  "scenario": "merge-batch-forfeits-a-clean-gate-when-main-advanced-during-it-and-keeps-the-batch-count",
+  "check": "the settled op keeps the assembled count, says nothing landed as a batch and has no retry warning -- expected [2,false,null] got [2,true,null]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the settled op keeps the assembled count, says nothing landed as a batch and has no retry warning -- expected [2,false,null] got [2,true,null]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the settled op keeps the assembled count, says nothing landed as a batch and has no retry warning -- expected [2,false,null] got [2,true,null]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "4cb4c4d9bcbdd806eb860c039ea0dd21ff1b6f69",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-08T20:05:59.780Z"
+ },
+ {
+  "id": "m6572-the-boot-sweep-scans-the-checked-out-branch-at-every-site-alone",
+  "firstPass": "killed",
+  "scenario": "boot-sweep-finalizes-a-worker-landed-on-the-mainline-branch-and-keeps-one-landed-only-on-the-branch-the-checkout-was-diverted-to",
+  "check": "the stray-landed worker was not: no merge done event, its card not done, its worktree and branch kept -- expected [0,false,true,true] got [1,true,false,false]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the stray-landed worker was not: no merge done event, its card not done, its worktree and branch kept -- expected [0,false,true,true] got [1,true,false,false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the stray-landed worker was not: no merge done event, its card not done, its worktree and branch kept -- expected [0,false,true,true] got [1,true,false,false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "4cb4c4d9bcbdd806eb860c039ea0dd21ff1b6f69",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-08T20:05:59.780Z"
+ },
+ {
+  "id": "m6574-the-batch-retry-is-never-engaged-so-the-pending-answer-reads-a-refusal",
+  "firstPass": "killed",
+  "scenario": "merge-batch-answer-read-from-the-settle-note-when-its-gate-outlasts-the-inline-wait",
+  "check": "the verdict read from the settle note: the batch landed both branches -- expected [true,2] got [false,0]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the verdict read from the settle note: the batch landed both branches -- expected [true,2] got [false,0]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the verdict read from the settle note: the batch landed both branches -- expected [true,2] got [false,0]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "4cb4c4d9bcbdd806eb860c039ea0dd21ff1b6f69",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-08T20:05:59.780Z"
+ },
+ {
+  "id": "m6575-the-retry-warnings-lose-the-two-file-and-timeout-wordings",
+  "firstPass": "killed",
+  "scenario": "merge-batch-words-a-failed-two-file-retry-as-ruling-out-the-rest-of-the-suite-only",
+  "check": "the answer records the retry as failed with the two-file failed-retry warning -- expected [\"flaky-two-a,flaky-two-b\",false,\"⚠ RETRY ALSO FAILED: the first gate attempt failed, and retrying 2 files together in ONE isolated retry ('flaky-two-a', 'flaky-two-b') failed too. This means",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the answer records the retry as failed with the two-file failed-retry warning -- expected [\"flaky-two-a,flaky-two-b\",false,\"⚠ RETRY ALSO FAILED: the first gate attempt failed, and retrying 2 files together in ONE isolated retry ('flaky-two-a', 'flaky-two-b') failed too. This means",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the answer records the retry as failed with the two-file failed-retry warning -- expected [\"flaky-two-a,flaky-two-b\",false,\"⚠ RETRY ALSO FAILED: the first gate attempt failed, and retrying 2 files together in ONE isolated retry ('flaky-two-a', 'flaky-two-b') failed too. This means",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "4cb4c4d9bcbdd806eb860c039ea0dd21ff1b6f69",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-08T20:05:59.780Z"
+ },
+ {
+  "id": "m6576-the-batch-retry-gives-up-its-gate-slot-between-attempts",
+  "firstPass": "killed",
+  "scenario": "merge-batch-retry-keeps-its-gate-slot-so-a-merge-queued-from-another-project-waits-behind-it",
+  "check": "when the retry ran, the queued merge's gate had not run yet (the retry kept its admission: 0 means not run) -- expected [\"0\"] got [\"1\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "when the retry ran, the queued merge's gate had not run yet (the retry kept its admission: 0 means not run) -- expected [\"0\"] got [\"1\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "when the retry ran, the queued merge's gate had not run yet (the retry kept its admission: 0 means not run) -- expected [\"0\"] got [\"1\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "4cb4c4d9bcbdd806eb860c039ea0dd21ff1b6f69",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-08T20:05:59.780Z"
+ },
+ {
+  "id": "m6577-the-boot-sweep-skips-an-absent-watermark-and-reads-an-unreadable-one-as-absent-and-trusts-a-deleted-branch",
+  "firstPass": "killed",
+  "scenario": "boot-sweep-keeps-a-worker-landed-on-main-when-the-watermark-names-a-branch-that-was-deleted-and-files-the-withheld-event",
+  "check": "the sweep filed one withheld event for the subject project, naming the primary repo, the cause and the deleted branch -- expected [{\"projectId\":\"b3b397b8-b735-437c-93c2-1927bf07b298\",\"repoKey\":\"primary\",\"cause\":\"ref-unresolvable\",\"branch\":\"ghost-r30\"}] got []",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the sweep filed one withheld event for the subject project, naming the primary repo, the cause and the deleted branch -- expected [{\"projectId\":\"9a741a36-0949-48ca-b614-86bc2018998a\",\"repoKey\":\"primary\",\"cause\":\"ref-unresolvable\",\"branch\":\"ghost-r30\"}] got []",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the sweep filed one withheld event for the subject project, naming the primary repo, the cause and the deleted branch -- expected [{\"projectId\":\"81116932-e206-41d0-b82e-7b5802c97219\",\"repoKey\":\"primary\",\"cause\":\"ref-unresolvable\",\"branch\":\"ghost-r30\"}] got []",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "4cb4c4d9bcbdd806eb860c039ea0dd21ff1b6f69",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-08T20:05:59.780Z"
+ }
+]

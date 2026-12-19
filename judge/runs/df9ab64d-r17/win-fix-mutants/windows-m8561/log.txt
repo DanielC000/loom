@@ -1,0 +1,16 @@
+judge: target=unset elements=2 daemon=C:\hostedtoolcache\windows\node\22.24.0\x64\node.exe D:\a\loom\loom\packages\daemon\.judge-mutant-m8561-rpr-identity-clear-sweeps-orphan\index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+FAIL  merge-quarantine-identity-clear-of-a-latch-strands-the-foreign-orphan-holding-its-token-and-says-so-and-clearing-the-orphan-directly-lifts-it  a clear by path of A lifts A, reports the latch kept and names the foreign orphan O and the clear-by-path route in its reason, leaves O held with both tokens (also after a restart), and a clear by path of O then lifts it  (3 checks, 2524ms)
+        x (2) A is no longer listed and O is held -- expected [null,"<home>\\AppData\\Local\\Temp\\ljq-orphan-ZPN9HB\\never-exists"] got [null,null]
+        ! Error: ENOENT: no such file or directory, open '<home>\AppData\Local\Temp\lj-v3iIYS\h\merge-quarantines\4fe7b02e4e3b76e0cd463211.json' |     at Object.readFileSync (node:fs:440:20) |     at Object.run (file:///D:/a/loom/loom/judge/scenarios/b1-fsgit-r17-identity-clear-strand.mjs:29:112) |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 3 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:3336) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] merge-quarantine-identity-clear-of-a-latch-strands-the-foreign-orphan-holding-its-token-and-says-so-and-clearing-the-orphan-directly-lifts-it: kept D:\a\loom\loom\out-kept-failures-windows-m8561-rpr-identity-clear-sweeps-orphan\merge-quarantine-identity-clear-of-a-latch-strands-the-foreign-orphan-holding-it-1797560004445.log
+
+EXIT=1

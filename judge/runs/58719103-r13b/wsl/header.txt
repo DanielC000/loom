@@ -1,0 +1,6 @@
+tip=3152a564 tree=8af2bb0a
+node=v22.22.1 git=git version 2.34.1 pnpm=10.6.4
+text-file CR count: 7
+               total        used        free      shared  buff/cache   available
+Mem:            7944         422        6878           2         642        7278
+SETUP-DONE

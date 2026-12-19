@@ -1,0 +1,15 @@
+{
+  "mode": "scenarios",
+  "oses": ["windows", "linux"],
+  "target": "ts",
+  "scenarios": [
+    "boot-reconcile-keeps-a-clean-worktree-whose-dirty-tree-read-hangs-or-cannot-be-read",
+    "landing-first-sight-defer-delivers-its-nudge-to-the-manager-at-the-third-deferred-landing",
+    "boot-first-sight-defer-streak-restarts-after-a-settled-read-and-a-settled-no-default-read-seeds",
+    "mcp-worker-merge-review-is-bounded-when-a-git-call-it-makes-hangs",
+    "merge-quarantine-solo-transient",
+    "merge-quarantine-leaked-index-lock-removed-and-retried"
+  ],
+  "tag": "r34fix-scn",
+  "retention_days": 7
+}

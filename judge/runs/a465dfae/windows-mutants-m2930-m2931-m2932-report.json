@@ -1,0 +1,134 @@
+[
+ {
+  "id": "m2930-fake-engine-drops-the-line-feeds-of-a-turn-after-paste-assembly-in-the-drain-scenario",
+  "firstPass": "killed",
+  "scenario": "worker-message-drain-sender-and-bounds",
+  "check": "no [loom:prompt-mismatch] notice is among the turns drained, once the session is idle with an empty queue -- expected [] got [\"[loom:prompt-mismatch] Loom wrote 158 chars for this turn (g\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "no [loom:prompt-mismatch] notice is among the turns drained, once the session is idle with an empty queue -- expected [] got [\"[loom:prompt-mismatch] Loom wrote 158 chars for this turn (g\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "no [loom:prompt-mismatch] notice is among the turns drained, once the session is idle with an empty queue -- expected [] got [\"[loom:prompt-mismatch] Loom wrote 158 chars for this turn (g\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "477e2631a0866c891ef5822acd0c7fd8a7934b09",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-27T12:42:01.726Z"
+ },
+ {
+  "id": "m2931-fake-engine-drops-the-line-feeds-of-a-turn-after-paste-assembly-in-the-merge-warning-scenario",
+  "firstPass": "killed",
+  "scenario": "mcp-merge-confirm-warns-about-a-missing-gate-unless-the-project-is-gateless-by-design",
+  "check": "(1) a gateless project lands and warns, naming the project, with nothing else in the warning -- expected [true,\"unverified: no gateCommand is configured for this project — the merge was NOT checked by",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) a gateless project lands and warns, naming the project, with nothing else in the warning -- expected [true,\"unverified: no gateCommand is configured for this project — the merge was NOT checked by",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) a gateless project lands and warns, naming the project, with nothing else in the warning -- expected [true,\"unverified: no gateCommand is configured for this project — the merge was NOT checked by",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "477e2631a0866c891ef5822acd0c7fd8a7934b09",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-27T12:42:01.726Z"
+ },
+ {
+  "id": "m2932-composer-clear-erases-one-character-however-many-are-dirty",
+  "firstPass": "killed",
+  "scenario": "pty-manager-over-the-emergency-floor-is-interrupted-once-and-its-emergency-text-drains-ahead-of-the-reports-already-queued",
+  "check": "(witness) the erase bytes that reached the engine's stdin after the sleep began are the daemon's two composer clears, one character per character believed dirty: the emergency text, then the emergency",
+  "error": null,
+  "confirmation": {
+   "status": "unconfirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(witness) the erase bytes that reached the engine's stdin after the sleep began are the daemon's two composer clears, one character per character believed dirty: the emergency text, then the emergency",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(witness) the erase bytes that reached the engine's stdin after the sleep began are the daemon's two composer clears, one character per character believed dirty: the emergency text, then the emergency",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "477e2631a0866c891ef5822acd0c7fd8a7934b09",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-27T12:42:01.726Z"
+ }
+]

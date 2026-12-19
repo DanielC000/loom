@@ -1,0 +1,20 @@
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+        > callSettled merge-quarantine.mjs:343<-runner.mjs:280 merge_batch: went pending (op 57d40bd4-d08d-42ae-b60a-9a51e126b98f) 12581ms
+        > merge-quarantine-batch-raise: the batch merge_batch call went pending (op 57d40bd4-d08d-42ae-b60a-9a51e126b98f): read from gate_status and the manager's settle note
+        > callSettled merge-quarantine.mjs:369<-runner.mjs:280 merge_batch: answered 105ms
+        > callSettled merge-quarantine.mjs:371<-runner.mjs:280 merge_batch: answered 155ms
+        > callSettled merge-quarantine.mjs:377<-runner.mjs:280 merge_batch: answered 1731ms
+FAIL  merge-quarantine-batch-raise  an unconfirmed kill of the batch fast-forward latches the repo: the batch says main may have landed, keeps every worker, a second batch is refused, and after a clear the same batch is a real attempt that lands  (18 checks, 95876ms)
+        x the manager's settle note says the batch landed nothing, states main may already be at the target, and lists both candidates, in the order the batch was given them, as not started with that reason -- [loom:merge-batch-failed] merge_batch [op 57d40bd4-d08d-42ae-b60a-9a51e126b98f] landed nothing via the batch path (fast-forward merge's git process tree could not be confirmed dead after a kill — refusing further cleanup to avoid racing it (canonical main may already be at f912b0f7d777d4f988f64f3c0183f67edf0fa3c7 if the merge itself landed before the kill); canonical repo may need manual inspection: git merge --ff-only (canonical, batch fast-forward) exceeded 15000ms, killed, but did not die within 15000ms — giving up (hung git child?)) — 0 candidate(s) routed to an individual worker_merge_confirm instead (each already notified separately); 2 candidate(s) NOT started — re-run worker_merge_confirm on them by hand (see per-candidate reasons). Per-candidate reasons: worker eb931b58: the canonical repo is quarantined (batch cancelled — not started); worker d75a20b2: the canonical repo is qua
+        x the same batch asked again while its latch stands gets the raising op's own verdict, landing nothing -- expected [false,"57d40bd4-d08d-42ae-b60a-9a51e126b98f",[],[["d75a20b2-fd9c-4c55-9b5e-900b6379b7f4",false,"fast-forward merge's git process tree could not be confirmed dead after a kill — refusing further cleanup to avoid racing it (canonical main may already be at f912b0f7d777d4f988f64f3c0183f67edf0fa3c7 if  got [false,"57d40bd4-d08d-42ae-b60a-9a51e126b98f",[],[["d75a20b2-fd9c-4c55-9b5e-900b6379b7f4",false,"the canonical repo is quarantined (batch cancelled — not started)"],["eb931b58-5cb4-4a53-9daf-274e33700afe",false,"the canonical repo is quarantined (batch cancelled — not started)"]]]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 18 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:810248) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] merge-quarantine-batch-raise: kept <home>/loom-judge/r-abcfcf9909c1269c225c1482ef6eb2efba08e3a2-a2b0c687/t/judge-failures/merge-quarantine-batch-raise-1796403780500.log
+
+EXIT=1

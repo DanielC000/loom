@@ -1,0 +1,19 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  rest-repos-registry-refuses-a-new-twelve-hex-key-and-keeps-a-stored-one  a repos entry key of exactly twelve hex characters is a 400 with the task-worktree-key message on create and on a PATCH that changes it, creating no project and changing no stored registry, while an eleven-hex, a thirteen-hex and a twelve-character non-hex key are created and round-trip, and a twelve-hex key already stored on the project (planted) may be re-submitted with a new field  (19 checks, 2745ms)
+        x (A1) a twelve-hex repos key on create is a 400 with the whole task-worktree-key message -- expected [400,{"error":"repos entry key \"fa6c83240b61\" matches the shape of a task worktree key (12 hex characters) — this shape is reserved to avoid colliding with a primary task's worktree directory"}] got [201,{"id":"e6eefe61-a19f-44f7-a112-7985044eed72","name":"rk-bad-29852-mx1239rx-1","repoPath":"<home>\\AppData\\Local\\Temp\\ljr-sZQBnB","vaultPath":"<home>\\AppData\\Local\\Temp\\jr-rk-ySBzbh","config":{},"createdAt":"2026-11-28T23:43:25.343Z","archivedAt":null,"reserved":false,
+        x (A1) no project was created for it -- expected false got true
+        x (A1) the same key in upper case is the same 400 for its own spelling -- expected [400,{"error":"repos entry key \"FA6C83240B61\" matches the shape of a task worktree key (12 hex characters) — this shape is reserved to avoid colliding with a primary task's worktree directory"}] got [201,{"id":"926f726f-b8d9-4050-ae88-54a6147e58f5","name":"rk-upper-29852-mx1239up-2","repoPath":"<home>\\AppData\\Local\\Temp\\ljr-sZQBnB","vaultPath":"<home>\\AppData\\Local\\Temp\\jr-rk-ySBzbh","config":{},"createdAt":"2026-11-28T23:43:25.446Z","archivedAt":null,"reserved":fals
+        x (A6) a PATCH that replaces a stored key with a new twelve-hex one is the same 400 -- expected [400,{"error":"repos entry key \"fa6c83240b61\" matches the shape of a task worktree key (12 hex characters) — this shape is reserved to avoid colliding with a primary task's worktree directory"}] got [200,{"id":"74ab73c4-9ab8-4c3f-aa66-ad205a42f8e1","name":"rk-patch-29852-mx123a50-6","repoPath":"<home>\\AppData\\Local\\Temp\\ljr-sZQBnB","vaultPath":"<home>\\AppData\\Local\\Temp\\jr-rk-ySBzbh","config":{},"createdAt":"2026-11-28T23:43:25.805Z","archivedAt":null,"reserved":fals
+        x (A6) and the stored registry is unchanged -- expected ["svc"] got ["fa6c83240b61"]
+        x (A6) a different new twelve-hex key is not grandfathered: the same 400 and the stored key stays -- expected [400,{"error":"repos entry key \"0123456789ab\" matches the shape of a task worktree key (12 hex characters) — this shape is reserved to avoid colliding with a primary task's worktree directory"},["deadbeef1234"]] got [200,{"id":"74ab73c4-9ab8-4c3f-aa66-ad205a42f8e1","name":"rk-patch-29852-mx123a50-6","repoPath":"<home>\\AppData\\Local\\Temp\\ljr-sZQBnB","vaultPath":"<home>\\AppData\\Local\\Temp\\jr-rk-ySBzbh","config":{},"createdAt":"2026-11-28T23:43:25.805Z","archivedAt":null,"reserved":fals
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 19 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:29852) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] rest-repos-registry-refuses-a-new-twelve-hex-key-and-keeps-a-stored-one: kept <home>\AppData\Local\Temp\judge-failures\rest-repos-registry-refuses-a-new-twelve-hex-key-and-keeps-a-stored-one-1795909405999.log
+
+EXIT=1

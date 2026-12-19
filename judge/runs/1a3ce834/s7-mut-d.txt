@@ -1,0 +1,16 @@
+RAM-GATE FreePhysicalMemory=2127252KB min=524288KB waited=0s at 2026-12-12T20:35:37.310Z
+judgebox run, commit 6641674b07d814de8abe055256c905293e810d48 tree 117cbd1633c4827c754e6853024b1debb4ffa04a (card 1a3ce834, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/1a3ce834/mutants.json m7196
+MEM MemAvailable: 11178864 kB
+== control (unmutated): loom recycle_carry a_stale_context_nudge_still_in_the_live_queue  ran=1 failed=0
+== m7196 a stale context nudge is carried  file=crates/loom/src/recycle/carry.rs  filter=a_stale_context_nudge_still_in_the_live_queue
+-  flushed.into_iter().filter(|message| message.is_durable() || !is_stale_context_nudge(&message.text)).collect();
++  flushed;
+m7196 KILLED ran=1 failed=1
+test a_stale_context_nudge_still_in_the_live_queue_is_dropped_and_the_others_are_carried ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.23s
+thread 'a_stale_context_nudge_still_in_the_live_queue_is_dropped_and_the_others_are_carried' (3329142) panicked at crates/loom/tests/recycle_carry.rs:202:5:
+  left: ["a worker report", "[loom:context] you are at 80% of your context"]
+ right: ["a worker report"]
+EXIT-mutants=0
+EXIT=0

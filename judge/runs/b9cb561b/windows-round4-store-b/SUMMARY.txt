@@ -1,0 +1,17 @@
+sourceTree=07f7be75f96294b52dc7a07c90865a0f14790229
+snapshotTree=34c281387e80d488b439f72f4bd7237b6a345575
+jobsPlanned=1
+mode=cargo
+tag=cargo
+oses=windows
+packages=loom-store
+locked=true
+testFilter=lineage::tests::the_replacement_of_a_pair,lineage::tests::a_halt_of_the_pair_itself,event_reads::tests::the_per_actor_reads
+expectTests=lineage::tests::the_replacement_of_a_pair_is_the_latest_successor_named_after_its_retirement_by_either_route,lineage::tests::the_replacement_of_a_pair_reopened_twice_is_the_latest_successor,lineage::tests::a_halt_of_the_pair_itself_or_of_another_predecessor_or_one_before_its_retirement_names_no_replacement,event_reads::tests::the_per_actor_reads_are_chronological_by_time_first_and_scoped
+expectOses=windows
+coverage=PARTIAL, the listed packages or filter only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+windows-cargo	EXIT=0	tests=4 passed, 0 failed, 0 ignored	fileSymlink=ok	dirSymlink=ok	junction=ok	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=89eb4c23b6ccf4b7a7a28da2020bc96d04736c9c	run=49135584877.1

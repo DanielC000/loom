@@ -1,0 +1,20 @@
+{
+  "mode": "mutants",
+  "oses": ["windows"],
+  "mutants": [
+    "m7134-the-withheld-notice-is-claimed-with-no-live-manager",
+    "m7135-the-first-orchestration-call-delivers-no-withheld-notice",
+    "m7136-a-garbage-withheld-marker-reads-as-an-existing-one",
+    "m7137-the-lock-check-reads-a-worktree-vaults-git-file",
+    "m7138-the-alert-marker-is-written-under-the-vaults-git-file",
+    "m7139-the-clear-check-reads-a-worktree-vaults-git-file",
+    "m7140-the-sweep-keeps-a-stale-task-column-map",
+    "m7141-the-terminal-card-skip-needs-the-worktree-on-disk",
+    "m7142-the-context-renudge-ignores-the-cadence",
+    "m7143-the-context-watcher-never-escalates",
+    "m7144-an-escalation-leaves-the-nudge-policy-watching",
+    "m7145-the-emergency-interrupt-fires-again-in-a-later-turn"
+  ],
+  "tag": "db-r21-mutants",
+  "retention_days": 7
+}

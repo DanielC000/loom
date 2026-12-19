@@ -1,0 +1,12 @@
+--- a/crates/loom-session/src/actor.rs
++++ b/crates/loom-session/src/actor.rs
+@@ -433,9 +433,6 @@
+ 
+     /// A session held after a turn that finished: a queue is the wake (the drain delivers it); an empty one is sent the fixed note.
+     fn wake_a_lifted_session(&mut self) {
+-        if !self.slots.is_empty() {
+-            return;
+-        }
+         if let Err(error) = self.enqueue(Queued::new(RATE_LIMIT_LIFTED_WAKE_NOTE, Kind::Warning), false) {
+             tracing::warn!(session = %self.id, %error, "the note that the hold was lifted was refused");
+         }

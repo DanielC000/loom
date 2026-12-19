@@ -1,0 +1,83 @@
+scenario db-a-database-with-the-old-topics-table-and-startup-prompt-column-opens-in-place-and-the-bundled-profiles-seed-once
+error Error: daemon exited early ({"code":1,"sig":null}): [boot] sharedVaultRoots NOT seeded: no shared notes-vault root found — the seed is one-shot and will not run again; add one under Settings if you use a shared vault | [vault-versioner] project a941c9e0-a26c-4020-b99b-c740512f52cf vault (<home>/loom-judge/r-2eac83b723b0c49d9f9fc6efbad6081421d68c1f-488f1e3d/t/lj-k7uoRx/h) is an operational/daemon-home dir (loom.db/worktrees/LOOM_HOME) — skipping; not a docs vault. | [vault-versioner] project 9116fcd2-01bc-4296-abf0-f41753a82e93 vault (<home>/loom-judge/r-2eac83b723b0c49d9f9fc6efbad6081421d68c1f-488f1e3d/t/lj-k7uoRx/h) is an operational/daemon-home dir (loom.db/worktrees/LOOM_HOME) — skipping; not a docs vault. | [boot] sharedVaultRoots NOT seeded: no shared notes-vault root found — the seed is one-shot and will not run again; add one under Settings if you use a shared vault
+daemon pid=160251 exited={"code":1,"sig":null} startedAt=1797489249039
+--- fake engine events (t = epoch ms)
+--- daemon output (epoch ms, stream, text)
+1797489248292 out [boot] seeded global skill(s): codescape, ideate, loom-doc-hygiene, loom-pickup, loom-session-end, loom-shadcn, loom-task-start, orchestrate, platform-audit, platform-lead, research, setup-assistant, web-design, worker, workspace-audit
+1797489248351 err [boot] sharedVaultRoots NOT seeded: no shared notes-vault root found — the seed is one-shot and will not run again; add one under Settings if you use a shared vault
+1797489248353 out [boot] seeded default profile(s): Orchestrator, Planning & Triage, Dev, Bugfix, QA Tester, Web Designer, Code Reviewer, Docs & Vault, Content Strategy, Companion, Setup Assistant, Workspace Auditor, Platform-lead, Platform-audit
+1797489248355 out [boot] seeded profile base snapshot(s): Bugfix, Code Reviewer, Companion, Content Strategy, Dev, Docs & Vault, Orchestrator, Planning & Triage, Platform-audit, Platform-lead, QA Tester, Setup Assistant, Web Designer, Workspace Auditor
+1797489248356 out [boot] seeded capability catalog row(s): github, image-gen, shadcn
+1797489248362 out [boot] seeded setup home: project:Platform, agent:Platform, checklist:5
+1797489248364 out [boot] seeded workspace auditor agent: Workspace Auditor
+1797489248366 out [boot] seeded companion agent: Companion
+1797489248369 out [boot] seeded platform home: project:Loom Platform, agent:Platform Lead, agent:Platform Auditor
+1797489248372 out [boot] gate semaphore cap=1
+1797489248466 out [attachment-gc] boot sweep: scanned 0, reaped 0, refused 0, wedged 0, alreadyGone 0
+1797489248479 out [gateway] serving web viewport from <home>/loom-judge/r-2eac83b723b0c49d9f9fc6efbad6081421d68c1f-488f1e3d-lane1/packages/web/dist (single-process mode)
+1797489248609 out Loom daemon v0.32.0 listening on http://127.0.0.1:33083
+[gateway] local access: open http://127.0.0.1:33083/?token=<secret>, where <secret> is the contents of <home>/loom-judge/r-2eac83b723b0c49d9f9fc6efbad6081421d68c1f-488f1e3d/t/lj-k7uoRx/h/gateway-loopback.key (first visit only — the browser remembers the token after). The secret is intentionally NOT printed here — see the comment above.
+[gateway] dev workflow (pnpm web on a separate origin): ALSO visit http://127.0.0.1:5317/?token=<secret> once (same <secret> as above) — its localStorage is separate from the daemon's own origin.
+1797489248613 out [reconcile] branch-ref sweep starting for 0 repo(s)
+1797489248615 out [boot] Loom Companion off (set LOOM_COMPANION_BOT_TOKEN + LOOM_COMPANION_CHAT_ID + LOOM_COMPANION_SESSION_ID)
+1797489248615 out [boot] scheduler disabled (enable it under Settings → Global / Daemon, or set LOOM_SCHEDULER_ENABLED=1)
+1797489248618 out [boot] codescape off (no codescape CLI detected — checked "codescape"; not installed on this host)
+[boot] usage-limit resume watcher on (tick 60000ms)
+[boot] plan-usage poller on (GET /api/usage/limits)
+[boot] update-check watcher on (packaged=false, GET /api/update-status)
+1797489248619 out [boot] wake-up ticker on (tick 60000ms)
+1797489248620 out [boot] poll ticker on (tick 60000ms)
+1797489248620 out [boot] event-trigger dispatcher on
+1797489248620 out [boot] input-queue reconcile on (tick 10000ms)
+1797489248621 out [boot] periodic transcript-snapshot on (tick 420000ms)
+1797489248621 out [boot] context-recycle watcher on (per-project ratio, platform default 0.8, tick 60000ms)
+1797489248621 out [boot] mid-turn context sampler on (tick 60000ms)
+1797489248621 out [boot] idle-manager watcher on (tick 60000ms)
+1797489248621 out [boot] busy-worker stuck watchdog on (tick 60000ms)
+1797489248622 out [boot] worktree-vanished watchdog on (tick 60000ms)
+1797489248622 out [boot] resume-doc-size watcher on (tick 60000ms)
+1797489248623 out [boot] session usage sampler on (tick 300000ms, retain 90d)
+1797489248623 out [boot] crash-recovery watchdog on (tick 60000ms)
+1797489248624 out [boot] db-backup ticker on (every 60m, keep 48)
+1797489248624 out [boot] memory-dedup report ticker on
+1797489248665 err [vault-versioner] project a941c9e0-a26c-4020-b99b-c740512f52cf vault (<home>/loom-judge/r-2eac83b723b0c49d9f9fc6efbad6081421d68c1f-488f1e3d/t/lj-k7uoRx/h) is an operational/daemon-home dir (loom.db/worktrees/LOOM_HOME) — skipping; not a docs vault.
+1797489248700 err [vault-versioner] project 9116fcd2-01bc-4296-abf0-f41753a82e93 vault (<home>/loom-judge/r-2eac83b723b0c49d9f9fc6efbad6081421d68c1f-488f1e3d/t/lj-k7uoRx/h) is an operational/daemon-home dir (loom.db/worktrees/LOOM_HOME) — skipping; not a docs vault.
+1797489248700 out [boot] vault auto-committer on (0 unique vault(s))
+[boot] alert-webhook emitter registered (external delivery on configured projects)
+[boot] first-run: auto-launch suppressed (LOOM_SUPPRESS_FIRST_RUN_LAUNCH=1)
+1797489248766 out [shutdown] graceful stop (POST /internal/shutdown)
+1797489249925 out [db-backup] snapshot (boot) -> <home>/loom-judge/r-2eac83b723b0c49d9f9fc6efbad6081421d68c1f-488f1e3d/t/lj-k7uoRx/h/backups/auto/loom-2026-12-17T06-34-09.896Z.db
+1797489250023 err [boot] sharedVaultRoots NOT seeded: no shared notes-vault root found — the seed is one-shot and will not run again; add one under Settings if you use a shared vault
+1797489250026 err Loom daemon failed to start: SqliteError: table profiles has no column named description
+    at Database.prepare (<home>/loom-judge/r-2eac83b723b0c49d9f9fc6efbad6081421d68c1f-488f1e3d-lane1/node_modules/.pnpm/better-sqlite3@11.10.0/node_modules/better-sqlite3/lib/methods/wrappers.js:5:21)
+    at Db.insertProfile (file://<home>/loom-judge/r-2eac83b723b0c49d9f9fc6efbad6081421d68c1f-488f1e3d-lane1/packages/daemon/.judge-mutant-m7861-profile-prompt-column-is-not-renamed-r24/db.js:6826:17)
+    at seedDefaultProfiles (file://<home>/loom-judge/r-2eac83b723b0c49d9f9fc6efbad6081421d68c1f-488f1e3d-lane1/packages/daemon/.judge-mutant-m7861-profile-prompt-column-is-not-renamed-r24/profiles/seed.js:237:12)
+    at main (file://<home>/loom-judge/r-2eac83b723b0c49d9f9fc6efbad6081421d68c1f-488f1e3d-lane1/packages/daemon/.judge-mutant-m7861-profile-prompt-column-is-not-renamed-r24/index.js:267:28) {
+  code: 'SQLITE_ERROR'
+}
+--- crash.log of the daemon's home
+{
+  "ts": "2026-12-17T06:34:10.026Z",
+  "kind": "exit",
+  "signal": null,
+  "exitCode": 1,
+  "error": null,
+  "activeFsWatcherCount": 0,
+  "activeResourceCounts": {
+    "PipeWrap": 2
+  },
+  "openFdCount": 26,
+  "memory": {
+    "rss": 181612544,
+    "heapTotal": 102600704,
+    "heapUsed": 78908464,
+    "external": 21453832,
+    "arrayBuffers": 821875
+  },
+  "uptimeSeconds": 0.983448034,
+  "pid": 160251,
+  "ppid": 160073,
+  "platform": "linux",
+  "nodeVersion": "v22.23.5"
+}
+

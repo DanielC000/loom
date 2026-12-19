@@ -1,0 +1,11 @@
+diff --git a/crates/loom/src/home_guard.rs b/crates/loom/src/home_guard.rs
+--- a/crates/loom/src/home_guard.rs
++++ b/crates/loom/src/home_guard.rs
+@@ -43,6 +43,6 @@ impl HomeAssert for HomeGuard {
+     }
+
+     fn assert_opened(&self, stage: &'static str, opened: &OpenedDb<'_>) -> Result<(), GuardRefused> {
+-        self.on_pin(stage, |pin| pin.assert_opened(stage, opened))
++        self.on_pin(stage, |pin| pin.assert(stage).map(|()| drop(opened)))
+     }
+ }

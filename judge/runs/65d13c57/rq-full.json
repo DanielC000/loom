@@ -1,0 +1,10 @@
+{
+  "mode": "full",
+  "oses": [
+    "linux",
+    "windows"
+  ],
+  "shards": 40,
+  "tag": "s11-full",
+  "retention_days": 7
+}

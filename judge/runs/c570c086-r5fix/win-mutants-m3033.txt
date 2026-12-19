@@ -1,0 +1,4 @@
+OK   m3033-a-report-copy-carried-to-a-recycled-managers-successor-loses-its-report-id  exit=1  killed (rule-3 confirmed) by report-nudge-carried-to-a-recycled-managers-successor-is-dropped-when-the-successor-reads-the-report: x (carry) the carried message is the worker's report copy and names the report's own event -- expected ["6f992854-ec7f-49d5-b31e-6b250598a513",true,"f  1057s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0 secs=1059 freeBefore=2623036

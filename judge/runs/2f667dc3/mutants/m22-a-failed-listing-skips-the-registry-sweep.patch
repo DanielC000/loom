@@ -1,0 +1,12 @@
+diff --git a/crates/loom/src/session_stop.rs b/crates/loom/src/session_stop.rs
+index f4aea4a66..8329f5eb4 100644
+--- a/crates/loom/src/session_stop.rs
++++ b/crates/loom/src/session_stop.rs
+@@ -128,6 +128,7 @@ pub(crate) async fn kill_workers_with(host: &impl KillHost) -> Result<KillOutcom
+             (Vec::new(), Vec::new())
+         }
+     };
++    rows.as_ref().map_err(|_| StoreError::Invariant("the listing was refused"))?;
+     let mut handled: HashSet<String> = HashSet::new();
+     for worker in &live {
+         retire_or_warn(host, &worker.id).await;

@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=10618824KB min=2621440KB waited=0s at 2026-12-13T06:32:39.628Z
+OK   m7284-batch-first-sight-compares-raw-repopath-strings-r38  exit=1  killed (rule-3 confirmed) by merge-batch-advances-the-watermark-when-the-repopath-is-rebound-to-its-trailing-separator-spelling-while-the-gate-runs: x the watermark advanced from the seeding tip to the landed tip -- expected [true,{"branch":"master","sha":"20f2e1772568dd6638cae015bb9df07fe83714ee"}  330s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

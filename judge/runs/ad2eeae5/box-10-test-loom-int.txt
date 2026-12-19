@@ -1,0 +1,349 @@
+RAM-GATE FreePhysicalMemory=26662108KB min=524288KB waited=1s at 2026-12-19T16:49:11.677Z
+judgebox run, commit e5a5362a11f6bb7fcbc66cbfeb82e34a1392403c tree 0fb57316ada05bc6855d5aa5a8578349548c9366 (card ad2eeae5, leg test-loom-int, fresh git archive via box-cargo-leg.sh, --locked, nice 10)
+DISK-FREE-KB 98158420
+MEM MemAvailable: 11351940 kB
+   Compiling loom-fspath v0.0.0 (<home>/loom-judge/ad2eeae5-test-loom-int-38905/crates/loom-fspath)
+   Compiling loom-sqlite-handle v0.0.0 (<home>/loom-judge/ad2eeae5-test-loom-int-38905/crates/loom-sqlite-handle)
+   Compiling loom-pty v0.0.0 (<home>/loom-judge/ad2eeae5-test-loom-int-38905/crates/loom-pty)
+   Compiling loom v0.0.0 (<home>/loom-judge/ad2eeae5-test-loom-int-38905/crates/loom)
+   Compiling loom-contract v0.0.0 (<home>/loom-judge/ad2eeae5-test-loom-int-38905/crates/loom-contract)
+   Compiling loom-authz v0.0.0 (<home>/loom-judge/ad2eeae5-test-loom-int-38905/crates/loom-authz)
+   Compiling loom-session v0.0.0 (<home>/loom-judge/ad2eeae5-test-loom-int-38905/crates/loom-session)
+   Compiling loom-store v0.0.0 (<home>/loom-judge/ad2eeae5-test-loom-int-38905/crates/loom-store)
+   Compiling loom-setup-host v0.0.0 (<home>/loom-judge/ad2eeae5-test-loom-int-38905/crates/loom-setup-host)
+   Compiling loom-keys v0.0.0 (<home>/loom-judge/ad2eeae5-test-loom-int-38905/crates/loom-keys)
+   Compiling loom-engine v0.0.0 (<home>/loom-judge/ad2eeae5-test-loom-int-38905/crates/loom-engine)
+   Compiling loom-skills v0.0.0 (<home>/loom-judge/ad2eeae5-test-loom-int-38905/crates/loom-skills)
+   Compiling loom-mcp v0.0.0 (<home>/loom-judge/ad2eeae5-test-loom-int-38905/crates/loom-mcp)
+   Compiling loom-gateway v0.0.0 (<home>/loom-judge/ad2eeae5-test-loom-int-38905/crates/loom-gateway)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 35.29s
+     Running tests/boot_order.rs (<home>/loom-judge/ad2eeae5-target/debug/deps/boot_order-513a02b0c3f194d1)
+
+running 62 tests
+test a_boot_dropped_after_the_claim_frees_the_home ... ok
+test a_boot_refused_on_a_fresh_home_creates_no_directory ... ok
+test a_boot_that_fails_after_the_claim_frees_the_home ... ok
+test a_link_at_the_skills_directory_fails_the_boot_naming_the_path_and_the_reason ... ok
+test a_first_boot_writes_no_snapshot_and_starts_the_ticker ... ok
+test a_refusal_by_the_home_is_retried_and_counted ... ok
+test a_permanent_delete_over_a_swapped_home_is_refused_by_the_boots_pin_and_deletes_nothing ... ok
+test a_boot_dropped_while_its_snapshot_job_runs_keeps_the_home_claimed_until_the_job_returns ... ok
+test a_boot_dropped_while_its_directories_job_runs_keeps_the_home_claimed_until_the_job_returns ... ok
+test a_boot_dropped_while_its_skill_seed_job_runs_keeps_the_home_claimed_until_the_job_returns ... ok
+test a_boot_dropped_while_its_marker_job_runs_keeps_the_home_claimed_until_the_job_returns ... ok
+test a_boot_refused_by_the_home_lock_writes_nothing_under_the_home ... ok
+test a_flag_off_first_boot_stamps_nothing_and_asks_for_the_launch ... ok
+test every_step_is_listed_once ... ok
+test a_second_boot_on_the_same_home_is_refused_and_writes_no_key ... ok
+test a_fleet_socket_connected_across_the_stop_is_closed_by_it_and_the_store_still_closes ... ok
+test a_reboot_waits_out_a_child_that_holds_the_claim_and_a_bare_boot_is_refused ... ok
+test a_cancelled_serving_task_with_no_stop_request_leaves_no_marker ... ok
+test a_stop_by_signal_leaves_a_signal_marker_naming_it ... ok
+test a_boot_marks_the_sessions_the_last_run_left_live_exited_and_returns_them ... ok
+test an_ordinary_project_stops_the_first_run_and_stamps_nothing_even_when_suppressed ... ok
+test any_other_error_is_returned_at_once_and_a_refusal_that_never_ends_fails_at_the_deadline ... ok
+test recovery::the_backfills_come_first_the_early_reconciles_next_then_the_stale_reconcile_the_derivation_and_the_archive ... ok
+test a_stop_through_the_shutdown_route_leaves_an_intentional_marker_with_this_process_and_a_time_from_the_stop ... ok
+test at_every_pause_a_probe_is_refused_exactly_when_the_boot_marks_the_home_locked ... ok
+test recovery::a_codex_worker_with_a_dead_stamp_is_derived_and_keeps_its_stamp ... ok
+test recovery::the_archive_backstop_never_writes_through_a_link_out_of_the_archives ... ok
+test a_suppressed_first_boot_spends_the_attempt_and_a_flag_off_boot_keeps_it ... ok
+test recovery::the_archive_backstop_refreshes_an_older_snapshot_and_leaves_a_newer_one ... ok
+test recovery::a_second_boot_derives_nothing_because_nothing_is_left_live ... ok
+test recovery::a_halted_marker_left_by_a_prior_boot_is_continued_and_a_stale_one_is_cleared ... ok
+test the_claude_version_prewarm_follows_the_bind_and_the_first_run_and_precedes_the_serve ... ok
+test the_crash_recovery_runs_after_the_serve_is_accepting_and_not_in_prepare ... ok
+test recovery::the_archive_backstop_spares_a_parked_worker_and_a_run_and_the_backfill_never_touches_a_session_about_to_be_recovered ... ok
+test the_home_gitignore_is_written_before_the_key_so_a_failure_to_write_it_leaves_no_key ... ok
+test the_home_is_claimed_before_any_other_boot_write ... ok
+test the_late_recycle_reconciles_run_after_the_serve_and_immediately_before_the_crash_recovery ... ok
+test the_nul_scan_starts_after_the_marker_and_the_derivation_and_before_the_serve_and_is_awaited_by_the_recovery ... ok
+test recovery::the_archive_backstop_snapshots_each_recovered_transcript_a_parked_worker_included_and_a_failed_copy_aborts_nothing ... ok
+test recovery::the_early_settle_reconcile_runs_before_the_stale_reconcile_so_the_derivation_sees_the_corrected_lineage ... ok
+test the_pre_migration_snapshot_runs_before_the_store_opens_and_the_ticker_after_the_key_is_written ... ok
+test recovery::each_pending_settle_lands_in_its_own_bucket_and_a_row_that_fails_aborts_nothing ... ok
+test recovery::the_derivation_keeps_exactly_the_workers_and_managers_a_crash_recovery_may_resume ... ok
+test recovery::the_halted_event_pass_sorts_each_lineage_and_leaves_an_ordinary_recycle_alone ... ok
+test the_stale_session_reconcile_runs_after_the_config_and_before_the_marker_and_the_bind ... ok
+test the_ported_steps_run_in_the_documented_order ... ok
+test the_parts_start_build_makes_do_not_keep_the_store_open_once_they_are_dropped ... ok
+test the_stdio_guard_precedes_the_claim_and_the_crash_handlers_follow_it ... ok
+test the_served_state_broadcasts_a_status_frame_when_the_shared_pause_latch_changes ... ok
+test the_sources_the_real_builder_makes_get_their_version_only_from_the_boot_prewarm ... ok
+test the_daemons_wiring_clears_gate_owed_on_a_cadence_patch ... ok
+test recovery::the_nul_scan_reads_the_worktree_each_derived_workers_row_names_and_a_clean_stop_scans_nothing ... ok
+test recovery::the_recheck_reads_the_task_the_manager_and_the_stop_fresh ... ok
+test the_recorder_signals_reach_a_socket_on_the_gateway_states_own_hub_and_the_teardown_closes_the_store ... ok
+test the_state_the_daemon_serves_asserts_the_boots_pin_until_the_store_closes ... ok
+test the_state_the_daemon_serves_refuses_a_session_with_a_row_and_no_process ... ok
+test two_signals_in_a_row_through_the_daemons_stack_leave_the_later_ones_marker ... ok
+test the_boot_snapshot_ignores_the_stored_override_and_only_the_ticker_follows_it ... ok
+test the_ticker_writes_a_snapshot_of_the_live_database ... ok
+test the_ticker_prunes_the_snapshots_to_the_stored_keep_by_modified_time ... ok
+test the_boot_consumes_whatever_marker_the_last_run_left_and_keeps_a_usable_one ... ok
+test the_boot_seeds_the_profiles_and_homes_and_a_second_boot_adds_nothing_in_both_dev_states ... ok
+
+test result: ok. 62 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.43s
+
+     Running tests/build_script.rs (<home>/loom-judge/ad2eeae5-target/debug/deps/build_script-dce3e0204002dd86)
+
+running 7 tests
+test build_script::packed_refs_is_watched_once_it_exists ... ok
+test build_script::a_tree_inside_a_checkout_bakes_the_enclosing_checkouts_sha ... ok
+test build_script::a_checkout_bakes_its_head_sha_and_watches_head_the_ref_and_the_reflog ... ok
+test build_script::a_machine_with_no_git_bakes_unknown_and_the_build_does_not_fail ... ok
+test build_script::a_tree_that_is_no_checkout_bakes_unknown_and_the_build_does_not_fail ... ok
+test build_script::a_commit_after_pack_refs_changes_a_file_the_script_watched ... ok
+test build_script::a_branch_moved_from_another_worktree_after_pack_refs_changes_a_file_the_script_watched ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.20s
+
+
+running 2 tests
+test no_replay_starts_inside_a_recycles_window ... ok
+test a_recycle_in_flight_is_one_seat_to_a_replay ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 21 tests
+test a_parked_worker_refuses_a_spawn_and_a_recycle_but_never_a_resume ... ok
+test a_merge_is_judged_before_a_parked_worker ... ok
+test a_manager_resume_and_a_park_wake_carry_the_rows_own_manager_as_cap_and_seat ... ok
+test a_resume_through_the_registry_runs_its_merge_fact ... ok
+test a_recycle_excludes_its_predecessor_and_carries_no_cap ... ok
+test a_merge_in_flight_refuses_each_path_with_that_paths_own_text ... ok
+test a_live_gate_refuses_a_managers_resume_even_for_a_taskless_worker_but_never_a_park_wake ... ok
+test a_spawn_is_capped_for_its_manager_and_a_taskless_spawn_needs_no_fact ... ok
+test a_plain_resume_holds_the_rows_task_and_manager_and_excludes_its_own_row_with_no_cap ... ok
+test a_resume_beside_a_live_holder_is_refused_with_the_text_the_routes_answer_409_for ... ok
+test a_resumed_worker_counts_against_its_own_managers_cap ... ok
+test a_recycle_of_the_parked_worker_itself_is_not_refused_by_it ... ok
+test a_store_that_cannot_answer_refuses_the_start_instead_of_passing_it ... ok
+test a_worker_with_no_parent_or_no_worker_role_resumes_plain_with_no_cap_to_judge ... ok
+test a_task_with_no_merge_in_flight_passes_every_fact ... ok
+test the_parked_read_through_the_registry_works_on_a_current_thread_runtime ... ok
+test the_parked_read_through_the_registry_works_on_a_multi_thread_runtime ... ok
+test the_halt_fact_runs_before_the_tasks_own_facts_and_a_workerless_row_has_none ... ok
+test only_a_worker_row_with_a_task_claims_a_task ... ok
+test a_tracker_that_cannot_be_read_refuses_every_start_instead_of_passing_it ... ok
+test every_worker_claim_refuses_a_start_held_by_the_pause_or_decided_before_a_kill_all ... ok
+
+test result: ok. 21 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.40s
+
+
+running 1 test
+test the_home_is_free_the_moment_a_booted_stores_close_returns ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.52s
+
+
+running 2 tests
+test the_orchestration_router_has_one_name_and_a_fixture_notes_nothing ... ok
+test the_types_a_public_signature_carries_can_be_named_outside_the_crate ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 5 tests
+test the_scanner_finds_names_and_skips_prefix_fragments ... ok
+test a_later_or_dropped_row_cites_its_scope_row_or_porting_step ... ok
+test every_row_has_a_known_status_and_a_reason_and_names_are_unique ... ok
+test the_read_rows_are_exactly_the_variables_env_consults ... ok
+test the_manifest_names_exactly_the_loom_variables_in_the_ts_reference ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.19s
+
+
+running 1 test
+test every_boot_that_fails_after_the_claim_has_freed_the_home_when_prepare_returns ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 2 tests
+test a_batch_waiting_on_its_timer_does_not_keep_the_store_open_past_the_teardown ... ok
+test a_session_change_and_an_inbox_change_reach_a_connected_socket_as_their_frames ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.23s
+
+
+running 3 tests
+test a_gitignore_that_cannot_be_read_counts_as_empty_but_one_that_cannot_be_appended_to_fails ... ok
+test a_missing_file_is_created_with_every_entry ... ok
+test a_file_that_is_not_utf8_keeps_its_bytes_and_gets_the_entries_appended ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 7 tests
+test a_relative_home_is_made_absolute_and_its_raw_text_stays_relative ... ok
+test a_home_spelled_with_dotdot_is_folded_once_and_the_raw_spelling_is_kept ... ok
+test an_explicit_project_work_root_is_kept_as_given ... ok
+test the_refusal_reads_and_names_the_raw_spelling ... ok
+test the_worktrees_and_project_dirs_change_only_for_a_home_whose_last_segment_is_dotdot ... ok
+test a_normal_home_boots_and_holds_its_lock ... ok
+test a_boot_on_a_dotdot_home_makes_the_folded_directory_and_no_stray_one ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.25s
+
+
+running 3 tests
+test a_refused_boot_on_a_missing_home_creates_nothing ... ok
+test a_refused_boot_leaves_an_existing_home_byte_untouched ... ok
+test the_opt_in_lets_the_boot_go_on_to_claim_the_home ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.20s
+
+
+running 17 tests
+test a_durable_entry_with_no_record_even_after_the_re_read_is_re_armed_on_the_predecessor_and_reported ... ok
+test a_stale_context_nudge_still_in_the_live_queue_is_dropped_and_the_others_are_carried ... ok
+test a_handed_off_re_arm_resolves_the_durable_record_itself ... ok
+test a_flush_that_succeeded_is_never_run_again ... ok
+test a_message_the_successor_refuses_goes_back_to_the_predecessor_and_is_reported ... ok
+test a_carried_message_drops_its_mint_generation_and_a_durable_one_is_left_to_its_record ... ok
+test a_record_resolved_between_the_read_and_the_re_mint_is_not_carried_and_is_reported ... ok
+test a_durable_message_whose_remint_failed_goes_back_to_the_live_predecessor_with_its_delivery_marker ... ok
+test a_durable_message_recorded_between_the_read_and_the_flush_is_carried ... ok
+test a_carry_waits_for_a_nudge_that_is_between_its_record_and_its_entry ... ok
+test a_stale_context_nudge_is_resolved_and_never_carried_while_other_records_move ... ok
+test a_flush_that_failed_is_retried_once_and_a_second_failure_fails_the_step ... ok
+test a_stale_durable_entry_in_the_live_queue_resolves_its_record ... ok
+test nothing_is_read_flushed_or_carried_while_the_workers_step_failed ... ok
+test the_hand_back_re_mints_the_dead_successors_unresolved_records_onto_the_predecessor_with_no_stale_purge ... ok
+test a_transfer_step_that_fails_is_named_and_never_stops_the_others ... ok
+test the_live_workers_and_the_other_steps_move_onto_the_successor ... ok
+
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.95s
+
+
+running 30 tests
+test a_deferred_lineage_where_neither_side_resumes_is_stranded_and_the_successor_is_left_untouched ... ok
+test a_consolidation_rerun_files_no_second_event ... ok
+test a_deferred_successor_that_resumes_stays_the_owner_and_a_genuine_alert_is_resolved_with_only_the_later_questions_cancelled ... ok
+test a_deferred_successor_with_no_open_alert_files_no_resolution ... ok
+test a_failed_reparent_write_in_the_deferred_hand_back_still_leaves_the_successor_retired ... ok
+test a_halted_recovered_lineage_completes_only_once_its_nudge_is_dispatched ... ok
+test a_failed_settle_marker_clear_leaves_a_stranded_row_with_no_event ... ok
+test a_failed_settle_marker_clear_files_no_recovery_event ... ok
+test a_halted_recovered_lineage_whose_nudge_could_not_even_be_recorded_keeps_its_marker ... ok
+test a_both_dead_lineage_is_consolidated_as_bookkeeping_and_the_predecessor_joins_the_consolidated_set ... ok
+test a_deferred_successor_that_will_not_resume_hands_everything_back_to_the_predecessor ... ok
+test a_halted_recovered_lineage_with_no_live_predecessor_is_complete_after_one_boot_with_one_record ... ok
+test a_platform_predecessor_is_told_only_about_its_wakes_and_questions ... ok
+test a_recovered_lineage_is_archived_resumed_announced_and_only_then_its_marker_clears ... ok
+test a_deferred_successor_files_no_resolution_for_a_halted_alert_or_another_successors_alert ... ok
+test a_recovered_lineage_whose_predecessor_will_not_resume_is_stranded_visibly_and_the_successor_stays_retired ... ok
+test a_row_whose_finish_fails_keeps_its_marker_but_its_successor_is_already_retired ... ok
+test a_stop_after_the_deferred_rows_leaves_the_stranded_ones_alone ... ok
+test a_stop_before_a_row_leaves_every_marker_set_and_touches_nothing ... ok
+test a_rerun_after_the_completion_was_filed_only_clears_the_marker_and_nudges_nobody ... ok
+test a_stop_before_the_halted_recovered_rows_touches_nothing ... ok
+test a_stop_after_the_halted_recovered_rows_leaves_the_consolidated_ones_alone ... ok
+test a_stop_after_the_recovered_rows_leaves_the_deferred_and_stranded_ones_alone ... ok
+test a_store_failure_after_a_good_successor_resume_never_falls_through_to_the_predecessor ... ok
+test a_stranded_lineage_says_which_way_it_got_there ... ok
+test an_open_alert_whose_successor_is_resumable_is_named_and_left_open ... ok
+test an_undispatched_nudge_leaves_the_halted_marker_set_and_the_completion_unfiled_for_a_later_boot ... ok
+test only_the_exact_halted_banner_is_cleared_never_another_orphaned_fleet_banner ... ok
+test the_settle_runs_before_the_halted_phase ... ok
+test the_consolidated_worker_list_is_capped_and_says_so ... ok
+
+test result: ok. 30 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.87s
+
+
+running 7 tests
+test the_default_harness_comes_from_the_project_over_the_platform_and_codex_is_refused ... ok
+test a_profile_that_sets_a_harness_keeps_it_over_a_codex_default ... ok
+test an_agent_whose_profile_row_is_gone_resolves_as_profile_less ... ok
+test a_profile_read_that_fails_refuses_the_spawn_and_a_forced_plain_spawn_never_makes_it ... ok
+test the_harness_layers_are_read_after_the_grants_check_so_a_failed_read_cannot_mask_a_refusal ... ok
+test the_bound_profile_confers_its_role_and_a_forced_plain_spawn_never_reads_it ... ok
+test the_fanout_exemption_is_read_from_the_store_and_only_when_the_check_runs ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.39s
+
+
+running 1 test
+test a_tick_over_a_real_store_fires_a_due_schedule_through_the_public_seams ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s
+
+
+running 29 tests
+test a_failed_exit_write_settles_failed_leaves_the_row_alone_and_frees_the_id ... ok
+test a_failed_open_questions_read_fails_the_record_after_the_row_moved_and_signals_nothing ... ok
+test a_start_of_the_id_is_exit_pending_until_the_thread_answers_a_write_that_already_ran ... ok
+test a_busy_edge_that_cannot_be_written_never_stops_the_actor ... ok
+test a_rising_edge_that_lands_after_the_exit_row_does_not_leave_the_session_busy ... ok
+test a_rising_edge_whose_exhaustion_clear_fails_leaves_the_column_idle ... ok
+test a_failed_write_signals_nothing ... ok
+test a_committed_edge_signals_the_session_and_a_refused_one_signals_nothing ... ok
+test a_spawn_that_exits_with_no_pid_leaves_its_last_error_and_event_after_the_exit_row ... ok
+test a_start_of_the_id_is_exit_pending_while_its_exit_write_is_still_queued ... ok
+test a_boot_after_a_crash_mid_turn_recovers_the_session_busy_and_one_that_was_idle_not ... ok
+test a_manager_with_a_live_child_whose_spawn_failed_ends_with_the_whole_banner_through_the_production_recorder_chain ... ok
+test a_turn_the_actor_starts_and_ends_moves_the_store_column_and_stamps_the_activity ... ok
+test the_daemons_session_config_wires_the_host_memory_probe ... ok
+test a_turn_that_starts_clears_the_context_exhaustion_mark_and_one_that_ends_leaves_it ... ok
+test a_write_still_queued_past_the_bound_settles_failed_and_still_holds_the_id ... ok
+test an_exit_of_a_session_with_no_row_still_signals_the_session_and_never_the_inbox ... ok
+test a_write_that_outlives_the_bound_settles_failed_and_still_holds_the_id ... ok
+test an_exit_that_moved_the_state_of_a_session_with_open_questions_signals_the_inbox_once_and_the_session_after_the_commit ... ok
+test an_edge_is_on_the_writer_before_record_busy_returns ... ok
+test an_edge_the_writer_refuses_signals_nothing ... ok
+test an_edge_on_a_starting_row_is_written ... ok
+test an_exit_with_a_spawn_failure_signals_the_session_once_after_its_commit ... ok
+test an_exit_that_moved_the_state_of_a_session_with_nothing_open_signals_no_inbox_frame ... ok
+test an_exit_that_moved_nothing_signals_the_session_but_not_the_inbox ... ok
+test the_exit_row_future_resolves_only_after_the_db_thread_has_answered ... ok
+test the_mid_turn_sampler_compare_and_set_writes_only_while_the_turn_runs ... ok
+test the_row_a_reader_loads_shows_a_session_busy_while_its_turn_runs_and_idle_after ... ok
+test the_spawn_failure_row_carries_the_report_the_actor_built ... ok
+
+test result: ok. 29 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.04s
+
+
+running 7 tests
+test a_clean_assistant_scan_files_no_event_and_clears_both_baselines_so_the_same_finding_alerts_again ... ok
+test a_read_bytes_truncation_keeps_its_mtime_a_float_in_the_event_and_in_the_key_as_javascript_prints_it ... ok
+test a_clean_scan_files_nothing_for_a_worker ... ok
+test a_worker_finding_files_one_event_naming_the_session_task_and_manager_and_no_dedupe_state ... ok
+test an_incomplete_assistant_scan_dedupes_on_its_own_key_unless_it_also_found_something_new ... ok
+test an_incomplete_entry_is_stored_with_its_errno_as_text_or_null ... ok
+test an_assistant_repeat_is_marked_and_a_changed_finding_is_not ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.41s
+
+
+running 6 tests
+     Running tests/cap_drain_registry.rs (<home>/loom-judge/ad2eeae5-target/debug/deps/cap_drain_registry-0001f101a519cc2e)
+     Running tests/claim_builder.rs (<home>/loom-judge/ad2eeae5-target/debug/deps/claim_builder-03f1168ca52bb7c5)
+     Running tests/close_releases_home.rs (<home>/loom-judge/ad2eeae5-target/debug/deps/close_releases_home-464a0c0b5d006849)
+     Running tests/crash_surface.rs (<home>/loom-judge/ad2eeae5-target/debug/deps/crash_surface-39c296b5f722053f)
+     Running tests/env_manifest.rs (<home>/loom-judge/ad2eeae5-target/debug/deps/env_manifest-d42141aab7c98df9)
+     Running tests/failed_boot_release.rs (<home>/loom-judge/ad2eeae5-target/debug/deps/failed_boot_release-2b6308be1101b75f)
+     Running tests/fleet_signals.rs (<home>/loom-judge/ad2eeae5-target/debug/deps/fleet_signals-1f22496ab0deb4cd)
+     Running tests/gitignore.rs (<home>/loom-judge/ad2eeae5-target/debug/deps/gitignore-64388ae6b51ac3a3)
+     Running tests/home_normalised_once.rs (<home>/loom-judge/ad2eeae5-target/debug/deps/home_normalised_once-ed23bbdc80359385)
+     Running tests/real_home_precheck.rs (<home>/loom-judge/ad2eeae5-target/debug/deps/real_home_precheck-d03cb04c5091a394)
+     Running tests/recycle_carry.rs (<home>/loom-judge/ad2eeae5-target/debug/deps/recycle_carry-3ffae570b4230707)
+     Running tests/recycle_late.rs (<home>/loom-judge/ad2eeae5-target/debug/deps/recycle_late-e510a03b0f3c6a5e)
+     Running tests/resolve_spawn.rs (<home>/loom-judge/ad2eeae5-target/debug/deps/resolve_spawn-ade539e086cd0b4a)
+     Running tests/scheduler_surface.rs (<home>/loom-judge/ad2eeae5-target/debug/deps/scheduler_surface-b13d7e2cc20c48a1)
+     Running tests/session_recorder.rs (<home>/loom-judge/ad2eeae5-target/debug/deps/session_recorder-24dae0d6df4f5539)
+     Running tests/skill_warning.rs (<home>/loom-judge/ad2eeae5-target/debug/deps/skill_warning-4380eb1a1f9ed3ce)
+     Running tests/spawn_world.rs (<home>/loom-judge/ad2eeae5-target/debug/deps/spawn_world-21e51f901ba10c4c)
+test the_world_carries_the_project_it_was_read_for_and_an_empty_id_is_none ... ok
+test the_world_carries_the_role_it_was_read_for ... ok
+test with_no_platform_home_there_are_no_platform_paths ... ok
+test any_other_role_or_a_missing_project_reads_no_other_projects ... ok
+test a_worker_reads_every_other_live_project_including_a_reserved_home_and_never_an_archived_one ... ok
+test the_platform_home_roots_are_its_repo_path_then_every_resumable_session_cwd_once ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.34s
+
+EXIT-test-loom-int=0
+EXIT-leg-test-loom-int=0
+EXIT=0

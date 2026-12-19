@@ -1,0 +1,64 @@
+RAM-GATE FreePhysicalMemory=4735004KB min=524288KB waited=0s at 2026-12-13T06:12:20.064Z
+judgebox run, commit 6c1d30c6c96f9a2000241daa2b8f72c906c9fb39 tree b42159f3404d4a6d7edca9d52e33ef908f7db45b (card bd882a5e, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/bd882a5e/mutants.json m7269 m7270 m7271 m7272 m7273 m7274
+MEM MemAvailable: 11220768 kB
+== control (unmutated): loom lib a_live_watch_files_nothing_more_once_a_reattempt_has_finished_the_hand_back  ran=1 failed=0
+== m7269 an already-retired successor's hand-back is run again even when its recovery is filed  file=crates/loom/src/recycle/settle.rs  filter=a_live_watch_files_nothing_more_once_a_reattempt_has_finished_the_hand_back
+-  claim == Claim::Resolved || (claim == Claim::AlreadyRetired && self.hand_back_finished(old, fresh).await?)
++  claim == Claim::Resolved
+m7269 KILLED ran=1 failed=1
+test resume::tests::recycle_settle::halted::a_live_watch_files_nothing_more_once_a_reattempt_has_finished_the_hand_back ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 777 filtered out; finished in 0.24s
+thread 'resume::tests::recycle_settle::halted::a_live_watch_files_nothing_more_once_a_reattempt_has_finished_the_hand_back' (536634) panicked at crates/loom/src/resume/tests/recycle_settle/halted.rs:510:5:
+  left: 2
+ right: 1
+== control (unmutated): loom lib a_resolution_that_cannot_be_recorded_refuses  ran=1 failed=0
+== m7270 a reattempt's unrecordable resolution hands the agent the raw store error  file=crates/loom/src/recycle/reattempt.rs  filter=a_resolution_that_cannot_be_recorded_refuses
+-  recording the resolution failed ({STORE_FAULT}) — you were NOT stopped
++  recording the resolution failed ({error}) — you were NOT stopped
+m7270 KILLED ran=1 failed=1
+test resume::tests::recycle_settle::halted::a_resolution_that_cannot_be_recorded_refuses_and_never_starts_the_settle_that_stops_the_caller ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 777 filtered out; finished in 0.20s
+thread 'resume::tests::recycle_settle::halted::a_resolution_that_cannot_be_recorded_refuses_and_never_starts_the_settle_that_stops_the_caller' (538637) panicked at crates/loom/src/resume/tests/recycle_settle/halted.rs:250:5:
+  left: "recycle_reattempt: ownership transfer succeeded but recording the resolution failed (database: planted) — you were NOT stopped; retry"
+ right: "recycle_reattempt: ownership transfer succeeded but recording the resolution failed (the store could not complete this call (see the daemon log)) — you were NOT stopped; retry"
+== control (unmutated): loom lib a_forward_settle_whose_resolution_cannot_be_recorded  ran=1 failed=0
+== m7271 a forward settle's unrecordable resolution hands the agent the raw store error  file=crates/loom/src/recycle/guard.rs  filter=a_forward_settle_whose_resolution_cannot_be_recorded
+-  recording the resolution failed ({STORE_FAULT}) — you were NOT recycled
++  recording the resolution failed ({error}) — you were NOT recycled
+m7271 KILLED ran=1 failed=1
+test resume::tests::recycle_settle::halted::a_forward_settle_whose_resolution_cannot_be_recorded_refuses_without_the_store_error ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 777 filtered out; finished in 0.19s
+thread 'resume::tests::recycle_settle::halted::a_forward_settle_whose_resolution_cannot_be_recorded_refuses_without_the_store_error' (540858) panicked at crates/loom/src/resume/tests/recycle_settle/halted.rs:432:5:
+  left: "cannot recycle: settling your dead predecessor 40a690da's unresolved handoff forward succeeded, but recording the resolution failed (database: planted) — you were NOT recycled; retry."
+ right: "cannot recycle: settling your dead predecessor 40a690da's unresolved handoff forward succeeded, but recording the resolution failed (the store could not complete this call (see the daemon log)) — you were NOT recycled; retry."
+== control (unmutated): loom lib the_late_ready_cancel_spares_a_question_filed_before_the_alert  ran=1 failed=0
+== m7272 the late-ready cancel's cutoff is earlier than the alert, so a question filed just before it is cancelled  file=crates/loom/src/recover/late/shared.rs  filter=the_late_ready_cancel_spares_a_question_filed_before_the_alert
+-  alerted_at.to_owned()).await {
++  alerted_at.replacen("20", "19", 1)).await {
+m7272 KILLED ran=1 failed=1
+test resume::tests::recycle_settle::halted::the_late_ready_cancel_spares_a_question_filed_before_the_alert ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 777 filtered out; finished in 0.35s
+thread 'resume::tests::recycle_settle::halted::the_late_ready_cancel_spares_a_question_filed_before_the_alert' (541778) panicked at crates/loom/src/resume/tests/recycle_settle/halted.rs:124:5:
+  left: "cancelled"
+ right: "pending"
+== control (unmutated): loom lib the_watchs_reclaim_queues_behind_an_actor  ran=1 failed=0
+== m7273 the halted watch's reclaim takes no lock on its lineage  file=crates/loom/src/recycle/watch.rs  filter=the_watchs_reclaim_queues_behind_an_actor
+-  let _lineage = self.lineages.hold(old).await;
++  let _lineage = ();
+m7273 KILLED ran=1 failed=1
+test resume::tests::recycle_settle::halted::the_watchs_reclaim_queues_behind_an_actor_that_is_inside_its_move_and_then_hands_the_fleet_back_wholly ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 777 filtered out; finished in 0.20s
+thread 'resume::tests::recycle_settle::halted::the_watchs_reclaim_queues_behind_an_actor_that_is_inside_its_move_and_then_hands_the_fleet_back_wholly' (542436) panicked at crates/loom/src/resume/tests/recycle_settle/halted.rs:447:5:
+  left: 1
+ right: 2
+== control (unmutated): loom-store lib a_finished_hand_back_is_read_only_for_the_successor_it_names  ran=1 failed=0
+== m7274 a finished hand-back is read for any successor, not the one it names  file=crates/loom-store/src/recycle_guard.rs  filter=a_finished_hand_back_is_read_only_for_the_successor_it_names
+-  e.kind == RECOVERED && detail_str(e, "deadSuccessorId") == Some(fresh_id)
++  e.kind == RECOVERED
+m7274 KILLED ran=1 failed=1
+test recycle_guard::tests::a_finished_hand_back_is_read_only_for_the_successor_it_names ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 984 filtered out; finished in 0.05s
+thread 'recycle_guard::tests::a_finished_hand_back_is_read_only_for_the_successor_it_names' (544879) panicked at crates/loom-store/src/recycle_guard/tests.rs:50:5:
+EXIT-mutants=0
+EXIT=0

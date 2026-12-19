@@ -1,0 +1,33 @@
+chunk 30/40: 13 of 523 scenarios
+companion-lead-mode-flag-rules
+db-merged-card-lands-on-the-merge-landing-column-or-falls-back-to-done
+merge-forged-worker-base-trailer-never-reaches-git-as-an-option
+mcp-operator-masked-echo-is-refused-and-configure-responses-never-echo-secrets
+mcp-worker-capacity-follows-a-stop-and-an-in-flight-spawn-exactly
+rest-git-writes-refuse-the-operational-home-and-leave-it-alone
+rest-loopback-port-treats-proxy-shaped-requests-as-forwarded
+contract-solo-landing-commit-message
+e2e-fleet-event-push-and-resync
+mcp-engine-driven-tool-call
+worker-spawn-report-merge
+rest-git-readonly
+tasks-requests-reads-and-decision-index
+
+(node:19108) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  companion-lead-mode-flag-rules  lead mode toggles on and off, is per companion, validates its body and target, and takes effect on the very next lever call  (13 checks, 13028ms)
+PASS  db-merged-card-lands-on-the-merge-landing-column-or-falls-back-to-done  a solo landing moves the card to the board's merge-landing column when the layout has one and to the terminal column when it does not, and removes the worker's worktree either way  (5 checks, 64781ms)
+PASS  merge-forged-worker-base-trailer-never-reaches-git-as-an-option  a commit on main whose Loom-Worker-Base trailer is shaped like a git option names a task's branch, and reading that task's merged state writes no file at the option's path and still reads as not merged, while a genuine landing's card carries its commit's sha  (8 checks, 32366ms)
+PASS  mcp-operator-masked-echo-is-refused-and-configure-responses-never-echo-secrets  project_configure answers with sessionEnvKeys lengths (no value-shaped sessionEnv) and a masked webhook, and feeding a masked read back in as a write is refused with the echo wording on merge and replace while the real secret survives  (19 checks, 11701ms)
+PASS  mcp-worker-capacity-follows-a-stop-and-an-in-flight-spawn-exactly  on a project with cap two and no queued spawn a stop frees exactly one slot in the very next worker_list (live 1, inFlight 0, free 1, no stale read), and while a spawn is still being set up the list reports it as inFlight 1 with free 0 until it lands live  (6 checks, 9885ms)
+PASS  rest-git-writes-refuse-the-operational-home-and-leave-it-alone  the human git routes (checkout, branch, commit, push) refuse a project whose repo is Loom's own data directory or lives inside a git repo rooted there, naming the operational home, creating no branch, staging nothing and keeping HEAD, while an ordinary project's writes work  (18 checks, 3626ms)
+PASS  rest-loopback-port-treats-proxy-shaped-requests-as-forwarded  a request on the daemon's own loopback port that carries X-Forwarded-For (or any other proxy-shaped header) is refused 403 proxy-shaped-header while no proxy mode is configured, and once a trusted-proxy listener exists it is the forwarded class there (401 token required on a Tier-1 read, 403 forbidden for the shell and Tier-0 routes), while a trusted entry Host on that port is refused host-header-not-allowed and a plain loopback request is unchanged  (10 checks, 3029ms)
+PASS  contract-solo-landing-commit-message  a solo-landed worker branch becomes one squash commit whose full message (card title subject, worker-commit body, reserved trailers) is pinned  (3 checks, 31887ms)
+PASS  e2e-fleet-event-push-and-resync  /ws/fleet pushes each orchestration event as it is appended, the frame equals the REST row, and a reconnect resyncs missed events from REST  (15 checks, 6173ms)
+PASS  mcp-engine-driven-tool-call  a prompt typed into the engine PTY drives a real MCP tool call that lands on the REST board  (3 checks, 5412ms)
+PASS  worker-spawn-report-merge  a manager spawns a worker on a card; its done report moves the card to review; the confirmed merge lands one conventional commit and retires the worker  (18 checks, 30163ms)
+PASS  rest-git-readonly  git log/branches read-only views reflect the repo  (6 checks, 315ms)
+PASS  tasks-requests-reads-and-decision-index  task_requests_list and task_request_get read a card's Requests without consuming them and scope by task and project, and decisions_for indexes the anchors and records in the project's own repo  (19 checks, 11964ms)
+
+13/13 scenarios green, 143 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+CHUNK 30/40 EXIT=0

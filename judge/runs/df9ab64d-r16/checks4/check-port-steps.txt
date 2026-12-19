@@ -1,0 +1,8 @@
+RAM-GATE FreePhysicalMemory=4280300KB min=2621440KB waited=0s at 2026-12-17T14:47:26.996Z
+(node:26688) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+b1-rest-r16-usage-fetch.mjs :: rest-usage-limits-poll-refuses-a-redirect-gives-up-on-a-hang-and-caps-an-oversized-body
+    path matches no route in the inventory and no probe row: /api/oauth/usage
+
+1 scenario(s) could not be classified. Fix the section 7 tables in docs/port-order.md, never port-steps.json.
+EXIT=1

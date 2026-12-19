@@ -1,0 +1,7 @@
+OK   m1204-reason-sends-the-manager-to-a-rebase  exit=1  killed by merge-canonical-unstaged-edit-on-a-branch-path-refuses-before-the-gate: x (A) the reason names the path and sends the manager to the Platform Lead, not to a rebase -- canonical repo has unstaged tracked changes on a path '  33s
+OK   m1205-untracked-overlap-not-refused-at-admission  exit=1  killed by merge-canonical-untracked-collision-refused-before-the-gate: x (A) the gate never ran -- expected false got true  97s
+OK   m1206-untracked-probe-sees-no-untracked-file  exit=1  killed by merge-canonical-untracked-collision-refused-before-the-gate: x (A) the gate never ran -- expected false got true  94s
+OK   m1207-untracked-collision-skips-identical-content  exit=1  killed by merge-canonical-untracked-collision-refused-before-the-gate: x (B) the gate never ran and main did not move -- expected [false,"92d69038196100ac094c1ffd257addca232c8520"] got [true,"92d69038196100ac094c1ffd257ad  92s
+OK   m1208-untracked-refuses-any-untracked-file  exit=1  killed by merge-canonical-untracked-collision-refused-before-the-gate: x (U) the gate ran and the confirm merges -- expected [true,true] got [false,false]  85s
+
+5/5 mutants killed; 0 no-op rewrite(s) 0 green; control NOT green / not run

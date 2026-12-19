@@ -1,0 +1,92 @@
+RAM-GATE FreePhysicalMemory=5230324KB min=524288KB waited=0s at 2026-12-08T11:22:21.502Z
+judgebox run, commit 0a3ea49ea77342140f112d3b1e3c8a1c04819317 tree 334eeb4381854416b327ba25e443b750f5456465 (card 263146cc, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/263146cc/mutants.json m6401 m6402 m6403 m6404 m6405 m6406 m6407 m6408
+MEM MemAvailable: 11395352 kB
+== control (unmutated): loom-session lib tests_intended  ran=5 failed=0
+== m6401 kill-tree-does-not-record-the-exit-as-intended  file=crates/loom-session/src/handle.rs  filter=tests_intended
+-  asked.store(true, Ordering::SeqCst);
++  let _ = &asked;
+m6401 KILLED ran=5 failed=2
+test tests_intended::a_kill_tree_of_a_root_with_no_pid_files_no_spawn_failure ... FAILED
+test tests_intended::an_exit_after_kill_tree_is_intended ... FAILED
+test result: FAILED. 3 passed; 2 failed; 0 ignored; 0 measured; 165 filtered out; finished in 0.00s
+thread 'tests_intended::a_kill_tree_of_a_root_with_no_pid_files_no_spawn_failure' (3246356) panicked at crates/loom-session/src/tests_intended.rs:83:9:
+  left: 1
+ right: 0
+thread 'tests_intended::an_exit_after_kill_tree_is_intended' (3246358) panicked at crates/loom-session/src/tests_intended.rs:56:5:
+== control (unmutated): loom-session lib a_stop_clears_the_queue_kills_the_tree  ran=1 failed=0
+== m6402 a-stop-through-the-actor-is-not-intended  file=crates/loom-session/src/actor.rs  filter=a_stop_clears_the_queue_kills_the_tree
+-  matches!(self.phase, Phase::Stopping { .. }) || self.kill_requested.load(Ordering::SeqCst)
++  self.kill_requested.load(Ordering::SeqCst)
+m6402 KILLED ran=1 failed=1
+test tests::a_stop_clears_the_queue_kills_the_tree_and_ends_the_session ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 169 filtered out; finished in 0.00s
+thread 'tests::a_stop_clears_the_queue_kills_the_tree_and_ends_the_session' (3246955) panicked at crates/loom-session/src/tests.rs:221:5:
+  left: [("s1", ExitRecord { reason: Exited, code: Some(137), intended: false })]
+ right: [("s1", ExitRecord { reason: Exited, code: Some(137), intended: true })]
+== control (unmutated): loom-session lib a_kill_tree_of_a_root_with_no_pid  ran=1 failed=0
+== m6403 an-intended-kill-of-a-no-pid-root-files-a-spawn-failure  file=crates/loom-session/src/actor.rs  filter=a_kill_tree_of_a_root_with_no_pid
+-  info.is_some() && !intended && self.tree
++  info.is_some() && !matches!(self.phase, Phase::Stopping { .. }) && self.tree
+m6403 KILLED ran=1 failed=1
+test tests_intended::a_kill_tree_of_a_root_with_no_pid_files_no_spawn_failure ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 169 filtered out; finished in 0.00s
+thread 'tests_intended::a_kill_tree_of_a_root_with_no_pid_files_no_spawn_failure' (3247546) panicked at crates/loom-session/src/tests_intended.rs:83:9:
+  left: 1
+ right: 0
+== control (unmutated): loom-session lib only_a_refusal_that_passes_is_transient  ran=1 failed=0
+== m6404 exit-pending-is-not-transient  file=crates/loom-session/src/registry.rs  filter=only_a_refusal_that_passes_is_transient
+-  StartError::ExitPending(_) => true,
++  StartError::ExitPending(_) => false,
+m6404 KILLED ran=1 failed=1
+test tests_intended::only_a_refusal_that_passes_is_transient ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 169 filtered out; finished in 0.00s
+thread 'tests_intended::only_a_refusal_that_passes_is_transient' (3248143) panicked at crates/loom-session/src/tests_intended.rs:106:5:
+== control (unmutated): loom session_recorder the_exit_row_future_resolves_only_after  ran=1 failed=0
+== m6405 the-recorder-answers-before-its-write-ran  file=crates/loom/src/session_recorder.rs  filter=the_exit_row_future_resolves_only_after
+-  Box::pin(async move { store.session_record_exit(id).await.map(|_| ()).map_err(|e| RecordError(e.to_string())) })
++  Box::pin(async move {
+            tokio::spawn(async move {
+                let _ = store.session_record_exit(id).await;
+            });
+            Ok(())
+        })
+m6405 KILLED ran=1 failed=1
+test the_exit_row_future_resolves_only_after_the_db_thread_has_answered ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 6 filtered out; finished in 0.14s
+thread 'the_exit_row_future_resolves_only_after_the_db_thread_has_answered' (3253441) panicked at crates/loom/tests/session_recorder.rs:129:5:
+== control (unmutated): loom-store lib session_exit  ran=6 failed=0
+== m6406 the-exit-writes-are-not-one-transaction  file=crates/loom-store/src/session_exit.rs  filter=session_exit
+-  use crate::repo::{changed, flag, in_tx};
++  use crate::repo::{changed, flag};
+
+fn in_tx<T>(conn: &Connection, f: impl FnOnce(&Connection) -> Result<T, StoreError>) -> Result<T, StoreError> {
+    f(conn)
+}
+m6406 KILLED ran=6 failed=2
+test session_exit::tests::the_last_error_and_the_event_commit_in_one_transaction ... FAILED
+test session_exit::tests::the_exit_row_and_the_busy_clear_commit_in_one_transaction ... FAILED
+test result: FAILED. 4 passed; 2 failed; 0 ignored; 0 measured; 819 filtered out; finished in 0.28s
+thread 'session_exit::tests::the_last_error_and_the_event_commit_in_one_transaction' (3255219) panicked at crates/loom-store/src/session_exit.rs:179:9:
+  left: Some("spawn failed")
+ right: None
+thread 'session_exit::tests::the_exit_row_and_the_busy_clear_commit_in_one_transaction' (3255218) panicked at crates/loom-store/src/session_exit.rs:124:9:
+== m6407 a-spawn-failure-event-is-filed-under-the-session-not-its-parent  file=crates/loom-store/src/session_exit.rs  filter=session_exit
+-  manager_session_id: parent.as_deref().unwrap_or(id),
++  manager_session_id: id,
+m6407 KILLED ran=6 failed=1
+test session_exit::tests::a_spawn_failure_sets_the_last_error_and_files_the_event_under_the_parent ... FAILED
+test result: FAILED. 5 passed; 1 failed; 0 ignored; 0 measured; 819 filtered out; finished in 0.26s
+thread 'session_exit::tests::a_spawn_failure_sets_the_last_error_and_files_the_event_under_the_parent' (3255539) panicked at crates/loom-store/src/session_exit.rs:145:9:
+  left: ("w1", "w1")
+ right: ("mgr", "w1")
+== control (unmutated): loom-session lib an_id_stays_held_after_the_bound  ran=1 failed=0
+== m6408 the-id-is-released-before-the-exit-write-ended  file=crates/loom-session/src/api.rs  filter=an_id_stays_held_after_the_bound
+-  if !self.finished {
++  if false {
+m6408 KILLED ran=1 failed=1
+test tests_exit_write::an_id_stays_held_after_the_bound_until_the_slow_write_has_ended ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 169 filtered out; finished in 0.00s
+thread 'tests_exit_write::an_id_stays_held_after_the_bound_until_the_slow_write_has_ended' (3256135) panicked at crates/loom-session/src/tests_exit_write.rs:106:9:
+EXIT-mutants=0
+EXIT=0

@@ -1,0 +1,53 @@
+RAM-GATE FreePhysicalMemory=1661248KB min=524288KB waited=0s at 2026-12-15T13:39:17.573Z
+judgebox run, commit fde0575bcba59fb05957def12d8e8dcd222fce9f, leg mutants, fresh git archive, nice 10
+MemAvailable:   11213120 kB
+MUTANT dom-dow-and-instead-of-or: KILLED exit=101
+  predicted killer: rows with both a day of month and a weekday, e.g. "0 0 13 * 5"
+  failing tests: the_os_zone_is_each_fixture_zone_when_tz_pins_it, child_checks_the_os_zone_against_the_fixture, every_row_matches_what_cron_parser_answered
+  rows differing: 270, failed checks: 515
+  first: chain: \"0 0 13 * 5\" from 1767225600000 in \"Europe/Zurich\": got Ok([\"2026-02-12T23:00:00.000Z\", \"2026-03-12T23:00:00.000Z\", \"2026-11-12T23:00:00.000Z\"]), expected [\"2026-01-01T23:00:00.000Z\", \"2026-01-08T23:00:00.000Z\", \"2026-01-12T23:00:00.000Z\"] (thrown None)",
+  restore: sha256 ca487cd66a6620ed before, ca487cd66a6620ed after, byte-identical
+MUTANT dst-gap-skip: KILLED exit=101
+  predicted killer: a fire in the spring gap, e.g. "30 2 * * *" in Europe/Zurich and America/New_York
+  failing tests: the_os_zone_is_each_fixture_zone_when_tz_pins_it, child_checks_the_os_zone_against_the_fixture, every_row_matches_what_cron_parser_answered
+  rows differing: 220, failed checks: 410
+  first: chain: \"0 2 * * *\" from 1743285600000 in \"Europe/Zurich\": got Ok([\"2025-03-31T00:00:00.000Z\", \"2025-04-01T00:00:00.000Z\", \"2025-04-02T00:00:00.000Z\"]), expected [\"2025-03-30T01:00:00.000Z\", \"2025-03-31T00:00:00.000Z\", \"2025-04-01T00:00:00.000Z\"] (thrown None)",
+  restore: sha256 ca487cd66a6620ed before, ca487cd66a6620ed after, byte-identical
+MUTANT last-day-of-month-off-by-one: KILLED exit=101
+  predicted killer: rows "0 0 L * *", "0 0 L 2 *", "0 0 15,L * *"
+  failing tests: the_os_zone_is_each_fixture_zone_when_tz_pins_it, child_checks_the_os_zone_against_the_fixture, every_row_matches_what_cron_parser_answered
+  rows differing: 216, failed checks: 391
+  first: chain: \"0 0 L * *\" from 1767225600000 in \"Europe/Zurich\": got Ok([\"2026-01-29T23:00:00.000Z\", \"2026-02-26T23:00:00.000Z\", \"2026-03-29T22:00:00.000Z\"]), expected [\"2026-01-30T23:00:00.000Z\", \"2026-02-27T23:00:00.000Z\", \"2026-03-30T22:00:00.000Z\"] (thrown None)",
+  restore: sha256 ca487cd66a6620ed before, ca487cd66a6620ed after, byte-identical
+MUTANT last-weekday-window-off-by-one: KILLED exit=101
+  predicted killer: rows "0 0 * * 5L", "0 0 * * 7L", "0 0 * * 15L", "0 0 * * 99L", "0 0 * * 1,2L"
+  failing tests: the_os_zone_is_each_fixture_zone_when_tz_pins_it, child_checks_the_os_zone_against_the_fixture, every_row_matches_what_cron_parser_answered
+  rows differing: 65, failed checks: 83
+  first: chain: \"0 0 * * 5L\" from 1772323199500 in \"Europe/Zurich\": got Ok([\"2026-03-26T23:00:00.000Z\", \"2026-05-28T22:00:00.000Z\", \"2026-06-25T22:00:00.000Z\"]), expected [\"2026-03-26T23:00:00.000Z\", \"2026-04-23T22:00:00.000Z\", \"2026-05-28T22:00:00.000Z\"] (thrown None)",
+  restore: sha256 ca487cd66a6620ed before, ca487cd66a6620ed after, byte-identical
+MUTANT sunday-7-not-folded-to-0: KILLED exit=101
+  predicted killer: rows "0 0 * * 7", "* * * * 7,7", "* * * * fri-7"
+  failing tests: the_os_zone_is_each_fixture_zone_when_tz_pins_it, child_checks_the_os_zone_against_the_fixture, every_row_matches_what_cron_parser_answered
+  rows differing: 108, failed checks: 270
+  first: chain: \"0 0 * * 7\" from 1767225600000 in \"Europe/Zurich\": got Ok([\"2053-05-17T22:00:00.000Z\", \"2080-10-01T22:00:00.000Z\", \"2108-02-17T23:00:00.000Z\"]), expected [\"2026-01-03T23:00:00.000Z\", \"2026-01-10T23:00:00.000Z\", \"2026-01-17T23:00:00.000Z\"] (thrown None)",
+  restore: sha256 329419019683b822 before, 329419019683b822 after, byte-identical
+MUTANT chain-resets-the-dst-marks: KILLED exit=101
+  predicted killer: a chained row whose second or third fire is found with a mark carried over a DST hop
+  failing tests: the_os_zone_is_each_fixture_zone_when_tz_pins_it, child_checks_the_os_zone_against_the_fixture, every_row_matches_what_cron_parser_answered
+  rows differing: 26, failed checks: 26
+  first: chain: \"* 2 * * *\" from 1743285600000 in \"Europe/Zurich\": got Ok([\"2025-03-30T01:00:00.000Z\", \"2025-03-31T00:00:00.000Z\", \"2025-03-31T00:01:00.000Z\"]), expected [\"2025-03-30T01:00:00.000Z\", \"2025-03-30T01:01:00.000Z\", \"2025-03-30T01:02:00.000Z\"] (thrown None)",
+  restore: sha256 ca487cd66a6620ed before, ca487cd66a6620ed after, byte-identical
+MUTANT os-zone-offset-sign-flipped: KILLED exit=101
+  predicted killer: cron_os_zone: the OS offsets under each pinned TZ against the fixture's own transition table (Unix)
+  failing tests: the_os_zone_is_each_fixture_zone_when_tz_pins_it, child_checks_the_os_zone_against_the_fixture
+  restore: sha256 70e1a1ad170a2f9a before, 70e1a1ad170a2f9a after, byte-identical
+MUTANT date-range-checked-on-the-instant-not-the-local-reading: KILLED exit=101
+  predicted killer: the `e:"from"` rows: America/New_York from -8.64e15 and Asia/Kolkata from 8.64e15 - 2h
+  failing tests: the_os_zone_is_each_fixture_zone_when_tz_pins_it, child_checks_the_os_zone_against_the_fixture, every_row_matches_what_cron_parser_answered
+  rows differing: 3, failed checks: 6
+  first: chain: \"* * * * *\" from -8640000000000000 in \"America/New_York\": got Ok([\"-271821-04-20T00:01:00.000Z\", \"-271821-04-20T00:02:00.000Z\", \"-271821-04-20T00:03:00.000Z\"]), expected [] (thrown Some(\"from\"))",
+  restore: sha256 70e1a1ad170a2f9a before, 70e1a1ad170a2f9a after, byte-identical
+RESTORED TREE: cron tests exit=0 (all pass)
+SURVIVORS=0
+EXIT-mutants=0
+EXIT=0

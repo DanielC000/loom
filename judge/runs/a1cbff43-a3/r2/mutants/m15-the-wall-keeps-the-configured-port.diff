@@ -1,0 +1,13 @@
+diff --git a/crates/loom-gateway/src/listener/mod.rs b/crates/loom-gateway/src/listener/mod.rs
+index d9491a1d0..f37a864f6 100644
+--- a/crates/loom-gateway/src/listener/mod.rs
++++ b/crates/loom-gateway/src/listener/mod.rs
+@@ -298,7 +298,7 @@ pub async fn serve_listening(
+             Err(refusal) => remote_refusal = Some(refusal),
+         }
+     }
+-    let endpoint = remote.as_ref().map(|r| r.endpoint);
++    let endpoint = remote.as_ref().map(|r| RemoteEndpoint { https: r.endpoint.https, port: cfg.port.map_or(r.endpoint.port, |p| p.0 as u16) });
+     let wall = Arc::new(RemoteWall::new(&cfg, endpoint, Arc::new(store), Arc::new(SystemClock::new())));
+     let router = router.layer(Extension(wall));
+ 

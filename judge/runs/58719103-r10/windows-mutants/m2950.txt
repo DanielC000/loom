@@ -1,0 +1,3 @@
+OK   m2950-directive-status-ignores-the-root-label  exit=1  killed (rule-3 confirmed) by mcp-directive-status-reads-a-workers-own-deliveries-by-root-label-across-turns-and-a-recycle-and-refuses-a-malformed-root: x (3) a different label finds nothing -- expected [null,0] got [null,1]  207s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)

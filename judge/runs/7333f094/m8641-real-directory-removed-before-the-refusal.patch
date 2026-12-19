@@ -1,0 +1,12 @@
+diff --git a/crates/loom-gateway/src/secret.rs b/crates/loom-gateway/src/secret.rs
+index f58ce78a5..e907e29f6 100644
+--- a/crates/loom-gateway/src/secret.rs
++++ b/crates/loom-gateway/src/secret.rs
+@@ -104,6 +104,7 @@ fn rename_over(
+                 rename(from, to)
+             }
+             Ok(meta) if !meta.is_file() => {
++                let _ = fs::remove_dir_all(to);
+                 Err(io::Error::other("the loopback key path is not a regular file or a link: remove it by hand"))
+             }
+             _ => Err(error),

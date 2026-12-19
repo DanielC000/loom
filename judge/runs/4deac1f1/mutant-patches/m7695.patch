@@ -1,0 +1,15 @@
+diff --git a/crates/loom/src/rate_limit/cap.rs b/crates/loom/src/rate_limit/cap.rs
+index 4beb69843..0bb07e017 100644
+--- a/crates/loom/src/rate_limit/cap.rs
++++ b/crates/loom/src/rate_limit/cap.rs
+@@ -56,7 +56,9 @@ fn armed_detail(global_resets_at_seconds: Option<f64>, armed: &Result<Option<i64
+         Ok(Some(merged)) => {
+             detail.insert("mergedResetsAtSeconds".to_owned(), Value::from(*merged));
+         }
+-        Ok(None) => {}
++        Ok(None) => {
++            detail.insert("mergedResetsAtSeconds".to_owned(), Value::Null);
++        }
+         Err(error) => {
+             detail.insert("recordFailed".to_owned(), Value::from(error.label()));
+         }

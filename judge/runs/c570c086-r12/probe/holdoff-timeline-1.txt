@@ -1,0 +1,13 @@
+RAM-GATE FreePhysicalMemory=28178480KB min=2621440KB waited=0s at 2026-12-19T09:36:38.628Z
+(node:25252) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+judge: target=unset elements=2 daemon=C:\Program Files\nodejs\node.exe <home>\.loom-worktrees\c36e8691-44d8-44ae-91ed-1bae3c632b33\rust-port\039f51dfe346\packages\daemon\dist\index.js
+reference TS contract: primary main 011789bcace073c480903e597e6c820d759b50d5 (fix(orchestration): keep the parked notice for a resent wedged message), fork point 934382b4
+[diag] probe-r12-holdoff-timeline: kept <home>\AppData\Local\Temp\judge-failures\probe-r12-holdoff-timeline-1797673208269.log
+FAIL  probe-r12-holdoff-timeline  probe  (1 checks, 209193ms)
+        x probe timeline -- 0s {"busy":true,"turn":0,"eng":false,"mgr":[],"wk":[],"evs":[]} | 2s {"busy":true,"turn":0,"eng":true,"mgr":[],"wk":[],"evs":[]} | 22s {"busy":false,"turn":0,"eng":true,"mgr":[],"wk":[],"evs":[]} | 34s {"busy":true,"turn":0,"eng":true,"mgr":[],"wk":[],"evs":[]} | 40s {"busy":false,"turn":0,"eng":true,"mgr":[],"wk":[],"evs":["reminted"]} | 44s {"busy":true,"turn":0,"eng":true,"mgr":[],"wk":[],"evs":["reminted"]} | 50s {"busy":false,"turn":0,"eng":true,"mgr":[],"wk":[],"evs":["reminted"]} | 54s {"busy":true,"turn":0,"eng":true,"mgr":[],"wk":[],"evs":["reminted"]} | 60s {"busy":false,"turn":0,"eng":true,"mgr":["[loom:kickoff-confirm-pending]","[loom:redelivery-confirmed]","[loom:worker-spawn-broken]","[loom:worker-spawn-broken]","[loom:redelivery-confirmed]"],"wk":[],"evs":["reminted","parked"]}
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green, 1 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries, 209 s wall
+EXIT=1

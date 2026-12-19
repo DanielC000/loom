@@ -1,0 +1,222 @@
+[
+ {
+  "id": "m2501-worker-interrupt-fires-on-an-idle-worker",
+  "firstPass": "killed",
+  "scenario": "pty-worker-context-over-the-interrupt-floor-interrupts-a-busy-worker-once-with-a-reading-from-its-own-turn-and-tells-its-manager",
+  "check": "the idle worker over the same floor has no interrupt event though a later tick judged it -- expected 0 got 1",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the idle worker over the same floor has no interrupt event though a later tick judged it -- expected 0 got 1",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the idle worker over the same floor has no interrupt event though a later tick judged it -- expected 0 got 1",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "e72408d3513f3eafcb3fcc81b56facbdbd34874b",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-24T03:24:33.353Z"
+ },
+ {
+  "id": "m2503-worker-interrupt-text-allows-amending",
+  "firstPass": "killed",
+  "scenario": "pty-worker-context-over-the-interrupt-floor-interrupts-a-busy-worker-once-with-a-reading-from-its-own-turn-and-tells-its-manager",
+  "check": "the worker is handed the commit-and-report text under the interrupt tag, on its own line after the tag (a Windows pty folds that line break away), before the late-delivery stamp the daemon appends -- ",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the worker is handed the commit-and-report text under the interrupt tag, on its own line after the tag (a Windows pty folds that line break away), before the late-delivery stamp the daemon appends -- ",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the worker is handed the commit-and-report text under the interrupt tag, on its own line after the tag (a Windows pty folds that line break away), before the late-delivery stamp the daemon appends -- ",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "e72408d3513f3eafcb3fcc81b56facbdbd34874b",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-24T03:24:33.353Z"
+ },
+ {
+  "id": "m2504-manager-is-not-told-of-a-worker-interrupt",
+  "firstPass": "killed",
+  "scenario": "pty-worker-context-over-the-interrupt-floor-interrupts-a-busy-worker-once-with-a-reading-from-its-own-turn-and-tells-its-manager",
+  "check": "the manager is told which worker, its card prefix and percent, and to recycle it once it reports -- expected \"[loom:worker-context-interrupt] worker 5c7974c5-bd16-46b4-8b60-f8b2da68a826 (task fe0041f5",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the manager is told which worker, its card prefix and percent, and to recycle it once it reports -- expected \"[loom:worker-context-interrupt] worker 44a13a6d-c407-4428-92ac-70a5f854032e (task fbd6ce11",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the manager is told which worker, its card prefix and percent, and to recycle it once it reports -- expected \"[loom:worker-context-interrupt] worker e7a4c97c-c144-497b-8fe1-1797e3020a85 (task 10e9b603",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "e72408d3513f3eafcb3fcc81b56facbdbd34874b",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-24T03:24:33.353Z"
+ },
+ {
+  "id": "m2505-emergency-text-queues-at-the-tail",
+  "firstPass": "killed",
+  "scenario": "pty-manager-over-the-emergency-floor-is-interrupted-once-and-its-emergency-text-drains-ahead-of-the-reports-already-queued",
+  "check": "the emergency text is the first turn after the sleep and both reports, the first worker's before the second's, arrive only after it -- [1,0,1]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the emergency text is the first turn after the sleep and both reports, the first worker's before the second's, arrive only after it -- [1,0,1]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the emergency text is the first turn after the sleep and both reports, the first worker's before the second's, arrive only after it -- [1,0,1]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "e72408d3513f3eafcb3fcc81b56facbdbd34874b",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-24T03:24:33.353Z"
+ },
+ {
+  "id": "m2506-emergency-text-drops-the-hand-off-clause",
+  "firstPass": "killed",
+  "scenario": "pty-manager-over-the-emergency-floor-is-interrupted-once-and-its-emergency-text-drains-ahead-of-the-reports-already-queued",
+  "check": "the emergency turn is the whole emergency text under its tag, before any late-delivery stamp -- expected \"[loom:context-emergency:redirect]Your context is ~92% of your 1000k window — this is the EMERG",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the emergency turn is the whole emergency text under its tag, before any late-delivery stamp -- expected \"[loom:context-emergency:redirect]Your context is ~92% of your 1000k window — this is the EMERG",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the emergency turn is the whole emergency text under its tag, before any late-delivery stamp -- expected \"[loom:context-emergency:redirect]Your context is ~92% of your 1000k window — this is the EMERG",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "e72408d3513f3eafcb3fcc81b56facbdbd34874b",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-24T03:24:33.353Z"
+ }
+]

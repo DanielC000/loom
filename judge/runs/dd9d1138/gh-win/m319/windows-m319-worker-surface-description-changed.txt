@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=13652496KB min=2621440KB waited=4s at 2026-12-04T21:10:11.322Z
+OK   m319-worker-surface-description-changed  exit=1  killed (rule-3 confirmed) by contract-tools-list-worker: x golden orchestration -- contract-tools-list-worker.orchestration.json  54s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

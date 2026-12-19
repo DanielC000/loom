@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=11081380KB min=2621440KB waited=0s at 2026-12-08T09:12:16.643Z
+OK   m6329-the-batch-lands-the-bare-branch-name  exit=1  killed (rule-3 confirmed) by merge-batch-lands-the-workers-commit-when-a-tag-named-like-its-branch-points-at-an-unrelated-commit: x (PLANTED tag) the batch lands both candidates and main carries the tagged one's file and not the tag's -- expected [true,2,true,true,false] got [tru  227s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

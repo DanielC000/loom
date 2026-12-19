@@ -1,0 +1,18 @@
+sourceTree=5737adac2bbb4e12e99590df70b8ecc2f8cc6b64
+snapshotTree=b51403cd86e46eef3f33be3520bbe85ee7699e4f
+jobsPlanned=6
+mode=mutants
+tag=df9ab64d-r16fix2-mutants
+oses=windows
+mutantsRun=m00-control-identity,m8210-control-identity-rest-r16-fix-round-scenarios,m8213-terminal-stop-runs-after-the-codex-dispatch,m8218-codex-session-stop-is-always-refused,m8219-usage-poll-gives-up-after-one-second,m8215-usage-poll-has-no-timeout
+coverage=PARTIAL, the listed mutants only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+windows-m00-control-identity	EXIT=0	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=4a9b42f5fe5649402c50724e4e1e6f70ecf9e108	run=50073772231.1
+windows-m8210-control-identity-rest-r16-fix-round-scenarios	EXIT=0	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=4a9b42f5fe5649402c50724e4e1e6f70ecf9e108	run=50073772231.1
+windows-m8213-terminal-stop-runs-after-the-codex-dispatch	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=4a9b42f5fe5649402c50724e4e1e6f70ecf9e108	run=50073772231.1
+windows-m8215-usage-poll-has-no-timeout	EXIT=0	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=4a9b42f5fe5649402c50724e4e1e6f70ecf9e108	run=50073772231.1
+windows-m8218-codex-session-stop-is-always-refused	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=4a9b42f5fe5649402c50724e4e1e6f70ecf9e108	run=50073772231.1
+windows-m8219-usage-poll-gives-up-after-one-second	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=4a9b42f5fe5649402c50724e4e1e6f70ecf9e108	run=50073772231.1

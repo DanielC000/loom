@@ -1,0 +1,12 @@
+{
+  "mode": "cargo",
+  "oses": ["windows"],
+  "packages": ["loom-session"],
+  "testFilter": ["tests_busy_edge"],
+  "expectTests": [
+    "tests_busy_edge::a_delivery_and_a_stop_report_the_rising_and_the_falling_edge_in_that_order",
+    "tests_busy_edge::a_stop_before_the_session_is_ready_reports_no_edge"
+  ],
+  "tag": "b96529d1-merged-session",
+  "retention_days": 7
+}

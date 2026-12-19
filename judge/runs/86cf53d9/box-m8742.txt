@@ -1,0 +1,50 @@
+RAM-GATE FreePhysicalMemory=27331136KB min=524288KB waited=0s at 2026-12-19T11:38:45.588Z
+# source sha (git get-tar-commit-id of the uploaded archive): e0e1fe4189366949821f8c83991c1aac23a8379a
+# leg: mutant-engine  args: m8742-hash-segment-not-flagged.patch permission_rules::
+DISK-FREE-KB 76167576
+MEM MemAvailable: 9550792 kB
+   Compiling loom-fspath v0.0.0 (<home>/loom-judge/86cf53d9-r3/tree-mutant/crates/loom-fspath)
+   Compiling loom-pty v0.0.0 (<home>/loom-judge/86cf53d9-r3/tree-mutant/crates/loom-pty)
+   Compiling loom-contract v0.0.0 (<home>/loom-judge/86cf53d9-r3/tree-mutant/crates/loom-contract)
+   Compiling loom-engine v0.0.0 (<home>/loom-judge/86cf53d9-r3/tree-mutant/crates/loom-engine)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 39.77s
+     Running unittests src/lib.rs (<home>/loom-judge/86cf53d9-mutant-target/debug/deps/loom_engine-c6df2f5e6aec3901)
+
+running 14 tests
+test permission_rules::tests::a_character_hit_wins_over_a_segment_hit ... ok
+test permission_rules::tests::a_drive_pattern_needs_a_letter_then_colon_slash_and_no_line_break_in_the_rest ... ok
+test permission_rules::tests::a_posix_path_gets_the_double_slash_and_never_the_inert_single_slash ... ok
+test permission_rules::tests::a_rule_wraps_every_form_and_never_holds_a_backslash ... ok
+test permission_rules::tests::a_windows_path_gets_the_lowercase_drive_and_no_colon_whatever_its_slashes ... ok
+test permission_rules::tests::a_windows_separator_is_no_hit_and_braces_and_parentheses_are_literal ... ok
+test permission_rules::tests::each_glob_character_is_named_and_a_posix_backslash_is_one ... ok
+test permission_rules::tests::a_segment_starting_with_hash_or_bang_or_ending_in_a_space_is_a_hit_but_only_at_its_segment_edge ... FAILED
+test permission_rules::tests::posix_emits_only_the_documented_form_and_windows_adds_the_plain_one ... ok
+test permission_rules::tests::the_opt_out_passes_every_unsafe_path_and_a_safe_or_empty_one_never_needs_it ... ok
+test permission_rules::tests::the_refusal_text_is_the_references_and_names_the_opt_out ... ok
+test permission_rules::tests::the_second_form_of_a_root_is_checked_too ... ok
+test permission_rules::tests::the_union_appends_what_the_list_lacked_before_the_batch_in_order_and_keeps_the_batchs_own_duplicates ... ok
+test permission_rules::tests::the_windows_plain_form_is_never_the_universal_one_so_both_are_always_emitted ... ok
+
+failures:
+
+---- permission_rules::tests::a_segment_starting_with_hash_or_bang_or_ending_in_a_space_is_a_hit_but_only_at_its_segment_edge stdout ----
+
+thread 'permission_rules::tests::a_segment_starting_with_hash_or_bang_or_ending_in_a_space_is_a_hit_but_only_at_its_segment_edge' (694791) panicked at crates/loom-engine/src/permission_rules/tests.rs:79:5:
+assertion `left == right` failed
+  left: None
+ right: Some("a path segment starting with '#'")
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    permission_rules::tests::a_segment_starting_with_hash_or_bang_or_ending_in_a_space_is_a_hit_but_only_at_its_segment_edge
+
+test result: FAILED. 13 passed; 1 failed; 0 ignored; 0 measured; 539 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p loom-engine --lib`
+error: 1 target failed:
+    `-p loom-engine --lib`
+EXIT-mutant-m8742-hash-segment-not-flagged.patch=101
+EXIT=101
+EXIT=0

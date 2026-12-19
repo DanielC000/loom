@@ -1,0 +1,16 @@
+RAM-GATE FreePhysicalMemory=2304108KB min=524288KB waited=1s at 2026-12-08T23:32:37.505Z
+judgebox run, commit 3c6106022fe60a05244357acae60e3efd6d75b14 tree 22d49bf7a88459c729f3700bde6cf0cea5e7e6f2 (card 8515e576, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/8515e576/mutants.json m6633
+MEM MemAvailable: 11131744 kB
+== control (unmutated): loom-store lib a_live_row_is_found_with_its_names  ran=1 failed=0
+== m6633 an-archived-session-is-read-as-live  file=crates/loom-store/src/sessions.rs  filter=a_live_row_is_found_with_its_names
+-  "WHERE s.id = ?1 AND s.archived_at IS NULL"
++  "WHERE s.id = ?1"
+m6633 KILLED ran=1 failed=1
+test sessions::tests::items::a_live_row_is_found_with_its_names_and_a_missing_or_archived_one_is_none_in_the_order_asked ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 916 filtered out; finished in 0.09s
+thread 'sessions::tests::items::a_live_row_is_found_with_its_names_and_a_missing_or_archived_one_is_none_in_the_order_asked' (1467352) panicked at crates/loom-store/src/sessions.rs:192:13:
+  left: [("gone", Some(("p", "a"))), ("live", Some(("p", "a"))), ("nope", None)]
+ right: [("gone", None), ("live", Some(("p", "a"))), ("nope", None)]
+EXIT-mutants=0
+EXIT=0

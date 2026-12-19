@@ -1,0 +1,13 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  rest-connection-edit-validates-the-host-like-create-and-forgives-a-resent-legacy-host  an api-key edit refuses a scheme, a path, whitespace and a :443 port and an ssh edit a port or a scheme with a 400 and the stored host unchanged, accepts a valid edit, lets a stored invalid host be resent unchanged while the rest of the form saves, and clears the flag once the host is fixed  (11 checks, 3270ms)
+        x (3) resending the unchanged invalid host still saves the other fields and the row stays flagged -- expected [200,"Legacy renamed",true] got [400,"legacy-24880-mwqvh5hj-3",true]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 11 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+
+--- stderr ---
+(node:24880) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

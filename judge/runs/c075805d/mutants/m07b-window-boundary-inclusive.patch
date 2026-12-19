@@ -1,0 +1,13 @@
+diff --git a/crates/loom-engine/src/claude_usage.rs b/crates/loom-engine/src/claude_usage.rs
+index 122ec8746..0d0027012 100644
+--- a/crates/loom-engine/src/claude_usage.rs
++++ b/crates/loom-engine/src/claude_usage.rs
+@@ -361,7 +361,7 @@ impl HeldUntil {
+         if self.via_reset {
+             now_ms <= self.at
+         } else {
+-            now_ms < self.at
++            now_ms <= self.at
+         }
+     }
+ }

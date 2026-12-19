@@ -1,0 +1,15 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-009006fcd4e0b606b802be44d5fc583aab2b8d41-2df09df7/packages/daemon/.judge-mutant-m8031-a-chain-with-no-moot-reason-is-never-recorded-as-parked/index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+FAIL  pty-wedged-message-superseded-by-a-newer-directive-parks-without-a-notice-while-the-newer-one-still-gets-its-own  a wedging message followed by a different wedging directive to the same worker parks twice, the older one with its notice suppressed as superseded, and the manager is sent one notice  (7 checks, 180948ms)
+        x each directive has a parked event of its own root, two in all, on two different roots -- expected [true,true,2,true] got [true,false,1,true]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 7 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:1070897) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] pty-wedged-message-superseded-by-a-newer-directive-parks-without-a-notice-while-the-newer-one-still-gets-its-own: kept <home>/loom-judge/r-009006fcd4e0b606b802be44d5fc583aab2b8d41-2df09df7/out-kept-failures-linux-m8031-a-chain-with-no-moot-reason-is-never-recorded-as-parked/pty-wedged-message-superseded-by-a-newer-directive-parks-without-a-notice-while--1797511341931.log
+
+EXIT=1

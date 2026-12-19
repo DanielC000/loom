@@ -1,0 +1,20 @@
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+FAIL  rest-mainline-watermark-reset-clears-audits-and-adopts-the-live-head  the human watermark reset deletes the stored watermark and an undelivered alert marker and files one human-reset event carrying what it erased (a high severity one when an alert was discarded, a bounded raw excerpt for an unparseable row), is a clean no-op with nothing stored, is a 404 for an unknown project or repo key, resets only the named key, and on a git repo adopts the checked-out head as watermark and trust, names it in the response and on the event, and refuses a displayed head that is not the live one  (22 checks, 11822ms)
+        x (E2) a registered repo's own key resets only that key, adopts that repo's head and leaves the primary row alone -- expected [{"reset":true,"adopted":{"branch":"master","sha":"d0f2e6024773971b8817b6f57f5a07fc1249590c"}},{"branch":"master","sha":"d0f2e6024773971b8817b6f57f5a07fc1249590c"},true] got [{"reset":true},null,true]
+        x (H) on a git repo the reset answers reset true naming the adopted head, and the event's adopted trust is the repo's real checked-out branch and tip -- expected [{"reset":true,"adopted":{"branch":"master","sha":"12ac74974797e1e89bba3f5fddf85db46cfa34a1"}},{"branch":"master","sha":"12ac74974797e1e89bba3f5fddf85db46cfa34a1"}] got [{"reset":true},null]
+        x (H) the real branch's own trust record now holds the real tip -- expected "12ac74974797e1e89bba3f5fddf85db46cfa34a1" got undefined
+        x (H) the watermark is written as the adopted head, not left purged -- expected {"branch":"master","sha":"12ac74974797e1e89bba3f5fddf85db46cfa34a1"} got null
+        x (I) none of the refusals wrote the watermark, the trust record or an event -- expected ["{\"branch\":\"sentinel\",\"sha\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\"}","12ac74974797e1e89bba3f5fddf85db46cfa34a1",1] got ["{\"branch\":\"sentinel\",\"sha\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\"}",null,1]
+        x (I) a matching displayed head is a 200 that names the adopted head and rewrites the watermark -- expected [200,{"reset":true,"adopted":{"branch":"master","sha":"12ac74974797e1e89bba3f5fddf85db46cfa34a1"}},{"branch":"master","sha":"12ac74974797e1e89bba3f5fddf85db46cfa34a1"}] got [409,{"error":"The checked-out branch changed since you loaded this page; reload and check again before re-adopting."},{"branch":"sentinel","sha":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"}]
+        x (I) a displayed head while the checkout is detached is a 409 and the watermark is untouched -- expected [409,{"error":"The checked-out branch changed since you loaded this page; reload and check again before re-adopting."},{"branch":"master","sha":"12ac74974797e1e89bba3f5fddf85db46cfa34a1"}] got [409,{"error":"The checked-out branch changed since you loaded this page; reload and check again before re-adopting."},{"branch":"sentinel","sha":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"}]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 22 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:7452) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] rest-mainline-watermark-reset-clears-audits-and-adopts-the-live-head: kept <home>\AppData\Local\Temp\judge-failures\rest-mainline-watermark-reset-clears-audits-and-adopts-the-live-head-1796411624945.log
+
+EXIT=1

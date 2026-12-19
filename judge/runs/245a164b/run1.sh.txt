@@ -1,0 +1,9 @@
+#!/bin/bash
+label=$1; root=$2; id=$3; n=$4
+out=<worktree>/judge/runs/245a164b
+mkdir -p $out
+while true; do kb=$(powershell -NoProfile -c "(Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory" | tr -d '\r'); [ "$kb" -ge 2621440 ] && break; sleep 5; done
+cd "$root"
+f="$out/solo-$label-${id:0:36}-$n.txt"
+if [ "$label" = main ]; then export JUDGE_DAEMON_CMD='["C:/Program Files/nodejs/node.exe","<worktree>/packages/daemon/dist/index.js"]'; fi
+node judge/run.mjs --scenario-id "$id" --skip-notes-check > "$f" 2>&1; echo "$label $n ${id:0:50} exit=$? freeKB=$kb"

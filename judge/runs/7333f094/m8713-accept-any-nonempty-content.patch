@@ -1,0 +1,13 @@
+diff --git a/crates/loom-gateway/src/secret.rs b/crates/loom-gateway/src/secret.rs
+index 4580cb928..f48868dd2 100644
+--- a/crates/loom-gateway/src/secret.rs
++++ b/crates/loom-gateway/src/secret.rs
+@@ -44,7 +44,7 @@ fn is_trailing_space(c: char) -> bool {
+ /// The key in `bytes`, or `None` (logged, without the content) when they are anything else, an empty file included.
+ fn key_in(bytes: &[u8]) -> Option<String> {
+     let text = if bytes.len() <= MAX_FILE_LEN { std::str::from_utf8(bytes).ok() } else { None };
+-    if let Some(key) = text.map(|text| text.trim_end_matches(is_trailing_space)).filter(|key| is_key(key)) {
++    if let Some(key) = text.map(|text| text.trim_end_matches(is_trailing_space)).filter(|key| !key.is_empty()) {
+         return Some(key.to_owned());
+     }
+     tracing::warn!("[boot] the loopback key file is malformed; a new secret replaces it");

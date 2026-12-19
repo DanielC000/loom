@@ -1,0 +1,14 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  pty-worker-interrupt-is-delivered-ahead-of-the-managers-queued-direction-which-follows-as-its-own-later-turn  a busy worker holding a manager direction that is measured at 88% during its turn is interrupted, the interrupt text reaches its terminal before the direction, and the direction is not discarded but is delivered once as a turn of its own after the interrupt's turn  (7 checks, 58393ms)
+        x the interrupt text reached the worker's terminal first and the manager's direction after it -- {"interrupt":719,"direction":463}
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 7 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:12898) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] pty-worker-interrupt-is-delivered-ahead-of-the-managers-queued-direction-which-follows-as-its-own-later-turn: kept /tmp/judge-failures/pty-worker-interrupt-is-delivered-ahead-of-the-managers-queued-direction-which-f-1795919776558.log
+
+EXIT=1

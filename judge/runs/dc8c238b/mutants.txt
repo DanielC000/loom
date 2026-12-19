@@ -1,0 +1,28 @@
+RAM-GATE FreePhysicalMemory=2792880KB min=2621440KB waited=1s at 2026-12-05T10:24:30.269Z
+JUDGE-SOURCE-SHA=1bab063b62d62bed043458908eec5e166fd27873
+m4958-ssh-calls-lose-loglevel -> ci/selftest.mjs: exit 1, 2 FAIL line(s)
+    FAIL ssh-run: every ssh call of a build-reap (upload, job, fetch, rm) carries -o LogLevel=ERROR and BatchMode -o BatchMode=yes -- stub | -o BatchMode=yes -- stub | -o BatchMode=yes -- stub
+    FAIL ssh-run: every ssh call of a judge-reap (upload, job, fetch, rm) carries -o LogLevel=ERROR and BatchMode -o BatchMode=yes -- stub | -o BatchMode=yes -- stub | -o BatchMode=yes -- stub
+m4958-ssh-calls-lose-loglevel -> tools/gated-run-selftest.mjs: exit 1, 1 FAIL line(s)
+    FAIL  both ssh calls of remoteScrubEnv carry -o LogLevel=ERROR
+m4959-check-public-ignores-hosts -> ci/selftest.mjs: exit 1, 3 FAIL line(s)
+    FAIL check-public: a configured host address is refused in UTF-8 and UTF-16LE, and never echoed 
+    FAIL collect --remote: a log naming the host's address (from ssh -G) is refused, writes nothing and does not echo the address 
+    FAIL collect: JUDGE_SCRUB_EXTRA_HOSTS alone also refuses a log naming that address 
+m4960-check-public-ignores-known-hosts-warning -> ci/selftest.mjs: exit 1, 1 FAIL line(s)
+    FAIL check-public: ssh's known-hosts warning is refused whatever address it names 
+m4961-remote-env-drops-derived-host -> tools/gated-run-selftest.mjs: exit 1, 1 FAIL line(s)
+    FAIL  remoteScrubEnv adds the host's address from `ssh -G` to the caller's extra hosts
+m4962-collect-ignores-derived-hosts -> ci/selftest.mjs: exit 1, 1 FAIL line(s)
+    FAIL collect --remote: a log naming the host's address (from ssh -G) is refused, writes nothing and does not echo the address 
+m4963-scrub-log-ignores-remote-hosts -> tools/gated-run-selftest.mjs: exit 0, 0 FAIL line(s)  <-- NOT RED
+m4963-scrub-log-ignores-remote-hosts -> tools/scrub-selftest.mjs: exit 1, 1 FAIL line(s)
+    FAIL  scrub-log --remote: the address comes from `ssh -G` (a stub), not from the environment
+m4964-run-mutants-log-back-to-scrubhome -> tools/scrub-selftest.mjs: exit 1, 1 FAIL line(s)
+    FAIL  run-mutants.mjs (log file): ssh's known-hosts warning is refused at the writer and does not survive
+m4965-gated-run-skips-the-address-derivation -> tools/gated-run-selftest.mjs: exit 1, 1 FAIL line(s)
+    FAIL  remoteScrubEnv refuses a host whose address `ssh -G` cannot name: ssh failed, no hostname line
+m4966-ssh-run-drops-the-quiet-options -> ci/selftest.mjs: exit 1, 2 FAIL line(s)
+    FAIL ssh-run: every ssh call of a build-reap (upload, job, fetch, rm) carries -o LogLevel=ERROR and BatchMode -o BatchMode=yes -- stub | -o BatchMode=yes -- stub | -o BatchMode=yes -- stub
+    FAIL ssh-run: every ssh call of a judge-reap (upload, job, fetch, rm) carries -o LogLevel=ERROR and BatchMode -o BatchMode=yes -- stub | -o BatchMode=yes -- stub | -o BatchMode=yes -- stub
+EXIT=0

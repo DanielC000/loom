@@ -1,0 +1,13 @@
+RAM-GATE FreePhysicalMemory=5103460KB min=524288KB waited=0s at 2026-12-16T19:43:39.568Z
+judgebox run, commit f9626c259f898a48eaf5bfd606d8360bf034ef7d tree 7a18f3c96df18424752369b5b40f57f74e58c377 (card 0cce76a6, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 11276764 kB
+== control (unmutated): loom lib orchestration::tests::an_enabled_runner  ran=1 failed=0
+== w01r scheduler-started-without-the-gates-after-the-stop-signal-token  file=crates/loom/src/orchestration.rs  filter=orchestration::tests::an_enabled_runner
+-  next_fire, Some(gates), scheduler_cancel.clone());
++  next_fire, { drop(gates); None }, scheduler_cancel.clone());
+w01r KILLED ran=1 failed=1
+test orchestration::tests::an_enabled_runner_with_the_gates_starts_fires_a_due_schedule_and_the_status_says_so ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1132 filtered out; finished in 10.01s
+thread 'orchestration::tests::an_enabled_runner_with_the_gates_starts_fires_a_due_schedule_and_the_status_says_so' (2828631) panicked at crates/loom/src/orchestration/tests.rs:194:9:
+EXIT-mutants=0
+EXIT=0

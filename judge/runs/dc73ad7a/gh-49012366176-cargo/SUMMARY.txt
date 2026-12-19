@@ -1,0 +1,18 @@
+sourceTree=34b3be446fb87132c26c093ba28fa6ee2ea113c4
+snapshotTree=452e8328468187837bc0adda52de6a4b08d49ad6
+jobsPlanned=2
+mode=cargo
+tag=dc73ad7a-cargo-3
+oses=windows,linux
+packages=loom,loom-engine,loom-session
+locked=true
+testFilter=resume::tests::kickoff::,start_prompt::,session_name::tests,wait_ready_resolves,start::tests::an_empty_kickoff
+expectTests=resume::tests::kickoff::a_manager_start_delivers_the_plan_block_after_its_prompt_with_a_forged_frame_escaped,resume::tests::kickoff::a_start_of_a_worker_profile_delivers_the_plan_block_after_its_prompt_with_a_forged_frame_escaped,resume::tests::kickoff::a_plain_start_and_a_setup_or_auditor_profile_start_deliver_no_plan_block_though_the_project_names_one,resume::tests::kickoff::an_agent_with_no_prompt_is_given_no_first_turn,resume::tests::kickoff::the_agent_prompt_is_the_first_turn_after_ready_and_queues_behind_a_message_held_before_it,start::tests::an_empty_kickoff_delivers_no_turn,start_prompt::resume_doc::tests::the_default_and_a_blank_override_name_the_default_filename,start_prompt::resume_doc::tests::a_plain_override_is_trimmed_and_a_nested_one_inside_the_vault_is_kept,start_prompt::resume_doc::tests::the_path_is_folded_as_nodes_join_folds_it_with_the_platforms_separator,start_prompt::resume_doc::tests::this_platforms_spelling_is_the_one_the_manager_block_uses,start_prompt::resume_doc::tests::a_rooted_or_drive_prefixed_override_is_outside_the_vault,start_prompt::resume_doc::tests::a_backslash_or_colon_name_is_a_plain_name_on_posix,start_prompt::resume_doc::tests::an_override_that_leaves_the_vault_falls_back_to_the_default,start_prompt::manager::tests::a_manager_with_a_vault_and_its_own_prompt_gets_the_block_the_snapshot_and_then_its_prompt,start_prompt::tests::a_forged_frame_and_a_forged_closing_fence_inside_the_plan_file_are_escaped_in_the_composed_prompt,tests::wait_ready_resolves_true_only_once_the_session_is_ready
+expectOses=windows,linux
+coverage=PARTIAL, the listed packages or filter only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+linux-cargo	EXIT=0	tests=40 passed, 0 failed, 0 ignored	fileSymlink=ok	dirSymlink=ok	junction=ok	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=2376a3e87610f29fad2959bf5dd90869f35d8ccb	run=49012366176.1
+windows-cargo	EXIT=0	tests=40 passed, 0 failed, 0 ignored	fileSymlink=ok	dirSymlink=ok	junction=ok	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=2376a3e87610f29fad2959bf5dd90869f35d8ccb	run=49012366176.1

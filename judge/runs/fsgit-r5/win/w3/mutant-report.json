@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m2151-the-stale-index-lock-event-is-filed-under-the-cleared-kind",
+  "firstPass": "killed",
+  "scenario": "vault-auto-committer-files-one-stale-lock-event-naming-the-project-when-an-old-index-lock-blocks-its-commit",
+  "check": "(S) exactly one stale-lock event for the project exists after a later retry too -- expected 1 got 0",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(S) exactly one stale-lock event for the project exists after a later retry too -- expected 1 got 0",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(S) exactly one stale-lock event for the project exists after a later retry too -- expected 1 got 0",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "db3fe182065aa0d74cfd876a1e2c4d8bf20a69d0",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T18:05:04.324Z"
+ }
+]

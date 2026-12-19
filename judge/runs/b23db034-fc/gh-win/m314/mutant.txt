@@ -1,0 +1,24 @@
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+FAIL  contract-rest-project-reads  one project's REST reads (board, tasks, a task, agents, memory, config history, merge gate, git log, an agent's sessions, a session transcript) answer with their full pinned shapes  (10 checks, 9919ms)
+        x golden board -- contract-rest-project-reads.board.json
+golden 79 lines, actual 74 lines; first difference at line 6
+        "columns": [
+          {
+  -         "key": "inbox",
+  -         "label": "Inbox",
+  -         "role": "intake"
+  -       },
+  -       {
+            "key": "backlog",
+            "label": "Backlog",
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 10 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:1972) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] contract-rest-project-reads: kept <home>\AppData\Local\Temp\judge-failures\contract-rest-project-reads-1796412723540.log
+
+EXIT=1

@@ -1,0 +1,79 @@
+RAM-GATE FreePhysicalMemory=13673220KB min=2621440KB waited=3s at 2026-12-10T06:57:14.095Z
+chunk 28/40: 32 of 1272 scenarios
+audit-repo-reads
+db-legacy-tasks-deferral-columns-keep-their-rows
+db-mainline-boot-clean-boot-moves-the-watermark-and-the-next-landing-freezes-trust-once-and-a-move-made-while-down-is-alerted-once-and-re-detected-by-the-next-landing
+db-card-policy-waivers-are-scoped-to-the-project-they-were-given-in
+db-deleting-a-session-removes-what-it-owns-and-clears-what-only-targets-it
+db-a-a-manager-recycle-successor-made-ready-by-the-readiness-fallback-stays-linked-when-it-dies
+merge-quarantine-boot-keeps-a-torn-latch-at-an-unregistered-repository-s-key-held-for-a-folder-two-levels-below-it-once-its-parent-is-a-repository-of-its-own
+manager-checkout-remote-tracking-shadow-matches-the-exact-name-only
+merge-quarantine-clear-by-path-of-the-last-of-3-missing-folders-sharing-torn-safety-tmp-latch-files-keeps-them-and-all-return-on-a-restart
+merge-confirm-lands-the-workers-commit-when-a-tag-named-like-its-branch-points-at-an-unrelated-commit
+merge-batch-words-a-passing-retry-of-a-file-killed-on-a-timeout-as-not-evidence-of-pollution
+merge-batch-retained-branch-with-a-late-merge-carrying-its-own-content-or-from-a-branch-main-lacks-is-refused-by-name-and-nothing-lands
+merge-quarantine-boot-leaves-a-torn-temp-latch-of-a-repository-that-stays-missing-and-the-genuine-latch-of-its-plain-folder-as-they-are-over-three-boots
+idle-notice-says-nothing-of-a-worker-that-reported-done-once-its-card-left-the-active-lane-at-the-end-of-its-next-turn
+mcp-end-me-refuses-while-an-inbound-message-is-queued-or-a-worker-is-live-and-records-each-outcome
+mcp-lead-cannot-set-or-clear-the-human-only-harness-default
+mcp-memory-write-with-a-base-version-from-before-a-forget-is-refused-and-never-resurrects-the-key
+worker-run-gate-result-detail-and-manager-surface
+worker-park-wake-that-cannot-resume-is-dropped-with-a-manager-notice-and-the-worker-stays-parked
+pty-idle-manager-with-only-a-held-card-or-a-disabled-watcher-or-a-pause-is-skipped
+pty-merge-gate-child-gets-its-own-op-id-the-test-lane-pin-the-project-work-dir-and-keeps-git-prompts-off
+setup-templates-human-apply-onto-the-reserved-project-keeps-the-manager-role
+rest-loopback-listener-refuses-cross-origin-and-rebound-requests
+rest-remote-tier-wall-classifies-every-route
+rest-vault-only-pair-guard-runs-on-every-project-update-surface
+rest-skill-permission-widening-lists-each-hazard-vector-of-a-written-skill-and-omits-the-key-for-a-clean-one
+contract-rest-global-reads
+e2e-profile-grant-reach-and-role
+merge-quarantine-auto-clears-when-the-held-process-dies
+persist-crash-recovers-in-flight-worker
+session-rest-merge-lands-worker-branch
+mcp-agent-surfaces-omit-human-only-tools
+
+(node:4644) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  audit-repo-reads  repo_read_file, repo_grep and repo_glob read the source repo with bounds and refuse paths that leave it, binary files and bad patterns  (20 checks, 11817ms)
+PASS  db-legacy-tasks-deferral-columns-keep-their-rows  a tasks table without deferred_items and deferred_until_event opens in place: every populated column survives, the new ones read [] and null, appended hand-offs and a set trigger persist, and a corrupt stored trigger reads as null  (14 checks, 11185ms)
+PASS  db-mainline-boot-clean-boot-moves-the-watermark-and-the-next-landing-freezes-trust-once-and-a-move-made-while-down-is-alerted-once-and-re-detected-by-the-next-landing  a human commit made while the daemon is down is silent at boot and moves the watermark, the next landing files one trust-freeze event and one nudge, a move of main made while down files one boot event whose nudge reaches the live manager and leaves the watermark, the next landing re-detects it with one more event and nudge, and a further boot and landing add nothing  (18 checks, 145431ms)
+PASS  db-card-policy-waivers-are-scoped-to-the-project-they-were-given-in  a card-policy waiver clears only the project it was granted in: a card that moves to another project with a same-named policy is unmet there, moving back finds the waiver again, a waiver granted or revoked in the second project leaves the first project's row alone, a legacy waiver is carried once under the card's project at that boot and a later boot does not re-derive it for the card's new project  (14 checks, 10967ms)
+PASS  db-deleting-a-session-removes-what-it-owns-and-clears-what-only-targets-it  the database holds exactly the known set of foreign keys onto sessions, and deleting an archived worker, an agent with an archived worker or a whole project removes the session's pending wakes and the session itself while a poll job, an event trigger and a webhook endpoint that targeted it survive with their session reference cleared  (18 checks, 28026ms)
+PASS  db-a-a-manager-recycle-successor-made-ready-by-the-readiness-fallback-stays-linked-when-it-dies  a manager recycle successor whose engine sent no SessionStart but was made ready by the daemon's readiness fallback keeps its link to its predecessor when it is stopped, and no recycle failure is filed  (6 checks, 28275ms)
+PASS  merge-quarantine-boot-keeps-a-torn-latch-at-an-unregistered-repository-s-key-held-for-a-folder-two-levels-below-it-once-its-parent-is-a-repository-of-its-own  a torn final latch at the key of an unregistered repository Y is held for the registered folder two levels below Y that is missing at the first boot, and still after its parent is mounted as a repository of its own; an unrelated repository is never held  (8 checks, 7551ms)
+PASS  manager-checkout-remote-tracking-shadow-matches-the-exact-name-only  project_checkout_branch treats a switch to zzz as a remote-tracking shadow only when refs/remotes/origin/zzz exists, and refs/remotes/origin/hotfix/zzz is an ordinary missing-branch refusal  (5 checks, 8402ms)
+PASS  merge-quarantine-clear-by-path-of-the-last-of-3-missing-folders-sharing-torn-safety-tmp-latch-files-keeps-them-and-all-return-on-a-restart  a clear by path of the last of 3 missing folders sharing torn safety-tmp latch file(s) keeps every file, lists only that folder as lifted and all return after a restart  (8 checks, 5840ms)
+PASS  merge-confirm-lands-the-workers-commit-when-a-tag-named-like-its-branch-points-at-an-unrelated-commit  a tag with the worker branch's exact name pointing at an unrelated commit does not change what a solo confirm lands: the worker's own file lands and the tag's file does not  (1 checks, 33029ms)
+        > callSettled b1-fsgit-r30-batch-retry.mjs:55<-runner.mjs:281 merge_batch: answered 10636ms
+PASS  merge-batch-words-a-passing-retry-of-a-file-killed-on-a-timeout-as-not-evidence-of-pollution  a batch gate whose output shows one file killed on a timeout, retried once and passing, lands both branches with the timeout wording, not the generic one  (4 checks, 58077ms)
+        > callSettled b1-fsgit-r5-latelanding.mjs:30<-b1-fsgit-r5-latelanding.mjs:150 merge_batch: answered 6559ms
+        > callSettled b1-fsgit-r5-latelanding.mjs:30<-b1-fsgit-r5-latelanding.mjs:165 merge_batch: answered 6512ms
+PASS  merge-batch-retained-branch-with-a-late-merge-carrying-its-own-content-or-from-a-branch-main-lacks-is-refused-by-name-and-nothing-lands  a retained branch whose worker merged main and added content inside that merge, or merged a side branch that is not on main, is reviewed with no late range and a warning naming the merge, and its confirm is refused with main unmoved and neither the merge's own file nor the file the side branch removed changing on main  (15 checks, 117430ms)
+PASS  merge-quarantine-boot-leaves-a-torn-temp-latch-of-a-repository-that-stays-missing-and-the-genuine-latch-of-its-plain-folder-as-they-are-over-three-boots  a torn temp latch of a registered repository X that stays missing, beside the genuine latch of a plain folder T of the enclosing repository, is left as written and the directory does not change over three boots, T's file staying byte for byte as planted  (4 checks, 7479ms)
+PASS  idle-notice-says-nothing-of-a-worker-that-reported-done-once-its-card-left-the-active-lane-at-the-end-of-its-next-turn  with the default board a worker that reported done has its card moved out of the active lane, and when it then takes another turn its sleeping manager is told nothing of it, read after a worker that never reported took its own turn and was told of  (10 checks, 53921ms)
+PASS  mcp-end-me-refuses-while-an-inbound-message-is-queued-or-a-worker-is-live-and-records-each-outcome  end_me on a manager with a message queued behind its turn answers stopped false with reason queued-inbound and the pending count and a message to drain and call again, and on a manager with a live worker answers live-workers with the count, each filed as an end_me_refused event naming its reason and leaving the session live, and once the queue has drained or the worker has exited the same call answers stopped true, files end_me_complete and the session exits  (15 checks, 56182ms)
+PASS  mcp-lead-cannot-set-or-clear-the-human-only-harness-default  the Lead's project_configure refuses to set the top-level harness key and refuses every unset spelling, descendant path and replace that would drop a stored one, leaves a string-prefix sibling alone, and the Setup Assistant's config tools have no unset parameter  (28 checks, 13963ms)
+PASS  mcp-memory-write-with-a-base-version-from-before-a-forget-is-refused-and-never-resurrects-the-key  memory_write carrying the base version of a note that memory_forget has since deleted answers a conflict marked notFound with no current note and leaves the key deleted, while a base on a live note, a no-base create and a stale base on a live note behave as before  (10 checks, 8790ms)
+PASS  worker-run-gate-result-detail-and-manager-surface  run_gate results carry timing, steps and the op id for pass and fail, a failing run records its exit status and output, the op shows in the manager's gate history, and run_gate is not on the manager surface  (8 checks, 47432ms)
+PASS  worker-park-wake-that-cannot-resume-is-dropped-with-a-manager-notice-and-the-worker-stays-parked  PLANTED: after the parked worker's worktree directory is deleted its due wake is dropped (one wake_dropped event, the wake gone) and the manager receives one park-wake-dropped notice naming the worker and its task, while the worker stays parked, exited and unarchived  (5 checks, 72099ms)
+PASS  pty-idle-manager-with-only-a-held-card-or-a-disabled-watcher-or-a-pause-is-skipped  an idle manager is not nudged while its board holds only a held card, while its project turned the idle nudge off, or while its own scope is paused, each skip named on the watcher's own line, and the paused one is nudged once resumed  (12 checks, 27228ms)
+PASS  pty-merge-gate-child-gets-its-own-op-id-the-test-lane-pin-the-project-work-dir-and-keeps-git-prompts-off  the gate command of a worker's merge confirm is started with LOOM_GATE_OP_ID naming that merge's own gate op (a second merge gets another), no LOOM_GATE_TEST_CONCURRENCY pin (only a worker's own run_gate self-check is pinned, to 3, with the worker kind), GIT_TERMINAL_PROMPT 0 still set beside them, LOOM_PROJECT_WORK_DIR exactly the project's own work directory (a second project gets its own), a merge kind and a batch size of one  (14 checks, 97362ms)
+PASS  setup-templates-human-apply-onto-the-reserved-project-keeps-the-manager-role  a human template apply onto the reserved setup home succeeds with its manager-role Orchestrator agent  (3 checks, 2784ms)
+PASS  rest-loopback-listener-refuses-cross-origin-and-rebound-requests  a present non-loopback or null Origin, a non-loopback Host and an absent-Origin Sec-Fetch-Site: cross-site /api request (any method, also through a percent-encoded path) are refused 403 before the handler runs, while loopback origins (also the dev proxy's), an absent Origin, other Sec-Fetch-Site values and a key-bearing client pass  (27 checks, 1812ms)
+[sweep-prune] rest-remote-tier-wall-classifies-every-route (reference target): 298 swept, 0 pruned
+PASS  rest-remote-tier-wall-classifies-every-route  through the trusted-proxy listener every route of the reference's route table is Tier 0 (403 forbidden even with a valid token, and with none) unless it is on the Tier-1 allowlist (401 without a token, past the wall with one), the webhook ingress is not reachable there, and an unmatched write or a spoofed X-Forwarded-For does not get past it  (18 checks, 4104ms)
+PASS  rest-vault-only-pair-guard-runs-on-every-project-update-surface  a vaultPath-only move that would unpair a vault-only project is refused with the fact and path unchanged on the REST patch, the Platform Lead's, the Setup Assistant's and a manager's project_update, a repoPath-only rebind clears the fact on REST and on the Lead, a relocation of both paths keeps it on both, and a vaultPath-only move on a project that is not vault-only still succeeds  (8 checks, 24368ms)
+PASS  rest-skill-permission-widening-lists-each-hazard-vector-of-a-written-skill-and-omits-the-key-for-a-clean-one  a skill written over REST carries a permissionWidening array on the list and single reads naming each hazard its content holds, in the detector's order, for every shape of the detector table (an allowed-tools or hooks key, quoted, flow and explicit keys, a misshapen fence, inline and fenced shell, a leading byte-order mark), the key is absent rather than an empty array for a clean skill and for each near miss, the field follows an edit in both directions, and no bundled skill is flagged for its fence  (140 checks, 2494ms)
+PASS  contract-rest-global-reads  the workspace-wide REST reads (projects, profiles, skills, setup, platform, gates, events, schedules, version) answer with their full pinned shapes on a fresh daemon  (19 checks, 1904ms)
+PASS  e2e-profile-grant-reach-and-role  widening a profile's grants or role files one profile_grant_reach event naming the added keys, the bound agents and the role change; a non-widening edit files none; role clears back to null  (23 checks, 310ms)
+PASS  merge-quarantine-auto-clears-when-the-held-process-dies  in the process that raised it, a latch lifts itself once the unconfirmed git process is gone, with no human clear, and the merge then goes through  (6 checks, 73755ms)
+PASS  persist-crash-recovers-in-flight-worker  after a daemon crash the manager and its in-flight worker are resumed by boot reconcile and the worker is back in worker_list  (5 checks, 29852ms)
+PASS  session-rest-merge-lands-worker-branch  the human merge route lands a worker's commit on the project repo, and refuses a session that is not a worker or does not exist  (6 checks, 16946ms)
+PASS  mcp-agent-surfaces-omit-human-only-tools  no agent-tier surface registers trigger/grant/lead-mode/link/configure tools, and workers get no delete tools  (9 checks, 17936ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+32/32 scenarios green, 501 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+CHUNK 28/40 EXIT=0
+EXIT=0

@@ -1,0 +1,15 @@
+sourceTree=c0b33cfb8902f3191b0c7992a4b8b8c07de27d7b
+snapshotTree=27e84f7037c9489f7471cacf9cf961e954e3f023
+jobsPlanned=2
+mode=scenarios
+tag=ec1fe86d-r12-scen
+oses=windows,linux
+target=ts
+scenarios=pty-manager-idle-nudge-carries-no-linked-fixes-line-for-a-landed-fix-escalation-relocated-onto-its-board,pty-companion-turn-killed-by-a-usage-cap-is-replayed-with-its-reply-route-and-owner-text,pty-usage-cap-park-holds-queued-messages-and-replays-the-killed-turn-before-them,pty-companion-refresh-types-the-persona-again-with-no-clear-and-leaves-history-and-viewer-untouched,pty-companion-new-clears-then-types-the-persona-again-and-starts-an-empty-history,pty-escalation-notice-states-its-filing-instant-and-the-cards-column-read-at-delivery,pty-escalation-notice-of-a-card-deleted-while-queued-is-still-delivered-and-says-the-column-is-unknown
+coverage=PARTIAL, the listed scenarios only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+linux-scenarios	EXIT=0	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=b97edfe13cf11e0142706a073592d1b2eba6f2cc	run=49983605191.1
+windows-scenarios	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=b97edfe13cf11e0142706a073592d1b2eba6f2cc	run=49983605191.1

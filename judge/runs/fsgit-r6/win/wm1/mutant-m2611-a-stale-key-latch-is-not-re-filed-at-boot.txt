@@ -1,0 +1,15 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  merge-quarantine-boot-migrates-a-latch-filed-under-a-stale-subfolder-key-so-a-clear-removes-it-for-good  a latch a daemon filed under the hash of a subfolder-bound project's own folder is read at boot with its own fields, re-filed under the hash of the repository's top level with the stale file removed, lifted by a clear by its new id, and not brought back by a later boot  (6 checks, 4723ms)
+        x (boot) the latch directory holds the top-level file with the planted fields and no stale file -- expected [["998e731d054f99a06eb979d7.json"],"<home>\\AppData\\Local\\Temp\\ljr-royse1\\teamA","pre-upgrade-branch","planted latch filed under the subfolder's own hash"] got [["e0e4661bbce94c6cd3a3acbd.json"],null,null,null]
+        x (clear) a clear by the listed id lifts it and the latch directory is empty -- expected [200,true,true,[],[]] got [200,true,true,[],["e0e4661bbce94c6cd3a3acbd.json"]]
+        x (restart) a later boot does not bring the lifted latch back -- expected [[],[]] got [[{"id":"998e731d054f99a06eb979d7","ids":["998e731d054f99a06eb979d7"],"repoPath":"<home>\\AppData\\Local\\Temp\\ljr-royse1\\teamA","branch":"pre-upgrade-branch","reason":"planted latch filed under the subfolder's own hash","opId":null,"enteredAt":1795574229493,"orphanLatchFiles":[],"placeh
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 6 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+
+--- stderr ---
+(node:5100) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

@@ -1,0 +1,131 @@
+RAM-GATE FreePhysicalMemory=3243220KB min=524288KB waited=0s at 2026-12-12T08:12:51.781Z
+judgebox run, commit 4afdcd4e6b814c212e2e6af8347a31130c58cbf0 tree c74b3d00edd7f2cefa1bfd33f24e599182d8eb7b (card 4e4df2a2, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/4e4df2a2/mutants.json m7057 m7058 m7059 m7060 m7061 m7062 m7063 m7064 m7065 m7066 m7067 m7068 m7070 m7071
+MEM MemAvailable: 10275008 kB
+== control (unmutated): loom-session lib tests  ran=179 failed=0
+== m7057 the-lag-cap-never-refuses-a-droppable-hook  file=crates/loom-session/src/hook.rs  filter=tests
+-  if lag >= HOOK_LAG_SOFT_CAP && !kind.never_dropped() {
++  if false {
+m7057 KILLED ran=179 failed=1
+test tests::a_stalled_actor_refuses_droppable_hooks_at_the_soft_cap_and_never_drops_the_rest ... FAILED
+test result: FAILED. 178 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+thread 'tests::a_stalled_actor_refuses_droppable_hooks_at_the_soft_cap_and_never_drops_the_rest' (1498914) panicked at crates/loom-session/src/tests.rs:748:5:
+  left: None
+ right: Some(Lagging)
+== m7058 the-lag-cap-refuses-a-hook-that-must-not-be-dropped  file=crates/loom-session/src/hook.rs  filter=tests
+-  if lag >= HOOK_LAG_SOFT_CAP && !kind.never_dropped() {
++  if lag >= HOOK_LAG_SOFT_CAP {
+m7058 KILLED ran=179 failed=1
+test tests::a_stalled_actor_refuses_droppable_hooks_at_the_soft_cap_and_never_drops_the_rest ... FAILED
+test result: FAILED. 178 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+thread 'tests::a_stalled_actor_refuses_droppable_hooks_at_the_soft_cap_and_never_drops_the_rest' (1499446) panicked at crates/loom-session/src/tests.rs:751:44:
+== m7059 a-wedged-session-is-never-flagged  file=crates/loom-session/src/hook.rs  filter=tests
+-  Ok((*submitted, lag >= HOOK_LAG_HARD_CAP))
++  Ok((*submitted, false))
+m7059 KILLED ran=179 failed=1
+test tests::a_stalled_actor_refuses_droppable_hooks_at_the_soft_cap_and_never_drops_the_rest ... FAILED
+test result: FAILED. 178 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+thread 'tests::a_stalled_actor_refuses_droppable_hooks_at_the_soft_cap_and_never_drops_the_rest' (1500074) panicked at crates/loom-session/src/tests.rs:758:5:
+== control (unmutated): loom lib hook_lane  ran=3 failed=0
+== m7060 a-session-start-effect-does-not-wait-for-the-one-before-it  file=crates/loom/src/spawn/hook_lane.rs  filter=hook_lane
+-  let prior = book.tails.insert(session_id.to_owned(), Tail { generation, done }).map(|tail| tail.done);
++  book.tails.insert(session_id.to_owned(), Tail { generation, done });
+        let prior = None;
+m7060 KILLED ran=3 failed=1
+test spawn::hook_lane::tests::turns_of_one_session_begin_in_the_order_they_were_taken_whatever_order_they_are_polled_in ... FAILED
+test result: FAILED. 2 passed; 1 failed; 0 ignored; 0 measured; 639 filtered out; finished in 0.00s
+thread 'spawn::hook_lane::tests::turns_of_one_session_begin_in_the_order_they_were_taken_whatever_order_they_are_polled_in' (1506454) panicked at crates/loom/src/spawn/hook_lane.rs:99:9:
+  left: ["third", "second"]
+ right: ["second", "third"]
+== m7061 a-full-start-buffer-keeps-a-droppable-hook  file=crates/loom-session/src/hook.rs  filter=tests
+-  if !kind.never_dropped() {
++  if false {
+m7061 KILLED ran=179 failed=1
+test tests::the_start_buffer_is_bounded_and_never_discards_a_hook_that_must_be_kept ... FAILED
+test result: FAILED. 178 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+thread 'tests::the_start_buffer_is_bounded_and_never_discards_a_hook_that_must_be_kept' (1506925) panicked at crates/loom-session/src/tests.rs:834:5:
+== m7062 a-full-start-buffer-discards-a-hook-that-must-be-kept  file=crates/loom-session/src/hook.rs  filter=tests
+-  None => overflowed = true,
++  None => return Err(HookRefusal::Lagging),
+m7062 KILLED ran=179 failed=1
+test tests::the_start_buffer_is_bounded_and_never_discards_a_hook_that_must_be_kept ... FAILED
+test result: FAILED. 178 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+thread 'tests::the_start_buffer_is_bounded_and_never_discards_a_hook_that_must_be_kept' (1507457) panicked at crates/loom-session/src/tests.rs:842:124:
+== m7063 the-start-buffer-is-never-replayed  file=crates/loom-session/src/registry.rs  filter=tests
+-  hooks.replay(&handle);
++  drop(hooks);
+m7063 KILLED ran=179 failed=2
+test tests::a_hook_sent_while_the_start_is_spawning_reaches_the_session_in_order ... FAILED
+test tests::the_start_buffer_is_bounded_and_never_discards_a_hook_that_must_be_kept ... FAILED
+test result: FAILED. 177 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+thread 'tests::a_hook_sent_while_the_start_is_spawning_reaches_the_session_in_order' (1507937) panicked at crates/loom-session/src/tests.rs:779:40:
+thread 'tests::the_start_buffer_is_bounded_and_never_discards_a_hook_that_must_be_kept' (1507991) panicked at crates/loom-session/src/tests.rs:848:33:
+== m7064 the-start-buffer-is-replayed-newest-first  file=crates/loom-session/src/hook.rs  filter=tests
+-  for (kind, answer) in self.entries {
++  for (kind, answer) in self.entries.into_iter().rev() {
+m7064 KILLED ran=179 failed=2
+test tests::a_hook_sent_while_the_start_is_spawning_reaches_the_session_in_order ... FAILED
+test tests::the_start_buffer_is_bounded_and_never_discards_a_hook_that_must_be_kept ... FAILED
+test result: FAILED. 177 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+thread 'tests::a_hook_sent_while_the_start_is_spawning_reaches_the_session_in_order' (1508470) panicked at crates/loom-session/src/tests.rs:780:5:
+  left: (2, 1)
+ right: (1, 2)
+thread 'tests::the_start_buffer_is_bounded_and_never_discards_a_hook_that_must_be_kept' (1508525) panicked at crates/loom-session/src/tests.rs:848:9:
+== m7065 a-hook-of-a-starting-session-is-refused-and-lost  file=crates/loom-session/src/registry.rs  filter=tests
+-  Ok((queued, overflowed)) => HookDelivery::Buffered { queued, overflowed },
++  Ok(_) => HookDelivery::Refused(HookRefusal::Gone),
+m7065 KILLED ran=179 failed=3
+test tests::a_failed_start_discards_the_hooks_it_kept ... FAILED
+test tests::a_hook_sent_while_the_start_is_spawning_reaches_the_session_in_order ... FAILED
+test tests::the_start_buffer_is_bounded_and_never_discards_a_hook_that_must_be_kept ... FAILED
+thread 'tests::a_failed_start_discards_the_hooks_it_kept' (1508997) panicked at crates/loom-session/src/tests.rs:813:108:
+thread 'tests::a_hook_sent_while_the_start_is_spawning_reaches_the_session_in_order' (1509004) panicked at crates/loom-session/src/tests.rs:773:9:
+thread 'tests::the_start_buffer_is_bounded_and_never_discards_a_hook_that_must_be_kept' (1509058) panicked at crates/loom-session/src/tests.rs:831:105:
+== control (unmutated): loom-store lib session_lifecycle  ran=23 failed=0
+== m7066 an-id-the-row-already-holds-is-written-again  file=crates/loom-store/src/session_lifecycle.rs  filter=session_lifecycle
+-  if previous.as_deref() == Some(engine_id) {
++  if false {
+m7066 KILLED ran=23 failed=1
+test session_lifecycle::tests::an_id_the_row_already_holds_changes_nothing_and_files_nothing ... FAILED
+test result: FAILED. 22 passed; 1 failed; 0 ignored; 0 measured; 937 filtered out; finished in 1.09s
+thread 'session_lifecycle::tests::an_id_the_row_already_holds_changes_nothing_and_files_nothing' (1511578) panicked at crates/loom-store/src/session_lifecycle/tests.rs:276:5:
+== m7067 the-rotation-event-has-another-kind  file=crates/loom-store/src/session_lifecycle.rs  filter=session_lifecycle
+-  kind: "engine_session_rotated",
++  kind: "engine_session_rotated_x",
+m7067 KILLED ran=23 failed=1
+test session_lifecycle::tests::a_different_engine_id_rotates_the_row_and_files_one_event_keyed_by_the_parent_or_the_session ... FAILED
+test result: FAILED. 22 passed; 1 failed; 0 ignored; 0 measured; 937 filtered out; finished in 1.08s
+thread 'session_lifecycle::tests::a_different_engine_id_rotates_the_row_and_files_one_event_keyed_by_the_parent_or_the_session' (1511916) panicked at crates/loom-store/src/session_lifecycle/tests.rs:297:5:
+  left: ("boss", Object {"previousEngineSessionId": String("old"), "newEngineSessionId": String("new")})
+ right: ("boss", Object {"previousEngineSessionId": String("old"), "newEngineSessionId": String("new"), "projectId": String("p")})
+== m7068 the-rotation-event-is-filed-under-the-session-not-its-parent  file=crates/loom-store/src/session_lifecycle.rs  filter=session_lifecycle
+-  manager_session_id: parent.as_deref().unwrap_or(id),
++  manager_session_id: id,
+m7068 KILLED ran=23 failed=1
+test session_lifecycle::tests::a_different_engine_id_rotates_the_row_and_files_one_event_keyed_by_the_parent_or_the_session ... FAILED
+test result: FAILED. 22 passed; 1 failed; 0 ignored; 0 measured; 937 filtered out; finished in 1.11s
+thread 'session_lifecycle::tests::a_different_engine_id_rotates_the_row_and_files_one_event_keyed_by_the_parent_or_the_session' (1512353) panicked at crates/loom-store/src/session_lifecycle/tests.rs:297:5:
+  left: ("child", Object {"previousEngineSessionId": String("old"), "newEngineSessionId": String("new"), "projectId": String("p")})
+ right: ("boss", Object {"previousEngineSessionId": String("old"), "newEngineSessionId": String("new"), "projectId": String("p")})
+== control (unmutated): loom lib hook_consumer  ran=8 failed=0
+== m7070 the-session-is-announced-before-the-engine-id-commits  file=crates/loom/src/spawn/hook_consumer.rs  filter=hook_consumer
+-  let capture = match self.store.session_capture_engine_session_id(id.to_owned(), engine_id.clone()).await {
++  self.announce(id, false).await;
+        let capture = match self.store.session_capture_engine_session_id(id.to_owned(), engine_id.clone()).await {
+m7070 KILLED ran=8 failed=3
+test spawn::hook_consumer::tests::a_session_start_records_the_engine_id_then_the_first_ready_and_announces_each_after_its_commit ... FAILED
+test spawn::hook_consumer::tests::a_repeated_session_start_with_the_same_id_changes_and_announces_nothing ... FAILED
+test spawn::hook_consumer::tests::a_session_start_with_another_id_rotates_the_engine_id_and_keeps_the_first_ready_stamp ... FAILED
+thread 'spawn::hook_consumer::tests::a_session_start_records_the_engine_id_then_the_first_ready_and_announces_each_after_its_commit' (1514376) panicked at crates/loom/src/spawn/hook_consumer/tests.rs:156:5:
+  left: [Observed { engine_id: None, ready: false }, Observed { engine_id: Some("eng-1"), ready: false }, Observed { engine_id: Some("eng-1"), ready: true }]
+ right: [Observed { engine_id: Some("eng-1"), ready: false }, Observed { engine_id: Some("eng-1"), ready: true }]
+thread 'spawn::hook_consumer::tests::a_repeated_session_start_with_the_same_id_changes_and_announces_nothing' (1514374) panicked at crates/loom/src/spawn/hook_consumer/tests.rs:179:5:
+== m7071 a-timed-out-barrier-is-proceeded-on  file=crates/loom/src/spawn/hook_consumer.rs  filter=hook_consumer
+-  barrier == HookBarrier::Applied
++  barrier != HookBarrier::Gone
+m7071 KILLED ran=8 failed=1
+test spawn::hook_consumer::tests::only_an_applied_hook_is_acted_on ... FAILED
+test result: FAILED. 7 passed; 1 failed; 0 ignored; 0 measured; 634 filtered out; finished in 0.49s
+thread 'spawn::hook_consumer::tests::only_an_applied_hook_is_acted_on' (1514884) panicked at crates/loom/src/spawn/hook_consumer/tests.rs:264:5:
+EXIT-mutants=0
+EXIT=0

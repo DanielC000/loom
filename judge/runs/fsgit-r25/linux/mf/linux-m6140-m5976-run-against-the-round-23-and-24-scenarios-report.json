@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m6140-m5976-run-against-the-round-23-and-24-scenarios",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-clear-of-one-of-two-missing-folders-sharing-a-torn-tmp-latch-keeps-the-file-and-both-return-on-a-restart",
+  "check": "(clear w2 alone) the answer says the shared file is kept and names the other folder as still referencing it -- expected [true,true,[\"<home>/loom-judge/r-90bc40fe1af599a8322d8d8e211eeb9d4d985346-3d7faa88/t/ljr-6z6IpM/a\"]] got [true,null,null]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(clear w2 alone) the answer says the shared file is kept and names the other folder as still referencing it -- expected [true,true,[\"<home>/loom-judge/r-90bc40fe1af599a8322d8d8e211eeb9d4d985346-3d7faa88/t/ljr-HiQuMa/a\"]] got [true,null,null]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(clear w2 alone) the answer says the shared file is kept and names the other folder as still referencing it -- expected [true,true,[\"<home>/loom-judge/r-90bc40fe1af599a8322d8d8e211eeb9d4d985346-3d7faa88/t/ljr-vnTP38/a\"]] got [true,null,null]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "14f358099255ec6d676d66d34cc7a18a3613e7b2",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-07T20:16:33.419Z"
+ }
+]

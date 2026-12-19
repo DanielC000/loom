@@ -1,0 +1,72 @@
+RAM-GATE FreePhysicalMemory=4189176KB min=524288KB waited=0s at 2026-12-13T18:21:48.970Z
+TIP c790a2ac58488b58a5291293f4604a37b92c95aa tree 75b276274f232ad3005a31ed63ca0a0c9ebf8505 (card c8aa0e9b, leg loop exact 50 6 300, fresh git archive, --locked, nice 10, TMPDIR inside ~/loom-judge)
+ENV LOOM_TEST_NO_SKIP=1 JUDGE_WSL_EXE=none
+MEM MemAvailable: 11266328 kB
+LOOP mode=exact iterations=50 burners=6 burst=300s
+TIP c790a2ac58488b58a5291293f4604a37b92c95aa
+ENV LOOM_TEST_NO_SKIP=1 TMPDIR=<home>/loom-judge/c8aa0e9b-tmp cargo=cargo 1.99.0 (5f94df478 2026-08-27) nproc=12
+LOAD-BEFORE 4.61 8.93 7.26
+   Compiling sysinfo v0.40.5
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 54.06s
+  Executable unittests src/lib.rs (target/debug/deps/loom-62633bab5fff8bbb)
+BURNERS pids: 2825809 2825810 2825811 2825812 2825813 2825814 load: 3.64 7.96 7.02
+ITER 1 EXIT=0 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 834 filtered out; finished in 0.01s
+ITER 2 EXIT=0 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 834 filtered out; finished in 0.01s
+ITER 3 EXIT=0 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 834 filtered out; finished in 0.01s
+ITER 4 EXIT=0 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 834 filtered out; finished in 0.01s
+ITER 5 EXIT=0 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 834 filtered out; finished in 0.01s
+ITER 6 EXIT=0 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 834 filtered out; finished in 0.01s
+ITER 7 EXIT=0 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 834 filtered out; finished in 0.01s
+ITER 8 EXIT=0 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 834 filtered out; finished in 0.01s
+ITER 9 EXIT=0 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 834 filtered out; finished in 0.01s
+ITER 10 EXIT=0 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 834 filtered out; finished in 0.01s
+ITER 11 EXIT=0 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 834 filtered out; finished in 0.01s
+ITER 12 EXIT=0 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 834 filtered out; finished in 0.01s
+ITER 13 EXIT=0 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 834 filtered out; finished in 0.01s
+ITER 14 EXIT=0 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 834 filtered out; finished in 0.01s
+ITER 15 EXIT=0 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 834 filtered out; finished in 0.01s
+ITER 16 EXIT=0 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 834 filtered out; finished in 0.01s
+ITER 17 EXIT=0 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 834 filtered out; finished in 0.01s
+ITER 18 EXIT=0 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 834 filtered out; finished in 0.01s
+ITER 19 EXIT=0 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 834 filtered out; finished in 0.01s
+ITER 20 EXIT=0 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 834 filtered out; finished in 0.01s
+ITER 21 EXIT=0 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 834 filtered out; finished in 0.01s
+ITER 22 EXIT=0 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 834 filtered out; finished in 0.01s
+ITER 23 EXIT=0 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 834 filtered out; finished in 0.01s
+ITER 24 EXIT=0 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 834 filtered out; finished in 0.01s
+ITER 25 EXIT=0 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 834 filtered out; finished in 0.01s
+ITER 26 EXIT=0 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 834 filtered out; finished in 0.01s
+ITER 27 EXIT=0 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 834 filtered out; finished in 0.01s
+ITER 28 EXIT=0 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 834 filtered out; finished in 0.01s
+ITER 29 EXIT=0 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 834 filtered out; finished in 0.01s
+ITER 30 EXIT=0 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 834 filtered out; finished in 0.01s
+ITER 31 EXIT=0 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 834 filtered out; finished in 0.01s
+ITER 32 EXIT=0 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 834 filtered out; finished in 0.02s
+ITER 33 EXIT=0 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 834 filtered out; finished in 0.01s
+ITER 34 EXIT=0 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 834 filtered out; finished in 0.01s
+ITER 35 EXIT=0 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 834 filtered out; finished in 0.01s
+ITER 36 EXIT=0 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 834 filtered out; finished in 0.01s
+ITER 37 EXIT=0 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 834 filtered out; finished in 0.01s
+ITER 38 EXIT=0 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 834 filtered out; finished in 0.01s
+ITER 39 EXIT=0 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 834 filtered out; finished in 0.01s
+ITER 40 EXIT=0 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 834 filtered out; finished in 0.01s
+ITER 41 EXIT=0 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 834 filtered out; finished in 0.01s
+ITER 42 EXIT=0 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 834 filtered out; finished in 0.01s
+ITER 43 EXIT=0 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 834 filtered out; finished in 0.02s
+ITER 44 EXIT=0 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 834 filtered out; finished in 0.01s
+ITER 45 EXIT=0 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 834 filtered out; finished in 0.01s
+ITER 46 EXIT=0 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 834 filtered out; finished in 0.01s
+ITER 47 EXIT=0 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 834 filtered out; finished in 0.01s
+ITER 48 EXIT=0 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 834 filtered out; finished in 0.01s
+ITER 49 EXIT=0 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 834 filtered out; finished in 0.01s
+ITER 50 EXIT=0 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 834 filtered out; finished in 0.01s
+SUMMARY mode=exact ran=50 failed=0 elapsed=9s load-after: 4.15 7.93 7.02
+BURNER 2825809 STILL ALIVE
+BURNER 2825810 STILL ALIVE
+BURNER 2825811 STILL ALIVE
+BURNER 2825812 STILL ALIVE
+BURNER 2825813 STILL ALIVE
+BURNER 2825814 STILL ALIVE
+BURNERS-GONE
+EXIT-loop=0
+EXIT=0

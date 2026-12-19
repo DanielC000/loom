@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=11320236KB min=2621440KB waited=0s at 2026-12-18T02:16:44.466Z
+OK   m8539-boot-escalation-without-dedupe  exit=1  killed (rule-3 confirmed) by mcp-parked-large-kickoff-is-escalated-at-the-next-boot-instead-of-nudged-and-never-twice: x (4) a further boot appended no second escalation event -- expected 1 got 2  471s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

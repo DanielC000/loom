@@ -1,0 +1,14 @@
+RAM-GATE FreePhysicalMemory=5479496KB min=524288KB waited=0s at 2026-12-11T04:02:34.126Z
+judgebox run, commit b0ec33e35458880192e8d2c825970f9a96506c5b tree 434d9d48dcc798042e05aeb29f00ed21d6c0d84e (card 7fe8ff98, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/7fe8ff98/mutants.json m6975
+MEM MemAvailable: 10828424 kB
+== control (unmutated): loom lib resume::tests::stop::the_shutdown_waits  ran=1 failed=0
+== m6975 shutdown-does-not-wait-for-an-answered-stop  file=crates/loom/src/start.rs  filter=resume::tests::stop::the_shutdown_waits
+-  let stops_finished = tokio::time::timeout_at(deadline, self.stops.wait()).await.is_ok();
++  let stops_finished = true;
+m6975 KILLED ran=1 failed=1
+test resume::tests::stop::the_shutdown_waits_for_a_stop_that_was_answered_but_has_not_finished ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 611 filtered out; finished in 9.84s
+thread 'resume::tests::stop::the_shutdown_waits_for_a_stop_that_was_answered_but_has_not_finished' (3194592) panicked at crates/loom/src/resume/tests/stop.rs:145:5:
+EXIT-mutants=0
+EXIT=0

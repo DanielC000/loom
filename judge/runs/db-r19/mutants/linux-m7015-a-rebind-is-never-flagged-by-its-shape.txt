@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=10917072KB min=2621440KB waited=0s at 2026-12-11T23:36:43.275Z
+OK   m7015-a-rebind-is-never-flagged-by-its-shape  exit=1  killed (rule-3 confirmed) by db-companion-a-dm-binding-of-a-group-shaped-chat-id-is-flagged-on-every-write-and-a-real-fix-clears-it: x (A2) a dm re-bind over that clean binding to a negative chat id is flagged in the same write -- expected [201,"-1009998887776","dm",true,true] got [  7s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

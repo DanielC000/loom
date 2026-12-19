@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m244-batch-quarantined-outcome-is-cached",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-batch-raise",
+  "check": "the same batch is a real attempt now and lands both branches -- expected [true,2,[\"c364d49a-b97a-4fd2-bcae-ff0c7ee3d89e\",\"8e0cf4be-84ef-4a90-8844-4a30f99851cd\"],[]] got [false,null,[],[{\"workerSessionId\":\"c364d49a-b97a-4fd2-bcae-ff0c7ee3d89e\",\"reason\":\"fast-forwar",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the same batch is a real attempt now and lands both branches -- expected [true,2,[\"14aa4765-0712-4c08-b88b-0ba8822d27b5\",\"1550414e-989c-44af-b9c8-cbc960ab2641\"],[]] got [false,null,[],[{\"workerSessionId\":\"14aa4765-0712-4c08-b88b-0ba8822d27b5\",\"reason\":\"fast-forwar",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the same batch is a real attempt now and lands both branches -- expected [true,2,[\"79c66ae0-b0b2-4a09-b24c-688130052f02\",\"ae01e258-928b-4282-a14f-553543c5d7fe\"],[]] got [false,null,[],[{\"workerSessionId\":\"79c66ae0-b0b2-4a09-b24c-688130052f02\",\"reason\":\"fast-forwar",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "4cd3425615ced4dcb89fb25784185d42387267db",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-04T17:27:08.575Z"
+ }
+]

@@ -1,0 +1,16 @@
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+FAIL  manager-checkout-refuses-everything-after-main-moves-outside-loom-and-files-one-alert-per-episode  after a commit is made on main outside Loom, project_checkout_branch refuses both the same branch and another trusted one, leaves canonical on main, files a single HIGH mainline_moved_outside_loom alert across repeated refusals, and accepts the retry once the owner's reset has adopted main's new tip  (13 checks, 27701ms)
+        x (LNDR-2) switching to another trusted branch is refused too, while the alert is unresolved
+        x (LNDR-2) canonical never left main -- expected "master" got "clean-target"
+        x (DEDUPE-RESET) the human reset reports reset and names main's new tip as the adopted head -- expected [200,{"reset":true,"adopted":{"branch":"master","sha":"82ce11cc8afd0ed00989ee55a835b82917daaaae"}}] got [200,{"reset":true,"adopted":{"branch":"clean-target","sha":"82ce11cc8afd0ed00989ee55a835b82917daaaae"}}]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 13 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:1239098) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] manager-checkout-refuses-everything-after-main-moves-outside-loom-and-files-one-alert-per-episode: kept <home>/loom-judge/r-6d829d85365a823858d33db68f9064799137154f-f655cbd2/t/judge-failures/manager-checkout-refuses-everything-after-main-moves-outside-loom-and-files-one--1796411091071.log
+
+EXIT=1

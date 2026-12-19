@@ -1,0 +1,3 @@
+RAM-GATE FreePhysicalMemory=3058428KB min=2621440KB waited=0s at 2026-12-13T10:26:18.061Z
+mcp-init-selftest OK
+EXIT=0

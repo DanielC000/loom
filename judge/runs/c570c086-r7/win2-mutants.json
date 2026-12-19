@@ -1,0 +1,146 @@
+[
+ {
+  "id": "m3661-a-taskless-worker-with-no-engine-session-draws-its-broken-spawn-note-twice",
+  "firstPass": "killed",
+  "scenario": "pty-worker-whose-engine-never-reported-a-session-draws-a-broken-spawn-note-with-or-without-a-card",
+  "check": "each worker drew exactly one broken-spawn note and no other nudge on the manager -- expected [[\"[loom:worker-spawn-broken]\"],[\"[loom:worker-spawn-broken]\"]] got [[\"[loom:worker-spawn-broken]\"],[\"[loom:worker-spawn-broken]\",\"[loom:worker-spawn-broken]\"]]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "each worker drew exactly one broken-spawn note and no other nudge on the manager -- expected [[\"[loom:worker-spawn-broken]\"],[\"[loom:worker-spawn-broken]\"]] got [[\"[loom:worker-spawn-broken]\"],[\"[loom:worker-spawn-broken]\",\"[loom:worker-spawn-broken]\"]]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "each worker drew exactly one broken-spawn note and no other nudge on the manager -- expected [[\"[loom:worker-spawn-broken]\"],[\"[loom:worker-spawn-broken]\"]] got [[\"[loom:worker-spawn-broken]\"],[\"[loom:worker-spawn-broken]\",\"[loom:worker-spawn-broken]\"]]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "12ada23fe06d2b584136eeba770ddef71be08118",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-01T02:20:23.591Z"
+ },
+ {
+  "id": "m3663-the-idle-classifier-no-longer-leaves-a-usage-capped-worker-out-of-the-managers-unreported-count",
+  "firstPass": "killed",
+  "scenario": "manager-idle-message-names-a-usage-capped-worker-as-neither-unreported-nor-absent",
+  "check": "(setup) each manager was sent an idle message once its sleep ended -- expected [true,true] got [false,false]",
+  "error": null,
+  "confirmation": {
+   "status": "unmutated-red",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "timeout",
+     "check": null,
+     "error": "Error: timed out waiting for session 0486b7be-24eb-4bf4-a87e-15587be3320e calm |     at waitFor (fil<repo>/judge/lib/client.mjs:30:9) |     at async calm (fil<repo>/judge/lib/idle.mjs:10:3) |     at a"
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "timeout",
+     "check": null,
+     "error": "Error: timed out waiting for session 9332b082-f729-4f7a-80c6-bcab4dd0dc4c calm |     at waitFor (fil<repo>/judge/lib/client.mjs:30:9) |     at async calm (fil<repo>/judge/lib/idle.mjs:10:3) |     at a"
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "timeout",
+     "check": null,
+     "error": "Error: timed out waiting for session 37a43a03-b2fe-4357-8542-8c657bb4b5db idle after its kickoff | prompts=0 boots=1 busy=false status=undefined ready=2026-12-01T04:09:32.632Z | sinceBootMs=40186 firs"
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "timeout",
+     "check": null,
+     "error": "Error: timed out waiting for session 9ca82b69-439e-4dae-a9ee-1511bee87e3a calm |     at waitFor (fil<repo>/judge/lib/client.mjs:30:9) |     at async calm (fil<repo>/judge/lib/idle.mjs:10:3) |     at a"
+    }
+   ]
+  },
+  "judgeSha": "12ada23fe06d2b584136eeba770ddef71be08118",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-01T02:20:23.591Z"
+ },
+ {
+  "id": "m3668-a-settled-merge-op-is-never-evicted-from-the-workers-row",
+  "firstPass": "killed",
+  "scenario": "idle-notice-for-a-worker-whose-merge-just-settled-or-was-evicted-is-the-did-not-report-copy-not-the-merge-parked-one",
+  "check": "(setup) the manager was still busy when the worker's turn ended",
+  "error": "Error: timed out waiting for the marker reaching the manager |     at waitFor (fil<repo>/judge/lib/client.mjs:30:9) |     at async drained (fil<repo>/judge/lib/idle.mjs:30:3) |     at async Object.run",
+  "confirmation": {
+   "status": "unmutated-red",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "timeout",
+     "check": null,
+     "error": "Error: timed out waiting for session bdaab412-586f-4567-be74-bb69c1e77d16 idle after its kickoff | prompts=0 boots=1 busy=false status=undefined ready=2026-12-01T04:17:03.117Z | sinceBootMs=40177 firs"
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "timeout",
+     "check": null,
+     "error": "Error: timed out waiting for session 95e524b0-24e7-44f0-a93a-6d091b52edee idle after its kickoff | prompts=0 boots=1 busy=false status=undefined ready=2026-12-01T04:19:12.088Z | sinceBootMs=40341 firs"
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(setup) the manager was still busy when the worker's turn ended",
+     "error": "Error: timed out waiting for the marker reaching the manager |     at waitFor (fil<repo>/judge/lib/client.mjs:30:9) |     at async drained (fil<repo>/judge/lib/idle.mjs:30:3) |     at async Object.run"
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "timeout",
+     "check": null,
+     "error": "Error: timed out waiting for session 742e451a-d59a-4b47-9bb6-ef550352dbc8 idle after its kickoff | prompts=0 boots=1 busy=false status=undefined ready=2026-12-01T04:24:00.157Z | sinceBootMs=40101 firs"
+    }
+   ]
+  },
+  "judgeSha": "12ada23fe06d2b584136eeba770ddef71be08118",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-01T02:20:23.591Z"
+ },
+ {
+  "id": "m3669-a-landing-also-drops-a-queued-message-its-worker-sent-without-a-report-id",
+  "firstPass": "crash-or-error-only",
+  "scenario": "landing-a-worker-keeps-a-queued-message-it-sent-that-carries-no-report-id-and-drops-its-tagged-report-copy",
+  "check": null,
+  "error": "TypeError: fetch failed |     at node:internal/deps/undici/undici:13510:13 |     at process.processTicksAndRejections (node:internal/process/task_queues:105:5) |     at async globalThis.fetch (fil<rep",
+  "confirmation": null,
+  "judgeSha": "12ada23fe06d2b584136eeba770ddef71be08118",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-01T02:20:23.591Z"
+ }
+]

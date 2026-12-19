@@ -1,0 +1,278 @@
+[
+ {
+  "id": "m2670-gate-history-ignores-the-fields-list",
+  "firstPass": "killed",
+  "scenario": "mcp-fields-projection-gate-history-keeps-exactly-the-asked-keys-pages-from-the-full-set-and-ignores-an-unknown-name-and-never-adds-an-id",
+  "check": "(2) every row's keys are exactly the two asked for -- expected [[\"durationMs\",\"outcome\"],[\"durationMs\",\"outcome\"]] got [[\"batchBranches\",\"batchForfeited\",\"batched\",\"branch\",\"branchCount\",\"concurrentGa",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(2) every row's keys are exactly the two asked for -- expected [[\"durationMs\",\"outcome\"],[\"durationMs\",\"outcome\"]] got [[\"batchBranches\",\"batchForfeited\",\"batched\",\"branch\",\"branchCount\",\"concurrentGa",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(2) every row's keys are exactly the two asked for -- expected [[\"durationMs\",\"outcome\"],[\"durationMs\",\"outcome\"]] got [[\"batchBranches\",\"batchForfeited\",\"batched\",\"branch\",\"branchCount\",\"concurrentGa",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "120f35d0d873f6819b5bc4e7ac0887531214eaec",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-25T03:40:29.437Z"
+ },
+ {
+  "id": "m2671-gate-history-never-points-at-a-next-page",
+  "firstPass": "killed",
+  "scenario": "mcp-fields-projection-gate-history-keeps-exactly-the-asked-keys-pages-from-the-full-set-and-ignores-an-unknown-name-and-never-adds-an-id",
+  "check": "(3) a one-row page of a projection still counts the whole set and points at the next page -- expected [2,1,[{\"outcome\":\"reject\"}]] got [2,null,[{\"outcome\":\"reject\"}]]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(3) a one-row page of a projection still counts the whole set and points at the next page -- expected [2,1,[{\"outcome\":\"reject\"}]] got [2,null,[{\"outcome\":\"reject\"}]]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(3) a one-row page of a projection still counts the whole set and points at the next page -- expected [2,1,[{\"outcome\":\"reject\"}]] got [2,null,[{\"outcome\":\"reject\"}]]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "120f35d0d873f6819b5bc4e7ac0887531214eaec",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-25T03:40:29.437Z"
+ },
+ {
+  "id": "m2672-gate-history-projection-adds-the-session-id",
+  "firstPass": "killed",
+  "scenario": "mcp-fields-projection-gate-history-keeps-exactly-the-asked-keys-pages-from-the-full-set-and-ignores-an-unknown-name-and-never-adds-an-id",
+  "check": "(2) every row's keys are exactly the two asked for -- expected [[\"durationMs\",\"outcome\"],[\"durationMs\",\"outcome\"]] got [[\"durationMs\",\"outcome\",\"sessionId\"],[\"durationMs\",\"outcome\",\"sessionId\"]]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(2) every row's keys are exactly the two asked for -- expected [[\"durationMs\",\"outcome\"],[\"durationMs\",\"outcome\"]] got [[\"durationMs\",\"outcome\",\"sessionId\"],[\"durationMs\",\"outcome\",\"sessionId\"]]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(2) every row's keys are exactly the two asked for -- expected [[\"durationMs\",\"outcome\"],[\"durationMs\",\"outcome\"]] got [[\"durationMs\",\"outcome\",\"sessionId\"],[\"durationMs\",\"outcome\",\"sessionId\"]]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "120f35d0d873f6819b5bc4e7ac0887531214eaec",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-25T03:40:29.437Z"
+ },
+ {
+  "id": "m2673-solo-landing-stamps-no-gate-op-id",
+  "firstPass": "killed",
+  "scenario": "mcp-merge-gate-provenance-of-a-landed-card-names-the-gate-that-ran-or-the-skip-and-the-same-op-is-on-its-history-row",
+  "check": "(G) the op id is the merge's own -- expected \"bbd92b81-0189-4825-a626-675073d6984b\" got null",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(G) the op id is the merge's own -- expected \"c92de625-8589-45a0-b58a-ac50dae1517b\" got null",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(G) the op id is the merge's own -- expected \"abc781c2-76f7-49ad-9dae-4282980dfe4d\" got null",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "120f35d0d873f6819b5bc4e7ac0887531214eaec",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-25T03:40:29.437Z"
+ },
+ {
+  "id": "m2674-solo-landing-stamps-no-gated-head",
+  "firstPass": "killed",
+  "scenario": "mcp-merge-gate-provenance-of-a-landed-card-names-the-gate-that-ran-or-the-skip-and-the-same-op-is-on-its-history-row",
+  "check": "(G) the gated head is a full 40-hex sha -- null",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(G) the gated head is a full 40-hex sha -- null",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(G) the gated head is a full 40-hex sha -- null",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "120f35d0d873f6819b5bc4e7ac0887531214eaec",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-25T03:40:29.437Z"
+ },
+ {
+  "id": "m2675-provenance-reads-the-skip-reason-only-from-the-stamp",
+  "firstPass": "survived",
+  "scenario": null,
+  "check": null,
+  "error": null,
+  "confirmation": null,
+  "judgeSha": "120f35d0d873f6819b5bc4e7ac0887531214eaec",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-25T03:40:29.437Z"
+ },
+ {
+  "id": "m2676-review-done-report-counts-commits-against-mainline",
+  "firstPass": "killed",
+  "scenario": "mcp-review-spawn-is-taskless-forks-from-the-reviewed-tip-and-may-report-no-changes-only-while-it-authored-nothing",
+  "check": "(5) a reviewer that authored nothing reports no changes and is not refused -- expected [true,false] got [false,true]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(5) a reviewer that authored nothing reports no changes and is not refused -- expected [true,false] got [false,true]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(5) a reviewer that authored nothing reports no changes and is not refused -- expected [true,false] got [false,true]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "120f35d0d873f6819b5bc4e7ac0887531214eaec",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-25T03:40:29.437Z"
+ }
+]

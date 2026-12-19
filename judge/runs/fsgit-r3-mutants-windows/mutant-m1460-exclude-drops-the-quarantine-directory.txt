@@ -1,0 +1,12 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  skills-a-skill-added-mid-session-is-hidden-from-a-later-workers-worktree-and-git-never-stages-claudes-local-settings  a user skill made after the manager started is delivered into a later worker's linked worktree and excluded through the repository's shared exclude file (the worktree has none of its own), the exclude file also names the local-settings file and the quarantine directory whatever skills exist, a file under that directory is ignored by git, and a local-settings file written afterwards is neither listed as untracked nor staged by git add -A while the repo's tracked settings file is left alone  (6 checks, 9190ms)
+        x the repository's shared exclude file carries the late skill, the local-settings file and the quarantine directory -- expected [] got ["/.claude/.loom-quarantined-skills/"]
+        ! Error: Command failed: git check-ignore -v <home>/AppData/Local/Temp/lj-gO5OWP/h-worktrees/9b1d5ff7-8a76-4997-9aa4-c8a26cc1bdac/91a7e6ae0a9f/.claude/.loom-quarantined-skills/some-skill/SKILL.md |     at genericNodeError (node:internal/errors:983:15) |     at wrappedFn (node:internal/errors:537:14) |     at checkExecSyncError (node:child_process:882:11)
+
+0/1 scenarios green (stopped at first red: --bail), 6 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+
+--- stderr ---
+(node:11220) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

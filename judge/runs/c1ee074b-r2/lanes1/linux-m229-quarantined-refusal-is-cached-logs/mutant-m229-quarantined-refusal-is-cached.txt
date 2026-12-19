@@ -1,0 +1,17 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+        > callSettled merge-quarantine.mjs:132<-runner.mjs:280 merge_batch: answered 102ms
+FAIL  merge-quarantine-raise-refuse-and-clear  an unconfirmed kill of the squash raises a quarantine: the confirm says so, the list route names it, every merge (solo code, solo docs-only, batch) is refused with the exact reason and never cached, a review still works, and a credentialed clear lets the very same confirms land  (26 checks, 91519ms)
+        x the code confirm that was refused lands now, running the gate: the refusal was never cached -- expected [true,true] got [false,false]
+        x the docs-only confirm that was refused lands now, skipping the red gate -- expected [true,false] got [false,false]
+        x main holds the landings -- expected ["docs(judge): notes","feat(judge): two"] got []
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 26 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:2235684) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] merge-quarantine-raise-refuse-and-clear: kept <home>/loom-judge/r-1514592b484e750b57f342f7e77bbc8cc5048294-eafb3b26/t/judge-failures/merge-quarantine-raise-refuse-and-clear-1796358524937.log
+
+EXIT=1

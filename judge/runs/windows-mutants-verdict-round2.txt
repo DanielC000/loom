@@ -1,0 +1,4 @@
+OK   m335-idle-report-answers-with-keys-in-another-order  exit=1  killed by contract-responses-orchestration-project: x golden idle-report -- contract-responses-orchestration-project.idle-report.json  9s
+OK   m336-idle-report-same-keys-same-order-rewritten  exit=0  (no-op rewrite: must stay green)  9s
+
+1/1 mutants killed; 1 no-op rewrite(s) 1 green; control NOT green / not run

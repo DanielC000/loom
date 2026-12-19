@@ -1,0 +1,13 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  mcp-review-spawn-is-taskless-forks-from-the-reviewed-tip-and-may-report-no-changes-only-while-it-authored-nothing  a review spawn of a task or of a worker session is taskless, takes its own branch cut at the reviewed branch's tip with that tip as its base and leaves the reviewed card and its worker alone; a reviewer that authored nothing reports no changes and retires, one that committed is refused with the count of commits ahead of the reviewed tip and told never to merge; a tasked spawn that reviews its own task reuses the author's branch and has no base  (19 checks, 76779ms)
+        x (6) the refusal counts one commit ahead of the reviewed tip, names it, and says never to merge -- worker_report(done) REFUSED — you reported noChanges:true, but your assigned branch 'loom/3a0c5e414c48' has 1 commit(s) ahead of the reviewed branch's tip ('66fd7610333963b5d6f0a20eedc31a0299536349') — your branch's real base as a REVIEW spawn, not mainline. Your working tree is already clean, so there is nothing left in it to find or stage — these are commit(s) already on the branch from earlier 
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 19 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+
+--- stderr ---
+(node:353) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

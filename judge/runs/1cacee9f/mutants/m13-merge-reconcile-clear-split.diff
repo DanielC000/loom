@@ -1,0 +1,17 @@
+diff --git a/crates/loom-store/src/merge_reconcile_wedges.rs b/crates/loom-store/src/merge_reconcile_wedges.rs
+index 26b363c80..0a0db66e8 100644
+--- a/crates/loom-store/src/merge_reconcile_wedges.rs
++++ b/crates/loom-store/src/merge_reconcile_wedges.rs
+@@ -168,7 +168,11 @@ impl Store {
+     }
+
+     pub async fn merge_reconcile_wedge_clear(&self, session_id: String) -> Result<(), StoreError> {
+-        self.call(move |conn| clear(conn, &session_id)).await
++        let rows = self.call(meta_blob::load::<MergeReconcileWedge>).await?;
++        if let Some(next) = without_wedge(rows, &session_id) {
++            self.call(move |conn| meta_blob::store(conn, &next)).await?;
++        }
++        Ok(())
+     }
+ }
+

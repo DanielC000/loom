@@ -1,0 +1,13 @@
+diff --git a/crates/loom-contract/src/config/merge_gate.rs b/crates/loom-contract/src/config/merge_gate.rs
+index 3847598bb..060f8ebcc 100644
+--- a/crates/loom-contract/src/config/merge_gate.rs
++++ b/crates/loom-contract/src/config/merge_gate.rs
+@@ -22,7 +22,7 @@ pub fn merge_gate_cadence(config: &Value) -> (Cadence, Option<i64>) {
+     }
+     let interval = orchestration.and_then(|o| o.get("mergeGateInterval")).and_then(Value::as_f64);
+     match interval {
+-        Some(n) if n.fract() == 0.0 && (1.0..9_007_199_254_740_992.0).contains(&n) => (Cadence::Interval, Some(n as i64)),
++        Some(n) if n.fract() == 0.0 && (0.0..9_007_199_254_740_992.0).contains(&n) => (Cadence::Interval, Some(n as i64)),
+         _ => (Cadence::Never, None),
+     }
+ }

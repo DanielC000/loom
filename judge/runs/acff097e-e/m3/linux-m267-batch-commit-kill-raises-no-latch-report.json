@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m267-batch-commit-kill-raises-no-latch",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-batch-candidate-commit-raise",
+  "check": "the unconfirmed kill raised one latch -- expected 1 got 0",
+  "error": "TypeError: Cannot read properties of undefined (reading 'repoPath') |     at Object.run (fil<repo>/judge/scenarios/merge-quarantine.mjs:401:92) |     at process.processTicksAndRejections (node:interna",
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the unconfirmed kill raised one latch -- expected 1 got 0",
+     "error": "TypeError: Cannot read properties of undefined (reading 'repoPath') |     at Object.run (fil<repo>/judge/scenarios/merge-quarantine.mjs:401:92) |     at process.processTicksAndRejections (node:interna"
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the unconfirmed kill raised one latch -- expected 1 got 0",
+     "error": "TypeError: Cannot read properties of undefined (reading 'repoPath') |     at Object.run (fil<repo>/judge/scenarios/merge-quarantine.mjs:401:92) |     at process.processTicksAndRejections (node:interna"
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "4cd3425615ced4dcb89fb25784185d42387267db",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-04T17:27:10.042Z"
+ }
+]

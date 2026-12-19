@@ -1,0 +1,20 @@
+RAM-GATE FreePhysicalMemory=6900764KB min=2621440KB waited=0s at 2026-12-09T12:08:53.589Z
+PASS  negative control: the old scrub leaks a name on these inputs
+PASS  scrubbed: at waitFor (file:///C:/Users/alice/.loom-worktrees/h1/rust-p
+PASS  scrubbed: at run (C:\Users\alice\.loom-worktrees\h1\rust-port\h2\judge
+PASS  scrubbed: at start (file:///C:/Users/alice/.loom-worktrees/h1/rust-por
+PASS  scrubbed: at start (/home/bob/work/loom/packages/daemon/.judge-mutant-
+PASS  scrubbed: ENOENT: no such file C:\Users\alice\AppData\Local\Temp\scrat
+PASS  scrubbed: cannot open /Users/carol/scratch/state.json
+PASS  a repo path keeps its repo-relative tail
+PASS  a mutant-copy frame keeps the copy dir name
+PASS  a path outside the repo becomes <path>
+PASS  null stays null and the result is capped at 200 chars
+PASS  a real kill is an assertion with its scenario and check
+PASS  a real boot crash is boot-failure
+PASS  a teardown leak (! line only) is inconclusive-teardown, not a kill
+PASS  a thrown scenario error (! line only, not a teardown one) stays other
+PASS  a run with no scenario FAIL line is null
+
+independent runner selftest green
+EXIT=0

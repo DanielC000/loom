@@ -1,0 +1,77 @@
+RAM-GATE FreePhysicalMemory=13505904KB min=2621440KB waited=2s at 2026-12-10T06:58:00.341Z
+chunk 29/40: 32 of 1272 scenarios
+audit-requests-list
+db-legacy-tasks-oldest-shape-backfills-and-keeps-cas
+db-mainline-boot-first-sight-on-a-stray-branch-with-a-resolvable-default-stays-unseeded-and-files-one-low-event-once
+db-schedule-name-migrates-as-a-derived-default-and-managers-rename-without-blanking
+db-boot-fans-the-grants-of-a-profile-out-to-its-agents-once-keeping-only-what-each-project-reaches
+db-a-a-landed-worker-confirmed-again-files-no-second-merge-done
+merge-quarantine-boot-holds-every-registered-folder-that-claims-a-torn-latch-at-an-unregistered-repository-s-key-and-not-just-the-first
+manager-checkout-refuses-a-remote-named-prefix-and-is-not-fooled-by-ambiguous-ref-names
+merge-quarantine-clear-by-path-of-the-last-of-2-missing-folders-sharing-torn-json-and-tmp-latch-files-keeps-them-and-all-return-on-a-restart
+merge-confirm-lands-the-workers-commit-when-a-tag-named-like-its-branch-points-at-main
+merge-batch-words-a-failed-retry-of-a-file-killed-on-a-timeout-as-host-contention
+vault-write-commits-when-the-vault-folder-is-spelled-another-way-and-still-backs-off-for-a-real-subfolder
+merge-quarantine-boot-heals-a-torn-final-latch-named-at-its-own-repository-s-key-in-place-without-leaving-a-second-file
+report-nudge-held-for-a-busy-manager-is-dropped-when-it-reads-that-exact-report-and-not-an-unread-earlier-one
+mcp-memory-expires-at-is-validated-patched-annotated-and-never-hides-the-note-from-reads
+mcp-startup-mode-cycles-is-human-only-and-bounded
+mcp-memory-write-flags-a-near-duplicate-of-another-note-only-on-a-new-key
+merge-gate-interval-counter-resets-after-a-green-periodic-gate
+worker-park-wake-is-deferred-by-a-latched-global-pause-and-by-the-managers-own-pause-and-released-by-unpausing
+pty-idle-report-snoozes-or-suppresses-the-nudges-and-working-resumes-them
+pty-recycling-a-worker-drops-its-queued-idle-note-and-no-one-elses-while-its-successor-draws-its-own
+connections-store-no-tool-on-any-surface-and-no-plaintext-at-rest
+ws-rejected-upgrades-answer-their-http-status-and-do-not-strand-the-daemon
+rest-remote-ws-upgrade-takes-its-token-by-subprotocol-or-query-and-never-echoes-it
+rest-reference-repos-are-validated-on-human-writes-and-absent-from-agent-surfaces
+rest-archived-sessions-span-projects-newest-archived-first-with-names-pages-by-limit-and-offset-filters-by-role-and-resolves-by-id
+contract-responses-tasks-board
+e2e-profile-harness-persistence
+merge-quarantine-present-index-lock
+persist-restart-keeps-state
+session-grant-drift-and-repin
+config-tiers-human-elevated-agent
+
+(node:8872) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  audit-requests-list  requests_list reads the whole Requests inbox across projects without consuming it, filters, pages and projects fields, and reports the human's answer  (15 checks, 19199ms)
+PASS  db-legacy-tasks-oldest-shape-backfills-and-keeps-cas  a tasks table with none of the migrated columns opens in place: version backfills to 1 and gates edits by compare-and-set, merge and deferral provenance read null and are never invented, a hold gains a human holder, and deferred defaults off and survives omitted patches  (19 checks, 7167ms)
+PASS  db-mainline-boot-first-sight-on-a-stray-branch-with-a-resolvable-default-stays-unseeded-and-files-one-low-event-once  a project whose repo is checked out on a branch other than its resolvable default has no watermark seeded at boot and gets one low first-sight-declined event naming both branches, and a second boot files nothing more  (5 checks, 3712ms)
+PASS  db-schedule-name-migrates-as-a-derived-default-and-managers-rename-without-blanking  a schedules table that predates the name column opens in place: the old schedule reads a name derived from its cron without one being stored, its index stays and a further boot keeps it; a manager's schedule_create threads a name or derives one, and schedule_update renames, ignores a blank name and leaves the name alone when it is omitted  (10 checks, 8207ms)
+PASS  db-boot-fans-the-grants-of-a-profile-out-to-its-agents-once-keeping-only-what-each-project-reaches  a database that still holds credential grants on its profiles and none on its agents is migrated at boot so each agent holds its profile's connections and capabilities united with its own, minus connections scoped to another project and with a capability's cross-project binding stripped but its slug kept, the summary records the moved, dropped, stripped and dangling grants and the orphan profile, a null-role profile's fanned-out grants are recorded as exempt, and a second boot changes nothing  (23 checks, 3371ms)
+        > callSettled b1-db-r8-merge.mjs:26<-runner.mjs:281 worker_merge_confirm: answered 949ms
+PASS  db-a-a-landed-worker-confirmed-again-files-no-second-merge-done  a worker landed by worker_merge_confirm has exactly one merge_done event, and confirming it again, plainly after a daemon restart and then with forceRemoveWorktree, answers already merged and files no second one  (6 checks, 33238ms)
+PASS  merge-quarantine-boot-holds-every-registered-folder-that-claims-a-torn-latch-at-an-unregistered-repository-s-key-and-not-just-the-first  a torn final latch at the key of an unregistered repository Y is held for BOTH registered folders inside Y that are missing at the first boot, and for both after they are mounted as repositories of their own; an unrelated repository is never held  (8 checks, 4541ms)
+PASS  manager-checkout-refuses-a-remote-named-prefix-and-is-not-fooled-by-ambiguous-ref-names  project_checkout_branch refuses to create a name starting with a configured remote (case-insensitively, and for a multi-segment remote name), and a same-named tag or a refs/remotes/<name>/HEAD ref beside branch feat neither makes a switch to feat fail nor lets FEAT be created  (19 checks, 33733ms)
+PASS  merge-quarantine-clear-by-path-of-the-last-of-2-missing-folders-sharing-torn-json-and-tmp-latch-files-keeps-them-and-all-return-on-a-restart  a clear by path of the last of 2 missing folders sharing torn json-and-tmp latch file(s) keeps every file, lists only that folder as lifted and all return after a restart  (8 checks, 3286ms)
+PASS  merge-confirm-lands-the-workers-commit-when-a-tag-named-like-its-branch-points-at-main  a tag with the worker branch's exact name pointing at main's head, which would read as nothing to land, does not make a solo confirm a no-op: the worker's file lands  (1 checks, 29510ms)
+        > callSettled b1-fsgit-r30-batch-retry.mjs:68<-runner.mjs:281 merge_batch: answered 6873ms
+PASS  merge-batch-words-a-failed-retry-of-a-file-killed-on-a-timeout-as-host-contention  a batch gate whose output shows one file killed on a timeout, whose retry fails too, lands nothing and its warning says host contention, never the reproduces-in-isolation claim  (3 checks, 51584ms)
+PASS  vault-write-commits-when-the-vault-folder-is-spelled-another-way-and-still-backs-off-for-a-real-subfolder  a vault write commits its note when the vault folder, itself the root of its repository, is spelled with the extended-length prefix, in a different letter case, or through a junction, and writes without committing when the vault is a plain subfolder of a bigger repository  (5 checks, 1808ms)
+PASS  merge-quarantine-boot-heals-a-torn-final-latch-named-at-its-own-repository-s-key-in-place-without-leaving-a-second-file  a torn final latch file named at the key of a registered repository that is present is rewritten in place at boot into a placeholder latch naming that repository, the repository is held, and after a restart there is still exactly one file for its key  (2 checks, 3066ms)
+PASS  report-nudge-held-for-a-busy-manager-is-dropped-when-it-reads-that-exact-report-and-not-an-unread-earlier-one  a manager asleep holds the copies of a worker's progress report and its later done report; reading the latest report with worker_report_get drops only that copy, an unrelated queued message survives, reading the earlier report by id drops that copy too, re-reading changes nothing, the dropped copies' stored messages are marked handed off, and a third worker's unread report still reaches the manager  (18 checks, 94771ms)
+PASS  mcp-memory-expires-at-is-validated-patched-annotated-and-never-hides-the-note-from-reads  memory_write refuses an unparseable or over-long expiresAt storing nothing and accepts a good one, keeps it when omitted on a later write, clears it on an empty string, answers expiryStatus only for a set date with alreadyExpired only for a past one, and memory_read and memory_list return an expired note whole annotated expired true beside expired false for a live one  (16 checks, 7156ms)
+PASS  mcp-startup-mode-cycles-is-human-only-and-bounded  permission.startupModeCycles is bounded 0..20 on the human route and refused on every agent route (a manager's project_update, the Setup Assistant's configure and update, the Lead's set), and the Lead may not unset it by key, by prefix or by replace  (33 checks, 16961ms)
+PASS  mcp-memory-write-flags-a-near-duplicate-of-another-note-only-on-a-new-key  memory_write of a new key whose text nearly repeats another note answers nearDuplicateStatus naming that note, while an unrelated note, an update to an existing key and short generic notes carry none  (11 checks, 7614ms)
+PASS  merge-gate-interval-counter-resets-after-a-green-periodic-gate  with interval 2 the first two landings are ungated, the third runs the real gate, and the counter then restarts so the fourth is ungated again  (1 checks, 99540ms)
+PASS  worker-park-wake-is-deferred-by-a-latched-global-pause-and-by-the-managers-own-pause-and-released-by-unpausing  a due park wake under a global pause and then under the parent manager's own pause stays deferred (kept as the same wake, worker parked, exited and not booted, no wake dropped) across a later tick, and unpausing lets the next tick resume the same engine session  (11 checks, 142847ms)
+PASS  pty-idle-report-snoozes-or-suppresses-the-nudges-and-working-resumes-them  after its first nudge a manager that reports waiting is skipped as snoozed, one that reports done is skipped as suppressed, and neither is nudged again, while one that reports working is nudged again on a later tick  (12 checks, 31355ms)
+PASS  pty-recycling-a-worker-drops-its-queued-idle-note-and-no-one-elses-while-its-successor-draws-its-own  with the manager busy, the idle notes of two workers that finished a turn without reporting are queued; recycling one of them drops its note from the queue and leaves the other worker's note queued once, and when the recycled worker's successor then ends a turn without reporting the queue gets one note naming the successor and none naming the retired worker  (13 checks, 74457ms)
+PASS  connections-store-no-tool-on-any-surface-and-no-plaintext-at-rest  no agent surface (worker, assistant, setup, platform) exposes a connection or host-key tool, and a stored connection secret appears nowhere in the daemon's data directory  (42 checks, 20585ms)
+PASS  ws-rejected-upgrades-answer-their-http-status-and-do-not-strand-the-daemon  a /ws/term upgrade without the loopback secret is refused 401 and a /ws/fleet upgrade with a cross-origin Origin 403, each with its JSON body, an authorised upgrade opens, and the daemon still shuts down cleanly afterwards  (7 checks, 962ms)
+PASS  rest-remote-ws-upgrade-takes-its-token-by-subprotocol-or-query-and-never-echoes-it  a remote WebSocket upgrade authenticates by the two-entry subprotocol offer in either order or by a ?token= query, a bearer entry without the generic marker or a wrong token or none is refused 401 with the token-required body, an accepted upgrade negotiates only the generic marker and never the token, and the 401 body is the same for a wrong token as for none and echoes nothing  (19 checks, 2061ms)
+PASS  rest-reference-repos-are-validated-on-human-writes-and-absent-from-agent-surfaces  referenceRepos round-trips on the human create, patch and project-init routes with each entry an absolute path to a git repository (a non-repo or relative entry is a 400 that creates or changes nothing, an omitting patch leaves it, [] clears it), while the Setup Assistant's and the Platform Lead's project_create, project_init and project_update schemas carry no referenceRepos and hard-reject a call that smuggles it, and a profile may not carry it  (15 checks, 12419ms)
+PASS  rest-archived-sessions-span-projects-newest-archived-first-with-names-pages-by-limit-and-offset-filters-by-role-and-resolves-by-id  the archived list holds only stopped sessions of every project newest-archived first with project and agent names, pages with limit and offset and a clamped zero limit, falls back on an unparsable limit, filters by role and ignores an unknown role, the per-project archive is scoped and the by-id read resolves an archived session and refuses a live or unknown one  (25 checks, 25682ms)
+PASS  contract-responses-tasks-board  tasks_create, tasks_get, tasks_list and tasks_update answer with their full pinned response shapes  (8 checks, 7428ms)
+PASS  e2e-profile-harness-persistence  a profile's harness persists, a partial PUT omitting it keeps it with its siblings, codex is refused alongside restrictedTools, and a clear-then-switch lands atomically  (16 checks, 24ms)
+PASS  merge-quarantine-present-index-lock  a real .git/index.lock in the canonical repo refuses the confirm as a lock refusal, not a quarantine, raises no latch, and the same confirm lands once the lock is gone  (6 checks, 30034ms)
+PASS  persist-restart-keeps-state  projects, agents, tasks and config survive a graceful daemon restart  (4 checks, 2099ms)
+PASS  session-grant-drift-and-repin  grant drift and re-pin are for manager, worker and lead sessions only: a plain session is a 409, an unknown one a 404, and a manager reports no drift and re-pins  (8 checks, 11936ms)
+PASS  config-tiers-human-elevated-agent  human-only config keys are accepted over REST, refused to the elevated platform agent, and unreachable to managers  (6 checks, 10660ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+32/32 scenarios green, 395 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+CHUNK 29/40 EXIT=0
+EXIT=0

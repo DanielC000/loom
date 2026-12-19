@@ -1,0 +1,17 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-307957c32a2c6c89b2039e231b6db86ad2b62ecc-7b35e298/packages/daemon/.judge-mutant-m6496-the-git-writer-create-branch-is-not-admitted-through-the-canonical-index-lock/index.js
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+FAIL  git-writer-create-branch-during-a-merge-queues-behind-it-and-the-landing-stays-on-the-mainline-branch  a REST create-branch sent while a solo merge's own commit is held in a pre-commit hook answers only after the merge landed, and the merge's commit is on the mainline branch  (4 checks, 27065ms)
+        x the branch creation did not answer while the merge's commit was held -- expected false got true
+        x the mainline branch's own tip carries the worker branch's trailer and the worker's file -- expected [true,["feat.txt"]] got [false,["shared.txt","unrelated.txt"]]
+        x the stray branch was created after the landing, so it starts at the merge's commit -- expected [200,true,true] got [200,true,false]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 4 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:3734640) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] git-writer-create-branch-during-a-merge-queues-behind-it-and-the-landing-stays-on-the-mainline-branch: kept <home>/loom-judge/r-307957c32a2c6c89b2039e231b6db86ad2b62ecc-7b35e298/t/judge-failures/git-writer-create-branch-during-a-merge-queues-behind-it-and-the-landing-stays-o-1796739250475.log
+
+EXIT=1

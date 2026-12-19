@@ -1,0 +1,18 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-ee4eeae65427272f197c11fb71f2553e1e688de7-4b3517f7-lane2/packages/daemon/.judge-mutant-m8012-duplicate-report-never-updates-its-card-in-place-r25/index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+FAIL  db-the-memory-duplicate-ticker-files-one-card-updates-it-in-place-keeps-a-closed-pairs-reviewed-and-resurfaces-an-edited-pair  on a daemon with a short ticker interval a near-duplicate pair of project memory notes is reported on one board card, a second pair updates that same card, a card moved to the terminal column stays closed with no new card while no note changed, and an edited note brings its pair back on a new card  (6 checks, 16463ms)
+        x (3) a second sweep updates that same card in place: still one card with the same id, now naming both pairs -- expected [["55a87827-e1be-4e8c-8fbb-6e9c1e34d326"],[true,true,true,true]] got [["55a87827-e1be-4e8c-8fbb-6e9c1e34d326","2320da79-dd81-4097-a2ce-c01c84dada31"],[true,true,false,false]]
+        x (setup) the report card is moved to the terminal column -- {"id":"55a87827-e1be-4e8c-8fbb-6e9c1e34d326","title":"chore(memory): review likely-duplicate memory notes","columnKey":"done","priority":"p2","position":1797526554096,"held":false,"deferred":false,"he
+        x (4) a sweep with no note changed leaves the closed card as it was and files no new card (TS L4 reviewed pairs) -- expected [["55a87827-e1be-4e8c-8fbb-6e9c1e34d326"],true,true] got [["2320da79-dd81-4097-a2ce-c01c84dada31","483f8b83-a9cc-45f0-8a9d-3e4bae490fcc","55a87827-e1be-4e8c-8fbb-6e9c1e34d326"],false,false]
+        x (4) an edited note brings its pair back on a new open card, the closed card stays closed, and the pair that did not change is not repeated -- expected [2,true,[true,false],true] got [4,true,[true,true],true]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 6 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:1841329) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] db-the-memory-duplicate-ticker-files-one-card-updates-it-in-place-keeps-a-closed-pairs-reviewed-and-resurfaces-an-edited-pair: kept <home>/loom-judge/r-ee4eeae65427272f197c11fb71f2553e1e688de7-4b3517f7/out-kept-failures-linux-m8012-duplicate-report-never-updates-its-card-in-place-r25/db-the-memory-duplicate-ticker-files-one-card-updates-it-in-place-keeps-a-closed-1797526561937.log
+
+EXIT=1

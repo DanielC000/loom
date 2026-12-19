@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=11021548KB min=2621440KB waited=0s at 2026-12-08T14:11:50.428Z
+OK   m6497-the-batch-fast-forward-does-not-check-for-an-index-lock  exit=1  killed (rule-3 confirmed) by merge-batch-refuses-an-index-lock-that-appears-during-its-gate-with-the-real-gate-verdict-and-lands-on-a-re-call: x it is refused as an index-lock refusal after the gate ran once, landing nothing -- expected [false,true,1,[]] got [false,null,1,[]]  228s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

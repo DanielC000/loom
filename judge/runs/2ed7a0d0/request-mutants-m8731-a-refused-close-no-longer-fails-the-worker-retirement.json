@@ -1,0 +1,25 @@
+{
+  "mode": "cargo",
+  "oses": [
+    "windows",
+    "linux"
+  ],
+  "packages": [
+    "loom-store",
+    "loom"
+  ],
+  "testFilter": [
+    "crash_recovery::tests::",
+    "resume::tests::crash_episode::"
+  ],
+  "expectTests": [
+    "crash_recovery::tests::a_retirement_whose_episode_close_cannot_be_filed_cancels_nothing_and_files_nothing",
+    "resume::tests::crash_episode::a_close_that_cannot_be_filed_fails_the_stop_of_a_worker_and_retires_nothing"
+  ],
+  "expectOses": [
+    "windows",
+    "linux"
+  ],
+  "tag": "2ed7a0d0-m8731",
+  "retention_days": 7
+}

@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=13699908KB min=2621440KB waited=3s at 2026-12-04T17:51:04.643Z
+OK   m1227-forged-base-reaches-git-as-a-flag  exit=1  killed (rule-3 confirmed) by merge-forged-worker-base-trailer-never-reaches-git-as-an-option: x (2) no file lands at or under the marker path -- expected [] got ["direct.marker..23b7554aa347c2b77239fc32f7ebf5c7ab44a4ab"]  190s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

@@ -1,0 +1,3 @@
+RAM-GATE FreePhysicalMemory=7184160KB min=2621440KB waited=0s at 2026-12-13T03:53:37.414Z
+86 files copied under judge/runs/fsgit-r36/w4
+EXIT=0

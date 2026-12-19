@@ -1,0 +1,17 @@
+RAM-GATE FreePhysicalMemory=3021852KB min=2621440KB waited=11s at 2026-12-05T12:26:58.327Z
+m5058-a-name-glued-to-digits-is-not-a-word-match -> tools/scrub-selftest.mjs: exit 1, 3 FAIL line(s)
+    FAIL  the leak check refuses a user name glued to digits only (a collapsed ls -l column)
+    FAIL  pin: a bare user name in an ls -l owner column is refused whole-word, glued to digits too, and a longer name is not
+    FAIL  a configured user name glued to digits (a collapsed ls -l column) is replaced
+m5059-a-name-prefix-of-a-longer-word-is-matched -> tools/scrub-selftest.mjs: exit 1, 6 FAIL line(s)
+    FAIL  the leak check passes scrubbed text, a user name glued to letters and unrelated CJK
+    FAIL  pin: a bare user name in an ls -l owner column is refused whole-word, glued to digits too, and a longer name is not
+    FAIL  scrub-log --remote: the login user (id -un over ssh) and ssh -G's user are replaced by <user> as whole words, a longer word is kept
+    FAIL  scrub-log: JUDGE_SCRUB_BARE_NAMES alone replaces that name, and nothing derived is added
+m5060-the-name-match-is-case-sensitive -> tools/scrub-selftest.mjs: exit 1, 3 FAIL line(s)
+    FAIL  scrub-log --remote: the login user (id -un over ssh) and ssh -G's user are replaced by <user> as whole words, a longer word is kept
+    FAIL  scrub-log: JUDGE_SCRUB_BARE_NAMES alone replaces that name, and nothing derived is added
+    FAIL  a configured user name is replaced by <user> as a whole word in any case; a longer word and a name glued to letters are kept
+m5060-the-name-match-is-case-sensitive -> tools/gated-run-selftest.mjs: exit 1, 1 FAIL line(s)
+    FAIL  gated-run replaces the box user's name in the child's output by <user>, whole words in any case, and exits 0
+EXIT=0

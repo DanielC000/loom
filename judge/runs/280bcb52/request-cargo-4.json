@@ -1,0 +1,23 @@
+{
+  "mode": "cargo",
+  "oses": ["windows", "linux"],
+  "packages": ["loom-keys", "loom-store", "loom-gateway"],
+  "testFilter": [
+    "envelope::tests::",
+    "credential_env::tests::",
+    "sealed::tests::",
+    "connection_routes::tests::"
+  ],
+  "expectTests": [
+    "envelope::tests::both_key_missing_texts_are_the_reference_texts",
+    "envelope::tests::the_key_missing_message_names_no_path",
+    "credential_env::tests::a_missing_secret_key_drops_every_row_as_key_missing_creates_no_key_and_redelivers_once_restored",
+    "sealed::tests::a_failed_read_is_an_unanswered_probe_never_a_no",
+    "connection_routes::tests::a_missing_key_while_secrets_are_stored_refuses_every_save_with_409_and_mints_nothing",
+    "connection_routes::tests::a_key_file_that_cannot_be_read_is_a_409_unreadable_and_neither_the_answer_nor_the_log_names_its_path",
+    "connection_routes::tests::a_wrong_length_key_is_a_409_unreadable_that_says_so_and_a_missing_key_with_nothing_stored_is_created"
+  ],
+  "expectOses": ["windows", "linux"],
+  "tag": "cargo-final",
+  "retention_days": 7
+}

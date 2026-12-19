@@ -1,0 +1,681 @@
+RAM-GATE FreePhysicalMemory=1874464KB min=524288KB waited=1s at 2026-12-05T17:56:04.547Z
+# MemAvailable=10187484kB min=6815744kB
+# source sha (git get-tar-commit-id of the uploaded archive): d0100d98374da7a58dce3cd5584c4429a1a2c444
+# leg: mutants  args: 
+# rustc 1.99.0 (b940084d7 2026-09-28)
+TREE BEFORE
+tree-hash-1 (sha1 of git ls-files -s): b362b61b66d5a3c9ed38bb598d9e129bd6d37cd0
+tree-hash-2 (sha256 of sorted per-file sha256 of crates/**/*.rs): 0f4d514f2272deb49a4ad090a65ddbdf8c665392e038b5a796f27e540c3aa077
+== control (unmutated): loom-gateway project_validate::probe  ran=6 failed=0
+== m01 a-git-dir-counts-as-a-work-tree  file=crates/loom-gateway/src/project_validate/probe.rs  filter=project_validate::probe
+-  out.trim() == "true"
++  !out.trim().is_empty()
+m01 KILLED ran=6 failed=1
+test project_validate::probe::tests::the_git_dir_itself_is_not_inside_a_work_tree ... FAILED
+test result: FAILED. 5 passed; 1 failed; 0 ignored; 0 measured; 354 filtered out; finished in 0.04s
+thread 'project_validate::probe::tests::the_git_dir_itself_is_not_inside_a_work_tree' (2263279) panicked at crates/loom-gateway/src/project_validate/probe/tests.rs:38:5:
+== m02 a-verbatim-volume-prefix-is-stripped  file=crates/loom-gateway/src/project_validate/probe.rs  filter=project_validate::probe
+-  Some(rest) if rest.as_bytes().get(1) == Some(&b':') => rest.to_owned(),
++  Some(rest) => rest.to_owned(),
+m02 KILLED ran=6 failed=1
+test project_validate::probe::tests::a_verbatim_prefix_is_dropped_the_way_node_reports_a_real_path ... FAILED
+test result: FAILED. 5 passed; 1 failed; 0 ignored; 0 measured; 354 filtered out; finished in 0.04s
+thread 'project_validate::probe::tests::a_verbatim_prefix_is_dropped_the_way_node_reports_a_real_path' (2263598) panicked at crates/loom-gateway/src/project_validate/probe/tests.rs:80:5:
+  left: "Volume{1}\\x"
+ right: "\\\\?\\Volume{1}\\x"
+== control (unmutated): loom-gateway project_validate::paths  ran=8 failed=0
+== m03 a-dotdot-named-child-is-under  file=crates/loom-gateway/src/project_validate/paths.rs  filter=project_validate::paths
+-   && !rel.to_string_lossy().starts_with("..")
++  
+m03 KILLED ran=8 failed=1
+test project_validate::paths::tests::unix::properly_under_is_by_whole_components_and_a_dotdot_prefixed_name_is_outside ... FAILED
+test result: FAILED. 7 passed; 1 failed; 0 ignored; 0 measured; 352 filtered out; finished in 0.00s
+thread 'project_validate::paths::tests::unix::properly_under_is_by_whole_components_and_a_dotdot_prefixed_name_is_outside' (2264282) panicked at crates/loom-gateway/src/project_validate/paths/tests.rs:36:9:
+== m04 equal-paths-are-properly-under  file=crates/loom-gateway/src/project_validate/paths.rs  filter=project_validate::paths
+-  !rel.as_os_str().is_empty()
++  true
+m04 KILLED ran=8 failed=1
+test project_validate::paths::tests::unix::properly_under_is_by_whole_components_and_a_dotdot_prefixed_name_is_outside ... FAILED
+test result: FAILED. 7 passed; 1 failed; 0 ignored; 0 measured; 352 filtered out; finished in 0.00s
+thread 'project_validate::paths::tests::unix::properly_under_is_by_whole_components_and_a_dotdot_prefixed_name_is_outside' (2264581) panicked at crates/loom-gateway/src/project_validate/paths/tests.rs:33:9:
+== m05 an-nt-namespace-form-is-safe  file=crates/loom-gateway/src/project_validate/paths.rs  filter=project_validate::paths
+-  p.starts_with(r"\??\")
++  false
+m05 KILLED ran=8 failed=1
+test project_validate::paths::tests::a_network_device_or_namespace_form_is_unsafe_and_the_verbatim_drive_form_is_not ... FAILED
+test result: FAILED. 7 passed; 1 failed; 0 ignored; 0 measured; 352 filtered out; finished in 0.00s
+thread 'project_validate::paths::tests::a_network_device_or_namespace_form_is_unsafe_and_the_verbatim_drive_form_is_not' (2264905) panicked at crates/loom-gateway/src/project_validate/paths/tests.rs:7:9:
+== m06 the-missing-tail-is-joined-reversed  file=crates/loom-gateway/src/project_validate/paths.rs  filter=project_validate::paths
+-  for segment in tail.iter().rev() {
++  for segment in tail.iter() {
+m06 KILLED ran=8 failed=1
+test project_validate::paths::tests::unix::the_deepest_existing_ancestor_is_resolved_and_the_missing_tail_is_kept ... FAILED
+test result: FAILED. 7 passed; 1 failed; 0 ignored; 0 measured; 352 filtered out; finished in 0.00s
+thread 'project_validate::paths::tests::unix::the_deepest_existing_ancestor_is_resolved_and_the_missing_tail_is_kept' (2265228) panicked at crates/loom-gateway/src/project_validate/paths/tests.rs:42:9:
+  left: "/real/a/c/b"
+ right: "/real/a/b/c"
+== control (unmutated): loom-gateway project_validate::lists  ran=6 failed=0
+== m07 reference-repos-need-no-absolute-path  file=crates/loom-gateway/src/project_validate/lists.rs  filter=project_validate::lists
+-  if !node_is_absolute(p, WINDOWS) {
++  if false {
+m07 KILLED ran=6 failed=2
+test project_validate::lists::tests::another_users_tilde_is_left_as_typed_and_so_refused_as_not_absolute ... FAILED
+test project_validate::lists::tests::a_reference_repo_is_expanded_absolute_and_a_git_repository_and_the_first_bad_entry_is_named ... FAILED
+test result: FAILED. 4 passed; 2 failed; 0 ignored; 0 measured; 354 filtered out; finished in 0.00s
+thread 'project_validate::lists::tests::another_users_tilde_is_left_as_typed_and_so_refused_as_not_absolute' (2265838) panicked at crates/loom-gateway/src/project_validate/lists/tests.rs:38:5:
+  left: Err("referenceRepos entry is not an existing git repository: ~bob/x")
+ right: Err("referenceRepos entries must be absolute paths: ~bob/x")
+thread 'project_validate::lists::tests::a_reference_repo_is_expanded_absolute_and_a_git_repository_and_the_first_bad_entry_is_named' (2265837) panicked at crates/loom-gateway/src/project_validate/lists/tests.rs:25:5:
+== m08 reference-repos-need-no-git-repo  file=crates/loom-gateway/src/project_validate/lists.rs  filter=project_validate::lists
+-  if !probe.is_git_repo(p) {
++  if false {
+m08 KILLED ran=6 failed=1
+test project_validate::lists::tests::a_reference_repo_is_expanded_absolute_and_a_git_repository_and_the_first_bad_entry_is_named ... FAILED
+test result: FAILED. 5 passed; 1 failed; 0 ignored; 0 measured; 354 filtered out; finished in 0.00s
+thread 'project_validate::lists::tests::a_reference_repo_is_expanded_absolute_and_a_git_repository_and_the_first_bad_entry_is_named' (2266134) panicked at crates/loom-gateway/src/project_validate/lists/tests.rs:29:5:
+  left: Err("referenceRepos entries must be absolute paths: rel/x")
+ right: Err("referenceRepos entry is not an existing git repository: /nope")
+== m09 reference-repos-are-not-tilde-expanded  file=crates/loom-gateway/src/project_validate/lists.rs  filter=project_validate::lists
+-  entries.iter().map(|p| expand_tilde(p, host.home, WINDOWS)).collect()
++  entries.iter().map(|p| (*p).to_owned()).collect()
+m09 KILLED ran=6 failed=1
+test project_validate::lists::tests::a_reference_repo_is_expanded_absolute_and_a_git_repository_and_the_first_bad_entry_is_named ... FAILED
+test result: FAILED. 5 passed; 1 failed; 0 ignored; 0 measured; 354 filtered out; finished in 0.00s
+thread 'project_validate::lists::tests::a_reference_repo_is_expanded_absolute_and_a_git_repository_and_the_first_bad_entry_is_named' (2266459) panicked at crates/loom-gateway/src/project_validate/lists/tests.rs:21:5:
+  left: Err("referenceRepos entries must be absolute paths: ~/two")
+ right: Ok(["/r/one", "/home/u/two"])
+== m10 a-blank-deny-glob-only-fails-when-empty  file=crates/loom-gateway/src/project_validate/lists.rs  filter=project_validate::lists
+-  js_trim(g).is_empty()
++  g.is_empty()
+m10 KILLED ran=6 failed=1
+test project_validate::lists::tests::a_blank_deny_glob_refuses_the_whole_array_and_an_empty_array_is_the_opt_out ... FAILED
+test result: FAILED. 5 passed; 1 failed; 0 ignored; 0 measured; 354 filtered out; finished in 0.00s
+thread 'project_validate::lists::tests::a_blank_deny_glob_refuses_the_whole_array_and_an_empty_array_is_the_opt_out' (2266833) panicked at crates/loom-gateway/src/project_validate/lists/tests.rs:54:9:
+  left: Ok(["a/**", " "])
+ right: Err("denyGlobs entries must be non-empty strings")
+== control (unmutated): loom-gateway project_validate::repos  ran=13 failed=0
+== m11 primary-is-an-allowed-registry-key  file=crates/loom-gateway/src/project_validate/repos.rs  filter=project_validate::repos
+-  if key == "primary" {
++  if false {
+m11 KILLED ran=13 failed=1
+test project_validate::repos::tests::a_key_that_is_reserved_or_not_a_path_segment_is_refused ... FAILED
+test result: FAILED. 12 passed; 1 failed; 0 ignored; 0 measured; 347 filtered out; finished in 0.00s
+thread 'project_validate::repos::tests::a_key_that_is_reserved_or_not_a_path_segment_is_refused' (2267494) panicked at crates/loom-gateway/src/project_validate/repos/tests.rs:31:22:
+== m12 any-characters-are-allowed-in-a-registry-key  file=crates/loom-gateway/src/project_validate/repos.rs  filter=project_validate::repos
+-  if !key_charset_ok(key) {
++  if false {
+m12 KILLED ran=13 failed=1
+test project_validate::repos::tests::a_key_that_is_reserved_or_not_a_path_segment_is_refused ... FAILED
+test result: FAILED. 12 passed; 1 failed; 0 ignored; 0 measured; 347 filtered out; finished in 0.00s
+thread 'project_validate::repos::tests::a_key_that_is_reserved_or_not_a_path_segment_is_refused' (2267820) panicked at crates/loom-gateway/src/project_validate/repos/tests.rs:31:22:
+== m13 dot-and-dotdot-are-allowed-keys  file=crates/loom-gateway/src/project_validate/repos.rs  filter=project_validate::repos
+-  if key == "." || key == ".." {
++  if false {
+m13 KILLED ran=13 failed=1
+test project_validate::repos::tests::a_key_that_is_reserved_or_not_a_path_segment_is_refused ... FAILED
+test result: FAILED. 12 passed; 1 failed; 0 ignored; 0 measured; 347 filtered out; finished in 0.00s
+thread 'project_validate::repos::tests::a_key_that_is_reserved_or_not_a_path_segment_is_refused' (2268125) panicked at crates/loom-gateway/src/project_validate/repos/tests.rs:31:22:
+== m14 a-stale-suffix-key-is-allowed  file=crates/loom-gateway/src/project_validate/repos.rs  filter=project_validate::repos
+-  if has_stale_aside_suffix(key) && !existing.contains(key) {
++  if false {
+m14 KILLED ran=13 failed=1
+test project_validate::repos::tests::a_key_shaped_like_a_stale_leftover_or_a_task_worktree_is_refused_unless_it_is_already_stored ... FAILED
+test result: FAILED. 12 passed; 1 failed; 0 ignored; 0 measured; 347 filtered out; finished in 0.00s
+thread 'project_validate::repos::tests::a_key_shaped_like_a_stale_leftover_or_a_task_worktree_is_refused_unless_it_is_already_stored' (2268428) panicked at crates/loom-gateway/src/project_validate/repos/tests.rs:31:22:
+== m15 a-stored-stale-suffix-key-is-refused-too  file=crates/loom-gateway/src/project_validate/repos.rs  filter=project_validate::repos
+-  has_stale_aside_suffix(key) && !existing.contains(key)
++  has_stale_aside_suffix(key)
+m15 KILLED ran=13 failed=1
+test project_validate::repos::tests::a_key_shaped_like_a_stale_leftover_or_a_task_worktree_is_refused_unless_it_is_already_stored ... FAILED
+test result: FAILED. 12 passed; 1 failed; 0 ignored; 0 measured; 347 filtered out; finished in 0.00s
+thread 'project_validate::repos::tests::a_key_shaped_like_a_stale_leftover_or_a_task_worktree_is_refused_unless_it_is_already_stored' (2268732) panicked at crates/loom-gateway/src/project_validate/repos/tests.rs:94:5:
+== m16 a-task-key-shape-is-allowed  file=crates/loom-gateway/src/project_validate/repos.rs  filter=project_validate::repos
+-  if is_task_key_shape(key) && !existing.contains(key) {
++  if false {
+m16 KILLED ran=13 failed=1
+test project_validate::repos::tests::a_key_shaped_like_a_stale_leftover_or_a_task_worktree_is_refused_unless_it_is_already_stored ... FAILED
+test result: FAILED. 12 passed; 1 failed; 0 ignored; 0 measured; 347 filtered out; finished in 0.00s
+thread 'project_validate::repos::tests::a_key_shaped_like_a_stale_leftover_or_a_task_worktree_is_refused_unless_it_is_already_stored' (2269036) panicked at crates/loom-gateway/src/project_validate/repos/tests.rs:31:22:
+== m17 a-duplicate-key-is-allowed  file=crates/loom-gateway/src/project_validate/repos.rs  filter=project_validate::repos
+-  if seen.contains(key) {
++  if false {
+m17 KILLED ran=13 failed=1
+test project_validate::repos::tests::keys_must_be_unique_and_not_differ_only_by_case ... FAILED
+test result: FAILED. 12 passed; 1 failed; 0 ignored; 0 measured; 347 filtered out; finished in 0.00s
+thread 'project_validate::repos::tests::keys_must_be_unique_and_not_differ_only_by_case' (2269347) panicked at crates/loom-gateway/src/project_validate/repos/tests.rs:100:5:
+  left: "repos entry key \"x\" differs only in case from entry key \"x\" — case-only-distinct keys are rejected (they would collide on a case-insensitive filesystem, e.g. the win32 worktree axis dir)"
+ right: "repos entry key \"x\" is duplicated — keys must be unique"
+== m18 case-folds-are-never-tracked  file=crates/loom-gateway/src/project_validate/repos.rs  filter=project_validate::repos
+-  None => folds.push((fold, key.to_owned())),
++  None => {}
+m18 KILLED ran=13 failed=1
+test project_validate::repos::tests::keys_must_be_unique_and_not_differ_only_by_case ... FAILED
+test result: FAILED. 12 passed; 1 failed; 0 ignored; 0 measured; 347 filtered out; finished in 0.00s
+thread 'project_validate::repos::tests::keys_must_be_unique_and_not_differ_only_by_case' (2269723) panicked at crates/loom-gateway/src/project_validate/repos/tests.rs:31:22:
+== m19 one-stored-key-exempts-a-case-pair  file=crates/loom-gateway/src/project_validate/repos.rs  filter=project_validate::repos
+-  existing.contains(key) && existing.contains(partner.as_str())
++  existing.contains(key) || existing.contains(partner.as_str())
+m19 KILLED ran=13 failed=1
+test project_validate::repos::tests::keys_must_be_unique_and_not_differ_only_by_case ... FAILED
+test result: FAILED. 12 passed; 1 failed; 0 ignored; 0 measured; 347 filtered out; finished in 0.00s
+thread 'project_validate::repos::tests::keys_must_be_unique_and_not_differ_only_by_case' (2270083) panicked at crates/loom-gateway/src/project_validate/repos/tests.rs:104:5:
+== m20 the-key-is-not-trimmed  file=crates/loom-gateway/src/project_validate/repos.rs  filter=project_validate::repos
+-  let key = js_trim(raw);
++  let key = raw;
+m20 KILLED ran=13 failed=1
+test project_validate::repos::tests::a_path_is_expanded_and_stored_in_its_canonical_form_with_the_key_trimmed ... FAILED
+test result: FAILED. 12 passed; 1 failed; 0 ignored; 0 measured; 347 filtered out; finished in 0.00s
+thread 'project_validate::repos::tests::a_path_is_expanded_and_stored_in_its_canonical_form_with_the_key_trimmed' (2270384) panicked at crates/loom-gateway/src/project_validate/repos/tests.rs:130:65:
+== m21 a-blank-path-is-accepted  file=crates/loom-gateway/src/project_validate/repos.rs  filter=project_validate::repos
+-  non_blank(field(raw, "path"))
++  field(raw, "path").and_then(Value::as_str)
+m21 KILLED ran=13 failed=1
+test project_validate::repos::tests::a_path_must_be_non_blank_absolute_an_existing_repo_and_distinct ... FAILED
+test result: FAILED. 12 passed; 1 failed; 0 ignored; 0 measured; 347 filtered out; finished in 0.00s
+thread 'project_validate::repos::tests::a_path_must_be_non_blank_absolute_an_existing_repo_and_distinct' (2270688) panicked at crates/loom-gateway/src/project_validate/repos/tests.rs:110:5:
+  left: "repos entry \"x\" path must be absolute:  "
+ right: "repos entry \"x\" needs a non-empty string path"
+== m22 a-relative-registry-path-is-accepted  file=crates/loom-gateway/src/project_validate/repos.rs  filter=project_validate::repos
+-  if !node_is_absolute(&expanded, WINDOWS) {
++  if false {
+m22 KILLED ran=13 failed=1
+test project_validate::repos::tests::a_path_must_be_non_blank_absolute_an_existing_repo_and_distinct ... FAILED
+test result: FAILED. 12 passed; 1 failed; 0 ignored; 0 measured; 347 filtered out; finished in 0.00s
+thread 'project_validate::repos::tests::a_path_must_be_non_blank_absolute_an_existing_repo_and_distinct' (2270992) panicked at crates/loom-gateway/src/project_validate/repos/tests.rs:112:5:
+  left: "repos entry \"x\" path is not an existing git repository: rel/dir"
+ right: "repos entry \"x\" path must be absolute: rel/dir"
+== m23 a-registry-path-needs-no-git-repo  file=crates/loom-gateway/src/project_validate/repos.rs  filter=project_validate::repos
+-  if !probe.is_git_repo(&expanded) {
++  if false {
+m23 KILLED ran=13 failed=1
+test project_validate::repos::tests::a_path_must_be_non_blank_absolute_an_existing_repo_and_distinct ... FAILED
+test result: FAILED. 12 passed; 1 failed; 0 ignored; 0 measured; 347 filtered out; finished in 0.00s
+thread 'project_validate::repos::tests::a_path_must_be_non_blank_absolute_an_existing_repo_and_distinct' (2271313) panicked at crates/loom-gateway/src/project_validate/repos/tests.rs:31:22:
+== m24 a-registry-path-may-alias-the-primary-repo  file=crates/loom-gateway/src/project_validate/repos.rs  filter=project_validate::repos
+-  if path_key == repo_key {
++  if false {
+m24 KILLED ran=13 failed=2
+test project_validate::repos::tests::a_path_must_be_non_blank_absolute_an_existing_repo_and_distinct ... FAILED
+test project_validate::repos::tests::a_registry_path_is_stored_and_compared_in_its_real_form ... FAILED
+test result: FAILED. 11 passed; 2 failed; 0 ignored; 0 measured; 347 filtered out; finished in 0.00s
+thread 'project_validate::repos::tests::a_path_must_be_non_blank_absolute_an_existing_repo_and_distinct' (2271617) panicked at crates/loom-gateway/src/project_validate/repos/tests.rs:31:22:
+thread 'project_validate::repos::tests::a_registry_path_is_stored_and_compared_in_its_real_form' (2271618) panicked at crates/loom-gateway/src/project_validate/repos/tests.rs:44:67:
+== m25 a-registry-path-may-alias-the-vault  file=crates/loom-gateway/src/project_validate/repos.rs  filter=project_validate::repos
+-  if !vault_key.is_empty() && path_key == vault_key {
++  if false {
+m25 KILLED ran=13 failed=1
+test project_validate::repos::tests::a_path_must_be_non_blank_absolute_an_existing_repo_and_distinct ... FAILED
+test result: FAILED. 12 passed; 1 failed; 0 ignored; 0 measured; 347 filtered out; finished in 0.00s
+thread 'project_validate::repos::tests::a_path_must_be_non_blank_absolute_an_existing_repo_and_distinct' (2271921) panicked at crates/loom-gateway/src/project_validate/repos/tests.rs:31:22:
+== m26 two-entries-may-share-a-path  file=crates/loom-gateway/src/project_validate/repos.rs  filter=project_validate::repos
+-  if seen_paths.contains(&path_key) {
++  if false {
+m26 KILLED ran=13 failed=1
+test project_validate::repos::tests::a_path_must_be_non_blank_absolute_an_existing_repo_and_distinct ... FAILED
+test result: FAILED. 12 passed; 1 failed; 0 ignored; 0 measured; 347 filtered out; finished in 0.00s
+thread 'project_validate::repos::tests::a_path_must_be_non_blank_absolute_an_existing_repo_and_distinct' (2272225) panicked at crates/loom-gateway/src/project_validate/repos/tests.rs:31:22:
+== m27 a-blank-gate-command-is-accepted  file=crates/loom-gateway/src/project_validate/repos.rs  filter=project_validate::repos
+-  let Some(text) = non_blank(Some(raw)) else {
++  let Some(text) = raw.as_str() else {
+m27 KILLED ran=13 failed=1
+test project_validate::repos::tests::a_gate_command_is_a_non_blank_string_with_a_step_and_a_state_only_step_draws_a_warning ... FAILED
+test result: FAILED. 12 passed; 1 failed; 0 ignored; 0 measured; 347 filtered out; finished in 0.00s
+thread 'project_validate::repos::tests::a_gate_command_is_a_non_blank_string_with_a_step_and_a_state_only_step_draws_a_warning' (2272575) panicked at crates/loom-gateway/src/project_validate/repos/tests.rs:139:5:
+  left: "repos entry \"x\" gateCommand must split into at least one non-empty step (via top-level \"&&\" joins) — a whitespace-only or \"&&\"-only command is not a valid gate"
+ right: "repos entry \"x\" gateCommand must be a non-empty string when given"
+== m28 an-and-only-command-is-accepted  file=crates/loom-gateway/src/project_validate/repos.rs  filter=project_validate::repos
+-  if split_gate_steps(text).is_empty() {
++  if false {
+m28 KILLED ran=13 failed=2
+test project_validate::repos::tests::a_gate_command_is_a_non_blank_string_with_a_step_and_a_state_only_step_draws_a_warning ... FAILED
+test project_validate::repos::tests::the_landing_check_command_has_its_own_refusals_and_warning_and_comes_after_no_gate_by_design ... FAILED
+test result: FAILED. 11 passed; 2 failed; 0 ignored; 0 measured; 347 filtered out; finished in 0.00s
+thread 'project_validate::repos::tests::a_gate_command_is_a_non_blank_string_with_a_step_and_a_state_only_step_draws_a_warning' (2273005) panicked at crates/loom-gateway/src/project_validate/repos/tests.rs:31:22:
+thread 'project_validate::repos::tests::the_landing_check_command_has_its_own_refusals_and_warning_and_comes_after_no_gate_by_design' (2273013) panicked at crates/loom-gateway/src/project_validate/repos/tests.rs:31:22:
+== m29 a-state-only-step-draws-no-warning  file=crates/loom-gateway/src/project_validate/repos.rs  filter=project_validate::repos
+-  if let Some(w) = gate_state_only_step_warning(text) {
++  if let Some(w) = None::<String> {
+m29 KILLED ran=13 failed=2
+test project_validate::repos::tests::a_gate_command_is_a_non_blank_string_with_a_step_and_a_state_only_step_draws_a_warning ... FAILED
+test project_validate::repos::tests::the_landing_check_command_has_its_own_refusals_and_warning_and_comes_after_no_gate_by_design ... FAILED
+test result: FAILED. 11 passed; 2 failed; 0 ignored; 0 measured; 347 filtered out; finished in 0.00s
+thread 'project_validate::repos::tests::a_gate_command_is_a_non_blank_string_with_a_step_and_a_state_only_step_draws_a_warning' (2273373) panicked at crates/loom-gateway/src/project_validate/repos/tests.rs:146:5:
+  left: 0
+ right: 1
+thread 'project_validate::repos::tests::the_landing_check_command_has_its_own_refusals_and_warning_and_comes_after_no_gate_by_design' (2273381) panicked at crates/loom-gateway/src/project_validate/repos/tests.rs:171:5:
+== m30 a-non-boolean-no-gate-is-dropped  file=crates/loom-gateway/src/project_validate/repos.rs  filter=project_validate::repos
+-  Some(_) => return Err(format!("repos entry \"{key}\" noGateByDesign must be a boolean when given")),
++  Some(_) => None,
+m30 KILLED ran=13 failed=1
+test project_validate::repos::tests::the_landing_check_command_has_its_own_refusals_and_warning_and_comes_after_no_gate_by_design ... FAILED
+test result: FAILED. 12 passed; 1 failed; 0 ignored; 0 measured; 347 filtered out; finished in 0.00s
+thread 'project_validate::repos::tests::the_landing_check_command_has_its_own_refusals_and_warning_and_comes_after_no_gate_by_design' (2273693) panicked at crates/loom-gateway/src/project_validate/repos/tests.rs:31:22:
+== m31 the-stored-path-is-the-typed-one  file=crates/loom-gateway/src/project_validate/repos.rs  filter=project_validate::repos
+-  entry.insert("path".into(), Value::String(canonical));
++  entry.insert("path".into(), Value::String(expanded.clone()));
+m31 KILLED ran=13 failed=1
+test project_validate::repos::tests::a_registry_path_is_stored_and_compared_in_its_real_form ... FAILED
+test result: FAILED. 12 passed; 1 failed; 0 ignored; 0 measured; 347 filtered out; finished in 0.00s
+thread 'project_validate::repos::tests::a_registry_path_is_stored_and_compared_in_its_real_form' (2274066) panicked at crates/loom-gateway/src/project_validate/repos/tests.rs:45:5:
+  left: [Object {"key": String("x"), "path": String("/link/a")}]
+ right: [Object {"key": String("x"), "path": String("/real/a")}]
+== m32 the-key-set-is-never-filled  file=crates/loom-gateway/src/project_validate/repos.rs  filter=project_validate::repos
+-  seen_keys.insert(key.clone());
++  let _ = &seen_keys;
+m32 KILLED ran=13 failed=1
+test project_validate::repos::tests::keys_must_be_unique_and_not_differ_only_by_case ... FAILED
+test result: FAILED. 12 passed; 1 failed; 0 ignored; 0 measured; 347 filtered out; finished in 0.00s
+thread 'project_validate::repos::tests::keys_must_be_unique_and_not_differ_only_by_case' (2274371) panicked at crates/loom-gateway/src/project_validate/repos/tests.rs:100:5:
+  left: "repos entry key \"x\" differs only in case from entry key \"x\" — case-only-distinct keys are rejected (they would collide on a case-insensitive filesystem, e.g. the win32 worktree axis dir)"
+ right: "repos entry key \"x\" is duplicated — keys must be unique"
+== m33 the-diff-sorts-by-bytes  file=crates/loom-gateway/src/project_validate/repos.rs  filter=project_validate::repos
+-  keys.sort_by(|a, b| a.encode_utf16().cmp(b.encode_utf16()));
++  keys.sort();
+m33 KILLED ran=13 failed=1
+test project_validate::repos::tests::a_diff_lists_added_removed_and_changed_keys_sorted_as_javascript_sorts ... FAILED
+test result: FAILED. 12 passed; 1 failed; 0 ignored; 0 measured; 347 filtered out; finished in 0.00s
+thread 'project_validate::repos::tests::a_diff_lists_added_removed_and_changed_keys_sorted_as_javascript_sorts' (2274667) panicked at crates/loom-gateway/src/project_validate/repos/tests.rs:202:5:
+  left: ["\u{ffff}", "😀"]
+ right: ["😀", "\u{ffff}"]
+== m34 a-changed-entry-is-not-an-update  file=crates/loom-gateway/src/project_validate/repos.rs  filter=project_validate::repos
+-  prior.to_string() != entry.to_string()
++  false
+m34 KILLED ran=13 failed=1
+test project_validate::repos::tests::a_diff_lists_added_removed_and_changed_keys_sorted_as_javascript_sorts ... FAILED
+test result: FAILED. 12 passed; 1 failed; 0 ignored; 0 measured; 347 filtered out; finished in 0.00s
+thread 'project_validate::repos::tests::a_diff_lists_added_removed_and_changed_keys_sorted_as_javascript_sorts' (2274971) panicked at crates/loom-gateway/src/project_validate/repos/tests.rs:197:5:
+  left: RegistryDiff { added: ["Y", "z"], removed: ["gone"], updated: [] }
+ right: RegistryDiff { added: ["Y", "z"], removed: ["gone"], updated: ["b"] }
+== m35 a-dropped-key-is-not-removed  file=crates/loom-gateway/src/project_validate/repos.rs  filter=project_validate::repos
+-  !a.iter().any(|(ak, _)| ak == k)
++  a.iter().any(|(ak, _)| ak == k)
+m35 KILLED ran=13 failed=1
+test project_validate::repos::tests::a_diff_lists_added_removed_and_changed_keys_sorted_as_javascript_sorts ... FAILED
+test result: FAILED. 12 passed; 1 failed; 0 ignored; 0 measured; 347 filtered out; finished in 0.00s
+thread 'project_validate::repos::tests::a_diff_lists_added_removed_and_changed_keys_sorted_as_javascript_sorts' (2275362) panicked at crates/loom-gateway/src/project_validate/repos/tests.rs:197:5:
+  left: RegistryDiff { added: ["Y", "z"], removed: ["a", "b"], updated: ["b"] }
+ right: RegistryDiff { added: ["Y", "z"], removed: ["gone"], updated: ["b"] }
+== control (unmutated): loom-gateway project_validate::vault_path  ran=16 failed=0
+== m36 a-relative-vault-path-is-accepted  file=crates/loom-gateway/src/project_validate/vault_path.rs  filter=project_validate::vault_path
+-  if !node_is_absolute(&expanded, WINDOWS) {
++  if false {
+m36 KILLED ran=16 failed=2
+test project_validate::vault_path::tests::a_vault_path_must_be_absolute_and_a_tilde_is_expanded ... FAILED
+test project_validate::vault_path::tests::an_update_leaves_an_omitted_vault_alone_unbinds_a_blank_one_and_refuses_that_for_a_vault_only_project ... FAILED
+test result: FAILED. 14 passed; 2 failed; 0 ignored; 0 measured; 344 filtered out; finished in 0.00s
+thread 'project_validate::vault_path::tests::a_vault_path_must_be_absolute_and_a_tilde_is_expanded' (2276204) panicked at crates/loom-gateway/src/project_validate/vault_path/tests.rs:41:5:
+  left: Ok("rel/v")
+ right: Err("vaultPath must be an absolute path: rel/v")
+thread 'project_validate::vault_path::tests::an_update_leaves_an_omitted_vault_alone_unbinds_a_blank_one_and_refuses_that_for_a_vault_only_project' (2276207) panicked at crates/loom-gateway/src/project_validate/vault_path/tests.rs:258:5:
+== m37 a-vault-equal-to-a-repo-is-allowed  file=crates/loom-gateway/src/project_validate/vault_path.rs  filter=project_validate::vault_path
+-  if candidate_key == repo_key {
++  if false {
+m37 KILLED ran=16 failed=3
+test project_validate::vault_path::tests::a_vault_equal_to_inside_or_around_a_repo_is_refused_with_the_reason ... FAILED
+test project_validate::vault_path::tests::an_alias_of_a_repo_through_a_link_is_equal ... FAILED
+test project_validate::vault_path::tests::the_triple_exempts_an_intentional_pairing_only_when_the_two_are_really_equal ... FAILED
+thread 'project_validate::vault_path::tests::a_vault_equal_to_inside_or_around_a_repo_is_refused_with_the_reason' (2276591) panicked at crates/loom-gateway/src/project_validate/vault_path/tests.rs:64:5:
+  left: Ok(())
+ right: Err("vaultPath equals/aliases the code repo at /r/code — the vault auto-committer would commit into the code repo")
+thread 'project_validate::vault_path::tests::an_alias_of_a_repo_through_a_link_is_equal' (2276594) panicked at crates/loom-gateway/src/project_validate/vault_path/tests.rs:84:10:
+== m38 a-vault-inside-a-repo-is-allowed  file=crates/loom-gateway/src/project_validate/vault_path.rs  filter=project_validate::vault_path
+-  if is_properly_under(&candidate_key, &repo_key) {
++  if false {
+m38 KILLED ran=16 failed=2
+test project_validate::vault_path::tests::a_primary_that_is_not_a_git_repo_is_not_a_containment_subject ... FAILED
+test project_validate::vault_path::tests::a_vault_equal_to_inside_or_around_a_repo_is_refused_with_the_reason ... FAILED
+test result: FAILED. 14 passed; 2 failed; 0 ignored; 0 measured; 344 filtered out; finished in 0.00s
+thread 'project_validate::vault_path::tests::a_primary_that_is_not_a_git_repo_is_not_a_containment_subject' (2276967) panicked at crates/loom-gateway/src/project_validate/vault_path/tests.rs:225:5:
+thread 'project_validate::vault_path::tests::a_vault_equal_to_inside_or_around_a_repo_is_refused_with_the_reason' (2276972) panicked at crates/loom-gateway/src/project_validate/vault_path/tests.rs:68:5:
+  left: Ok(())
+ right: Err("vaultPath is inside the code repo at /r/code — the vault auto-committer would commit into the code repo")
+== m39 a-vault-around-a-repo-is-allowed  file=crates/loom-gateway/src/project_validate/vault_path.rs  filter=project_validate::vault_path
+-  if is_properly_under(&repo_key, &candidate_key) {
++  if false {
+m39 KILLED ran=16 failed=2
+test project_validate::vault_path::tests::a_vault_equal_to_inside_or_around_a_repo_is_refused_with_the_reason ... FAILED
+test project_validate::vault_path::tests::the_triple_checks_the_vault_against_the_primary_and_every_registry_path ... FAILED
+test result: FAILED. 14 passed; 2 failed; 0 ignored; 0 measured; 344 filtered out; finished in 0.00s
+thread 'project_validate::vault_path::tests::a_vault_equal_to_inside_or_around_a_repo_is_refused_with_the_reason' (2277278) panicked at crates/loom-gateway/src/project_validate/vault_path/tests.rs:72:5:
+  left: Ok(())
+ right: Err("vaultPath would contain the code repo at /r/code — the vault auto-committer would embed the code repo as a gitlink")
+thread 'project_validate::vault_path::tests::the_triple_checks_the_vault_against_the_primary_and_every_registry_path' (2277284) panicked at crates/loom-gateway/src/project_validate/vault_path/tests.rs:210:10:
+== m40 a-vault-inside-another-projects-repo-is-allowed  file=crates/loom-gateway/src/project_validate/vault_path.rs  filter=project_validate::vault_path
+-  if !equal && !is_properly_under(&candidate_key, &repo_key) {
++  if !equal {
+m40 KILLED ran=16 failed=2
+test project_validate::vault_path::tests::a_vault_in_another_projects_repo_is_refused_naming_the_toplevel_when_git_knows_it ... FAILED
+test project_validate::vault_path::tests::the_triple_runs_the_foreign_vault_check_then_the_foreign_repo_check ... FAILED
+test result: FAILED. 14 passed; 2 failed; 0 ignored; 0 measured; 344 filtered out; finished in 0.00s
+thread 'project_validate::vault_path::tests::a_vault_in_another_projects_repo_is_refused_naming_the_toplevel_when_git_knows_it' (2277633) panicked at crates/loom-gateway/src/project_validate/vault_path/tests.rs:128:5:
+  left: Ok(())
+ right: Err("vaultPath is inside another project's repo at /other/repo — the vault auto-committer would commit into that project's repo (if it is a shared notes vault, add its git root under Settings → Platform → Shared vault roots)")
+thread 'project_validate::vault_path::tests::the_triple_runs_the_foreign_vault_check_then_the_foreign_repo_check' (2277640) panicked at crates/loom-gateway/src/project_validate/vault_path/tests.rs:244:10:
+== m41 an-unchanged-stored-vault-is-re-judged  file=crates/loom-gateway/src/project_validate/vault_path.rs  filter=project_validate::vault_path
+-  if foreign.stored_vault_path.as_deref().is_some_and(|s| canonically_paired(probe, candidate, s)) {
++  if false {
+m41 KILLED ran=16 failed=1
+test project_validate::vault_path::tests::a_vault_in_another_projects_repo_is_refused_naming_the_toplevel_when_git_knows_it ... FAILED
+test result: FAILED. 15 passed; 1 failed; 0 ignored; 0 measured; 344 filtered out; finished in 0.00s
+thread 'project_validate::vault_path::tests::a_vault_in_another_projects_repo_is_refused_naming_the_toplevel_when_git_knows_it' (2277940) panicked at crates/loom-gateway/src/project_validate/vault_path/tests.rs:137:5:
+  left: Err("vaultPath is inside another project's repo at /other/repo — the vault auto-committer would commit into that project's repo (if it is a shared notes vault, add its git root under Settings → Platform → Shared vault roots)")
+ right: Ok(())
+== m42 a-shared-root-never-exempts-a-foreign-repo  file=crates/loom-gateway/src/project_validate/vault_path.rs  filter=project_validate::vault_path
+-  if exempt {
++  if false {
+m42 KILLED ran=16 failed=1
+test project_validate::vault_path::tests::a_shared_vault_root_exempts_the_foreign_repo_it_governs ... FAILED
+test result: FAILED. 15 passed; 1 failed; 0 ignored; 0 measured; 344 filtered out; finished in 0.00s
+thread 'project_validate::vault_path::tests::a_shared_vault_root_exempts_the_foreign_repo_it_governs' (2278261) panicked at crates/loom-gateway/src/project_validate/vault_path/tests.rs:149:5:
+  left: Err("vaultPath equals another project's repo at /shared — the vault auto-committer would commit into that project's repo (if it is a shared notes vault, add its git root under Settings → Platform → Shared vault roots)")
+ right: Ok(())
+== m43 a-repo-around-another-projects-vault-is-allowed  file=crates/loom-gateway/src/project_validate/vault_path.rs  filter=project_validate::vault_path
+-  if !equal && !is_properly_under(&vault_key, &repo_key) {
++  if !equal {
+m43 KILLED ran=16 failed=1
+test project_validate::vault_path::tests::a_repo_that_equals_or_contains_another_projects_vault_is_refused ... FAILED
+test result: FAILED. 15 passed; 1 failed; 0 ignored; 0 measured; 344 filtered out; finished in 0.00s
+thread 'project_validate::vault_path::tests::a_repo_that_equals_or_contains_another_projects_vault_is_refused' (2278585) panicked at crates/loom-gateway/src/project_validate/vault_path/tests.rs:168:5:
+  left: Ok(())
+ right: Err("repo path /v would contain another project's vault at /v/notes — that project's vault auto-committer would be governed by this repo (if it is a shared notes vault, add its git root under Settings → Platform → Shared vault roots)")
+== m44 a-stored-repo-path-is-re-judged  file=crates/loom-gateway/src/project_validate/vault_path.rs  filter=project_validate::vault_path
+-  foreign.stored_repo_paths.iter().any(|s| canonically_paired(probe, repo_path, s))
++  false
+m44 KILLED ran=16 failed=1
+test project_validate::vault_path::tests::a_stored_repo_path_is_not_re_judged_and_a_shared_root_exempts_a_repo ... FAILED
+test result: FAILED. 15 passed; 1 failed; 0 ignored; 0 measured; 344 filtered out; finished in 0.00s
+thread 'project_validate::vault_path::tests::a_stored_repo_path_is_not_re_judged_and_a_shared_root_exempts_a_repo' (2278953) panicked at crates/loom-gateway/src/project_validate/vault_path/tests.rs:185:5:
+  left: Err("repo path /v would contain another project's vault at /v/notes — that project's vault auto-committer would be governed by this repo (if it is a shared notes vault, add its git root under Settings → Platform → Shared vault roots)")
+ right: Ok(())
+== m45 a-shared-root-never-exempts-a-repo-over-a-vault  file=crates/loom-gateway/src/project_validate/vault_path.rs  filter=project_validate::vault_path
+-  if exempt_by_shared_root(probe, repo_path, &repo_key, foreign).0 {
++  if false {
+m45 KILLED ran=16 failed=1
+test project_validate::vault_path::tests::a_stored_repo_path_is_not_re_judged_and_a_shared_root_exempts_a_repo ... FAILED
+test result: FAILED. 15 passed; 1 failed; 0 ignored; 0 measured; 344 filtered out; finished in 0.00s
+thread 'project_validate::vault_path::tests::a_stored_repo_path_is_not_re_judged_and_a_shared_root_exempts_a_repo' (2279278) panicked at crates/loom-gateway/src/project_validate/vault_path/tests.rs:189:5:
+  left: Err("repo path /v would contain another project's vault at /v/notes — that project's vault auto-committer would be governed by this repo (if it is a shared notes vault, add its git root under Settings → Platform → Shared vault roots)")
+ right: Ok(())
+== m46 an-intentional-pairing-is-judged-like-an-alias  file=crates/loom-gateway/src/project_validate/vault_path.rs  filter=project_validate::vault_path
+-  if !(pairing_intentional && paired) && probe.is_git_repo(triple.repo_path) {
++  if probe.is_git_repo(triple.repo_path) {
+m46 KILLED ran=16 failed=1
+test project_validate::vault_path::tests::the_triple_exempts_an_intentional_pairing_only_when_the_two_are_really_equal ... FAILED
+test result: FAILED. 15 passed; 1 failed; 0 ignored; 0 measured; 344 filtered out; finished in 0.00s
+thread 'project_validate::vault_path::tests::the_triple_exempts_an_intentional_pairing_only_when_the_two_are_really_equal' (2279629) panicked at crates/loom-gateway/src/project_validate/vault_path/tests.rs:197:5:
+  left: Err("vaultPath equals/aliases the code repo at /p — the vault auto-committer would commit into the code repo")
+ right: Ok(())
+== m47 a-non-repo-primary-is-a-containment-subject  file=crates/loom-gateway/src/project_validate/vault_path.rs  filter=project_validate::vault_path
+-  !(pairing_intentional && paired) && probe.is_git_repo(triple.repo_path)
++  !(pairing_intentional && paired)
+m47 KILLED ran=16 failed=1
+test project_validate::vault_path::tests::a_primary_that_is_not_a_git_repo_is_not_a_containment_subject ... FAILED
+test result: FAILED. 15 passed; 1 failed; 0 ignored; 0 measured; 344 filtered out; finished in 0.00s
+thread 'project_validate::vault_path::tests::a_primary_that_is_not_a_git_repo_is_not_a_containment_subject' (2280001) panicked at crates/loom-gateway/src/project_validate/vault_path/tests.rs:220:5:
+  left: Err("vaultPath is inside the code repo at /p — the vault auto-committer would commit into the code repo")
+ right: Ok(())
+== m48 registry-paths-are-not-containment-subjects  file=crates/loom-gateway/src/project_validate/vault_path.rs  filter=project_validate::vault_path
+-  repo_paths.extend(triple.repos.iter().cloned());
++  let _ = &repo_paths;
+m48 KILLED ran=16 failed=1
+test project_validate::vault_path::tests::the_triple_checks_the_vault_against_the_primary_and_every_registry_path ... FAILED
+test result: FAILED. 15 passed; 1 failed; 0 ignored; 0 measured; 344 filtered out; finished in 0.00s
+thread 'project_validate::vault_path::tests::the_triple_checks_the_vault_against_the_primary_and_every_registry_path' (2280453) panicked at crates/loom-gateway/src/project_validate/vault_path/tests.rs:210:10:
+== m49 the-foreign-repo-check-of-the-vault-is-skipped  file=crates/loom-gateway/src/project_validate/vault_path.rs  filter=project_validate::vault_path
+-  check_vault_foreign_repo_containment(probe, triple.vault_path, foreign)?;
++  let _ = foreign;
+m49 KILLED ran=16 failed=1
+test project_validate::vault_path::tests::the_triple_runs_the_foreign_vault_check_then_the_foreign_repo_check ... FAILED
+test result: FAILED. 15 passed; 1 failed; 0 ignored; 0 measured; 344 filtered out; finished in 0.00s
+thread 'project_validate::vault_path::tests::the_triple_runs_the_foreign_vault_check_then_the_foreign_repo_check' (2280799) panicked at crates/loom-gateway/src/project_validate/vault_path/tests.rs:244:10:
+== m50 the-foreign-vault-check-of-the-repos-is-skipped  file=crates/loom-gateway/src/project_validate/vault_path.rs  filter=project_validate::vault_path
+-  check_repo_foreign_vault_containment(probe, &all_repos(), foreign)
+}
++  Ok(())
+}
+m50 BAD-SPEC old occurs 0 times
+== m51 no-vault-skips-the-foreign-vault-check  file=crates/loom-gateway/src/project_validate/vault_path.rs  filter=project_validate::vault_path
+-  return foreign.map_or(Ok(()), |f| check_repo_foreign_vault_containment(probe, &all_repos(), f));
++  return Ok(());
+m51 KILLED ran=16 failed=1
+test project_validate::vault_path::tests::with_no_vault_only_the_repo_against_other_vaults_is_checked_and_only_when_a_foreign_context_exists ... FAILED
+test result: FAILED. 15 passed; 1 failed; 0 ignored; 0 measured; 344 filtered out; finished in 0.00s
+thread 'project_validate::vault_path::tests::with_no_vault_only_the_repo_against_other_vaults_is_checked_and_only_when_a_foreign_context_exists' (2281118) panicked at crates/loom-gateway/src/project_validate/vault_path/tests.rs:233:98:
+== m52 a-vault-only-project-may-unbind-its-vault  file=crates/loom-gateway/src/project_validate/vault_path.rs  filter=project_validate::vault_path
+-  if project.vault_only {
+            return Err("cannot unbind
++  if false {
+            return Err("cannot unbind
+m52 BAD-SPEC old occurs 0 times
+== m53 an-unpairing-repo-rebind-keeps-the-vault-only-fact  file=crates/loom-gateway/src/project_validate/vault_path.rs  filter=project_validate::vault_path
+-  return Ok(Some(false));
++  return Ok(None);
+m53 KILLED ran=16 failed=1
+test project_validate::vault_path::tests::the_vault_only_fact_is_kept_cleared_or_a_refusal_by_what_the_patch_moves ... FAILED
+test result: FAILED. 15 passed; 1 failed; 0 ignored; 0 measured; 344 filtered out; finished in 0.00s
+thread 'project_validate::vault_path::tests::the_vault_only_fact_is_kept_cleared_or_a_refusal_by_what_the_patch_moves' (2281487) panicked at crates/loom-gateway/src/project_validate/vault_path/tests.rs:274:5:
+  left: Ok(None)
+ right: Ok(Some(false))
+== m54 a-paired-move-is-refused-like-an-unpairing-one  file=crates/loom-gateway/src/project_validate/vault_path.rs  filter=project_validate::vault_path
+-  if canonically_paired(probe, repo, vault) {
++  if false {
+m54 KILLED ran=16 failed=1
+test project_validate::vault_path::tests::the_vault_only_fact_is_kept_cleared_or_a_refusal_by_what_the_patch_moves ... FAILED
+test result: FAILED. 15 passed; 1 failed; 0 ignored; 0 measured; 344 filtered out; finished in 0.00s
+thread 'project_validate::vault_path::tests::the_vault_only_fact_is_kept_cleared_or_a_refusal_by_what_the_patch_moves' (2281794) panicked at crates/loom-gateway/src/project_validate/vault_path/tests.rs:272:5:
+  left: Ok(Some(false))
+ right: Ok(None)
+== control (unmutated): loom-gateway project_validate::rebind  ran=10 failed=0
+== m55 a-reserved-project-may-be-rebound-without-a-human  file=crates/loom-gateway/src/project_validate/rebind.rs  filter=project_validate::rebind
+-  if input.project.is_some_and(|p| p.reserved) && !input.human_authorized {
++  if false {
+m55 KILLED ran=10 failed=1
+test project_validate::rebind::tests::a_reserved_project_is_refused_unless_a_human_asked ... FAILED
+test result: FAILED. 9 passed; 1 failed; 0 ignored; 0 measured; 350 filtered out; finished in 0.00s
+thread 'project_validate::rebind::tests::a_reserved_project_is_refused_unless_a_human_asked' (2282411) panicked at crates/loom-gateway/src/project_validate/rebind/tests.rs:113:59:
+== m56 a-rebind-needs-no-git-repo  file=crates/loom-gateway/src/project_validate/rebind.rs  filter=project_validate::rebind
+-  if !probe.is_git_repo(repo_path) {
++  if false {
+m56 KILLED ran=10 failed=2
+test project_validate::rebind::tests::an_unknown_project_skips_the_project_gates_but_not_the_repository_check ... FAILED
+test project_validate::rebind::tests::the_target_must_be_an_existing_git_repository ... FAILED
+test result: FAILED. 8 passed; 2 failed; 0 ignored; 0 measured; 350 filtered out; finished in 0.00s
+thread 'project_validate::rebind::tests::an_unknown_project_skips_the_project_gates_but_not_the_repository_check' (2282790) panicked at crates/loom-gateway/src/project_validate/rebind/tests.rs:157:5:
+thread 'project_validate::rebind::tests::the_target_must_be_an_existing_git_repository' (2282794) panicked at crates/loom-gateway/src/project_validate/rebind/tests.rs:123:74:
+== m57 a-live-manager-never-blocks-a-barred-target  file=crates/loom-gateway/src/project_validate/rebind.rs  filter=project_validate::rebind
+-  && !input.live_managers.is_empty() {
++  && false {
+m57 KILLED ran=10 failed=1
+test project_validate::rebind::tests::a_target_a_manager_may_never_start_in_is_refused_while_a_manager_lives ... FAILED
+test result: FAILED. 9 passed; 1 failed; 0 ignored; 0 measured; 350 filtered out; finished in 0.00s
+thread 'project_validate::rebind::tests::a_target_a_manager_may_never_start_in_is_refused_while_a_manager_lives' (2283135) panicked at crates/loom-gateway/src/project_validate/rebind/tests.rs:133:77:
+== m58 an-ancestor-of-the-home-is-not-barred  file=crates/loom-gateway/src/project_validate/rebind.rs  filter=project_validate::rebind
+-  real_home == real_dir || real_home.starts_with(&format!("{real_dir}/"))
++  real_home == real_dir
+m58 KILLED ran=10 failed=4
+test project_validate::rebind::tests::a_target_a_manager_may_never_start_in_is_refused_while_a_manager_lives ... FAILED
+test project_validate::rebind::tests::an_alias_of_the_home_through_a_link_is_barred ... FAILED
+test project_validate::rebind::tests::the_daemon_home_and_its_ancestors_are_barred_and_an_unrelated_directory_is_not ... FAILED
+thread 'project_validate::rebind::tests::a_target_a_manager_may_never_start_in_is_refused_while_a_manager_lives' (2283483) panicked at crates/loom-gateway/src/project_validate/rebind/tests.rs:133:77:
+thread 'project_validate::rebind::tests::an_alias_of_the_home_through_a_link_is_barred' (2283484) panicked at crates/loom-gateway/src/project_validate/rebind/tests.rs:79:5:
+thread 'project_validate::rebind::tests::the_daemon_home_and_its_ancestors_are_barred_and_an_unrelated_directory_is_not' (2283487) panicked at crates/loom-gateway/src/project_validate/rebind/tests.rs:66:5:
+thread 'project_validate::rebind::tests::the_filesystem_root_is_an_ancestor_of_the_home' (2283488) panicked at crates/loom-gateway/src/project_validate/rebind/tests.rs:86:5:
+== m59 a-live-worktree-session-never-blocks  file=crates/loom-gateway/src/project_validate/rebind.rs  filter=project_validate::rebind
+-  if live.is_empty() {
++  if true {
+m59 KILLED ran=10 failed=2
+test project_validate::rebind::tests::a_live_worktree_session_blocks_a_rebind_with_the_rebind_text ... FAILED
+test project_validate::rebind::tests::any_live_worktree_session_blocks_and_is_named_in_the_text_and_the_body ... FAILED
+test result: FAILED. 8 passed; 2 failed; 0 ignored; 0 measured; 350 filtered out; finished in 0.00s
+thread 'project_validate::rebind::tests::a_live_worktree_session_blocks_a_rebind_with_the_rebind_text' (2283781) panicked at crates/loom-gateway/src/project_validate/rebind/tests.rs:148:90:
+thread 'project_validate::rebind::tests::any_live_worktree_session_blocks_and_is_named_in_the_text_and_the_body' (2283787) panicked at crates/loom-gateway/src/project_validate/rebind/tests.rs:54:54:
+== m60 a-reserved-project-is-not-barred  file=crates/loom-gateway/src/project_validate/rebind.rs  filter=project_validate::rebind
+-  reserved || is_loom_home_or_ancestor(
++  is_loom_home_or_ancestor(
+m60 KILLED ran=10 failed=1
+test project_validate::rebind::tests::a_reserved_project_is_barred_whatever_its_path ... FAILED
+test result: FAILED. 9 passed; 1 failed; 0 ignored; 0 measured; 350 filtered out; finished in 0.00s
+thread 'project_validate::rebind::tests::a_reserved_project_is_barred_whatever_its_path' (2284084) panicked at crates/loom-gateway/src/project_validate/rebind/tests.rs:92:5:
+== control (unmutated): loom-gateway project_validate::create  ran=7 failed=0
+== m61 only-a-literal-true-sets-no-gate  file=crates/loom-gateway/src/project_validate/create.rs  filter=project_validate::create
+-  raw.no_gate_by_design == Some(&Value::Bool(true))
++  raw.no_gate_by_design.is_some()
+m61 KILLED ran=7 failed=1
+test project_validate::create::tests::only_a_literal_true_sets_no_gate_by_design ... FAILED
+test result: FAILED. 6 passed; 1 failed; 0 ignored; 0 measured; 353 filtered out; finished in 0.00s
+thread 'project_validate::create::tests::only_a_literal_true_sets_no_gate_by_design' (2284687) panicked at crates/loom-gateway/src/project_validate/create/tests.rs:58:9:
+== m62 no-default-deny-globs  file=crates/loom-gateway/src/project_validate/create.rs  filter=project_validate::create
+-  DEFAULT_DENY_GLOBS.iter().map(|g| (*g).to_owned()).collect()
++  Vec::new()
+m62 KILLED ran=7 failed=1
+test project_validate::create::tests::an_empty_create_takes_the_defaults ... FAILED
+test result: FAILED. 6 passed; 1 failed; 0 ignored; 0 measured; 353 filtered out; finished in 0.00s
+thread 'project_validate::create::tests::an_empty_create_takes_the_defaults' (2285021) panicked at crates/loom-gateway/src/project_validate/create/tests.rs:38:5:
+  left: Validated { reference_repos: [], no_gate_by_design: false, deny_globs: [], repos: [], warning: None, config: Object {} }
+ right: Validated { reference_repos: [], no_gate_by_design: false, deny_globs: ["mockups/**"], repos: [], warning: None, config: Object {} }
+== m63 a-config-error-has-no-prefix  file=crates/loom-gateway/src/project_validate/create.rs  filter=project_validate::create
+-  ctx.env).map_err(|e| format!("invalid config: {e}"))
++  ctx.env).map_err(|e| e)
+m63 KILLED ran=7 failed=2
+test project_validate::create::tests::the_chain_refuses_in_the_reference_order_one_fault_at_a_time ... FAILED
+test project_validate::create::tests::the_triple_check_runs_last_with_the_foreign_context ... FAILED
+test result: FAILED. 5 passed; 2 failed; 0 ignored; 0 measured; 353 filtered out; finished in 0.00s
+thread 'project_validate::create::tests::the_chain_refuses_in_the_reference_order_one_fault_at_a_time' (2285323) panicked at crates/loom-gateway/src/project_validate/create/tests.rs:79:5:
+thread 'project_validate::create::tests::the_triple_check_runs_last_with_the_foreign_context' (2285325) panicked at crates/loom-gateway/src/project_validate/create/tests.rs:127:5:
+== m64 card-policy-ids-are-not-resolved  file=crates/loom-gateway/src/project_validate/create.rs  filter=project_validate::create
+-  resolve_written_card_policy_ids(&config, &[], &Value::Null).map_err(|e| format!("invalid config: {e}"))?
++  config
+m64 KILLED ran=7 failed=1
+test project_validate::create::tests::the_config_error_is_prefixed_and_a_card_policy_id_that_matches_no_card_is_refused ... FAILED
+test result: FAILED. 6 passed; 1 failed; 0 ignored; 0 measured; 353 filtered out; finished in 0.00s
+thread 'project_validate::create::tests::the_config_error_is_prefixed_and_a_card_policy_id_that_matches_no_card_is_refused' (2285672) panicked at crates/loom-gateway/src/project_validate/create/tests.rs:117:113:
+== m65 the-triple-check-is-skipped  file=crates/loom-gateway/src/project_validate/create.rs  filter=project_validate::create
+-  check_vault_repo_triple_containment(probe, &triple, ctx.pairing_is_intentional, Some(ctx.foreign))?;
++  let _ = &triple;
+m65 KILLED ran=7 failed=1
+test project_validate::create::tests::the_triple_check_runs_last_with_the_foreign_context ... FAILED
+test result: FAILED. 6 passed; 1 failed; 0 ignored; 0 measured; 353 filtered out; finished in 0.00s
+thread 'project_validate::create::tests::the_triple_check_runs_last_with_the_foreign_context' (2285989) panicked at crates/loom-gateway/src/project_validate/create/tests.rs:124:46:
+== m66 reference-repos-are-not-validated  file=crates/loom-gateway/src/project_validate/create.rs  filter=project_validate::create
+-  raw.reference_repos.map_or(Ok(Vec::new()), |v| validate_reference_repos(v, ctx.host, probe))?
++  Vec::new()
+m66 KILLED ran=7 failed=2
+test project_validate::create::tests::a_null_field_is_present_and_refused_not_defaulted ... FAILED
+test project_validate::create::tests::the_chain_refuses_in_the_reference_order_one_fault_at_a_time ... FAILED
+test result: FAILED. 5 passed; 2 failed; 0 ignored; 0 measured; 353 filtered out; finished in 0.00s
+thread 'project_validate::create::tests::a_null_field_is_present_and_refused_not_defaulted' (2286322) panicked at crates/loom-gateway/src/project_validate/create/tests.rs:87:86:
+thread 'project_validate::create::tests::the_chain_refuses_in_the_reference_order_one_fault_at_a_time' (2286326) panicked at crates/loom-gateway/src/project_validate/create/tests.rs:73:5:
+  left: "denyGlobs must be an array of strings"
+ right: "referenceRepos must be an array of strings"
+== m67 registry-warnings-are-dropped  file=crates/loom-gateway/src/project_validate/create.rs  filter=project_validate::create
+-  let warning = (!registry.warnings.is_empty()).then(|| registry.warnings.join(" | "));
++  let warning = None;
+m67 KILLED ran=7 failed=1
+test project_validate::create::tests::a_registry_is_validated_against_the_new_project_and_its_warnings_are_joined ... FAILED
+test result: FAILED. 6 passed; 1 failed; 0 ignored; 0 measured; 353 filtered out; finished in 0.00s
+thread 'project_validate::create::tests::a_registry_is_validated_against_the_new_project_and_its_warnings_are_joined' (2286650) panicked at crates/loom-gateway/src/project_validate/create/tests.rs:106:31:
+== control (unmutated): loom-gateway project_validate::foreign  ran=3 failed=0
+== m68 a-reserved-home-is-foreign  file=crates/loom-gateway/src/project_validate/foreign.rs  filter=project_validate::foreign
+-  .filter(|p| !p.reserved && Some(p.id.as_str()) != exclude)
++  .filter(|p| Some(p.id.as_str()) != exclude)
+m68 KILLED ran=3 failed=3
+test project_validate::foreign::tests::an_unknown_excluded_id_leaves_everything_foreign_and_nothing_stored ... FAILED
+test project_validate::foreign::tests::every_other_projects_repos_and_vaults_are_foreign_deduped_and_reserved_homes_are_not ... FAILED
+test project_validate::foreign::tests::the_project_being_written_is_excluded_and_its_own_stored_paths_ride_along ... FAILED
+thread 'project_validate::foreign::tests::an_unknown_excluded_id_leaves_everything_foreign_and_nothing_stored' (2287259) panicked at crates/loom-gateway/src/project_validate/foreign/tests.rs:55:5:
+  left: 4
+ right: 3
+thread 'project_validate::foreign::tests::every_other_projects_repos_and_vaults_are_foreign_deduped_and_reserved_homes_are_not' (2287260) panicked at crates/loom-gateway/src/project_validate/foreign/tests.rs:35:5:
+== m69 the-written-project-is-foreign-to-itself  file=crates/loom-gateway/src/project_validate/foreign.rs  filter=project_validate::foreign
+-  .filter(|p| !p.reserved && Some(p.id.as_str()) != exclude)
++  .filter(|p| !p.reserved)
+m69 KILLED ran=3 failed=1
+test project_validate::foreign::tests::the_project_being_written_is_excluded_and_its_own_stored_paths_ride_along ... FAILED
+test result: FAILED. 2 passed; 1 failed; 0 ignored; 0 measured; 357 filtered out; finished in 0.00s
+thread 'project_validate::foreign::tests::the_project_being_written_is_excluded_and_its_own_stored_paths_ride_along' (2287556) panicked at crates/loom-gateway/src/project_validate/foreign/tests.rs:44:5:
+  left: ["/a/repo", "/a/extra", "/b/repo"]
+ right: ["/b/repo", "/a/repo"]
+== m70 an-empty-stored-vault-is-a-path  file=crates/loom-gateway/src/project_validate/foreign.rs  filter=project_validate::foreign
+-  (!own.vault_path.is_empty()).then(|| own.vault_path.clone())
++  Some(own.vault_path.clone())
+m70 KILLED ran=3 failed=1
+test project_validate::foreign::tests::the_project_being_written_is_excluded_and_its_own_stored_paths_ride_along ... FAILED
+test result: FAILED. 2 passed; 1 failed; 0 ignored; 0 measured; 357 filtered out; finished in 0.00s
+thread 'project_validate::foreign::tests::the_project_being_written_is_excluded_and_its_own_stored_paths_ride_along' (2287850) panicked at crates/loom-gateway/src/project_validate/foreign/tests.rs:48:5:
+  left: Some("")
+ right: None
+== m71 an-empty-path-is-listed  file=crates/loom-gateway/src/project_validate/foreign.rs  filter=project_validate::foreign
+-  if !path.is_empty() && !into.iter().any(|p| p == path) {
++  if !into.iter().any(|p| p == path) {
+m71 KILLED ran=3 failed=1
+test project_validate::foreign::tests::every_other_projects_repos_and_vaults_are_foreign_deduped_and_reserved_homes_are_not ... FAILED
+test result: FAILED. 2 passed; 1 failed; 0 ignored; 0 measured; 357 filtered out; finished in 0.00s
+thread 'project_validate::foreign::tests::every_other_projects_repos_and_vaults_are_foreign_deduped_and_reserved_homes_are_not' (2288143) panicked at crates/loom-gateway/src/project_validate/foreign/tests.rs:36:5:
+  left: ["/a/vault", ""]
+ right: ["/a/vault"]
+== control (unmutated): loom-gateway project_validate::prompt_lint  ran=6 failed=0
+== m72 a-name-matches-inside-a-longer-segment-before-it  file=crates/loom-gateway/src/project_validate/prompt_lint.rs  filter=project_validate::prompt_lint
+-  before.is_none_or(|c| c == '/' || is_line_end(c))
++  true
+m72 KILLED ran=6 failed=1
+test project_validate::prompt_lint::tests::a_name_counts_as_a_whole_path_segment_or_a_pickup_argument_never_a_bare_substring ... FAILED
+test result: FAILED. 5 passed; 1 failed; 0 ignored; 0 measured; 354 filtered out; finished in 0.00s
+thread 'project_validate::prompt_lint::tests::a_name_counts_as_a_whole_path_segment_or_a_pickup_argument_never_a_bare_substring' (2288771) panicked at crates/loom-gateway/src/project_validate/prompt_lint/tests.rs:72:9:
+== m73 a-name-matches-inside-a-longer-segment-after-it  file=crates/loom-gateway/src/project_validate/prompt_lint.rs  filter=project_validate::prompt_lint
+-  after.is_none_or(|c| c == '/' || is_line_end(c))
++  true
+m73 KILLED ran=6 failed=1
+test project_validate::prompt_lint::tests::a_name_counts_as_a_whole_path_segment_or_a_pickup_argument_never_a_bare_substring ... FAILED
+test result: FAILED. 5 passed; 1 failed; 0 ignored; 0 measured; 354 filtered out; finished in 0.00s
+thread 'project_validate::prompt_lint::tests::a_name_counts_as_a_whole_path_segment_or_a_pickup_argument_never_a_bare_substring' (2289096) panicked at crates/loom-gateway/src/project_validate/prompt_lint/tests.rs:72:9:
+== m74 pickup-has-no-word-boundary  file=crates/loom-gateway/src/project_validate/prompt_lint.rs  filter=project_validate::prompt_lint
+-  after.chars().next().is_some_and(is_word) != name_ends_word
++  true
+m74 KILLED ran=6 failed=2
+test project_validate::prompt_lint::tests::a_name_counts_as_a_whole_path_segment_or_a_pickup_argument_never_a_bare_substring ... FAILED
+test project_validate::prompt_lint::tests::a_pickup_name_ending_in_a_non_word_character_needs_a_word_character_after_it ... FAILED
+test result: FAILED. 4 passed; 2 failed; 0 ignored; 0 measured; 354 filtered out; finished in 0.00s
+thread 'project_validate::prompt_lint::tests::a_name_counts_as_a_whole_path_segment_or_a_pickup_argument_never_a_bare_substring' (2289393) panicked at crates/loom-gateway/src/project_validate/prompt_lint/tests.rs:72:9:
+thread 'project_validate::prompt_lint::tests::a_pickup_name_ending_in_a_non_word_character_needs_a_word_character_after_it' (2289395) panicked at crates/loom-gateway/src/project_validate/prompt_lint/tests.rs:87:5:
+== m75 pickup-needs-no-space  file=crates/loom-gateway/src/project_validate/prompt_lint.rs  filter=project_validate::prompt_lint
+-  (1..=spaces).any(
++  (0..=spaces).any(
+m75 KILLED ran=6 failed=1
+test project_validate::prompt_lint::tests::a_name_counts_as_a_whole_path_segment_or_a_pickup_argument_never_a_bare_substring ... FAILED
+test result: FAILED. 5 passed; 1 failed; 0 ignored; 0 measured; 354 filtered out; finished in 0.00s
+thread 'project_validate::prompt_lint::tests::a_name_counts_as_a_whole_path_segment_or_a_pickup_argument_never_a_bare_substring' (2289690) panicked at crates/loom-gateway/src/project_validate/prompt_lint/tests.rs:72:9:
+== m76 an-empty-old-value-counts-as-changed  file=crates/loom-gateway/src/project_validate/prompt_lint.rs  filter=project_validate::prompt_lint
+-  !old.is_empty() && n != old
++  n != old
+m76 KILLED ran=6 failed=1
+test project_validate::prompt_lint::tests::only_a_field_that_really_changed_from_a_non_empty_value_is_linted ... FAILED
+test result: FAILED. 5 passed; 1 failed; 0 ignored; 0 measured; 354 filtered out; finished in 0.00s
+thread 'project_validate::prompt_lint::tests::only_a_field_that_really_changed_from_a_non_empty_value_is_linted' (2289992) panicked at crates/loom-gateway/src/project_validate/prompt_lint/tests.rs:105:5:
+== m77 paths-are-compared-without-slash-normalising  file=crates/loom-gateway/src/project_validate/prompt_lint.rs  filter=project_validate::prompt_lint
+-  to_slashes(prompt).contains(&to_slashes(old_path))
++  prompt.contains(old_path)
+m77 KILLED ran=6 failed=1
+test project_validate::prompt_lint::tests::a_path_matches_as_a_substring_with_either_slash_style ... FAILED
+test result: FAILED. 5 passed; 1 failed; 0 ignored; 0 measured; 354 filtered out; finished in 0.00s
+thread 'project_validate::prompt_lint::tests::a_path_matches_as_a_substring_with_either_slash_style' (2290354) panicked at crates/loom-gateway/src/project_validate/prompt_lint/tests.rs:95:5:
+  left: []
+ right: ["repoPath"]
+== control (unmutated): loom-contract worktree_keys  ran=2 failed=0
+== m78 a-task-key-is-any-length-from-twelve  file=crates/loom-contract/src/worktree_keys.rs  filter=worktree_keys
+-  key.len() == 12 &&
++  key.len() >= 12 &&
+m78 KILLED ran=2 failed=1
+test worktree_keys::tests::a_task_key_is_exactly_twelve_hex_digits_of_either_case ... FAILED
+test result: FAILED. 1 passed; 1 failed; 0 ignored; 0 measured; 88 filtered out; finished in 0.00s
+thread 'worktree_keys::tests::a_task_key_is_exactly_twelve_hex_digits_of_either_case' (2291411) panicked at crates/loom-contract/src/worktree_keys.rs:26:9:
+== m79 a-stale-suffix-needs-no-digits  file=crates/loom-contract/src/worktree_keys.rs  filter=worktree_keys
+-  !digits.is_empty() && 
++  
+m79 KILLED ran=2 failed=1
+test worktree_keys::tests::the_stale_suffix_needs_digits_at_the_very_end ... FAILED
+test result: FAILED. 1 passed; 1 failed; 0 ignored; 0 measured; 88 filtered out; finished in 0.00s
+thread 'worktree_keys::tests::the_stale_suffix_needs_digits_at_the_very_end' (2291699) panicked at crates/loom-contract/src/worktree_keys.rs:34:9:
+TREE AFTER
+tree-hash-1 (sha1 of git ls-files -s): b362b61b66d5a3c9ed38bb598d9e129bd6d37cd0
+tree-hash-2 (sha256 of sorted per-file sha256 of crates/**/*.rs): 0f4d514f2272deb49a4ad090a65ddbdf8c665392e038b5a796f27e540c3aa077
+EXIT=0

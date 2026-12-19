@@ -1,0 +1,15 @@
+sourceTree=db5dcbbde955283888dfa28ed5856374fa153f9b
+completeness=UNCHECKED, a --tree run has no request to plan from
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+linux-m00-control-identity	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=6878cac5f361e5c550805a05d2bf401d6c54a87b	run=unset.unset
+linux-m7810-seeded-platform-lead-prompt-carries-a-phase-sentence-r24	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=6878cac5f361e5c550805a05d2bf401d6c54a87b	run=unset.unset
+linux-m7811-seeded-platform-auditor-prompt-carries-a-phase-sentence-r24	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=6878cac5f361e5c550805a05d2bf401d6c54a87b	run=unset.unset
+linux-m7812-platform-prompt-migration-skips-its-marker-after-a-rewrite-r24	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=6878cac5f361e5c550805a05d2bf401d6c54a87b	run=unset.unset
+linux-m7813-first-sight-solo-landing-records-no-ledger-row-r24	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=6878cac5f361e5c550805a05d2bf401d6c54a87b	run=unset.unset
+linux-m7814-batch-reports-only-its-first-landed-candidate-r24	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=6878cac5f361e5c550805a05d2bf401d6c54a87b	run=unset.unset
+linux-m7815-branch-delete-after-a-landing-is-skipped-r24	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=6878cac5f361e5c550805a05d2bf401d6c54a87b	run=unset.unset
+linux-m7820-corrupt-legacy-companion-home-is-replaced-by-a-default-r24	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=6878cac5f361e5c550805a05d2bf401d6c54a87b	run=unset.unset
+linux-m7821-wrong-shape-legacy-companion-home-is-filled-with-defaults-r24	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=6878cac5f361e5c550805a05d2bf401d6c54a87b	run=unset.unset
+linux-m7822-boot-without-a-legacy-key-clears-the-companion-homes-r24	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=6878cac5f361e5c550805a05d2bf401d6c54a87b	run=unset.unset

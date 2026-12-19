@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=10421884KB min=2621440KB waited=0s at 2026-12-17T09:29:17.413Z
+OK   m8013-duplicate-report-does-not-exclude-reviewed-pairs-r25  exit=1  killed (rule-3 confirmed) by db-the-memory-duplicate-ticker-files-one-card-updates-it-in-place-keeps-a-closed-pairs-reviewed-and-resurfaces-an-edited-pair: x (4) a sweep with no note changed leaves the closed card as it was and files no new card (TS L4 reviewed pairs) -- expected [["7be1b977-b12c-4365-b93  52s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

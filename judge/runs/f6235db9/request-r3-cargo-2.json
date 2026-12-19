@@ -1,0 +1,23 @@
+{
+  "mode": "cargo",
+  "oses": ["windows", "linux"],
+  "packages": ["loom-session"],
+  "expectTests": [
+    "a_second_start_of_an_id_is_refused_before_any_write",
+    "a_resume_is_refused_for_a_spawn_in_flight_and_then_for_the_live_holder",
+    "an_ended_session_with_its_row_pending_holds_neither_its_task_nor_a_cap_slot",
+    "concurrent_starts_cannot_overshoot_the_cap",
+    "the_cap_and_the_task_claim_are_scoped_as_the_reference_scopes_them",
+    "the_checks_run_in_the_order_the_reference_runs_them_for_each_path",
+    "every_way_a_start_can_fail_or_be_abandoned_removes_its_files_and_frees_its_id",
+    "facts_run_after_the_slot_is_visible_and_a_refusal_there_frees_it",
+    "each_resume_path_judges_the_cap_and_the_claim_as_the_reference_does",
+    "a_full_cap_gives_way_to_a_refusal_of_the_claims_facts",
+    "a_recycles_starting_successor_and_its_live_predecessor_are_one_cap_seat",
+    "a_recycle_with_a_start_in_flight_and_another_live_holder_names_the_live_holder",
+    "an_abandoned_successful_start_releases_its_child_on_a_blocking_thread",
+    "a_resume_in_prepare_holds_its_own_cap_seat"
+  ],
+  "tag": "cargo-f6235db9-r3-2",
+  "retention_days": 7
+}

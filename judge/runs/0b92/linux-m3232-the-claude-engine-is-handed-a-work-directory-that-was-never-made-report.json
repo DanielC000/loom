@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m3232-the-claude-engine-is-handed-a-work-directory-that-was-never-made",
+  "firstPass": "killed",
+  "scenario": "pty-claude-engine-is-handed-its-projects-own-work-directory-which-exists-and-a-second-project-gets-another",
+  "check": "both directories exist on disk and they are two different ones -- expected [true,true,true] got [false,false,true]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "both directories exist on disk and they are two different ones -- expected [true,true,true] got [false,false,true]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "both directories exist on disk and they are two different ones -- expected [true,true,true] got [false,false,true]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "ee3611d263644912e9799a0a36bb614ac5633e46",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-13T21:36:09.231Z"
+ }
+]

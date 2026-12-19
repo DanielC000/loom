@@ -1,0 +1,13 @@
+diff --git a/crates/loom/src/rate_limit/watcher.rs b/crates/loom/src/rate_limit/watcher.rs
+index 281ee050d..952749744 100644
+--- a/crates/loom/src/rate_limit/watcher.rs
++++ b/crates/loom/src/rate_limit/watcher.rs
+@@ -91,7 +91,7 @@ impl<H: RateLimitHost + 'static> RateLimitWatcher<H> {
+     async fn resume(&self, id: &str, until: &str, role: Option<&str>, now_ms: f64) -> Result<(), StoreError> {
+         self.store.session_set_rate_limited_until(id.to_owned(), None, None).await?;
+         tracing::info!("[rate-limit-watcher] {id} resume reset={until}");
+-        let window_ms = self.recency_window_ms().await?;
++        let window_ms = 0.0;
+         let cap_at = self.store.session_loop_breaker_state(id.to_owned()).await?.and_then(|state| state.last_cap_at);
+         let cleared = self.clear_usage_record(id, now_ms, cap_at, window_ms).await;
+         self.host.resume_after_rate_limit(id).await;

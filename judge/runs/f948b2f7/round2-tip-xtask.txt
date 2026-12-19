@@ -1,0 +1,46 @@
+RAM-GATE FreePhysicalMemory=4146608KB min=524288KB waited=0s at 2026-12-15T15:49:57.850Z
+# MemAvailable=11131216kB min=6815744kB
+# source sha (git get-tar-commit-id of the uploaded archive): ae1c441f00b877aaca52b4443ddb0b94180e73ae
+# leg: xtask  args: 
+# rustc 1.99.0 (b940084d7 2026-09-28)
++ nice -n 10 cargo xtask ci
+xtask check: ok
+xtask ci: cargo check --locked --workspace: ok
+xtask ci: cargo check -p loom-gateway alone: ok
+xtask ci cargo steps: ok
+xtask ci: ok
+EXIT=0
+    Checking tokio v1.54.1
+    Checking sysinfo v0.40.5
+    Checking loom-contract v0.0.0 (<home>/loom-judge/r-f948b2f7-r11/tree/crates/loom-contract)
+    Checking loom-authz v0.0.0 (<home>/loom-judge/r-f948b2f7-r11/tree/crates/loom-authz)
+   Compiling loom v0.0.0 (<home>/loom-judge/r-f948b2f7-r11/tree/crates/loom)
+    Checking time-core v0.1.9
+    Checking num-conv v0.2.2
+    Checking deranged v0.5.9
+    Checking powerfmt v0.2.1
+    Checking pem v4.0.0
+    Checking xtask v0.0.0 (<home>/loom-judge/r-f948b2f7-r11/tree/xtask)
+    Checking time v0.3.55
+    Checking yasna v0.6.0
+    Checking rcgen v0.14.11
+    Checking loom-pty v0.0.0 (<home>/loom-judge/r-f948b2f7-r11/tree/crates/loom-pty)
+    Checking tokio-util v0.7.20
+    Checking tokio-stream v0.1.19
+    Checking hyper v1.12.0
+    Checking tokio-tungstenite v0.29.0
+    Checking tower v0.5.3
+    Checking tokio-rustls v0.26.6
+    Checking loom-store v0.0.0 (<home>/loom-judge/r-f948b2f7-r11/tree/crates/loom-store)
+    Checking loom-setup-host v0.0.0 (<home>/loom-judge/r-f948b2f7-r11/tree/crates/loom-setup-host)
+    Checking loom-keys v0.0.0 (<home>/loom-judge/r-f948b2f7-r11/tree/crates/loom-keys)
+    Checking loom-skills v0.0.0 (<home>/loom-judge/r-f948b2f7-r11/tree/crates/loom-skills)
+    Checking loom-engine v0.0.0 (<home>/loom-judge/r-f948b2f7-r11/tree/crates/loom-engine)
+    Checking loom-session v0.0.0 (<home>/loom-judge/r-f948b2f7-r11/tree/crates/loom-session)
+    Checking rmcp v3.10.0
+    Checking hyper-util v0.1.21
+    Checking axum v0.8.9
+    Checking loom-mcp v0.0.0 (<home>/loom-judge/r-f948b2f7-r11/tree/crates/loom-mcp)
+    Checking loom-gateway v0.0.0 (<home>/loom-judge/r-f948b2f7-r11/tree/crates/loom-gateway)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 25.86s
+EXIT=0

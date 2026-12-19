@@ -1,0 +1,13 @@
+diff --git a/crates/loom-gateway/src/gateway_token_routes.rs b/crates/loom-gateway/src/gateway_token_routes.rs
+index 99f878941..c21280331 100644
+--- a/crates/loom-gateway/src/gateway_token_routes.rs
++++ b/crates/loom-gateway/src/gateway_token_routes.rs
+@@ -59,7 +59,7 @@ pub async fn create(State(state): State<AppState>, headers: HeaderMap, body: axu
+     let name = match input.get("name") {
+         None => String::new(),
+         Some(Value::String(name)) => name.clone(),
+-        Some(_) => return invalid("name must be a string"),
++        Some(_) => return invalid("name must be text"),
+     };
+     let minted = match mint_credential(TokenKind::Gateway, None) {
+         Ok(minted) => minted,

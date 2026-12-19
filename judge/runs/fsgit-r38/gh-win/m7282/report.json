@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7282-batch-first-sight-ignores-a-rebind-to-another-repo-r38",
+  "firstPass": "killed",
+  "scenario": "merge-batch-first-sight-seeds-nothing-when-the-repopath-is-rebound-to-another-repo-while-the-gate-runs",
+  "check": "no watermark was seeded -- expected null got {\"branch\":\"master\",\"sha\":\"1709191745fde8dabad85f478605fd29ee430a5a\"}",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "no watermark was seeded -- expected null got {\"branch\":\"master\",\"sha\":\"262806e1edc9edf3bee8b61658ef089a64194fd1\"}",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "no watermark was seeded -- expected null got {\"branch\":\"master\",\"sha\":\"ed80974b8f9bca9e65ad8e7ce7a89ff7ab570e8e\"}",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "d80e4ca62a8f17fd7ea16d7d8633ac877a22859b",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-13T07:54:04.966Z"
+ }
+]

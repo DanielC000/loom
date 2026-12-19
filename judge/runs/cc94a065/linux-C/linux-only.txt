@@ -1,0 +1,722 @@
+RAM-GATE MemAvailable=10825408KB min=2621440KB waited=0s at 2026-12-10T04:54:37.972Z
+PASS  real tree: round files load without error
+PASS  real tree: every round row is already in b1-tests.tsv
+PASS  real tree: round rows are numerous enough to be the real corpus
+PASS  a tampered round note is reported as drift on exactly that test
+PASS  the later round of the same family wins, with its own row content
+PASS  the superseded earlier row is listed with old and new status and round
+PASS  a test whose rows disagree across two families is an error
+PASS  a later round number in another family does not override: it is still an error
+PASS  a b1-review row for a test a round owns is reported as shadowed
+PASS  real tree: no b1-review row is shadowed by a round
+PASS  a later round of one family that differs only in disposition supersedes the earlier row
+PASS  control: matching prompts by pid alone gives B the earlier engine's three prompts too
+PASS  a reused pid counts only the prompts after its own boot
+PASS  the earlier session keeps its own three prompts
+PASS  a resume of one session, a second boot under another pid, counts both engines in order
+PASS  a session with no boot has no prompts
+PASS  control: events matched by pid alone hand B the earlier engine's sleep and result
+PASS  eventsOfBoot gives B only its own result, and no sleep
+PASS  eventsOfBoot of A stops at the boot that reused its pid
+PASS  eventsOfSession keeps log order and each session's own events only
+PASS  a resumed session's events from both engines come back in order
+PASS  a boot the log does not hold, or none, has no events
+PASS  isBootOf is false for a non-boot record naming the id
+PASS  bareEscapes: an ESC alone in its chunk is bare even when the next chunk opens with [
+PASS  bareEscapes: an ESC followed by [ inside one chunk is a key sequence, not bare
+PASS  bareEscapes: a chunk-final ESC that shares its chunk and is followed by [ in the next chunk is a split key sequence
+PASS  bareEscapes: two ESC in two chunks count two, and a chunk with none counts none
+PASS  arrivedBefore: a needle that arrived before the event is true, and one that arrived after, absent or with the event absent is false
+PASS  rawInputOf: the stdin chunks are joined in arrival order, whatever other events sit between them
+PASS  rawInputOf: a needle split across two chunks is whole in the joined text
+PASS  rawInputOf: only stdin-raw events count, so a log with none, or none at all, is the empty string
+PASS  rawInputOf: the chunks are not reordered or deduplicated
+PASS  rawArrivalIndex: a needle whole inside one chunk is found at that chunk
+PASS  rawArrivalIndex: a needle split across two chunks, inside its first eight characters, is found where it starts
+PASS  rawArrivalIndex: a needle split across three chunks is found where it starts
+PASS  rawArrivalIndex: a needle split after its eighth character is found where it starts
+PASS  rawArrivalIndex: a tag sharing the needle's first eight characters that arrives first is not the needle
+PASS  rawArrivalIndex: a sharing tag alone, or only the needle's head, is absent
+PASS  rawArrivalIndex: an absent needle, and a log with no stdin, is -1
+PASS  rawArrivalIndex: the index counts every event, not only stdin chunks
+PASS  rawArrivalIndex: an empty needle is -1
+PASS  rawArrivalIndex: a repeated needle gives its first arrival
+PASS  arrivedBefore: a sharing tag that arrived before the event does not stand in for the needle that arrived after it
+PASS  arrivedBefore: a needle split across chunks that starts before the event and completes after it counts as arrived before
+PASS  sleeping: no sleep-start is false
+PASS  sleeping: a sleep-start with no sleep-end is true
+PASS  sleeping: a sleep-start followed by its sleep-end is false
+PASS  sleeping: a second sleep-start after an ended sleep is true again
+PASS  sleeping: an empty log is false
+PASS  typedLinesOf: text and Enter in separate chunks, merged into one chunk, or two lines merged all give the same lines
+PASS  typedLinesOf: bracketed-paste markers around each line, in their own chunks, are not part of the lines
+engine-events selftest: all checks passed
+ok   every hostile key is removed
+ok   every benign key survives
+ok   the input env is not mutated
+ok   the TS strip-list parity keys are removed
+skip win32 case-insensitive key check (not win32)
+ok   the daemon child keeps a scenario's explicit GIT_DIR / GIT_CONFIG_COUNT
+ok   the daemon child drops the host's copies of every other hostile key, incl. GIT_CONFIG_GLOBAL
+ok   the daemon child keeps benign host env
+ok   the daemon child drops the host's NODE_ENV but keeps a scenario's explicit one
+ok   control: a hostile GIT_DIR really redirects an unscrubbed git call
+ok   scrubProcessGitEnv removes them from process.env
+ok   a git call after the scrub targets its own cwd repo
+ok   the global gitconfig is pinned to an empty judge-owned file
+ok   a matching call is recorded as held
+ok   a call the rule does not match passes straight through while the held one waits
+ok   after the release file appears the held call runs the real git and exits 0
+ok   the held call was released by the file, not by its expiry
+ok   a once rule is consumed: the next matching call is not held
+ok   the shim is disarmed after its only rule was consumed
+
+all ok
+ok   two notes of one tag joined in one turn count two, where counting turns would say one
+ok   each note runs from its own tag onwards
+ok   a note of a different tag between them is not counted, and rides inside the first note
+ok   notes spread over separate turns count the same as when coalesced
+ok   a turn without the tag counts nothing
+ok   an empty list counts nothing
+ok   a duplicated note in one turn is counted twice
+ok   a message duplicated into one turn counts two by occurrence, where counting turns says one
+ok   occurrences add up across turns and a text that is absent counts nothing
+ok   a line of 9000 characters arrives whole
+ok   a written 0x7f (read by the fake as BS) erases one character each
+ok   a written 0x08 (read by the fake as DEL) erases one character each
+ok   Ctrl-U kills the line
+ok   an erase never reaches into a previous prompt
+ok   (setup) a turn that ignores SIGINT
+ok   an ignored Ctrl-C clears what was typed before it, and the text after it submits
+ok   one Ctrl-C byte is one interrupt
+ok   two Ctrl-C bytes in one chunk are two interrupts, the text between them is cleared
+ok   two Ctrl-C bytes in one chunk interrupt twice
+all fake-claude stdin checks passed
+start-retries selftest: ok
+teardown retry selftest green
+PASS  negative control: the old scrub leaks a name on these inputs
+PASS  scrubbed: at waitFor (file:///C:/Users/alice/.loom-worktrees/h1/rust-p
+PASS  scrubbed: at run (C:\Users\alice\.loom-worktrees\h1\rust-port\h2\judge
+PASS  scrubbed: at start (file:///C:/Users/alice/.loom-worktrees/h1/rust-por
+PASS  scrubbed: at start (/home/bob/work/loom/packages/daemon/.judge-mutant-
+PASS  scrubbed: ENOENT: no such file C:\Users\alice\AppData\Local\Temp\scrat
+PASS  scrubbed: cannot open /Users/carol/scratch/state.json
+PASS  a repo path keeps its repo-relative tail
+PASS  a mutant-copy frame keeps the copy dir name
+PASS  a path outside the repo becomes <path>
+PASS  null stays null and the result is capped at 200 chars
+PASS  a real kill is an assertion with its scenario and check
+PASS  a real boot crash is boot-failure
+PASS  a teardown leak (! line only) is inconclusive-teardown, not a kill
+PASS  a thrown scenario error (! line only, not a teardown one) stays other
+PASS  a run with no scenario FAIL line is null
+
+independent runner selftest green
+PASS  fixtures are real shapes: the stale-anchor output has a FAIL [STRICT] header and no scenario line
+PASS  fixtures are real shapes: the boot crash has a scenario FAIL line and a ! line only
+PASS  a real assertion kill (m335) is killed and ok
+PASS  a real assertion kill keeps its golden reason
+PASS  viaGolden: the real m335 kill counts
+PASS  viaGolden: a kill whose first failing check is not a golden is killed but not counted
+PASS  a real stale-anchor notes failure is NOT killed
+PASS  a real notes-selftest failure is NOT killed
+PASS  a real boot crash is NOT killed and is its own class
+PASS  a real boot crash with a shard prefix is NOT killed
+PASS  a boot-crash x line (daemon exited early) is NOT a kill
+PASS  a kill needs run.mjs's summary line
+PASS  exit 1 with empty output is NOT killed
+PASS  exit 2 (harness error) is NOT killed
+PASS  a red only by teardown (teardown: daemon sti) is inconclusive: not killed, not ok
+PASS  a red only by teardown (scenario left 2 fake) is inconclusive: not killed, not ok
+PASS  a teardown line beside a failed check is still a kill
+PASS  a thrown scenario error that also failed its teardown is NOT inconclusive
+PASS  a teardown-time daemon crash (fetch failed) is crash-or-error-only, never inconclusive
+PASS  a teardown line beside another error is NOT inconclusive
+PASS  exit 0 survives
+PASS  a control at exit 0 is ok, at exit 1 is not
+PASS  a noop at exit 0 is ok, at exit 1 with only a notes failure is not
+
+mutant verdict selftest green
+PASS  scrubbed: spelling #0 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #0
+PASS  scrubbed: spelling #1 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #1
+PASS  scrubbed: spelling #2 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #2
+PASS  scrubbed: spelling #3 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #3
+PASS  scrubbed: spelling #4 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #4
+PASS  scrubbed: spelling #5 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #5
+PASS  scrubbed: spelling #6 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #6
+PASS  scrubbed: spelling #7 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #7
+PASS  scrubbed: spelling #8 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #8
+PASS  scrubbed: spelling #9 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #9
+PASS  scrubbed: spelling #10 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #10
+PASS  scrubbed: spelling #11 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #11
+PASS  a POSIX home given as the home dir is scrubbed
+PASS  the placeholder replaces only the path
+PASS  text without the path is unchanged
+PASS  a longer user name sharing the prefix is not partly scrubbed
+PASS  a path at the end of a sentence still scrubs
+PASS  a differently cased spelling is scrubbed when case-insensitive
+PASS  a differently cased Windows-style spelling is scrubbed even when case-sensitive
+PASS  a differently cased POSIX spelling follows the case switch
+PASS  a regex metacharacter in the name is matched literally
+PASS  an empty home and user scrub nothing
+PASS  a German wsl.exe .wslconfig warning is scrubbed as text
+PASS  the same warning as UTF-8 bytes is scrubbed
+PASS  the same warning as UTF-16LE bytes is scrubbed
+PASS  the same warning as BOM-prefixed UTF-16LE bytes is scrubbed
+PASS  control: UTF-16LE bytes read as UTF-8 hide the path from a plain scrub
+PASS  an all-Cyrillic UTF-16LE line (no NUL byte) followed by a path line scrubs the path
+PASS  control: the earlier classifier mangles that path line into text the leak check flags
+PASS  a U+010A (`0a 01`) UTF-16LE line followed by a path line ends scrubbed or refused, never leaked
+PASS  a mixed line (UTF-8 bytes then UTF-16LE, odd parity) is scrubbed
+PASS  a UTF-8 line with a stray NUL inside the home path is scrubbed
+PASS  a UTF-8 line with a stray NUL ahead of it is scrubbed
+PASS  a multi-line UTF-16LE log scrubs every line and keeps their order
+PASS  a UTF-16LE line then a UTF-8 line then a UTF-16LE line each scrub
+PASS  a BOM line with no NUL byte and a character holding `0a` (U+040A) stays one line, the next line scrubs
+PASS  an unterminated BOM line with no NUL byte decodes as UTF-16LE
+PASS  CRLF in UTF-8 and in UTF-16LE is kept
+PASS  an odd trailing byte after a UTF-16LE line, and after an unterminated one, is kept and nothing leaks
+PASS  an empty buffer scrubs to an empty string
+PASS  control (leak check): flags the plain path, the NUL-interleaved path, the byte-swapped path and a bare user name
+PASS  the leak check passes scrubbed text, a user name glued to letters and unrelated CJK
+PASS  the leak check refuses a user name glued to digits only (a collapsed ls -l column)
+PASS  text that still leaks is withheld and replaced by one SCRUB-REFUSED line naming nothing
+PASS  the public hosted-runner user: its home path is scrubbed, the repo file runner.mjs is not a leak, so a stack line naming it is kept
+PASS  control: a real user's bare name is still refused, and the hosted-runner home path alone is still a leak
+PASS  a short-name profile path is scrubbed (native)
+PASS  a short-name profile path is scrubbed (lower case, forward slash, ~12)
+PASS  a short-name profile path is scrubbed (escaped, MSYS, WSL, URL-encoded)
+PASS  a short-name profile path on a drive other than the profile's is scrubbed too (D:, /mnt/e, MSYS)
+PASS  a short name is left alone off Windows
+PASS  another profile's short name is left alone
+PASS  an 8.3-safe name gets no short form
+PASS  a short name followed by a name character is not scrubbed
+PASS  WSL: a /mnt/c/Users/<windows user> path in WSL-side output is scrubbed
+PASS  WSL: an upper-case C:\USERS\<WINDOWS USER> path is scrubbed with ci off
+PASS  WSL: the Linux user's /home path is still scrubbed, case-sensitively
+PASS  WSL: a /mnt/c/users/<windows user> path in any case is scrubbed
+PASS  WSL: an 8.3 short form of a long Windows user name is scrubbed
+PASS  WSL: the fixture phrase with the Linux user's bare name is NOT refused
+PASS  WSL: the Windows user's bare name IS refused
+PASS  WSL: a /mnt/c/Users line and an upper-case C:\USERS line pass the checked scrub, scrubbed
+PASS  control: a scrubber that only knows the Linux user leaves the Windows-side path in WSL output
+PASS  WSL: a Windows path whose user could not be derived is a name-free SCRUB-WARNING
+PASS  WSL identity: the user and profile come from cmd.exe output
+PASS  WSL identity: a profile folder that differs from the user name adds both, on its own drive
+PASS  WSL identity: unexpanded %VARS% and no output derive nothing, never a bogus name
+PASS  WSL identity: a WSLENV USERPROFILE (Windows or /mnt form) and JUDGE_SCRUB_EXTRA_USERS fill in when cmd.exe gave nothing
+PASS  WSL cmd.exe: a non-ASCII user name comes back from `/u` UTF-16LE output exactly
+PASS  WSL cmd.exe: the query names both %USERNAME% and %USERPROFILE%, so a profile folder that differs from the user is found
+PASS  WSL: resolveScrubOpts derives the Windows user through its `run` seam, and that user's non-ASCII paths are then scrubbed
+PASS  WSL: a Cyrillic Windows user is derived and scrubbed the same way
+PASS  WSL: OEM-encoded cmd.exe output (CP850 "José", CP866 Cyrillic) is rejected by the decoder, not decoded into a wrong name
+PASS  WSL: a rejected decode ends in the name-free SCRUB-WARNING, never a wrong name, and the non-ASCII path is not scrubbed
+PASS  WSL identity: a name holding U+FFFD or a control character is rejected, falling back to the next source
+PASS  decoder: UTF-16LE with a BOM is accepted, an odd-length or unterminated buffer is not
+PASS  WSL: the cmd.exe query runs `/u`
+SKIP  WSL live: resolveScrubOpts derivation (not WSL, or no interop)
+PASS  a path split across two lines (UTF-8, LF and CRLF) is refused
+PASS  a path split across two lines in UTF-16LE (NUL-stripped view) is refused
+PASS  control: the same split names without the user are not refused
+PASS  control (non-Latin user): the plain view finds the path, and a clean buffer is not flagged
+PASS  a non-Latin user's UTF-16LE path at an ODD byte offset is found (only the offset-1 views can)
+PASS  a non-Latin user's byte-swapped UTF-16 path is found (only the swapped views can)
+PASS  a non-Latin user's byte-swapped path at an odd offset is found (needs both)
+PASS  control: a per-chunk scrub leaks a path split across chunk boundaries
+PASS  a path split across chunk boundaries is scrubbed, because lines are re-assembled first
+PASS  run.mjs: ran to its normal end with real scrubbing
+PASS  run.mjs: no spelling of the home path survives
+PASS  run.mjs: a placeholder stands in for the path
+PASS  control (run.mjs): with the scrubber stubbed out the same run leaks, so the clean result above could have failed
+PASS  run-chunk.mjs: ran to its normal end with real scrubbing
+PASS  run-chunk.mjs: no spelling of the home path survives
+PASS  run-chunk.mjs: a placeholder stands in for the path
+PASS  control (run-chunk.mjs): with the scrubber stubbed out the same run leaks, so the clean result above could have failed
+PASS  a synchronous throw: ran to its normal end with real scrubbing
+PASS  a synchronous throw: no spelling of the home path survives
+PASS  a synchronous throw: a placeholder stands in for the path
+PASS  control (a synchronous throw): with the scrubber stubbed out the same run leaks, so the clean result above could have failed
+PASS  an unhandled rejection: ran to its normal end with real scrubbing
+PASS  an unhandled rejection: no spelling of the home path survives
+PASS  an unhandled rejection: a placeholder stands in for the path
+PASS  control (an unhandled rejection): with the scrubber stubbed out the same run leaks, so the clean result above could have failed
+PASS  run-mutants.mjs (stdout): ran to its normal end with real scrubbing
+PASS  run-mutants.mjs (stdout): no spelling of the home path survives
+PASS  run-mutants.mjs (stdout): a placeholder stands in for the path
+PASS  control (run-mutants.mjs (stdout)): with the scrubber stubbed out the same run leaks, so the clean result above could have failed
+PASS  run-mutants.mjs (log file): ran to its normal end with real scrubbing
+PASS  run-mutants.mjs (log file): no spelling of the home path survives
+PASS  run-mutants.mjs (log file): a placeholder stands in for the path
+PASS  control (run-mutants.mjs (log file)): with the scrubber stubbed out the same run leaks, so the clean result above could have failed
+PASS  run.mjs: ssh's known-hosts warning is refused at the writer and does not survive
+PASS  control (run.mjs): with the scrubber stubbed out the warning does reach the output
+PASS  run-chunk.mjs: ssh's known-hosts warning is refused at the writer and does not survive
+PASS  control (run-chunk.mjs): with the scrubber stubbed out the warning does reach the output
+PASS  run-mutants.mjs (log file): ssh's known-hosts warning is refused at the writer and does not survive
+PASS  control (run-mutants.mjs (log file)): with the scrubber stubbed out the warning does reach the output
+PASS  scrubOwnOutput called twice prints a fatal trace once
+PASS  a Buffer write passes through byte-exact and unscrubbed
+PASS  every leaked line keeps its marker and tail after scrubbing (run.mjs)
+PASS  wsl.exe is asked for the user and home, stdin ignored and stderr dropped, bounded
+PASS  WSL user: UTF-8 output derives the home
+PASS  WSL user: UTF-16LE (BOM, CRLF) output derives the same home
+PASS  WSL user: a non-/home HOME is kept next to the /home/<user> form
+PASS  WSL user: a garbled name (U+FFFD or a control character) derives nothing: state failed
+PASS  WSL user: no wsl.exe (ENOENT) is absent, a non-zero exit or empty output is failed
+PASS  WSL user: JUDGE_SCRUB_EXTRA_HOMES adds absolute paths and drops the rest
+PASS  WSL user: derived homes and the explicit list merge without duplicates
+PASS  WSL home: every path spelling is scrubbed on the Windows side
+PASS  WSL home: a path is replaced, its tail kept; a longer user name sharing the prefix is left alone
+PASS  WSL home: a line reaching the checked scrub as UTF-8 and as UTF-16LE is scrubbed
+PASS  WSL home: a path broken across two lines is refused (the joined-lines view)
+PASS  WSL home: the bare name is NOT refused, in text, UTF-16LE or a longer word
+PASS  control: without the derived home the same Windows-side line leaks and is not refused
+PASS  WSL home: only a /home/ mention triggers the query, once, in any encoding
+PASS  WSL home: a failed derivation gives a name-free SCRUB-WARNING, an absent wsl.exe none
+PASS  WSL home: no warning without a /home/ mention, whatever wsl.exe would say
+PASS  WSL home: the derivation is memoized per process
+PASS  separator spelling (derived home): /home\fakewsl\x is scrubbed, never refused
+PASS  separator spelling (derived home): /home\fakewsl\x is flagged by the leak check
+PASS  separator spelling (derived home): \home/fakewsl/x is scrubbed, never refused
+PASS  separator spelling (derived home): \home/fakewsl/x is flagged by the leak check
+PASS  separator spelling (derived home): /home//fakewsl/x is scrubbed, never refused
+PASS  separator spelling (derived home): /home//fakewsl/x is flagged by the leak check
+PASS  separator spelling (derived home): /home/./fakewsl/x is scrubbed, never refused
+PASS  separator spelling (derived home): /home/./fakewsl/x is flagged by the leak check
+PASS  separator spelling (derived home): \/home\/fakewsl\/x is scrubbed, never refused
+PASS  separator spelling (derived home): \/home\/fakewsl\/x is flagged by the leak check
+PASS  separator spelling (derived home): \\home\\fakewsl\\x is scrubbed, never refused
+PASS  separator spelling (derived home): \\home\\fakewsl\\x is flagged by the leak check
+PASS  separator spelling (derived home): \home\.\fakewsl\x is scrubbed, never refused
+PASS  separator spelling (derived home): \home\.\fakewsl\x is flagged by the leak check
+PASS  separator spelling (derived home): %2Fhome/fakewsl/x is scrubbed, never refused
+PASS  separator spelling (derived home): %2Fhome/fakewsl/x is flagged by the leak check
+PASS  separator spelling (derived home): /home%2Ffakewsl/x is scrubbed, never refused
+PASS  separator spelling (derived home): /home%2Ffakewsl/x is flagged by the leak check
+PASS  separator spelling (derived home): %2Fhome%5Cfakewsl/x is scrubbed, never refused
+PASS  separator spelling (derived home): %2Fhome%5Cfakewsl/x is flagged by the leak check
+PASS  separator spelling (derived home): %2fhome%2ffakewsl%2fx is scrubbed, never refused
+PASS  separator spelling (derived home): %2fhome%2ffakewsl%2fx is flagged by the leak check
+PASS  separator spelling (derived home): \\wsl$\Ubuntu\home\fakewsl\x is scrubbed, never refused
+PASS  separator spelling (derived home): \\wsl$\Ubuntu\home\fakewsl\x is flagged by the leak check
+PASS  separator spelling (derived home): \\wsl.localhost\Ubuntu\home\fakewsl\x is scrubbed, never refused
+PASS  separator spelling (derived home): \\wsl.localhost\Ubuntu\home\fakewsl\x is flagged by the leak check
+PASS  separator spelling (derived home): //wsl.localhost/Ubuntu/home/fakewsl/x is scrubbed, never refused
+PASS  separator spelling (derived home): //wsl.localhost/Ubuntu/home/fakewsl/x is flagged by the leak check
+PASS  separator spelling (derived home): //wsl$/Ubuntu/home/fakewsl/x is scrubbed, never refused
+PASS  separator spelling (derived home): //wsl$/Ubuntu/home/fakewsl/x is flagged by the leak check
+PASS  separator spelling (derived home): \\wsl.localhost\Ubuntu/home\fakewsl/x is scrubbed, never refused
+PASS  separator spelling (derived home): \\wsl.localhost\Ubuntu/home\fakewsl/x is flagged by the leak check
+PASS  separator spelling (derived home): the trigger sees every shape, so the query runs
+PASS  separator spelling (derived home): a longer user name, another user and the bare name are left alone
+PASS  separator spelling (WSL host): /home\fakewsl\x is scrubbed, never refused
+PASS  separator spelling (WSL host): /home\fakewsl\x is flagged by the leak check
+PASS  separator spelling (WSL host): \home/fakewsl/x is scrubbed, never refused
+PASS  separator spelling (WSL host): \home/fakewsl/x is flagged by the leak check
+PASS  separator spelling (WSL host): /home//fakewsl/x is scrubbed, never refused
+PASS  separator spelling (WSL host): /home//fakewsl/x is flagged by the leak check
+PASS  separator spelling (WSL host): /home/./fakewsl/x is scrubbed, never refused
+PASS  separator spelling (WSL host): /home/./fakewsl/x is flagged by the leak check
+PASS  separator spelling (WSL host): \/home\/fakewsl\/x is scrubbed, never refused
+PASS  separator spelling (WSL host): \/home\/fakewsl\/x is flagged by the leak check
+PASS  separator spelling (WSL host): \\home\\fakewsl\\x is scrubbed, never refused
+PASS  separator spelling (WSL host): \\home\\fakewsl\\x is flagged by the leak check
+PASS  separator spelling (WSL host): \home\.\fakewsl\x is scrubbed, never refused
+PASS  separator spelling (WSL host): \home\.\fakewsl\x is flagged by the leak check
+PASS  separator spelling (WSL host): %2Fhome/fakewsl/x is scrubbed, never refused
+PASS  separator spelling (WSL host): %2Fhome/fakewsl/x is flagged by the leak check
+PASS  separator spelling (WSL host): /home%2Ffakewsl/x is scrubbed, never refused
+PASS  separator spelling (WSL host): /home%2Ffakewsl/x is flagged by the leak check
+PASS  separator spelling (WSL host): %2Fhome%5Cfakewsl/x is scrubbed, never refused
+PASS  separator spelling (WSL host): %2Fhome%5Cfakewsl/x is flagged by the leak check
+PASS  separator spelling (WSL host): %2fhome%2ffakewsl%2fx is scrubbed, never refused
+PASS  separator spelling (WSL host): %2fhome%2ffakewsl%2fx is flagged by the leak check
+PASS  separator spelling (WSL host): \\wsl$\Ubuntu\home\fakewsl\x is scrubbed, never refused
+PASS  separator spelling (WSL host): \\wsl$\Ubuntu\home\fakewsl\x is flagged by the leak check
+PASS  separator spelling (WSL host): \\wsl.localhost\Ubuntu\home\fakewsl\x is scrubbed, never refused
+PASS  separator spelling (WSL host): \\wsl.localhost\Ubuntu\home\fakewsl\x is flagged by the leak check
+PASS  separator spelling (WSL host): //wsl.localhost/Ubuntu/home/fakewsl/x is scrubbed, never refused
+PASS  separator spelling (WSL host): //wsl.localhost/Ubuntu/home/fakewsl/x is flagged by the leak check
+PASS  separator spelling (WSL host): //wsl$/Ubuntu/home/fakewsl/x is scrubbed, never refused
+PASS  separator spelling (WSL host): //wsl$/Ubuntu/home/fakewsl/x is flagged by the leak check
+PASS  separator spelling (WSL host): \\wsl.localhost\Ubuntu/home\fakewsl/x is scrubbed, never refused
+PASS  separator spelling (WSL host): \\wsl.localhost\Ubuntu/home\fakewsl/x is flagged by the leak check
+PASS  separator spelling (WSL host): the trigger sees every shape, so the query runs
+PASS  separator spelling (WSL host): a longer user name, another user and the bare name are left alone
+PASS  separator spelling: a path split across two lines is still refused
+PASS  mixed-separator Windows paths never leak (scrubbed or refused)
+PASS  WSL host: UNC and mixed Windows-side paths for the Windows user never leak
+PASS  an explicit JUDGE_WSL_EXE that does not exist is an absent wsl.exe, which draws no warning
+PASS  the memoized derivation honours the env it is given, not process.env
+PASS  WSL home: scrub-log.mjs warns, name-free, when its query fails (a node stand-in that exits 1 as wsl.exe) and still scrubs an explicit home
+PASS  WSL distro probe: a listed distro counts, in UTF-16LE and UTF-8; the Docker Desktop helper distros do not
+PASS  WSL distro probe: the inbox stub (non-zero exit, or empty output), a missing exe and a timeout count none
+SKIP  WSL live: wsl.exe derivation (not Windows, or no WSL distro installed)
+PASS  a golden recorded from home-path-bearing values holds no spelling of the home path
+PASS  a golden shows the placeholder where the home path was
+PASS  control (golden): with the scrubber stubbed out the same write leaks
+PASS  the mcp-conformance log is written through scrubHome (source check, not a run)
+PASS  the label-length guard finds a literal label over the cap and its line, and passes one at the cap
+PASS  a NEW over-cap label is red, naming file, line and label
+PASS  an allowlisted over-cap label is green
+PASS  a STALE allowlist entry (label edited, or now within the cap) is red
+PASS  a multi-line over-cap template label measures and keys the same as CRLF and as LF
+PASS  scrubCheck keeps a 202-char label whole and cuts only the detail
+PASS  scrubCheck passes null through and keeps a detail-less label whole
+PASS  live line scrub: a clean line passes byte-identical
+PASS  live line scrub: a leaking line becomes the marker, keeping its terminator
+PASS  live line scrub: only the leaking line of a multi-line string is replaced
+PASS  live line scrub: a scrubbable path is scrubbed, not refused
+PASS  live line scrub: pipe
+PASS  control: the mutant differs from the real module
+PASS  mutant (leak check removed): every leaking-line case fails, so the selftest could fail
+PASS  mutant (leak check removed): the clean-line case still passes, so the leak cases are what discriminate
+PASS  scrubOwnOutput: the leaking line is replaced, the others kept, and the exit code is unchanged
+PASS  a refused check line keeps its indent and status token, so the mutant classifier still sees it
+PASS  a failed WSL home query warns exactly once on stderr across many lines
+PASS  an IPv4 address in extra hosts is scrubbed to a placeholder, bounded by digits and dots only
+PASS  an address glued to a word is also a leak when left unscrubbed
+PASS  an IPv6 address matches in the spelling it was given, bounded by hex digits and colons, and its other spelling is a recorded limitation
+PASS  a malformed JUDGE_SCRUB_EXTRA_HOSTS (space separated, semicolons, an invalid entry) is refused, naming a count and no value
+PASS  control: a well-formed, blank or unset JUDGE_SCRUB_EXTRA_HOSTS is not refused
+PASS  an all-numeric token that is no IP address (a top-level domain is never numeric) and a 0x-prefixed one are refused; real addresses and names are not
+PASS  a trailing-dot host is not an entry the list accepts (ssh -G's own trailing dot is dropped by remoteHosts instead)
+PASS  gated-run.mjs refuses a malformed JUDGE_SCRUB_EXTRA_HOSTS with exit 2, writing no log and not echoing the value
+PASS  scrub-log.mjs refuses a malformed JUDGE_SCRUB_EXTRA_HOSTS with exit 2, writing no log and not echoing the value
+PASS  the refusal marker names what survived by category, never the value
+PASS  a host name is matched case-insensitively, and not inside a longer name
+PASS  control: with no extra hosts the address is neither scrubbed nor refused
+PASS  an address left in text is a leak, in UTF-8, UTF-16LE and byte-swapped UTF-16
+PASS  scrubChecked scrubs an address and does not refuse it
+PASS  extraHosts keeps IPv4, IPv6 and names, lower-cased, and drops blanks and values with spaces
+PASS  an IPv6 address is scrubbed like an IPv4 one
+PASS  the known-hosts warning naming an RFC 5737 address is refused with no extra hosts configured
+PASS  the known-hosts warning naming another address is refused with no extra hosts configured
+PASS  the known-hosts warning naming a host name is refused with no extra hosts configured
+PASS  the known-hosts warning naming an IPv6 address is refused with no extra hosts configured
+PASS  a refused file is replaced by the marker and carries neither the address nor the warning
+PASS  a live line carrying the warning becomes the marker, its neighbours kept
+PASS  the warning in UTF-16LE bytes is refused too
+PASS  lines that merely contain 'added' or 'permanently' are not refused
+PASS  loopback, any-address, documentation and private-range literals are NOT refused (a bare-literal layer was rejected: committed fixtures hold them, and a refusal ends a whole gated-run leg)
+PASS  pin: a bare user name in an ls -l owner column is refused whole-word, glued to digits too, and a longer name is not
+PASS  scrubOwnOutput (run.mjs, run-chunk.mjs): an address is scrubbed from the env, the warning line is refused, the rest kept
+PASS  pipeScrubbed (the run-chunk stream): an address and a warning split across chunks are scrubbed and refused
+PASS  scrub-log: an address from the env is scrubbed and exits 0
+PASS  scrub-log: a file with the warning (no hosts configured) is replaced by the marker and exits 1
+PASS  scrub-log --remote: the address comes from `ssh -G` (a stub), not from the environment
+PASS  scrub-log --remote: an unconfigured alias (ssh echoes it back) adds nothing to scrub and does not fail
+PASS  scrub-log --remote: the login user (id -un over ssh) and ssh -G's user are replaced by <user> as whole words, a longer word is kept
+PASS  scrub-log --remote: ssh could not run the login probe: refused with exit 2, the file untouched
+PASS  scrub-log --remote: the probe answered a banner: refused with exit 2, the file untouched
+PASS  scrub-log: JUDGE_SCRUB_BARE_NAMES alone replaces that name, and nothing derived is added
+PASS  scrub-log: a malformed JUDGE_SCRUB_BARE_NAMES is refused with exit 2, the file untouched and the value not echoed
+PASS  scrub-log --remote: when `ssh -G` fails the run is refused with exit 2 and the file is untouched
+PASS  a configured user name is replaced by <user> as a whole word in any case; a longer word and a name glued to letters are kept
+PASS  a configured user name glued to digits (a collapsed ls -l column) is replaced
+PASS  a configured user name inside a home path is replaced by <home> first, and the replacement text is no leak
+PASS  a configured user name that survives scrubbing is refused: split across two lines, and left by a scrubber that missed it
+PASS  a configured user name in UTF-16LE bytes is decoded, replaced and kept
+PASS  the refusal marker names a category, never the name
+PASS  the Windows user words keep their refuse-only behaviour: the bare name is refused, not replaced
+PASS  no configured user name: nothing is replaced or refused
+PASS  extraBareNames: lower-cased, de-duplicated; an entry under three characters, with a space or a path character is dropped
+PASS  resolveScrubOpts reads JUDGE_SCRUB_BARE_NAMES by default and lets an explicit bareNames win
+PASS  a configured name with a regex metacharacter is matched literally: `a.b` scrubs `a.b` and keeps `axb`
+PASS  a configured name with an unbalanced parenthesis does not throw and is scrubbed: `j(k`
+PASS  isBareName refuses a name made only of the letters a-f in any case (it would match inside a hex sha), through the exit-2 refusal, never echoed; extraBareNames drops it
+PASS  mangledBareNames: a space or semicolon separated list, a path and a name under three characters are refused, never echoed; a good list and none pass
+PASS  control (m4953 host pattern not used for scrubbing): the mutant differs from the real module
+PASS  mutant m4953 (host pattern dropped from the scrub): the address survives scrubbing
+PASS  control (m4954 host pattern not used for refusing): the mutant differs from the real module
+PASS  mutant m4954 (host pattern dropped from the leak check): an address left in text is no longer a leak
+PASS  control (m4955 known-hosts warning not refused): the mutant differs from the real module
+PASS  mutant m4955 (warning shape dropped from the leak check): the warning is no longer refused
+PASS  control (m4956 extra hosts not read from the env): the mutant differs from the real module
+PASS  mutant m4956 (JUDGE_SCRUB_EXTRA_HOSTS ignored): the env address is no longer scrubbed
+PASS  control (m4957 host token boundary dropped): the mutant differs from the real module
+PASS  mutant m4957 (trailing boundary dropped): 192.0.2.70 is half-scrubbed
+PASS  control (m4968 malformed hosts not refused): the mutant differs from the real module
+PASS  mutant m4968 (malformed list not refused): a space separated list passes silently
+PASS  control (m5052 numeric non-IP token accepted): the mutant differs from the real module
+PASS  mutant m5052 (numeric rule dropped): 192.0.2.999 is accepted as a host
+PASS  control (m5054 0x token accepted): the mutant differs from the real module
+PASS  mutant m5054 (0x rule dropped): 0x7f000001 is accepted as a host
+PASS  control (m4969 old word boundaries for an IPv4 address): the mutant differs from the real module
+PASS  mutant m4969 (word boundaries again): an address glued to a word survives scrubbing and is no leak
+scrub selftest ok
+PASS  the helpers satisfy every case
+PASS  a variant that calls the mutating tool again is caught (15 cases fail)
+PASS  a batch-only re-caller is caught by the batch cases alone
+PASS  a solo-only re-caller is caught by the solo cases alone
+PASS  a variant that ignores the op id gate_status names is caught
+PASS  callSettled, callUntilSettled and batchResultOfLanded satisfy every case
+PASS  the old callSettled (a second call after a pending answer) is caught by the callSettled cases alone
+PASS  a batch reader that replays any settled verdict is caught by the landed cases alone
+PASS  a callUntilSettled that calls again after a pending answer is caught by the until cases alone
+PASS  soloCallUntilSettled satisfies every case
+PASS  synthetic: helper, wrapper and label-less sites; comment and helper bodies skipped
+PASS  synthetic: labels are the leading literal
+PASS  note grammar: asserted and not asserted ranges
+PASS  note grammar: a keyword that does not start a clause counts for nothing
+PASS  note grammar: unparseable range text is an error, not dropped
+PASS  note grammar: a nested parenthesis is dropped whole
+PASS  note grammar: a semicolon and a sentence stop inside a parenthesis do not split the clause
+PASS  note grammar: a semicolon after the closing parenthesis still splits
+PASS  note grammar: an unclosed parenthesis is a loud error
+PASS  note grammar: a stray closing parenthesis is a loud error
+PASS  note grammar: parentheses closed in the wrong order are a loud error
+PASS  a fully pinned row that lists a not-asserted line is a contradiction
+PASS  a pinned in part row may list not-asserted lines
+PASS  real worker-spawn-held-guard: its six sites are extracted
+PASS  real worker-spawn-held-guard: a note with the TS (4) site omitted is flagged at exactly that line (round 1 finding)
+PASS  real worker-spawn-held-guard: the accounted note is clean
+PASS  real worker-spawn-held-guard: a prose-only note is flagged on every site
+PASS  real worker-spawn-agent-name: the foreign-name (4') site left out is flagged (round 1 overclaim)
+PASS  real connections-redact-variants: the probe lines round 2 named are all extracted sites
+PASS  real connections-redact-variants: a note naming only the first sites flags the later probes (round 2 finding)
+PASS  real operational-home-manager-profile-guard: the ancestor (A1) and exact (A1-exact) sites are both extracted
+PASS  real operational-home-manager-profile-guard: leaving the ancestor case out of the note is flagged
+PASS  committed round 1 rows that carry accounting are clean
+PASS  per-family strict-from: mcp and db round 1 are info only, round 2 is strict
+PASS  per-family strict-from: rest round 1 and any unknown family are strict from round 1
+PASS  checkFiles defaults: the committed mcp and db round 1 rows are info only
+PASS  --strict-from override applies to every file
+PASS  over-wide Asserted range: endpoints that are not sites are errors
+PASS  over-wide Not asserted range is an error too
+PASS  a range covers only the sites inside it (L101-L107 leaves L113, L116, L122)
+PASS  a listed line that is not a site is an error
+PASS  a site on both lists is flagged
+PASS  zero-site row fails
+PASS  the failed++ counter shape extracts sites from workspace-trust-dialog-signature.mjs
+PASS  the failed++ counter shape extracts sites from powershell-env.mjs
+PASS  a wrapper with a prefixed label template is a helper: its calls are the sites
+PASS  real ws-fleet-questions-signal: the expectSignal calls are sites (L128-L142 included)
+PASS  a named node:assert import is a helper
+PASS  end to end: a strict row with no anchor exits 1 naming the re-anchor step
+PASS  end to end: --anchor records the sha and the clean row then exits 0
+PASS  end to end: an anchor at another reference sha is STALE and fails a strict row
+PASS  end to end: the same stale row is only information in a non-strict round
+PASS  end to end: an incomplete strict row exits 1 and names its unaccounted sites
+PASS  end to end: --strict-from NaN is a usage error
+PASS  end to end: a b1 tsv that is not a round file is named, not skipped silently
+PASS  rust: a valid clause naming a real test accounts for its lines (positive control)
+PASS  rust: async fn, #[tokio::test(args)] and attributes and doc comments between are accepted; two refs and Asserted: mix
+PASS  rust: a covered-by-crate row with a valid clause is accepted
+PASS  rust: the prefix trap — naming `foo_ba` when only `foo_bar` exists is refused
+PASS  rust: a nonexistent test fn is refused, and the error names the missing fn
+PASS  rust: a real test file outside crates/ is refused
+PASS  rust: a nonexistent file is refused
+PASS  rust: a path outside crates/ is refused
+PASS  rust: a fn with no #[test] above it is refused
+PASS  rust: an #[ignore]d test is refused
+PASS  rust: a real test still leaves an unaccounted assertion refused
+PASS  rust: a covered-by-crate row with no Rust clause is refused
+PASS  rust: a Rust clause with an unparseable range is an error
+PASS  rust: a #[cfg(windows)] test is refused
+PASS  rust: a #[cfg_attr(..)] test is refused
+PASS  rust: #[cfg(test)] is accepted
+PASS  rust: a test inside an inline #[cfg(feature)] mod is refused, and the test after the mod is accepted
+PASS  rust: a file-level #![cfg(unix)] is refused
+PASS  rust: a file its parent declares under #[cfg(windows)] mod is refused
+PASS  rust: a file declared under #[cfg(test)] mod is accepted
+PASS  rust: an orphan file no `mod` declares is refused
+PASS  rust: a file reached through nested/mod.rs is accepted
+PASS  rust: a covered-by-crate row naming scenarios is refused
+PASS  rust: a non-pinned covered-by-crate row is refused (checkRowValues)
+PASS  rust: a pinned covered-by-crate row is accepted (checkRowValues)
+PASS  rust: #![cfg(test)] file is accepted
+PASS  rust: cfg(any(test, ..)) is accepted; cfg(all(test, ..)) and cfg(not(test)) are refused
+PASS  rust: a one-line #[tokio::test(..)] #[cfg(windows)] is refused
+PASS  rust: a cfg above a // comment line or a blank line is still seen
+PASS  rust: a cfg above a // comment above `mod x;` in the parent is seen
+PASS  rust: mod r#type; reaches type.rs (accepted)
+PASS  rust: a test inside #[cfg(windows)] mod r#gated {..} is refused
+PASS  rust: a `mod x;` indented inside an inline mod does not declare src/x.rs
+PASS  rust: a tests/ directory under src/ is an ordinary module dir: an orphan there is refused
+PASS  rust: a src/**/tests/<n>.rs declared through tests.rs is accepted
+PASS  rust: src/wt/tests/mod.rs under a #[cfg(windows)] mod wt; is refused
+PASS  rust: src/bin/<n>.rs and src/bin/<n>/main.rs are roots (accepted)
+PASS  rust: a top-level integration test crates/x/tests/a.rs is accepted
+PASS  rust: tests/common/mod.rs declared by `mod common;` in tests/a.rs is accepted; an undeclared tests/loose/mod.rs is refused
+PASS  rust: tests/<n>/main.rs is a root
+PASS  rust: a #![cfg(windows)] PARENT file refuses a test in its child
+PASS  rust: a #![cfg(windows)] tests/w.rs refuses tests/wcommon/mod.rs
+PASS  rust: a #![cfg(windows)] crate lib.rs refuses everything below it
+PASS  rust: a trailing comment after a cfg attribute does not hide the gate
+PASS  rust: a /* */ line between a cfg attribute and the item does not hide the gate
+PASS  rust: a multi-line #[cfg(\n windows \n)] is read as a gate
+PASS  rust: a multi-line #[cfg(\n test \n)] is accepted
+PASS  rust: a cfg attribute the tool cannot parse is a gate
+PASS  rust: a multi-line cfg on the `mod x;` line in the parent is a gate
+PASS  rust: a column-0 `mod o;` inside a block comment is no declaration
+PASS  rust: a column-0 `mod o;` inside a multi-line string is no declaration
+PASS  rust: a column-0 `mod o;` inside a multi-line raw string is no declaration
+PASS  rust: an unindented `mod o;` inside an inline mod is no declaration
+PASS  rust: a lint-only #![cfg_attr(test, allow(..))] is no gate
+PASS  rust: cfg(any(feature, test)) with test last is accepted
+PASS  rust: a submodule of src/bin/<n>/main.rs is reached through main.rs
+PASS  rust: a #[path] module is refused
+PASS  rust: benches/ and examples/ files are not roots
+PASS  rust: a fixture crate nested under tests/ is not a crate top
+PASS  rust: a gate on an OUTER inline mod around an ungated inner mod is refused
+PASS  rust: a NON-pinned row with a bogus Rust clause is refused
+PASS  rust: a NON-pinned row with a valid Rust clause or none is not reported
+PASS  rust: a bad Rust clause fails the run (exit 1) in a NON-strict round too
+PASS  rust: a Rust range endpoint that is no assertion site fails the run in a NON-strict round
+PASS  rust: a covered-by-crate row without a Rust clause fails the run in a NON-strict round
+PASS  rust: a bad Rust range endpoint is reported under the Rust label
+check-row-notes self-test passed
+row notes: not row-disposition files, not checked: b1-followup.tsv, b1-review.tsv, b1-sample.tsv, b1-tests.tsv
+row notes: 772 pinned rows checked, 103 incomplete (0 in strict rounds)
+ok: no new check label over 150 characters, no stale allowlist entry
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-00f32e9ada9715c1d8dd963ee9ab2ebe33169bb9-029f3f7f/packages/daemon/dist/index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+(node:1517451) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[shard 1] (node:1522527) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+[shard 1] (Use `node --trace-warnings ...` to show where the warning was created)
+[shard 0] (node:1522526) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+[shard 0] (Use `node --trace-warnings ...` to show where the warning was created)
+[shard 2] (node:1522528) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+[shard 2] (Use `node --trace-warnings ...` to show where the warning was created)
+[shard 0] PASS  merge-quarantine-internal-routes  the loopback quarantine routes validate their bodies, report nothing quarantined on a clean repo, and list no entries  (13 checks, 911ms)
+[shard 2] PASS  merge-quarantine-boot-keeps-a-torn-temp-latch-at-an-unregistered-repository-s-key-held-for-the-missing-folder-inside-it-and-leaves-the-file-as-written  a torn temp latch at the key of an unregistered repository Y is held for the registered folder inside Y that is missing at the first boot, and still after it is mounted as a repository of its own; an unrelated repository is never held and the temp file stays as written  (8 checks, 3937ms)
+[shard 1] PASS  merge-quarantine-boot-keeps-a-torn-latch-at-an-unregistered-repository-s-key-held-for-the-missing-folder-inside-it-through-two-more-boots-after-the-folder-became-a-repository  a torn final latch at the key of an unregistered repository Y is held for the registered folder inside Y that is missing at the first boot, and still after it is mounted as a repository of its own, for two more boots; an unrelated repository is never held and the torn file stays as written  (8 checks, 3945ms)
+[shard 0] PASS  merge-quarantine-boot-keeps-a-torn-latch-at-an-unregistered-repository-s-key-held-for-a-folder-two-levels-below-it-once-its-parent-is-a-repository-of-its-own  a torn final latch at the key of an unregistered repository Y is held for the registered folder two levels below Y that is missing at the first boot, and still after its parent is mounted as a repository of its own; an unrelated repository is never held  (8 checks, 4024ms)
+[shard 2] PASS  merge-quarantine-boot-unions-a-registered-repository-latch-and-an-unresolvable-path-latch-that-both-claim-the-key-of-a-third-registered-repository-when-the-registered-one-is-read-first  the latch of a registered repository x that names the key of another registered repository sub as a secondary, and the latch of a path that never resolves whose recorded key is sub's key too, read second, are joined at boot into one entry holding both tokens, which is of unknown provenance: a clear by id is refused, a clear by x's path lifts it, every latch file of it goes, and a later boot holds nothing  (6 checks, 3058ms)
+[shard 0] PASS  merge-quarantine-boot-unions-a-registered-repository-latch-and-an-unresolvable-path-latch-that-both-claim-the-key-of-a-third-registered-repository-when-the-unresolvable-one-is-read-first  the latch of a registered repository x that names the key of another registered repository sub as a secondary, and the latch of a path that never resolves whose recorded key is sub's key too, read first, are joined at boot into one entry holding both tokens, which is of unknown provenance: a clear by id is refused, a clear by x's path lifts it, every latch file of it goes, and a later boot holds nothing  (6 checks, 2990ms)
+[shard 1] PASS  merge-quarantine-boot-holds-every-registered-folder-that-claims-a-torn-latch-at-an-unregistered-repository-s-key-and-not-just-the-first  a torn final latch at the key of an unregistered repository Y is held for BOTH registered folders inside Y that are missing at the first boot, and for both after they are mounted as repositories of their own; an unrelated repository is never held  (8 checks, 4028ms)
+[shard 2] PASS  merge-quarantine-clear-sweeps-a-temp-file-that-only-repeats-the-cleared-tokens-when-no-folder-shares-the-key  a clear by path of a repository R that no other registered folder shares the key of lifts its latch and sweeps a temp file beside it whose tokens R's latch already held, so no file is left and nothing is held  (3 checks, 2025ms)
+[shard 0] PASS  merge-quarantine-boot-keeps-a-missing-repository-s-latch-and-a-registered-repository-s-torn-latch-as-written-when-the-first-claims-the-key-of-the-second  the latch of a registered repository D that is missing, filed under a name that is not its key and recording the key of a registered repository E, is left byte for byte, E's torn latch at its own key is left as written and not healed, and E is still held with D's token through the list  (5 checks, 1996ms)
+[shard 1] PASS  merge-quarantine-clear-sweeps-a-temp-file-that-only-repeats-the-cleared-tokens-and-keeps-one-with-no-repository-and-one-of-a-folder-that-shares-the-key  a clear by path of a repository R lifts its latch and sweeps a temp file beside it whose tokens R's latch already held, and keeps a temp file whose record names no repository and a temp file of a registered folder D that shares R's key, which stays held as an entry of its own  (4 checks, 1991ms)
+[shard 2] PASS  merge-quarantine-clear-by-id-records-a-cleared-token-durably-unless-a-temp-file-in-a-strict-name-still-holds-it-pending-tier  a clear by the id of the latch of a repository that does not exist records the cleared token in the daemon's cleared-tokens file when the temp file left beside it, at another hash, has a name of no latch writer, and withholds it when the name is a writer's  (21 checks, 1980ms)
+[shard 1] PASS  merge-quarantine-clear-records-a-cleared-token-durably-unless-a-temp-file-in-a-strict-name-still-holds-it  a clear by path of a repository that does not exist records the cleared token in the daemon's cleared-tokens file when the temp file left beside it has a name of no latch writer (`.tmp-foo`, or two temp suffixes joined), and does not record it when the same temp file has a writer-shaped name  (13 checks, 2069ms)
+[shard 0] PASS  merge-quarantine-clear-by-id-records-a-cleared-token-durably-unless-a-temp-file-in-a-strict-name-still-holds-it-active-tier  a clear by the id of the latch of an existing registered repository records the cleared token in the daemon's cleared-tokens file when the temp file left beside it, at another hash, has a name of no latch writer, and withholds it when the name is a writer's  (21 checks, 2174ms)
+[shard 2] PASS  merge-quarantine-clear-by-path-records-a-cleared-token-durably-unless-a-temp-file-of-the-same-repository-in-a-strict-name-holds-another-token-pending-tier  a clear by path of a repository that does not exist records the cleared token when the temp file of that repository left beside it, at another hash, holds ANOTHER token and has no latch-writer name, and withholds it when the name is a writer's or a safety name  (16 checks, 1966ms)
+[shard 0] PASS  merge-quarantine-boot-attributes-a-torn-latch-to-every-missing-folder-sharing-its-key-registered-first-or-second-order-a  a torn latch at the key two missing registered folders walk up to is listed for both, never only the first registered, and the unrelated repository is not quarantined (first folder registered first)  (3 checks, 1957ms)
+[shard 1] PASS  merge-quarantine-clear-by-path-records-a-cleared-token-durably-unless-a-temp-file-in-a-strict-name-still-holds-it-active-tier  a clear by path of an existing registered repository records the cleared token in the daemon's cleared-tokens file when the temp file left beside it, at another hash, has a name of no latch writer, and withholds it when the name is a writer's or a safety name  (25 checks, 2073ms)
+[shard 1] PASS  merge-quarantine-boot-attributes-a-torn-latch-to-every-missing-folder-sharing-its-key-registered-first-or-second-order-b  a torn latch at the key two missing registered folders walk up to is listed for both, never only the first registered, and the unrelated repository is not quarantined (second folder registered first)  (3 checks, 1994ms)
+[shard 0] PASS  merge-quarantine-clear-of-one-of-two-missing-folders-sharing-a-torn-tmp-latch-keeps-the-file-and-both-return-on-a-restart  a clear by path of one of two missing folders sharing a torn tmp latch file answers that the file is kept for the other, and both folders are listed again after a restart  (8 checks, 2961ms)
+[shard 2] PASS  merge-quarantine-clear-of-one-of-two-missing-folders-sharing-a-torn-latch-keeps-the-file-and-both-return-on-a-restart-until-it-is-cleared-by-id  a clear by path of one of two missing folders sharing a torn latch answers that the latch is kept for the other and both are listed again after a restart; a clear by the latch id lifts both for good  (7 checks, 4060ms)
+[shard 1] PASS  merge-quarantine-clear-of-one-of-two-missing-folders-sharing-a-torn-safety-tmp-latch-keeps-the-file-and-both-return-on-a-restart  a clear by path of one of two missing folders sharing a torn safety-tmp latch file answers that the file is kept for the other, and both folders are listed again after a restart  (8 checks, 3036ms)
+[shard 2] PASS  merge-quarantine-failed-migrate-keeps-the-stale-latch-as-owned-so-a-clear-by-its-id-keeps-it-and-a-restart-moves-it  a stale-key latch whose move to the new key could not be written is still listed, a clear by the stale file's id keeps it and names the project, and a restart then moves it  (6 checks, 2930ms)
+[shard 0] PASS  merge-quarantine-failed-migrate-then-a-clear-of-the-project-deletes-the-stale-latch-so-it-does-not-come-back  a stale-key latch whose move to the new key could not be written is deleted by a clear of its project, and nothing is armed after a restart  (5 checks, 3003ms)
+[shard 0] PASS  merge-quarantine-clear-by-path-of-one-of-two-missing-folders-sharing-a-torn-tmp-latch-reports-only-the-cleared-folder-as-lifted  a clear by path of one of two missing folders sharing a torn tmp latch file lists only that folder as lifted, never the one that still holds the file  (1 checks, 1993ms)
+[shard 1] [diag] merge-quarantine-clear-keeps-an-unmatched-corrupt-latch-file-the-other-repository-still-needs-and-says-the-cleared-one-will-not-re-divert: kept <home>/loom-judge/r-00f32e9ada9715c1d8dd963ee9ab2ebe33169bb9-029f3f7f/t/judge-failures/merge-quarantine-clear-keeps-an-unmatched-corrupt-latch-file-the-other-repositor-1796878539313.log
+[shard 1] FAIL  merge-quarantine-clear-keeps-an-unmatched-corrupt-latch-file-the-other-repository-still-needs-and-says-the-cleared-one-will-not-re-divert  a clear by path of one of two registered repositories that both name an unmatched corrupt latch file keeps the file and says the cleared one will not re-divert, which a restart shows to be false  (6 checks, 3042ms)
+[shard 1]         x (clear A) the whole reason SAYS A will not re-divert (the daemon's text for a kept file, false in this state: see the restart check) -- expected "this identity's own quarantine is lifted and will NOT itself re-divert, but a latch file it referenced is still needed by 1 other claimant(s) that still structurally depend on it (<home>/loom-judge/r-00f32e9ada9715c1d8dd963ee9ab2ebe33169bb9-029f3f7f/t/ljr-CQwQRE) — it stays on disk, and every got "this identity's own quarantine record is lifted, but a corrupt/unreadable latch file matching no registered repo is still on disk and is still referenced by 1 other claimant(s) (<home>/loom-judge/r-00f32e9ada9715c1d8dd963ee9ab2ebe33169bb9-029f3f7f/t/ljr-CQwQRE) — the file stays on disk, and o
+[shard 2] PASS  merge-quarantine-clear-by-path-of-one-of-two-missing-folders-sharing-a-torn-json-latch-reports-only-the-cleared-folder-as-lifted  a clear by path of one of two missing folders sharing a torn json latch file lists only that folder as lifted, never the one that still holds the file, and both folders are listed again with the same whole reason after a restart  (4 checks, 3025ms)
+[shard 1] PASS  merge-quarantine-clear-by-path-of-one-of-two-missing-folders-sharing-a-torn-safety-tmp-latch-reports-only-the-cleared-folder-as-lifted  a clear by path of one of two missing folders sharing a torn safety-tmp latch file lists only that folder as lifted, never the one that still holds the file  (1 checks, 2031ms)
+[shard 2] PASS  merge-quarantine-clear-by-project-of-one-of-two-missing-folders-sharing-a-torn-latch-keeps-the-file-and-reports-only-the-cleared-folder-as-lifted  a clear by project of one of two missing folders sharing a torn latch file answers that the file is kept for the other, and lists only the cleared folder as lifted  (4 checks, 2002ms)
+[shard 0] PASS  merge-quarantine-clear-by-path-of-the-last-of-3-missing-folders-sharing-torn-json-latch-files-keeps-them-and-all-return-on-a-restart  a clear by path of the last of 3 missing folders sharing torn json latch file(s) keeps every file, lists only that folder as lifted and all return after a restart  (8 checks, 2983ms)
+[shard 1] PASS  merge-quarantine-clear-by-path-of-the-last-of-3-missing-folders-sharing-torn-tmp-latch-files-keeps-them-and-all-return-on-a-restart  a clear by path of the last of 3 missing folders sharing torn tmp latch file(s) keeps every file, lists only that folder as lifted and all return after a restart  (8 checks, 3062ms)
+[shard 0] PASS  merge-quarantine-clear-by-path-of-the-last-of-2-missing-folders-sharing-torn-json-and-tmp-latch-files-keeps-them-and-all-return-on-a-restart  a clear by path of the last of 2 missing folders sharing torn json-and-tmp latch file(s) keeps every file, lists only that folder as lifted and all return after a restart  (8 checks, 3037ms)
+[shard 2] PASS  merge-quarantine-clear-by-path-of-the-last-of-3-missing-folders-sharing-torn-safety-tmp-latch-files-keeps-them-and-all-return-on-a-restart  a clear by path of the last of 3 missing folders sharing torn safety-tmp latch file(s) keeps every file, lists only that folder as lifted and all return after a restart  (8 checks, 3046ms)
+[shard 1] PASS  merge-quarantine-clear-by-path-of-the-last-of-3-missing-folders-sharing-torn-json-and-tmp-latch-files-keeps-them-and-all-return-on-a-restart  a clear by path of the last of 3 missing folders sharing torn json-and-tmp latch file(s) keeps every file, lists only that folder as lifted and all return after a restart  (8 checks, 3009ms)
+[shard 2] PASS  merge-quarantine-clear-by-path-of-the-last-of-2-missing-folders-sharing-torn-json-and-safety-tmp-latch-files-keeps-them-and-all-return-on-a-restart  a clear by path of the last of 2 missing folders sharing torn json-and-safety-tmp latch file(s) keeps every file, lists only that folder as lifted and all return after a restart  (8 checks, 3040ms)
+[shard 0] PASS  merge-quarantine-clear-by-path-of-the-last-of-3-missing-folders-sharing-torn-json-and-safety-tmp-latch-files-keeps-them-and-all-return-on-a-restart  a clear by path of the last of 3 missing folders sharing torn json-and-safety-tmp latch file(s) keeps every file, lists only that folder as lifted and all return after a restart  (8 checks, 3046ms)
+[shard 1] PASS  merge-quarantine-clear-by-project-of-the-last-of-3-missing-folders-sharing-torn-json-latch-files-keeps-them-and-all-return-on-a-restart  a clear by project of the last of 3 missing folders sharing torn json latch file(s) keeps every file, lists only that folder as lifted and all return after a restart  (8 checks, 2992ms)
+[shard 2] PASS  merge-quarantine-clear-by-project-of-the-last-of-2-missing-folders-sharing-torn-tmp-latch-files-keeps-them-and-all-return-on-a-restart  a clear by project of the last of 2 missing folders sharing torn tmp latch file(s) keeps every file, lists only that folder as lifted and all return after a restart  (8 checks, 3048ms)
+[shard 0] PASS  merge-quarantine-clear-by-project-of-the-last-of-3-missing-folders-sharing-torn-tmp-latch-files-keeps-them-and-all-return-on-a-restart  a clear by project of the last of 3 missing folders sharing torn tmp latch file(s) keeps every file, lists only that folder as lifted and all return after a restart  (8 checks, 3048ms)
+[shard 1] PASS  merge-quarantine-clear-by-project-of-the-last-of-2-missing-folders-sharing-torn-safety-tmp-latch-files-keeps-them-and-all-return-on-a-restart  a clear by project of the last of 2 missing folders sharing torn safety-tmp latch file(s) keeps every file, lists only that folder as lifted and all return after a restart  (8 checks, 2981ms)
+[shard 0] PASS  merge-quarantine-clear-by-project-of-the-last-of-2-missing-folders-sharing-torn-json-and-tmp-latch-files-keeps-them-and-all-return-on-a-restart  a clear by project of the last of 2 missing folders sharing torn json-and-tmp latch file(s) keeps every file, lists only that folder as lifted and all return after a restart  (8 checks, 3038ms)
+[shard 2] PASS  merge-quarantine-clear-by-project-of-the-last-of-3-missing-folders-sharing-torn-safety-tmp-latch-files-keeps-them-and-all-return-on-a-restart  a clear by project of the last of 3 missing folders sharing torn safety-tmp latch file(s) keeps every file, lists only that folder as lifted and all return after a restart  (8 checks, 3045ms)
+[shard 1] PASS  merge-quarantine-clear-by-project-of-the-last-of-3-missing-folders-sharing-torn-json-and-tmp-latch-files-keeps-them-and-all-return-on-a-restart  a clear by project of the last of 3 missing folders sharing torn json-and-tmp latch file(s) keeps every file, lists only that folder as lifted and all return after a restart  (8 checks, 2953ms)
+[shard 2] PASS  merge-quarantine-clear-by-project-of-the-last-of-2-missing-folders-sharing-torn-json-and-safety-tmp-latch-files-keeps-them-and-all-return-on-a-restart  a clear by project of the last of 2 missing folders sharing torn json-and-safety-tmp latch file(s) keeps every file, lists only that folder as lifted and all return after a restart  (8 checks, 3042ms)
+[shard 0] PASS  merge-quarantine-clear-by-project-of-the-last-of-3-missing-folders-sharing-torn-json-and-safety-tmp-latch-files-keeps-them-and-all-return-on-a-restart  a clear by project of the last of 3 missing folders sharing torn json-and-safety-tmp latch file(s) keeps every file, lists only that folder as lifted and all return after a restart  (8 checks, 3050ms)
+[shard 1] PASS  merge-quarantine-boot-reasons-of-two-missing-folders-sharing-json-and-tmp-latch-files-each-carry-their-own-files-wording  at the boot each of two missing folders sharing a torn json file and a torn tmp residue is listed once per file, and the two reasons are the wording of the json file and the wording of the tmp residue, the same for both folders  (2 checks, 2009ms)
+[shard 2] PASS  merge-quarantine-boot-reasons-of-two-missing-folders-sharing-json-and-safety-tmp-latch-files-each-carry-their-own-files-wording  at the boot each of two missing folders sharing a torn json file and a torn safety-tmp residue is listed once per file, and the two reasons are the wording of the json file and the wording of the safety-tmp residue, the same for both folders  (2 checks, 2045ms)
+[shard 0] [diag] merge-quarantine-clear-by-project-of-one-of-two-registered-repositories-naming-an-unmatched-corrupt-latch-file-keeps-the-file-for-the-other: kept <home>/loom-judge/r-00f32e9ada9715c1d8dd963ee9ab2ebe33169bb9-029f3f7f/t/judge-failures/merge-quarantine-clear-by-project-of-one-of-two-registered-repositories-naming-a-1796878560395.log
+[shard 0] FAIL  merge-quarantine-clear-by-project-of-one-of-two-registered-repositories-naming-an-unmatched-corrupt-latch-file-keeps-the-file-for-the-other  a clear by project of one of two registered repositories that both name an unmatched corrupt latch file keeps the file, names the other as kept and says the cleared one will not re-divert, which a restart shows to be false  (5 checks, 3041ms)
+[shard 0]         x (clear A by project) the whole reason SAYS A will not re-divert (the same text as the by-path clear; false in this state: see the restart check) -- expected "this identity's own quarantine is lifted and will NOT itself re-divert, but a latch file it referenced is still needed by 1 other claimant(s) that still structurally depend on it (<home>/loom-judge/r-00f32e9ada9715c1d8dd963ee9ab2ebe33169bb9-029f3f7f/t/ljr-tJlhVn) — it stays on disk, and every got "this identity's own quarantine record is lifted, but a corrupt/unreadable latch file matching no registered repo is still on disk and is still referenced by 1 other claimant(s) (<home>/loom-judge/r-00f32e9ada9715c1d8dd963ee9ab2ebe33169bb9-029f3f7f/t/ljr-tJlhVn) — the file stays on disk, and o
+[shard 1] PASS  merge-quarantine-boot-migrates-a-latch-filed-under-a-stale-subfolder-key-so-a-clear-removes-it-for-good  a latch a daemon filed under the hash of a subfolder-bound project's own folder is read at boot with its own fields, re-filed under the hash of the repository's top level with the stale file removed, lifted by a clear by its new id, and not brought back by a later boot  (6 checks, 3001ms)
+[shard 2] PASS  merge-quarantine-boot-leaves-a-latch-of-a-repository-top-level-project-where-it-is  a latch filed under the hash of a top-level project's own repository is listed after boot under the same id with no second file filed, so the stale-key re-filing does not touch a latch whose key never changed  (2 checks, 1985ms)
+[shard 1] PASS  merge-quarantine-boot-unites-latches-of-two-subfolder-projects-of-one-repository-keeping-the-earlier-raise  two valid latches filed for two subfolder-bound projects of one repository are read at boot as one quarantine of that repository carrying the earlier latch's branch, reason and time, never the later one's  (2 checks, 1997ms)
+[shard 0] PASS  merge-quarantine-boot-keeps-an-unreadable-latch-under-a-subfolder-hash-with-its-own-project-and-not-the-others  a latch file that is not valid JSON, filed under the hash of one subfolder-bound project's own folder, quarantines that project's repository with a corrupt-latch reason and leaves an unrelated registered repository free, and the same holds for a leftover temp file of that hash  (4 checks, 2971ms)
+[shard 2] PASS  merge-quarantine-boot-keeps-a-latch-of-a-repository-that-is-absent-untouched-and-still-listed-once-it-is-back  a latch filed under the top-level hash of a repository that is missing when the daemon boots is listed with its own fields and its file is neither deleted nor rewritten, and after the repository is back and the daemon is booted again the same latch is still listed under its own branch and reason  (6 checks, 2995ms)
+[shard 0] PASS  merge-quarantine-boot-clear-while-the-repository-is-absent-lifts-the-real-latch-file-for-good  a latch of a repository that is missing at boot is lifted by a clear by its path while the repository is still missing, the latch file is gone with it, and after the repository is back and the daemon is booted again nothing is quarantined  (4 checks, 2920ms)
+[shard 1] PASS  merge-quarantine-boot-keeps-the-latch-of-a-plain-folder-untouched-when-a-missing-sibling-repository-of-the-same-enclosing-repository-has-a-torn-latch  a genuine latch of a plain folder T, filed at its enclosing repository's key, stays byte for byte as it was, listed with its own fields and tokens' owner, on the boot and on a later boot, when a registered repository X inside the same enclosing repository is missing and has a torn final latch or a torn temp latch of its own, which are left untouched on disk and listed separately as a placeholder for X  (14 checks, 3062ms)
+[shard 2] PASS  merge-quarantine-clear-of-a-missing-repository-s-torn-latch-lifts-it-and-its-file-for-good-by-path-or-by-id  a torn latch of a registered repository that is missing at boot is listed as a placeholder for it and is lifted by a clear by the repository's path or by the latch id, the torn file is swept, and a later boot lists nothing for it  (6 checks, 3026ms)
+[shard 0] PASS  merge-quarantine-boot-attributes-a-torn-latch-at-the-enclosing-repository-s-key-to-the-plain-folder-whichever-order-the-projects-were-registered-in  a torn latch file filed at the key of a repository R is attributed at boot to the registered plain folder T of R, and never to the registered repository X inside R that is missing, whether X was registered before or after T  (4 checks, 2172ms)
+[shard 1] PASS  merge-quarantine-boot-keeps-the-other-repository-a-moved-latch-was-armed-at-blocked-whether-its-key-is-in-the-scalar-or-the-list-field  a latch file filed under a name that is no key's hash, recording another repository's key in its scalar field alone or in its list field, is re-filed under its own repository's key at boot and stays armed at the other repository's key too, on that boot and on two later boots, so a clear of the other repository lifts it  (19 checks, 4080ms)
+[shard 2] PASS  merge-quarantine-boot-never-blocks-the-unrelated-ancestor-repository-when-a-moved-latch-names-the-key-of-a-folder-that-has-since-stopped-being-a-repository  a latch of a subfolder raised while it shared the key of its enclosing repository T is, after T stops being a repository and the subfolder gets one of its own, kept on the subfolder alone through three boots, and the repository enclosing T, whose own key was never the latch's, is never quarantined by it  (9 checks, 4925ms)
+[shard 0] PASS  merge-quarantine-boot-keeps-a-parent-repository-blocked-when-the-subfolder-that-raised-its-latch-gets-a-repository-of-its-own  a latch of a plain subfolder filed under its parent repository's key stays armed at the parent's key after the subfolder gets its own repository and the daemon boots again, whether or not the latch records the parent's key itself, on the boot and on a later one, and a clear of the parent lifts it  (13 checks, 3958ms)
+[shard 1] PASS  merge-quarantine-boot-refuses-a-clear-by-id-of-a-multi-token-latch-whose-recorded-key-is-another-repository-whether-the-key-is-one-field-or-a-list  a latch with two tokens, no provenance marker and a recorded key that hashes to another repository is armed at boot and a clear by its bare id is refused naming that key, for a scalar key, a list-only key, a scalar equal to the repository's own key beside a foreign list entry, a leftover temp file and a safety temp file, while the same latch with a provenance marker or with one token is cleared by its id  (10 checks, 2102ms)
+[shard 2] PASS  merge-quarantine-boot-lists-a-missing-repository-once-when-its-latch-and-a-torn-copy-of-the-same-latch-are-both-read  a latch of a repository that does not exist, filed at the key of a real registered repository, and a torn temp copy of the same latch are read at boot as ONE quarantine of the missing repository, listed once with the token of both files in no second item, on the boot and on two later boots, whichever file entered first  (6 checks, 4040ms)
+[shard 0] PASS  merge-quarantine-boot-lists-a-missing-repository-once-when-an-unrelated-torn-latch-is-read-beside-its-latch  a latch of a repository that does not exist, filed at the key of a real registered repository, is listed once at boot and on two later boots when a torn latch file that matches no registered repository is read beside it, and a clear of the missing repository by its path lifts it for good  (5 checks, 4916ms)
+[shard 1] [diag] merge-quarantine-boot-keeps-a-missing-repository-listed-once-when-another-repository-is-moved-onto-the-file-its-latch-is-filed-in: kept <home>/loom-judge/r-00f32e9ada9715c1d8dd963ee9ab2ebe33169bb9-029f3f7f/t/judge-failures/merge-quarantine-boot-keeps-a-missing-repository-listed-once-when-another-reposi-1796878577599.log
+[shard 1] FAIL  merge-quarantine-boot-keeps-a-missing-repository-listed-once-when-another-repository-is-moved-onto-the-file-its-latch-is-filed-in  a latch of a repository that does not exist, filed in the file another registered repository's stale-named latch is moved to, is listed once on the boot and on two later boots whichever file is read first, the other repository's latch is written to that file, a clear of the missing repository by its id lifts it and leaves the other one, and it is not brought back by a later boot  (18 checks, 4998ms)
+[shard 1]         x (first) a clear of the missing repository by its id lifts it, it is no longer listed and the other repository still is -- expected [200,true,true,["<home>/loom-judge/r-00f32e9ada9715c1d8dd963ee9ab2ebe33169bb9-029f3f7f/t/judge-r7-ghost-first-h"],0,1] got [200,true,true,[],0,1]
+[shard 0] PASS  merge-quarantine-boot-arms-a-torn-latch-of-a-folder-that-is-still-a-repository-at-its-own-key-without-marking-its-origin-unknown  a torn latch file, as a final, a temp file or a safety temp file, filed under the key of a folder that is still a repository is armed at boot as a placeholder for that folder alone, with a reason that does not claim a legacy match, the repository enclosing it is not quarantined, and a clear of it by its id succeeds  (10 checks, 2151ms)
+[shard 2] PASS  merge-quarantine-boot-arms-a-torn-latch-of-a-folder-that-stopped-being-a-repository-at-its-enclosing-repository-and-marks-its-origin-unknown  a torn latch file, as a final, a temp file or a safety temp file, filed under the key T had before T stopped being a repository, is armed at boot as a placeholder for T at the key of the repository enclosing T, the plain folder inside T stays free, a clear of T by its id is refused as of incomplete provenance and a clear by its path lifts it for good, with the torn file gone and nothing quarantined on a later boot  (18 checks, 3146ms)
+[shard 1] PASS  merge-quarantine-boot-reads-a-torn-temp-latch-of-a-repository-once-and-keeps-an-undeletable-residue-listed-for-the-entry  a torn temp latch file of a repository that is still a repository is deleted at the first boot and leaves one token in the latch it is folded into however often the daemon boots again, and a residue that cannot be deleted (a folder named like the temp file or like the safety temp file) is listed among the entry's orphan latch files and stays on disk, for a repository that is still one and for one that walked up  (14 checks, 5905ms)
+[shard 1] PASS  merge-quarantine-boot-keeps-a-contaminated-latch-and-a-genuine-latch-of-two-registered-repositories-apart-when-the-genuine-one-is-read-first  a genuine latch is read BEFORE a latch of another registered repository that names its key in its list field: at boot each stays armed at its own key alone, neither carries the other's token, a clear of the genuine one frees only it and the other stays held  (7 checks, 1938ms)
+[shard 2] PASS  merge-quarantine-boot-keeps-every-token-and-at-most-one-safety-copy-over-six-boots-when-two-missing-folders-share-the-key-of-an-unregistered-repository  without the enclosing repository registered, two missing registered folders sharing its key and a stale-named latch of the repository itself keep every planted token on disk and at most one safety copy through 6 boots, with the planted files' layout and the listed repositories unchanged  (10 checks, 6740ms)
+[shard 0] PASS  merge-quarantine-boot-keeps-every-token-and-at-most-one-safety-copy-over-six-boots-when-two-missing-folders-share-the-key-of-a-registered-repository  with the enclosing repository registered, two missing registered folders sharing its key and a stale-named latch of the repository itself keep every planted token on disk and at most one safety copy through 6 boots, with the planted files' layout and the listed repositories unchanged  (10 checks, 6834ms)
+[shard 2] PASS  merge-quarantine-boot-keeps-a-contaminated-latch-and-a-genuine-latch-of-two-registered-repositories-apart-when-the-contaminated-one-is-read-first  a latch that names another registered repository's key in its list field is read BEFORE that repository's own genuine latch: at boot each stays armed at its own key alone, neither carries the other's token, a clear of the genuine one frees only it and the other stays held  (7 checks, 2030ms)
+[shard 0] PASS  merge-quarantine-boot-unions-the-latch-of-a-folder-that-lost-its-repository-into-its-enclosing-repository-latch-so-both-stay-held  the latch of a plain subfolder S filed under a key that was its own before it lost its repository is moved at boot to the key it now shares with the enclosing repository R and joined with R's genuine latch: one entry holding both tokens, held for R and for S, lifted together by one clear  (4 checks, 1994ms)
+[shard 1] [diag] merge-quarantine-boot-keeps-a-latch-armed-at-the-key-of-a-missing-repository-it-records-after-promoting-a-leftover-temp-file-of-it-over-three-boots: kept <home>/loom-judge/r-00f32e9ada9715c1d8dd963ee9ab2ebe33169bb9-029f3f7f/t/judge-failures/merge-quarantine-boot-keeps-a-latch-armed-at-the-key-of-a-missing-repository-it--1796878589465.log
+[shard 1] FAIL  merge-quarantine-boot-keeps-a-latch-armed-at-the-key-of-a-missing-repository-it-records-after-promoting-a-leftover-temp-file-of-it-over-three-boots  a latch of a repository that records the key of a missing repository W stays armed at W's key, listed under the same ids, on the boot and on two later boots, whether the record sits in a leftover temp file alone, in a temp file of a registered repository, in two sibling temp files recording two different missing repositories, or in a final file beside an unrelated temp file, and a clear of W is answered as held by the repository's latch  (26 checks, 4026ms)
+[shard 1]         x (twoTmps) a clear of the missing repository W1 is answered as quarantined by the repository's latch and lifts nothing -- expected [true,false,true,[],"repoPath is quarantined by ANOTHER repo's own, separate quarantine (repoPath '<home>/loom-judge/r-00f32e9ada9715c1d8dd963ee9ab2ebe33169bb9-029f3f7f/t/ljr-23KfHe', latch id 'b7deb09930239228da3d5e5f') that this clear never addressed — use POST /internal/merge-quarantine/cle got [true,false,null,[],"no active or pending quarantine is stored under the exact repoPath '<home>/loom-judge/r-00f32e9ada9715c1d8dd963ee9ab2ebe33169bb9-029f3f7f/t/lj-cP70Lq/judge-r8-w1-twoTmps-h' — see GET /internal/merge-quarantine/list (every /internal route needs the header `Authorization: Be
+[shard 1]         x (twoTmps) a clear of the missing repository W2 is answered as quarantined by the repository's latch and lifts nothing -- expected [true,false,true,[],"repoPath is quarantined by ANOTHER repo's own, separate quarantine (repoPath '<home>/loom-judge/r-00f32e9ada9715c1d8dd963ee9ab2ebe33169bb9-029f3f7f/t/ljr-23KfHe', latch id 'b7deb09930239228da3d5e5f') that this clear never addressed — use POST /internal/merge-quarantine/cle got [true,false,null,[],"no active or pending quarantine is stored under the exact repoPath '<home>/loom-judge/r-00f32e9ada9715c1d8dd963ee9ab2ebe33169bb9-029f3f7f/t/lj-cP70Lq/judge-r8-w2-twoTmps-h' — see GET /internal/merge-quarantine/list (every /internal route needs the header `Authorization: Be
+[shard 1]         x (oneTmp) a clear of the missing repository W1 is answered as quarantined by the repository's latch and lifts nothing -- expected [true,false,true,[],"repoPath is quarantined by ANOTHER repo's own, separate quarantine (repoPath '<home>/loom-judge/r-00f32e9ada9715c1d8dd963ee9ab2ebe33169bb9-029f3f7f/t/ljr-mGtbnt', latch id '8f1baee6cc1f0aa57dd219de') that this clear never addressed — use POST /internal/merge-quarantine/cle got [true,false,null,[],"no active or pending quarantine is stored under the exact repoPath '<home>/loom-judge/r-00f32e9ada9715c1d8dd963ee9ab2ebe33169bb9-029f3f7f/t/lj-cP70Lq/judge-r8-w1-oneTmp-h' — see GET /internal/merge-quarantine/list (every /internal route needs the header `Authorization: Bea
+[shard 2] PASS  merge-quarantine-boot-unions-several-temp-latches-of-one-repository-whatever-order-they-are-read-in-and-ignores-a-temp-name-with-a-non-hex-suffix  two leftover temp latches of one repository, one holding a shared and a foreign token and one holding only the shared token, are folded at boot into one final latch holding the union of their tokens with no temp left, whichever of the two sorts first, while a lone temp whose suffix is not hex is neither armed nor touched and a different repository's record under a hex suffix is armed  (8 checks, 2084ms)
+[shard 0] PASS  merge-quarantine-boot-reads-a-foreign-record-in-a-writer-shaped-or-safety-temp-name-and-leaves-one-in-any-other-temp-name-untouched  a leftover temp latch at a repository's own hash that holds the record of another, resolvable or missing folder is armed at boot for that folder when its name is `.tmp-<pid>-<hex>` or `.tmp-safety-<pid>-<hex>`, while the same record under `.tmp-foo` is neither armed nor touched  (7 checks, 2093ms)
+[shard 1] PASS  merge-quarantine-boot-unions-two-registered-repositories-and-marks-the-union-unknown-whichever-order-an-unregistered-ghost-claim-is-read-in  a registered repository Y whose latch also names the key of a registered repository F, F's own latch and an unregistered ghost Z that claims F's key are read in every order that lets the ghost reach the collision, whichever of the three entered first: F and Y end as one held entry led by the oldest, its provenance is unknown so a bare-id clear of either is refused with the whole text and nothing is lifted  (49 checks, 2798ms)
+[shard 2] PASS  merge-quarantine-boot-keeps-two-registered-repositories-held-apart-when-the-ghost-claim-never-reaches-the-collision  when F's own latch is read before the ghost claim, or the ghost is read after both, whichever of the three entered first, Y stays held alone at its own latch id and the key of F stays held at F's own latch id, with no entry carrying both  (18 checks, 2342ms)
+[shard 0] PASS  merge-quarantine-boot-moves-a-stale-key-latch-and-drops-its-own-file-name-from-the-files-its-entry-still-needs  a latch filed under the old key of a subfolder project, whose entry also lists that same file name as one it still needs, is moved at boot to the key of the enclosing repository: the old file is gone, the moved file and the listed entry no longer name the old file, and a clear of the project lifts it for good  (9 checks, 2984ms)
+[shard 1] PASS  merge-quarantine-clear-of-a-missing-repository-releases-its-latch-file-although-a-token-in-it-is-uncovered-while-a-real-repository-naming-its-key-stays-held  a registered repository D whose folder is gone, read before a real repository Z whose latch names D's key in its list field, is held at its own latch beside Z's; once D's latch file also holds a token the daemon never read, a clear of D by its project or by its path still removes D's file, and after a restart Z is still held and D is not, as it is when D's file holds nothing uncovered  (18 checks, 3131ms)
+[shard 2] PASS  merge-quarantine-boot-converges-a-torn-latch-of-a-repository-once-it-is-mounted-again-and-leaves-the-genuine-latch-of-its-plain-folder-untouched  a torn final latch of a registered repository X that is missing at boot is left as written beside the byte-identical genuine latch of a plain folder T of the enclosing repository; once X is mounted again the same file is consumed in place into a valid latch naming X, no second file for X appears, X is held at its own key, T's file is still byte for byte as planted, and a further boot changes no file  (4 checks, 3967ms)
+[shard 0] PASS  merge-quarantine-boot-leaves-a-torn-temp-latch-of-a-repository-that-stays-missing-and-the-genuine-latch-of-its-plain-folder-as-they-are-over-three-boots  a torn temp latch of a registered repository X that stays missing, beside the genuine latch of a plain folder T of the enclosing repository, is left as written and the directory does not change over three boots, T's file staying byte for byte as planted  (4 checks, 3939ms)
+[shard 1] PASS  merge-quarantine-boot-heals-a-torn-final-latch-named-at-its-own-repository-s-key-in-place-without-leaving-a-second-file  a torn final latch file named at the key of a registered repository that is present is rewritten in place at boot into a placeholder latch naming that repository, the repository is held, and after a restart there is still exactly one file for its key  (2 checks, 2928ms)
+[shard 2] PASS  merge-quarantine-boot-attributes-a-torn-latch-at-the-key-of-a-repository-that-is-not-registered-to-the-missing-folder-inside-it-and-holds-no-unrelated-repository  a torn latch file named at the key of a real repository Y that is not registered is attributed at boot to the registered folder X of Y that is missing, listed as a placeholder for X, and an unrelated registered repository Z is not held  (2 checks, 2034ms)
+[shard 0] PASS  merge-quarantine-boot-keeps-a-repository-held-and-its-corrupt-safety-copy-on-disk-when-the-latch-file-cannot-be-written  a registered repository with a corrupt safety copy whose own latch file name is taken by a directory is held at boot although the latch cannot be written, the corrupt safety copy is left on disk and the directory is still a directory  (3 checks, 1984ms)
+[shard 2] PASS  merge-quarantine-boot-diverts-a-corrupt-safety-copy-at-an-unregistered-repository-s-key-to-each-of-its-two-missing-registered-folders-and-writes-nothing  a corrupt safety copy named at the key of a real repository Y that is not registered, whose two registered folders a and b are both missing, is attributed at boot to each of them as a placeholder that is not armed under any walked-up key, and nothing else is written to the directory  (3 checks, 1927ms)
+[shard 1] PASS  merge-quarantine-boot-keeps-a-repository-held-after-clearing-the-unrelated-missing-entry-that-occupies-its-key-and-has-a-corrupt-safety-copy  a registered repository sub whose key is held by the latch of a different missing repository X, and whose own corrupt safety copy sits beside it, is held at boot, is still held after X is cleared by its path, and is still held after a restart  (3 checks, 3027ms)
+[shard 0] PASS  merge-quarantine-boot-keeps-the-token-of-a-temp-latch-that-sits-beside-a-clean-final-latch-and-sweeps-one-the-final-already-covers  a leftover temp latch of a repository whose final latch already parses cleanly is swept at boot only when every token it holds is already in the final: a temp holding a token the final never received keeps that token (registered or not), a temp whose tokens the final already holds is removed and the final is left as written  (6 checks, 2117ms)
+[shard 0] PASS  merge-quarantine-latch-survives-a-restart  a latch outlives a daemon restart with the same fields and is cleared only by a human  (7 checks, 64610ms)
+[shard 2] PASS  merge-quarantine-clear-by-id-and-by-path  a latch is cleared by its id or by its recorded repo path (never by a wrong one), each answer names what was lifted, and a later raise on the same repo latches and clears again  (17 checks, 88783ms)
+[shard 1]         > callSettled merge-quarantine.mjs:142<-runner.mjs:281 merge_batch: answered 140ms
+[shard 1] PASS  merge-quarantine-raise-refuse-and-clear  an unconfirmed kill of the squash raises a quarantine: the confirm says so, the list route names it, every merge (solo code, solo docs-only, batch) is refused with the exact reason and never cached, a review still works, and a credentialed clear lets the very same confirms land  (26 checks, 95540ms)
+[shard 0]         > callSettled merge-quarantine.mjs:284<-runner.mjs:281 merge_batch: answered 422ms
+[shard 0]         > callSettled merge-quarantine.mjs:290<-runner.mjs:281 merge_batch: answered 1544ms
+[shard 0] PASS  merge-quarantine-batch-present-index-lock  a real .git/index.lock in the canonical repo refuses a batch before anything is assembled, raises no latch, and the same batch lands both branches once the lock is gone  (6 checks, 44240ms)
+[shard 2] PASS  merge-quarantine-present-index-lock  a real .git/index.lock in the canonical repo refuses the confirm as a lock refusal, not a quarantine, raises no latch, and the same confirm lands once the lock is gone  (6 checks, 27072ms)
+[shard 1] PASS  merge-quarantine-auto-clears-when-the-held-process-dies  in the process that raised it, a latch lifts itself once the unconfirmed git process is gone, with no human clear, and the merge then goes through  (6 checks, 60649ms)
+[shard 2] PASS  merge-quarantine-leaked-index-lock-removed-and-retried  a cleanup reset that hangs, is killed and leaves its index.lock behind has that lock removed and is retried once, so the merge fails as an ordinary squash-commit failure with a clean canonical tree  (8 checks, 58583ms)
+[shard 0]         > callSettled merge-quarantine.mjs:353<-runner.mjs:281 merge_batch: went pending (op b66d094c-d663-40e0-b413-46c3e31b03ec) 12559ms
+[shard 0]         > merge-quarantine-batch-raise: the batch merge_batch call went pending (op b66d094c-d663-40e0-b413-46c3e31b03ec): read from gate_status and the manager's settle note
+[shard 0]         > callSettled merge-quarantine.mjs:380<-runner.mjs:281 merge_batch: answered 94ms
+[shard 0]         > callSettled merge-quarantine.mjs:382<-runner.mjs:281 merge_batch: answered 132ms
+[shard 0]         > callSettled merge-quarantine.mjs:389<-runner.mjs:281 merge_batch: answered 228ms
+[shard 0]         > callSettled merge-quarantine.mjs:394<-runner.mjs:281 merge_batch: answered 1708ms
+[shard 0] PASS  merge-quarantine-batch-raise  an unconfirmed kill of the batch fast-forward latches the repo: the batch says main may have landed and keeps every worker, the same set asked again gets that batch's own verdict, a different set and a solo confirm are refused, and after a clear the same batch is a real attempt that lands  (21 checks, 96071ms)
+[shard 2] PASS  merge-quarantine-git-writer-raise  an unconfirmed kill of the human git commit latches the repo: the commit is refused, later git writes are refused by the latch, and once the held process is gone the latch lifts and the commit lands  (11 checks, 35678ms)
+[shard 2] pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+[shard 1] PASS  merge-quarantine-solo-transient  a squash commit and then its cleanup reset that hang and are killed (confirmed) end as a transient refusal, not a quarantine: no latch, the squash residue is named, a re-confirm is refused on that residue, and the confirm lands once the canonical tree is clean  (9 checks, 72583ms)
+[shard 0] PASS  merge-quarantine-corrupt-latch-still-refuses-after-a-restart  a latch file truncated to zero bytes while the daemon is down still quarantines that repo at the next boot (fail closed), and a human clear lifts it  (4 checks, 56150ms)
+[shard 0] pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+[shard 1]         > callSettled merge-quarantine.mjs:411<-runner.mjs:281 merge_batch: went pending (op 6e51c368-c4fe-40bc-942a-eef580b7bba0) 12545ms
+[shard 1]         > merge-quarantine-batch-candidate-commit-raise: the batch merge_batch call went pending (op 6e51c368-c4fe-40bc-942a-eef580b7bba0): read from gate_status and the manager's settle note
+[shard 1]         > callSettled merge-quarantine.mjs:439<-runner.mjs:281 merge_batch: answered 92ms
+[shard 1]         > callSettled merge-quarantine.mjs:441<-runner.mjs:281 merge_batch: answered 123ms
+[shard 1]         > callSettled merge-quarantine.mjs:446<-runner.mjs:281 merge_batch: answered 220ms
+[shard 1]         > callSettled merge-quarantine.mjs:451<-runner.mjs:281 merge_batch: answered 1686ms
+[shard 1] PASS  merge-quarantine-batch-candidate-commit-raise  an unconfirmed kill of a batch candidate's commit aborts the whole batch before any gate runs and latches the repo; main does not move, and after a clear the same batch lands both branches and runs its gate  (21 checks, 93307ms)
+[shard 1] pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+93/97 scenarios green, 870 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries (3 shards)
+EXIT=1

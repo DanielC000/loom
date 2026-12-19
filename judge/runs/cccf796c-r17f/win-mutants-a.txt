@@ -1,0 +1,6 @@
+RAM-GATE FreePhysicalMemory=3086340KB min=2621440KB waited=21s at 2026-12-01T14:01:05.463Z
+OK   m3813-an-open-alert-needs-no-unresolved-kind  exit=1  killed (rule-3 confirmed) by db-recycle-resolved-a-stranded-across-restart-record-naming-the-real-successor-is-not-an-open-alert: x no resolved event exists and the stranded record is untouched -- expected [0,1] got [1,1]  74s
+OK   m3838-a-settle-files-resolved-without-an-open-alert-after-a-reclaim  exit=1  killed (rule-3 confirmed) by db-recycle-resolved-a-clean-recycle-after-a-reclaimed-halted-episode-files-no-unresolved-and-no-resolved: x no unresolved or resolved event names the new successor and the earlier recovered record is still the only one -- expected [0,0,1,null] got [0,1,1,n  84s
+
+2/2 mutants killed (rule-3 confirmed) [2 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

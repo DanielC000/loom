@@ -1,0 +1,7 @@
+$ node (inline) compare judge/goldens/{contract-tools-list-platform,contract-tools-list-platform-dev}.platform.json and mcp-platform-surface.tool-names.json between ec17951ff and e8dbad234 by tool name
+contract-tools-list-platform.platform.json old 60 new 70 added host_create,host_doctor,host_job_define,host_job_list,host_job_remove,host_list,host_probe_key,host_remove,host_update,project_host_configure removed - changed events_search,session_adopt_orphaned_workers
+  host_create inputSchema keys: name,address,port,user,hostKeyFingerprint,osFamily,lanes,ramFloorMb,workDir,pathPrefix
+contract-tools-list-platform-dev.platform.json old 61 new 71 added host_create,host_doctor,host_job_define,host_job_list,host_job_remove,host_list,host_probe_key,host_remove,host_update,project_host_configure removed - changed events_search,session_adopt_orphaned_workers
+  host_create inputSchema keys: name,address,port,user,hostKeyFingerprint,osFamily,lanes,ramFloorMb,workDir,pathPrefix
+mcp-platform-surface.tool-names.json old 60 new 70 added host_create,host_doctor,host_job_define,host_job_list,host_job_remove,host_list,host_probe_key,host_remove,host_update,project_host_configure removed -
+EXIT=0

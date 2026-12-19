@@ -1,0 +1,11 @@
+sourceTree=b41fd6d762650676c6cf0e658ad94864594c9027
+completeness=UNCHECKED, a --tree run has no request to plan from
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+linux-m00-control-identity	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=183ab9620b489985c02534be2e23e966b7abb6d9	run=unset.unset
+linux-m7625-companion-home-backfills-from-the-first-row-whatever-the-count-r23	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=183ab9620b489985c02534be2e23e966b7abb6d9	run=unset.unset
+linux-m7626-companion-home-migration-keeps-the-legacy-key-r23	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=183ab9620b489985c02534be2e23e966b7abb6d9	run=unset.unset
+linux-m7627-companion-home-migration-accepts-any-parsed-blob-r23	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=183ab9620b489985c02534be2e23e966b7abb6d9	run=unset.unset
+linux-m7628-companion-home-backfill-changes-the-chat-id-r23	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=183ab9620b489985c02534be2e23e966b7abb6d9	run=unset.unset
+linux-m7629-context-watcher-ignores-a-nudge-held-for-the-next-turn-r23	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=183ab9620b489985c02534be2e23e966b7abb6d9	run=unset.unset

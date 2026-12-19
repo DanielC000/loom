@@ -1,0 +1,14 @@
+[
+ {
+  "id": "m3793-my-context-never-reads-mid-turn-on-an-unmeasured-worker",
+  "firstPass": "survived",
+  "scenario": null,
+  "check": null,
+  "error": null,
+  "confirmation": null,
+  "judgeSha": "526e869e404328aca03208bc024cb3ce3300fe22",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-01T08:45:27.984Z"
+ }
+]

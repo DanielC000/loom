@@ -1,0 +1,13 @@
+diff --git a/crates/loom-gateway/src/secret.rs b/crates/loom-gateway/src/secret.rs
+index 4580cb928..770a62ec5 100644
+--- a/crates/loom-gateway/src/secret.rs
++++ b/crates/loom-gateway/src/secret.rs
+@@ -38,7 +38,7 @@ fn is_key(text: &str) -> bool {
+ /// The white space JavaScript's `trimEnd` strips (the TS twin's rule): Unicode white space and the byte-order mark, but not U+0085 (NEL), which
+ /// `char::is_whitespace` includes and JavaScript does not.
+ fn is_trailing_space(c: char) -> bool {
+-    (c.is_whitespace() && c != '\u{85}') || c == '\u{feff}'
++    c.is_whitespace() || c == '\u{feff}'
+ }
+ 
+ /// The key in `bytes`, or `None` (logged, without the content) when they are anything else, an empty file included.

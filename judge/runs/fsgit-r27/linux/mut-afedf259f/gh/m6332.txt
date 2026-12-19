@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=10645336KB min=2621440KB waited=0s at 2026-12-08T08:14:17.212Z
+OK   m6332-the-batch-commit-gets-no-fallback-identity  exit=1  killed (rule-3 confirmed) by merge-batch-with-no-git-identity-commits-under-the-fallback-identity-and-keeps-the-workers-author: x the batch lands both candidates -- expected ["pass",true,2] got ["fail",false,0]  223s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

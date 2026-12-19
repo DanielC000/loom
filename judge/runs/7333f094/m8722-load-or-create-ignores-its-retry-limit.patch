@@ -1,0 +1,13 @@
+diff --git a/crates/loom-gateway/src/secret.rs b/crates/loom-gateway/src/secret.rs
+index 4580cb928..01c9a98fd 100644
+--- a/crates/loom-gateway/src/secret.rs
++++ b/crates/loom-gateway/src/secret.rs
+@@ -268,7 +268,7 @@ impl LoopbackSecret {
+                 }
+             },
+         };
+-        Self::load_or_create_using(path, retry_limit, &mut seams)
++        Self::load_or_create_using(path, loom_contract::atomic_write::DEFAULT_RETRY_LIMIT, &mut seams)
+     }
+ 
+     fn load_or_create_using(path: &Path, retry_limit: u32, seams: &mut Seams) -> io::Result<Self> {

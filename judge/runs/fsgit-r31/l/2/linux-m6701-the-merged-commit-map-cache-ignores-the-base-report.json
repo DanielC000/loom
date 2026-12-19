@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m6701-the-merged-commit-map-cache-ignores-the-base",
+  "firstPass": "killed",
+  "scenario": "boot-sweep-reads-two-bases-for-one-repository-when-two-projects-share-its-path",
+  "check": "the worker of the project with no watermark row was finalized: one merge done event, its card done, its worktree and branch gone -- expected [1,\"done\",false,\"\"] got [0,\"review\",true,\"+ loom/6dc1577cbc75\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the worker of the project with no watermark row was finalized: one merge done event, its card done, its worktree and branch gone -- expected [1,\"done\",false,\"\"] got [0,\"review\",true,\"+ loom/077fe88d5b44\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the worker of the project with no watermark row was finalized: one merge done event, its card done, its worktree and branch gone -- expected [1,\"done\",false,\"\"] got [0,\"review\",true,\"+ loom/ce095f034446\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "80dccf9a17d9b9c66a66c9eb0452c0026790ba3b",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-10T03:05:21.922Z"
+ }
+]

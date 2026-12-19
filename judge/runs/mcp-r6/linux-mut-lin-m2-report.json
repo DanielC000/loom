@@ -1,0 +1,530 @@
+[
+ {
+  "id": "m2421-skill-near-duplicate-never-rejected",
+  "firstPass": "killed",
+  "scenario": "mcp-companion-skill-store-rejects-a-near-duplicate-new-name-and-bad-names-and-spills-an-oversized-read",
+  "check": "(1) the near-duplicate under a new name is refused with the similarity message -- expected {\"error\":\"\\\"git-workflow\\\" is 89% similar to your existing skill \\\"git-flow\\\" — refine \\\"git-flow\\\" in place ",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) the near-duplicate under a new name is refused with the similarity message -- expected {\"error\":\"\\\"git-workflow\\\" is 89% similar to your existing skill \\\"git-flow\\\" — refine \\\"git-flow\\\" in place ",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) the near-duplicate under a new name is refused with the similarity message -- expected {\"error\":\"\\\"git-workflow\\\" is 89% similar to your existing skill \\\"git-flow\\\" — refine \\\"git-flow\\\" in place ",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "1a070c97865f3c42586b08555a6c13246a513eca",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-24T02:13:22.498Z"
+ },
+ {
+  "id": "m2422-skill-short-entries-are-judged-too",
+  "firstPass": "killed",
+  "scenario": "mcp-companion-skill-store-rejects-a-near-duplicate-new-name-and-bad-names-and-spills-an-oversized-read",
+  "check": "(4) a second short skill that only shares the boilerplate is accepted too -- expected [\"coffee-order\",\"tea-order\"] got undefined",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(4) a second short skill that only shares the boilerplate is accepted too -- expected [\"coffee-order\",\"tea-order\"] got undefined",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(4) a second short skill that only shares the boilerplate is accepted too -- expected [\"coffee-order\",\"tea-order\"] got undefined",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "1a070c97865f3c42586b08555a6c13246a513eca",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-24T02:13:22.498Z"
+ },
+ {
+  "id": "m2423-skill-oversized-read-is-inlined",
+  "firstPass": "killed",
+  "scenario": "mcp-companion-skill-store-rejects-a-near-duplicate-new-name-and-bad-names-and-spills-an-oversized-read",
+  "check": "(6) its read is not inlined and names a file with the character count -- {\"name\":\"huge-skill\",\"content\":\"---\\nname: huge-skill\\ndescription: a huge skill\\n---\\n\\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(6) its read is not inlined and names a file with the character count -- {\"name\":\"huge-skill\",\"content\":\"---\\nname: huge-skill\\ndescription: a huge skill\\n---\\n\\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(6) its read is not inlined and names a file with the character count -- {\"name\":\"huge-skill\",\"content\":\"---\\nname: huge-skill\\ndescription: a huge skill\\n---\\n\\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "1a070c97865f3c42586b08555a6c13246a513eca",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-24T02:13:22.498Z"
+ },
+ {
+  "id": "m2424-skill-same-name-refine-is-judged-as-a-near-duplicate",
+  "firstPass": "killed",
+  "scenario": "mcp-companion-skill-store-rejects-a-near-duplicate-new-name-and-bad-names-and-spills-an-oversized-read",
+  "check": "(3) the same near-duplicate text under the existing name refines in place -- expected \"git-flow\" got undefined",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(3) the same near-duplicate text under the existing name refines in place -- expected \"git-flow\" got undefined",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(3) the same near-duplicate text under the existing name refines in place -- expected \"git-flow\" got undefined",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "1a070c97865f3c42586b08555a6c13246a513eca",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-24T02:13:22.498Z"
+ },
+ {
+  "id": "m2425-recent-owner-turn-window-holds-six",
+  "firstPass": "killed",
+  "scenario": "mcp-companion-board-create-accepts-a-title-quoted-from-the-last-five-owner-turns-and-no-older",
+  "check": "(1) turn 6 asking for turn 1's phrase is refused: that turn has left the window -- expected {\"error\":\"title/body must be a verbatim quote of what the owner said (this turn or a recent one) — you may n",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) turn 6 asking for turn 1's phrase is refused: that turn has left the window -- expected {\"error\":\"title/body must be a verbatim quote of what the owner said (this turn or a recent one) — you may n",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) turn 6 asking for turn 1's phrase is refused: that turn has left the window -- expected {\"error\":\"title/body must be a verbatim quote of what the owner said (this turn or a recent one) — you may n",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "1a070c97865f3c42586b08555a6c13246a513eca",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-24T02:13:22.498Z"
+ },
+ {
+  "id": "m2426-recent-owner-turn-window-holds-four",
+  "firstPass": "killed",
+  "scenario": "mcp-companion-board-create-accepts-a-title-quoted-from-the-last-five-owner-turns-and-no-older",
+  "check": "(3) turn 9 asking for turn 5's phrase (still in the window, fifth from the end) is proposed with a code -- {\"error\":\"title/body must be a verbatim quote of what the owner said (this turn or a recent o",
+  "error": "Error: timed out waiting for a confirm request in the chat |     at waitFor (fil<repo>/judge/lib/client.mjs:30:9) |     at async Object.code (fil<repo>/judge/lib/companion.mjs:38:15) |     at async Ob",
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(3) turn 9 asking for turn 5's phrase (still in the window, fifth from the end) is proposed with a code -- {\"error\":\"title/body must be a verbatim quote of what the owner said (this turn or a recent o",
+     "error": "Error: timed out waiting for a confirm request in the chat |     at waitFor (fil<repo>/judge/lib/client.mjs:30:9) |     at async Object.code (fil<repo>/judge/lib/companion.mjs:38:15) |     at async Ob"
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(3) turn 9 asking for turn 5's phrase (still in the window, fifth from the end) is proposed with a code -- {\"error\":\"title/body must be a verbatim quote of what the owner said (this turn or a recent o",
+     "error": "Error: timed out waiting for a confirm request in the chat |     at waitFor (fil<repo>/judge/lib/client.mjs:30:9) |     at async Object.code (fil<repo>/judge/lib/companion.mjs:38:15) |     at async Ob"
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "1a070c97865f3c42586b08555a6c13246a513eca",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-24T02:13:22.498Z"
+ },
+ {
+  "id": "m2427-recent-owner-turns-are-never-offered",
+  "firstPass": "killed",
+  "scenario": "mcp-companion-board-create-accepts-a-title-quoted-from-the-last-five-owner-turns-and-no-older",
+  "check": "(3) turn 9 asking for turn 5's phrase (still in the window, fifth from the end) is proposed with a code -- {\"error\":\"title/body must be a verbatim quote of what the owner said (this turn or a recent o",
+  "error": "Error: timed out waiting for a confirm request in the chat |     at waitFor (fil<repo>/judge/lib/client.mjs:30:9) |     at async Object.code (fil<repo>/judge/lib/companion.mjs:38:15) |     at async Ob",
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(3) turn 9 asking for turn 5's phrase (still in the window, fifth from the end) is proposed with a code -- {\"error\":\"title/body must be a verbatim quote of what the owner said (this turn or a recent o",
+     "error": "Error: timed out waiting for a confirm request in the chat |     at waitFor (fil<repo>/judge/lib/client.mjs:30:9) |     at async Object.code (fil<repo>/judge/lib/companion.mjs:38:15) |     at async Ob"
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(3) turn 9 asking for turn 5's phrase (still in the window, fifth from the end) is proposed with a code -- {\"error\":\"title/body must be a verbatim quote of what the owner said (this turn or a recent o",
+     "error": "Error: timed out waiting for a confirm request in the chat |     at waitFor (fil<repo>/judge/lib/client.mjs:30:9) |     at async Object.code (fil<repo>/judge/lib/companion.mjs:38:15) |     at async Ob"
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "1a070c97865f3c42586b08555a6c13246a513eca",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-24T02:13:22.498Z"
+ },
+ {
+  "id": "m2428-companion-voice-mode-defaults-on",
+  "firstPass": "killed",
+  "scenario": "mcp-companion-my-context-reports-its-bindings-voice-mode-and-last-delivery",
+  "check": "(1) a fresh companion is bound on the in-app channel with voice replies off and has delivered nothing -- expected {\"bindings\":[{\"channel\":\"in-app\",\"voiceReplies\":\"off\"}],\"lastDelivery\":null} got {\"bin",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) a fresh companion is bound on the in-app channel with voice replies off and has delivered nothing -- expected {\"bindings\":[{\"channel\":\"in-app\",\"voiceReplies\":\"off\"}],\"lastDelivery\":null} got {\"bin",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) a fresh companion is bound on the in-app channel with voice replies off and has delivered nothing -- expected {\"bindings\":[{\"channel\":\"in-app\",\"voiceReplies\":\"off\"}],\"lastDelivery\":null} got {\"bin",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "1a070c97865f3c42586b08555a6c13246a513eca",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-24T02:13:22.498Z"
+ },
+ {
+  "id": "m2429-last-delivery-is-the-oldest-reply",
+  "firstPass": "killed",
+  "scenario": "mcp-companion-my-context-reports-its-bindings-voice-mode-and-last-delivery",
+  "check": "(2) the last delivery is the second reply, not the first and not the owner's later line -- expected {\"channel\":\"in-app\",\"text\":\"second reply\",\"viaVoice\":false,\"sentAt\":\"2026-11-24T02:43:02.740Z\"} got ",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(2) the last delivery is the second reply, not the first and not the owner's later line -- expected {\"channel\":\"in-app\",\"text\":\"second reply\",\"viaVoice\":false,\"sentAt\":\"2026-11-24T02:43:18.509Z\"} got ",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(2) the last delivery is the second reply, not the first and not the owner's later line -- expected {\"channel\":\"in-app\",\"text\":\"second reply\",\"viaVoice\":false,\"sentAt\":\"2026-11-24T02:43:34.384Z\"} got ",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "1a070c97865f3c42586b08555a6c13246a513eca",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-24T02:13:22.498Z"
+ },
+ {
+  "id": "m2430-last-delivery-counts-the-owners-lines",
+  "firstPass": "killed",
+  "scenario": "mcp-companion-my-context-reports-its-bindings-voice-mode-and-last-delivery",
+  "check": "(2) the last delivery is the second reply, not the first and not the owner's later line -- expected {\"channel\":\"in-app\",\"text\":\"second reply\",\"viaVoice\":false,\"sentAt\":\"2026-11-24T02:43:50.161Z\"} got ",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(2) the last delivery is the second reply, not the first and not the owner's later line -- expected {\"channel\":\"in-app\",\"text\":\"second reply\",\"viaVoice\":false,\"sentAt\":\"2026-11-24T02:44:05.910Z\"} got ",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(2) the last delivery is the second reply, not the first and not the owner's later line -- expected {\"channel\":\"in-app\",\"text\":\"second reply\",\"viaVoice\":false,\"sentAt\":\"2026-11-24T02:44:21.689Z\"} got ",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "1a070c97865f3c42586b08555a6c13246a513eca",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-24T02:13:22.498Z"
+ },
+ {
+  "id": "m2431-authored-content-opens-on-every-project",
+  "firstPass": "killed",
+  "scenario": "mcp-companion-board-reach-authored-content-opt-in-lets-the-companion-write-its-own-card-text-on-that-project-only",
+  "check": "(1) off, cold: an authored title is refused at propose -- expected {\"error\":\"title/body must be a verbatim quote of what the owner said (this turn or a recent one) — you may not author it\"} got {\"stat",
+  "error": "TypeError: Cannot read properties of undefined (reading 'id') |     at Object.run (fil<repo>/judge/scenarios/b1-mcp-r6-companion.mjs:330:110) |     at process.processTicksAndRejections (node:internal/",
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) off, cold: an authored title is refused at propose -- expected {\"error\":\"title/body must be a verbatim quote of what the owner said (this turn or a recent one) — you may not author it\"} got {\"stat",
+     "error": "TypeError: Cannot read properties of undefined (reading 'id') |     at Object.run (fil<repo>/judge/scenarios/b1-mcp-r6-companion.mjs:330:110) |     at process.processTicksAndRejections (node:internal/"
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) off, cold: an authored title is refused at propose -- expected {\"error\":\"title/body must be a verbatim quote of what the owner said (this turn or a recent one) — you may not author it\"} got {\"stat",
+     "error": "TypeError: Cannot read properties of undefined (reading 'id') |     at Object.run (fil<repo>/judge/scenarios/b1-mcp-r6-companion.mjs:330:110) |     at process.processTicksAndRejections (node:internal/"
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "1a070c97865f3c42586b08555a6c13246a513eca",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-24T02:13:22.498Z"
+ },
+ {
+  "id": "m2432-authored-content-never-opens",
+  "firstPass": "killed",
+  "scenario": "mcp-companion-board-reach-authored-content-opt-in-lets-the-companion-write-its-own-card-text-on-that-project-only",
+  "check": "(2) on, cold: the authored text is proposed, not filed -- {\"error\":\"title/body must be a verbatim quote of what the owner said (this turn or a recent one) — you may not author it\"}",
+  "error": "Error: timed out waiting for a confirm request in the chat |     at waitFor (fil<repo>/judge/lib/client.mjs:30:9) |     at async Object.code (fil<repo>/judge/lib/companion.mjs:38:15) |     at async Ob",
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(2) on, cold: the authored text is proposed, not filed -- {\"error\":\"title/body must be a verbatim quote of what the owner said (this turn or a recent one) — you may not author it\"}",
+     "error": "Error: timed out waiting for a confirm request in the chat |     at waitFor (fil<repo>/judge/lib/client.mjs:30:9) |     at async Object.code (fil<repo>/judge/lib/companion.mjs:38:15) |     at async Ob"
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(2) on, cold: the authored text is proposed, not filed -- {\"error\":\"title/body must be a verbatim quote of what the owner said (this turn or a recent one) — you may not author it\"}",
+     "error": "Error: timed out waiting for a confirm request in the chat |     at waitFor (fil<repo>/judge/lib/client.mjs:30:9) |     at async Object.code (fil<repo>/judge/lib/companion.mjs:38:15) |     at async Ob"
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "1a070c97865f3c42586b08555a6c13246a513eca",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-24T02:13:22.498Z"
+ }
+]

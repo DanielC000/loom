@@ -1,0 +1,15 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  cli-open-print-url-prints-the-credential-url-only-on-request  loom open --print-url prints exactly one line, the tokenized URL for the chosen host and port with the token URL-encoded, and warns on stderr that it is a live credential, refuses any host but 127.0.0.1 and localhost with exit 2, exits 1 with nothing on stdout when the credential is missing or unreadable, and loom status never prints the token  (29 checks, 5872ms)
+        x it prints the tokenized URL alone on stdout -- expected [0,"http://127.0.0.1:5000/?token=s3cr3t-TOKEN_0123456789abcdef"] got [0,"http://127.0.0.1:5000/"]
+        x --host localhost with --port= -- expected [0,"http://localhost:4400/?token=s3cr3t-TOKEN_0123456789abcdef"] got [0,"http://localhost:4400/"]
+        x --host=127.0.0.1 with -p -- expected [0,"http://127.0.0.1:4317/?token=s3cr3t-TOKEN_0123456789abcdef"] got [0,"http://127.0.0.1:4317/"]
+        x the token is URL-encoded -- expected "http://127.0.0.1:1234/?token=a%20b%26c%23d" got "http://127.0.0.1:1234/"
+        x against a real daemon's data directory it prints that daemon's own credential URL -- expected "http://127.0.0.1:65060/?token=d3faa7acbd40ec726a9ddc3e7fcb19690061b88ecacec72351394f1cfbac66bb" got "http://127.0.0.1:65060/"
+
+0/1 scenarios green (stopped at first red: --bail), 29 checks, 0 skipped
+
+--- stderr ---
+(node:22348) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

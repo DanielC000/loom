@@ -1,0 +1,4 @@
+# card 025abafa round 2 judgebox run, commit afe1eb6128c7ab7171ffa1fcff064b52989c56bf
+# box MemAvailable: 11341948 kB
+## cargo fmt --all --check
+EXIT=0

@@ -1,0 +1,5 @@
+RED drop B1-test refusal: 1 failing
+RED drop bucket-vs-classification check: 2 failing
+RED drop cited-test existence check: 2 failing
+RED drop not-covered-names-test check: 1 failing
+restored exit 0

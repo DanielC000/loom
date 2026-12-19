@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m2932-composer-clear-erases-one-character-however-many-are-dirty",
+  "firstPass": "killed",
+  "scenario": "pty-manager-over-the-emergency-floor-is-interrupted-once-and-its-emergency-text-drains-ahead-of-the-reports-already-queued",
+  "check": "(witness) both composer clears reach the engine, one erase per dirty character -- expected 1659 got 2",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(witness) both composer clears reach the engine, one erase per dirty character -- expected 1659 got 2",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(witness) both composer clears reach the engine, one erase per dirty character -- expected 1659 got 2",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "477e2631a0866c891ef5822acd0c7fd8a7934b09",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-27T12:42:01.726Z"
+ }
+]

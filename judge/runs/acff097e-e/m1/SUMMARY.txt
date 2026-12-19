@@ -1,0 +1,5 @@
+sourceTree=abcfcf9909c1269c225c1482ef6eb2efba08e3a2
+completeness=UNCHECKED, a --tree run has no request to plan from
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+linux-m00-control-identity	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=ff6314085601cd380580b2039b1238d3c5569715	run=unset.unset
+linux-m4300-solo-squash-step-drops-the-fallback-identity	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=ff6314085601cd380580b2039b1238d3c5569715	run=unset.unset

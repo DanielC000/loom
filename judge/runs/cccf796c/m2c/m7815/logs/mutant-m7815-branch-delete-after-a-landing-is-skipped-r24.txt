@@ -1,0 +1,17 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-2eac83b723b0c49d9f9fc6efbad6081421d68c1f-488f1e3d/packages/daemon/.judge-mutant-m7815-branch-delete-after-a-landing-is-skipped-r24/index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+        > callSettled b1-db-r23-batch-ledger.mjs:23<-runner.mjs:292 merge_batch: went pending (op b8cf7e11-a46e-4a9b-9ee0-c4910ba97fc8) 12390ms
+FAIL  db-a-two-candidate-batch-writes-one-ledger-row-and-both-candidates-still-read-as-landed-once-their-branches-are-gone  after a warm-up landing and a two-candidate merge_batch the project has one ledger row from the warm-up and one more for the whole batch, both worker branches are gone, the batch's last landed commit is the main tip and the first is a strict ancestor of it, and a confirm on either candidate lands nothing new  (13 checks, 105626ms)
+        x a's worker branch is gone -- expected "" got "loom/cbbac70712c4"
+        x b's worker branch is gone -- expected "" got "loom/87689e513cad"
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 13 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:108380) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] db-a-two-candidate-batch-writes-one-ledger-row-and-both-candidates-still-read-as-landed-once-their-branches-are-gone: kept <home>/loom-judge/r-2eac83b723b0c49d9f9fc6efbad6081421d68c1f-488f1e3d/out-kept-failures-linux-m7815-branch-delete-after-a-landing-is-skipped-r24/db-a-two-candidate-batch-writes-one-ledger-row-and-both-candidates-still-read-as-1797488182984.log
+
+EXIT=1

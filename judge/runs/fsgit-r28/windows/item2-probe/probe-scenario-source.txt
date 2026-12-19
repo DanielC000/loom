@@ -1,0 +1,25 @@
+// PROBE (round 28, item 2): prints what main and the orchestration events hold after a merge_batch on a host with no git identity. Meant to be run under mutant m6332; not a scenario of the corpus.
+import { S } from "../lib/runner.mjs";
+import { doneWorker, fixture, git, gitOk, setCfg, events } from "../lib/fsgit.mjs";
+import { batchVerdictOfOp } from "../lib/verdict-of-op.mjs";
+
+export default [
+  S("merge-batch-with-no-git-identity-probe-of-the-commits-and-events-after-a-skipped-batch", "probe: what main holds after a batch with no git identity", ["merge_batch"], async (c) => {
+    const f = await fixture(c);
+    if (!gitOk(f.repo, "merge-tree", "--write-tree", "HEAD", "HEAD")) { c.skip("probe", "git < 2.38"); return; }
+    c.status("raise the worker cap", await setCfg(c, f.p, { maxConcurrentWorkers: 50 }), 200);
+    const w = await doneWorker(c, f.mgr, { "feature.txt": "worker content\n" });
+    const sibling = await doneWorker(c, f.mgr, { "sibling.txt": "sibling content\n" });
+    const v = await batchVerdictOfOp(f.mgr.orch, [w.id, sibling.id]);
+    console.log("PROBE verdict", JSON.stringify(v).slice(0, 2500));
+    console.log("PROBE main log", JSON.stringify(git(f.repo, "log", "--format=%h|a=%an <%ae>|c=%cn <%ce>|%s|%b", "-6").split("\n")));
+    console.log("PROBE feature.txt commits", JSON.stringify(git(f.repo, "log", "--format=%h|a=%an|c=%cn|%s", "--", "feature.txt")));
+    console.log("PROBE worker branch commit author", git(w.worktreePath, "log", "-1", "--format=%an <%ae>"));
+    for (const k of ["batch_merge_started", "batch_merge_landed", "batch_merge_failed", "merge_confirmed", "build_gate", "batch_merge_fallback"]) {
+      console.log("PROBE events", k, JSON.stringify((await events(c, f.mgr, k)).map((e) => ({ k: e.kind, w: e.workerSessionId, d: e.detail }))).slice(0, 1200));
+    }
+    const all = ((await c.api.get(`/api/orchestration/events?managerId=${f.mgr.sess.id}`)).json ?? []).map((e) => `${e.kind}:${e.detail?.fallbackOfBatchOpId ?? ""}`);
+    console.log("PROBE all kinds", JSON.stringify(all));
+    c.eq("probe ran", 1, 1);
+  }, { own: true, env: {} }),
+];

@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=10727096KB min=2621440KB waited=0s at 2026-12-17T00:34:38.083Z
+OK   m7629-context-watcher-ignores-a-nudge-held-for-the-next-turn-r23  exit=1  killed (rule-3 confirmed) by db-context-watcher-stamps-and-counts-a-nudge-held-for-a-busy-manager-and-delivers-it-when-the-turn-ends: x the held nudge is stamped and counted once, the manager is still busy and no nudge has reached its stdin -- expected [1,true,0] got [1,true,8]  312s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

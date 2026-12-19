@@ -1,0 +1,13 @@
+RAM-GATE FreePhysicalMemory=1818712KB min=524288KB waited=0s at 2026-12-08T23:06:12.482Z
+judgebox run, commit afdfa8e32dd70dfd70bfcc5ed111799b1333a45d tree 7f65c36145a1933a4ac892b675c1eab279a61ead (card a2d7583f, leg mutants-fix2, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/a2d7583f/mutants-fix2.json m6603
+MEM MemAvailable: 10885620 kB
+== control (unmutated): loom resolve_spawn a_profile_read_that_fails  ran=1 failed=0
+== m6603 a-forced-plain-spawn-still-looks-up-the-profile  file=crates/loom/src/spawn/resolve.rs  filter=a_profile_read_that_fails
+-  agent.profile_id.as_deref().filter(|_| !force_plain)
++  agent.profile_id.as_deref()
+m6603 KILLED ran=1 failed=1
+test a_profile_read_that_fails_refuses_the_spawn_and_a_forced_plain_spawn_never_makes_it ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 6 filtered out; finished in 0.22s
+EXIT-mutants-fix2=0
+EXIT=0

@@ -1,0 +1,9 @@
+sourceTree=ce7a66eb069fdce482248823f9add482fad832c2
+completeness=UNCHECKED, a --tree run has no request to plan from
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+linux-m00-control-identity	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=34d5c1e867ff2238a8fb7acd92a75db4ed5f366b	run=unset.unset
+linux-m8210-control-identity-rest-r16-fix-round-scenarios	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=34d5c1e867ff2238a8fb7acd92a75db4ed5f366b	run=unset.unset
+linux-m8213-terminal-stop-runs-after-the-codex-dispatch	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=34d5c1e867ff2238a8fb7acd92a75db4ed5f366b	run=unset.unset
+linux-m8218-codex-session-stop-is-always-refused	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=34d5c1e867ff2238a8fb7acd92a75db4ed5f366b	run=unset.unset

@@ -1,0 +1,40 @@
+FAIL  synthetic: helper, wrapper and label-less sites; comment and helper bodies skipped [8,9,10,12]
+FAIL  synthetic: labels are the leading literal 
+FAIL  note grammar: asserted and not asserted ranges 
+FAIL  note grammar: a keyword that does not start a clause counts for nothing 
+FAIL  note grammar: unparseable range text is an error, not dropped 
+PASS  a fully pinned row that lists a not-asserted line is a contradiction
+PASS  a pinned in part row may list not-asserted lines
+FAIL  real worker-spawn-held-guard: its six sites are extracted 
+FAIL  real worker-spawn-held-guard: a note with the TS (4) site omitted is flagged at exactly that line (round 1 finding) 
+FAIL  real worker-spawn-held-guard: the accounted note is clean 
+PASS  real worker-spawn-held-guard: a prose-only note is flagged on every site
+FAIL  real worker-spawn-agent-name: the foreign-name (4') site left out is flagged (round 1 overclaim) 
+PASS  real connections-redact-variants: the probe lines round 2 named are all extracted sites
+PASS  real connections-redact-variants: a note naming only the first sites flags the later probes (round 2 finding)
+PASS  real operational-home-manager-profile-guard: the ancestor (A1) and exact (A1-exact) sites are both extracted
+PASS  real operational-home-manager-profile-guard: leaving the ancestor case out of the note is flagged
+PASS  committed round 1 rows that carry accounting are clean
+PASS  per-family strict-from: mcp and db round 1 are info only, round 2 is strict
+PASS  per-family strict-from: rest round 1 and any unknown family are strict from round 1
+PASS  checkFiles defaults: the committed mcp and db round 1 rows are info only
+PASS  --strict-from override applies to every file
+PASS  over-wide Asserted range: endpoints that are not sites are errors
+PASS  over-wide Not asserted range is an error too
+FAIL  a range covers only the sites inside it (L101-L107 leaves L113, L116, L122) 
+PASS  a listed line that is not a site is an error
+PASS  a site on both lists is flagged
+PASS  zero-site row fails
+PASS  the failed++ counter shape extracts sites from workspace-trust-dialog-signature.mjs
+PASS  the failed++ counter shape extracts sites from powershell-env.mjs
+FAIL  a wrapper with a prefixed label template is a helper: its calls are the sites [6,7,8]
+PASS  real ws-fleet-questions-signal: the expectSignal calls are sites (L128-L142 included)
+FAIL  a named node:assert import is a helper 
+PASS  end to end: a strict row with no anchor exits 1 naming the re-anchor step
+PASS  end to end: --anchor records the sha and the clean row then exits 0
+PASS  end to end: an anchor at another reference sha is STALE and fails a strict row
+PASS  end to end: the same stale row is only information in a non-strict round
+PASS  end to end: an incomplete strict row exits 1 and names its unaccounted sites
+PASS  end to end: --strict-from NaN is a usage error
+PASS  end to end: a b1 tsv that is not a round file is named, not skipped silently
+check-row-notes self-test FAILED (12)

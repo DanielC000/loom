@@ -1,0 +1,17 @@
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+FAIL  worker-resume-at-a-full-cap-is-refused-with-the-capacity-and-never-queued-and-two-concurrent-resumes-at-one-free-slot-admit-exactly-one  worker_resume at a full worker cap is refused cap-full, whole with the capacity, and nothing is queued or changed, the same call succeeds once a slot is free, and two concurrent resumes of two stopped workers at one free slot resume exactly one and refuse the other cap-full  (4 checks, 54543ms)
+        x a resume at a full cap is refused cap-full with the capacity, whole, and changes nothing -- expected [false,{"resumed":false,"refused":true,"reason":"cap-full","message":"worker concurrency cap reached (1); retry when a slot frees (a resume is not queued)","capacity":{"cap":1,"live":1,"inFlight":0,"free":0}},{"processState":"dangling","parked":null,"parkedWakeAt":null,"wakes":[],"events":["027d4ec5 got [false,{"resumed":true,"workerSessionId":"db34d11e-f40f-4bc6-bb25-7062d615a2fb","engineSessionId":"71123e22-f573-4f23-ba0a-113b95d6c4d3","taskId":"b6426c6c-3a32-41f3-922d-59c1ad4ea558","branch":"loom/60acf9ff4ab6","worktreePath":"<home>\\AppData\\Local\\Temp\\lj-VpWBeX\\h-worktrees\\206e86
+        x (control) once a slot is free the same call resumes the worker -- expected [true,{"cap":1,"live":1,"inFlight":0,"free":0}] got [false,null]
+        x two concurrent resumes at one free slot admit exactly one and refuse the other cap-full -- expected [1,1] got [2,0]
+        x exactly one of the two workers is live -- expected 1 got 2
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 4 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:52016) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] worker-resume-at-a-full-cap-is-refused-with-the-capacity-and-never-queued-and-two-concurrent-resumes-at-one-free-slot-admit-exactly-one: kept <home>\AppData\Local\Temp\judge-failures\worker-resume-at-a-full-cap-is-refused-with-the-capacity-and-never-queued-and-tw-1796440454989.log
+
+EXIT=1

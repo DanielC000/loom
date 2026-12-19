@@ -1,0 +1,31 @@
+# Killed-caller proof. Run: ssh-run --only round on commit 1db5301af817fd95106bd3b1aa4132dbc4d541f8; the local ssh-run was killed while the box was building; the box's own clock (UTC), 'fuser' lists the pids holding each lock file. The first attempt (commit 4209b3e2) showed the group dying by SIGPIPE only while the run dir stayed; box-job's watchdog was then fixed (HUP/PIPE ignored, job logged to a file) and this is the rerun.
+# reaping proof, commit 1db5301af817fd95106bd3b1aa4132dbc4d541f8; times are the box's clock (UTC)
+## BEFORE kill
+22:54:27
+dir: ~/loom-judge/r-c3e2355246c2695a067a03b08b26e6c072384c02-dc48c364
+pgid: 153037
+    PID    PGID  NI     ELAPSED COMMAND
+ 153037  153037   0       00:07 bash ~/loom-judge/r-c3e2355246c2695a067a03b08b26e6c072384
+ 153041  153037  10       00:07 bash ~/loom-judge/r-c3e2355246c2695a067a03b08b26e6c072384
+ 153043  153037  10       00:07 bash ~/loom-judge/r-c3e2355246c2695a067a03b08b26e6c072384
+ 153047  153037  19       00:07 sh -c pnpm install --frozen-lockfile && pnpm build
+ 153085  153037  19       00:06 node ~/loom-judge/tools/node/bin/pnpm build
+~/loom-judge/locks/build.lock held by:  153043 153047 153085
+~/loom-judge/locks/lane-0.lock held by:  153037 153041 153043 153047 153085
+~/loom-judge/locks/lane-1.lock held by: 
+## AFTER kill, ~10 s more
+22:54:41
+run dirs: ls: cannot access '~/loom-judge/r-*': No such file or directory
+group 153037 members: 0
+~/loom-judge/locks/build.lock held by: []
+~/loom-judge/locks/lane-0.lock held by: []
+~/loom-judge/locks/lane-1.lock held by: []
+leftover processes naming the run dir: 0
+## AFTER kill, ~30 s more
+22:55:12
+run dirs: ls: cannot access '~/loom-judge/r-*': No such file or directory
+group 153037 members: 0
+~/loom-judge/locks/build.lock held by: []
+~/loom-judge/locks/lane-0.lock held by: []
+~/loom-judge/locks/lane-1.lock held by: []
+leftover processes naming the run dir: 0

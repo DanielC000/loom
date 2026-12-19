@@ -1,0 +1,16 @@
+RAM-GATE FreePhysicalMemory=2656472KB min=524288KB waited=0s at 2026-12-09T12:47:23.441Z
+judgebox run, commit 9f079b82924b55a1a7712c201571bd438b7dd09b tree 99461186a738862bbd83322569e4e5e6fde79466 (card 5e4b0230, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout -k 30 7200 nice -n 10 node judge/runs/5e4b0230/mutate.mjs judge/runs/5e4b0230/mutants-r2-teardown.json m6689
+MEM MemAvailable: 11130188 kB
+== control (unmutated): loom a_session_alive_at_stop_is_ended_and_its_files_removed_before_the_store_closes  ran=1 failed=0
+== m6689 the-live-runs-are-not-ended-before-the-store-closes  file=crates/loom/src/fleet_signals.rs  filter=a_session_alive_at_stop_is_ended_and_its_files_removed_before_the_store_closes
+-  if !start.end_sessions(bound).await {
++  if false {
+m6689 KILLED ran=1 failed=1
+test start::tests::a_session_alive_at_stop_is_ended_and_its_files_removed_before_the_store_closes ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 375 filtered out; finished in 0.21s
+thread 'start::tests::a_session_alive_at_stop_is_ended_and_its_files_removed_before_the_store_closes' (3534542) panicked at crates/loom/src/start/tests.rs:269:5:
+  left: 2
+ right: 0
+EXIT-mutants=0
+EXIT=0

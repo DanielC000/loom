@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m6776-the-merged-commit-map-cache-checks-the-repo-head-tip-r32-w1b",
+  "firstPass": "killed",
+  "scenario": "boot-sweep-reads-two-bases-for-one-repository-when-two-projects-share-its-path",
+  "check": "both of project 1's workers (read against main, the second after project 2's read) are kept: no merge done, in review, worktree and branch kept -- expected [[0,\"review\",true,true],[0,\"review\",true,true]] got [[0,\"review\",true,true],[1,\"done\",false,false]]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "both of project 1's workers (read against main, the second after project 2's read) are kept: no merge done, in review, worktree and branch kept -- expected [[0,\"review\",true,true],[0,\"review\",true,true]] got [[0,\"review\",true,true],[1,\"done\",false,false]]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "both of project 1's workers (read against main, the second after project 2's read) are kept: no merge done, in review, worktree and branch kept -- expected [[0,\"review\",true,true],[0,\"review\",true,true]] got [[0,\"review\",true,true],[1,\"done\",false,false]]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "9a807c0b0e69b8f3c42664203f4fda2c867198e5",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-10T11:53:35.869Z"
+ }
+]

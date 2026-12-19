@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=10726344KB min=2621440KB waited=0s at 2026-12-13T05:31:48.954Z
+OK   m7264-defer-notice-gets-the-generic-bypass-tail-r37  exit=1  killed (rule-3 confirmed) by boot-filed-first-sight-defer-notice-reaches-a-manager-that-is-live-at-boot-without-any-mcp-call-and-only-once: x read after that marker line, the live manager's stdin holds neither the bypass framing nor the git log instruction (TS L466) -- expected [false,fals  88s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

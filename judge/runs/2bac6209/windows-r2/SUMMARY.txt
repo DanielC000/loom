@@ -1,0 +1,17 @@
+sourceTree=d503dfcc00a06ed75d047fb4f99bc5a63d7f291c
+snapshotTree=5603940837e9159a7d2cafc76a93280c201d457a
+jobsPlanned=1
+mode=cargo
+tag=home-normalised-once-r2
+oses=windows
+packages=loom,loom-engine
+locked=true
+testFilter=_dotdot,the_refusal_reads,windows_spellings_of_the_home,a_windows_,real_home::
+expectTests=env::tests::windows_spellings_of_the_home_fold_lexically,env::tests::a_windows_home_keeps_a_trailing_dot_or_space_in_its_name_and_its_sibling_dirs,fspath::tests::a_windows_path_keeps_the_trailing_dots_and_spaces_of_its_segments_as_node_does,spawn::prepare::tests::deny::the_edit_deny_names_the_directory_the_data_lives_in_for_a_home_spelled_through_a_link_and_dotdot,spawn::prepare::tests::env::the_daemon_home_a_child_is_stamped_with_is_the_folded_home_of_a_dotdot_spelling,a_home_spelled_with_dotdot_is_folded_once_and_the_raw_spelling_is_kept,the_worktrees_and_project_dirs_change_only_for_a_home_whose_last_segment_is_dotdot,a_boot_on_a_dotdot_home_makes_the_folded_directory_and_no_stray_one,the_refusal_reads_and_names_the_raw_spelling,real_home::tests::a_dotted_spelling_is_the_same_home,real_home::tests::the_whole_message_is_the_ts_template
+expectOses=windows
+coverage=PARTIAL, the listed packages or filter only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+windows-cargo	EXIT=0	tests=33 passed, 0 failed, 0 ignored	fileSymlink=ok	dirSymlink=ok	junction=ok	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=4cdb9aa11d70d03d44eebd2f1dec2393c1398e47	run=49556173860.1

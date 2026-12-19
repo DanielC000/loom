@@ -1,0 +1,178 @@
+[
+ {
+  "id": "m3548-an-alerting-boot-pass-absorbs-the-move",
+  "firstPass": "killed",
+  "scenario": "db-mainline-boot-clean-boot-moves-the-watermark-and-the-next-landing-freezes-trust-once-and-a-move-made-while-down-is-alerted-once-and-re-detected-by-the-next-landing",
+  "check": "the boot does not advance the watermark, and the live manager got ONE nudge saying it was found at startup -- expected [\"b0334e441bf8c92d31eabdc00361fc6889fa5180\",1,true] got [\"84baa0199509321dd9182cd48b7e4f4f4c902f20\",1,true]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the boot does not advance the watermark, and the live manager got ONE nudge saying it was found at startup -- expected [\"4a3375665f8e4176938fbbbd5124b849c05e7689\",1,true] got [\"ead51c336a7143041b3a88d93cb29f1bce8acf29\",1,true]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the boot does not advance the watermark, and the live manager got ONE nudge saying it was found at startup -- expected [\"af0e93dd1e879bdea829334588ef4bbe9eb367cb\",1,true] got [\"c626647b096e8019f9667fc0f7d6e47dd7c5166d\",1,true]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "11589260d462d80aa4009beb3704fa4a7bfadbec",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-30T03:13:09.216Z"
+ },
+ {
+  "id": "m3551-a-divert-moves-the-watermark-to-the-stray-branch",
+  "firstPass": "killed",
+  "scenario": "db-mainline-divert-boot-alert-is-filed-once-with-the-divert-wording-and-a-solo-landing-refuses-onto-the-stray-branch-and-files-its-own-event",
+  "check": "the boot leaves the watermark on the main branch at its old tip instead of following the checkout -- expected {\"branch\":\"master\",\"sha\":\"4dae8021a6f8957fb8b255d3918427de9f4a7dd2\"} got {\"branch\":\"judge-stray-branch\",\"sha\":\"4dae8021a6f8957fb8b255d3918427de9f4a7dd2\"}",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the boot leaves the watermark on the main branch at its old tip instead of following the checkout -- expected {\"branch\":\"master\",\"sha\":\"800b0827f0793f5cb3a6d5b91236ebb246f1d3e5\"} got {\"branch\":\"judge-stray-branch\",\"sha\":\"800b0827f0793f5cb3a6d5b91236ebb246f1d3e5\"}",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the boot leaves the watermark on the main branch at its old tip instead of following the checkout -- expected {\"branch\":\"master\",\"sha\":\"c275926305ec065791fbe237d3f7bcf8cdc8bc7e\"} got {\"branch\":\"judge-stray-branch\",\"sha\":\"c275926305ec065791fbe237d3f7bcf8cdc8bc7e\"}",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "11589260d462d80aa4009beb3704fa4a7bfadbec",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-30T03:13:09.216Z"
+ },
+ {
+  "id": "m3552-the-divert-nudge-drops-its-found-at-startup-note",
+  "firstPass": "killed",
+  "scenario": "db-mainline-divert-boot-alert-is-filed-once-with-the-divert-wording-and-a-solo-landing-refuses-onto-the-stray-branch-and-files-its-own-event",
+  "check": "the live manager got ONE nudge in the divert wording: both branches, found at startup, the switch and reset remedies, none of the sha-level framing -- expected [1,true,true,true,true,true,false] got [1,true,false,true,true,true,false]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the live manager got ONE nudge in the divert wording: both branches, found at startup, the switch and reset remedies, none of the sha-level framing -- expected [1,true,true,true,true,true,false] got [1,true,false,true,true,true,false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the live manager got ONE nudge in the divert wording: both branches, found at startup, the switch and reset remedies, none of the sha-level framing -- expected [1,true,true,true,true,true,false] got [1,true,false,true,true,true,false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "11589260d462d80aa4009beb3704fa4a7bfadbec",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-30T03:13:09.216Z"
+ },
+ {
+  "id": "m3553-a-repeated-divert-is-never-the-same-move",
+  "firstPass": "killed",
+  "scenario": "db-mainline-divert-boot-alert-is-filed-once-with-the-divert-wording-and-a-solo-landing-refuses-onto-the-stray-branch-and-files-its-own-event",
+  "check": "a second boot over the same divert files no second event and sends the new engine no nudge -- expected [1,0,{\"branch\":\"master\",\"sha\":\"852310874ff7230569a2fbb3609927c7a7b5a90a\"}] got [2,1,{\"branch\":\"master\",\"sha\":\"852310874ff7230569a2fbb3609927c7a7b5a90a\"}]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a second boot over the same divert files no second event and sends the new engine no nudge -- expected [1,0,{\"branch\":\"master\",\"sha\":\"21c5a9a6462ae3b9450c991ddf9f307948f062c2\"}] got [2,1,{\"branch\":\"master\",\"sha\":\"21c5a9a6462ae3b9450c991ddf9f307948f062c2\"}]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a second boot over the same divert files no second event and sends the new engine no nudge -- expected [1,0,{\"branch\":\"master\",\"sha\":\"cd6a26dbe0890dff8512e000df5cfc6f1ed19561\"}] got [2,1,{\"branch\":\"master\",\"sha\":\"cd6a26dbe0890dff8512e000df5cfc6f1ed19561\"}]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "11589260d462d80aa4009beb3704fa4a7bfadbec",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-30T03:13:09.216Z"
+ }
+]

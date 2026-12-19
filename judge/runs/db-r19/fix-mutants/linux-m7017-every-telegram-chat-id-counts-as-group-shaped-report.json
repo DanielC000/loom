@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7017-every-telegram-chat-id-counts-as-group-shaped",
+  "firstPass": "killed",
+  "scenario": "db-companion-a-dm-binding-of-a-group-shaped-chat-id-is-flagged-on-every-write-and-a-real-fix-clears-it",
+  "check": "(A3 setup) a dm re-bind to a positive chat id is unflagged -- expected [201,\"111222333\",\"dm\",false,false] got [201,\"111222333\",\"dm\",true,true]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(A3 setup) a dm re-bind to a positive chat id is unflagged -- expected [201,\"111222333\",\"dm\",false,false] got [201,\"111222333\",\"dm\",true,true]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(A3 setup) a dm re-bind to a positive chat id is unflagged -- expected [201,\"111222333\",\"dm\",false,false] got [201,\"111222333\",\"dm\",true,true]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "ab5cccbad3e83d08801bf9733042347e46fb1ddd",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-12T04:43:26.233Z"
+ }
+]

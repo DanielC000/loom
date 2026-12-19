@@ -1,0 +1,26 @@
+RAM-GATE FreePhysicalMemory=2535264KB min=524288KB waited=1s at 2026-12-05T14:07:00.612Z
+# source: committed tip, tree d8de3acaedf5
+== fmt
+fmt exit=0
+== clippy
+    Checking loom-mcp v0.0.0 (<home>/loom-judge/r-be6d735f-n2553631201/crates/loom-mcp)
+    Checking loom-gateway v0.0.0 (<home>/loom-judge/r-be6d735f-n2553631201/crates/loom-gateway)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 22.16s
+clippy exit=0
+== test
+test vault_guard::tests::a_colon_is_an_ordinary_filename_character_here_and_names_no_stream ... ok
+test vault_routes::tests::a_colon_in_a_name_is_served_where_it_is_an_ordinary_character_and_a_stream_suffix_is_a_404 ... ok
+test result: ok. 277 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.34s
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test exit=0
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.63s
+  Executable unittests src/lib.rs (target/debug/deps/loom_gateway-5edb6d02a7fe6856)
+m33 compile exit=0
+m33 restored
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.31s
+  Executable unittests src/lib.rs (target/debug/deps/loom_gateway-5edb6d02a7fe6856)
+m34 compile exit=0
+m34 restored
+DONE
+EXIT=0

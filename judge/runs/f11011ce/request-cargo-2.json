@@ -1,0 +1,25 @@
+{
+  "mode": "cargo",
+  "oses": ["windows", "linux"],
+  "packages": ["loom", "loom-session"],
+  "testFilter": [
+    "a_worker_finding_files_one_event",
+    "a_clean_scan_files_nothing_for_a_worker",
+    "an_incomplete_entry_is_stored_with_its_errno",
+    "an_assistant_repeat_is_marked",
+    "an_incomplete_assistant_scan_dedupes",
+    "a_read_bytes_truncation_keeps_its_mtime",
+    "a_panicking_facts_closure_frees_the_id"
+  ],
+  "expectTests": [
+    "a_worker_finding_files_one_event_naming_the_session_task_and_manager_and_no_dedupe_state",
+    "a_clean_scan_files_nothing_for_a_worker",
+    "an_incomplete_entry_is_stored_with_its_errno_as_text_or_null",
+    "an_assistant_repeat_is_marked_and_a_changed_finding_is_not",
+    "an_incomplete_assistant_scan_dedupes_on_its_own_key_unless_it_also_found_something_new",
+    "a_read_bytes_truncation_keeps_its_mtime_a_float_in_the_event_and_in_the_key_as_javascript_prints_it",
+    "a_panicking_facts_closure_frees_the_id_and_the_prepare_step_never_runs"
+  ],
+  "tag": "cargo",
+  "retention_days": 7
+}

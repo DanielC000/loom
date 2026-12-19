@@ -1,0 +1,9 @@
+RAM-GATE FreePhysicalMemory=6397236KB min=524288KB waited=0s at 2026-12-15T11:30:09.269Z
+judgebox run, commit 9b96bd50345553af66284f495948d4a54f4c2dab tree e899e2e2f332162db6eb54913136ca3758cb5c83 (card 2bac6209, leg mutant, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 9890884 kB
+(Stripping trailing CRs from patch; use --binary to disable.)
+patching file crates/loom/src/real_home.rs
+Hunk #1 FAILED at 37 (different line endings).
+1 out of 1 hunk FAILED -- saving rejects to file crates/loom/src/real_home.rs.rej
+EXIT-mutant=1
+EXIT=1

@@ -1,0 +1,16 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  pty-wake-me-refuses-a-wake-under-thirty-seconds-or-over-a-day-or-without-a-note-or-with-two-fire-times-or-an-eleventh-pending-wake-and-lets-only-its-own-session-cancel-it  wake_me refuses a delay of ten seconds, one of twenty-five hours, a blank note, no note, a call with neither a delay nor a time, one with both, and an eleventh pending wake of one session, each by its own message and scheduling nothing, accepts a reason in place of a note and lets an explicit delay win over minutes, and a wake of one session cannot be cancelled by another but is by its own  (14 checks, 9991ms)
+        x a delay under thirty seconds is refused by its own message -- expected "wake must be at least 30s out (use it to wait, not to poll)" got null
+        x none of the seven refused calls scheduled anything and none filed a wake_scheduled event -- expected [0,0] got [1,1]
+        x ten wakes are accepted, each with an id and a fire time exactly its delay after the call -- [{"wakeId":"354c6d0c-a015-484c-9499-bf84959f5361","wakeAt":"2026-11-30T09:19:47.650Z","wakeAtLocal":"11/30/2026, 10:19:47 AM GMT+1","now":"2026-11-30T08:19:47.650Z","nowLocal":"11/30/2026, 9:19:47 AM GMT+1"},{"wakeId":"2c97ca70-9c06-40a0-9f45-eb38e180abfa","wakeAt":"2026-11-30T09:19:48.656Z","wakeAt
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 14 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:9773) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] pty-wake-me-refuses-a-wake-under-thirty-seconds-or-over-a-day-or-without-a-note-or-with-two-fire-times-or-an-eleventh-pending-wake-and-lets-only-its-own-session-cancel-it: kept /tmp/judge-failures/pty-wake-me-refuses-a-wake-under-thirty-seconds-or-over-a-day-or-without-a-note--1796026787771.log
+
+EXIT=1

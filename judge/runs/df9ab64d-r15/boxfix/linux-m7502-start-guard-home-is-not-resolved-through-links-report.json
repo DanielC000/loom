@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7502-start-guard-home-is-not-resolved-through-links",
+  "firstPass": "killed",
+  "scenario": "cli-start-detach-keys-the-start-guard-on-the-real-home-through-a-symlinked-ancestor-whether-or-not-the-home-exists",
+  "check": "(1) with the real home's guard held and the home absent, start --detach through the link is refused -- expected [false,0,\"loom: a start for this LOOM_HOME/port is already in progress.\",\"\"] got [false,1,\"\",\"loom: daemon entry not found at <home>/loom-judge/r-57dc78ea4d74e37037ba559138d64bee72a67e3c-5488",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) with the real home's guard held and the home absent, start --detach through the link is refused -- expected [false,0,\"loom: a start for this LOOM_HOME/port is already in progress.\",\"\"] got [false,1,\"\",\"loom: daemon entry not found at <home>/loom-judge/r-57dc78ea4d74e37037ba559138d64bee72a67e3c-5488",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) with the real home's guard held and the home absent, start --detach through the link is refused -- expected [false,0,\"loom: a start for this LOOM_HOME/port is already in progress.\",\"\"] got [false,1,\"\",\"loom: daemon entry not found at <home>/loom-judge/r-57dc78ea4d74e37037ba559138d64bee72a67e3c-5488",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "1325ba06942afd78d7acc94d9694ca2dc5f866c4",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-14T07:32:36.296Z"
+ }
+]

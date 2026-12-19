@@ -1,0 +1,7 @@
+# command: nice -n 10 cargo xtask check
+# cwd: <home>/loom-judge/r-37730ff8-a2
+# TMPDIR: <home>/loom-judge/r-37730ff8-a2-tmp
+# source sha: 60d143093f4f0a45995a089d12c7a856ec5f8688
+# MemAvailable kB at start: 11483292
+xtask check: ok
+EXIT=0

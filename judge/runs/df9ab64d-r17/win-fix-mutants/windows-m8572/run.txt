@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=13413416KB min=2621440KB waited=2s at 2026-12-18T02:13:29.497Z
+OK   m8572-start-detach-refuses-whatever-guard-is-held-on-the-short-spelling  exit=1  killed (rule-3 confirmed) by cli-start-detach-keys-the-start-guard-on-the-long-spelling-of-an-8dot3-short-home: x (2) once the guard is released, start --detach through the short spelling is no longer refused and writes nothing into the home -- expected [[false,  9s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

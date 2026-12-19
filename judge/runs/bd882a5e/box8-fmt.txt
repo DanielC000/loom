@@ -1,0 +1,16 @@
+RAM-GATE FreePhysicalMemory=8371500KB min=524288KB waited=0s at 2026-12-13T08:05:05.534Z
+judgebox run, commit 22978ce0709ac7b06e10791388b608de645a1f96 tree e18acf71c2bebd50fe66651c2dfa4508a95899aa (card bd882a5e, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: cargo fmt --all -- --check
+MEM MemAvailable: 11285708 kB
+Diff in <home>/loom-judge/bd882a5e-fmt-82/crates/loom/src/resume/tests/recycle_settle/halted/hand_back.rs:59:
+     let mut env = rig.svc.inner.env.clone();
+     env.recycle_successor_settle_timeout_ms = 100.0;
+     let queue = Arc::new(StdMutex::new(CapQueue::new(Arc::new(loom_session::SystemClock), None)));
+-    let bounded = Recycler::new(rig.svc.clone(), rig.store.clone(), Arc::clone(&rig.svc.inner.start), queue, &env, CancellationToken::new());
++    let bounded =
++        Recycler::new(rig.svc.clone(), rig.store.clone(), Arc::clone(&rig.svc.inner.start), queue, &env, CancellationToken::new());
+     let watching = bounded.clone();
+     let (watched_old, watched_fresh) = (old.id.clone(), fresh.clone());
+     let task = tokio::spawn(async move { watching.watch_halted(&watched_old, &watched_fresh).await });
+EXIT-fmt=1
+EXIT=1

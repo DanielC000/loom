@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=13581072KB min=2621440KB waited=3s at 2026-12-13T01:25:14.718Z
+OK   m7226-live-claim-never-marks-delivered-r36  exit=1  killed (rule-3 confirmed) by boot-filed-first-sight-defer-notice-reaches-a-manager-that-is-live-at-boot-without-any-mcp-call-and-only-once: x the third deferred boot filed one boot-sourced marker for this notice and it is claimed -- expected ["3",["first-sight-resolve-deferred"],"boot","st  287s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

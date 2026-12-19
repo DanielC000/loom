@@ -1,0 +1,32 @@
+RAM-GATE FreePhysicalMemory=2479100KB min=524288KB waited=1s at 2026-12-08T08:39:52.357Z
+judgebox run, commit b940cf6c83c408568bc14201fa739a6d1b2a6686 tree 6651abc5648c90dbc0306545f141b49bd490212b (card f6235db9, leg mutants3, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/f6235db9/mutants-r3.json 
+MEM MemAvailable: 11381172 kB
+== control (unmutated): loom-session start_with _  ran=14 failed=0
+== m6339 a-resume-in-prepare-takes-over-its-own-seat  file=crates/loom-session/src/registry.rs  filter=_
+-  claim.exclude.clone().filter(|old| claim.mode == ClaimMode::Recycle && old != session_id)
++  claim.exclude.clone()
+m6339 KILLED ran=14 failed=1
+test a_resume_in_prepare_holds_its_own_cap_seat ... FAILED
+test result: FAILED. 13 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+thread 'a_resume_in_prepare_holds_its_own_cap_seat' (2586878) panicked at crates/loom-session/tests/start_with.rs:125:18:
+== control (unmutated): loom-session lib tests  ran=163 failed=0
+== m6340 a-managers-resume-words-its-claim-as-the-resume-routes-do  file=crates/loom-session/src/claim.rs  filter=tests
+-  ClaimMode::WorkerResume => format!("that worker's task {tail}"),
++  ClaimMode::WorkerResume => format!("{TASK_CLAIM_RESUME_REFUSAL_PREFIX} {tail}"),
+m6340 KILLED ran=163 failed=1
+test claim::tests::every_refusal_carries_the_reference_wording_for_its_path ... FAILED
+test result: FAILED. 162 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+thread 'claim::tests::every_refusal_carries_the_reference_wording_for_its_path' (2587753) panicked at crates/loom-session/src/claim.rs:296:13:
+  left: "cannot resume this worker: its task already has a live worker (w2); stop or recycle it before resuming"
+ right: "that worker's task already has a live worker (w2); stop or recycle it before resuming"
+== m6341 the-panic-row-does-not-wait-for-the-actors-write  file=crates/loom-session/src/registry.rs  filter=tests
+-  let _ = tokio::time::timeout(record_timeout, actors_write.clone().wait()).await;
++  let _ = &actors_write;
+m6341 KILLED ran=163 failed=1
+test tests_exit_write::a_panic_after_the_actors_exit_write_started_holds_the_id_until_that_write_has_ended ... FAILED
+test result: FAILED. 162 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+thread 'tests_exit_write::a_panic_after_the_actors_exit_write_started_holds_the_id_until_that_write_has_ended' (2588393) panicked at crates/loom-session/src/actor.rs:239:9:
+thread 'tests_exit_write::a_panic_after_the_actors_exit_write_started_holds_the_id_until_that_write_has_ended' (2588393) panicked at crates/loom-session/src/tests_exit_write.rs:253:5:
+EXIT-mutants3=0
+EXIT=0

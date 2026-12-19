@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=15025084KB min=2621440KB waited=0s at 2026-12-19T04:12:21.778Z
+OK   m1350-dead-session-sweep-marks-every-session  exit=1  killed (rule-3 confirmed) by db-sessions-whose-engine-transcript-is-gone-are-marked-dead-at-boot: x (control) the other stopped session, whose transcript is there, is still resumable -- expected "resumable" got "dead"  63s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

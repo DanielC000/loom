@@ -1,0 +1,17 @@
+sourceTree=9e273a2b8744d5b6fc02b509ccfce95c1548b4b9
+snapshotTree=4e4508ddfc4b4488189a88fc203cb382a18ef705
+jobsPlanned=1
+mode=cargo
+tag=verbatim-fold-m5-r3-6a7ca130
+oses=windows
+packages=loom-setup-host
+locked=true
+testFilter=a_plain_path_with_a_drive
+expectTests=project_validate::probe::tests::a_plain_path_with_a_drive_in_a_middle_segment_is_missing_not_the_drive_relative_directory
+expectOses=windows
+coverage=PARTIAL, the listed packages or filter only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+windows-cargo	EXIT=101	tests=0 passed, 1 failed, 0 ignored	failedTests=project_validate::probe::tests::a_plain_path_with_a_drive_in_a_middle_segment_is_missing_not_the_drive_relative_directory	fileSymlink=ok	dirSymlink=ok	junction=ok	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=491918f81391329bd1740a8945e41a6afbd0a1b9	run=49738421551.1

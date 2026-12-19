@@ -1,0 +1,65 @@
+# card 016eacf5 run 'public-api-post-row', commit 533305d38347e7d2eb128401dd442c2568e39901, patch mutant-public-api-post-row.diff
+# box MemAvailable: 11074988 kB
+## cargo test --locked -p loom-gateway --lib tier::
+test tier::tests::a_method_a_route_does_not_answer_is_the_apps_json_404_and_is_never_guarded_first ... FAILED
+test tier::tests::a_public_api_write_cannot_be_registered - should panic ... ok
+test tier::tests::the_table_is_exactly_the_routes_registered_and_the_test_routes_exist_only_when_asked_for ... FAILED
+test tier::tests::json_answers_carry_the_charset_the_reference_sends ... FAILED
+test tier::tests::every_internal_route_but_the_hook_relay_is_human_tier_and_no_row_repeats ... FAILED
+test tier::tests::a_flag_gated_get_lists_its_head_and_both_are_refused_at_its_tier ... ok
+test tier::tests::a_head_probe_of_a_human_get_is_refused_like_the_get_and_a_public_head_answers ... ok
+test tier::tests::no_source_file_registers_a_route_outside_the_tier_module ... ok
+
+failures:
+
+---- tier::tests::every_non_get_api_row_is_human_tier_except_the_references_key_authed_run_writes stdout ----
+
+thread 'tier::tests::every_non_get_api_row_is_human_tier_except_the_references_key_authed_run_writes' (615542) panicked at crates/loom-gateway/src/tier.rs:162:9:
+/api/judge-mutant: a non-GET /api/ route must be Tier::Human (decision 9ccedbee)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- tier::tests::every_row_answers_what_its_tier_promises_to_a_caller_with_no_credential stdout ----
+
+thread 'tier::tests::every_row_answers_what_its_tier_promises_to_a_caller_with_no_credential' (615543) panicked at crates/loom-gateway/src/tier.rs:162:9:
+/api/judge-mutant: a non-GET /api/ route must be Tier::Human (decision 9ccedbee)
+
+---- tier::tests::an_unlisted_path_under_the_daemons_prefixes_is_a_json_404_with_no_credential stdout ----
+
+thread 'tier::tests::an_unlisted_path_under_the_daemons_prefixes_is_a_json_404_with_no_credential' (615540) panicked at crates/loom-gateway/src/tier.rs:162:9:
+/api/judge-mutant: a non-GET /api/ route must be Tier::Human (decision 9ccedbee)
+
+---- tier::tests::a_method_a_route_does_not_answer_is_the_apps_json_404_and_is_never_guarded_first stdout ----
+
+thread 'tier::tests::a_method_a_route_does_not_answer_is_the_apps_json_404_and_is_never_guarded_first' (615538) panicked at crates/loom-gateway/src/tier.rs:162:9:
+/api/judge-mutant: a non-GET /api/ route must be Tier::Human (decision 9ccedbee)
+
+---- tier::tests::the_table_is_exactly_the_routes_registered_and_the_test_routes_exist_only_when_asked_for stdout ----
+
+thread 'tier::tests::the_table_is_exactly_the_routes_registered_and_the_test_routes_exist_only_when_asked_for' (615547) panicked at crates/loom-gateway/src/tier.rs:162:9:
+/api/judge-mutant: a non-GET /api/ route must be Tier::Human (decision 9ccedbee)
+
+---- tier::tests::json_answers_carry_the_charset_the_reference_sends stdout ----
+
+thread 'tier::tests::json_answers_carry_the_charset_the_reference_sends' (615544) panicked at crates/loom-gateway/src/tier.rs:162:9:
+/api/judge-mutant: a non-GET /api/ route must be Tier::Human (decision 9ccedbee)
+
+---- tier::tests::every_internal_route_but_the_hook_relay_is_human_tier_and_no_row_repeats stdout ----
+
+thread 'tier::tests::every_internal_route_but_the_hook_relay_is_human_tier_and_no_row_repeats' (615541) panicked at crates/loom-gateway/src/tier.rs:162:9:
+/api/judge-mutant: a non-GET /api/ route must be Tier::Human (decision 9ccedbee)
+
+
+failures:
+    tier::tests::a_method_a_route_does_not_answer_is_the_apps_json_404_and_is_never_guarded_first
+    tier::tests::an_unlisted_path_under_the_daemons_prefixes_is_a_json_404_with_no_credential
+    tier::tests::every_internal_route_but_the_hook_relay_is_human_tier_and_no_row_repeats
+    tier::tests::every_non_get_api_row_is_human_tier_except_the_references_key_authed_run_writes
+    tier::tests::every_row_answers_what_its_tier_promises_to_a_caller_with_no_credential
+    tier::tests::json_answers_carry_the_charset_the_reference_sends
+    tier::tests::the_table_is_exactly_the_routes_registered_and_the_test_routes_exist_only_when_asked_for
+
+test result: FAILED. 5 passed; 7 failed; 0 ignored; 0 measured; 116 filtered out; finished in 0.04s
+
+error: test failed, to rerun pass `-p loom-gateway --lib`
+test exit=101
+# run dir removed

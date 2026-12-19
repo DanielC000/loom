@@ -1,0 +1,114 @@
+RAM-GATE FreePhysicalMemory=29063276KB min=524288KB waited=0s at 2026-12-19T11:47:08.284Z
+# source sha (git get-tar-commit-id of the uploaded archive): e0e1fe4189366949821f8c83991c1aac23a8379a
+# leg: mutant-loom  args: m8745-opt-out-takes-any-value.patch env::
+DISK-FREE-KB 69911076
+MEM MemAvailable: 9426752 kB
+   Compiling loom-fspath v0.0.0 (<home>/loom-judge/86cf53d9-r3/tree-mutant/crates/loom-fspath)
+   Compiling loom-sqlite-handle v0.0.0 (<home>/loom-judge/86cf53d9-r3/tree-mutant/crates/loom-sqlite-handle)
+   Compiling loom-pty v0.0.0 (<home>/loom-judge/86cf53d9-r3/tree-mutant/crates/loom-pty)
+   Compiling loom-authz v0.0.0 (<home>/loom-judge/86cf53d9-r3/tree-mutant/crates/loom-authz)
+   Compiling loom-contract v0.0.0 (<home>/loom-judge/86cf53d9-r3/tree-mutant/crates/loom-contract)
+   Compiling loom v0.0.0 (<home>/loom-judge/86cf53d9-r3/tree-mutant/crates/loom)
+   Compiling loom-session v0.0.0 (<home>/loom-judge/86cf53d9-r3/tree-mutant/crates/loom-session)
+   Compiling loom-skills v0.0.0 (<home>/loom-judge/86cf53d9-r3/tree-mutant/crates/loom-skills)
+   Compiling loom-setup-host v0.0.0 (<home>/loom-judge/86cf53d9-r3/tree-mutant/crates/loom-setup-host)
+   Compiling loom-store v0.0.0 (<home>/loom-judge/86cf53d9-r3/tree-mutant/crates/loom-store)
+   Compiling loom-keys v0.0.0 (<home>/loom-judge/86cf53d9-r3/tree-mutant/crates/loom-keys)
+   Compiling loom-engine v0.0.0 (<home>/loom-judge/86cf53d9-r3/tree-mutant/crates/loom-engine)
+   Compiling loom-mcp v0.0.0 (<home>/loom-judge/86cf53d9-r3/tree-mutant/crates/loom-mcp)
+   Compiling loom-gateway v0.0.0 (<home>/loom-judge/86cf53d9-r3/tree-mutant/crates/loom-gateway)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2m 17s
+     Running unittests src/lib.rs (<home>/loom-judge/86cf53d9-mutant-target/debug/deps/loom-bcff52a59a79df69)
+
+running 70 tests
+test env::tests::a_bad_segment_is_named_after_the_spelling_that_holds_it_else_the_working_directory ... ok
+test env::tests::a_segment_ending_in_a_dot_or_space_is_found_and_dots_that_fold_away_are_not ... ok
+test env::tests::an_empty_env_has_the_ts_defaults_for_the_paths ... ok
+test env::tests::a_loom_value_that_is_not_unicode_is_an_error_and_other_names_are_skipped ... ok
+test env::tests::an_infinite_ms_value_is_the_longest_timer_and_an_infinite_count_stays_infinite ... ok
+test env::tests::a_numeric_knob_replaces_zero_blank_and_nan_and_keeps_a_real_value ... ok
+test env::tests::finite_positive_reads_fall_back_on_zero_negative_and_infinity ... ok
+test env::tests::an_optional_interval_is_none_unless_it_is_a_nonzero_number ... ok
+test env::tests::infinity_stays_for_a_tolerance_or_rate_and_clamps_for_a_timer_delay ... ok
+test env::tests::packaged_is_a_three_state ... ok
+test env::tests::a_text_override_is_none_when_empty_or_unset ... ok
+test env::tests::flags_accept_only_the_literal_one ... FAILED
+test env::tests::the_inherited_snapshot_keeps_every_variable_including_non_loom_ones ... ok
+test env::tests::the_integer_clamps_follow_their_ts_helpers ... ok
+test env::tests::the_debug_output_names_inherited_variables_but_never_their_values ... ok
+test env::tests::the_prompt_mismatch_window_is_a_positive_timer_length ... ok
+test env::tests::the_settle_timeout_defaults_to_the_longer_boot_wait_plus_ten_seconds ... ok
+test env::tests::unix_names_are_case_sensitive ... ok
+test env::tests::version_and_supervisor_iteration_follow_their_ts_reads ... ok
+test env::tests::the_npm_registry_defaults_and_loses_trailing_slashes ... ok
+test env::tests::port_zero_is_a_port_and_blank_is_the_default ... ok
+test env::tests::the_home_falls_back_to_the_user_home_then_the_os_and_errors_without_either ... ok
+test spawn::prepare::tests::env::a_project_id_that_is_not_a_plain_token_is_refused ... ok
+test spawn::prepare::tests::env::a_skills_failure_is_logged_without_a_path_reported_as_data_and_never_stops_the_spawn ... ok
+test spawn::prepare::tests::env::a_clean_skills_delivery_reports_nothing ... ok
+test spawn::prepare::tests::env::the_env_scrub_warnings_are_logged_by_name_and_never_with_a_value ... ok
+test spawn::prepare::tests::env::the_daemon_pinned_names_and_the_project_work_dir_are_set_after_the_merge ... ok
+test spawn::prepare::tests::env::the_daemon_home_a_child_is_stamped_with_is_the_folded_home_of_a_dotdot_spelling ... ok
+test spawn::prepare::tests::env::an_empty_preflight_is_replaced_and_a_deliberate_one_wins ... ok
+test spawn::prepare::tests::env::the_preflight_flag_is_read_from_the_built_env_so_the_session_env_overrides_the_daemons ... ok
+test spawn::prepare::tests::env::the_session_env_autostart_flag_hands_the_session_the_preflight_script ... ok
+test spawn::prepare::tests::env::the_project_work_dir_a_session_is_handed_is_the_folded_spelling_of_a_dotdot_work_root ... ok
+test spawn::start_env::tests::a_newline_in_a_dropped_session_env_key_cannot_forge_a_log_line ... ok
+test spawn::prepare::tests::env::with_autostart_off_or_not_exactly_one_there_is_no_preflight_script ... ok
+test spawn::start_env::tests::a_project_less_start_reads_no_credentials_even_for_an_empty_project_id ... ok
+test spawn::start_env::tests::a_corrupt_newest_rotation_leaves_the_older_value_delivered ... ok
+test spawn::start_env::tests::a_pasted_assignment_or_a_newline_as_a_credential_name_logs_no_value_and_no_forged_line ... ok
+test spawn::start_env::tests::a_lost_key_raises_one_episode_through_the_real_resolver_logs_the_drop_once_and_a_restored_key_clears_it ... ok
+test spawn::start_env::tests::a_revoked_credential_a_reserved_name_and_a_corrupt_blob_are_not_delivered ... ok
+test spawn::start_env::tests::session_env_keeps_string_entries_and_drops_the_rest_naming_only_the_key ... ok
+test spawn::start_env::tests::a_start_on_a_host_without_the_secret_key_delivers_nothing_mints_no_key_and_delivers_again_once_it_is_restored ... ok
+test spawn_env::tests::a_claude_childs_token_rides_env_on_windows_only_and_only_when_there_is_one ... ok
+test spawn_env::tests::a_codex_child_scrubs_openai_names_unless_the_openai_hatch_is_1_and_a_claude_child_never_applies_the_rule ... ok
+test spawn_env::tests::a_codex_childs_token_rides_env_on_every_os_whenever_there_is_one ... ok
+test spawn_env::tests::a_credential_cannot_stand_in_for_a_pinned_name ... ok
+test spawn_env::tests::a_credential_is_delivered_and_a_session_env_entry_of_the_same_name_wins ... ok
+test spawn_env::tests::a_dropped_session_env_entry_is_logged_by_its_prefix_only_and_never_counts_as_a_credential_name ... ok
+test spawn_env::tests::a_nameless_call_creates_the_dir_but_leaves_an_existing_marker_untouched ... ok
+test spawn_env::tests::a_project_id_that_is_not_a_plain_token_is_refused_and_nothing_is_created ... ok
+test spawn_env::tests::a_project_session_env_override_of_optional_git_locks_wins_for_either_harness ... ok
+test spawn_env::tests::a_session_env_real_home_opt_in_is_dropped_by_its_exact_name_on_posix ... ok
+test spawn_env::tests::a_session_env_real_home_opt_in_is_dropped_with_every_case_variant_on_windows ... ok
+test spawn_env::tests::a_session_with_no_project_has_no_project_work_dir_even_if_session_env_names_one ... ok
+test spawn_env::tests::a_spawn_envs_debug_names_its_variables_and_never_prints_a_secret ... ok
+test spawn_env::tests::a_token_that_does_not_ride_leaves_the_name_absent_whatever_the_daemon_or_session_env_hold ... ok
+test spawn_env::tests::an_unwritable_root_returns_the_path_without_failing ... ok
+test spawn_env::tests::every_pinned_name_is_overwritten_by_the_daemons_value_over_the_daemon_env_and_session_env ... ok
+test spawn_env::tests::every_session_env_for_either_harness_on_either_os_disables_optional_git_locks_and_adds_no_git_config ... ok
+test spawn_env::tests::on_posix_a_differently_cased_name_is_a_different_variable_and_stays ... ok
+test spawn_env::tests::on_posix_pwd_is_the_spawn_cwd_and_term_is_the_pty_name_over_anything_inherited_or_from_session_env ... ok
+test spawn_env::tests::on_windows_every_case_variant_of_a_pinned_name_is_removed_before_the_value_is_set ... ok
+test spawn_env::tests::on_windows_term_and_pwd_are_left_as_the_daemon_and_session_env_have_them ... ok
+test spawn_env::tests::on_windows_the_hatch_name_is_matched_in_any_case ... ok
+test spawn_env::tests::the_anthropic_hatch_opens_only_for_the_literal_1_in_the_daemon_env ... ok
+test spawn_env::tests::the_log_lines_for_a_session_env_entry_the_spawn_drops_never_carry_its_value ... ok
+test spawn_env::tests::the_project_work_dir_is_created_under_the_root_and_a_name_writes_the_marker ... ok
+test spawn_env::tests::the_real_credential_resolver_never_yields_a_reserved_name_so_none_reaches_the_env ... ok
+test spawn::start_env::tests::delivered_credentials_arrive_decrypted_with_the_newest_rotation_winning ... ok
+test spawn::start_env::tests::no_log_line_and_no_debug_carries_a_credential_value ... ok
+test spawn::start_env::tests::the_async_entry_resolves_on_a_blocking_thread ... ok
+
+failures:
+
+---- env::tests::flags_accept_only_the_literal_one stdout ----
+
+thread 'env::tests::flags_accept_only_the_literal_one' (718628) panicked at crates/loom/src/env.rs:520:17:
+LOOM_ALLOW_UNSAFE_DENY_ROOTS="true"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    env::tests::flags_accept_only_the_literal_one
+
+test result: FAILED. 69 passed; 1 failed; 0 ignored; 0 measured; 1280 filtered out; finished in 56.94s
+
+error: test failed, to rerun pass `-p loom --lib`
+error: 1 target failed:
+    `-p loom --lib`
+EXIT-mutant-loom-m8745-opt-out-takes-any-value.patch=101
+EXIT=101
+EXIT=0

@@ -1,0 +1,37 @@
+{
+  "mode": "cargo",
+  "oses": [
+    "windows",
+    "linux"
+  ],
+  "packages": [
+    "loom-engine",
+    "loom"
+  ],
+  "testFilter": [
+    "permission_rules::tests::the_home_line_",
+    "permission_rules::tests::the_config_dir_line_",
+    "permission_rules::tests::the_four_boot_templates_",
+    "boot::pin_tests::deny_roots::"
+  ],
+  "expectTests": [
+    "permission_rules::tests::the_home_line_is_the_references_text_with_the_opt_out_off",
+    "permission_rules::tests::the_home_line_says_sessions_will_spawn_with_the_opt_out_on",
+    "permission_rules::tests::the_home_line_names_the_first_unsafe_path_and_is_silent_when_all_are_safe",
+    "permission_rules::tests::the_home_line_judges_the_path_by_the_platforms_rule",
+    "permission_rules::tests::the_config_dir_line_is_the_references_text_in_both_polarities",
+    "permission_rules::tests::the_config_dir_line_is_silent_when_unset_empty_or_safe",
+    "permission_rules::tests::the_four_boot_templates_are_the_reference_copys_text",
+    "boot::pin_tests::deny_roots::an_unsafe_home_warns_once_with_the_refusal_wording_and_after_ensure_dirs",
+    "boot::pin_tests::deny_roots::an_unsafe_config_dir_warns_once_and_the_opt_out_changes_only_the_wording",
+    "boot::pin_tests::deny_roots::both_unsafe_roots_warn_home_first_and_the_opt_out_still_warns",
+    "boot::pin_tests::deny_roots::safe_roots_say_nothing",
+    "boot::pin_tests::deny_roots::a_safe_home_that_is_a_link_to_an_unsafe_directory_names_its_realpath"
+  ],
+  "expectOses": [
+    "windows",
+    "linux"
+  ],
+  "tag": "8e5b85c0-cargo",
+  "retention_days": 7
+}

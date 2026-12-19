@@ -1,0 +1,5 @@
+OK   m1681-session-delete-deletes-the-poll-jobs-that-targeted-it  exit=1  killed by db-deleting-a-session-removes-what-it-owns-and-clears-what-only-targets-it: x after a session delete: the poll job, the trigger and the webhook survive with their session cleared -- expected [null,null,null] got [null,null,nul  29s
+OK   m1682-session-delete-deletes-the-event-triggers-that-targeted-it  exit=1  killed by db-deleting-a-session-removes-what-it-owns-and-clears-what-only-targets-it: x after a session delete: the poll job, the trigger and the webhook survive with their session cleared -- expected [null,null,null] got [null,null,nul  28s
+OK   m1683-session-delete-leaves-the-webhook-target-dangling  exit=1  killed by db-deleting-a-session-removes-what-it-owns-and-clears-what-only-targets-it: x deleting the archived session -> HTTP 200 -- got 400: {"error":"FOREIGN KEY constraint failed"}  27s
+
+3/3 mutants killed; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)

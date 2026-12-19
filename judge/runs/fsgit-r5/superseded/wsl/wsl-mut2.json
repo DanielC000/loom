@@ -1,0 +1,90 @@
+[
+ {
+  "id": "m2165-a-pass-gated-on-a-detached-worktree-is-landed-from-the-branch",
+  "firstPass": "killed",
+  "scenario": "merge-confirm-refuses-a-pass-gated-on-a-worktree-detached-before-the-gate",
+  "check": "(D) the gate ran once and its PASS was refused: nothing merged -- expected [1,false] got [1,true]",
+  "error": "Error: spawnSync git ENOENT |     at Object.spawnSync (node:internal/child_process:1120:20) |     at spawnSync (node:child_process:902:24) |     at execFileSync (node:child_process:945:15)",
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(D) the gate ran once and its PASS was refused: nothing merged -- expected [1,false] got [1,true]",
+     "error": "Error: spawnSync git ENOENT |     at Object.spawnSync (node:internal/child_process:1120:20) |     at spawnSync (node:child_process:902:24) |     at execFileSync (node:child_process:945:15)"
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(D) the gate ran once and its PASS was refused: nothing merged -- expected [1,false] got [1,true]",
+     "error": "Error: spawnSync git ENOENT |     at Object.spawnSync (node:internal/child_process:1120:20) |     at spawnSync (node:child_process:902:24) |     at execFileSync (node:child_process:945:15)"
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "64324706fff5c9a1f70565684a7d6f95a0993ba8",
+  "judgeDirty": true,
+  "packagesDirty": true,
+  "distBuiltAt": "2026-11-23T20:35:48.257Z"
+ },
+ {
+  "id": "m2158-the-landed-sha-is-the-newest-trailer-commit",
+  "firstPass": "killed",
+  "scenario": "merge-confirm-names-the-commit-that-introduced-the-content-when-a-later-main-commit-re-uses-the-branch-trailer",
+  "check": "(G) it finishes as already landed with no gate, and merge_done.landedSha is the commit that introduced the content -- expected [true,\"already-landed\",false,\"0d3a14b99498d79771740229f3d099a1043470d0\"] ",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(G) it finishes as already landed with no gate, and merge_done.landedSha is the commit that introduced the content -- expected [true,\"already-landed\",false,\"9c47268e2d3bfdb2de0ac91ab9d0769b5df641e2\"] ",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(G) it finishes as already landed with no gate, and merge_done.landedSha is the commit that introduced the content -- expected [true,\"already-landed\",false,\"03f1ea68041596c31971b4cd967d81691b262c50\"] ",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "64324706fff5c9a1f70565684a7d6f95a0993ba8",
+  "judgeDirty": true,
+  "packagesDirty": true,
+  "distBuiltAt": "2026-11-23T20:35:48.257Z"
+ }
+]

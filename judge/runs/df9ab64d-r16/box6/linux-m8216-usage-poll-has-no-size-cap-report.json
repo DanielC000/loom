@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m8216-usage-poll-has-no-size-cap",
+  "firstPass": "killed",
+  "scenario": "rest-usage-limits-poll-refuses-a-redirect-gives-up-on-a-hang-and-caps-an-oversized-body",
+  "check": "(3a) a body past the cap is a clean unavailable status naming the cap -- expected [false,\"usage fetch failed: response exceeded the 65536-byte cap\"] got [false,\"usage endpoint schema changed\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(3a) a body past the cap is a clean unavailable status naming the cap -- expected [false,\"usage fetch failed: response exceeded the 65536-byte cap\"] got [false,\"usage endpoint schema changed\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(3a) a body past the cap is a clean unavailable status naming the cap -- expected [false,\"usage fetch failed: response exceeded the 65536-byte cap\"] got [false,\"usage endpoint schema changed\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "98f256bf7d9fb6571b01aadf082ae47a0d0af186",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-17T13:33:45.729Z"
+ }
+]

@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m1942-exited-worker-is-never-archived-on-exit",
+  "firstPass": "killed",
+  "scenario": "mcp-worker-list-flags-a-worker-that-exited-without-a-report-and-clears-it-for-an-intended-stop-a-no-op-retire-or-a-moved-card",
+  "check": "(1) worker_list keeps the stranded worker visible with archivedWithoutReport true and its task -- null",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) worker_list keeps the stranded worker visible with archivedWithoutReport true and its task -- null",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) worker_list keeps the stranded worker visible with archivedWithoutReport true and its task -- null",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "ee3611d263644912e9799a0a36bb614ac5633e46",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-13T21:35:55.563Z"
+ }
+]

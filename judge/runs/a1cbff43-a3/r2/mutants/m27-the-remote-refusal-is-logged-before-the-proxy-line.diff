@@ -1,0 +1,35 @@
+diff --git a/crates/loom-gateway/src/listener/mod.rs b/crates/loom-gateway/src/listener/mod.rs
+index d9491a1d0..a7ffb8ef8 100644
+--- a/crates/loom-gateway/src/listener/mod.rs
++++ b/crates/loom-gateway/src/listener/mod.rs
+@@ -291,11 +291,14 @@ pub async fn serve_listening(
+     };
+ 
+     let mut remote = None;
+-    let mut remote_refusal = None;
+     if hook_active {
+         match bind_remote(&cfg, token_exists, loopback_port).await {
+             Ok(bound) => remote = Some(bound),
+-            Err(refusal) => remote_refusal = Some(refusal),
++            Err(refusal) => tracing::warn!(
++                "[gateway] remoteAccess.enabled with bindHost={} but {} — NOT opening a remote listener. The daemon is loopback-only: plain HTTP on 127.0.0.1:{loopback_port}.",
++                cfg.bind_host,
++                refusal.reasons.join("; ")
++            ),
+         }
+     }
+     let endpoint = remote.as_ref().map(|r| r.endpoint);
+@@ -320,13 +323,6 @@ pub async fn serve_listening(
+             ),
+         }
+     }
+-    if let Some(refusal) = remote_refusal {
+-        tracing::warn!(
+-            "[gateway] remoteAccess.enabled with bindHost={} but {} — NOT opening a remote listener. The daemon is loopback-only: plain HTTP on 127.0.0.1:{loopback_port}.",
+-            cfg.bind_host,
+-            refusal.reasons.join("; ")
+-        );
+-    }
+     let remote = remote.map(|bound| {
+         tracing::info!(
+             "[gateway] remote listener: {}://{}:{} (loopback stays plain HTTP on 127.0.0.1:{loopback_port}).",

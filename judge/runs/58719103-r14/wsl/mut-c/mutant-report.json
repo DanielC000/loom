@@ -1,0 +1,222 @@
+[
+ {
+  "id": "m3927-the-review-leaves-the-stranded-warning-out",
+  "firstPass": "killed",
+  "scenario": "mcp-a-worker-that-committed-to-a-branch-of-its-own-is-warned-at-review-and-refused-at-confirm-while-a-normal-worker-lands",
+  "check": "(1) the review's warning is exactly the stranded-work warning naming the branch, its tip and its one commit -- expected \"STRANDED WORK: worker committed to 'self-made-branch' (tip f947159, 1 commit(s) ahead) instead of its assigned branch 'loom/e2888f647392', which is empty. Confirming would merge nothing and ",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) the review's warning is exactly the stranded-work warning naming the branch, its tip and its one commit -- expected \"STRANDED WORK: worker committed to 'self-made-branch' (tip 51f2b65, 1 commit(s) ahead) instead of its assigned branch 'loom/dbbca2b4ee63', which is empty. Confirming would merge nothing and ",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) the review's warning is exactly the stranded-work warning naming the branch, its tip and its one commit -- expected \"STRANDED WORK: worker committed to 'self-made-branch' (tip 411a673, 1 commit(s) ahead) instead of its assigned branch 'loom/e27b1234393e', which is empty. Confirming would merge nothing and ",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-01T22:56:04.064Z"
+ },
+ {
+  "id": "m3928-the-confirm-merges-past-stranded-work",
+  "firstPass": "killed",
+  "scenario": "mcp-a-worker-that-committed-to-a-branch-of-its-own-is-warned-at-review-and-refused-at-confirm-while-a-normal-worker-lands",
+  "check": "(2) the confirm is refused with the reason naming the branch, its tip and the empty assigned branch, whole -- expected [false,\"stranded work on 'self-made-branch' (tip f5dd234); assigned branch 'loom/2b1fe8f21828' is empty — re-point or cherry-pick before merging\"] got [false,\"the worktree HEAD (f5dd2343) and",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(2) the confirm is refused with the reason naming the branch, its tip and the empty assigned branch, whole -- expected [false,\"stranded work on 'self-made-branch' (tip 8a80b4f); assigned branch 'loom/b9c3b0de9318' is empty — re-point or cherry-pick before merging\"] got [false,\"the worktree HEAD (8a80b4f0) and",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(2) the confirm is refused with the reason naming the branch, its tip and the empty assigned branch, whole -- expected [false,\"stranded work on 'self-made-branch' (tip 41dfa6e); assigned branch 'loom/ce3c8dd88422' is empty — re-point or cherry-pick before merging\"] got [false,\"the worktree HEAD (41dfa6eb) and",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-01T22:56:04.064Z"
+ },
+ {
+  "id": "m3929-the-stranded-refusal-event-drops-the-stranded-tip",
+  "firstPass": "killed",
+  "scenario": "mcp-a-worker-that-committed-to-a-branch-of-its-own-is-warned-at-review-and-refused-at-confirm-while-a-normal-worker-lands",
+  "check": "(2) no merge_done was recorded and one stranded merge_rejected names the branch and the tip -- expected [0,[[\"stranded\",\"self-made-branch\",\"22c13b9\"]]] got [0,[[\"stranded\",\"self-made-branch\",null]]]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(2) no merge_done was recorded and one stranded merge_rejected names the branch and the tip -- expected [0,[[\"stranded\",\"self-made-branch\",\"888eb40\"]]] got [0,[[\"stranded\",\"self-made-branch\",null]]]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(2) no merge_done was recorded and one stranded merge_rejected names the branch and the tip -- expected [0,[[\"stranded\",\"self-made-branch\",\"e7ab3bc\"]]] got [0,[[\"stranded\",\"self-made-branch\",null]]]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-01T22:56:04.064Z"
+ },
+ {
+  "id": "m3930-the-stranded-refusal-names-the-stranded-branch-as-the-empty-one",
+  "firstPass": "killed",
+  "scenario": "mcp-a-worker-that-committed-to-a-branch-of-its-own-is-warned-at-review-and-refused-at-confirm-while-a-normal-worker-lands",
+  "check": "(2) the confirm is refused with the reason naming the branch, its tip and the empty assigned branch, whole -- expected [false,\"stranded work on 'self-made-branch' (tip e4faa69); assigned branch 'loom/05223321257d' is empty — re-point or cherry-pick before merging\"] got [false,\"stranded work on 'self-made-bran",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(2) the confirm is refused with the reason naming the branch, its tip and the empty assigned branch, whole -- expected [false,\"stranded work on 'self-made-branch' (tip d51051a); assigned branch 'loom/c324bf42b037' is empty — re-point or cherry-pick before merging\"] got [false,\"stranded work on 'self-made-bran",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(2) the confirm is refused with the reason naming the branch, its tip and the empty assigned branch, whole -- expected [false,\"stranded work on 'self-made-branch' (tip 422f90d); assigned branch 'loom/b7a7a0016f14' is empty — re-point or cherry-pick before merging\"] got [false,\"stranded work on 'self-made-bran",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-01T22:56:04.064Z"
+ },
+ {
+  "id": "m3931-the-stranded-warning-counts-one-commit-too-many",
+  "firstPass": "killed",
+  "scenario": "mcp-a-worker-that-committed-to-a-branch-of-its-own-is-warned-at-review-and-refused-at-confirm-while-a-normal-worker-lands",
+  "check": "(1) the review's warning is exactly the stranded-work warning naming the branch, its tip and its one commit -- expected \"STRANDED WORK: worker committed to 'self-made-branch' (tip 785160f, 1 commit(s) ahead) instead of its assigned branch 'loom/53b4eb9c195b', which is empty. Confirming would merge nothing and ",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) the review's warning is exactly the stranded-work warning naming the branch, its tip and its one commit -- expected \"STRANDED WORK: worker committed to 'self-made-branch' (tip cd28242, 1 commit(s) ahead) instead of its assigned branch 'loom/d934d44cbf8d', which is empty. Confirming would merge nothing and ",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) the review's warning is exactly the stranded-work warning naming the branch, its tip and its one commit -- expected \"STRANDED WORK: worker committed to 'self-made-branch' (tip 48cf3c4, 1 commit(s) ahead) instead of its assigned branch 'loom/9cffd36d246a', which is empty. Confirming would merge nothing and ",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-01T22:56:04.064Z"
+ }
+]

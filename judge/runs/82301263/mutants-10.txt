@@ -1,0 +1,22 @@
+RAM-GATE FreePhysicalMemory=3138428KB min=524288KB waited=0s at 2026-12-06T17:29:50.119Z
+judgebox run, commit 3df641fa173d269e698a9ba4f7a0404e9158846c tree 4ebf4b95bc1641ae3b933beb2f32cc8513fec6c7 (card 82301263, leg focused, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 11428312 kB
+== control (unmutated): loom-mcp lib setup_tools::tests::project_update::the_vault_checks_run_in_the_references_order_and_a_refusal_writes_nothing  ran=1 failed=0
+== m5671 update-vault-path-check-dropped  file=crates/loom-mcp/src/setup_tools/project_writers.rs  filter=setup_tools::tests::project_update::the_vault_checks_run_in_the_references_order_and_a_refusal_writes_nothing
+-  check_vault_path_update(&project, vault_path.as_deref(), Host { home: &self.validator_env.home }) {
++  check_vault_path_update(&project, None, Host { home: &self.validator_env.home }) {
+m5671 KILLED ran=1 failed=1
+test setup_tools::tests::project_update::the_vault_checks_run_in_the_references_order_and_a_refusal_writes_nothing ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 176 filtered out; finished in 0.02s
+thread 'setup_tools::tests::project_update::the_vault_checks_run_in_the_references_order_and_a_refusal_writes_nothing' (2905265) panicked at crates/loom-mcp/src/setup_tools/tests/project_update.rs:70:9:
+  left: "invalid config: (root): Unrecognized key: \"notAKey\""
+ right: "vaultPath must be an absolute path: rel"
+== m5672 update-triple-check-dropped  file=crates/loom-mcp/src/setup_tools/project_writers.rs  filter=setup_tools::tests::project_update::the_vault_checks_run_in_the_references_order_and_a_refusal_writes_nothing
+-  if let Some(vault) = &vault {
++  if let Some(vault) = &vault.clone().filter(|_| false) {
+m5672 KILLED ran=1 failed=1
+test setup_tools::tests::project_update::the_vault_checks_run_in_the_references_order_and_a_refusal_writes_nothing ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 176 filtered out; finished in 0.02s
+thread 'setup_tools::tests::project_update::the_vault_checks_run_in_the_references_order_and_a_refusal_writes_nothing' (2905572) panicked at crates/loom-mcp/src/setup_tools/tests/project_update.rs:81:9:
+EXIT-focused=0
+EXIT=0

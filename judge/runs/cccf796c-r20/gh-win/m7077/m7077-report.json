@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7077-the-alert-removes-the-lock",
+  "firstPass": "killed",
+  "scenario": "vault-ticker-files-one-stale-lock-event-per-lock-for-an-idle-vault-and-one-cleared-event-when-it-goes-and-never-removes-a-lock-or-flags-a-fresh-one",
+  "check": "(S) after that later tick, A's still-standing lock has exactly one stale event and no cleared event, and the lock was never removed -- expected [1,0,true] got [1,1,false]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(S) after that later tick, A's still-standing lock has exactly one stale event and no cleared event, and the lock was never removed -- expected [1,0,true] got [1,1,false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(S) after that later tick, A's still-standing lock has exactly one stale event and no cleared event, and the lock was never removed -- expected [1,0,true] got [1,1,false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "87b23935bd2a469eadcc2e27cf93d8fd189d8971",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-12T10:24:36.567Z"
+ }
+]

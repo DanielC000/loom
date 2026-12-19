@@ -1,0 +1,18 @@
+RAM-GATE FreePhysicalMemory=2363028KB min=524288KB waited=0s at 2026-12-06T16:14:54.719Z
+judgebox run, commit 5d7f31f7f5b730f3ab2df313fabc112b77923ed7 tree ff2a82c04475d308abb94c00f65d091e7cdf66e1 (card eb30b066, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 11316384 kB
+Diff in <home>/loom-judge/eb30b066-fmt-2241/crates/loom-gateway/src/template_routes/tests.rs:138:
+     let r = with_bundled_profiles().await;
+     for (literal, printed) in [("1e400", "Infinity"), ("-1e400", "-Infinity")] {
+         let (status, body) = r.call("POST", APPLY, &format!(r#"{{"projectId":"{P}","templateName":{literal}}}"#)).await;
+-        assert_eq!((status, error(&body)), (StatusCode::BAD_REQUEST, format!("unknown workflow template: \"{printed}\"").as_str()), "{literal}");
++        assert_eq!(
++            (status, error(&body)),
++            (StatusCode::BAD_REQUEST, format!("unknown workflow template: \"{printed}\"").as_str()),
++            "{literal}"
++        );
+         let (status, body) = r.call("POST", APPLY, &format!(r#"{{"projectId":{literal},"templateName":"Solo builder"}}"#)).await;
+         assert_eq!((status, error(&body)), (StatusCode::NOT_FOUND, "project not found"), "{literal}");
+     }
+EXIT-fmt=1
+EXIT=1

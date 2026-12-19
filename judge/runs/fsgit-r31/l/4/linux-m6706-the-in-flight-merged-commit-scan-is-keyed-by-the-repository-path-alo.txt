@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=11308696KB min=2621440KB waited=0s at 2026-12-10T03:43:26.624Z
+OK   m6706-the-in-flight-merged-commit-scan-is-keyed-by-the-repository-path-alone  exit=1  killed (rule-3 confirmed) by boot-sweep-holds-its-watermark-base-scan-while-a-branches-read-of-the-checked-out-base-is-answered: x it reports the worker branch merged (the checked-out base holds its trailer commit) -- expected [true] got [false]  446s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

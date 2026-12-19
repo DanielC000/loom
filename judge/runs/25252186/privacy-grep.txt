@@ -1,0 +1,6 @@
+Privacy grep of judge/runs/25252186 (categories only; no value is recorded here):
+- check-public --tree: passes with JUDGE_SCRUB_BARE_NAMES set to the host login name (exit 0, no finding)
+- host user name, mail domain, drive-letter user directories, POSIX home paths: zero matches in any file of this directory
+- the box address and the box login name: scrubbed by gated-run --remote; no file names either
+Evidence logs are gated-run output, not hand-edited. Run on commit 0296204dcaf31e3253e62424d8519d9d13459e5d (fmt, clippy, test with LOOM_TEST_NO_SKIP=1, xtask ci, all --locked; mutants m6648 m6649 m6650 each with an unmutated control, all KILLED by assertion).
+Not run: Windows (request-cargo-1.json, for the Lead); a_parent_that_is_a_regular_file_is_an_io_error_not_missing is unix-only and ran on the Linux box only.

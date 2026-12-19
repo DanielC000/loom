@@ -1,0 +1,18 @@
+RAM-GATE FreePhysicalMemory=31004336KB min=524288KB waited=0s at 2026-12-19T04:27:45.038Z
+judgebox run, commit 1c5af36deb75b9e2ab29ff90532acba1a92169d5 tree a9da7b07adc3a7b7eb070481923c8f6d03220a75 (card c477750e, leg fmt, fresh git archive via box-cargo-leg.sh, --locked, nice 10)
+DISK-FREE-KB 142616396
+MEM MemAvailable: 7936548 kB
+Diff in <home>/loom-judge/c477750e-fmt-28051/crates/loom-engine/src/lib.rs:48:
+     EnsureTrusted, TrustContext, TrustError,
+ };
+ pub use claude_usage::{
+-    is_home_refusal, near_usage_limit, ClaudeUsageFile, ClearOutcome, ClearReason, Hold, HomeCheck, HomeRefusal, HomeShare, RecordError, Snapshot,
+-    MAX_PLAUSIBLE_RESET_MS, MAX_RECORD_BYTES, OWN_HIT_SLACK_MS,
++    is_home_refusal, near_usage_limit, ClaudeUsageFile, ClearOutcome, ClearReason, Hold, HomeCheck, HomeRefusal, HomeShare, RecordError,
++    Snapshot, MAX_PLAUSIBLE_RESET_MS, MAX_RECORD_BYTES, OWN_HIT_SLACK_MS,
+ };
+ pub use cmd_exe_scan::{find_cmd_exe_injection, is_cmd_exe_script, CmdExeHit};
+ pub use cmdline::{preflight_windows_command_line, CommandLineRefused, CommandLineTooLong, WINDOWS_COMMAND_LINE_LIMIT};
+EXIT-fmt=1
+EXIT-leg-fmt=1
+EXIT=1

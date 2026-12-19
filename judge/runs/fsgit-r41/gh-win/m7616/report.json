@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7616-remove-worktree-no-longer-unlocks-before-it-prunes-r41",
+  "firstPass": "killed",
+  "scenario": "forced-confirm-clears-the-admin-record-of-a-locked-dirty-worktree-and-a-plain-dirty-one-and-sweeps-an-unregistered-directory",
+  "check": "(locked) the admin record is gone, no ghost residue -- expected false got true",
+  "error": "Error: Command failed: git -c user.email=judge@loom.test -c user.name=judge -c commit.gpgsign=false worktree remove --force <home>\\AppData\\Local\\Temp\\lj-Mk58Mi\\h-worktrees\\272f57bf-258d-4d0a-91b7-6caa",
+  "confirmation": {
+   "status": "unmutated-red",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(locked) the admin record is gone, no ghost residue -- expected false got true",
+     "error": "Error: Command failed: git -c user.email=judge@loom.test -c user.name=judge -c commit.gpgsign=false worktree remove --force <home>\\AppData\\Local\\Temp\\lj-wveFwb\\h-worktrees\\a9e0e446-dba8-4259-b56d-58e6"
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(locked) the admin record is gone, no ghost residue -- expected false got true",
+     "error": "Error: Command failed: git -c user.email=judge@loom.test -c user.name=judge -c commit.gpgsign=false worktree remove --force <home>\\AppData\\Local\\Temp\\lj-h1xiKU\\h-worktrees\\8145b40c-c65f-4c54-855f-ffc8"
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "other",
+     "check": null,
+     "error": "Error: Command failed: git -c user.email=judge@loom.test -c user.name=judge -c commit.gpgsign=false worktree remove --force <home>\\AppData\\Local\\Temp\\lj-6Ertr5\\h-worktrees\\971a2e4c-105a-4c9c-bbc4-832b"
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "other",
+     "check": null,
+     "error": "Error: Command failed: git -c user.email=judge@loom.test -c user.name=judge -c commit.gpgsign=false worktree remove --force <home>\\AppData\\Local\\Temp\\lj-cBS2Vs\\h-worktrees\\19e39fef-9be0-41e3-8c24-2092"
+    }
+   ]
+  },
+  "judgeSha": "830abe340086b10b4f675d640efc631ecb275ccd",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-16T21:37:12.957Z"
+ }
+]

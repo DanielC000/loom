@@ -1,0 +1,15 @@
+sourceTree=f67c59aa81829ada37950b1192eecb124c5ace0f
+snapshotTree=fca6d5344b1b67ca4aae9fac77223ebcbda6c1c4
+jobsPlanned=2
+mode=scenarios
+tag=r24-scn
+oses=windows,linux
+target=ts
+scenarios=db-a-resumed-session-clears-the-stale-usage-limit-bail-marker-its-predecessor-left,db-a-merge-through-the-rest-route-leaves-one-settled-pass-row-for-the-workers-merge-key,db-a-database-with-the-old-topics-table-and-startup-prompt-column-opens-in-place-and-the-bundled-profiles-seed-once,db-a-worker-spawned-over-skills-with-permission-frontmatter-gets-one-warning-naming-exactly-those-skills-and-fields,db-the-seeded-platform-prompts-refresh-to-the-current-text-from-every-earlier-shipped-value-and-an-edited-or-foreign-prompt-is-left-alone,db-platform-prompt-migration-refreshes-an-unedited-prior-prompt-leaves-an-edited-one-and-never-runs-twice,db-a-two-candidate-batch-writes-one-ledger-row-and-both-candidates-still-read-as-landed-once-their-branches-are-gone,db-the-legacy-global-companion-home-is-backfilled-onto-the-only-companion-and-dropped-when-there-are-none-two-or-an-unreadable-blob-and-the-migration-runs-once
+coverage=PARTIAL, the listed scenarios only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+linux-scenarios	EXIT=0	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=b77f9e3370fe1f2dd6d04889f837d9ccdf3d1e70	run=49999185579.1
+windows-scenarios	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=b77f9e3370fe1f2dd6d04889f837d9ccdf3d1e70	run=49999185579.1

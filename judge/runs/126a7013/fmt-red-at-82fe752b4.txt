@@ -1,0 +1,17 @@
+RAM-GATE FreePhysicalMemory=6770644KB min=524288KB waited=0s at 2026-12-16T01:17:44.310Z
+judgebox run, commit 82fe752b47f61d6b0cbad8eba1482c736a2726c6 tree 49ba0d001ed7704ae5b8887f332b8f105d46c3fb (card 126a7013, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 10600568 kB
+Diff in <home>/loom-judge/126a7013-fmt-7213/crates/loom/src/resume/tests/kickoff.rs:148:
+     live(&rig, &started.id).mark_ready().await.unwrap();
+     let [prompt] = turns(&rig, 0, 1).await.try_into().expect("one turn");
+     let folded = base.join("folded").join("p");
+-    let line = format!("- **Project work dir (shared with workers/gates — survives any one session):** `{}` (also `$LOOM_PROJECT_WORK_DIR`)\n", folded.display());
++    let line = format!(
++        "- **Project work dir (shared with workers/gates — survives any one session):** `{}` (also `$LOOM_PROJECT_WORK_DIR`)\n",
++        folded.display()
++    );
+     assert!(prompt.contains(&line), "{prompt}");
+ }
+ 
+EXIT-fmt=1
+EXIT=1

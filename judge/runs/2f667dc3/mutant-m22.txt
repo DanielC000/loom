@@ -1,0 +1,179 @@
+RAM-GATE FreePhysicalMemory=3554236KB min=524288KB waited=0s at 2026-12-16T16:35:53.094Z
+# MemAvailable=10307480kB min=6815744kB
+# source sha (git get-tar-commit-id of the uploaded archive): e08c8e7baf0f789965907d943ccbbb394ec99cc4
+# leg: mutant  args: 
+# rustc 1.99.0 (b940084d7 2026-09-28)
+TREE BEFORE
+tree-hash-1 (sha1 of git ls-files -s): 4ed3e05980b00283de3d86c03c3673811a9e2ec0
+tree-hash-2 (sha256 of sorted per-file sha256 of crates/**/*.rs): 4ae61ab24b8d609deec8032ce24bf0f9195ec6f31cd56d63333e426d0585d04d
++ git apply --check <home>/loom-judge/r-2f667dc3-r10/m22-a-failed-listing-skips-the-registry-sweep.patch
++ git apply <home>/loom-judge/r-2f667dc3-r10/m22-a-failed-listing-skips-the-registry-sweep.patch
+ crates/loom/src/session_stop.rs | 1 +
+ 1 file changed, 1 insertion(+)
++ nice -n 10 cargo test -j 4 --locked -p loom --no-fail-fast -- --test-threads=4 kill_all
+   Compiling loom v0.0.0 (<home>/loom-judge/r-2f667dc3-r10/tree/crates/loom)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2m 14s
+     Running unittests src/lib.rs (target/debug/deps/loom-11058f0aadb63037)
+
+running 7 tests
+test resume::tests::kill_all::a_held_row_that_cannot_be_read_is_retried_then_decided_from_its_claim_and_otherwise_left_alone_and_reported ... ok
+test resume::tests::kill_all::a_live_worker_is_retired_before_its_stop_is_requested ... ok
+test resume::tests::kill_all::a_failed_retirement_is_logged_the_worker_is_still_stopped_and_every_later_worker_is_still_handled ... ok
+test resume::tests::kill_all::a_failed_park_check_is_logged_and_neither_the_live_workers_nor_the_other_parked_ones_are_missed ... ok
+test resume::tests::kill_all::a_worker_only_the_registry_holds_is_retired_then_stopped_once_after_the_live_rows_and_before_the_parked_ones ... ok
+test resume::tests::kill_all::the_registry_is_swept_even_when_the_worker_rows_cannot_be_listed_and_the_error_is_still_answered ... FAILED
+test resume::tests::kill_all::the_kill_stops_and_counts_live_workers_only_and_retires_parked_ones_too ... ok
+
+failures:
+
+---- resume::tests::kill_all::the_registry_is_swept_even_when_the_worker_rows_cannot_be_listed_and_the_error_is_still_answered stdout ----
+
+thread 'resume::tests::kill_all::the_registry_is_swept_even_when_the_worker_rows_cannot_be_listed_and_the_error_is_still_answered' (2060708) panicked at crates/loom/src/resume/tests/kill_all.rs:259:5:
+assertion `left == right` failed: the held worker was retired and stopped first
+  left: []
+ right: ["retire:starting:ok", "stop:starting"]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    resume::tests::kill_all::the_registry_is_swept_even_when_the_worker_rows_cannot_be_listed_and_the_error_is_still_answered
+
+test result: FAILED. 6 passed; 1 failed; 0 ignored; 0 measured; 1091 filtered out; finished in 3.33s
+
+error: test failed, to rerun pass `-p loom --lib`
+     Running unittests src/main.rs (target/debug/deps/loom-0673ab556d229ad4)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/boot_order.rs (target/debug/deps/boot_order-bf3430f4160b11bc)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 60 filtered out; finished in 0.00s
+
+     Running tests/build_script.rs (target/debug/deps/build_script-2ce9ce5545dd1944)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s
+
+     Running tests/cap_drain_registry.rs (target/debug/deps/cap_drain_registry-7c897f2e2785e314)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+     Running tests/claim_builder.rs (target/debug/deps/claim_builder-9d998360c57a0977)
+
+running 1 test
+test every_worker_claim_refuses_a_start_held_by_the_pause_or_decided_before_a_kill_all ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 20 filtered out; finished in 0.29s
+
+     Running tests/close_releases_home.rs (target/debug/deps/close_releases_home-518d27f156d5fabe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running tests/crash_surface.rs (target/debug/deps/crash_surface-ed20f2151cf376ea)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+     Running tests/env_manifest.rs (target/debug/deps/env_manifest-2c1fcc39de44afc4)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s
+
+     Running tests/failed_boot_release.rs (target/debug/deps/failed_boot_release-07b32faa8c7a770c)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running tests/fleet_signals.rs (target/debug/deps/fleet_signals-6d0460a5b4cb45ea)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+     Running tests/gitignore.rs (target/debug/deps/gitignore-15cf888f931382ac)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+
+     Running tests/home_normalised_once.rs (target/debug/deps/home_normalised_once-e0cc8ac8554d1152)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s
+
+     Running tests/real_home_precheck.rs (target/debug/deps/real_home_precheck-a8a52528c56271c3)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+
+     Running tests/recycle_carry.rs (target/debug/deps/recycle_carry-2c0bdffc7711b4fd)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 17 filtered out; finished in 0.00s
+
+     Running tests/recycle_late.rs (target/debug/deps/recycle_late-0321ede124fa4367)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 30 filtered out; finished in 0.00s
+
+     Running tests/resolve_spawn.rs (target/debug/deps/resolve_spawn-59480e7e9d02e0be)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s
+
+     Running tests/scheduler_surface.rs (target/debug/deps/scheduler_surface-5ccdcd60e6f6f78b)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running tests/session_recorder.rs (target/debug/deps/session_recorder-3dbce6ac247afaf4)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 17 filtered out; finished in 0.00s
+
+     Running tests/skill_warning.rs (target/debug/deps/skill_warning-66d3401caf2e3e7a)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s
+
+     Running tests/spawn_world.rs (target/debug/deps/spawn_world-013f67a9749593e8)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 0.00s
+
+   Doc-tests loom
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: 1 target failed:
+    `-p loom --lib`
+EXIT=101
++ git checkout -- .
+TREE AFTER
+tree-hash-1 (sha1 of git ls-files -s): 4ed3e05980b00283de3d86c03c3673811a9e2ec0
+tree-hash-2 (sha256 of sorted per-file sha256 of crates/**/*.rs): 4ae61ab24b8d609deec8032ce24bf0f9195ec6f31cd56d63333e426d0585d04d
+GIT-DIFF-LINES=0
+EXIT=0

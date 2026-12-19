@@ -1,0 +1,318 @@
+RAM-GATE FreePhysicalMemory=4454660KB min=524288KB waited=0s at 2026-12-16T18:55:11.272Z
+# MemAvailable=10169816kB min=6815744kB
+# source sha (git get-tar-commit-id of the uploaded archive): 50563035ebf3a541f2b2fa3647b8e25bd9883d1f
+# leg: tests  args: 
+# rustc 1.99.0 (b940084d7 2026-09-28)
++ nice -n 10 cargo test -j 4 --locked -p loom --no-fail-fast -- --test-threads=4 rate_limit:: usage::
+   Compiling typenum v1.20.1
+   Compiling bytes v1.12.1
+   Compiling zerofrom v0.1.8
+   Compiling memchr v2.8.3
+   Compiling yoke v0.8.4
+   Compiling zerovec v0.11.9
+   Compiling serde_core v1.0.229
+   Compiling smallvec v1.16.5
+   Compiling futures-core v0.3.34
+   Compiling hashbrown v0.17.1
+   Compiling generic-array v0.14.7
+   Compiling tokio v1.54.1
+   Compiling tinystr v0.8.5
+   Compiling crypto-common v0.1.7
+   Compiling potential_utf v0.1.6
+   Compiling icu_locale_core v2.4.0
+   Compiling zerotrie v0.2.5
+   Compiling icu_collections v2.4.0
+   Compiling tracing-core v0.1.36
+   Compiling icu_provider v2.4.0
+   Compiling serde v1.0.229
+   Compiling indexmap v2.14.2
+   Compiling http v1.5.0
+   Compiling futures-sink v0.3.34
+   Compiling percent-encoding v2.3.2
+   Compiling form_urlencoded v1.2.2
+   Compiling serde_json v1.0.154
+   Compiling futures-channel v0.3.34
+   Compiling thiserror v2.0.21
+   Compiling tracing v0.1.44
+   Compiling icu_properties v2.4.0
+   Compiling icu_normalizer v2.4.0
+   Compiling futures-io v0.3.34
+   Compiling cpufeatures v0.2.17
+   Compiling futures-task v0.3.34
+   Compiling slab v0.4.12
+   Compiling chrono v0.4.45
+   Compiling futures-util v0.3.34
+   Compiling idna_adapter v1.2.2
+   Compiling log v0.4.35
+   Compiling getrandom v0.3.4
+   Compiling idna v1.1.0
+   Compiling http-body v1.1.0
+   Compiling hybrid-array v0.4.15
+   Compiling subtle v2.6.1
+   Compiling zeroize v1.9.2
+   Compiling rand_core v0.10.1
+   Compiling url v2.5.8
+   Compiling cpufeatures v0.3.1
+   Compiling crypto-common v0.2.2
+   Compiling block-buffer v0.12.1
+   Compiling zerocopy v0.8.66
+   Compiling getrandom v0.4.3
+   Compiling loom-contract v0.0.0 (<home>/loom-judge/r-43808cfa-r5/tree/crates/loom-contract)
+   Compiling inout v0.1.4
+   Compiling tower-service v0.3.3
+   Compiling const-oid v0.10.3
+   Compiling digest v0.11.3
+   Compiling cipher v0.4.4
+   Compiling ring v0.17.14
+   Compiling httparse v1.10.1
+   Compiling universal-hash v0.5.1
+   Compiling http-body-util v0.1.5
+   Compiling rand_core v0.9.5
+   Compiling block-buffer v0.10.4
+   Compiling opaque-debug v0.3.1
+   Compiling polyval v0.6.2
+   Compiling digest v0.10.7
+   Compiling sha2 v0.11.1
+   Compiling uuid v1.29.2
+   Compiling getrandom v0.2.17
+   Compiling untrusted v0.9.0
+   Compiling portable-pty v0.9.0
+   Compiling ppv-lite86 v0.2.21
+   Compiling ref-cast v1.0.27
+   Compiling libsqlite3-sys v0.40.0
+   Compiling rand_chacha v0.9.0
+   Compiling sha1 v0.10.7
+   Compiling ghash v0.5.1
+   Compiling rand v0.9.5
+   Compiling aes v0.8.4
+   Compiling ctr v0.9.2
+   Compiling futures-executor v0.3.34
+   Compiling chacha20 v0.10.2
+   Compiling rustls-pki-types v1.16.0
+   Compiling serde_path_to_error v0.1.20
+   Compiling aead v0.5.2
+   Compiling hashlink v0.12.2
+   Compiling atomic-waker v1.1.2
+   Compiling dyn-clone v1.0.20
+   Compiling fallible-iterator v0.3.0
+   Compiling tower-layer v0.3.3
+   Compiling data-encoding v2.11.1
+   Compiling fallible-streaming-iterator v0.1.9
+   Compiling httpdate v1.0.3
+   Compiling sync_wrapper v1.0.2
+   Compiling hyper v1.12.0
+   Compiling tungstenite v0.29.0
+   Compiling rusqlite v0.43.0
+   Compiling rustls v0.23.47
+   Compiling schemars v1.2.3
+   Compiling rustls-webpki v0.103.17
+   Compiling aes-gcm v0.10.3
+   Compiling rand v0.10.4
+   Compiling futures v0.3.34
+   Compiling loom-pty v0.0.0 (<home>/loom-judge/r-43808cfa-r5/tree/crates/loom-pty)
+   Compiling sse-stream v0.2.6
+   Compiling tokio-util v0.7.20
+   Compiling tokio-stream v0.1.19
+   Compiling ryu v1.0.23
+   Compiling mime v0.3.18
+   Compiling regex-syntax v0.8.11
+   Compiling axum-core v0.5.6
+   Compiling rmcp v3.10.0
+   Compiling serde_urlencoded v0.7.1
+   Compiling loom-keys v0.0.0 (<home>/loom-judge/r-43808cfa-r5/tree/crates/loom-keys)
+   Compiling regex-automata v0.4.18
+   Compiling loom-store v0.0.0 (<home>/loom-judge/r-43808cfa-r5/tree/crates/loom-store)
+   Compiling hyper-util v0.1.21
+   Compiling tokio-tungstenite v0.29.0
+   Compiling tower v0.5.3
+   Compiling loom-skills v0.0.0 (<home>/loom-judge/r-43808cfa-r5/tree/crates/loom-skills)
+   Compiling loom-setup-host v0.0.0 (<home>/loom-judge/r-43808cfa-r5/tree/crates/loom-setup-host)
+   Compiling base64 v0.22.1
+   Compiling matchit v0.8.4
+   Compiling lazy_static v1.5.1
+   Compiling sharded-slab v0.1.7
+   Compiling axum v0.8.9
+   Compiling tokio-rustls v0.26.6
+   Compiling matchers v0.2.0
+   Compiling loom-engine v0.0.0 (<home>/loom-judge/r-43808cfa-r5/tree/crates/loom-engine)
+   Compiling loom-mcp v0.0.0 (<home>/loom-judge/r-43808cfa-r5/tree/crates/loom-mcp)
+   Compiling tracing-log v0.2.0
+   Compiling thread_local v1.1.10
+   Compiling nu-ansi-term v0.50.3
+   Compiling loom-authz v0.0.0 (<home>/loom-judge/r-43808cfa-r5/tree/crates/loom-authz)
+   Compiling tracing-subscriber v0.3.23
+   Compiling loom-gateway v0.0.0 (<home>/loom-judge/r-43808cfa-r5/tree/crates/loom-gateway)
+   Compiling loom-session v0.0.0 (<home>/loom-judge/r-43808cfa-r5/tree/crates/loom-session)
+   Compiling sysinfo v0.40.5
+   Compiling loom v0.0.0 (<home>/loom-judge/r-43808cfa-r5/tree/crates/loom)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1m 20s
+     Running unittests src/lib.rs (target/debug/deps/loom-9574401243ffe6d6)
+
+running 36 tests
+test rate_limit::tests::a_parked_session_before_its_reset_waits ... ok
+test rate_limit::tests::a_parked_session_whose_reset_has_passed_is_resumed_and_the_global_latch_dropped ... ok
+test rate_limit::tests::a_parked_session_past_its_deadline_is_abandoned_not_resumed_and_the_latch_stays ... ok
+test rate_limit::tests::a_loop_breaker_bail_names_its_own_mechanism_and_a_session_with_no_parent_is_not_nudged ... ok
+test rate_limit::tests::a_recovering_busy_session_past_its_deadline_is_abandoned ... ok
+test rate_limit::tests::a_recovering_idle_session_ends_its_episode_and_a_busy_one_waits ... ok
+test rate_limit::tests::a_reset_exactly_now_is_due ... ok
+test rate_limit::tests::a_pass_that_panics_does_not_end_the_ticker ... ok
+test rate_limit::tests::a_resume_still_happens_when_the_usage_record_cannot_be_cleared ... ok
+test rate_limit::tests::a_session_with_no_live_process_is_left_alone_even_when_due ... ok
+test rate_limit::tests::a_resumed_manager_drains_its_own_cap_queue_and_a_worker_does_not ... ok
+test rate_limit::tests::a_stop_aborts_a_pass_that_is_hung_in_the_host_once_the_grace_is_over ... ok
+test rate_limit::tests::a_stop_lets_a_pass_that_is_slow_but_finishing_complete_within_the_grace ... ok
+test usage::tests::a_date_only_a_year_month_and_an_offset_reset_read_as_node_reads_them ... ok
+test usage::tests::a_fresh_hit_with_no_reset_is_limited_and_a_stale_one_is_not ... ok
+test usage::tests::a_known_future_reset_is_authoritative_however_far_out_and_however_old_the_hit ... ok
+test usage::tests::a_missing_empty_malformed_or_non_object_record_is_not_limited ... ok
+test usage::tests::a_record_that_cannot_be_read_within_bounds_holds_the_gate_a_directory_and_an_oversize_file ... ok
+test usage::tests::a_record_with_crlf_line_endings_reads_like_one_without ... ok
+test usage::tests::a_reset_exactly_now_is_still_limited_and_one_millisecond_past_is_clear_even_for_a_fresh_hit ... ok
+test rate_limit::tests::a_time_that_does_not_parse_never_comes_due ... ok
+test usage::tests::an_empty_or_falsy_reset_is_no_reset ... ok
+test usage::tests::an_unparsable_record_is_not_limited_a_bom_included_and_crlf_is_json_whitespace ... ok
+test usage::tests::an_unreadable_window_holds_the_gate_closed_even_with_no_record ... ok
+test usage::tests::an_unusable_reset_falls_through_to_the_recency_window ... ok
+test usage::tests::no_hit_is_never_limited_even_with_a_future_reset_and_an_unusable_hit_only_counts_through_a_reset ... ok
+test usage::tests::the_gate_reads_tmp_claude_usage_json_under_the_home_it_was_given ... ok
+test usage::tests::the_gate_rereads_the_file_on_every_call_so_a_clear_or_a_new_hit_lands_at_once ... ok
+test usage::tests::the_recency_window_is_strict_a_hit_exactly_one_window_old_is_clear ... ok
+test usage::tests::the_trait_method_reads_the_real_clock ... ok
+test usage::tests::the_window_is_a_parameter_the_same_record_flips_with_it ... ok
+test rate_limit::tests::the_park_is_cleared_and_the_latch_dropped_before_the_turn_is_resubmitted ... ok
+test usage::tests::time_members_that_are_json_numbers_are_epoch_milliseconds ... ok
+test usage::tests::a_stored_window_decides_the_gate_end_to_end ... ok
+test usage::tests::the_window_is_read_live_from_the_platform_config_on_every_call ... ok
+test rate_limit::tests::the_first_pass_comes_one_interval_after_the_start_the_rest_no_sooner_and_a_cancel_ends_it ... ok
+
+test result: ok. 36 passed; 0 failed; 0 ignored; 0 measured; 1065 filtered out; finished in 48.16s
+
+     Running unittests src/main.rs (target/debug/deps/loom-9d27f2d4b73a7dfc)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/boot_order.rs (target/debug/deps/boot_order-6ccc0bf1469a935d)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 60 filtered out; finished in 0.00s
+
+     Running tests/build_script.rs (target/debug/deps/build_script-4aef3b6931208e34)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s
+
+     Running tests/cap_drain_registry.rs (target/debug/deps/cap_drain_registry-9a77594fdc329cc6)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+     Running tests/claim_builder.rs (target/debug/deps/claim_builder-eb5a662eb9510931)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 19 filtered out; finished in 0.00s
+
+     Running tests/close_releases_home.rs (target/debug/deps/close_releases_home-b7402239d85aa374)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running tests/crash_surface.rs (target/debug/deps/crash_surface-c3c170c80aed5073)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+     Running tests/env_manifest.rs (target/debug/deps/env_manifest-bceea7952c0cfc0d)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s
+
+     Running tests/failed_boot_release.rs (target/debug/deps/failed_boot_release-352ad2def4253bbb)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running tests/fleet_signals.rs (target/debug/deps/fleet_signals-3262a801f31a8bb7)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+     Running tests/gitignore.rs (target/debug/deps/gitignore-093d69c6a2ee9db9)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+
+     Running tests/home_normalised_once.rs (target/debug/deps/home_normalised_once-436de64ec0704996)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s
+
+     Running tests/real_home_precheck.rs (target/debug/deps/real_home_precheck-5216592bea0aa5d9)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+
+     Running tests/recycle_carry.rs (target/debug/deps/recycle_carry-c3a8577c4575260a)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 17 filtered out; finished in 0.00s
+
+     Running tests/recycle_late.rs (target/debug/deps/recycle_late-7dcc8b386c0d33ba)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 30 filtered out; finished in 0.00s
+
+     Running tests/resolve_spawn.rs (target/debug/deps/resolve_spawn-3194b8ce2145c389)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s
+
+     Running tests/scheduler_surface.rs (target/debug/deps/scheduler_surface-0a6a51b91d524bb1)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running tests/session_recorder.rs (target/debug/deps/session_recorder-2366eadc2a9edddf)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 17 filtered out; finished in 0.00s
+
+     Running tests/skill_warning.rs (target/debug/deps/skill_warning-e2a6aef22c7c3e07)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s
+
+     Running tests/spawn_world.rs (target/debug/deps/spawn_world-43da5e581063d092)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 0.00s
+
+   Doc-tests loom
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+EXIT=0
+EXIT=0

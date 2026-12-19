@@ -1,0 +1,42 @@
+RAM-GATE FreePhysicalMemory=2812256KB min=524288KB waited=1s at 2026-12-16T20:51:17.837Z
+judgebox run, commit a92984eecdbdc55aabf3e7efe82bfe5ba995c6a2 tree ff0acedd61f413d610ef6f3c91e179d15251fdb7 (card 86dda757, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+/dev/nvme0n1p2  468G  344G  101G  78% /
+MEM MemAvailable: 11095348 kB
+Diff in <home>/loom-judge/86dda757-fmt-4213/crates/loom/src/boot/pin_tests.rs:290:
+     let booting = prepare_at_stages(&scene.env, &progress, || {}, hook);
+     let stopped = coordinator.boot(booting, &progress, &mut requests).await;
+     assert!(stopped.is_ok_and(|ran| ran.is_none()), "the stop ended the boot");
+-    assert!(!swap || (swapped.fired.load(Ordering::SeqCst) && swapped.reached.load(Ordering::SeqCst)), "the swap did not happen: this test proved nothing");
++    assert!(
++        !swap || (swapped.fired.load(Ordering::SeqCst) && swapped.reached.load(Ordering::SeqCst)),
++        "the swap did not happen: this test proved nothing"
++    );
+     let freed = HomeLock::acquire_once_released(&scene.claimed, HomeLock::RELEASE_BOUND).await;
+     assert!(freed.is_ok(), "the stage job still holds the claim: {:?}", freed.err());
+     Stopped { refused: progress.home_refused(), in_claimed_home: claimed_marker.exists(), in_swapped_home: swapped_marker.exists() }
+Diff in <home>/loom-judge/86dda757-fmt-4213/crates/loom/src/boot/pin_tests.rs:301:
+ async fn a_stop_between_two_stages_of_an_unswapped_boot_writes_the_marker() {
+     let Some(scene) = scene("between-clean") else { return };
+     let stopped = stop_between_stages(&scene, false).await;
+-    assert!(stopped.in_claimed_home && !stopped.in_swapped_home && !stopped.refused, "the control: the cleared, unswapped home gets its marker");
++    assert!(
++        stopped.in_claimed_home && !stopped.in_swapped_home && !stopped.refused,
++        "the control: the cleared, unswapped home gets its marker"
++    );
+ }
+ 
+ /// The marker write is a boot write: a swap after one stage's assertion and a stop before the next one must not plant a clean-stop marker in the
+Diff in <home>/loom-judge/86dda757-fmt-4213/crates/loom/src/boot/pin_tests.rs:327:
+     let progress = BootProgress::default();
+     let outcome = prepare_at_stages(&scene.env, &progress, || {}, hook).await;
+     assert!(swap.fired.load(Ordering::SeqCst), "the stage was never reached: this test proved nothing");
+-    assert!(swap.reached.load(Ordering::SeqCst), "the lock was not moved into the other home, or the link does not reach it: this test proved nothing");
++    assert!(
++        swap.reached.load(Ordering::SeqCst),
++        "the lock was not moved into the other home, or the link does not reach it: this test proved nothing"
++    );
+     let error = match outcome {
+         Ok(prepared) => {
+             prepared.store.close().await;
+EXIT-fmt=1
+EXIT=1

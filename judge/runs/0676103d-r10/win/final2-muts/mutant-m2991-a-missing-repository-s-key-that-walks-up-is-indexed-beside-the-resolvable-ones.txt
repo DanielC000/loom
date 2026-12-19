@@ -1,0 +1,14 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  merge-quarantine-boot-attributes-a-torn-latch-at-the-enclosing-repository-s-key-to-the-plain-folder-whichever-order-the-projects-were-registered-in  a torn latch file filed at the key of a repository R is attributed at boot to the registered plain folder T of R, and never to the registered repository X inside R that is missing, whether X was registered before or after T  (4 checks, 4729ms)
+        x (T then X) the torn latch is a placeholder of the plain folder at the enclosing key and the missing repository is not listed -- expected [2,"23c47d733d8169a4b8bba43d",["23c47d733d8169a4b8bba43d"],"(unknown — corrupt boot-time latch)",true,true,"boot found a CORRUPT/unparsable quarantine latch (23c47d733d8169a4b8bba43d.json) matching this repo's hash — fail-closed rather than risk discarding a real quarantine",null] got [2,null,null,null,null,null,null,{"id":"23c47d733d8169a4b8bba43d","ids":["23c47d733d8169a4b8bba43d"],"repoPath":"<home>\\AppData\\Local\\Temp\\ljr-Uv1mjj\\nested","branch":"(unknown — corrupt boot-time latch)","reason":"boot found a CORRUPT/unparsable quarantine latch (23c47d733d8169a4b8bb
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 4 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:36488) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] merge-quarantine-boot-attributes-a-torn-latch-at-the-enclosing-repository-s-key-to-the-plain-folder-whichever-order-the-projects-were-registered-in: kept <home>\AppData\Local\Temp\judge-failures\merge-quarantine-boot-attributes-a-torn-latch-at-the-enclosing-repository-s-key--1795961549519.log
+
+EXIT=1

@@ -1,0 +1,12 @@
+RAM-GATE MemAvailable=7470852KB min=2621440KB waited=0s at 2026-12-01T20:39:47.114Z
+tree=t-2 tree-sha 7b55f13bfccac182a35b0b22d7f8cad5bc4d224b git 2.34.1 node v22.22.1
+text files carrying CR: ./spikes/pty-host/corpus/windows-plan.bin ./spikes/pty-host/corpus/linux-acceptEdits.bin ./spikes/pty-host/corpus/linux-auto.bin ./spikes/pty-host/corpus/linux-plan.bin ./spikes/pty-host/corpus/windows-acceptEdits.bin ./spikes/pty-host/corpus/windows-auto.bin ./install.ps1 
+OK   m3706-pending-confirm-settle-note-says-the-merge-failed  exit=1  killed (rule-3 confirmed) by db-merged-card-lands-on-the-merge-landing-column-or-falls-back-to-done: x the landing merged and the card sits on the merge-landing lane, not the terminal one -- expected [true,"merged"] got [false,"merged"]  248s
+OK   m3707-pending-confirm-settle-note-reports-a-rejection-as-done  exit=1  killed (rule-3 confirmed) by db-landing-writes-one-merge-landing-started-before-merge-done-and-none-when-refused: x a landing whose gate fails is refused -- expected false got true  222s
+OK   m3712-merge-route-reports-a-landed-merge-as-not-merged  exit=1  killed (rule-3 confirmed) by db-landing-writes-one-merge-landing-started-before-merge-done-and-none-when-refused: x the solo landing merged and reports that the gate ran -- expected [true,true] got [false,true]  133s
+OK   m3713-merge-route-drops-whether-the-gate-ran  exit=1  killed (rule-3 confirmed) by db-landing-writes-one-merge-landing-started-before-merge-done-and-none-when-refused: x the solo landing merged and reports that the gate ran -- expected [true,true] got [true,null]  132s
+BAD  m3714-pending-held-confirm-settle-note-says-the-merge-failed  exit=0  SURVIVED  153s
+
+4/5 mutants killed (rule-3 confirmed) [4 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+RUN-EXIT=1
+EXIT=0

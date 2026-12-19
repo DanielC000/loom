@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7383-every-mainline-git-read-is-bounded-at-1-ms-r39",
+  "firstPass": "killed",
+  "scenario": "landing-files-nothing-off-the-old-watermark-when-a-human-reset-is-answered-during-its-held-head-read",
+  "check": "(setup) the seeding landing merges, stores the watermark at the tip and files no mainline event -- expected [true,\"8a03623b2307755eafba8eb9251fb6b1ae9ec8b1\",[]] got [true,null,[]]",
+  "error": "Error: timed out waiting for the stand-in holding the rev-parse read |     at waitFor (fil<repo>/judge/lib/client.mjs:32:9) |     at async Object.wait (fil<repo>/judge/scenarios/b1-fsgit-r39-landing-h",
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(setup) the seeding landing merges, stores the watermark at the tip and files no mainline event -- expected [true,\"b6d02137c097e1d4b14cb8d9ac0e41c75df48a2b\",[]] got [true,null,[]]",
+     "error": "Error: timed out waiting for the stand-in holding the rev-parse read |     at waitFor (fil<repo>/judge/lib/client.mjs:32:9) |     at async Object.wait (fil<repo>/judge/scenarios/b1-fsgit-r39-landing-h"
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(setup) the seeding landing merges, stores the watermark at the tip and files no mainline event -- expected [true,\"c4f12c713aa20a0c9a8acb737d6634cb024f2f97\",[]] got [true,null,[]]",
+     "error": "Error: timed out waiting for the stand-in holding the rev-parse read |     at waitFor (fil<repo>/judge/lib/client.mjs:32:9) |     at async Object.wait (fil<repo>/judge/scenarios/b1-fsgit-r39-landing-h"
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "b9f54b6181d943f791fb7cb47198800baf4d1122",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-13T11:19:02.922Z"
+ }
+]

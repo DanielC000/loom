@@ -1,0 +1,45 @@
+RAM-GATE FreePhysicalMemory=4014204KB min=524288KB waited=0s at 2026-12-06T02:26:12.828Z
+# MemAvailable=11068448kB min=6815744kB
+# source sha (git get-tar-commit-id of the uploaded archive): bbcc4b89ab3463097de1492a68e5ed5e000d1e22
+# leg: mutants  args: 
+# rustc 1.99.0 (b940084d7 2026-09-28)
+TREE BEFORE
+tree-hash-1 (sha1 of git ls-files -s): f3a7d6c1e8241a01717e10b76ec316947630820e
+tree-hash-2 (sha256 of sorted per-file sha256 of crates/**/*.rs): a999c6e1f059d590f747f18048d2dcd7908fd2ace14bfef75848b00662135a81
+== control (unmutated): loom-skills store::tests  ran=16 failed=0
+== sk12 the-adopt-writes-the-base-before-the-human-stamp  file=crates/loom-skills/src/store.rs  filter=store::tests
+-  if !self.stamp_skill_provenance_human(name) {
+            return Ok(AdoptOutcome::StampFailed);
+        }
+        self.write_base(name, &v.shipped)?;
++  self.write_base(name, &v.shipped)?;
+        if !self.stamp_skill_provenance_human(name) {
+            return Ok(AdoptOutcome::StampFailed);
+        }
+sk12 KILLED ran=16 failed=1
+test store::tests::a_failed_stamp_leaves_the_update_retryable_and_the_content_adopted ... FAILED
+test result: FAILED. 15 passed; 1 failed; 0 ignored; 0 measured; 65 filtered out; finished in 0.01s
+thread 'store::tests::a_failed_stamp_leaves_the_update_retryable_and_the_content_adopted' (3396701) panicked at crates/loom-skills/src/store/tests.rs:146:5:
+== control (unmutated): loom-skills tracked::tests  ran=10 failed=0
+== sk22 customized-compares-raw-text  file=crates/loom-skills/src/tracked.rs  filter=tracked::tests
+-  normalize_for_compare(&self.mine) != normalize_for_compare(&self.base)
++  self.mine != self.base
+sk22 KILLED ran=10 failed=1
+test tracked::tests::a_line_ending_only_difference_in_a_reference_file_is_neither_customized_nor_an_update ... FAILED
+test result: FAILED. 9 passed; 1 failed; 0 ignored; 0 measured; 71 filtered out; finished in 0.00s
+thread 'tracked::tests::a_line_ending_only_difference_in_a_reference_file_is_neither_customized_nor_an_update' (3397171) panicked at crates/loom-skills/src/tracked/tests.rs:126:5:
+== control (unmutated): loom-skills fs_guard::tests  ran=9 failed=0
+== sk32 a-link-leaf-delete-follows-the-link  file=crates/loom-skills/src/fs_guard.rs  filter=fs_guard::tests
+-  Ok(m) if is_link(&m) => fs::remove_file(&p).or_else(|_| fs::remove_dir(&p))?,
+        Ok(m) if m.is_dir() => fs::remove_dir_all(&p)?,
++  Ok(m) if m.is_dir() => fs::remove_dir_all(&p)?,
+        Ok(m) if is_link(&m) => fs::remove_file(&p).or_else(|_| fs::remove_dir(&p))?,
+sk32 SURVIVED ran=9
+== sk34 the-copy-follows-a-source-link-by-the-path-check  file=crates/loom-skills/src/fs_guard.rs  filter=fs_guard::tests
+-  if ty.is_symlink() || is_link_path(&entry.path()) {
++  if false {
+sk34 SURVIVED ran=9
+TREE AFTER
+tree-hash-1 (sha1 of git ls-files -s): f3a7d6c1e8241a01717e10b76ec316947630820e
+tree-hash-2 (sha256 of sorted per-file sha256 of crates/**/*.rs): a999c6e1f059d590f747f18048d2dcd7908fd2ace14bfef75848b00662135a81
+EXIT=0

@@ -1,0 +1,11 @@
+--- a/crates/loom-fspath/src/lib.rs
++++ b/crates/loom-fspath/src/lib.rs
+@@ -16,7 +16,7 @@
+                     out.pop();
+                 }
+             }
+-            other => push_component(&mut out, other),
++            other => out.push(other.as_os_str()),
+         }
+     }
+     out

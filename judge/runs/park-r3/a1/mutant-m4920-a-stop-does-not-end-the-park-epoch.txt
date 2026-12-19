@@ -1,0 +1,14 @@
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+FAIL  worker-stop-of-a-parked-worker-ends-the-park-and-after-worker-resume-a-later-park-really-parks  worker_stop of a parked worker retires it, ends the park and cancels its wake, worker_resume brings it back live and not parked, and a later worker_park parks it again with a new wake and a second worker_parked event  (4 checks, 30247ms)
+        x worker_resume of the parked-then-stopped worker resumed it, retired and not parked, and the row reads live and not parked -- expected [false,true,false,true,"live",false] got [false,true,true,true,"live",false]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 4 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:54316) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] worker-stop-of-a-parked-worker-ends-the-park-and-after-worker-resume-a-later-park-really-parks: kept <home>\AppData\Local\Temp\judge-failures\worker-stop-of-a-parked-worker-ends-the-park-and-after-worker-resume-a-later-par-1796467770131.log
+
+EXIT=1

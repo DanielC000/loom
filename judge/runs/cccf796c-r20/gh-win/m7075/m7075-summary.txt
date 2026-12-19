@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=13644932KB min=2621440KB waited=3s at 2026-12-12T10:24:52.330Z
+OK   m7075-the-alert-marker-survives-the-clear  exit=1  killed (rule-3 confirmed) by vault-ticker-files-one-stale-lock-event-per-lock-for-an-idle-vault-and-one-cleared-event-when-it-goes-and-never-removes-a-lock-or-flags-a-fresh-one: x (S) B's events did not repeat on the ticks that followed, and the new lock is still there -- expected [1,1,true] got [1,3,true]  49s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

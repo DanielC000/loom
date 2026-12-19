@@ -1,0 +1,15 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  rest-git-writes-refuse-the-operational-home-and-leave-it-alone  the human git routes (checkout, branch, commit, push) refuse a project whose repo is Loom's own data directory or lives inside a git repo rooted there, naming the operational home, creating no branch, staging nothing and keeping HEAD, while an ordinary project's writes work  (18 checks, 3294ms)
+        x checkout on it is refused naming the operational home by the path alone, with no repository behind it to find -- 200 {"ok":false,"error":"fatal: not a git repository (or any of the parent directories): .git"}
+        x branch on it is refused naming the operational home by the path alone, with no repository behind it to find -- 200 {"ok":false,"error":"canonicalGit: refusing — \"<home>\\AppData\\Local\\Temp\\lj-BBFT6s\\h\" has a durable commondir-trust pin (toplevel \"<home>\\AppData\\Local\\Temp\\lj-BBFT6s\\h\", pinned 2026-11-17T20:25:32.756Z, so
+        x commit on it is refused naming the operational home by the path alone, with no repository behind it to find -- 200 {"ok":false,"error":"fatal: not a git repository (or any of the parent directories): .git"}
+        x push on it is refused naming the operational home by the path alone, with no repository behind it to find -- 200 {"ok":false,"error":"fatal: not a git repository (or any of the parent directories): .git"}
+        x and none of them created a repository there
+
+0/1 scenarios green (stopped at first red: --bail), 18 checks, 0 skipped
+
+--- stderr ---
+(node:8272) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

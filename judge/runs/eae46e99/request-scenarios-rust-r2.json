@@ -1,0 +1,8 @@
+{
+  "mode": "scenarios",
+  "oses": ["windows", "linux"],
+  "target": "rust",
+  "scenarios": ["config-current-plan-file-is-set-validated-and-cleared-by-the-human"],
+  "tag": "eae46e99-rust-r2",
+  "retention_days": 7
+}

@@ -1,0 +1,16 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-72532486dcea92c95d2373c2f3232003fd2ed9da-726087ee/packages/daemon/.judge-mutant-m7136-a-garbage-withheld-marker-reads-as-an-existing-one/index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+FAIL  db-boot-sweep-with-no-live-manager-files-the-withheld-event-over-a-garbage-marker-holds-the-nudge-and-delivers-it-once-on-the-resumed-managers-first-orchestration-call  over a garbage marker row and a corrupt watermark row a boot with the subject project's manager stopped files one withheld event and replaces the garbage with an undelivered marker and nobody is told, and the manager resumed afterwards is told once on its first orchestration call and the marker is then claimed  (8 checks, 103632ms)
+        x the boot with no live manager still files ONE withheld event, unreadable, no branch (the garbage marker row did not read as an existing marker) -- expected [{"projectId":"d9ff5280-277f-4002-907c-3ec65b89b0cc","repoKey":"primary","cause":"unreadable"}] got []
+        ! SyntaxError: Expected property name or '}' in JSON at position 1 (line 1 column 2) |     at JSON.parse (<anonymous>) |     at marker (file://<home>/loom-judge/r-72532486dcea92c95d2373c2f3232003fd2ed9da-726087ee/judge/scenarios/b1-db-r21-finalize-defer.mjs:37:95) |     at Object.run (file://<home>/loom-judge/r-72532486dcea92c95d2373c2f3232003fd2ed9da-726087ee/judge/scenarios/b1-db-r21-finalize-defer.mjs:57:18)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 8 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:2614080) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] db-boot-sweep-with-no-live-manager-files-the-withheld-event-over-a-garbage-marker-holds-the-nudge-and-delivers-it-once-on-the-resumed-managers-first-orchestration-call: kept <home>/loom-judge/r-72532486dcea92c95d2373c2f3232003fd2ed9da-726087ee/out-kept-failures/db-boot-sweep-with-no-live-manager-files-the-withheld-event-over-a-garbage-marke-1797096435265.log
+
+EXIT=1

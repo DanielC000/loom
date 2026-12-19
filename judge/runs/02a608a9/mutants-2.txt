@@ -1,0 +1,10 @@
+RAM-GATE FreePhysicalMemory=4724340KB min=524288KB waited=0s at 2026-12-06T15:52:02.122Z
+judgebox run, commit db8a822dce5bb8b5385c62be73723c6d71f9d05d tree a155c73a40e9cea1b990fc230a8d6cd6c90ebfdc (card 02a608a9, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 11426472 kB
+== control (unmutated): loom-store lib seed::lead_upgrade::tests  ran=25 failed=0
+== m5554 the-customized-branch-does-not-pin-the-lead-marker  file=crates/loom-store/src/seed/lead_upgrade.rs  filter=seed::lead_upgrade::tests
+-  done.offered = file_offer_once(conn, &home, Some(agent))?;
++  done.offered = file_offer_once(conn, &home, Some(agent))?; return meta::set(conn, MIGRATION_MARKER, &iso_now()).map(|()| done);
+m5554 SURVIVED ran=25
+EXIT-mutants=0
+EXIT=0

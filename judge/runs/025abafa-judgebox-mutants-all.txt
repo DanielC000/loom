@@ -1,0 +1,26 @@
+# card 025abafa judgebox run, commit 44e6e2536de1fdaa133c9ee1cfe8d7d5855d9f9e
+# box MemAvailable:    8957944 kB
+## node judge/tools/config-validator-mutate.mjs all --root .
+RED       list-harness-dropped  <- config::lead_guard::tests::every_human_only_key_is_refused_on_unset_ancestor_unset_and_replace_only_while_stored, the_elevated_lead_may_set_the_host_keys_and_is_refused_the_governors_and_the_harness, the_key_lists_equal_the_ts_exports_in_order
+RED       list-nested-entry-dropped  <- the_elevated_lead_may_set_the_host_keys_and_is_refused_the_governors_and_the_harness, the_key_lists_equal_the_ts_exports_in_order
+RED       list-non-clearable-entry-dropped  <- the_key_lists_equal_the_ts_exports_in_order
+RED       agent-accepts-gateCommand  <- an_agent_write_path_refuses_every_human_only_key_as_unrecognized, every_validator_answers_exactly_as_ts_did
+RED       agent-accepts-sessionEnv  <- an_agent_write_path_refuses_every_human_only_key_as_unrecognized, the_key_lists_equal_the_ts_exports_in_order, every_validator_answers_exactly_as_ts_did
+RED       agent-accepts-harness  <- an_agent_write_path_refuses_every_human_only_key_as_unrecognized, the_platform_blob_has_no_agent_variant, the_key_lists_equal_the_ts_exports_in_order (+1)
+RED       agent-accepts-startupModeCycles  <- an_agent_write_path_refuses_every_human_only_key_as_unrecognized, every_validator_answers_exactly_as_ts_did
+RED       agent-mode-allowlist-widened  <- config::lead_guard::tests::a_written_permission_mode_outside_the_allowlist_is_refused, config::lead_guard::tests::a_human_set_permission_mode_cannot_be_touched_in_either_direction, an_agent_may_only_write_the_accept_edits_permission_mode (+1)
+RED       agent-mode-precheck-removed  <- an_agent_may_only_write_the_accept_edits_permission_mode, every_validator_answers_exactly_as_ts_did
+RED       lead-nested-write-refusal-removed  <- config::lead_guard::tests::every_human_only_key_is_refused_on_a_write, the_elevated_lead_may_set_the_host_keys_and_is_refused_the_governors_and_the_harness
+RED       lead-top-level-write-refusal-removed  <- config::lead_guard::tests::every_human_only_key_is_refused_on_a_write, the_elevated_lead_may_set_the_host_keys_and_is_refused_the_governors_and_the_harness
+RED       lead-unset-refusal-removed  <- config::lead_guard::tests::every_human_only_key_is_refused_on_unset_ancestor_unset_and_replace_only_while_stored
+RED       lead-replace-refusal-removed  <- config::lead_guard::tests::every_human_only_key_is_refused_on_unset_ancestor_unset_and_replace_only_while_stored
+RED       lead-gate-blank-allowed  <- config::lead_guard::tests::gate_commands_may_be_changed_but_never_blanked_or_dropped
+RED       lead-permission-existing-mode-unguarded  <- config::lead_guard::tests::a_human_set_permission_mode_cannot_be_touched_in_either_direction
+RED       schema-unknown-key-accepted  <- an_agent_write_path_refuses_every_human_only_key_as_unrecognized, the_platform_blob_has_no_agent_variant, every_validator_answers_exactly_as_ts_did
+RED       host-loopback-allowed  <- config::host::tests::forbidden_allowed_hosts_cover_every_loopback_spelling, every_validator_answers_exactly_as_ts_did
+RED       mask-session-env-removed  <- mask::tests::session_env_values_are_masked_to_their_own_length_and_the_rest_is_untouched
+RED       mask-webhook-removed  <- mask::tests::the_webhook_url_keeps_only_its_scheme
+RED       echo-session-env-accepted  <- mask::tests::a_masked_session_env_echo_is_all_filler_of_the_stored_length
+RED       echo-webhook-accepted  <- mask::tests::a_masked_webhook_echo_is_matched_by_shape_and_never_for_an_unchanged_value
+RED       echo-webhook-matched-by-exact-text  <- mask::tests::a_masked_webhook_echo_is_matched_by_shape_and_never_for_an_unchanged_value
+EXIT=0

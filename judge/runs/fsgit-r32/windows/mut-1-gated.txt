@@ -1,0 +1,7 @@
+RAM-GATE FreePhysicalMemory=2849292KB min=2621440KB waited=0s at 2026-12-10T09:13:26.751Z
+OK   m6770-the-sweeps-merged-commit-scan-carries-a-grep-argument-r32  exit=1  killed (rule-3 confirmed) by boot-sweep-holds-its-watermark-base-scan-while-a-branches-read-of-the-checked-out-base-is-answered: x setup: the held call is the whole-history scan, its argv carries no --grep (so the branches read's own scan cannot be the held call) -- expected fal  324s
+BAD  m6771-the-batch-op-history-duration-is-recomputed-at-settle-r32  exit=0  SURVIVED  90s
+OK   m6772-control-identity-fsgit-r32-changed-scenarios  exit=0  (control: must be green)  235s
+
+1/2 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control green; 0 skipped (platform), 0 skipped (requirement)
+EXIT=1

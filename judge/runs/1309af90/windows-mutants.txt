@@ -1,0 +1,4 @@
+OK   m2820-kickoff-startup-prompt-separator-loses-its-blank-lines  exit=1  killed (rule-3 confirmed) by contract-worker-kickoff-full-text: x golden kickoff -- contract-worker-kickoff-full-text.kickoff.txt  160s
+OK   m2821-worker-interrupt-tag-and-text-share-a-line  exit=1  killed (rule-3 confirmed) by pty-worker-context-over-the-interrupt-floor-interrupts-a-busy-worker-once-with-a-reading-from-its-own-turn-and-tells-its-manager: x the worker is handed the commit-and-report text under the interrupt tag, on its own line after the tag, before the late-delivery stamp the daemon ap  538s
+
+2/2 mutants killed (rule-3 confirmed) [2 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)

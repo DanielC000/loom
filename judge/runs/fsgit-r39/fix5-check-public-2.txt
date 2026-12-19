@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=2903516KB min=2621440KB waited=0s at 2026-12-13T15:33:58.305Z
+check-public: judge/runs/df9ab64d-r11/win-mut-final/mutant-m3402-new-deletes-the-archived-rows.txt: allowance is stale (the file no longer names a JUDGE_SCRUB_BARE_NAMES user, or is gone); remove the entry
+check-public: judge/runs/df9ab64d-r11/win-mut/mutant-m3402-new-deletes-the-archived-rows.txt: allowance is stale (the file no longer names a JUDGE_SCRUB_BARE_NAMES user, or is gone); remove the entry
+check-public: judge/runs/df9ab64d-r11f/win-mut/mutant-m3402-new-deletes-the-archived-rows.txt: allowance is stale (the file no longer names a JUDGE_SCRUB_BARE_NAMES user, or is gone); remove the entry
+EXIT=1

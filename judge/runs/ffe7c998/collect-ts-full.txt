@@ -1,0 +1,23 @@
+RAM-GATE FreePhysicalMemory=3004092KB min=2621440KB waited=1s at 2026-12-13T12:48:13.456Z
+collected 42 files into judge/runs/ffe7c998/ts-full
+linux-chunk-0-of-10	EXIT=0	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=45ebe4dc39edcd7ef82fb62da968650858b14623	run=49092574570.1
+linux-chunk-1-of-10	EXIT=0	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=45ebe4dc39edcd7ef82fb62da968650858b14623	run=49092574570.1
+linux-chunk-2-of-10	EXIT=0	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=45ebe4dc39edcd7ef82fb62da968650858b14623	run=49092574570.1
+linux-chunk-3-of-10	EXIT=0	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=45ebe4dc39edcd7ef82fb62da968650858b14623	run=49092574570.1
+linux-chunk-4-of-10	EXIT=0	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=45ebe4dc39edcd7ef82fb62da968650858b14623	run=49092574570.1
+linux-chunk-5-of-10	EXIT=0	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=45ebe4dc39edcd7ef82fb62da968650858b14623	run=49092574570.1
+linux-chunk-6-of-10	EXIT=0	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=45ebe4dc39edcd7ef82fb62da968650858b14623	run=49092574570.1
+linux-chunk-7-of-10	EXIT=0	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=45ebe4dc39edcd7ef82fb62da968650858b14623	run=49092574570.1
+linux-chunk-8-of-10	EXIT=0	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=45ebe4dc39edcd7ef82fb62da968650858b14623	run=49092574570.1
+linux-chunk-9-of-10	EXIT=0	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=45ebe4dc39edcd7ef82fb62da968650858b14623	run=49092574570.1
+windows-chunk-0-of-10	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=45ebe4dc39edcd7ef82fb62da968650858b14623	run=49092574570.1
+windows-chunk-1-of-10	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=45ebe4dc39edcd7ef82fb62da968650858b14623	run=49092574570.1
+windows-chunk-2-of-10	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=45ebe4dc39edcd7ef82fb62da968650858b14623	run=49092574570.1
+windows-chunk-3-of-10	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=45ebe4dc39edcd7ef82fb62da968650858b14623	run=49092574570.1
+windows-chunk-4-of-10	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=45ebe4dc39edcd7ef82fb62da968650858b14623	run=49092574570.1
+windows-chunk-5-of-10	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=45ebe4dc39edcd7ef82fb62da968650858b14623	run=49092574570.1
+windows-chunk-6-of-10	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=45ebe4dc39edcd7ef82fb62da968650858b14623	run=49092574570.1
+windows-chunk-7-of-10	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=45ebe4dc39edcd7ef82fb62da968650858b14623	run=49092574570.1
+windows-chunk-8-of-10	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=45ebe4dc39edcd7ef82fb62da968650858b14623	run=49092574570.2
+windows-chunk-9-of-10	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=45ebe4dc39edcd7ef82fb62da968650858b14623	run=49092574570.1
+EXIT=0

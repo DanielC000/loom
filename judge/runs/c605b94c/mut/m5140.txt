@@ -1,0 +1,9 @@
+RAM-GATE FreePhysicalMemory=1881520KB min=524288KB waited=1s at 2026-12-05T21:09:28.888Z
+mutant m5140: file=crates/loom-gateway/src/listener/mod.rs
+find:    DrainingListener(listener).tap_io(|_| {})
+replace: listener.tap_io(|_| {})
+find-count=1
+test result: ok. 27 passed; 0 failed; 0 ignored; 0 measured; 269 filtered out; finished in 3.18s
+CARGO-EXIT=0
+restored-diff=none
+EXIT=0

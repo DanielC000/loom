@@ -1,0 +1,90 @@
+[
+ {
+  "id": "m2156-a-branch-with-work-main-lacks-counts-as-landed",
+  "firstPass": "killed",
+  "scenario": "merge-confirm-never-finishes-a-branch-as-already-landed-when-it-carries-work-main-lacks",
+  "check": "(B1) a late commit on a new path still gates and is not a gate-skipped finish -- expected [true,null,true] got [false,\"already-landed\",false]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(B1) a late commit on a new path still gates and is not a gate-skipped finish -- expected [true,null,true] got [false,\"already-landed\",false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(B1) a late commit on a new path still gates and is not a gate-skipped finish -- expected [true,null,true] got [false,\"already-landed\",false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "13620a3c0692f3cb403329162a736c94a492c8c9",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T18:05:04.324Z"
+ },
+ {
+  "id": "m2157-the-landed-content-is-compared-with-main-now-not-with-the-landing-commit",
+  "firstPass": "killed",
+  "scenario": "merge-confirm-still-finishes-without-a-gate-when-main-changed-a-landed-path-or-a-late-commit-reverted-the-branch",
+  "check": "(F) main changed a path the branch landed: the confirm still finishes as already landed with no gate -- expected [true,\"already-landed\",false] got [false,null,false]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(F) main changed a path the branch landed: the confirm still finishes as already landed with no gate -- expected [true,\"already-landed\",false] got [false,null,false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(F) main changed a path the branch landed: the confirm still finishes as already landed with no gate -- expected [true,\"already-landed\",false] got [false,null,false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "13620a3c0692f3cb403329162a736c94a492c8c9",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T18:05:04.324Z"
+ }
+]

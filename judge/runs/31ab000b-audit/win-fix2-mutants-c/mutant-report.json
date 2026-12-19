@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m3314-solo-landing-does-not-advance-the-watermark",
+  "firstPass": "killed",
+  "scenario": "merge-solo-landing-commit-message-follows-the-two-project-switches",
+  "check": "(1) both on: the established mainline watermark advanced from the seeding landing to this one, read as the start of a created branch -- expected [true,\"5e480f2f500105ca8f706729f56166c64de69710\",\"maste",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) both on: the established mainline watermark advanced from the seeding landing to this one, read as the start of a created branch -- expected [true,\"7e8cead071223aaed7dcc6465e02676cc6e8b2b7\",\"maste",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) both on: the established mainline watermark advanced from the seeding landing to this one, read as the start of a created branch -- expected [true,\"98560ecdf696fd215d10e09f583dc6a3d0aedce4\",\"maste",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "65ed56d5bb36cbff5dd191d1908d2c318231f8ad",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T02:21:41.892Z"
+ }
+]

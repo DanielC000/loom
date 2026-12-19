@@ -1,0 +1,17 @@
+sourceTree=8aa7c8fe009344bd6250299aa8602a5f50fa52de
+snapshotTree=5f2219db3ef429d1e25e21c6a8a545f531465c79
+jobsPlanned=1
+mode=cargo
+tag=39df0ffa-r1-loom
+oses=windows
+packages=loom
+locked=true
+testFilter=rate_limit::tests::deadline,rate_limit::tests::late,start::tests::parked_hold
+expectTests=rate_limit::tests::deadline::s1_a_reset_buffer_longer_than_the_grace_resumes_the_park_and_never_bails_it,rate_limit::tests::deadline::s1b_a_no_reset_backoff_longer_than_the_no_reset_horizon_resumes_the_park_and_never_bails_it,rate_limit::tests::deadline::s2_a_tripped_backoff_past_the_first_deadline_is_resumed_not_bailed,rate_limit::tests::deadline::s3_a_re_cap_with_a_later_reset_raises_the_deadline_and_records_the_stored_one_and_h_a_hung_turn_still_bails,rate_limit::tests::deadline::s3b_a_later_resume_at_armed_through_the_store_raises_an_earlier_deadline_and_the_watcher_does_not_bail_before_it,rate_limit::tests::deadline::the_hook_reset_replay_is_ended_by_the_loop_breaker_at_max_recaps_plus_one_caps,rate_limit::tests::late::a_failed_rebase_leaves_the_park_in_place_so_the_next_tick_resumes_it,rate_limit::tests::late::a_finished_resume_rebases_a_near_deadline_and_leaves_a_distant_one,rate_limit::tests::late::c1_a_late_first_tick_resumes_and_rebases_the_deadline_and_c3_a_hung_turn_bails_only_at_the_new_one,rate_limit::tests::late::c4_an_on_time_resume_leaves_the_deadline_untouched,rate_limit::tests::late::c5_a_deadline_passed_with_the_reset_still_ahead_still_bails,rate_limit::tests::late::c7_a_late_resume_that_re_caps_quickly_reaches_the_loop_breaker_bail_with_one_rebase,rate_limit::tests::late::c9_a_first_tick_thirty_seconds_before_the_deadline_is_late_and_its_turn_is_not_bailed_early,rate_limit::tests::late::c9_the_late_threshold_is_one_grace_minus_one_tick_and_strict,rate_limit::tests::late::c9_the_tick_interval_is_the_watchers_own,start::tests::parked_hold::a_global_clear_hold_that_lands_during_the_start_still_frees_the_session
+expectOses=windows
+coverage=PARTIAL, the listed packages or filter only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+windows-cargo	EXIT=0	tests=25 passed, 0 failed, 0 ignored	fileSymlink=ok	dirSymlink=ok	junction=ok	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=5f261c626d01af77ed6b59a35f2fa466d734870a	run=50090629503.1

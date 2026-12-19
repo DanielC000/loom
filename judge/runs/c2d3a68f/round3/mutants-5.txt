@@ -1,0 +1,96 @@
+RAM-GATE FreePhysicalMemory=3995248KB min=524288KB waited=0s at 2026-12-06T21:22:54.386Z
+judgebox run, commit e0b905af66d93b39b734c1a05221206bdf7ab944 tree e2757e48442cf864acc67c3c4fb04f9b816df390 (card c2d3a68f, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: pnpm install --frozen-lockfile && nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/c2d3a68f/mutants.json m5822 m5823 m5824 m5825 m5826 m5827 m5828 m5829
+MEM MemAvailable: 10378068 kB
+Scope: all 4 workspace projects
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +433
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 433, reused 433, downloaded 0, added 433, done
+
+devDependencies:
++ @modelcontextprotocol/conformance 0.1.16
++ @types/node 22.19.19
++ turbo 2.9.14
++ typescript 5.9.3
+
+╭ Warning ─────────────────────────────────────────────────────────────────────╮│                                                                              ││   Ignored build scripts: cpu-features, ssh2.                                 ││   Run "pnpm approve-builds" to pick which dependencies should be allowed     ││   to run scripts.                                                            ││                                                                              │╰──────────────────────────────────────────────────────────────────────────────╯
+
+Done in 2s using pnpm v10.6.4
+== control (unmutated): loom lib shutdown_marker::tests::a_write_that_runs_late  ran=1 failed=0
+== m5822 a-write-that-runs-late-replaces-a-newer-record  file=crates/loom/src/shutdown_marker.rs  filter=shutdown_marker::tests::a_write_that_runs_late
+-  if newest.get(&path).is_some_and(|&seen| seen > ticket) {
++  if false && newest.get(&path).is_some_and(|&seen| seen > ticket) {
+m5822 KILLED ran=1 failed=1
+test shutdown_marker::tests::a_write_that_runs_late_never_replaces_a_newer_record ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 54 filtered out; finished in 0.00s
+thread 'shutdown_marker::tests::a_write_that_runs_late_never_replaces_a_newer_record' (3487660) panicked at crates/loom/src/shutdown_marker.rs:233:9:
+  left: 1
+ right: 2
+== control (unmutated): loom lib shutdown_marker::tests::a_reader_never_sees_half  ran=1 failed=0
+== m5823 the-record-is-written-in-place-not-through-a-temp-file-and-a-rename  file=crates/loom/src/shutdown_marker.rs  filter=shutdown_marker::tests::a_reader_never_sees_half
+-  std::fs::write(&temp, text).and_then(|()| std::fs::rename(&temp, &path))
++  std::fs::write(&path, text)
+m5823 KILLED ran=1 failed=1
+test shutdown_marker::tests::a_reader_never_sees_half_a_record_while_writers_replace_it ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 54 filtered out; finished in 0.08s
+thread 'shutdown_marker::tests::a_reader_never_sees_half_a_record_while_writers_replace_it' (3488224) panicked at crates/loom/src/shutdown_marker.rs:270:21:
+== control (unmutated): loom lib shutdown_marker::tests::a_read_that_runs_after  ran=1 failed=0
+== m5824 a-boot-read-that-runs-late-deletes-a-newer-record  file=crates/loom/src/shutdown_marker.rs  filter=shutdown_marker::tests::a_read_that_runs_after
+-  if newest.get(path).is_some_and(|&seen| seen > ticket) {
++  if false && newest.get(path).is_some_and(|&seen| seen > ticket) {
+m5824 KILLED ran=1 failed=1
+test shutdown_marker::tests::a_read_that_runs_after_a_newer_write_leaves_that_record_alone ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 54 filtered out; finished in 0.00s
+thread 'shutdown_marker::tests::a_read_that_runs_after_a_newer_write_leaves_that_record_alone' (3488788) panicked at crates/loom/src/shutdown_marker.rs:285:9:
+  left: Some(Marker { kind: Signal, detail: "SIGTERM", signal: Some("SIGTERM"), at: "2026-12-06T10:00:00.123Z", pid: 3 })
+ right: None
+== control (unmutated): loom lib runtime::tests::the_exit_does_not_wait  ran=1 failed=0
+== m5825 the-exit-waits-for-the-blocking-pool-without-a-bound  file=crates/loom/src/runtime.rs  filter=runtime::tests::the_exit_does_not_wait
+-  runtime.shutdown_timeout(bound);
++  drop(runtime); let _ = bound;
+m5825 KILLED ran=1 failed=1
+test runtime::tests::the_exit_does_not_wait_for_blocking_work_longer_than_the_bound ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 54 filtered out; finished in 8.00s
+thread 'runtime::tests::the_exit_does_not_wait_for_blocking_work_longer_than_the_bound' (3489355) panicked at crates/loom/src/runtime.rs:45:9:
+== control (unmutated): loom lib stopping::tests::requests_queued_while  ran=1 failed=0
+== m5826 the-flush-writes-every-queued-request-not-the-newest  file=crates/loom/src/stopping.rs  filter=stopping::tests::requests_queued_while
+-  newest = Some(reason);
++  self.record(&reason).await; newest = Some(reason);
+m5826 KILLED ran=1 failed=1
+test stopping::tests::requests_queued_while_the_stop_is_held_up_leave_the_newest_and_write_only_it ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 54 filtered out; finished in 0.00s
+thread 'stopping::tests::requests_queued_while_the_stop_is_held_up_leave_the_newest_and_write_only_it' (3490185) panicked at crates/loom/src/stopping.rs:393:9:
+  left: ["write POST /internal/shutdown", "write SIGHUP", "write SIGINT", "write SIGTERM", "write SIGTERM"]
+ right: ["write POST /internal/shutdown", "write SIGHUP", "write SIGTERM"]
+== control (unmutated): loom lib stopping::tests::a_request_that_arrives_during_the_final_write  ran=1 failed=0
+== m5827 the-flush-ends-after-one-write-so-a-request-during-it-is-lost  file=crates/loom/src/stopping.rs  filter=stopping::tests::a_request_that_arrives_during_the_final_write
+-  let Some(reason) = newest else { return };
++  let Some(reason) = newest else { return }; self.record(&reason).await; return;
+m5827 KILLED ran=1 failed=1
+test stopping::tests::a_request_that_arrives_during_the_final_write_is_recorded_after_it ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 54 filtered out; finished in 0.00s
+thread 'stopping::tests::a_request_that_arrives_during_the_final_write_is_recorded_after_it' (3490761) panicked at crates/loom/src/stopping.rs:381:9:
+  left: ["write SIGINT"]
+ right: ["write SIGINT", "write SIGTERM"]
+== control (unmutated): loom lib stopping::tests::a_write_stuck_on_the_blocking_pool  ran=1 failed=0
+== m5828 a-marker-write-is-awaited-without-a-bound  file=crates/loom/src/stopping.rs  filter=stopping::tests::a_write_stuck_on_the_blocking_pool
+-  if tokio::time::timeout(self.bound, self.sink.record(reason)).await.is_err() {
++  if { self.sink.record(reason).await; false } {
+m5828 KILLED ran=1 failed=1
+test stopping::tests::a_write_stuck_on_the_blocking_pool_is_bounded_and_the_stop_still_goes_through ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 54 filtered out; finished in 30.00s
+thread 'stopping::tests::a_write_stuck_on_the_blocking_pool_is_bounded_and_the_stop_still_goes_through' (3491338) panicked at crates/loom/src/stopping.rs:339:9:
+== control (unmutated): loom lib stopping::tests::a_route_a_signal_and_a_later  ran=1 failed=0
+== m5829 the-flush-writes-nothing  file=crates/loom/src/stopping.rs  filter=stopping::tests::a_route_a_signal_and_a_later
+-  let Some(reason) = newest else { return };
++  let Some(reason) = newest.filter(|_| false) else { return };
+m5829 KILLED ran=1 failed=1
+test stopping::tests::a_route_a_signal_and_a_later_signal_leave_the_later_signals_marker ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 54 filtered out; finished in 0.00s
+thread 'stopping::tests::a_route_a_signal_and_a_later_signal_leave_the_later_signals_marker' (3493660) panicked at crates/loom/src/stopping.rs:405:9:
+  left: (Signal, Some("SIGHUP"))
+ right: (Signal, Some("SIGTERM"))
+EXIT-mutants=0
+EXIT=0

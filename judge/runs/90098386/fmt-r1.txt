@@ -1,0 +1,17 @@
+RAM-GATE FreePhysicalMemory=2865780KB min=524288KB waited=0s at 2026-12-06T06:15:11.599Z
+judgebox run, commit 083d349572cbb16bbc9db828345b6fff721a3536 tree ad7707001d66519e6b311b3c406625c52c42fc17 (card 90098386, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 11507500 kB
+Diff in <home>/loom-judge/90098386-fmt-2923/crates/loom-contract/src/agent_patch/tests.rs:59:
+ fn an_io_schema_number_is_kept_as_javascript_writes_it() {
+     let sent: Value = serde_json::from_str(r#"{"a": 1.0, "b": 1e2, "c": -0, "d": [2.50, {"e": 1e21}], "f": 0.1}"#).unwrap();
+     let kept = validate(json!({ "ioSchema": sent })).unwrap().io_schema;
+-    assert_eq!(kept, Maybe::Value(serde_json::from_str(r#"{"a": 1, "b": 100, "c": 0, "d": [2.5, {"e": 1000000000000000000000}], "f": 0.1}"#).unwrap()));
++    assert_eq!(
++        kept,
++        Maybe::Value(serde_json::from_str(r#"{"a": 1, "b": 100, "c": 0, "d": [2.5, {"e": 1000000000000000000000}], "f": 0.1}"#).unwrap())
++    );
+ }
+ 
+ #[test]
+EXIT-fmt=1
+EXIT=1

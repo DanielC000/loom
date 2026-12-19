@@ -1,0 +1,42 @@
+RAM-GATE FreePhysicalMemory=2037976KB min=524288KB waited=0s at 2026-12-06T09:38:20.004Z
+judgebox run, commit c04a5e8e618e99cded23b76064b411f5fe3f827b tree 1d8e6f96850924396a488b8bdb58d6155eb8f6b8 (card 03baf4ff, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 10236172 kB
+== control (unmutated): loom-store lib seed::retire::tests  ran=13 failed=0
+== m5480 retire-deletes-an-endpoint-agent  file=crates/loom-store/src/seed/retire.rs  filter=seed::retire::tests
+-  if prompt_pristine && profile_pristine && !has_history && !agent.endpoint {
++  if prompt_pristine && profile_pristine && !has_history {
+m5480 KILLED ran=13 failed=1
+test seed::retire::tests::an_agent_with_history_or_an_endpoint_is_kept_and_an_archived_session_is_no_history ... FAILED
+test result: FAILED. 12 passed; 1 failed; 0 ignored; 0 measured; 682 filtered out; finished in 0.92s
+thread 'seed::retire::tests::an_agent_with_history_or_an_endpoint_is_kept_and_an_archived_session_is_no_history' (1528372) panicked at crates/loom-store/src/seed/retire/tests.rs:107:5:
+  left: RetireOperatorResult { changed: true, config_key_stripped: false, sessions_demoted: 0, agent_deleted: true, agent_kept: false, profiles_deleted: 1, profiles_demoted: 0 }
+ right: RetireOperatorResult { changed: true, config_key_stripped: false, sessions_demoted: 0, agent_deleted: false, agent_kept: true, profiles_deleted: 0, profiles_demoted: 1 }
+== m5481 retire-deletes-an-agent-with-session-history  file=crates/loom-store/src/seed/retire.rs  filter=seed::retire::tests
+-  if prompt_pristine && profile_pristine && !has_history && !agent.endpoint {
++  if prompt_pristine && profile_pristine && !agent.endpoint {
+m5481 KILLED ran=13 failed=1
+test seed::retire::tests::an_agent_with_history_or_an_endpoint_is_kept_and_an_archived_session_is_no_history ... FAILED
+test result: FAILED. 12 passed; 1 failed; 0 ignored; 0 measured; 682 filtered out; finished in 0.87s
+thread 'seed::retire::tests::an_agent_with_history_or_an_endpoint_is_kept_and_an_archived_session_is_no_history' (1528707) panicked at crates/loom-store/src/seed/retire/tests.rs:101:5:
+  left: RetireOperatorResult { changed: true, config_key_stripped: false, sessions_demoted: 0, agent_deleted: true, agent_kept: false, profiles_deleted: 1, profiles_demoted: 0 }
+ right: RetireOperatorResult { changed: true, config_key_stripped: false, sessions_demoted: 0, agent_deleted: false, agent_kept: true, profiles_deleted: 0, profiles_demoted: 1 }
+== m5482 retire-deletes-an-agent-on-a-customized-profile  file=crates/loom-store/src/seed/retire.rs  filter=seed::retire::tests
+-  if prompt_pristine && profile_pristine && !has_history && !agent.endpoint {
++  if prompt_pristine && !has_history && !agent.endpoint {
+m5482 KILLED ran=13 failed=1
+test seed::retire::tests::an_edited_or_snapshotless_bound_profile_keeps_the_agent_even_on_the_shipped_prompt ... FAILED
+test result: FAILED. 12 passed; 1 failed; 0 ignored; 0 measured; 682 filtered out; finished in 0.90s
+thread 'seed::retire::tests::an_edited_or_snapshotless_bound_profile_keeps_the_agent_even_on_the_shipped_prompt' (1529070) panicked at crates/loom-store/src/seed/retire/tests.rs:122:5:
+  left: RetireOperatorResult { changed: true, config_key_stripped: false, sessions_demoted: 0, agent_deleted: true, agent_kept: false, profiles_deleted: 0, profiles_demoted: 1 }
+ right: RetireOperatorResult { changed: true, config_key_stripped: false, sessions_demoted: 0, agent_deleted: false, agent_kept: true, profiles_deleted: 0, profiles_demoted: 1 }
+== m5483 retire-keeps-an-agent-whose-profile-is-absent  file=crates/loom-store/src/seed/retire.rs  filter=seed::retire::tests
+-              None => true,
++              None => false,
+m5483 KILLED ran=13 failed=1
+test seed::retire::tests::an_agent_with_no_profile_or_a_profile_that_no_longer_exists_is_deleted_on_the_shipped_prompt ... FAILED
+test result: FAILED. 12 passed; 1 failed; 0 ignored; 0 measured; 682 filtered out; finished in 0.88s
+thread 'seed::retire::tests::an_agent_with_no_profile_or_a_profile_that_no_longer_exists_is_deleted_on_the_shipped_prompt' (1529434) panicked at crates/loom-store/src/seed/retire/tests.rs:79:9:
+  left: RetireOperatorResult { changed: true, config_key_stripped: false, sessions_demoted: 0, agent_deleted: false, agent_kept: true, profiles_deleted: 0, profiles_demoted: 0 }
+ right: RetireOperatorResult { changed: true, config_key_stripped: false, sessions_demoted: 0, agent_deleted: true, agent_kept: false, profiles_deleted: 0, profiles_demoted: 0 }
+EXIT-mutants=0
+EXIT=0

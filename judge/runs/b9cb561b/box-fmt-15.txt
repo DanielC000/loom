@@ -1,0 +1,100 @@
+RAM-GATE FreePhysicalMemory=4180648KB min=524288KB waited=0s at 2026-12-13T15:53:54.696Z
+judgebox run, commit 80e3235dd0dfeddd2357c2cc10237c6ae275ea50 tree 35fe0a16916930cd1d84362a32f61e1d7c4b3620 (card b9cb561b, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: cargo fmt --all -- --check
+MEM MemAvailable: 11175764 kB
+Diff in <home>/loom-judge/b9cb561b-fmt-183/crates/loom/src/recycle/reattempt.rs:71:
+         let halted = self.store.session_halted_successor(predecessor.id.clone()).await.map_err(|e| store_refusal(&e))?;
+         let Some(successor) = halted else {
+             // @decision b9cb561b — a retired successor whose hand-back never finished is finished here, under this lock, and answered like a reclaim.
+-            let owed = self.finish_owed(&predecessor.id).await.map_err(|OwedFaults { finished, faults }| faulted_refusal(&finished, &faults))?;
++            let owed =
++                self.finish_owed(&predecessor.id).await.map_err(|OwedFaults { finished, faults }| faulted_refusal(&finished, &faults))?;
+             return match owed {
+                 Owed::Reclaimed(successor_id) => Ok(Reattempted::Reclaimed { successor_id }),
+                 Owed::Settled => Err(refuse(ALREADY_SETTLED)),
+Diff in <home>/loom-judge/b9cb561b-fmt-183/crates/loom/src/resume/tests/recycle_settle/halted/finish.rs:356:
+     let reattempting = recycler(&rig);
+     let refusal = reattempting.reattempt(&old.id, "note").await.expect_err("one pair still faults");
+     assert_ne!(refusal.message, STORE_FAULT, "the finished pair is reported, not hidden behind a bare fault");
+-    assert!(refusal.message.contains(&format!("the hand-back of your successor {} was finished", short("finishing"))), "{}", refusal.message);
++    assert!(
++        refusal.message.contains(&format!("the hand-back of your successor {} was finished", short("finishing"))),
++        "{}",
++        refusal.message
++    );
+     assert!(refusal.message.contains(&format!("the hand-back of {}", short(&faulting))), "{}", refusal.message);
+     assert_eq!(events_of(&rig, "recycle_fleet_recovered", &old.id).await.len(), 1, "only the finishing pair completed");
+     reattempting.stop().await;
+Diff in <home>/loom-judge/b9cb561b-fmt-183/crates/loom/src/resume/tests/recycle_settle/halted/owed.rs:93:
+     let rows = rig.store.events_for_session(old.id.clone()).await.unwrap();
+     let refusals: Vec<_> = rows.iter().filter(|e| e.kind == "recycle_self_recycle_blocked").collect();
+     assert_eq!(refusals.len(), 2);
+-    assert!(refusals.iter().all(|e| e.worker_session_id.is_none()), "the worker field is the session that was refused, and no session was: {refusals:?}");
++    assert!(
++        refusals.iter().all(|e| e.worker_session_id.is_none()),
++        "the worker field is the session that was refused, and no session was: {refusals:?}"
++    );
+     recycling.stop().await;
+ }
+ 
+Diff in <home>/loom-judge/b9cb561b-fmt-183/crates/loom/src/resume/tests/recycle_settle/halted/owed.rs:194:
+     for _ in 0..3 {
+         refused(&recycling, &old.id).await;
+     }
+-    assert_eq!(events_of(&rig, "recycle_fleet_unresolved", &old.id).await.len(), 1, "the first pair's alert was filed while the second refused");
++    assert_eq!(
++        events_of(&rig, "recycle_fleet_unresolved", &old.id).await.len(),
++        1,
++        "the first pair's alert was filed while the second refused"
++    );
+     assert_eq!(markers_of(&rig, &old.id).await, 0, "no recycle proceeded, so no pair has a boundary");
+     let blocked = events_of(&rig, "recycle_self_recycle_blocked", &old.id).await;
+-    assert_eq!(blocked.iter().filter(|d| d["owedSuccessorId"] == first.as_str()).count(), 3, "three refusals of the first pair in all: {blocked:?}");
++    assert_eq!(
++        blocked.iter().filter(|d| d["owedSuccessorId"] == first.as_str()).count(),
++        3,
++        "three refusals of the first pair in all: {blocked:?}"
++    );
+     let proceeded = recycling.recycle_manager(&old.id, "the handoff").await;
+     assert!(proceeded.is_ok(), "both pairs are past their bound now: {proceeded:?}");
+     assert_eq!(markers_of(&rig, &old.id).await, 2, "one boundary per pair, written once the recycle proceeded");
+Diff in <home>/loom-judge/b9cb561b-fmt-183/crates/loom/src/resume/tests/recycle_settle/halted/owed.rs:214:
+     for _ in 0..3 {
+         refused(&recycling, &old.id).await;
+     }
+-    sql(&rig, "CREATE TRIGGER judge_start BEFORE INSERT ON sessions WHEN NEW.recycled_from IS NOT NULL BEGIN SELECT RAISE(ABORT, 'planted'); END").await;
++    sql(
++        &rig,
++        "CREATE TRIGGER judge_start BEFORE INSERT ON sessions WHEN NEW.recycled_from IS NOT NULL BEGIN SELECT RAISE(ABORT, 'planted'); END",
++    )
++    .await;
+     let failed = recycling.recycle_manager(&old.id, "the handoff").await;
+     assert!(matches!(&failed, Err(error) if !matches!(error, RecycleError::Refused(_))), "the start failed after the proceed: {failed:?}");
+     assert_eq!(markers_of(&rig, &old.id).await, 1, "the proceed was recorded before the start");
+Diff in <home>/loom-judge/b9cb561b-fmt-183/crates/loom/src/resume/tests/recycle_settle/halted/owed.rs:238:
+     rig.store.recycle_claim_reclaim(old.id.clone(), later, "retired".to_owned()).await.unwrap();
+     for refusal in 1..=2 {
+         let message = refused(&recycling, &old.id).await;
+-        assert!(message.contains(&format!("(refusal {refusal} of 3)")), "the refusals filed after the marker are counted whatever their stamp: {message}");
++        assert!(
++            message.contains(&format!("(refusal {refusal} of 3)")),
++            "the refusals filed after the marker are counted whatever their stamp: {message}"
++        );
+     }
+     recycling.stop().await;
+ }
+Diff in <home>/loom-judge/b9cb561b-fmt-183/crates/loom-store/src/recycle_finish/tests.rs:109:
+     assert!(pairs(&conn).is_empty(), "PLANTED: a later successor is linked");
+     conn.execute("UPDATE sessions SET recycled_from = NULL WHERE id = 'later'", []).unwrap();
+     retired(&conn, "pred", "later");
+-    assert!(pairs(&conn).contains(&("pred".to_owned(), "fresh".to_owned())), "the retirement of the later successor reopens the first pair: {:?}", pairs(&conn));
++    assert!(
++        pairs(&conn).contains(&("pred".to_owned(), "fresh".to_owned())),
++        "the retirement of the later successor reopens the first pair: {:?}",
++        pairs(&conn)
++    );
+ }
+ 
+ #[test]
+EXIT-fmt=1
+EXIT=1

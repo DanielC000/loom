@@ -1,0 +1,5 @@
+m6677 VARIANT (a second mutation run under this id, no other id was granted): the already-alive no-op ignores a Starting slot (spec mutants-r2-noop.json)
+file: crates/loom/src/resume.rs, in `ResumeService::resume_held`
+-        if inner.start.registry().is_live_or_starting(&session.id) {
++        if inner.start.registry().is_reachable(&session.id) {
+log: mut-r3-noop.txt: SURVIVED a_resume_that_arrives_while_the_first_is_still_starting_is_the_already_alive_no_op (under the lock the second call sees a Live slot)

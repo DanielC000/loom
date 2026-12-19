@@ -1,0 +1,6 @@
+[
+  {"id":"m6579","name":"a-readdir-of-a-file-on-windows-reads-as-enoent-not-enotdir","file":"crates/loom/src/spawn/node_code.rs","old":"if error.raw_os_error() == Some(267) {","new":"if error.raw_os_error() == Some(0) {","crate":"loom","filter":"a_read_dir_of_a_regular_file_is_enotdir"},
+  {"id":"m6580","name":"missing-is-any-error-with-a-code-not-exactly-enoent","file":"crates/loom/src/spawn/skill_scan.rs","old":"if is_enoent(errno.as_deref()) {","new":"if errno.is_some() {","crate":"loom","filter":"a_skill_md_that_is_a_symlink_loop"},
+  {"id":"m6581","name":"estale-is-given-a-name-libuv-does-not-list","file":"crates/loom/src/spawn/node_code.rs","old":"(libc::ETXTBSY, \"ETXTBSY\"), (libc::EXDEV, \"EXDEV\"),","new":"(libc::ETXTBSY, \"ETXTBSY\"), (libc::EXDEV, \"EXDEV\"), (libc::ESTALE, \"ESTALE\"),","crate":"loom","filter":"an_errno_libuv_does_not_list"},
+  {"id":"m6582","name":"a-sharing-violation-is-no-longer-ebusy-on-windows","file":"crates/loom/src/spawn/node_code.rs","old":"ERROR_LOCK_VIOLATION | ERROR_PIPE_BUSY | ERROR_SHARING_VIOLATION => \"EBUSY\",","new":"ERROR_LOCK_VIOLATION | ERROR_PIPE_BUSY => \"EBUSY\",","crate":"loom","filter":"a_file_another_handle_holds_with_no_sharing_is_ebusy"}
+]

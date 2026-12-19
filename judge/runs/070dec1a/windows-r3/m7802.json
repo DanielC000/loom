@@ -1,0 +1,22 @@
+{
+  "mode": "cargo",
+  "oses": [
+    "windows"
+  ],
+  "packages": [
+    "loom"
+  ],
+  "testFilter": [
+    "boot::pin_tests::",
+    "shutdown_marker::",
+    "stopping::"
+  ],
+  "expectTests": [
+    "boot::pin_tests::a_boot_cancelled_while_the_migrations_run_leaves_the_connection_open"
+  ],
+  "expectOses": [
+    "windows"
+  ],
+  "tag": "070dec1a-r3-m7802",
+  "retention_days": 7
+}

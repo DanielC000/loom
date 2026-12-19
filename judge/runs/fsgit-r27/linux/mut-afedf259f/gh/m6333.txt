@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=10586308KB min=2621440KB waited=0s at 2026-12-08T08:16:45.488Z
+OK   m6333-control-identity-fsgit-r27-batch-and-landing-scenarios  exit=0  (control: must be green)  410s
+
+0/0 mutants killed (rule-3 confirmed); 0 no-op rewrite(s) 0 green; control green; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

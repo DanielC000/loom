@@ -1,0 +1,12 @@
+diff --git a/crates/loom/src/home_guard.rs b/crates/loom/src/home_guard.rs
+--- a/crates/loom/src/home_guard.rs
++++ b/crates/loom/src/home_guard.rs
+@@ -32,7 +32,7 @@ impl HomeGuard {
+     /// `HomePin::assert_opened`: the assertion, then the file the connection really holds.
+     pub fn assert_opened(&self, stage: &'static str, opened: &OpenedDb<'_>) -> Result<(), RealHomeRefused> {
+         match self.progress.pin() {
+-            Some(pin) => pin.assert_opened(stage, opened),
++            Some(pin) => pin.assert(stage).map(|()| drop(opened)),
+             None => Err(self.released(stage)),
+         }
+     }

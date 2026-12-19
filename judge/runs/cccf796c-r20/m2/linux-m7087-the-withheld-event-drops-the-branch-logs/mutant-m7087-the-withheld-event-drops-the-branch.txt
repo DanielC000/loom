@@ -1,0 +1,15 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-8ca87e8796f34a31314e29bd3ca87c0df9f385fa-4b9defcf-lane1/packages/daemon/.judge-mutant-m7087-the-withheld-event-drops-the-branch/index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+FAIL  db-boot-sweep-files-one-finalize-withheld-event-and-nudge-per-break-not-per-worker-or-boot-and-files-again-after-a-repair  over six boots a corrupt watermark row files one withheld event and one manager nudge for two affected workers, a second boot over the same break files nothing, a repaired row clears the marker, and a row naming a deleted branch files a second event and nudge once, not again on the next boot  (26 checks, 223488ms)
+        x boot 4 (row naming a deleted branch PLANTED): a SECOND event, ref-unresolvable, naming the branch -- expected [{"projectId":"6928848a-f504-42d2-b8a7-ee4295051097","repoKey":"primary","cause":"ref-unresolvable","branch":"ghost-r20"}] got [{"projectId":"6928848a-f504-42d2-b8a7-ee4295051097","repoKey":"primary","cause":"ref-unresolvable"}]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 26 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:1640560) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] db-boot-sweep-files-one-finalize-withheld-event-and-nudge-per-break-not-per-worker-or-boot-and-files-again-after-a-repair: kept <home>/loom-judge/r-8ca87e8796f34a31314e29bd3ca87c0df9f385fa-4b9defcf/out-kept-failures/db-boot-sweep-files-one-finalize-withheld-event-and-nudge-per-break-not-per-work-1797066548206.log
+
+EXIT=1

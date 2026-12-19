@@ -1,0 +1,15 @@
+sourceTree=6f41112ce86971c021046d0ec7c9e34964671833
+snapshotTree=110862d814ec6df7d63e6849d60d50ec8e120a89
+jobsPlanned=2
+mode=scenarios
+tag=r25g-scn
+oses=windows,linux
+target=ts
+scenarios=db-the-usage-sampler-writes-first-sight-and-incremental-deltas-skips-a-silent-session-samples-the-tail-at-exit-and-rebuilds-after-the-one-shot-reset,db-companion-lang-and-voice-commands-write-the-per-route-preference-row-keep-each-others-field-and-answer-a-usage-line-when-malformed
+coverage=PARTIAL, the listed scenarios only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+linux-scenarios	EXIT=0	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=854f82d5eca8f95ae5b32e3aa2b0960eb765fcd9	run=50184739354.1
+windows-scenarios	EXIT=0	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=854f82d5eca8f95ae5b32e3aa2b0960eb765fcd9	run=50184739354.1

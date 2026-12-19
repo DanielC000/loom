@@ -1,0 +1,4 @@
+tag	run	snapshot
+r17-scenarios	50194839093	f02019b779f8d1a93c3af97f913c96695c64744f
+r17-mutants	50194838993	b6fff4eb739d4b0fbd7446a728f96132ff696659
+# source: tip 18bdb7497; scenarios 8/8 windows (36 checks); m8492-m8503 KILLED windows; m00 and m8491 green; collected by the Lead

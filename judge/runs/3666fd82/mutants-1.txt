@@ -1,0 +1,55 @@
+RAM-GATE FreePhysicalMemory=4135588KB min=524288KB waited=1s at 2026-12-11T02:09:16.605Z
+judgebox run, commit d04e7823a4b89d8a748aa212fa332ff159314780 tree f46091f336048af80394e648aaf5cc0eae67a628 (card 3666fd82, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3400 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/3666fd82/mutants.json 
+MEM MemAvailable: 11513552 kB
+== control (unmutated): loom lib the_liveness_the_daemon_serves_asks_the_registry  ran=1 failed=0
+== m6955 production-wiring-serves-always-reachable  file=crates/loom/src/start.rs  filter=the_liveness_the_daemon_serves_asks_the_registry
+-  let liveness = Arc::new(McpLiveness::new(registry.clone(), fixed));
++  let liveness = Arc::new(loom_mcp::AlwaysReachable);
+m6955 KILLED ran=1 failed=1
+test start::tests::the_liveness_the_daemon_serves_asks_the_registry_and_no_seeded_file_outside_test_mode ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 617 filtered out; finished in 0.44s
+thread 'start::tests::the_liveness_the_daemon_serves_asks_the_registry_and_no_seeded_file_outside_test_mode' (2348016) panicked at crates/loom/src/start/tests.rs:297:5:
+== control (unmutated): loom lib mcp_gate::  ran=8 failed=0
+== m6956 the-liveness-ignores-the-registry  file=crates/loom/src/mcp_liveness.rs  filter=mcp_gate::
+-  self.registry.is_reachable(session_id) ||
++  false ||
+m6956 KILLED ran=8 failed=4
+test resume::tests::mcp_gate::a_session_whose_spawn_is_still_in_flight_is_refused_and_is_served_once_live ... FAILED
+test resume::tests::mcp_gate::a_session_with_a_live_process_and_its_own_token_passes_the_gate ... FAILED
+test resume::tests::mcp_gate::a_stopped_session_whose_token_still_verifies_is_refused_by_liveness_alone ... FAILED
+thread 'resume::tests::mcp_gate::a_session_whose_spawn_is_still_in_flight_is_refused_and_is_served_once_live' (2349494) panicked at crates/loom/src/resume/tests/mcp_gate.rs:118:5:
+thread 'resume::tests::mcp_gate::a_session_with_a_live_process_and_its_own_token_passes_the_gate' (2349495) panicked at crates/loom/src/resume/tests/mcp_gate.rs:39:115:
+thread 'resume::tests::mcp_gate::a_stopped_session_whose_token_still_verifies_is_refused_by_liveness_alone' (2349524) panicked at crates/loom/src/resume/tests/mcp_gate.rs:52:5:
+thread 'resume::tests::mcp_gate::the_judges_fixed_table_makes_a_seeded_session_reachable_and_nothing_else' (2349532) panicked at crates/loom/src/resume/tests/mcp_gate.rs:144:5:
+== m6957 the-fixed-table-is-read-outside-test-mode  file=crates/loom/src/mcp_tokens.rs  filter=the_liveness_the_daemon_serves_asks_the_registry
+-  test_mode.then(|| Arc::new(StaticTokens::from_file(fixed_file)))
++  Some(Arc::new(StaticTokens::from_file(fixed_file)))
+m6957 KILLED ran=1 failed=1
+test start::tests::the_liveness_the_daemon_serves_asks_the_registry_and_no_seeded_file_outside_test_mode ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 617 filtered out; finished in 0.17s
+thread 'start::tests::the_liveness_the_daemon_serves_asks_the_registry_and_no_seeded_file_outside_test_mode' (2350605) panicked at crates/loom/src/start/tests.rs:297:5:
+== control (unmutated): loom lib the_judges_fixed_table_makes_a_seeded_session_reachable  ran=1 failed=0
+== m6958 any-fixed-table-makes-every-id-reachable  file=crates/loom/src/mcp_liveness.rs  filter=the_judges_fixed_table_makes_a_seeded_session_reachable
+-  .is_some_and(|fixed| fixed.knows(session_id))
++  .is_some()
+m6958 KILLED ran=1 failed=1
+test resume::tests::mcp_gate::the_judges_fixed_table_makes_a_seeded_session_reachable_and_nothing_else ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 617 filtered out; finished in 0.17s
+thread 'resume::tests::mcp_gate::the_judges_fixed_table_makes_a_seeded_session_reachable_and_nothing_else' (2351850) panicked at crates/loom/src/resume/tests/mcp_gate.rs:141:5:
+== m6959 reachable-needs-the-registry-and-the-table  file=crates/loom/src/mcp_liveness.rs  filter=mcp_gate::
+-  self.registry.is_reachable(session_id) || self.fixed
++  self.registry.is_reachable(session_id) && self.fixed
+m6959 KILLED ran=8 failed=4
+test resume::tests::mcp_gate::a_session_with_a_live_process_and_its_own_token_passes_the_gate ... FAILED
+test resume::tests::mcp_gate::a_session_whose_spawn_is_still_in_flight_is_refused_and_is_served_once_live ... FAILED
+test resume::tests::mcp_gate::a_stopped_session_whose_token_still_verifies_is_refused_by_liveness_alone ... FAILED
+thread 'resume::tests::mcp_gate::a_session_with_a_live_process_and_its_own_token_passes_the_gate' (2352563) panicked at crates/loom/src/resume/tests/mcp_gate.rs:39:115:
+thread 'resume::tests::mcp_gate::a_session_whose_spawn_is_still_in_flight_is_refused_and_is_served_once_live' (2352562) panicked at crates/loom/src/resume/tests/mcp_gate.rs:118:5:
+thread 'resume::tests::mcp_gate::a_stopped_session_whose_token_still_verifies_is_refused_by_liveness_alone' (2352706) panicked at crates/loom/src/resume/tests/mcp_gate.rs:52:5:
+thread 'resume::tests::mcp_gate::the_judges_fixed_table_makes_a_seeded_session_reachable_and_nothing_else' (2352727) panicked at crates/loom/src/resume/tests/mcp_gate.rs:140:5:
+== m6960 authorize-drops-the-liveness-check  file=crates/loom-mcp/src/auth.rs  filter=mcp_gate::
+-  if !tokens.verify(session_id, token) || !liveness.is_reachable(session_id) {
++  if !tokens.verify(session_id, token) {
+EXIT-mutants=124
+EXIT=124

@@ -1,0 +1,155 @@
+{
+  "provenance": {
+    "generator": "judge/tools/gen-webhook-mask-vectors.mjs",
+    "source": "packages/shared/src/config.ts maskAlertWebhookUrl (frozen v0.32.0)",
+    "sourceSha256": "8cd90491dd2f961985915cf15d61ad4be128437e3c82f7904708ba3696eddb41",
+    "node": "v22.23.5",
+    "platform": "linux"
+  },
+  "vectors": [
+    {
+      "url": "https://hooks.example/x?k=1",
+      "masked": "https://***"
+    },
+    {
+      "url": "https://hooks.example/x",
+      "masked": "https://***"
+    },
+    {
+      "url": "HTTPS://A.B/",
+      "masked": "https://***"
+    },
+    {
+      "url": "http://h:80/",
+      "masked": "http://***"
+    },
+    {
+      "url": "https://user:pw@h/",
+      "masked": "https://***"
+    },
+    {
+      "url": "https://é.example/",
+      "masked": "https://***"
+    },
+    {
+      "url": " https://hooks.example/x",
+      "masked": "https://***"
+    },
+    {
+      "url": "\thttps://a/b",
+      "masked": "https://***"
+    },
+    {
+      "url": "\nhttps://a/b\n",
+      "masked": "https://***"
+    },
+    {
+      "url": "http://host:99999/x",
+      "masked": "***"
+    },
+    {
+      "url": "http://exa mple.com/",
+      "masked": "***"
+    },
+    {
+      "url": "http://a b",
+      "masked": "***"
+    },
+    {
+      "url": "not a url",
+      "masked": "***"
+    },
+    {
+      "url": "",
+      "masked": "***"
+    },
+    {
+      "url": "https:",
+      "masked": "***"
+    },
+    {
+      "url": "https://",
+      "masked": "***"
+    },
+    {
+      "url": "http:///x",
+      "masked": "http://***"
+    },
+    {
+      "url": "//host/x",
+      "masked": "***"
+    },
+    {
+      "url": "https:\\\\host\\x",
+      "masked": "https://***"
+    },
+    {
+      "url": "a:b",
+      "masked": "a://***"
+    },
+    {
+      "url": "1http://h",
+      "masked": "***"
+    },
+    {
+      "url": "http://[::1]/x",
+      "masked": "http://***"
+    },
+    {
+      "url": "http://[::1/x",
+      "masked": "***"
+    },
+    {
+      "url": "http://1.2.3.4.5/",
+      "masked": "***"
+    },
+    {
+      "url": "http://0x7f.1/",
+      "masked": "http://***"
+    },
+    {
+      "url": "mailto:a@b",
+      "masked": "mailto://***"
+    },
+    {
+      "url": "file:///etc/x",
+      "masked": "file://***"
+    },
+    {
+      "url": "ws://h",
+      "masked": "ws://***"
+    },
+    {
+      "url": "wss://h/p",
+      "masked": "wss://***"
+    },
+    {
+      "url": "ftp://h/f",
+      "masked": "ftp://***"
+    },
+    {
+      "url": "foo://bar",
+      "masked": "foo://***"
+    },
+    {
+      "url": "foo:bar",
+      "masked": "foo://***"
+    },
+    {
+      "url": "http://١٢٣/",
+      "masked": "http://***"
+    },
+    {
+      "url": "javascript:alert(1)",
+      "masked": "javascript://***"
+    },
+    {
+      "url": "data:text/plain,hi",
+      "masked": "data://***"
+    },
+    {
+      "url": "blob:https://h/uuid",
+      "masked": "blob://***"
+    }
+  ]
+}

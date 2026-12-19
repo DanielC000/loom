@@ -1,0 +1,14 @@
+RAM-GATE FreePhysicalMemory=8636708KB min=524288KB waited=0s at 2026-12-11T04:17:58.493Z
+judgebox run, commit 81f698e2b4f7f51923513db7a76066ed8cec9aa3 tree 5fcf3b6a9825e81ffa46c859e3899418840837ff (card 7fe8ff98, leg mutants-fix, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/7fe8ff98/mutants-fix.json m7003
+MEM MemAvailable: 11219000 kB
+== control (unmutated): loom lib resume::tests::stop::a_stop_during_a_resumes_start  ran=1 failed=0
+== m7003 the-route-stop-looks-only-at-live-sessions  file=crates/loom/src/session_stop.rs  filter=resume::tests::stop::a_stop_during_a_resumes_start
+-  if let StopTarget::Live(handle) = start.registry().stop_target(session_id, how) {
++  if let Some(handle) = start.registry().get(session_id) {
+m7003 KILLED ran=1 failed=1
+test resume::tests::stop::a_stop_during_a_resumes_start_kills_the_engine_that_comes_up_and_files_the_retirement_first ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 612 filtered out; finished in 5.16s
+thread 'resume::tests::stop::a_stop_during_a_resumes_start_kills_the_engine_that_comes_up_and_files_the_retirement_first' (3327150) panicked at crates/loom/src/resume/tests/stop.rs:19:9:
+EXIT-mutants-fix=0
+EXIT=0

@@ -1,0 +1,39 @@
+{
+  "mode": "mutants",
+  "oses": [
+    "linux"
+  ],
+  "mutants": [
+    "m310-manager-continuation-text-reworded",
+    "m747-deny-glob-warns-on-modified-files",
+    "m750-deny-glob-matches-anywhere-in-the-path",
+    "m1505-bare-star-glob-not-auto-prefixed",
+    "m1508-single-star-crosses-directories",
+    "m1936-merge-review-files-filter-ignores-the-file-names",
+    "m2968-notify-lead-sends-the-text-unframed",
+    "m1350-dead-session-sweep-marks-every-session",
+    "m3960-a-missing-engine-transcript-still-counts-as-resumable",
+    "m8170-unknown-slash-word-is-submitted-upper-cased-r25",
+    "m1982-spa-fallback-off",
+    "m2017-worker-report-nudge-drops-the-summary",
+    "m2323-cap-arms-no-latch",
+    "m2324-latch-drops-the-reset",
+    "m2326-park-error-text-loses-the-resume-instant",
+    "m2558-companion-first-turn-carries-the-raw-name",
+    "m3024-hook-session-start-keeps-the-first-engine-id-for-ever",
+    "m3025-hook-session-start-repeat-of-the-same-id-rotates",
+    "m3026-hook-session-start-live-id-never-moves",
+    "m3029-retained-nothing-protects-a-live-workers-worktree",
+    "m1400-taskless-guard-matches-case-sensitively",
+    "m1401-taskless-guard-refuses-every-path",
+    "m4061-the-shutdown-marker-is-written-by-the-first-stop-call-only",
+    "m4077-a-signal-record-of-the-marker-is-never-replaced",
+    "m1879-replayed-message-ignores-its-give-up-hold",
+    "m2216-stop-keeps-the-queue",
+    "m3083-the-answered-stuck-nudge-names-the-question-id-in-place-of-its-title",
+    "m3597-a-held-redirect-is-stamped-two-hundred-milliseconds-late",
+    "m3598-a-held-redirect-is-stamped-two-hundred-milliseconds-early"
+  ],
+  "tag": "s11-mut2",
+  "retention_days": 7
+}

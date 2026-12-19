@@ -1,0 +1,73 @@
+RAM-GATE FreePhysicalMemory=4839028KB min=524288KB waited=0s at 2026-12-08T21:31:02.540Z
+judgebox run, commit 48679f94a10559688d8083e4761273b395550a2b tree 8754edbfc865087f1c7d800f8abf1ba2169fb4e1 (card fc7cc11d, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: cargo fmt --all -- --check
+MEM MemAvailable: 10708728 kB
+Diff in <home>/loom-judge/fc7cc11d-fmt-6696/crates/loom/src/spawn/start_env.rs:91:
+     match tokio::task::spawn_blocking(move || credential_env_blocking(&sources, project.as_deref(), &key_path)).await {
+         Ok(env) => env,
+         Err(error) => {
+-            tracing::error!(panicked = error.is_panic(), "[credential-session-env] the credential task did not finish - no credentials delivered");
++            tracing::error!(
++                panicked = error.is_panic(),
++                "[credential-session-env] the credential task did not finish - no credentials delivered"
++            );
+             BTreeMap::new()
+         }
+     }
+Diff in <home>/loom-judge/fc7cc11d-fmt-6696/crates/loom-engine/src/lib.rs:56:
+ };
+ pub use env::{
+     build_spawn_env, env_names_match, is_anthropic_spawn_env_key, is_claude_config_dir_env_key, is_openai_spawn_env_key,
+-    is_pass_anthropic_env_enabled, is_pass_openai_env_enabled, loggable_dropped_key, pin_env, remove_env_name, with_loopback_no_proxy, EnvPlatform, OpenAiMode,
+-    SpawnEnv, SpawnEnvInput, SpawnEnvNotes, LOOPBACK_NO_PROXY_HOSTS,
++    is_pass_anthropic_env_enabled, is_pass_openai_env_enabled, loggable_dropped_key, pin_env, remove_env_name, with_loopback_no_proxy,
++    EnvPlatform, OpenAiMode, SpawnEnv, SpawnEnvInput, SpawnEnvNotes, LOOPBACK_NO_PROXY_HOSTS,
+ };
+ pub use env_warnings::SpawnEnvWarnings;
+ pub use exhaustion::{
+Diff in <home>/loom-judge/fc7cc11d-fmt-6696/crates/loom-store/src/credential_sources/tests.rs:4:
+ const NO_EVENT: &str = "CREATE TRIGGER no_event BEFORE INSERT ON orchestration_events BEGIN SELECT RAISE(ABORT, 'no'); END;";
+ 
+ fn deliver(conn: &Connection, project: &str, id: &str, var: &str, at: &str, extra: &[(&str, &str)]) {
+-    let mut columns = vec![
+-        ("id", id),
+-        ("project_id", project),
+-        ("credential_env_var", var),
+-        ("secret_blob", "v1:ciphertext-only"),
+-        ("delivered_at", at),
+-    ];
++    let mut columns =
++        vec![("id", id), ("project_id", project), ("credential_env_var", var), ("secret_blob", "v1:ciphertext-only"), ("delivered_at", at)];
+     columns.extend_from_slice(extra);
+     insert_row(conn, "delivered_credentials", &columns);
+ }
+Diff in <home>/loom-judge/fc7cc11d-fmt-6696/crates/loom-store/src/credential_sources/tests.rs:20:
+ }
+ 
+ fn events(conn: &Connection) -> Vec<(String, String)> {
+-    query_all(
+-        conn,
+-        "SELECT manager_session_id, detail_json FROM orchestration_events WHERE kind = 'credential_undeliverable'",
+-        [],
+-        |r| Ok((r.get(0)?, r.get(1)?)),
+-    )
++    query_all(conn, "SELECT manager_session_id, detail_json FROM orchestration_events WHERE kind = 'credential_undeliverable'", [], |r| {
++        Ok((r.get(0)?, r.get(1)?))
++    })
+     .unwrap()
+ }
+ 
+Diff in <home>/loom-judge/fc7cc11d-fmt-6696/crates/loom-store/src/credential_sources/tests.rs:69:
+     assert_eq!(filed.len(), 1);
+     assert_eq!(filed[0].0, "", "the reference files it under an empty manager id");
+     let detail: serde_json::Value = serde_json::from_str(&filed[0].1).unwrap();
+-    assert_eq!(
+-        detail,
+-        json!({"deliveredCredentialId": "r1", "projectId": "p", "credentialEnvVar": "PATH", "reason": "reserved-name"})
+-    );
++    assert_eq!(detail, json!({"deliveredCredentialId": "r1", "projectId": "p", "credentialEnvVar": "PATH", "reason": "reserved-name"}));
+ }
+ 
+ #[test]
+EXIT-fmt=1
+EXIT=1

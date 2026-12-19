@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m2585-an-archived-session-is-refused-by-a-bare-archive-stamp",
+  "firstPass": "killed",
+  "scenario": "db-resume-a-wake-aimed-at-a-retired-recycle-successor-is-redirected-to-its-live-predecessor-and-an-ordinary-archived-manager-is-resumed",
+  "check": "the ordinary archived manager was resumed by its trigger and the retired successor was not -- expected [null,\"exited\"] got [\"2026-11-24T22:51:48.175Z\",\"exited\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the ordinary archived manager was resumed by its trigger and the retired successor was not -- expected [null,\"exited\"] got [\"2026-11-24T22:54:10.514Z\",\"exited\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the ordinary archived manager was resumed by its trigger and the retired successor was not -- expected [null,\"exited\"] got [\"2026-11-24T22:56:32.686Z\",\"exited\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "3d9df88bbb3ed838b24391866d65d6d146dec623",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-24T21:52:44.688Z"
+ }
+]

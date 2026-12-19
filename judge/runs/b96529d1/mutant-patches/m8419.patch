@@ -1,0 +1,15 @@
+diff --git a/crates/loom/src/spawn/run_end.rs b/crates/loom/src/spawn/run_end.rs
+index cfa363aa3..c79818063 100644
+--- a/crates/loom/src/spawn/run_end.rs
++++ b/crates/loom/src/spawn/run_end.rs
+@@ -40,9 +40,7 @@ impl SessionRecorder for RunEndRecorder {
+         self.end_run_then(session_id, move |inner, id| inner.record_exit_failed(id, exit, info))
+     }
+ 
+-    fn record_busy(&self, session_id: &str, busy: bool) {
+-        self.inner.record_busy(session_id, busy);
+-    }
++    fn record_busy(&self, _session_id: &str, _busy: bool) {}
+ }
+ 
+ impl RunEndRecorder {

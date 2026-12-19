@@ -1,0 +1,13 @@
+diff --git a/crates/loom-store/src/home_lock.rs b/crates/loom-store/src/home_lock.rs
+index 70a11bca4..16b350621 100644
+--- a/crates/loom-store/src/home_lock.rs
++++ b/crates/loom-store/src/home_lock.rs
+@@ -28,7 +28,7 @@ impl HomeLock {
+     pub async fn acquire(home: &Path) -> Result<Self, StoreError> {
+         tokio::fs::create_dir_all(home).await?;
+         let path = Self::lock_path(home);
+-        let opened = tokio::fs::OpenOptions::new().create(true).write(true).truncate(false).custom_flags(NO_FOLLOW_FLAG).open(&path).await;
++        let opened = tokio::fs::OpenOptions::new().create(true).write(true).truncate(false).open(&path).await;
+         let file = match opened {
+             Ok(file) => file.into_std().await,
+             Err(error) if is_link(&path).await => {

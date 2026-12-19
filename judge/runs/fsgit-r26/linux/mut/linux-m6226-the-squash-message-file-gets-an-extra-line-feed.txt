@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=10745940KB min=2621440KB waited=0s at 2026-12-08T03:49:57.270Z
+OK   m6226-the-squash-message-file-gets-an-extra-line-feed  exit=1  killed (rule-3 confirmed) by merge-solo-landing-takes-a-very-long-card-title-as-the-subject-and-ends-the-message-in-one-line-feed: x (2 verbatim) the landed message ends in exactly one line feed -- expected [true,false] got [true,true]  330s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

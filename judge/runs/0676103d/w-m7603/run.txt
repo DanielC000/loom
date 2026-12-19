@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=13586308KB min=2621440KB waited=3s at 2026-12-16T18:37:32.723Z
+OK   m7603-solo-advance-files-the-seeded-stray-notice-before-its-compare-and-set-r40  exit=1  killed (rule-3 confirmed) by landing-files-no-seeded-stray-notice-when-the-human-reset-lands-during-its-held-resolver-read-and-the-default-branch-disagrees: x the whole list of mainline events is exactly the reset's own -- expected [{"projectId":"f549895e-a5ab-414a-8fe1-d2c8bfad2c0a","repoKey":"primary","s  206s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

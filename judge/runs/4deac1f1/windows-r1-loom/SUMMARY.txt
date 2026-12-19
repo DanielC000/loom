@@ -1,0 +1,17 @@
+sourceTree=91458ce3c7aa429c752dee087a409b221779ecb1
+snapshotTree=0d3c28385581dccc62bf8410cdf39f6f2dc2daa0
+jobsPlanned=1
+mode=cargo
+tag=4deac1f1-loom
+oses=windows
+packages=loom
+locked=true
+testFilter=rate_limit,background,spawn::hook_consumer
+expectTests=rate_limit::tests::clear::a_global_clear_of_an_armed_record_files_the_latch_event_even_when_no_session_was_resumed,rate_limit::tests::clear::a_global_clear_whose_record_cannot_be_dropped_fails_closed_before_touching_any_session,rate_limit::tests::clear::a_session_clear_whose_record_cannot_be_dropped_leaves_the_sessions_park_and_files_nothing,rate_limit::tests::clear::a_global_clear_lifts_an_empty_directory_at_the_record_path_and_files_the_latch_event,rate_limit::tests::cap::a_record_that_cannot_be_written_is_named_in_the_event_and_the_session_is_parked_all_the_same,rate_limit::tests::cap::a_bailed_cap_still_arms_the_record_and_the_event_and_leaves_the_session_bailed_not_parked,rate_limit::tests::one_session_whose_step_fails_stalls_neither_the_resume_nor_the_bail_of_the_sessions_after_it,rate_limit::tests::a_failed_read_before_the_resume_leaves_the_park_in_place_so_the_next_tick_retries,rate_limit::decide::tests::a_status_reset_beyond_the_ceiling_parks_the_session_but_is_never_armed_on_the_account,rate_limit::cap::tests::a_refusal_is_never_retried_because_it_already_holds_the_account,background::tests::the_background_ends_tickers_then_recovery_then_watchers_then_nudges_then_recycler,spawn::hook_consumer::tests::a_usage_limit_stop_failure_is_reported_to_the_cap_sink_and_no_other_hook_is
+expectOses=windows
+coverage=PARTIAL, the listed packages or filter only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+windows-cargo	EXIT=0	tests=92 passed, 0 failed, 0 ignored	fileSymlink=ok	dirSymlink=ok	junction=ok	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=194013ad240121b13854fb8312359cb70897da01	run=49971282605.1

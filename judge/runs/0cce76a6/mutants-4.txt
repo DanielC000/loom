@@ -1,0 +1,59 @@
+RAM-GATE FreePhysicalMemory=4460980KB min=524288KB waited=0s at 2026-12-16T10:00:51.835Z
+judgebox run, commit d77467a462b6aedbeedeebe752c38ec5f53777f2 tree 46885dc8b8f240f23f49faa9a69acea048fb32f6 (card 0cce76a6, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 10690372 kB
+== control (unmutated): loom lib orchestration::tests::the_wake_ticker_ends_after  ran=1 failed=0
+== w05 wake-ticker-stopped-before-the-runner  file=crates/loom/src/orchestration.rs  filter=orchestration::tests::the_wake_ticker_ends_after
+-          let scheduler = match self.scheduler {
+            Booted::Running(runner) => Some(runner.stop(bounds.scheduler, forced).await),
+            Booted::Disabled | Booted::GatesMissing => None,
+        };
+        Stopped { scheduler, wake: self.wake.stop(bounds.wake).await }
++          let wake = self.wake.stop(bounds.wake).await;
+        let scheduler = match self.scheduler {
+            Booted::Running(runner) => Some(runner.stop(bounds.scheduler, forced).await),
+            Booted::Disabled | Booted::GatesMissing => None,
+        };
+        Stopped { scheduler, wake }
+w05 KILLED ran=1 failed=1
+test orchestration::tests::the_wake_ticker_ends_after_the_schedule_runner ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1085 filtered out; finished in 30.23s
+thread 'orchestration::tests::the_wake_ticker_ends_after_the_schedule_runner' (856150) panicked at crates/loom/src/orchestration/tests.rs:81:76:
+== control (unmutated): loom lib orchestration::tests::the_latch_the_gateway  ran=1 failed=0
+== w10 private-latch-for-the-recycler-and-the-watcher  file=crates/loom/src/orchestration.rs  filter=orchestration::tests::the_latch_the_gateway
+-          self.pause()
+    }
++          Arc::new(PauseLatch::new())
+    }
+w10 KILLED ran=1 failed=1
+test orchestration::tests::the_latch_the_gateway_mutates_is_the_one_every_other_consumer_reads ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1085 filtered out; finished in 0.39s
+thread 'orchestration::tests::the_latch_the_gateway_mutates_is_the_one_every_other_consumer_reads' (859479) panicked at crates/loom/src/orchestration/tests.rs:248:5:
+== control (unmutated): loom lib park_wake::a_plain_wake_resumes_while_orchestration_is_paused  ran=1 failed=0
+== w13 a-plain-wake-is-held-by-the-pause  file=crates/loom/src/wake/park.rs  filter=park_wake::a_plain_wake_resumes_while_orchestration_is_paused
+-      async fn resume_plain(&self, session_id: &str) -> Result<(), WakeFailure> {
+
++      async fn resume_plain(&self, session_id: &str) -> Result<(), WakeFailure> {
+        if self.pause.is_paused(session_id) {
+            return Err(WakeFailure::Deferred(paused_text()));
+        }
+
+w13 KILLED ran=1 failed=1
+test resume::tests::park_wake::a_plain_wake_resumes_while_orchestration_is_paused ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1085 filtered out; finished in 0.38s
+thread 'resume::tests::park_wake::a_plain_wake_resumes_while_orchestration_is_paused' (860196) panicked at crates/loom/src/resume/tests/park_wake.rs:152:58:
+== control (unmutated): loom lib wake::tests::a_deferred_park_wake_is_not_resurrected  ran=1 failed=0
+== w14 a-deferred-park-wake-goes-back-unconditionally  file=crates/loom-store/src/wakes.rs  filter=wake::tests::a_deferred_park_wake_is_not_resurrected
+-          if own_park_wake && !is_worker_parked(tx, &wake.session_id)? {
+            return Ok(false);
+        }
+
++          let _ = own_park_wake;
+
+w14 KILLED ran=1 failed=1
+test wake::tests::a_deferred_park_wake_is_not_resurrected_when_a_resume_ended_the_park_after_the_claim ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1085 filtered out; finished in 0.50s
+thread 'wake::tests::a_deferred_park_wake_is_not_resurrected_when_a_resume_ended_the_park_after_the_claim' (861706) panicked at crates/loom/src/wake/tests.rs:210:5:
+  left: Some(WakeRow { id: "w1", session_id: "s1", wake_at: "2026-12-02T11:00:00.000Z", note: "note w1", created_at: "2026-12-01T00:00:00.000Z", route: None })
+ right: None
+EXIT-mutants=0
+EXIT=0

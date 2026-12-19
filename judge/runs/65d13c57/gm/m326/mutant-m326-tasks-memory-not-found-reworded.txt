@@ -1,0 +1,22 @@
+judge: target=unset elements=2 daemon=/opt/hostedtoolcache/node/22.23.5/x64/bin/node <home>/work/loom/loom/packages/daemon/.judge-mutant-m326-tasks-memory-not-found-reworded/index.js
+reference TS contract: primary main 011789bcace073c480903e597e6c820d759b50d5 (fix(orchestration): keep the parked notice for a resent wedged message), fork point 934382b4
+FAIL  contract-responses-tasks-memory-wake  the project memory tools, the wake timers, the card's requests and the decision lookup answer with their full pinned response shapes  (13 checks, 7308ms)
+        x golden memory-read-unknown -- contract-responses-tasks-memory-wake.memory-read-unknown.json
+golden 7 lines, actual 7 lines; first difference at line 4
+      "isError": false,
+      "data": {
+  -     "error": "no memory note with key \"no-such-note\" on this project"
+  +     "error": "no note with key \"no-such-note\" on this project"
+      }
+    }
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 13 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:3535) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] contract-responses-tasks-memory-wake: kept <home>/work/loom/loom/out-kept-failures-linux-m326-tasks-memory-not-found-reworded/contract-responses-tasks-memory-wake-1797596383673.log
+
+EXIT=1

@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=9126456KB min=2621440KB waited=0s at 2026-12-17T06:34:06.027Z
+BAD  m7861-profile-prompt-column-is-not-renamed-r24  exit=1  NOT KILLED (crash/error only): ! Error: daemon exited early ({"code":1,"sig":null}): [boot] sharedVaultRoots NOT seeded: no shared notes-vault root found — the seed is one-shot and   4s
+
+0/1 mutants killed (rule-3 confirmed); 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=1

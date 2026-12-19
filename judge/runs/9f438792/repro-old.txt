@@ -1,0 +1,28 @@
+RAM-GATE FreePhysicalMemory=3063996KB min=524288KB waited=0s at 2026-12-17T15:20:31.551Z
+DISK-FREE-KB 99972052
+MEM MemAvailable: 10664428 kB
+== mode old (-x on the re-extract)
+-- variant 1: same crate
+    cargo: Compiling a v0.1.0 (<home>/loom-judge/9f438792-repro-old/tree/a)
+    cargo: Compiling b v0.1.0 (<home>/loom-judge/9f438792-repro-old/tree/b)
+step1 extract A, build -> clean b-word=b-orig
+    cargo: Dirty a v0.1.0 (<home>/loom-judge/9f438792-repro-old/tree/a): the file `a/src/lib.rs` has changed (1797520832.269981208s, 135998363ns after last build at 1797520832.133982845s)
+    cargo: Compiling a v0.1.0 (<home>/loom-judge/9f438792-repro-old/tree/a)
+    cargo: Dirty b v0.1.0 (<home>/loom-judge/9f438792-repro-old/tree/b): the dependency `a` was rebuilt
+    cargo: Compiling b v0.1.0 (<home>/loom-judge/9f438792-repro-old/tree/b)
+step2 mutate a, build -> mutant b-word=b-orig
+    cargo: Fresh a v0.1.0 (<home>/loom-judge/9f438792-repro-old/tree/a)
+    cargo: Fresh b v0.1.0 (<home>/loom-judge/9f438792-repro-old/tree/b)
+step3 re-extract A, build -> mutant b-word=b-orig
+-- variant 2: cross crate (after the re-extract only b is edited)
+    cargo: Dirty a v0.1.0 (<home>/loom-judge/9f438792-repro-old/tree/a): the file `a/src/lib.rs` has changed (1797520834.276013345s, 1s after last build at 1797520833.169970371s)
+    cargo: Compiling a v0.1.0 (<home>/loom-judge/9f438792-repro-old/tree/a)
+    cargo: Dirty b v0.1.0 (<home>/loom-judge/9f438792-repro-old/tree/b): the dependency `a` was rebuilt
+    cargo: Compiling b v0.1.0 (<home>/loom-judge/9f438792-repro-old/tree/b)
+step4 mutate a, build -> mutant b-word=b-orig
+    cargo: Fresh a v0.1.0 (<home>/loom-judge/9f438792-repro-old/tree/a)
+    cargo: Dirty b v0.1.0 (<home>/loom-judge/9f438792-repro-old/tree/b): the file `b/src/main.rs` has changed (1797520834.398077387s, 80120840ns after last build at 1797520834.317956547s)
+    cargo: Compiling b v0.1.0 (<home>/loom-judge/9f438792-repro-old/tree/b)
+step5 re-extract A, edit only b, build -> mutant b-word=b-edit
+EXIT=0
+EXIT=0

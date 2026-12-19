@@ -1,0 +1,16 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-2dfb03a606157c02c5ee7740a3ecb0af7ca86c48-4ff6bd27-lane2/packages/daemon/.judge-mutant-m11-done-allowed-with-queued-direction/index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+FAIL  worker-done-refused-while-direction-queued  a worker cannot report done while manager direction is unconsumed; the queue is visible over REST and drains once the turn ends  (8 checks, 31871ms)
+        x done is refused and names the queued direction -- {"reported":true,"deliveryStatus":"delivered-live","autoRetired":true}
+        x the card stayed in_progress -- expected "in_progress" got "review"
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 8 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:3163341) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] worker-done-refused-while-direction-queued: kept <home>/loom-judge/r-2dfb03a606157c02c5ee7740a3ecb0af7ca86c48-4ff6bd27/out-kept-failures-linux-m11-done-allowed-with-queued-direction/worker-done-refused-while-direction-queued-1797212939149.log
+
+EXIT=1

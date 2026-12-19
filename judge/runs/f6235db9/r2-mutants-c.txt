@@ -1,0 +1,79 @@
+RAM-GATE FreePhysicalMemory=5132268KB min=524288KB waited=0s at 2026-12-08T06:22:03.239Z
+judgebox run, commit 6ad5a48954fde8a53fe4ef26268b7cbfc4a11ac6 tree a7b36cc457e8e6c8206987396f96c45ae2442491 (card f6235db9, leg mutants2, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/f6235db9/mutants-r2.json m6273 m6274 m6275 m6285 m6287 m6288 m6292 m6299
+MEM MemAvailable: 10863084 kB
+== control (unmutated): loom-session start_with _  ran=13 failed=0
+== m6273 a-start-in-progress-is-not-seen-by-the-in-flight-check  file=crates/loom-session/src/registry.rs  filter=_
+-  .any(|(_, slot)| matches!(slot, Slot::Starting { held, .. } if held.task_id.as_deref() == Some(task)))
++  .any(|_| false)
+m6273 KILLED ran=13 failed=4
+test a_recycle_with_a_start_in_flight_and_another_live_holder_names_the_live_holder ... FAILED
+test a_resume_is_refused_for_a_spawn_in_flight_and_then_for_the_live_holder ... FAILED
+test facts_run_after_the_slot_is_visible_and_a_refusal_there_frees_it ... FAILED
+thread 'a_recycle_with_a_start_in_flight_and_another_live_holder_names_the_live_holder' (2282581) panicked at crates/loom-session/tests/start_with.rs:394:5:
+  left: LiveWorker
+ right: SpawnInFlight
+thread 'a_resume_is_refused_for_a_spawn_in_flight_and_then_for_the_live_holder' (2282583) panicked at crates/loom-session/tests/start_with.rs:125:18:
+== m6274 the-cap-does-not-count-a-start-in-progress  file=crates/loom-session/src/registry.rs  filter=_
+-  Slot::Starting { held, .. } => Some(held),
++  Slot::Starting { .. } => None,
+m6274 KILLED ran=13 failed=1
+test concurrent_starts_cannot_overshoot_the_cap ... FAILED
+test result: FAILED. 12 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 10.00s
+thread 'concurrent_starts_cannot_overshoot_the_cap' (2283111) panicked at crates/loom-session/tests/start_with.rs:125:18:
+== m6275 the-cap-counts-every-manager-and-taskless-slot  file=crates/loom-session/src/registry.rs  filter=_
+-  |held| held.manager_id.as_deref() == Some(manager))
++  |held| held.manager_id.as_deref() == Some(manager) || true)
+m6275 KILLED ran=13 failed=1
+test the_cap_and_the_task_claim_are_scoped_as_the_reference_scopes_them ... FAILED
+test result: FAILED. 12 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+thread 'the_cap_and_the_task_claim_are_scoped_as_the_reference_scopes_them' (2284032) panicked at crates/loom-session/tests/start_with.rs:265:5:
+== m6285 a-failed-start-keeps-its-id  file=crates/loom-session/src/registry.rs  filter=_
+-  if matches!(sessions.get(&self.session_id), Some(Slot::Starting { .. })) {
++  if false {
+m6285 KILLED ran=13 failed=3
+test every_way_a_start_can_fail_or_be_abandoned_removes_its_files_and_frees_its_id ... FAILED
+test facts_run_after_the_slot_is_visible_and_a_refusal_there_frees_it ... FAILED
+test an_abandoned_successful_start_releases_its_child_on_a_blocking_thread ... FAILED
+thread 'every_way_a_start_can_fail_or_be_abandoned_removes_its_files_and_frees_its_id' (2284428) panicked at crates/loom-session/tests/start_with.rs:427:68:
+thread 'facts_run_after_the_slot_is_visible_and_a_refusal_there_frees_it' (2284431) panicked at crates/loom-session/tests/start_with.rs:538:68:
+thread 'an_abandoned_successful_start_releases_its_child_on_a_blocking_thread' (2284418) panicked at crates/loom-session/tests/start_with.rs:137:5:
+== m6287 the-cap-admits-one-too-many  file=crates/loom-session/src/registry.rs  filter=_
+-  >= cap.limit)
++  > cap.limit)
+m6287 KILLED ran=13 failed=5
+test a_full_cap_gives_way_to_a_refusal_of_the_claims_facts ... FAILED
+test a_recycles_starting_successor_and_its_live_predecessor_are_one_cap_seat ... FAILED
+test each_resume_path_judges_the_cap_and_the_claim_as_the_reference_does ... FAILED
+thread 'a_full_cap_gives_way_to_a_refusal_of_the_claims_facts' (2286205) panicked at crates/loom-session/tests/start_with.rs:125:18:
+thread 'a_recycles_starting_successor_and_its_live_predecessor_are_one_cap_seat' (2286207) panicked at crates/loom-session/tests/start_with.rs:125:18:
+thread 'each_resume_path_judges_the_cap_and_the_claim_as_the_reference_does' (2286224) panicked at crates/loom-session/tests/start_with.rs:125:18:
+thread 'the_cap_and_the_task_claim_are_scoped_as_the_reference_scopes_them' (2286233) panicked at crates/loom-session/tests/start_with.rs:267:5:
+== m6288 a-resume-checks-the-live-holder-first  file=crates/loom-session/src/registry.rs  filter=_
+-  (true, false) => [&spawn_in_flight, &live_holder, &cap_full],
++  (true, false) => [&live_holder, &spawn_in_flight, &cap_full],
+m6288 KILLED ran=13 failed=2
+test a_recycle_with_a_start_in_flight_and_another_live_holder_names_the_live_holder ... FAILED
+test the_checks_run_in_the_order_the_reference_runs_them_for_each_path ... FAILED
+test result: FAILED. 11 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+thread 'a_recycle_with_a_start_in_flight_and_another_live_holder_names_the_live_holder' (2287596) panicked at crates/loom-session/tests/start_with.rs:394:5:
+  left: LiveWorker
+ right: SpawnInFlight
+thread 'the_checks_run_in_the_order_the_reference_runs_them_for_each_path' (2287624) panicked at crates/loom-session/tests/start_with.rs:296:5:
+== m6292 the-cap-counts-every-manager-in-the-project  file=crates/loom-session/src/registry.rs  filter=_
+-  |held| held.manager_id.as_deref() == Some(manager))
++  |held| held.manager_id.is_some())
+m6292 KILLED ran=13 failed=1
+test the_cap_and_the_task_claim_are_scoped_as_the_reference_scopes_them ... FAILED
+test result: FAILED. 12 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+thread 'the_cap_and_the_task_claim_are_scoped_as_the_reference_scopes_them' (2288035) panicked at crates/loom-session/tests/start_with.rs:265:5:
+== control (unmutated): loom-session lib tests  ran=162 failed=0
+== m6299 a-full-cap-is-transient  file=crates/loom-session/src/claim.rs  filter=tests
+-  transient: mode == ClaimMode::ParkWake }
++  transient: true }
+m6299 KILLED ran=162 failed=1
+test claim::tests::only_a_claim_that_clears_on_its_own_is_transient ... FAILED
+test result: FAILED. 161 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+thread 'claim::tests::only_a_claim_that_clears_on_its_own_is_transient' (2289183) panicked at crates/loom-session/src/claim.rs:306:9:
+EXIT-mutants2=0
+EXIT=0

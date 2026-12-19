@@ -1,0 +1,331 @@
+RAM-GATE FreePhysicalMemory=6815888KB min=524288KB waited=0s at 2026-12-15T11:35:21.752Z
+# card f948b2f7 leg=fmt commit=92b2454d07c794502bae49a0c42d20bbf193d773 tree=428d24191fb485b3c708caa91e61b7c1dd1f3e77
+MemAvailable=10423372 kB (needs >= 6815744)
+Diff in <home>/loom-judge/f948b2f7-r1/crates/loom/src/resume/tests/scheduled.rs:32:
+     let source = unreadable();
+     let rig = rig_with("scheduled-prompt", &[], false, source.clone()).await;
+     let started = rig.svc.start_scheduled("a", scheduled(Some(" do the audit \n"), false, Some(NOTE))).await.unwrap();
+-    assert_eq!((started.role.as_deref(), started.process_state.as_str(), get(&rig, &started.id).await.scheduled_spawn), (Some("manager"), "live", true));
++    assert_eq!(
++        (started.role.as_deref(), started.process_state.as_str(), get(&rig, &started.id).await.scheduled_spawn),
++        (Some("manager"), "live", true)
++    );
+     let prompt = first_turn(&rig, &started.id).await;
+     assert!(prompt.starts_with(&format!("{NOTE}\n\n## Where things live")), "{prompt}");
+     assert!(prompt.contains("\n\n---\nScheduled task:\ndo the audit"), "{prompt}");
+Diff in <home>/loom-judge/f948b2f7-r1/crates/loom/src/resume/tests/scheduled.rs:72:
+         assert_eq!(host.start(kind, request).await, Err(AUDITOR_START_NOT_WIRED.to_owned()), "{kind:?}");
+     }
+     assert_eq!((session_count(&rig).await, rig.backend.fake.spawns()), (0, 0), "an auditor schedule starts no manager");
+-    let request = SpawnRequest { agent_id: "a".to_owned(), prompt: Some("go".to_owned()), human_authorized: false, deploy_note: Some(NOTE.to_owned()) };
++    let request = SpawnRequest {
++        agent_id: "a".to_owned(),
++        prompt: Some("go".to_owned()),
++        human_authorized: false,
++        deploy_note: Some(NOTE.to_owned()),
++    };
+     let id = host.start(SpawnKind::Manager, request).await.unwrap();
+     assert!(get(&rig, &id).await.scheduled_spawn);
+-    assert_eq!(host.read_deploy_note().await, Ok(DEPLOY_STALENESS_NOT_MEASURED_NOTICE.to_owned()), "a failing read renders the not-measured notice");
++    assert_eq!(
++        host.read_deploy_note().await,
++        Ok(DEPLOY_STALENESS_NOT_MEASURED_NOTICE.to_owned()),
++        "a failing read renders the not-measured notice"
++    );
+ }
+ 
+ #[tokio::test]
+Diff in <home>/loom-judge/f948b2f7-r1/crates/loom/src/scheduler/host.rs:30:
+         if kind != SpawnKind::Manager {
+             return Err(AUDITOR_START_NOT_WIRED.to_owned());
+         }
+-        let scheduled = ScheduledStart { prompt: request.prompt, human_authorized: request.human_authorized, deploy_note: request.deploy_note };
++        let scheduled =
++            ScheduledStart { prompt: request.prompt, human_authorized: request.human_authorized, deploy_note: request.deploy_note };
+         self.resume.start_scheduled(&request.agent_id, scheduled).await.map(|session| session.id).map_err(|error| error.to_string())
+     }
+ }
+Diff in <home>/loom-judge/f948b2f7-r1/crates/loom/src/scheduler/owner_gate/tests.rs:111:
+     sql(&store, r#"UPDATE projects SET config_json = '{"kanbanColumns":"nope"}' WHERE id = 'p';"#).await;
+     assert!(!gated(&store).await, "columns that do not parse: fail toward starting a manager");
+     sql(&store, format!("PRAGMA foreign_keys = OFF; INSERT INTO questions (id, session_id, project_id, title, state, created_at) VALUES ('qg', 'm1', 'ghost', 'ask', 'pending', '{AT}');")).await;
+-    assert!(store.question_has_pending_for_project("ghost".to_owned()).await.unwrap(), "the request exists, so only the missing project can answer false");
++    assert!(
++        store.question_has_pending_for_project("ghost".to_owned()).await.unwrap(),
++        "the request exists, so only the missing project can answer false"
++    );
+     assert!(!gated_on_pending_owner_request(&store, "ghost").await, "an unknown project is never claimed gated");
+ }
+ 
+Diff in <home>/loom-judge/f948b2f7-r1/crates/loom/src/scheduler/owner_gate.rs:46:
+     }
+     let pending = store.questions_pending_task_ids(project_id.to_owned()).await?;
+     let legacy_prefixes: Vec<&String> = pending.iter().filter(|id| js_length(id) == 8).collect();
+-    let has_pending_request = |task_id: &str| pending.iter().any(|id| id == task_id) || legacy_prefixes.iter().any(|prefix| task_id.starts_with(&format!("{prefix}-")));
++    let has_pending_request = |task_id: &str| {
++        pending.iter().any(|id| id == task_id) || legacy_prefixes.iter().any(|prefix| task_id.starts_with(&format!("{prefix}-")))
++    };
+     let actionable = open.iter().any(|task| {
+         !task.held
+             && (!task.deferred || task.deferred_stuck)
+Diff in <home>/loom-judge/f948b2f7-r1/crates/loom/src/scheduler/tests.rs:109:
+ 
+ impl Rig {
+     fn scheduler_with(&self, caps: Caps) -> Scheduler<Host> {
+-        Scheduler::new(self.store.clone(), self.host.clone(), self.cron.clone(), self.gates.clone(), self.gates.clone(), caps, CancellationToken::new())
++        Scheduler::new(
++            self.store.clone(),
++            self.host.clone(),
++            self.cron.clone(),
++            self.gates.clone(),
++            self.gates.clone(),
++            caps,
++            CancellationToken::new(),
++        )
+     }
+ }
+ 
+Diff in <home>/loom-judge/f948b2f7-r1/crates/loom/src/scheduler/tests.rs:116:
+ async fn rig(tag: &str) -> Rig {
+     let (store, home) = world(tag).await;
+     let (host, cron, gates) = (Host::default(), Arc::new(Cron { froms: Mutex::default() }), Arc::new(Gates::default()));
+-    let scheduler = Scheduler::new(store.clone(), host.clone(), cron.clone(), gates.clone(), gates.clone(), Caps::default(), CancellationToken::new());
++    let scheduler =
++        Scheduler::new(store.clone(), host.clone(), cron.clone(), gates.clone(), gates.clone(), Caps::default(), CancellationToken::new());
+     Rig { store, host, cron, gates, scheduler, _home: home }
+ }
+ 
+Diff in <home>/loom-judge/f948b2f7-r1/crates/loom/src/scheduler/tests.rs:143:
+     insert(&r.store, ScheduleRow { next_fire_at: FUTURE.to_owned(), ..schedule("later", "* * * * *") }).await;
+     insert(&r.store, ScheduleRow { enabled: false, ..schedule("off", "* * * * *") }).await;
+     assert_eq!(r.scheduler.tick(now_ms()).await.unwrap(), report(&["s1"], &[], &[], &[]));
+-    let request = SpawnRequest { agent_id: "a".to_owned(), prompt: Some("go".to_owned()), human_authorized: false, deploy_note: Some("NOTE".to_owned()) };
++    let request = SpawnRequest {
++        agent_id: "a".to_owned(),
++        prompt: Some("go".to_owned()),
++        human_authorized: false,
++        deploy_note: Some("NOTE".to_owned()),
++    };
+     assert_eq!(r.host.starts(), [(SpawnKind::Manager, request)], "only the due, enabled schedule starts");
+     let stored = row(&r.store, "s1").await;
+     assert_eq!((stored.last_fired_at.as_deref(), stored.next_fire_at.as_str()), (Some(NOW), NEXT));
+Diff in <home>/loom-judge/f948b2f7-r1/crates/loom/src/scheduler/tests.rs:182:
+     r.host.fail("a", "spawn refused");
+     assert_eq!(r.scheduler.tick(now_ms()).await.unwrap(), report(&[], &[], &["s1"], &[]));
+     let stored = row(&r.store, "s1").await;
+-    assert_eq!((stored.next_fire_at.as_str(), stored.last_fired_at.as_deref(), stored.enabled), (NEXT, Some(NOW), true), "claimed, and not disabled");
++    assert_eq!(
++        (stored.next_fire_at.as_str(), stored.last_fired_at.as_deref(), stored.enabled),
++        (NEXT, Some(NOW), true),
++        "claimed, and not disabled"
++    );
+     assert!(events(&r.store, "schedule_fired").await.is_empty());
+     let failed = events(&r.store, "schedule_fire_failed").await;
+     assert_eq!(failed.len(), 1);
+Diff in <home>/loom-judge/f948b2f7-r1/crates/loom/src/scheduler/tests.rs:237:
+     let deferred = events(&r.store, "schedule_fire_deferred").await;
+     assert_eq!(deferred.len(), 1);
+     assert_eq!(deferred[0].manager_session_id, "");
+-    assert_eq!(deferred[0].detail, Some(json!({ "scheduleId": "s1", "cron": "* * * * *", "kind": "manager", "reason": "manager cap (1) reached" })));
++    assert_eq!(
++        deferred[0].detail,
++        Some(json!({ "scheduleId": "s1", "cron": "* * * * *", "kind": "manager", "reason": "manager cap (1) reached" }))
++    );
+     capped.tick(now_ms() + 60_000).await.unwrap();
+     assert_eq!(events(&r.store, "schedule_fire_deferred").await.len(), 1, "the same reason on the next tick writes nothing");
+     assert_eq!(row(&r.store, "s1").await.last_deferred_at.as_deref(), Some(NOW), "and does not restamp the episode");
+Diff in <home>/loom-judge/f948b2f7-r1/crates/loom/src/scheduler/tests.rs:256:
+     insert(&r.store, ScheduleRow { next_fire_at: "2026-12-02T09:00:00.000Z".to_owned(), ..schedule("mgr", "* * * * *") }).await;
+     insert(&r.store, ScheduleRow { kind: "auditor".to_owned(), ..schedule("aud", "* * * * *") }).await;
+     let tight = r.scheduler_with(Caps { managers: 1.0, auditors: 2.0 });
+-    assert_eq!(tight.tick(now_ms()).await.unwrap(), report(&["aud"], &["mgr"], &[], &[]), "the manager is deferred and the auditor behind it still fires");
++    assert_eq!(
++        tight.tick(now_ms()).await.unwrap(),
++        report(&["aud"], &["mgr"], &[], &[]),
++        "the manager is deferred and the auditor behind it still fires"
++    );
+     assert_eq!(r.host.starts()[0].0, SpawnKind::Auditor);
+     live_session(&r.store, "a1", "auditor", 0).await;
+     live_session(&r.store, "a2", "workspace-auditor", 0).await;
+Diff in <home>/loom-judge/f948b2f7-r1/crates/loom/src/scheduler/tests.rs:263:
+-    insert(&r.store, ScheduleRow { kind: "workspace-auditor".to_owned(), next_fire_at: PAST.to_owned(), ..schedule("wsa", "* * * * *") }).await;
++    insert(&r.store, ScheduleRow { kind: "workspace-auditor".to_owned(), next_fire_at: PAST.to_owned(), ..schedule("wsa", "* * * * *") })
++        .await;
+     let loose = r.scheduler_with(Caps { managers: 5.0, auditors: 2.0 });
+     let second = loose.tick(now_ms() + 1000).await.unwrap();
+-    assert_eq!(second, report(&["mgr"], &["wsa"], &[], &[]), "two live auditors of either kind fill a budget of 2, and the manager fires under its own larger cap");
++    assert_eq!(
++        second,
++        report(&["mgr"], &["wsa"], &[], &[]),
++        "two live auditors of either kind fill a budget of 2, and the manager fires under its own larger cap"
++    );
+     assert_eq!(row(&r.store, "wsa").await.last_deferred_reason.as_deref(), Some("auditor budget (2) reached"));
+ }
+ 
+Diff in <home>/loom-judge/f948b2f7-r1/crates/loom/src/scheduler/tests.rs:280:
+ async fn a_schedule_whose_agent_is_gone_is_disabled_silently_and_the_pass_goes_on() {
+     let r = rig("agent-gone").await;
+     sql(&r.store, "INSERT INTO agents (id, project_id, name) VALUES ('gone', 'p', 'gone');").await;
+-    insert(&r.store, ScheduleRow { agent_id: "gone".to_owned(), next_fire_at: "2026-12-02T09:00:00.000Z".to_owned(), ..schedule("orphan", "* * * * *") }).await;
++    insert(
++        &r.store,
++        ScheduleRow { agent_id: "gone".to_owned(), next_fire_at: "2026-12-02T09:00:00.000Z".to_owned(), ..schedule("orphan", "* * * * *") },
++    )
++    .await;
+     insert(&r.store, schedule("s1", "* * * * *")).await;
+     sql(&r.store, "PRAGMA foreign_keys = OFF; DELETE FROM agents WHERE id = 'gone';").await;
+     assert_eq!(r.scheduler.tick(now_ms()).await.unwrap(), report(&["s1"], &[], &[], &["orphan"]));
+Diff in <home>/loom-judge/f948b2f7-r1/crates/loom/src/scheduler/tests.rs:300:
+     insert(&r.store, ScheduleRow { next_fire_at: "2026-12-02T09:00:00.000Z".to_owned(), ..schedule("mgr", "* * * * *") }).await;
+     insert(&r.store, ScheduleRow { kind: "auditor".to_owned(), ..schedule("aud", "* * * * *") }).await;
+     assert_eq!(r.scheduler.tick(now_ms()).await.unwrap(), report(&["aud"], &["mgr"], &[], &[]));
+-    assert_eq!(row(&r.store, "mgr").await.last_deferred_reason.as_deref(), Some("board fully gated on a pending owner request (project p)"));
++    assert_eq!(
++        row(&r.store, "mgr").await.last_deferred_reason.as_deref(),
++        Some("board fully gated on a pending owner request (project p)")
++    );
+     assert_eq!(events(&r.store, "schedule_fire_deferred").await.len(), 1);
+     sql(&r.store, "UPDATE questions SET state = 'answered' WHERE id = 'q';").await;
+     assert_eq!(r.scheduler.tick(now_ms() + 1000).await.unwrap().fired, ["mgr"], "the owner's answer lifts the hold on the next tick");
+Diff in <home>/loom-judge/f948b2f7-r1/crates/loom/src/scheduler/tests.rs:307:
+-    assert_eq!((row(&r.store, "mgr").await.last_deferred_at, row(&r.store, "mgr").await.last_deferred_reason), (None, None), "a fire ends the episode");
++    assert_eq!(
++        (row(&r.store, "mgr").await.last_deferred_at, row(&r.store, "mgr").await.last_deferred_reason),
++        (None, None),
++        "a fire ends the episode"
++    );
+ }
+ 
+ #[tokio::test]
+Diff in <home>/loom-judge/f948b2f7-r1/crates/loom/src/scheduler/tests.rs:365:
+ async fn the_boot_reconcile_skips_a_missed_slot_and_records_it_for_an_enabled_schedule_only() {
+     let r = rig("reconcile").await;
+     insert(&r.store, ScheduleRow { prompt: Some("p".to_owned()), ..schedule("missed", "* * * * *") }).await;
+-    insert(&r.store, ScheduleRow { enabled: false, last_deferred_at: Some("x".to_owned()), last_deferred_reason: Some("old".to_owned()), ..schedule("off", "* * * * *") }).await;
++    insert(
++        &r.store,
++        ScheduleRow {
++            enabled: false,
++            last_deferred_at: Some("x".to_owned()),
++            last_deferred_reason: Some("old".to_owned()),
++            ..schedule("off", "* * * * *")
++        },
++    )
++    .await;
+     insert(&r.store, ScheduleRow { next_fire_at: FUTURE.to_owned(), ..schedule("future", "* * * * *") }).await;
+     insert(&r.store, ScheduleRow { next_fire_at: "not a date".to_owned(), ..schedule("garbled", "* * * * *") }).await;
+     insert(&r.store, schedule("broken", "bad")).await;
+Diff in <home>/loom-judge/f948b2f7-r1/crates/loom/src/scheduler/tests.rs:374:
+     assert_eq!(row(&r.store, "exact").await.next_fire_at, NEXT, "a slot due at this very instant is already missed");
+     let missed = row(&r.store, "missed").await;
+     assert_eq!(
+-        (missed.next_fire_at.as_str(), missed.last_deferred_at.as_deref(), missed.last_deferred_reason.as_deref(), missed.last_fired_at.as_deref()),
++        (
++            missed.next_fire_at.as_str(),
++            missed.last_deferred_at.as_deref(),
++            missed.last_deferred_reason.as_deref(),
++            missed.last_fired_at.as_deref()
++        ),
+         (NEXT, Some(NOW), Some("missed — daemon down (was due 2026-12-02T11:00:00.000Z)"), None),
+         "moved forward, never caught up"
+     );
+Diff in <home>/loom-judge/f948b2f7-r1/crates/loom/src/scheduler/tests.rs:381:
+     let off = row(&r.store, "off").await;
+-    assert_eq!((off.next_fire_at.as_str(), off.last_deferred_at, off.last_deferred_reason), (NEXT, None, None), "a disabled schedule's stale badge is cleared");
+-    assert_eq!((row(&r.store, "future").await.next_fire_at, row(&r.store, "garbled").await.next_fire_at), (FUTURE.to_owned(), "not a date".to_owned()));
++    assert_eq!(
++        (off.next_fire_at.as_str(), off.last_deferred_at, off.last_deferred_reason),
++        (NEXT, None, None),
++        "a disabled schedule's stale badge is cleared"
++    );
++    assert_eq!(
++        (row(&r.store, "future").await.next_fire_at, row(&r.store, "garbled").await.next_fire_at),
++        (FUTURE.to_owned(), "not a date".to_owned())
++    );
+     assert_eq!(row(&r.store, "broken").await.next_fire_at, PAST, "a next-fire that throws leaves that row as it was");
+     let missed_events = events(&r.store, "schedule_fire_missed").await;
+     let ids: Vec<_> = missed_events.iter().filter_map(|e| e.detail.as_ref().and_then(|d| d["scheduleId"].as_str())).collect();
+Diff in <home>/loom-judge/f948b2f7-r1/crates/loom/src/scheduler/tests.rs:408:
+     let r = rig("run").await;
+     insert(&r.store, schedule("s1", "* * * * *")).await;
+     let cancel = CancellationToken::new();
+-    let scheduler = Arc::new(Scheduler::new(r.store.clone(), r.host.clone(), r.cron.clone(), r.gates.clone(), r.gates.clone(), Caps::default(), cancel.clone()));
++    let scheduler = Arc::new(Scheduler::new(
++        r.store.clone(),
++        r.host.clone(),
++        r.cron.clone(),
++        r.gates.clone(),
++        r.gates.clone(),
++        Caps::default(),
++        cancel.clone(),
++    ));
+     let runner = tokio::spawn(scheduler.run(Duration::from_millis(5)));
+     tokio::time::timeout(Duration::from_secs(60), r.host.0.started.notified()).await.expect("a tick started the schedule");
+     cancel.cancel();
+Diff in <home>/loom-judge/f948b2f7-r1/crates/loom/src/scheduler.rs:166:
+     }
+ 
+     /// Claims the slot, starts the session and files its event. Any error is the failure text of the fire.
+-    async fn fire(&self, schedule: &ScheduleRow, now_ms: i64, now_iso: &str, kind: SpawnKind, deploy_note: Option<&str>) -> Result<(), String> {
++    async fn fire(
++        &self,
++        schedule: &ScheduleRow,
++        now_ms: i64,
++        now_iso: &str,
++        kind: SpawnKind,
++        deploy_note: Option<&str>,
++    ) -> Result<(), String> {
+         let next = self.next_fire.next_fire_at(&schedule.cron, now_ms)?;
+         self.store.schedule_mark_fired(schedule.id.clone(), now_iso.to_owned(), next).await.map_err(|e| e.to_string())?;
+         let request = SpawnRequest {
+Diff in <home>/loom-judge/f948b2f7-r1/crates/loom/src/scheduler.rs:232:
+             }
+             let Some(agent) = self.store.agent_get(schedule.agent_id.clone()).await? else {
+                 self.store.schedule_update(schedule.id.clone(), SchedulePatch { enabled: Some(false), ..SchedulePatch::default() }).await?;
+-                tracing::error!("[scheduler] schedule {} ({}) disabled — agent {} no longer exists", schedule.id, schedule.cron, schedule.agent_id);
++                tracing::error!(
++                    "[scheduler] schedule {} ({}) disabled — agent {} no longer exists",
++                    schedule.id,
++                    schedule.cron,
++                    schedule.agent_id
++                );
+                 report.disabled.push(schedule.id);
+                 continue;
+             };
+Diff in <home>/loom-judge/f948b2f7-r1/crates/loom/src/scheduler.rs:239:
+             if !kind.is_auditor() && owner_gate::gated_on_pending_owner_request(&self.store, &agent.project_id).await {
+-                let reason = format!("board fully gated on a pending owner request (project {})", agent.project_id.chars().take(8).collect::<String>());
++                let reason = format!(
++                    "board fully gated on a pending owner request (project {})",
++                    agent.project_id.chars().take(8).collect::<String>()
++                );
+                 self.defer(&schedule, &now_iso, reason).await;
+                 report.deferred.push(schedule.id);
+                 continue;
+Diff in <home>/loom-judge/f948b2f7-r1/crates/loom/src/scheduler.rs:284:
+                     ..SchedulePatch::default()
+                 }
+             } else {
+-                SchedulePatch { next_fire_at: Some(next), last_deferred_at: Maybe::Null, last_deferred_reason: Maybe::Null, ..SchedulePatch::default() }
++                SchedulePatch {
++                    next_fire_at: Some(next),
++                    last_deferred_at: Maybe::Null,
++                    last_deferred_reason: Maybe::Null,
++                    ..SchedulePatch::default()
++                }
+             };
+             if let Err(error) = self.store.schedule_update(schedule.id.clone(), patch).await {
+                 tracing::error!(%error, "[scheduler] could not recompute schedule {} ({})", schedule.id, schedule.cron);
+Diff in <home>/loom-judge/f948b2f7-r1/crates/loom/tests/scheduler_surface.rs:9:
+ use loom::deploy_staleness::StalenessSource;
+ use loom::resume::{ResumeService, ScheduledStart};
+ use loom::scheduler::{
+-    Caps, GlobalPause, NearUsageLimit, NextFire, ResumeHost, ScheduleHost, Scheduler, SpawnKind, SpawnRequest, TickReport, AUDITOR_START_NOT_WIRED,
+-    TICK_INTERVAL,
++    Caps, GlobalPause, NearUsageLimit, NextFire, ResumeHost, ScheduleHost, Scheduler, SpawnKind, SpawnRequest, TickReport,
++    AUDITOR_START_NOT_WIRED, TICK_INTERVAL,
+ };
+ use loom::wake::{NeverLimited, NeverPaused};
+ use loom_store::Store;
+LEG-EXIT=1
+EXIT=1

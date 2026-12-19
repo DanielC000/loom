@@ -1,0 +1,12 @@
+diff --git a/crates/loom-engine/src/deny_rules.rs b/crates/loom-engine/src/deny_rules.rs
+index 362f88cd6..13f4600b2 100644
+--- a/crates/loom-engine/src/deny_rules.rs
++++ b/crates/loom-engine/src/deny_rules.rs
+@@ -37,7 +37,6 @@ pub fn transcript_root_read_deny_rules(
+     let mut rules = vec![TRANSCRIPT_ROOT_READ_DENY_RULE.to_owned()];
+     if dirs.has_config_dir() {
+         let root = dirs.projects_root_text(platform);
+-        assert_config_dir_safe(dirs, &root, platform, allow_unsafe)?;
+         rules.extend(claude_absolute_rules(RuleTool::Read, &root, "/**", platform));
+     }
+     Ok(rules)

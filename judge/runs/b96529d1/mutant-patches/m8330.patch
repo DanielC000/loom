@@ -1,0 +1,13 @@
+diff --git a/crates/loom/src/session_recorder.rs b/crates/loom/src/session_recorder.rs
+index 372b744c3..c672869b8 100644
+--- a/crates/loom/src/session_recorder.rs
++++ b/crates/loom/src/session_recorder.rs
+@@ -141,7 +141,7 @@ impl SessionRecorder for StoreRecorder {
+             Ok(wait) => wait,
+             Err(error) => {
+                 tracing::warn!(session = session_id, busy, %error, "the busy edge was not queued; the column may be stale");
+-                return;
++                panic!("mutant");
+             }
+         };
+         let (store, signals, id) = (self.store.clone(), self.signals.clone(), session_id.to_owned());

@@ -1,0 +1,4 @@
+RAM-GATE FreePhysicalMemory=838964KB min=524288KB waited=1s at 2026-12-13T12:04:55.080Z
+collected 2 files into <home>\.loom\tmp\scratch\67ac4a50-53d9-440b-99a8-9869702b1a92/col-s5
+linux-scenarios	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=938fd4dec7702cf1ebd78a0de513d1adb7552db8	run=unset.unset
+EXIT=0

@@ -1,0 +1,5 @@
+[
+  {"id":"m6648","name":"decrypt-creates-the-key-when-it-is-missing","file":"crates/loom-keys/src/envelope.rs","old":"    read_key_if_present(path)?.ok_or(KeysError::SecretKeyMissing)","new":"    load_or_create_key(path)","crate":"loom-keys","filter":"decrypting_with_no_key_file_reports_it_missing_and_creates_nothing"},
+  {"id":"m6649","name":"the-resolver-treats-a-missing-key-as-a-generic-decrypt-failure","file":"crates/loom-keys/src/credential_env.rs","old":"    if matches!(error, KeysError::SecretKeyMissing) {","new":"    if matches!(error, KeysError::SecretKeyMissing) && false {","crate":"loom-keys","filter":"a_missing_secret_key_drops_every_row_as_key_missing"},
+  {"id":"m6650","name":"any-io-error-reading-the-key-is-reported-as-missing","file":"crates/loom-keys/src/envelope.rs","old":"        Err(e) if e.kind() == io::ErrorKind::NotFound => Ok(None),","new":"        Err(_) => Ok(None),","crate":"loom-keys","filter":"a_key_path_that_is_a_directory_is_an_io_error"}
+]

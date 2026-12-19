@@ -1,0 +1,230 @@
+[
+ {
+  "file": "b1-db-r1-questions.mjs",
+  "label": "the columns the step adds are back exactly once: the type group, the credential variable and sealed blob, and the attachments and last-surfaced columns"
+ },
+ {
+  "file": "b1-db-r11-halted.mjs",
+  "label": "the first self-recycle attempt is refused with the unresolved-handoff text and files exactly one blocked event naming the successor and the live channel"
+ },
+ {
+  "file": "b1-db-r11-halted.mjs",
+  "label": "(control) the predecessor-to-successor handoff failure is filed under the successor, naming the predecessor, so the new successor's absence of one below can fail"
+ },
+ {
+  "file": "b1-db-r13-transfer.mjs",
+  "label": "(control) the same read sees one transfer-failed event under a second manager's successor once the permanent plant makes its wake step fail, and still none under the first successor"
+ },
+ {
+  "file": "b1-db-r13-transfer.mjs",
+  "label": "(control) an ordinary recycle under the same planted trigger answers the successor without a halt and its predecessor holds the settle marker naming the successor"
+ },
+ {
+  "file": "b1-db-r13-transfer.mjs",
+  "label": "(control) the ordinary recycle's predecessor is retired by the settle and the marker clears, while the halted predecessor is still live with its marker clear"
+ },
+ {
+  "file": "b1-db-r4-exits.mjs",
+  "label": "the nudge frames merging an empty branch as a hazard: it closes the card with full credit EITHER WAY, so the manager must establish WHY the branch is empty first"
+ },
+ {
+  "file": "b1-db-r5-queued.mjs",
+  "label": "while the manager is stopped the report is neither written into its terminal (its sleep command, read in the same log, is the control) nor marked delivered"
+ },
+ {
+  "file": "b1-fsgit-r10-ancestor.mjs",
+  "label": "(${label}) every claiming folder is listed once as a placeholder bound to its project, the unrelated repository is not held, and nothing else is listed"
+ },
+ {
+  "file": "b1-fsgit-r10-ancestor.mjs",
+  "label": "(setup) the folder that became a repository has its own key different from Y's, and a claiming folder is a plain subfolder of it when the claim is two levels below Y"
+ },
+ {
+  "file": "b1-fsgit-r10-case4.mjs",
+  "label": "(clear by path) x's path lifts the whole entry, z with it and flagged as released with it, the answer says the provenance was unknown, and no latch file is left"
+ },
+ {
+  "file": "b1-fsgit-r10-clearsweep.mjs",
+  "label": "(clear) R's clear answers, whole, that it lifted R's latch and names no lifted repository because D holds the key, and reports D as the blocked co-occupant with a route by its id"
+ },
+ {
+  "file": "b1-fsgit-r4-batch.mjs",
+  "label": "(4) the side-merge branch is left out of the batch, its reason naming the merge sha, that the side parent is not reachable from main and the rebase remedy"
+ },
+ {
+  "file": "b1-fsgit-r4-vault.mjs",
+  "label": "(1b) a monorepo project (code in pkg, vault in a sibling notes folder of the same repo): the write lands and the commit is refused as code-repo-collision"
+ },
+ {
+  "file": "b1-fsgit-r4-verdicts.mjs",
+  "label": "(P1) the rejection is flagged gateIdentityVoid (the gatedIdentity-undefined half is not mutant-sensitive: no round mutant stamps one on a failing gate)"
+ },
+ {
+  "file": "b1-fsgit-r7-quarantine-degraded.mjs",
+  "label": "(setup, ${order}) the project list gives the three projects in the order they were registered, so X really is read ${order === \"T then X\" ? \"after\" : \"before\"} T"
+ },
+ {
+  "file": "b1-fsgit-r7-quarantine-walkedup.mjs",
+  "label": "(${shape}) the placeholder is armed at T's own key, bound to the project, with the whole reason that says the hash matches and does not say the match is legacy only"
+ },
+ {
+  "file": "b1-fsgit-r8-quarantine-bounded.mjs",
+  "label": "(layout) after every boot ${withW ? \"no safety copy exists and the stale-named latch of the registered repository is left where it was\" : \"exactly one safety copy exists and the stale-named latch has been moved away\"}"
+ },
+ {
+  "file": "b1-fsgit-r9-quarantine-ghost.mjs",
+  "label": "(${t.tag}) a bare-id clear of ${who} is refused with the incomplete-provenance text, ${GHOST_NAMED.has(t.tag) ? \"naming the ghost as a contributor\" : \"without the ghost\"}, in full"
+ },
+ {
+  "file": "b1-idle-r2-parks.mjs",
+  "label": "(first turn) the notice's counter is exactly one behind the worker's own row counter read at the edge (the notice is built before the row's counter takes the finished turn: 1 and 2 on Windows)"
+ },
+ {
+  "file": "b1-idle-r3-roleless.mjs",
+  "label": "the boot demotes the retired role to no role and leaves the manager as parent, the task as stored and the session stopped (the stored row is read: a stopped child is archived and not listed)"
+ },
+ {
+  "file": "b1-idle-r4-watcher.mjs",
+  "label": "(marker) the watcher's parked-after-done copy for the marker reached its sleeping manager, so a pass that walks the first project's older workers has run"
+ },
+ {
+  "file": "b1-idle-r4-watcher.mjs",
+  "label": "(a) the capped worker's manager holds exactly one notice of it when it arrives, the one of the turn end the cap itself produced (prefix read, ~0 minutes since last activity)"
+ },
+ {
+  "file": "b1-idle-r5-purge.mjs",
+  "label": "(control) the newest-first listing, read back oldest first, agrees with the listing filed under the landed worker on the handed-off pair, so a tie between them is broken the same way by both routes"
+ },
+ {
+  "file": "b1-idle-r5-purge.mjs",
+  "label": "(a) the answered worker has one notice left in the drain, and it is the did-NOT-report one of its later idle edge, not the awaiting-your-reply one it held"
+ },
+ {
+  "file": "b1-idle-r5-purge.mjs",
+  "label": "(a) the later worker's first reminder came after the first worker's reminder turn ended, so the first worker's second timer had expired and drew nothing: it was told once"
+ },
+ {
+  "file": "b1-idle-r6-manager-idle.mjs",
+  "label": "(control) the manager whose worker never reported is told its 1 live worker is ALSO idle and unreported, so the message can carry that claim in this daemon"
+ },
+ {
+  "file": "b1-mcp-r11-question-recycle.mjs",
+  "label": "(2) the nudge naming the question reached the successor's terminal once (the control) and no byte of it reached the retired manager's terminal, whose own input log is not empty"
+ },
+ {
+  "file": "b1-mcp-r12-legacy-prefix.mjs",
+  "label": "(3) control: the other project's Request carrying the first card's prefix is stored under the other project, so the exact-list checks above are what show it is not listed for the first card"
+ },
+ {
+  "file": "b1-mcp-r12-memory-spill.mjs",
+  "label": "(a) the last store that stayed inline was just under the inline budget, within one row (about 2450 characters with metadata) of it, so the budget is pinned to one row"
+ },
+ {
+  "file": "b1-mcp-r2-config-guards.mjs",
+  "label": "a manager's agent_assign_profile refuses a rebind of a granted agent from no role to a restricted worker-role profile, naming the grant and the role change"
+ },
+ {
+  "file": "b1-mcp-r2-connections.mjs",
+  "label": "a secret of every length mod 3 embedded at byte offsets 0, 1 and 2 of a larger base64 payload (std and url) is redacted (failures: ${embedFails.join(\",\") || \"none\"})"
+ },
+ {
+  "file": "b1-mcp-r5-worker-signals.mjs",
+  "label": "(6) while its context stays unmeasured: ctxInputTokens and ctxPct null, never 0 (a completed turn without a measurement is the anomaly the flag separates)"
+ },
+ {
+  "file": "b1-pty-r1-settings.mjs",
+  "label": "${role}: every registered LOOM_HOME path is denied for editing, exactly once per spelling${wantInstruction ? \", with the instruction files\" : \", without the instruction files\"}"
+ },
+ {
+  "file": "b1-pty-r2-watchers.mjs",
+  "label": "the manager is told which worker, its card prefix, the reason and the path, to check worker_status then worker_recycle or re-dispatch, and that nothing is recovered automatically"
+ },
+ {
+  "file": "b1-pty-r4-nudge.mjs",
+  "label": "the line is a pointer with the retention wording: a red naming a listed file is not itself a specimen, and the logs are bounded by size and count, never by elapsed time"
+ },
+ {
+  "file": "b1-pty-r5-broken.mjs",
+  "label": "the note of the worker with a card names it, calls it not benign, says no engine session was established, reports none, does not claim it will not resolve, and gives the verify-first remedy order"
+ },
+ {
+  "file": "b1-pty-r5-context.mjs",
+  "label": "the worker is handed the commit-and-report text under the interrupt tag, on its own line after the tag, before the late-delivery stamp the daemon appends"
+ },
+ {
+  "file": "b1-pty-r5-context.mjs",
+  "label": "no turn after the sleep carries a control byte or a possible-duplicate re-delivery (the fake's composer was already empty, so the engine applying the clear's backspaces leaves no residue)"
+ },
+ {
+  "file": "b1-pty-r5-context.mjs",
+  "label": "the opus at the same 170k tokens, the low occupancy, the project that disabled the ratio, the manager under its project's higher ratio and the plain session were not nudged"
+ },
+ {
+  "file": "b1-rest-r1-cli.mjs",
+  "label": "loom ${args.join(\" \")} installed nothing (the npm stand-ins recorded no call), exited on its own and left nothing in its data directory (no PID record, database or log: no daemon boot began)"
+ },
+ {
+  "file": "b1-rest-r1-cli.mjs",
+  "label": "--host ${JSON.stringify(host)} exits 2 with nothing on stdout, the secret kept out of stderr, and a message that says only 127.0.0.1 or localhost are allowed"
+ },
+ {
+  "file": "b1-rest-r1-secrets.mjs",
+  "label": "precondition: the git kind answers with its commit-identity warning (the daemon's sandbox home has no git identity), so the response exit that carries it is the one masked"
+ },
+ {
+  "file": "b1-rest-r1-trust.mjs",
+  "label": "(f, the part this daemon can show) a cross-site request with no Origin outside /api is not the CSRF 403 (the judge's daemon serves no web bundle, so it is a 404 and not the 200 the TS expects)"
+ },
+ {
+  "file": "b1-rest-r11-companion-new.mjs",
+  "label": "(7) an unrecognized slash word is not swallowed as a command: both reach the engine once as turns, are ordinary owner lines in the current conversation, and no cleared frame followed"
+ },
+ {
+  "file": "b1-rest-r11-companion-recycle.mjs",
+  "label": "(1) the exhaustion mark is already cleared when the 200 returns, before the fresh engine has taken a turn (the spawn's own startup-prompt busy edge would clear it too), and the session is live"
+ },
+ {
+  "file": "b1-rest-r2-connections.mjs",
+  "label": "(A) every one of the ${forbidden.length * 3} forbidden names (and its upper and lower case) is refused 400 with the fixed text, which never echoes the name"
+ },
+ {
+  "file": "b1-rest-r2-ws.mjs",
+  "label": "(4) and it received the flood through to the end marker (${received} bytes after the mark, the engine wrote ${FLOOD_MB} MiB of lines; the terminal may re-encode them, so the count is a floor of half)"
+ },
+ {
+  "file": "b1-rest-r2-ws.mjs",
+  "label": "(1) any close frame that did reach it carries 1013 (try again later); the frame is queued behind the backlog and the daemon abandons a viewer that has not drained it within seconds, so its arrival is not asserted"
+ },
+ {
+  "file": "b1-rest-r5-fleet.mjs",
+  "label": "(6) from hello to the last sentinel the feed carried exactly six frames, one per Request change (new, mark-read, acknowledge, answer, new, dismiss), all bare {t:questions}"
+ },
+ {
+  "file": "b1-rest-r5-mgmt.mjs",
+  "label": "(E) the permanent delete answers ok with the project id, that its agents went and the one session it still held (the agent delete took the other), and its backup under the pre-purge dir"
+ },
+ {
+  "file": "b1-rest-r8-released-skills.mjs",
+  "label": "(7) a hand edit after the readopt is released again by the next session (the readopt's own placement record is not separated by this: m3023 and m3026 survive)"
+ },
+ {
+  "file": "merge-quarantine.mjs",
+  "label": "which branch ran: ${held.pending ? \"pending (verdict read from gate_status and the manager's settle note)\" : \"answered (verdict read from the call's own answer)\"}"
+ },
+ {
+  "file": "merge-quarantine.mjs",
+  "label": "4 s after the held process died (the TS daemon runs no periodic re-check of a restored latch, so any merge attempt is the next chance to lift it) the restored latch is still listed"
+ },
+ {
+  "file": "merge-quarantine.mjs",
+  "label": "the manager's settle note says the batch landed nothing, states main may already be at the target, and lists both candidates, in the order the batch was given them, as not started with that reason"
+ },
+ {
+  "file": "merge-quarantine.mjs",
+  "label": "the manager's settle note says the batch landed nothing, names the candidate's unconfirmed kill as the reason, and counts both candidates as not started"
+ },
+ {
+  "file": "merge-quarantine.mjs",
+  "label": "the candidates are listed in the order the batch was given them: the first, whose commit was killed, names that commit, and the second carries the abort reason and is not started"
+ }
+]

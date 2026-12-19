@@ -1,0 +1,134 @@
+[
+ {
+  "id": "m2303-a-replayed-finalize-files-a-second-merge-done",
+  "firstPass": "killed",
+  "scenario": "db-a-a-landed-worker-confirmed-again-files-no-second-merge-done",
+  "check": "and the worker still has one merge_done event -- expected 1 got 2",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "and the worker still has one merge_done event -- expected 1 got 2",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "and the worker still has one merge_done event -- expected 1 got 2",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "f4799e3cfbf94a5da89bd5d8aa55ee15f0500bf2",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T01:39:10.172Z"
+ },
+ {
+  "id": "m2304-the-merge-done-event-names-no-landed-commit",
+  "firstPass": "killed",
+  "scenario": "db-a-a-batch-landing-files-one-merge-done-per-worker-and-confirming-a-landed-one-again-adds-none",
+  "check": "each event names the commit the batch landed for that worker -- expected [\"55c8cc396d004cc219ea6a02b0cadd99474b4dfe\",\"898a4bb177242077c0b3532aa57ae99af4b6f4ef\"] got [null,null]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "each event names the commit the batch landed for that worker -- expected [\"85bd2dd0853be392ff8404c09dd52f66b6d74820\",\"c4abe46f88c17c4da95e32481d19b143288db7fe\"] got [null,null]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "each event names the commit the batch landed for that worker -- expected [\"d07a5942a38c68054aeec061d17d9992efe26f3a\",\"495ee2588598f66690b384490191ec8a971a3a75\"] got [null,null]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "f4799e3cfbf94a5da89bd5d8aa55ee15f0500bf2",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T01:39:10.172Z"
+ },
+ {
+  "id": "m2305-the-merge-done-event-carries-no-task",
+  "firstPass": "killed",
+  "scenario": "db-a-a-landed-worker-confirmed-again-files-no-second-merge-done",
+  "check": "the landing files one merge_done event naming the worker's task -- expected [1,\"6bf7b2ff-9cc5-4084-ba32-093320223cb5\"] got [1,null]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the landing files one merge_done event naming the worker's task -- expected [1,\"54d2ae97-5542-4f20-b145-2f41bbbfc184\"] got [1,null]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the landing files one merge_done event naming the worker's task -- expected [1,\"370b21fa-a8eb-4c11-94a2-a78126771783\"] got [1,null]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "f4799e3cfbf94a5da89bd5d8aa55ee15f0500bf2",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T01:39:10.172Z"
+ }
+]

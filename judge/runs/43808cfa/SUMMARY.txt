@@ -1,0 +1,123 @@
+Card 43808cfa: the Claude usage-file writers and the rate-limit resume watcher. Every log below is a judgebox run (box.sh -> gated-run --remote, scrubbed), read to its EXIT= line.
+
+WHAT LANDED (code tip ef4a9562e)
+- loom-engine::claude_usage (ClaudeUsageFile, Snapshot, Hold, near_usage_limit): record, clear, the bounded read, is_limited / retry_after_ms / is_hold_armed.
+- crates/loom/src/usage.rs reads through it (the gate is unchanged except for the bounded read).
+- crates/loom/src/rate_limit: RateLimitWatcher (tick + run), RateLimitHost trait, bail_episode. UNWIRED: nothing in main.rs, orchestration.rs or gateway lib.rs calls them.
+- Sibling cards: 4deac1f1 (StopFailure producer, decideRateLimitPark/handleRateLimitedCap, PTY resume_after_rate_limit, a real RateLimitHost, boot wiring of the watcher, POST /api/usage/clear-hold and POST /api/sessions/{id}/rate-limit/clear) and 3444445e (UsageStatusPoller + GET /api/usage/limits, which serves usageHoldArmed from Snapshot::is_hold_armed). Until 4deac1f1 lands, nothing in production calls `record`.
+
+DECISION VERDICTS
+- 2110726d (a known reset is never capped back to the recency window): KEEP, now anchored in claude_usage.rs.
+- sha:6198ae6a (the bail never touches the host's in-memory rate-limited flag): KEEP, anchored in rate_limit/bail.rs; the host trait has no such method.
+- 9edfc663 style (a tick that dies must not end the ticker): KEEP, one task per pass, tested by a_pass_that_panics_does_not_end_the_ticker.
+- dfef375f / 33d5aef1 / 902d089f (episode events, cap-queue drain): KEEP as behaviour; ported as the same event kinds and detail keys.
+- TS fixed `<path>.tmp` name and non-atomic read-modify-write: OBSOLETE; unique temp (write_file_atomic) under one process-wide lock.
+
+INTENTIONAL DEVIATIONS FROM TS (Lead rulings, gen 574)
+1. A record that exists but is a directory/FIFO/socket/device, is over 64 KiB, or cannot be read for a reason other than NotFound HOLDS (limited and armed). TS reads it as empty. Existing test usage::tests::an_unreadable_record_is_not_limited_a_directory_at_the_path_a_bom_and_crlf_included asserted the old directory-reads-empty behaviour; it is split: its BOM/CRLF half is kept as an_unparsable_record_is_not_limited_a_bom_included_and_crlf_is_json_whitespace and the directory half is replaced by a_record_that_cannot_be_read_within_bounds_holds_the_gate_a_directory_and_an_oversize_file (the only edit to an existing test).
+2. (mostly TS parity; corrected in the fix round) TS `clearClaudeRateLimit` is `rmSync(path, {force})` on the record and on `<path>.tmp`: it also throws on a directory (swallowed), unlinks a FIFO, and removes the `.tmp`. What differs here: the directory refusal is an Err the caller can surface (TS swallowed it), and the result is the RECORD's alone (a legacy `.tmp` that cannot be removed is logged).
+3. record starts from an empty record when the old one is an array (TS spread an array into index keys); an unknown member of an object record is kept in its place like TS.
+4. The route/producer halves (see sibling cards) are not ported here.
+5. (fix round R1) `record` over a record that EXISTS but cannot be read returns that read error and writes nothing. TS read it as empty and wrote over it, dropping a known reset (the gate would open early = spend). A directory, FIFO or oversize file in the way is still replaced.
+6. (fix round R4, final round M1) Windows only: a SYMLINK or mount point at the record path is held (Snapshot::Held(Hold::Symlink)), where Node follows it. It closes the pipe-via-symlink hang without unsafe. Only `FileType::is_symlink` (name-surrogate reparse tags) is held, so OneDrive/cloud placeholders and dedup files read normally; a dangling symlink is held (TS: missing). Named gap: a link in an ANCESTOR directory of the path is not checked (a hang at worst; it needs write access to the home, the trust level of writing the record).
+7. (final round) `record` also refuses over a held SYMLINK (Windows), writing nothing, so a link whose target carries a future reset never loses it. RESIDUAL: an OVERSIZE file in the way is still replaced, and a reset inside it is lost (it cannot be read within bounds).
+8. (final round) `record` range-checks `now_ms` like the reset: beyond +-8.64e15 ms is an InvalidInput Err (TS: toISOString throws).
+Not changed: a hit with no reset keeps the old reset; every hit overwrites lastRateLimitAt; the file text is JSON.stringify(state,null,2) with no trailing newline.
+
+LEGS (judgebox, Linux; rustc 1.99.0)
+test-engine-green-7407.txt       7407...   EXIT=0  loom-engine claude_usage: 30 passed (FIFO, symlink, unreadable-path, directory, oversize all run on Linux)
+test-loom-green-7407.txt         7407...   EXIT=101  loom rate_limit:: usage::  2 FAILED, both my tests: the ticker tests seeded dates already past by the real clock, so the session bailed on pass 1 (a_pass_that_panics..., the_ticker_repeats...). Fixed in 3ed9cb9 by seeding a time that never comes.
+test-loom-green-3ed9cb9.txt      3ed9cb9   EXIT=0  34 passed
+fmt-3ed9cb9.txt                  3ed9cb9   EXIT=1  five wraps in rate_limit/{bail,tests,watcher}.rs (RED); fixed by ef4a956
+fmt-green-ef4a956.txt            ef4a956   EXIT=0
+clippy-ef4a956.txt               ef4a956   EXIT=0  cargo clippy --workspace --all-targets -- -D warnings
+xtask-ef4a956.txt                ef4a956   EXIT=0  cargo xtask ci
+test-workspace-1-ef4a956.txt     ef4a956   EXIT=0  cargo test --workspace, LOOM_TEST_NO_SKIP=1: 5229 passed, 0 failed
+test-workspace-2-ef4a956.txt     ef4a956   EXIT=0  the same again: 5229 passed, 0 failed
+df-r1.txt / df-r3.txt: box disk 73% / 83% (under the 90% line; this card's three round directories were removed afterwards).
+
+MUTANTS (mutants/mutant-<id>.txt, all against 3ed9cb9, each log ends TREE AFTER with GIT-DIFF-LINES=0; "own" = the assertion that fired is about the mutated behaviour, tests.rs line)
+e1 reset-dropped            a hit with no reset drops the known reset         own: claude_usage/tests.rs:57 (and :133)
+e2 no-lock                  record without the process-wide lock               own: tests.rs:133 concurrent_records_never_lose_a_reset (a bounded trial of 150 rounds, not a proof; it fired in round 2)
+e3 legacy-tmp-kept          clear skips the legacy .tmp                        own: tests.rs:148, :178
+e4b oversize-read-whole     all three size checks off                          own: tests.rs:223, :232   (the first try, e4 = MAX raised to u64::MAX/2, ABORTED on the test's own 9e18-byte allocation: a premise failure, not a kill; its log is kept as mutant-e4-no-size-bound.txt and NOT counted)
+e5 fifo-blocking-open       no type pre-check AND no O_NONBLOCK                own: tests.rs:247 (the read blocked, 20 s timeout). Either defence alone is NOT killable: with only one removed the other still holds, so they are redundant by design.
+e6 unreadable-as-missing    a metadata error other than NotFound reads Missing own: tests.rs:268
+e7 held-not-limited         a held record is not limited                       own: tests.rs:274, :232 (and the loom usage held test)
+e8 corrupt-not-armed        a corrupt record is not armed                      own: tests.rs:295
+e9 passed-reset-retries     a passed reset still gives a retry-after           own: tests.rs:314, :346
+e10 clear-recursive         clear removes a directory tree                     own: tests.rs:166, :177
+w1 resumes-early            a parked session resumes before its reset          own: rate_limit/tests.rs:267 (also :356 and the ticker test as side effects)
+w2 latch-kept               the watcher does not clear the latch               own: tests.rs:215, :237
+w3 bail-no-marker           the bail does not set bailedAt                     own: tests.rs:293
+w4 reset-before-deadline    a passed reset beats a passed deadline             own: tests.rs:287
+w5 deadline-cleared-on-resume  the resume drops the episode deadline           own: tests.rs:214 (the panic test also fails, as a side effect)
+w6 resume-before-clear      the turn is re-submitted before the park/latch clear  own: tests.rs:236
+w7 succeed-keeps-breaker    a recovered episode keeps its re-cap count         own: tests.rs:321
+w8 no-interval              the ticker sleeps interval/100                     own: tests.rs:393 (two passes 2.4 ms apart)
+w9 inline-tick              a pass runs inline, so a panic ends the ticker     own: tests.rs:149/:409 (no pass ran after the panic; a 30 s timeout assertion, not an assertion on the loop's exit value)
+w10 no-drain                a resumed manager's cap-queue is not drained       own: tests.rs:247
+w11 junk-time-passes        an unparsable time counts as reached               own: tests.rs:356
+Line numbers are those of 3ed9cb9; ef4a956 only re-wrapped lines in rate_limit/*.rs, so the watcher/bail patches' hunks now apply at a small offset.
+RED-on-old-code: the new tests have no old code to run against (the module is new); the mutants above are the known-bad versions. The edited usage test is red for e7 and for any version of usage.rs that reads the file whole.
+
+FIX ROUND (RPR ece38af0 items 1-8, CR dccdfbab R1-R5; code tip e76562a1a)
+- RPR1 `run` now waits one interval before its FIRST pass (TS setInterval). Boot consequence: a session already in an episode at boot waits one interval (default 60 s, `watchers.rateLimitWatchMs`) for its first look; the sibling tickers in main.rs follow the same rule. Pinned by the_first_pass_comes_one_interval_after_the_start_... (lower bound on the first pass's time); mutant n9.
+- RPR2 the cadence test's `task.await` is under a 30 s timeout and the sleep-and-recount is gone.
+- RPR3 opening_a_fifo_returns_without_a_writer (cfg(unix)) calls `open_nonblocking` on a FIFO with no writer; mutant n8 (O_NONBLOCK removed, pre-check kept) dies at it alone.
+- RPR4 a held read logs one `warn` naming the Hold kind (never content): once per kind, again after a good read. `new_hold` is the decision, tested; mutants n6, n7.
+- RPR5 the parse-gap doc is back (claude_usage.rs `stamp`, pointed to from usage.rs), updated for the numeric `record`.
+- RPR6 deviation 2 reworded above. The `ClaudeUsage` gate itself (usage.rs) is unwired: it goes live with card 0cce76a6 (the wake and schedule tickers); the watcher with card 4deac1f1.
+- RPR7 NOT fixed, named: the rate_limit tests' temp home can outlive a test on Windows, because the Store's SQLite thread closes the database after the test's `Home` has tried to remove the directory (the removal error is swallowed). The box's Linux runs are unaffected. A fix needs an async close in every test (Store::close), not a drop-order change.
+- RPR8 crates/loom/tests/boot_order.rs: `AtomicBool` is no longer imported at the top (it was used only in a cfg(unix) test); the Windows clippy failure is gone (checked with cargo check --all-targets on Windows; clippy itself ran only on the box).
+- CR R1 `record` over a record that cannot be READ returns that read error and writes nothing (it used to start from an empty map, dropping a known reset). A directory, FIFO or oversize file in the way is still replaced. Tests a_record_over_a_file_that_cannot_be_read_is_refused_and_the_known_reset_survives (cfg(unix); needs a non-root user, asserted in the test), a_record_replaces_a_fifo_in_the_way, a_record_replaces_an_oversize_file_in_the_way; mutants n1, n11.
+- CR R2 `record(now_ms, resets_at_seconds)` takes numbers and formats them with `iso_from_millis` (moved from loom-store into loom_contract::iso_date, which loom-store re-exports; a year outside 0..=9999 is written `+YYYYYY`/`-YYYYYY`, as toISOString does and parse_iso_ms reads). A non-finite reset is ignored (TS), a reset beyond the time range is an InvalidInput Err (TS: toISOString throws). Mutants n2, n3, n4.
+- CR R3 `RateLimitHost::resume_after_rate_limit` is documented as "must return promptly"; `run` selects on `cancel` for the sleep AND for the pass, and aborts a hung pass. a_stop_interrupts_a_pass_that_is_hung_in_the_host uses a never-resolving fake; mutant n10. Consequence, named: an aborted pass can stop between the store writes of one resume or bail (park cleared, event not yet filed); the writes are separate statements, as in TS. REVISED in the final round: a stop lets the session the pass is on finish for up to STOP_GRACE (5 s), starts no further session (`tick` checks the stop before each one), and only then aborts a pass still running. TS's synchronous tick could be split only by a crash; now only the ONE session whose host call is hung past the grace can be split. If one is, the two effects are: a spurious `rate_limit_recovered` on the next pass (the park was cleared, the stamp was not) and one missed `record_rate_limit_resume`.
+- CR R4 Windows: `std` reports a named pipe as a regular file, so a symlink at the record path that resolves to a pipe would pass the type check and block `read_to_end`. Closed without unsafe: on Windows a reparse point at the path (a symlink, which TS follows) is HELD, checked with `symlink_metadata`'s file attributes. A dangling Windows symlink is held too (TS: missing). Test a_symlink_at_the_path_is_held_on_windows_even_when_it_points_at_a_regular_file (cfg(windows); needs the symlink privilege, which a GitHub windows runner has) is in windows-cargo-request-r2.json with expectOses ["windows"]. The Windows branch was first checked only by the Windows run; the final-round line (is_symlink) has its own Windows mutant, o5, KILLED (see the final round). A junction cannot point at a file, so it is not a pipe vector. (Final round: the check is now `symlink_metadata(..).file_type().is_symlink()`, see deviation 6; its Windows mutant is mutants/o5-windows-symlink-not-held.patch.)
+- CR R5 `clear` returns the record's result; a legacy `.tmp` that fails (a directory, say) is logged. Test clear_reports_the_record_removed_when_only_the_legacy_temp_cannot_be_removed; mutant n5.
+Fix-round legs (judgebox, Linux, one at a time; df 81% before): fmt-a46891c.txt EXIT=1 (RED: a missing space in the record calls and two long asserts, my edit slip) -> fmt-green-e76562a.txt EXIT=0; clippy-e76562a.txt EXIT=0; xtask-e76562a.txt EXIT=0; test-engine-e76562a.txt 39 passed (loom-engine claude_usage); test-loom-e76562a.txt 35 passed (rate_limit:: usage::); test-contract-e76562a.txt 5 passed (iso_date); test-store-e76562a.txt 43 passed (time); test-workspace-1/2-e76562a.txt EXIT=0, 5240 passed, 0 failed each (LOOM_TEST_NO_SKIP=1).
+Fix-round mutants (mutants/mutant-n*.txt, GIT-DIFF-LINES=0 in each; the line is the mutated behaviour's own assertion):
+n1 unreadable-overwritten (R1)      tests.rs:406 the refused record was Ok
+n2 reset-seconds-as-ms (R2)         tests.rs:39 exact record text (and 4 more)
+n3 out-of-range-accepted (R2)       tests.rs:374 unwrap_err on Ok
+n4 nonfinite-recorded (R2)          tests.rs:364 the NaN reset replaced the known one
+n5 clear-returns-legacy-error (R5)  tests.rs:435 clear returned the .tmp's error
+n6 hold-always-named (RPR4)         tests.rs:447 the same hold named again
+n7 hold-never-forgotten (RPR4)      tests.rs:450 not named afresh after a good read
+n8 fifo-open-blocking-only (RPR3)   tests.rs:465 the open of a FIFO blocked (20 s)
+n9 first-pass-at-once (RPR1)        rate_limit/tests.rs:415 first pass 500 us after the start
+n10 stop-does-not-interrupt (R3)    rate_limit/tests.rs:435 the hung pass was not interrupted (30 s)
+n11 every-hold-refuses-a-record (R1) tests.rs:406, :416, :425 (a FIFO or an oversize file in the way is replaced)
+Carried to 4deac1f1 by the Lead: the producer must not swallow a `record` Err; the clear route must surface the directory-refusal text; ENOTDIR/EACCES clear failures and retry-after on a hold. The unconditional clear of the global record on a resume is TS parity (new card).
+The e*/w* mutant patches above ran against 3ed9cb9; their hunks are for that tree. The n1-n11 patches ran against e76562a1a (same source as a46891c8b).
+
+FINAL ROUND (code tip 50563035e; items 1-6 of the Lead's final-round list)
+- 1 Windows hold: `is_link` = `symlink_metadata(..).file_type().is_symlink()` (was the REPARSE_POINT attribute); Hold::Symlink; a dangling symlink still held. Named gap (module doc + deviation 6): an ancestor directory link is not checked.
+- 2 `record` refuses over Hold::Symlink (base_record), writes nothing; oversize still replaced (residual, deviation 7). Tests only_a_record_that_cannot_be_read_or_is_a_link_refuses_a_new_record (all platforms, on base_record) and a_dangling_symlink_is_held_on_windows_and_a_record_over_a_symlink_is_refused_and_its_target_untouched (Windows only).
+- 3 Stop grace: STOP_GRACE = 5 s; `run` -> `run_with_grace(interval, grace)` (the seam the tests shorten/lengthen). Tests a_stop_lets_a_pass_that_is_slow_but_finishing_complete_within_the_grace (slow fake released after the cancel; resume + stamp + event present) and a_stop_aborts_a_pass_that_is_hung_in_the_host_once_the_grace_is_over (never-resolving fake; its future's drop is the observed abort). The old test a_stop_interrupts_a_pass_that_is_hung_in_the_host was renamed to the latter (same scenario, now also asserts the abort).
+- 4 `record` range-checks now_ms (iso_in_range, shared with the reset): test a_hit_beyond_the_time_range_is_refused_and_the_record_is_left_as_it_was.
+- 5 the Windows test uses loom_contract::test_support::link_file (loom-engine dev-dependency with test-support).
+- 6 deviations 5-8 above; loom-store time.rs `millis_from_iso` doc names the 4-digit-year limit.
+Legs (judgebox, Linux, rustc 1.99.0; df 81%): fmt-5056303.txt EXIT=0; clippy-5056303.txt EXIT=0; xtask-5056303.txt EXIT=0; test-engine-5056303.txt 41 passed (claude_usage); test-loom-5056303.txt 36 passed (rate_limit:: usage::); test-store-5056303.txt time tests ok; test-workspace-1-5056303.txt EXIT=0, 5250 passed, 0 failed (LOOM_TEST_NO_SKIP=1). test-workspace-2-5056303.txt is PARTIAL: the local wrapper was killed by the host's memory reaper mid-run (no EXIT line); it was rerun in full as test-workspace-2b-5056303.txt (below).
+Final-round mutants (mutants/mutant-o*.txt, each ends GIT-DIFF-LINES=0; the line is the mutated behaviour's own assertion):
+o1 symlink-overwritten (2)   base_record over Hold::Symlink starts empty      tests.rs:504 (is_err on Ok)
+o2 hit-unbounded (4)         record formats now_ms with no range check        tests.rs:521 (unwrap_err on Ok)
+o3 grace-removed (3)         a stop aborts the pass at once                    rate_limit/tests.rs:472 (the resume was cut: resumed empty)
+o4 abort-removed (3)         a stop waits the grace, then leaves the pass      rate_limit/tests.rs:457 (the hung pass was not aborted; 30 s timeout)
+o5 windows-symlink-not-held (1) is_link never true (`is_symlink() && false`): KILLED on Windows (run 49888625390, collected in w-o5/): a_symlink_at_the_path_is_held_on_windows_even_when_it_points_at_a_regular_file FAILED at claude_usage/tests.rs:479 and a_dangling_symlink_is_held_on_windows_and_a_record_over_a_symlink_is_refused_and_its_target_untouched FAILED at :492 (both the assert_eq that read() is Held(Symlink)); the control a_hit_beyond_the_time_range... passed. It still applies at the tip: claude_usage.rs c80f5049e..f28b82d7c is comment-only (checked by the Lead).
+Windows: windows-cargo-request-r4.json (packages loom-engine + loom, 8 expectTests incl. both Windows-only symlink tests under expectOses ["windows"], validateRequest: no errors) supersedes r3, which superseded r2. Not covered on Windows: a cloud-file placeholder / dedup file is not reproducible in a test, so "a non-symlink reparse point reads normally" rests on std's documented is_symlink semantics, not a test. Windows RESULTS (collected, Lead-pushed, GitHub-hosted runners): w-r3/ run 49888625299 (request r3, merge 68133c107) windows 7/7 expectTests ok, 72 passed 0 failed; linux ok 77 passed (the 2 Windows-only tests are expectOses windows, expected absent). w-o5/ run 49888625390 (the o5 mutant, windows only): KILLED, see o5. w-r4/ run 49898100919 (request r4, merge e050ac3af = rust-port 263f87e5a + f28b82d7c, the final tip) windows 8/8 expectTests ok, 73 passed 0 failed; linux ok 78 passed. Each w-*/SUMMARY.txt is collect.mjs's own, with the snapshot and tree checks.
+
+SMALL FINAL FIX (RPR a99367e0; code tip 3e6285f4b)
+- S1 `tick` returns its partial report when the stop is set, checked before each session, so a stop never begins another resume (no park clear, no latch clear, no submit, no stamp, no event for a session not yet reached); the first `select!` in `run_with_grace` is `biased;` with the stop first. Test a_stop_during_a_pass_starts_no_further_session_and_lets_the_one_in_flight_finish (two due sessions, the first slow: after cancel + release exactly one was resumed, the other's park, stamp and event are untouched). Mutant o6 (the per-session check dropped) dies at rate_limit/tests.rs:492 (two sessions resumed).
+- o7 (`biased;` removed) is NOT added: it cannot be killed. If the sleep wins the race with a stop that is already set, the spawned pass reads the episode list and then returns at the per-session check before it does anything observable (the host is not asked, nothing is written), so no test can tell a pass that never started from one that started and did nothing. `biased;` saves that spawn and read; the per-session check is what protects the spend.
+- N1 a pass that finishes within the grace has its outcome logged by the same match as the normal path (log_outcome), so a store error or a panic in that last pass is no longer dropped. Not unit-tested (a log line); named.
+- N2 the Windows NOT COVERED bullet is rewritten for r4. N3 claude_usage.rs: comment-only rewording (is_symlink holds every name-surrogate tag: symlinks, junctions/mount points, WSL and WCI links); no code in that file changed since 50563035e, so the o5 Windows mutant still applies.
+Legs (judgebox, Linux; all at 3e6285f4b): fmt-3e6285f.txt EXIT=0; clippy-3e6285f.txt EXIT=0; xtask-3e6285f.txt EXIT=0; test-loom-3e6285f.txt 37 passed (rate_limit:: usage::); test-engine-3e6285f.txt 41 passed (claude_usage); test-workspace-1-3e6285f.txt EXIT=0, 5251 passed, 0 failed (LOOM_TEST_NO_SKIP=1; one run, as asked). The earlier legs in this file ran at earlier tips.
+
+NOT COVERED (named gaps)
+- Atomicity of the record write (a reader never sees half a file) is write_file_atomic's own property (loom-contract tests); no test here fails if record() were a plain fs::write that creates the directory.
+- The cross-process race (two daemons on one home) is unguarded, as in TS.
+- Windows: covered by the Lead-pushed runs above (r4 at the final tip, 8/8 windows, plus the o5 mutant killed); this worker ran none itself. Older request files (first, r2, r3) are kept as history; r4 supersedes r3, r3 r2, r2 the first. The FIFO/symlink/ENOTDIR tests are cfg(unix) and run only on Linux. Still not covered on Windows: a cloud placeholder or dedup file (not reproducible in a test), and the ancestor-directory link gap (deviation 6).
+- Not wired: no daemon code constructs the watcher or ClaudeUsageFile writers (the Lead ruled out wiring edits); `GET /api/usage/limits` and both clear routes are the sibling cards.
+- The first ticker cadence check asserts a LOWER bound on the gap between passes (a mutant that sleeps less dies); no test bounds it from above.
+- Mutant hunks assume LF source; they were uploaded from the working tree.

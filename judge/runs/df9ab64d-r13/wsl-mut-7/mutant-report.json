@@ -1,0 +1,90 @@
+[
+ {
+  "id": "m3983-day-buckets-descending",
+  "firstPass": "killed",
+  "scenario": "rest-usage-history-buckets-by-day-keeps-a-thirty-day-window-and-the-tick-prunes-past-the-configured-retention",
+  "check": "(2) byDay is one bucket per day, ascending, the two samples of one day summed -- expected [{\"day\":\"2026-11-12\",\"samples\":1,\"inputTokens\":300,\"outputTokens\":30,\"costUsd\":1.5},{\"day\":\"2026-11-29\",\"samples\":1,\"inputTokens\":200,\"outputTokens\":20,\"costUsd\":1},{\"day\":\"2026-12-01\",\"sampl",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(2) byDay is one bucket per day, ascending, the two samples of one day summed -- expected [{\"day\":\"2026-11-12\",\"samples\":1,\"inputTokens\":300,\"outputTokens\":30,\"costUsd\":1.5},{\"day\":\"2026-11-29\",\"samples\":1,\"inputTokens\":200,\"outputTokens\":20,\"costUsd\":1},{\"day\":\"2026-12-01\",\"sampl",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(2) byDay is one bucket per day, ascending, the two samples of one day summed -- expected [{\"day\":\"2026-11-12\",\"samples\":1,\"inputTokens\":300,\"outputTokens\":30,\"costUsd\":1.5},{\"day\":\"2026-11-29\",\"samples\":1,\"inputTokens\":200,\"outputTokens\":20,\"costUsd\":1},{\"day\":\"2026-12-01\",\"sampl",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-02T03:30:47.888Z"
+ },
+ {
+  "id": "m3986-default-window-is-sixty-days",
+  "firstPass": "killed",
+  "scenario": "rest-usage-history-buckets-by-day-keeps-a-thirty-day-window-and-the-tick-prunes-past-the-configured-retention",
+  "check": "(1) the default window holds the four samples of the last thirty days, summed -- expected {\"samples\":4,\"inputTokens\":650,\"outputTokens\":65,\"costUsd\":3.25} got {\"samples\":5,\"inputTokens\":1050,\"outputTokens\":105,\"costUsd\":5.25}",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) the default window holds the four samples of the last thirty days, summed -- expected {\"samples\":4,\"inputTokens\":650,\"outputTokens\":65,\"costUsd\":3.25} got {\"samples\":5,\"inputTokens\":1050,\"outputTokens\":105,\"costUsd\":5.25}",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) the default window holds the four samples of the last thirty days, summed -- expected {\"samples\":4,\"inputTokens\":650,\"outputTokens\":65,\"costUsd\":3.25} got {\"samples\":5,\"inputTokens\":1050,\"outputTokens\":105,\"costUsd\":5.25}",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-02T03:30:47.888Z"
+ }
+]

@@ -1,0 +1,8 @@
+tests=2023 accepted=1980 refused=43 under src/**/tests/: 57/57 accepted
+  20  is gated by #[cfg(unix)] (cfg)
+  12  is gated by #[cfg(windows)] (cfg)
+  5  the file is gated by #[cfg(windows)] (cfg)
+  2  `mod posix` in lib.rs is gated by #[cfg(unix)] (cfg)
+  2  `mod procfs` in lib.rs is gated by #[cfg(unix)] (cfg)
+  1  is gated by #[cfg(not(windows))] (cfg)
+  1  is gated by #[cfg(target_os = "     ")] (cfg)

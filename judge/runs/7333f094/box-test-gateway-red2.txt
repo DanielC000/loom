@@ -1,0 +1,37 @@
+RAM-GATE FreePhysicalMemory=29617176KB min=524288KB waited=0s at 2026-12-19T04:30:21.140Z
+# source sha (git get-tar-commit-id of the uploaded archive): bc1b30f22eab3206b520c14f04ad8fe98663a502
+# leg: tests  args: 
+DISK-FREE-KB 149370696
+MEM MemAvailable: 11175812 kB
+   Compiling loom-fspath v0.0.0 (<home>/loom-judge/7333f094-r4/tree-tests/crates/loom-fspath)
+   Compiling loom-sqlite-handle v0.0.0 (<home>/loom-judge/7333f094-r4/tree-tests/crates/loom-sqlite-handle)
+   Compiling loom-pty v0.0.0 (<home>/loom-judge/7333f094-r4/tree-tests/crates/loom-pty)
+   Compiling loom-authz v0.0.0 (<home>/loom-judge/7333f094-r4/tree-tests/crates/loom-authz)
+   Compiling loom-contract v0.0.0 (<home>/loom-judge/7333f094-r4/tree-tests/crates/loom-contract)
+   Compiling loom-keys v0.0.0 (<home>/loom-judge/7333f094-r4/tree-tests/crates/loom-keys)
+   Compiling loom-store v0.0.0 (<home>/loom-judge/7333f094-r4/tree-tests/crates/loom-store)
+   Compiling loom-skills v0.0.0 (<home>/loom-judge/7333f094-r4/tree-tests/crates/loom-skills)
+   Compiling loom-setup-host v0.0.0 (<home>/loom-judge/7333f094-r4/tree-tests/crates/loom-setup-host)
+   Compiling loom-engine v0.0.0 (<home>/loom-judge/7333f094-r4/tree-tests/crates/loom-engine)
+   Compiling loom-mcp v0.0.0 (<home>/loom-judge/7333f094-r4/tree-tests/crates/loom-mcp)
+   Compiling loom-gateway v0.0.0 (<home>/loom-judge/7333f094-r4/tree-tests/crates/loom-gateway)
+error[E0277]: `secret::LoopbackSecret` doesn't implement `Debug`
+   --> crates/loom-gateway/src/secret.rs:350:65
+    |
+350 |         let error = LoopbackSecret::load_or_create(&home.key()).unwrap_err();
+    |                                                                 ^^^^^^^^^^ the trait `Debug` is not implemented for `secret::LoopbackSecret`
+    |
+note: required by a bound in `Result::<T, E>::unwrap_err`
+   --> /rustc/b940084d7eb6a299eb4bfeb8e34901bc051e7ac4/library/core/src/result.rs:1323:4
+help: consider annotating `secret::LoopbackSecret` with `#[derive(Debug)]`
+    |
+ 31 + #[derive(Debug)]
+ 32 | pub struct LoopbackSecret(Arc<str>);
+    |
+
+For more information about this error, try `rustc --explain E0277`.
+error: could not compile `loom-gateway` (lib test) due to 1 previous error
+warning: build failed, waiting for other jobs to finish...
+EXIT-tests=101
+EXIT=101
+EXIT=0

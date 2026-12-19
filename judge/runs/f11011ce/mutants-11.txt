@@ -1,0 +1,14 @@
+RAM-GATE FreePhysicalMemory=2211812KB min=524288KB waited=1s at 2026-12-08T20:02:33.357Z
+judgebox run, commit a7f91def83326a8a3b129cc19c06a58664379e81 tree 0552d654d9bbdbe842add521a22c53a78ad936d7 (card f11011ce, leg mutants-fix, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3400 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/f11011ce/mutants-fix.json m6565
+MEM MemAvailable: 11738088 kB
+== control (unmutated): loom lib a_fifo_that_appears_after_the_stat  ran=1 failed=0
+== m6565 the-skill-file-open-waits-for-a-writer  file=crates/loom/src/spawn/skill_scan.rs  filter=a_fifo_that_appears_after_the_stat
+-  options.custom_flags(libc::O_NONBLOCK);
++  options.custom_flags(0);
+m6565 KILLED ran=1 failed=1
+test spawn::skill_scan::tests::a_fifo_that_appears_after_the_stat_is_incomplete_and_never_blocks_the_open ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 248 filtered out; finished in 10.00s
+thread 'spawn::skill_scan::tests::a_fifo_that_appears_after_the_stat_is_incomplete_and_never_blocks_the_open' (622025) panicked at crates/loom/src/spawn/skill_scan/tests.rs:192:60:
+EXIT-mutants-fix=0
+EXIT=0

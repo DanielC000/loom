@@ -1,0 +1,15 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  merge-quarantine-boot-keeps-a-latch-armed-at-the-key-of-a-missing-repository-it-records-after-promoting-a-leftover-temp-file-of-it-over-three-boots  a latch of a repository that records the key of a missing repository W stays armed at W's key, listed under the same ids, on the boot and on two later boots, whether the record sits in a leftover temp file alone, in a temp file of a registered repository, in two sibling temp files recording two different missing repositories, or in a final file beside an unrelated temp file, and a clear of W is answered as held by the repository's latch  (25 checks, 4688ms)
+        x (promoted) the promoted final of the single temp file still records the missing repository's key, not its own, in the scalar field and in the list field -- expected ["/tmp/judge-r8-w1-oneTmp-h",["/tmp/judge-r8-w1-oneTmp-h"]] got ["/tmp/judge-r8-w1-oneTmp-h",null]
+        x (promoted, registered) the same holds for the registered repository -- expected ["/tmp/judge-r8-w1-registered-h",["/tmp/judge-r8-w1-registered-h"]] got ["/tmp/judge-r8-w1-registered-h",null]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 25 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:181489) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] merge-quarantine-boot-keeps-a-latch-armed-at-the-key-of-a-missing-repository-it-records-after-promoting-a-leftover-temp-file-of-it-over-three-boots: kept /tmp/judge-failures/merge-quarantine-boot-keeps-a-latch-armed-at-the-key-of-a-missing-repository-it--1795870714687.log
+
+EXIT=1

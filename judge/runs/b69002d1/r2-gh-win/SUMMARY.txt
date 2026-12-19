@@ -1,0 +1,15 @@
+sourceTree=dbdfb52f83145be144d8b81d111c0d185f444edb
+completeness=UNCHECKED, a --tree run has no request to plan from
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+windows-m00-control-identity	EXIT=0	image=win25-vs2026/20261129.326.1	git version 2.56.1.windows.1	node v22.23.5	pnpm 10.6.4	sourceTip=46633661e47b21246afb5c2b218ad0478824ca3f	run=47522528144.1
+windows-m4990-control-identity-task-claim-scenarios	EXIT=0	image=win25-vs2026/20261129.326.1	git version 2.56.1.windows.1	node v22.23.5	pnpm 10.6.4	sourceTip=46633661e47b21246afb5c2b218ad0478824ca3f	run=47522528144.1
+windows-m4991-restore-route-maps-no-claim-refusal-to-409	EXIT=0	image=win25-vs2026/20261129.326.1	git version 2.56.1.windows.1	node v22.23.5	pnpm 10.6.4	sourceTip=46633661e47b21246afb5c2b218ad0478824ca3f	run=47522528144.1
+windows-m4992-allow-superseded-lifts-the-task-claim	EXIT=0	image=win25-vs2026/20261129.326.1	git version 2.56.1.windows.1	node v22.23.5	pnpm 10.6.4	sourceTip=46633661e47b21246afb5c2b218ad0478824ca3f	run=47522528144.1
+windows-m4993-allow-superseded-lifts-the-claim-seen-by-seq	EXIT=0	image=win25-vs2026/20261129.326.1	git version 2.56.1.windows.1	node v22.23.5	pnpm 10.6.4	sourceTip=46633661e47b21246afb5c2b218ad0478824ca3f	run=47522528144.1
+windows-m4994-live-holder-reason-says-re-spawning	EXIT=0	image=win25-vs2026/20261129.326.1	git version 2.56.1.windows.1	node v22.23.5	pnpm 10.6.4	sourceTip=46633661e47b21246afb5c2b218ad0478824ca3f	run=47522528144.1
+windows-m4995-merge-in-flight-does-not-refuse-the-resume	EXIT=0	image=win25-vs2026/20261129.326.1	git version 2.56.1.windows.1	node v22.23.5	pnpm 10.6.4	sourceTip=46633661e47b21246afb5c2b218ad0478824ca3f	run=47522528144.1
+windows-m4996-merge-in-flight-reason-says-re-spawn	EXIT=0	image=win25-vs2026/20261129.326.1	git version 2.56.1.windows.1	node v22.23.5	pnpm 10.6.4	sourceTip=46633661e47b21246afb5c2b218ad0478824ca3f	run=47522528144.1
+windows-m4997-spawn-in-flight-does-not-refuse-the-resume	EXIT=0	image=win25-vs2026/20261129.326.1	git version 2.56.1.windows.1	node v22.23.5	pnpm 10.6.4	sourceTip=46633661e47b21246afb5c2b218ad0478824ca3f	run=47522528144.1
+windows-m4998-boot-fleet-resume-files-a-claim-refusal-as-a-failure	EXIT=0	image=win25-vs2026/20261129.326.1	git version 2.56.1.windows.1	node v22.23.5	pnpm 10.6.4	sourceTip=46633661e47b21246afb5c2b218ad0478824ca3f	run=47522528144.1
+windows-m4999-crash-recovery-counts-a-claim-refusal-as-a-failure	EXIT=0	image=win25-vs2026/20261129.326.1	git version 2.56.1.windows.1	node v22.23.5	pnpm 10.6.4	sourceTip=46633661e47b21246afb5c2b218ad0478824ca3f	run=47522528144.1
+windows-m5001-resuming-the-live-holder-is-not-a-no-op	EXIT=0	image=win25-vs2026/20261129.326.1	git version 2.56.1.windows.1	node v22.23.5	pnpm 10.6.4	sourceTip=46633661e47b21246afb5c2b218ad0478824ca3f	run=47522528144.1

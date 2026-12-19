@@ -1,0 +1,12 @@
+Round 36 item 3 (card 0676103d): does resumeFleetOnBoot (reference index.ts:1943, the daemon_restart boot) deliver a pending boot alert on its own?
+
+VERDICT: no. Premise refuted; folded into item 1. item 3 needed no mutant (m7228 and m7229, planned for it, were used for items 4 and 5 instead; see README.md).
+
+Reading, in this worktree's reference copy (packages/daemon/src):
+- resumeFleetOnBoot is the method at sessions/service.ts:8990 and ends before recoverCrashOrphanedWorkers at :9733. The pattern `deliverPendingBootAlerts|onOrchestrationMcpFirstSeen|MAINLINE_BOOT_ALERT|mainline-boot-alerted` over lines 8990-9732 has 0 hits. Control: the same pattern over lines 27200-27479, where the delivery callers live, has 14 hits (11 of them for the two names `deliverPendingBootAlerts|onOrchestrationMcpFirstSeen` alone; the four-term pattern counts the doc-comment and marker-key mentions too), so the pattern finds the target where it is present.
+- The callers of deliverPendingBootAlerts are the four service.ts sites (:27245 first-sight defer, :27291 and :27331 boot filings, :27470 onOrchestrationMcpFirstSeen); onOrchestrationMcpFirstSeen has one caller outside service.ts: gateway/server.ts:1090, `if (deps.pty.markMcpSeen(sessionId) === true) deps.sessions.onOrchestrationMcpFirstSeen?.(sessionId)`.
+- index.ts:1943 calls resumeFleetOnBoot and logs its result; it calls no alert delivery. A manager resumed there is delivered a pending boot alert only through the same chokepoint as any manager: its own first orchestration-MCP request (gateway/server.ts:1090 into service.ts:27470), or the immediate delivery of service.ts:27245 when it is live while the boot check files the notice.
+
+What round 36 pins instead:
+- b1-fsgit-r36-boot-alert-delivered-to-live-manager.mjs boots over a restart intent (the file resumeFleetOnBoot reads), so resumeFleetOnBoot resumes the manager; the notice reaches it by :27245 with no MCP call of the resumed engine (the check on the engine's own event record). Only a delivery by :27245 can put the text on that stdin (m7225 deletes it and is killed).
+- NOT pinned (named gap): the first-MCP-call delivery of a manager resumed by resumeFleetOnBoot (the first request of a resumed engine, :27470). Round 35's scenario pins that chokepoint for a freshly started manager (m7104, m7105); a resumed manager reaches it through the same gateway line, so a defect specific to the resume path would need its own scenario.

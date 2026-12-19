@@ -1,0 +1,76 @@
+RAM-GATE FreePhysicalMemory=13677196KB min=2621440KB waited=3s at 2026-12-10T06:46:35.634Z
+chunk 8/40: 32 of 1272 scenarios
+setup-home-templates-and-init
+db-legacy-connections-columns-migrate-in-place
+db-halted-recycle-a-live-channel-block-does-not-suppress-the-dead-channel-banner-after-the-predecessor-dies
+db-recycle-boot-a-silent-successor-with-a-resumable-predecessor-hands-the-fleet-back-and-nudges-it
+db-seeded-home-agents-are-found-by-an-id-marker-so-a-rename-never-seeds-a-second-copy
+db-a-manager-start-that-throws-leaves-an-exited-row-with-the-failed-start-error
+merge-solo-confirm-refuses-work-committed-after-the-review-until-it-is-re-reviewed
+skills-a-session-gets-its-own-copy-of-each-skill-so-removing-the-working-directory-copies-leaves-the-store-whole
+vault-commit-leaves-an-oversized-file-out-of-history-until-it-shrinks
+merge-solo-squash-keeps-a-configured-name-with-an-email-from-the-environment
+merge-batch-forfeits-a-clean-gate-when-main-advanced-during-it-and-keeps-the-batch-count
+vault-auto-committer-files-one-stale-lock-event-naming-the-project-when-an-old-index-lock-blocks-its-commit
+merge-quarantine-boot-lists-a-missing-repository-once-when-its-latch-and-a-torn-copy-of-the-same-latch-are-both-read
+idle-nudge-is-withheld-for-a-worker-whose-own-report-is-still-queued-for-the-manager
+mcp-manager-requests-list-filters-hides-consumed-and-never-consumes
+mcp-a-worker-that-committed-to-a-branch-of-its-own-is-warned-at-review-and-refused-at-confirm-while-a-normal-worker-lands
+mcp-project-update-warns-about-startup-prompts-naming-a-changed-project-name-or-repo-path
+mcp-companion-new-conversation-clears-a-session-scoped-authored-content-grant
+worker-resume-brings-a-stopped-worker-back-as-the-same-engine-session-and-files-the-lift-of-its-retirement-and-every-stop-retires-it-again
+pty-settings-file-carries-the-fixed-keys-and-the-role-scoped-ones
+pty-restart-resume-skips-malformed-cap-queued-entries-and-still-notes-the-rest
+pty-held-fyi-wakes-no-turn-and-rides-the-next-ordinary-turn-first-with-the-real-text-last-but-never-a-slash-command-turn
+rest-the-seeded-profiles-gate-the-platform-auditor-on-dev-mode-only
+rest-companion-status-of-a-disabled-companion-never-reads-alerting-or-home-refused-and-reads-both-again-when-re-enabled
+rest-busy-flag-rises-with-the-startup-turn-and-falls-on-its-stop
+rest-orchestration-events-read-filters-by-kind-across-managers-and-rejects-an-unknown-kind
+companion-media-and-git-levers
+e2e-archive-search-filters-server-side
+skills-user-skill-lifecycle
+orch-companion-memory
+rest-agent-crud
+ws-fleet-deltas
+
+(node:2952) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  setup-home-templates-and-init  the setup home is the reserved project, templates list their agents and board seed, init creates a project under the workspace, and apply seeds a project  (20 checks, 2019ms)
+PASS  db-legacy-connections-columns-migrate-in-place  a connections table without its oauth, project scope, ssh, plain-http and api-key-header columns opens in place: the old row keeps its name, host and sealed secret bytes, reads as a global non-oauth non-ssh row, an http host is flagged and not rewritten, and new scoped, header and plain-http rows work  (17 checks, 5902ms)
+PASS  db-halted-recycle-a-live-channel-block-does-not-suppress-the-dead-channel-banner-after-the-predecessor-dies  a halted successor refused while its predecessor is live files one live-channel blocked event and no banner, and after the predecessor is killed the next refusal files its own dead-channel event and stamps the banner, a further dead attempt files no third event, and the two channels together are two events  (13 checks, 11677ms)
+PASS  db-recycle-boot-a-silent-successor-with-a-resumable-predecessor-hands-the-fleet-back-and-nudges-it  a crash while a recycle's successor never started, the predecessor having an engine transcript, makes the next boot unlink and archive the successor, move the wake back, resume the predecessor, file one fleet-recovered event, clear the settle marker and deliver one recycle-failed nudge  (11 checks, 19104ms)
+PASS  db-seeded-home-agents-are-found-by-an-id-marker-so-a-rename-never-seeds-a-second-copy  the setup home's Workspace Auditor and Companion agents are seeded once and pinned in the database by id: another boot adds nothing, a renamed agent is not seeded again and stays the pinned one, a pre-marker install with two same-named agents pins the first and seeds no third and a later boot adopts nothing, and when the pinned agent is deleted a human's same-named agent is never adopted: a new one is seeded under a free name and the human's agent is left alone  (12 checks, 5740ms)
+PASS  db-a-manager-start-that-throws-leaves-an-exited-row-with-the-failed-start-error  starting a manager whose engine cannot be launched answers 500 and leaves exactly one exited row for the agent with the failed-start error, and the next start once the engine launches succeeds  (3 checks, 1907ms)
+PASS  merge-solo-confirm-refuses-work-committed-after-the-review-until-it-is-re-reviewed  a worker commit made after the manager's worker_merge review makes the confirm refuse with a re-review message before the gate runs and land nothing, a repeat confirm is refused again, and a fresh review lets the same confirm land both commits  (7 checks, 33516ms)
+PASS  skills-a-session-gets-its-own-copy-of-each-skill-so-removing-the-working-directory-copies-leaves-the-store-whole  the skill a plain session finds in its working directory is a real directory with a real SKILL.md (not a symlink or junction), and removing the directory's .claude/skills leaves the store copy in place and unchanged  (2 checks, 3262ms)
+PASS  vault-commit-leaves-an-oversized-file-out-of-history-until-it-shrinks  a vault write commits the small files but leaves a file above the default size limit untracked on disk, on the next write as well, and commits that file once it is below the limit  (5 checks, 2600ms)
+PASS  merge-solo-squash-keeps-a-configured-name-with-an-email-from-the-environment  a solo squash with the name in the repository config and the email only in the EMAIL variable lands under that name and that address, never under the fallback  (2 checks, 28131ms)
+        > callSettled b1-fsgit-r29-batch-retry.mjs:132<-runner.mjs:281 merge_batch: answered 12385ms
+PASS  merge-batch-forfeits-a-clean-gate-when-main-advanced-during-it-and-keeps-the-batch-count  a batch whose gate passed at once, with main advanced by someone else during it, lands nothing, and the settled op keeps its branch count and has no retry warning  (5 checks, 57450ms)
+PASS  vault-auto-committer-files-one-stale-lock-event-naming-the-project-when-an-old-index-lock-blocks-its-commit  the vault auto-committer of a project, started at boot, files a vault_index_lock_stale event naming the project, the repository and the lock path when its commit is blocked by an index lock older than the staleness threshold, files none before the lock exists, and files no second event for the same lock on a later retry  (8 checks, 31461ms)
+PASS  merge-quarantine-boot-lists-a-missing-repository-once-when-its-latch-and-a-torn-copy-of-the-same-latch-are-both-read  a latch of a repository that does not exist, filed at the key of a real registered repository, and a torn temp copy of the same latch are read at boot as ONE quarantine of the missing repository, listed once with the token of both files in no second item, on the boot and on two later boots, whichever file entered first  (6 checks, 5026ms)
+PASS  idle-nudge-is-withheld-for-a-worker-whose-own-report-is-still-queued-for-the-manager  a worker whose progress report sits in a busy manager's queue draws no idle nudge when its turn ends, while a sibling with no report of its own draws one in the same drain  (12 checks, 66582ms)
+PASS  mcp-manager-requests-list-filters-hides-consumed-and-never-consumes  requests_list is scoped to the caller's project with no projectId argument, filters by state and type, hides consumed rows unless asked, narrows to the caller's own agent with mine, and reading never changes a request's state  (20 checks, 17636ms)
+PASS  mcp-a-worker-that-committed-to-a-branch-of-its-own-is-warned-at-review-and-refused-at-confirm-while-a-normal-worker-lands  worker_merge names the branch the work is stranded on, its tip and its commit count in one warning and shows an empty diff, worker_merge_confirm refuses the empty merge with a reason naming that branch and a stranded merge_rejected event, leaving main, the assigned branch and the card untouched, and a worker on its assigned branch is reviewed without a warning and lands as one commit  (12 checks, 50928ms)
+PASS  mcp-project-update-warns-about-startup-prompts-naming-a-changed-project-name-or-repo-path  the Lead's project_update answers staleStartupPrompts flagging an agent whose prompt holds a /pickup line or a Projects/<name>/ path segment of the old name or the old repo path (naming the stale field and the agent) but not a prose mention or a clean prompt, warns nothing for a same-value or a superset rename, never edits a prompt, and the human PATCH route flags the same way  (17 checks, 7857ms)
+PASS  mcp-companion-new-conversation-clears-a-session-scoped-authored-content-grant  a session-scoped authored-content grant lets the companion author a card title before /new, and after /new the same authored title is refused again, no card is made, and a fresh grant followed by a cold propose and confirm still files one  (12 checks, 16530ms)
+PASS  worker-resume-brings-a-stopped-worker-back-as-the-same-engine-session-and-files-the-lift-of-its-retirement-and-every-stop-retires-it-again  worker_resume of a stopped worker answers resumed with wasRetired true, boots the engine on the same engine session id, answers the worktree and branch it had, delivers the given nudge and else the default one, un-archives it with no second session for the task and files worker_retirement_lifted, and a later worker_stop retires it again before a second resume lifts that too  (8 checks, 48955ms)
+PASS  pty-settings-file-carries-the-fixed-keys-and-the-role-scoped-ones  the settings file every engine is started with carries skipAutoPermissionPrompt, the auto-mode-setup skill switched off, includeCoAuthoredBy false and the resume thresholds in every role; disableSkillShellExecution is true exactly for the worker, Setup Assistant, Auditor, Workspace Auditor and assistant roles and absent for a plain session, a manager and the Lead; every hook group of every event is a command with a string, the session start, prompt, stop, tool and sub-agent events are present, and the tool group is a matcher beside a well-formed hooks array  (48 checks, 11462ms)
+PASS  pty-restart-resume-skips-malformed-cap-queued-entries-and-still-notes-the-rest  a restart intent whose cap-queued list is not an array, or mixes valid entries with a null, a string and an entry of the wrong shape, does not stop the resume: the manager with a non-array list gets no note, the one with the mixed list is told about its two valid entries only, and a manager later in the list still gets its own note  (4 checks, 39320ms)
+PASS  pty-held-fyi-wakes-no-turn-and-rides-the-next-ordinary-turn-first-with-the-real-text-last-but-never-a-slash-command-turn  the wake-parked idle notice of a worker whose turn ended is held on an idle manager and starts no turn, a slash command typed to the manager reaches it bare, and the next ordinary turn carries the notice in one block ahead of its own text  (11 checks, 36911ms)
+PASS  rest-the-seeded-profiles-gate-the-platform-auditor-on-dev-mode-only  without LOOM_DEV the profile list holds the Workspace Auditor and the Platform-lead rigs and not the Platform-audit one  (3 checks, 16ms)
+PASS  rest-companion-status-of-a-disabled-companion-never-reads-alerting-or-home-refused-and-reads-both-again-when-re-enabled  a companion that reached alerting after twenty turns without a reply and whose telegram home binding was PLANTED flagged non-private reads alerting and homeRouteRefused true, the same companion switched off by PUT enabled false is still listed with its turn counters and reads both false, and switched back on reads both true again  (10 checks, 20350ms)
+PASS  rest-busy-flag-rises-with-the-startup-turn-and-falls-on-its-stop  a session whose start-up prompt holds a turn open reads busy true while the turn runs, still captures its engine session id, and reads busy false after the turn's Stop  (4 checks, 15600ms)
+PASS  rest-orchestration-events-read-filters-by-kind-across-managers-and-rejects-an-unknown-kind  the events read with kinds returns only rows of those kinds across every manager, the managerId read keeps returning that manager's rows of every kind, no filter at all returns nothing, and one unknown kind in a list is a 400  (5 checks, 12605ms)
+PASS  companion-media-and-git-levers  send_media delivers only files inside the configured roots, git_commit commits the granted repo with the owner's own message, and git_push confirms first and publishes the branch to its remote  (24 checks, 28676ms)
+PASS  e2e-archive-search-filters-server-side  GET /api/projects/:id/archive?q= filters by agent name and id case-insensitively, reports the filtered total, treats % and _ literally, and a blank q is no filter  (13 checks, 10418ms)
+PASS  skills-user-skill-lifecycle  a user skill is created, read, edited and deleted, names are validated, and the bundled-only operations refuse it  (23 checks, 81ms)
+PASS  orch-companion-memory  a companion's durable memory writes, overwrites, lists, reads and removes entries in a store no other companion shares  (9 checks, 3480ms)
+PASS  rest-agent-crud  agent create/rename/duplicate-name/delete  (9 checks, 186ms)
+PASS  ws-fleet-deltas  /ws/fleet says hello then pushes session upserts as sessions start  (3 checks, 3249ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+32/32 scenarios green, 358 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+CHUNK 8/40 EXIT=0
+EXIT=0

@@ -1,0 +1,4 @@
+[
+  {"id":"m6085","name":"a-signalled-process-is-not-read-as-exited","file":"crates/loom-pty/src/sys.rs","old":"WaitForSingleObject(process.as_raw_handle(), 0) == WAIT_OBJECT_0","new":"false","crate":"loom-pty","filter":"sys::tests::a_process_that_exited_with_code_259_is_confirmed_dead"},
+  {"id":"m6086","name":"the-stat-opens-with-full-read-access","file":"crates/loom-pty/src/sys.rs","old":".access_mode(FILE_READ_ATTRIBUTES)","new":".access_mode(0x8000_0000)","crate":"loom-pty","filter":"sys::tests::a_file_held_open_with_no_sharing_can_still_be_statted"}
+]

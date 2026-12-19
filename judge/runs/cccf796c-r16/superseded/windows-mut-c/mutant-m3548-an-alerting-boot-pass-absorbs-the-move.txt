@@ -1,0 +1,16 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  db-mainline-boot-clean-boot-moves-the-watermark-and-the-next-landing-freezes-trust-once-and-a-move-made-while-down-is-alerted-once-and-re-detected-by-the-next-landing  a human commit made while the daemon is down is silent at boot and moves the watermark, the next landing files one trust-freeze event and one nudge, a move of main made while down files one boot event whose nudge reaches the live manager and leaves the watermark, the next landing re-detects it with one more event and nudge, and a further boot and landing add nothing  (17 checks, 139257ms)
+        x the boot does not advance the watermark, and the live manager got ONE nudge saying it was found at startup -- expected ["7428088bfdf4149ff24cbf36318641148d0ce233",1,true] got ["25de901eef3eaa94cd0abfca014d89007cc27dd6",1,true]
+        x the landing re-detects the same move: exactly ONE event with no source naming the same tip, a second nudge, the boot and freeze events still one each, and the watermark at the landed tip -- expected [1,true,2,1,1,"15e1395996b65ca17345e277a01bd09168d4fe22"] got [0,null,1,1,1,"15e1395996b65ca17345e277a01bd09168d4fe22"]
+        x a further boot and landing add no event of any of the three kinds and no nudge to the new engine -- expected [1,1,1,0] got [0,1,1,0]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 17 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:34956) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] db-mainline-boot-clean-boot-moves-the-watermark-and-the-next-landing-freezes-trust-once-and-a-move-made-while-down-is-alerted-once-and-re-detected-by-the-next-landing: kept <home>\AppData\Local\Temp\judge-failures\db-mainline-boot-clean-boot-moves-the-watermark-and-the-next-landing-freezes-tru-1796012337740.log
+
+EXIT=1

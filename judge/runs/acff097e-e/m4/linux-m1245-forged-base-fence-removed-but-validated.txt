@@ -1,0 +1,7 @@
+RAM-GATE MemAvailable=11002556KB min=2621440KB waited=0s at 2026-12-04T17:40:51.148Z
+OK   m1245-forged-base-fence-removed-but-validated  exit=0  (no-op rewrite: must stay green)  28s
+
+no-op mutant(s) whose paired mutant did not run and get killed: m1245-forged-base-fence-removed-but-validated -> m1227
+
+0/0 mutants killed (rule-3 confirmed); 1 no-op rewrite(s) 1 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=1

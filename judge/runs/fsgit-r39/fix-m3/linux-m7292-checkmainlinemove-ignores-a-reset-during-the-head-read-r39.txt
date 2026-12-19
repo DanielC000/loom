@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=11298572KB min=2621440KB waited=0s at 2026-12-13T11:02:07.993Z
+OK   m7292-checkmainlinemove-ignores-a-reset-during-the-head-read-r39  exit=1  killed (rule-3 confirmed) by boot-files-nothing-off-the-old-watermark-when-a-human-reset-is-answered-during-its-held-head-read: x the whole list of mainline events is exactly the reset's own -- expected [{"projectId":"d6aac88d-5f3d-4ceb-9c36-55fccda28fd5","repoKey":"primary","s  17s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

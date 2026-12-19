@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7998-skill-warning-carries-no-task-id-r25",
+  "firstPass": "killed",
+  "scenario": "db-a-worker-spawned-over-skills-with-permission-frontmatter-gets-one-warning-naming-exactly-those-skills-and-fields",
+  "check": "exactly one warning for the worker, filed under its manager and its task, naming its role and the scanned folder (TS PART2-1 to PART2-3) -- expected [1,\"3a1f3bdd-9589-41e8-a815-2a83eb280025\",\"439add9f-92d2-4842-85cc-b1a5517b61de\",\"worker\",\"<cwd>/.claude/skills\"] got [1,\"3a1f3bdd-9589-41e8-a815-2a83eb280025\",null,\"worker\",\"<cwd>/.claude/sk",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "exactly one warning for the worker, filed under its manager and its task, naming its role and the scanned folder (TS PART2-1 to PART2-3) -- expected [1,\"ae8ad127-d547-44c1-b3ac-a9461665b11e\",\"cf732f96-a745-496b-a2bd-e0640a1f7ead\",\"worker\",\"<cwd>/.claude/skills\"] got [1,\"ae8ad127-d547-44c1-b3ac-a9461665b11e\",null,\"worker\",\"<cwd>/.claude/sk",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "exactly one warning for the worker, filed under its manager and its task, naming its role and the scanned folder (TS PART2-1 to PART2-3) -- expected [1,\"75cb7a30-1305-4d0d-b056-25cfe4525740\",\"6f48f1d8-26d4-4c91-9c46-59b15298b627\",\"worker\",\"<cwd>/.claude/skills\"] got [1,\"75cb7a30-1305-4d0d-b056-25cfe4525740\",null,\"worker\",\"<cwd>/.claude/sk",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "03ff2e12e442d9f5313bb2a5b636fdb099a86b10",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-17T09:52:34.980Z"
+ }
+]

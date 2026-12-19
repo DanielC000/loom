@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m8061-source-daemon-asks-the-registry",
+  "firstPass": "killed",
+  "scenario": "rest-update-status-of-a-from-source-daemon-never-asks-the-registry",
+  "check": "a from-source daemon's status is packaged false with the installed version and nothing else -- expected {\"packaged\":false,\"channel\":\"stable\",\"installed\":\"0.32.0\",\"latest\":null,\"updateAvailable\":false,\"checkedAt\":null} got {\"packaged\":true,\"channel\":\"stable\",\"installed\":\"0.32.0\",\"latest\":\"99.0.0",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a from-source daemon's status is packaged false with the installed version and nothing else -- expected {\"packaged\":false,\"channel\":\"stable\",\"installed\":\"0.32.0\",\"latest\":null,\"updateAvailable\":false,\"checkedAt\":null} got {\"packaged\":true,\"channel\":\"stable\",\"installed\":\"0.32.0\",\"latest\":\"99.0.0",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a from-source daemon's status is packaged false with the installed version and nothing else -- expected {\"packaged\":false,\"channel\":\"stable\",\"installed\":\"0.32.0\",\"latest\":null,\"updateAvailable\":false,\"checkedAt\":null} got {\"packaged\":true,\"channel\":\"stable\",\"installed\":\"0.32.0\",\"latest\":\"99.0.0",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "8d40915cde7b633b992e92a7e3c048b520ee707b",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-17T09:44:16.160Z"
+ }
+]

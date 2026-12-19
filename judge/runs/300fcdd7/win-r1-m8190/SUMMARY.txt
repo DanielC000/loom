@@ -1,0 +1,17 @@
+sourceTree=7cfe6813d742b6b2f27a1e90b7793ee4363271b9
+snapshotTree=7c8038fb08b7e36ed89fdc60d82787b9e7d6f90c
+jobsPlanned=1
+mode=cargo
+tag=300fcdd7-r1-m8190
+oses=windows
+packages=loom
+locked=true
+testFilter=boot::pin_tests::home_guard::
+expectTests=boot::pin_tests::home_guard::a_held_lock_moved_along_with_a_retargeted_home_refuses_the_shared_guard_by_the_boots_pin
+expectOses=windows
+coverage=PARTIAL, the listed packages or filter only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+windows-cargo	EXIT=101	tests=5 passed, 2 failed, 0 ignored	failedTests=boot::pin_tests::home_guard::a_swap_to_another_plain_home_after_the_boot_refuses_the_shared_guard,boot::pin_tests::home_guard::a_held_lock_moved_along_with_a_retargeted_home_refuses_the_shared_guard_by_the_boots_pin	fileSymlink=ok	dirSymlink=ok	junction=ok	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=68ae8ea500406e3f73e81c88e3eb177ae5aace75	run=50048100887.1

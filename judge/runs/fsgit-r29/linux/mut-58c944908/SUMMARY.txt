@@ -1,0 +1,15 @@
+sourceTree=d9fa702064c5ceb13e1f7532d69726588b8dd1ae
+completeness=UNCHECKED, a --tree run has no request to plan from
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+linux-m00-control-identity	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=58c944908e80870f15ac88ab46b65e2e6846fb41	run=unset.unset
+linux-m6517-the-batch-lands-branches-in-the-order-they-were-given	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=58c944908e80870f15ac88ab46b65e2e6846fb41	run=unset.unset
+linux-m6518-the-batch-lands-a-branch-whose-commit-is-already-in-its-tree	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=58c944908e80870f15ac88ab46b65e2e6846fb41	run=unset.unset
+linux-m6519-the-batch-never-finds-a-test-file-to-retry	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=58c944908e80870f15ac88ab46b65e2e6846fb41	run=unset.unset
+linux-m6520-the-batch-records-its-retry-as-passed-whatever-it-did	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=58c944908e80870f15ac88ab46b65e2e6846fb41	run=unset.unset
+linux-m6521-the-batch-ignores-a-failed-resumed-step	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=58c944908e80870f15ac88ab46b65e2e6846fb41	run=unset.unset
+linux-m6522-the-batch-op-says-it-landed-after-a-forfeit	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=58c944908e80870f15ac88ab46b65e2e6846fb41	run=unset.unset
+linux-m6523-the-respawn-counts-a-branch-ahead-by-its-bare-name	EXIT=1	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=58c944908e80870f15ac88ab46b65e2e6846fb41	run=unset.unset
+linux-m6524-the-boot-sweep-scans-the-checked-out-branch	EXIT=1	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=58c944908e80870f15ac88ab46b65e2e6846fb41	run=unset.unset
+linux-m6525-control-identity-fsgit-r29-new-scenarios	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=58c944908e80870f15ac88ab46b65e2e6846fb41	run=unset.unset

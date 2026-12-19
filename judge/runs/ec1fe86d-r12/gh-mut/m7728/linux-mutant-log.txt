@@ -1,0 +1,17 @@
+judge: target=unset elements=2 daemon=/opt/hostedtoolcache/node/22.23.5/x64/bin/node <home>/work/loom/loom/packages/daemon/.judge-mutant-m7728-a-usage-cap-park-leaves-the-session-unparked/index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+FAIL  pty-usage-cap-park-holds-queued-messages-and-replays-the-killed-turn-before-them  a session parked by a usage cap while inside a turn keeps the two messages queued behind it and one sent while parked out of the engine until the resume, which types the killed turn again first and then the three in order, each once  (15 checks, 18845ms)
+        x a message sent while parked joins the held queue -- expected 3 got 2
+        x the killed turn is typed exactly twice, the second time by the resume -- 32 -1
+        x the queue is empty once they were typed -- expected 0 got 2
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 15 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:3745) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] pty-usage-cap-park-holds-queued-messages-and-replays-the-killed-turn-before-them: kept <home>/work/loom/loom/out-kept-failures-linux-m7728-a-usage-cap-park-leaves-the-session-unparked/pty-usage-cap-park-holds-queued-messages-and-replays-the-killed-turn-before-them-1797485489990.log
+
+EXIT=1

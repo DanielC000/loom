@@ -1,0 +1,249 @@
+   Compiling loom-contract v0.0.0 (<home>/loom-judge/r-7c4234d3-d21493-w/crates/loom-contract)
+   Compiling loom-authz v0.0.0 (<home>/loom-judge/r-7c4234d3-d21493-w/crates/loom-authz)
+   Compiling loom-store v0.0.0 (<home>/loom-judge/r-7c4234d3-d21493-w/crates/loom-store)
+   Compiling loom-keys v0.0.0 (<home>/loom-judge/r-7c4234d3-d21493-w/crates/loom-keys)
+   Compiling loom-mcp v0.0.0 (<home>/loom-judge/r-7c4234d3-d21493-w/crates/loom-mcp)
+   Compiling loom-gateway v0.0.0 (<home>/loom-judge/r-7c4234d3-d21493-w/crates/loom-gateway)
+warning: method `is_ip_failed_locked` is never used
+   --> crates/loom-gateway/src/rate_limit.rs:173:12
+    |
+138 | impl RemoteRateLimiter {
+    | ---------------------- method in this implementation
+...
+173 |     pub fn is_ip_failed_locked(&self, ip: &str) -> bool {
+    |            ^^^^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `loom-gateway` (lib) generated 1 warning
+warning: `loom-gateway` (lib test) generated 1 warning (1 duplicate)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.13s
+     Running unittests src/lib.rs (<home>/loom-judge/r-7c4234d3-d21493/mtarget/debug/deps/loom_gateway-7c6e936abfbb9968)
+
+running 181 tests
+test bearer::tests::a_credential_of_the_other_kind_is_refused_and_reads_no_row ... ok
+test bearer::tests::a_gateway_token_that_is_paused_or_revoked_is_invalid_like_any_other_refusal ... ok
+test api::tests::a_body_that_is_not_utf8_is_refused_when_decoding_changes_its_length_and_read_lossily_otherwise ... ok
+test api::tests::a_body_that_cannot_be_read_closes_the_connection_and_a_content_type_refusal_does_not ... ok
+test bearer::tests::a_valid_key_authenticates_after_one_read_of_the_row_named_by_the_token ... ok
+test bearer::tests::the_api_key_bearer_header_is_bearer_space_then_a_trimmed_non_empty_key ... ok
+test bearer::tests::a_store_error_is_a_500_for_both_kinds_while_a_malformed_token_is_still_a_401 ... ok
+test bearer::tests::a_wrong_secret_never_reveals_that_the_key_is_paused_and_a_status_outside_the_three_is_refused_as_revoked ... ok
+test bearer::tests::the_three_invalid_shapes_answer_with_byte_identical_401s_and_a_deactivated_key_with_a_403 ... ok
+test api::tests::the_test_seed_route_exists_only_in_test_mode_needs_the_secret_and_refuses_what_it_cannot_seed ... ok
+test api::tests::version_and_deploy_status_report_the_state_the_boot_gave ... ok
+test config_routes::tests::a_card_policy_written_with_card_ids_is_stored_with_the_full_ids ... ok
+test config_routes::tests::a_legacy_history_row_with_raw_secrets_is_masked_on_the_way_out ... ok
+test config_routes::tests::a_cadence_change_reaches_the_gate_owed_seam_and_an_unrelated_write_does_not ... ok
+test config_routes::tests::an_unknown_project_is_a_404_for_the_patch_and_the_history ... ok
+test config_routes::tests::an_invalid_patch_is_refused_and_writes_nothing ... ok
+test config_routes::tests::a_corrupt_stored_platform_config_is_a_409_and_nothing_is_written ... ok
+test config_routes::tests::a_failing_gate_owed_seam_rolls_the_config_write_back ... ok
+test config_routes::tests::a_malformed_json_body_is_the_fastify_400_for_both_patches ... ok
+test config_routes::tests::history_lists_each_change_newest_first_and_a_no_op_records_nothing ... ok
+test config_routes::tests::a_null_deletes_a_key_and_a_group_merges_field_by_field ... ok
+test config_routes::tests::dropping_a_column_re_keys_its_cards_to_the_landing_lane_in_the_same_write ... ok
+test error::tests::each_kind_maps_to_its_status ... ok
+test error::tests::each_refusal_code_has_its_own_status_and_an_unknown_one_is_a_conflict ... ok
+test fastify_json::tests::a_body_that_only_mentions_the_poisoned_names_is_accepted ... ok
+test config_routes::tests::history_masks_both_secrets_while_the_live_response_keeps_the_webhook_url ... ok
+test fastify_json::tests::a_leading_byte_order_mark_and_invalid_utf8_are_tolerated_the_way_node_does ... ok
+test fastify_json::tests::a_lone_surrogate_inside_an_object_key_is_replaced_too ... ok
+test fastify_json::tests::a_number_too_large_for_a_double_becomes_null_and_everything_else_is_untouched ... ok
+test fastify_json::tests::a_prototype_poisoned_body_is_refused_wherever_the_key_sits_and_however_it_is_spelled ... ok
+test fastify_json::tests::a_surrogate_escape_is_read_in_its_own_string_context ... ok
+test fastify_json::tests::an_unpaired_surrogate_escape_becomes_the_replacement_character_and_a_pair_is_kept ... ok
+test fastify_json::tests::only_a_token_of_the_json_number_grammar_is_rewritten_so_a_malformed_one_is_still_refused ... ok
+test fastify_json::tests::nesting_beyond_serde_jsons_limit_is_refused_a_named_deviation_from_node ... ok
+test config_routes::tests::the_resolved_view_has_the_reference_key_order ... ok
+test config_routes::tests::the_echo_check_runs_on_the_config_after_the_unset ... ok
+test fleet::tests::a_closed_socket_leaves_the_registry ... ok
+test config_routes::tests::the_override_and_the_resolved_view_come_from_one_read ... ok
+test fleet::tests::a_connection_over_the_cap_is_closed_with_1013_and_is_never_greeted ... ok
+test config_routes::tests::the_reads_need_no_credential_and_the_writes_need_the_secret_on_loopback ... ok
+test fleet::tests::a_foreign_origin_is_refused_at_the_upgrade_and_the_generic_subprotocol_is_the_only_one_echoed ... ok
+test config_routes::tests::the_body_is_read_as_the_reference_reads_it ... ok
+test fleet::tests::a_request_that_is_not_an_upgrade_is_a_404_with_no_body_and_a_head_is_the_references_500 ... ok
+test fleet::tests::a_new_socket_is_greeted_and_every_broadcast_reaches_every_socket_in_order ... ok
+test fleet::tests::an_event_frame_reaches_every_socket_whatever_it_subscribed_to ... ok
+test config_routes::tests::the_response_masks_session_env_and_a_masked_echo_is_refused_without_touching_the_secret ... ok
+test fleet::tests::the_65th_connection_is_refused_until_one_disconnects ... ok
+test fleet::tests::the_ceiling_is_a_strict_over_so_a_socket_exactly_at_it_still_receives ... ok
+test fleet::tests::the_slow_signal_is_set_when_the_socket_is_dropped_so_the_route_can_close_it ... ok
+test fleet::tests::an_upgrade_with_a_bad_key_or_version_is_a_400_in_html_that_closes_the_connection ... ok
+test guard::tests::a_host_is_loopback_only_when_its_parsed_hostname_is ... ok
+test guard::tests::a_log_line_passes_once_per_header_family_per_window ... ok
+test guard::tests::every_proxy_header_family_is_recognised_and_ordinary_headers_are_not ... ok
+test guard::tests::an_origin_must_parse_as_scheme_slash_slash_authority ... ok
+test guard::tests::leading_zero_and_file_spellings_are_refused ... ok
+test guard::tests::only_a_known_loopback_address_is_a_loopback_peer ... ok
+test config_routes::tests::the_response_carries_the_gate_command_warning_for_what_this_patch_wrote ... ok
+test hook::tests::a_consumer_that_panics_loses_that_hook_and_the_queue_keeps_draining ... ok
+test hook::tests::a_consumer_that_refuses_one_session_never_delays_the_hand_off_of_another ... ok
+test config_routes::tests::two_project_patches_of_different_keys_both_survive ... ok
+test config_routes::tests::two_platform_patches_of_different_keys_both_survive ... ok
+test hook::tests::a_body_without_a_session_or_a_hook_is_answered_ok_and_queues_nothing ... ok
+test hook::tests::a_session_that_floods_never_delays_the_refusal_of_anyone_but_itself ... ok
+test config_routes::tests::the_vault_rescan_runs_only_when_shared_vault_roots_changed ... ok
+test guard::tests::the_whole_guard_over_the_reference_table_for_a_human_route ... ok
+test hook::tests::discarding_at_shutdown_says_how_many_hooks_and_never_dropped_hooks_were_lost ... ok
+test hook::tests::a_peer_that_is_not_loopback_is_refused_before_the_token_is_read_and_queues_nothing ... ok
+test hook::tests::a_missing_wrong_or_malformed_token_is_refused_and_queues_nothing ... ok
+test hook::tests::the_hook_route_needs_no_loopback_secret_and_takes_a_valid_hook_without_one ... ok
+test hook::tests::the_rejection_log_passes_once_a_minute ... ok
+test hook::tests::the_token_comparison_goes_through_ct_eq_and_never_through_an_equality_operator ... ok
+test hook::tests::tokens_match_only_an_equal_non_empty_pair ... ok
+test hook_queue::tests::a_full_queue_drops_its_oldest_droppable_hook_and_keeps_the_survivors_in_order ... ok
+test hook::tests::a_real_hook_is_queued_whatever_its_text_spells_and_only_a_poisoned_key_is_refused ... ok
+test hook_queue::tests::a_globally_full_queue_takes_from_the_session_holding_the_most_entries ... ok
+test hook_queue::tests::a_full_queue_sheds_a_plain_tool_hook_before_a_watched_one ... ok
+test hook_queue::tests::a_hook_larger_than_its_session_budget_evicts_nothing ... ok
+test hook_queue::tests::a_hook_that_no_eviction_can_make_room_for_costs_nobody_else_a_hook ... ok
+test hook::tests::the_handler_answers_without_handing_anything_to_the_consumer_and_the_drain_hands_off_in_arrival_order ... ok
+test hook_queue::tests::a_globally_full_queue_with_nothing_droppable_anywhere_refuses_the_newcomer ... ok
+test hook_queue::tests::a_logged_session_id_is_cut_to_64_characters ... ok
+test hook_queue::tests::a_queue_full_of_never_dropped_hooks_refuses_a_never_dropped_hook_and_only_drops_a_droppable_one ... ok
+test hook_queue::tests::a_pre_tool_use_of_a_watched_tool_is_never_dropped_and_any_other_stays_droppable ... ok
+test hook_queue::tests::a_session_at_its_quota_of_never_dropped_hooks_cannot_make_another_session_lose_a_hook ... ok
+test hook_queue::tests::a_session_over_its_byte_budget_alone_drops_its_own_droppable_hook ... ok
+test hook_queue::tests::a_session_at_its_quota_evicts_only_its_own_oldest_droppable_hook ... ok
+test hook_queue::tests::a_tie_on_the_short_resource_goes_to_the_other_measure_then_to_the_smaller_session_id ... ok
+test hook_queue::tests::discarding_reports_how_many_hooks_and_how_many_never_dropped_ones_were_lost ... ok
+test hook_queue::tests::a_session_over_its_byte_budget_drops_its_own_droppable_bytes_and_the_global_budget_binds_the_whole_queue ... ok
+test hook_queue::tests::hooks_leave_the_queue_in_the_order_they_arrived ... ok
+test hook_queue::tests::exactly_the_six_state_bearing_hooks_are_never_dropped ... ok
+test hook_queue::tests::the_default_limits_are_the_documented_ones ... ok
+test hook_queue::tests::when_the_byte_budget_binds_the_session_holding_the_most_bytes_pays_not_the_one_with_the_most_entries ... ok
+test hook_queue::tests::overflow_warnings_are_written_once_a_window_however_many_hooks_overflow ... ok
+test project_patch::tests::a_session_env_rotation_merges_over_the_stored_value ... ok
+test project_patch::tests::a_write_and_an_unset_of_the_same_path_are_refused_whichever_order ... ok
+test project_patch::tests::a_dotted_session_env_key_is_new_only_when_it_is_not_already_stored ... ok
+test rate_limit::tests::a_fractional_limit_is_compared_as_a_number_like_the_reference ... ok
+test rate_limit::tests::a_hit_at_time_zero_counts_while_the_clock_is_still_inside_the_first_window ... ok
+test project_patch::tests::a_bare_body_is_the_config_and_a_wrapped_one_carries_it_in_config ... ok
+test rate_limit::tests::a_manual_clock_is_read_back_as_set ... ok
+test rate_limit::tests::a_refused_call_records_nothing_so_it_does_not_extend_the_window ... ok
+test project_patch::tests::the_advisory_covers_what_this_patch_wrote_and_a_newly_enabled_codescape ... ok
+test rate_limit::tests::a_window_refuses_past_the_limit_until_the_oldest_hit_leaves_and_the_edge_is_exact ... ok
+test rate_limit::tests::retry_after_is_whole_seconds_rounded_up_and_never_below_one ... ok
+test rate_limit::tests::the_key_cap_evicts_the_least_recently_touched_key_which_starts_a_fresh_window ... ok
+test rate_limit::tests::each_bucket_counts_on_its_own_and_a_token_has_its_own_budget ... ok
+test rate_limit::tests::the_key_for_an_address_folds_mapped_ipv4_and_groups_ipv6_by_its_64 ... ok
+test rate_limit::tests::the_proxy_class_shares_one_pre_auth_bucket_and_one_failure_bucket_of_thirty ... ok
+test remote_guard::tests::a_listener_marked_request_with_no_peer_and_no_wall_fails_closed ... ok
+test remote_guard::tests::a_remote_class_request_with_no_wall_is_refused_and_an_undeterminable_peer_keeps_its_old_answer ... ok
+test remote_guard::tests::a_forwarded_request_refused_at_tier_zero_gets_the_proxy_header_body ... ok
+test remote_guard::tests::a_remote_peer_may_present_only_a_configured_host_and_the_listeners_own_full_origin ... ok
+test remote_guard::tests::a_second_token_of_the_same_wall_has_its_own_budget ... ok
+test remote_guard::tests::a_store_error_is_a_500_that_counts_as_no_failure_and_a_missing_token_never_reads_the_store ... ok
+test fleet::tests::a_frame_over_the_payload_ceiling_ends_the_connection ... ok
+test remote_guard::tests::a_tier_one_route_needs_a_valid_gateway_token_and_every_failure_is_the_same_401 ... ok
+test remote_guard::tests::a_head_never_inherits_its_gets_remote_tier ... ok
+test remote_guard::tests::a_valid_bearer_never_rescues_an_undeterminable_peer_on_a_human_route ... ok
+test remote_guard::tests::a_verified_request_never_spends_the_ip_pre_auth_cap ... ok
+test remote_guard::tests::a_websocket_token_rides_the_subprotocol_or_the_query_and_the_bearer_header_wins_when_present ... ok
+test remote_guard::tests::a_route_not_on_the_remote_tier_list_is_refused_before_any_token_is_read_whatever_its_loopback_tier ... ok
+test remote_guard::tests::a_token_past_its_per_minute_cap_gets_a_429_with_the_seconds_to_wait_while_others_and_loopback_are_untouched ... ok
+test remote_guard::tests::a_tier_one_write_passes_a_remote_caller_with_a_token_and_needs_the_loopback_secret_otherwise ... ok
+test remote_guard::tests::an_ipv6_peer_is_throttled_by_its_64_and_a_neighbouring_64_is_not ... ok
+test remote_guard::tests::an_empty_query_token_is_no_credential_and_counts_no_failure ... ok
+test remote_guard::tests::an_absent_token_is_not_a_failure_a_success_does_not_reset_the_count_and_a_lone_bearer_subprotocol_is_one ... FAILED
+test hook::tests::the_body_is_read_the_way_fastify_reads_it ... ok
+test remote_guard::tests::only_a_presented_credential_that_fails_is_throttled_never_a_valid_one_and_a_success_resets_nothing ... ok
+test remote_guard::tests::with_the_trust_tier_wall_off_every_remote_class_request_is_refused_even_through_a_wall_and_with_a_valid_token ... ok
+test remote_guard::tests::the_proxy_listener_checks_its_own_host_and_origin_and_refuses_funnel_and_tier_zero ... ok
+test remote_tier::tests::the_matched_pattern_decides_never_the_request_path_and_the_wall_routes_are_websockets ... ok
+test remote_tier::tests::every_tier_one_row_is_a_registered_route_or_a_named_unported_one_and_never_both ... ok
+test secret::tests::a_second_boot_reuses_the_secret_instead_of_rotating_it ... ok
+test remote_tier::tests::the_config_gets_are_public_on_loopback_and_refused_remotely_and_only_two_heads_are_admitted ... ok
+test secret::tests::an_empty_file_is_replaced_by_a_real_secret ... ok
+test secret::tests::an_empty_file_that_was_world_readable_is_tightened_when_it_is_rewritten ... ok
+test remote_tier::tests::every_registered_row_is_tier_zero_remotely_unless_listed_and_a_head_never_inherits_its_gets_tier ... ok
+test secret::tests::the_secret_file_is_owner_only_not_world_readable ... ok
+test secret::tests::the_written_secret_matches_and_nothing_else_does ... ok
+test remote_guard::tests::without_a_bound_endpoint_no_remote_origin_matches_and_a_wildcard_bind_never_admits_its_own_literal ... ok
+test remote_guard::tests::forwarded_requests_share_one_failure_bucket_whatever_their_peer_address ... ok
+test tier::tests::a_public_api_write_cannot_be_registered - should panic ... ok
+test remote_guard::tests::the_proxy_class_shares_one_failure_bucket_so_no_address_is_keyed_and_a_valid_token_is_never_throttled ... ok
+test tier::tests::a_flag_gated_get_lists_its_head_and_both_are_refused_at_its_tier ... ok
+test tier::tests::a_head_probe_of_a_human_get_is_refused_like_the_get_and_a_public_head_answers ... ok
+test tier::tests::an_unlisted_path_under_the_daemons_prefixes_is_a_json_404_with_no_credential ... ok
+test tier::tests::the_scan_flags_a_direct_registration_and_ignores_the_tier_module ... ok
+test tier::tests::every_internal_route_but_the_hook_relay_is_human_tier_and_no_row_repeats ... ok
+test trust::tests::a_host_canonicalises_like_the_url_parser_and_an_ambiguous_one_is_refused ... ok
+test trust::tests::a_proxy_origin_is_allowed_when_absent_or_exactly_the_matched_entry ... ok
+test trust::tests::a_trusted_proxy_origin_is_scheme_host_port_only_https_unless_tailnet_and_never_loopback_or_wild ... ok
+test trust::tests::a_ws_token_rides_the_two_entry_subprotocol_by_prefix_and_a_lone_bearer_entry_is_rejected ... ok
+test trust::tests::remote_trust_is_live_for_a_non_loopback_bind_or_a_valid_proxy_configuration ... ok
+test trust::tests::the_class_follows_the_listener_then_the_peer_then_a_proxy_shaped_header ... ok
+test trust::tests::the_forbidden_allowed_hosts_are_caught_on_their_canonical_form ... ok
+test trust::tests::the_host_allowlist_is_the_bind_host_unless_all_interfaces_plus_the_allowed_hosts_and_drops_what_cannot_canonicalise ... ok
+test tier::tests::every_non_get_api_row_is_human_tier_except_the_references_key_authed_run_writes ... ok
+test trust::tests::the_proxy_host_must_equal_an_entry_with_the_entrys_default_port_and_nothing_else ... ok
+test tier::tests::json_answers_carry_the_charset_the_reference_sends ... ok
+test web::tests::a_request_path_that_could_leave_the_dist_or_names_a_dotfile_names_no_file ... ok
+test fleet::tests::client_frames_of_any_shape_are_read_and_ignored_and_the_socket_stays_open ... ok
+test tier::tests::a_method_a_route_does_not_answer_is_the_apps_json_404_and_is_never_guarded_first ... ok
+test tier::tests::the_table_is_exactly_the_routes_registered_and_the_test_routes_exist_only_when_asked_for ... ok
+test fleet::tests::a_frame_just_under_the_payload_ceiling_is_processed_and_the_socket_stays_open ... ok
+test web::tests::a_link_inside_the_dist_to_a_dotfile_or_a_dot_directory_is_not_served ... ok
+test web::tests::a_trailing_slash_on_a_file_is_the_shell_and_a_nul_byte_is_a_400 ... ok
+test web::tests::the_bundle_is_the_first_module_scripts_file_name ... ok
+test web::tests::the_daemons_own_prefixes_are_reserved_and_lookalikes_are_not ... ok
+test web::tests::a_link_that_leaves_the_dist_is_not_followed ... ok
+test web::tests::the_bundle_is_read_live_and_a_missing_shell_is_null ... ok
+test web::tests::content_types_follow_the_extension ... ok
+test web::tests::with_no_dist_the_root_is_a_json_404_and_the_api_still_answers ... ok
+test web::tests::files_and_the_shell_carry_caching_headers_and_a_current_copy_is_a_304 ... ok
+test web::tests::no_path_shape_reaches_a_file_outside_the_dist_or_a_dotfile ... ok
+test tier::tests::every_row_answers_what_its_tier_promises_to_a_caller_with_no_credential ... ok
+test web::tests::the_shell_an_asset_and_the_spa_fallback_are_served_and_the_daemons_prefixes_stay_json_404 ... ok
+test tier::tests::no_source_file_registers_a_route_outside_the_tier_module ... ok
+test fleet::tests::a_socket_that_never_reads_is_dropped_once_over_the_ceiling_having_overshot_it_by_at_most_one_frame ... ok
+test fleet::tests::a_client_that_never_reads_is_dropped_from_the_registry_and_its_connection_ends ... ok
+test fleet::tests::a_client_that_is_never_read_from_is_let_go_after_the_grace_with_no_close_frame_to_show_for_it ... ok
+
+failures:
+
+---- remote_guard::tests::an_absent_token_is_not_a_failure_a_success_does_not_reset_the_count_and_a_lone_bearer_subprotocol_is_one stdout ----
+
+thread 'remote_guard::tests::an_absent_token_is_not_a_failure_a_success_does_not_reset_the_count_and_a_lone_bearer_subprotocol_is_one' (931477) panicked at crates/loom-gateway/src/remote_guard.rs:817:9:
+assertion `left == right` failed: the success in between reset nothing
+  left: 401
+ right: 429
+
+
+failures:
+    remote_guard::tests::an_absent_token_is_not_a_failure_a_success_does_not_reset_the_count_and_a_lone_bearer_subprotocol_is_one
+
+test result: FAILED. 180 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.29s
+
+error: test failed, to rerun pass `-p loom-gateway --lib`
+     Running tests/gateway.rs (<home>/loom-judge/r-7c4234d3-d21493/mtarget/debug/deps/gateway-799490a3c5938fe6)
+
+running 11 tests
+test a_proxy_shaped_header_makes_a_loopback_request_remote_and_it_is_refused_with_the_reference_body ... ok
+test a_board_read_that_needs_an_unbuilt_feature_is_refused_not_guessed ... ok
+test a_project_id_the_caller_supplies_is_ignored_in_favour_of_the_sessions_own_project ... ok
+test a_tool_call_answers_plain_json_and_a_success_carries_no_is_error_key ... ok
+test an_mcp_call_needs_the_sessions_own_token_on_a_known_session ... ok
+test a_foreign_host_or_origin_is_refused_before_any_route_and_the_origin_check_comes_first ... ok
+test an_mcp_session_reads_only_its_own_projects_cards ... ok
+test the_public_reads_answer_from_the_fixture ... ok
+test host_and_origin_are_parsed_as_the_reference_parses_them ... ok
+test a_cross_site_fetch_without_an_origin_is_refused_on_api_routes_only ... ok
+test shutdown_needs_the_loopback_secret_and_then_stops_the_server ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+
+   Doc-tests loom_gateway
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: 1 target failed:
+    `-p loom-gateway --lib`
+patching file crates/loom-gateway/src/rate_limit.rs
+patching file crates/loom-gateway/src/remote_guard.rs
+Hunk #1 succeeded at 212 (offset 7 lines).

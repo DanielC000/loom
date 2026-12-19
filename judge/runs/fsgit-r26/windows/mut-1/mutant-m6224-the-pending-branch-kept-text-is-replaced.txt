@@ -1,0 +1,16 @@
+judge: target=unset elements=2 daemon=C:\Program Files\nodejs\node.exe <home>\.loom-worktrees\c36e8691-44d8-44ae-91ed-1bae3c632b33\rust-port\79193176150c\packages\daemon\.judge-mutant-m6224-the-pending-branch-kept-text-is-replaced\index.js
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+FAIL  merge-quarantine-clear-keeps-an-unmatched-corrupt-latch-file-the-other-repository-still-needs-and-says-the-cleared-one-will-not-re-divert  a clear by path of one of two registered repositories that both name an unmatched corrupt latch file keeps the file and says the cleared one will not re-divert, which a restart shows to be false  (6 checks, 7621ms)
+        x (clear A) the whole reason SAYS A will not re-divert (the daemon's text for a kept file, false in this state: see the restart check) -- expected "this identity's own quarantine is lifted and will NOT itself re-divert, but a latch file it referenced is still needed by 1 other claimant(s) that still structurally depend on it (<home>\\AppData\\Local\\Temp\\ljr-VcKdjr) — it stays on disk, and every one of THOSE claimants still dependin got "M6224 marker"
+PASS  merge-quarantine-clear-by-project-of-one-of-two-registered-repositories-naming-an-unmatched-corrupt-latch-file-keeps-the-file-for-the-other  a clear by project of one of two registered repositories that both name an unmatched corrupt latch file keeps the file, names the other as kept and says the cleared one will not re-divert, which a restart shows to be false  (5 checks, 10363ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+1/2 scenarios green, 11 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:32360) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] merge-quarantine-clear-keeps-an-unmatched-corrupt-latch-file-the-other-repository-still-needs-and-says-the-cleared-one-will-not-re-divert: kept <home>\AppData\Local\Temp\judge-failures\merge-quarantine-clear-keeps-an-unmatched-corrupt-latch-file-the-other-repositor-1796698029997.log
+
+EXIT=1

@@ -1,0 +1,14 @@
+# ec1fe86d round 15c (the composer-dirty-keys scenario made deterministic on Linux)
+
+Read from the hosted R15 Linux logs (mutants run 50481596892, pre-R15b tip 7121e9771; judge sha 06c2c075a): m8695 UNMUTATED-RED and m8697 UNCONFIRMED. Both come from ONE race in `scenarios/b1-pty-r17-composer-dirty-keys.mjs`, not from two.
+
+## The race, from the event timelines
+The scenario ordered "key, then Ctrl-C, then the message" by comparing the index of the engine's `ctrl-c-byte` EVENT with the index of the stdin CHUNK that holds the message text. On Linux the daemon releases the queued message the instant it processes the Ctrl-C, and the engine's reads can coalesce the two writes into one chunk. In the m8695 unmutated rule-3 run the log shows the chunk `"\u0003\u001b[200~[loom:from-manager]\nMSGESC-...\u001b[201~"` (Ctrl-C first, the message after it, in byte order, which is the right behaviour) logged BEFORE its `ctrl-c-byte` event; the chunk index was therefore smaller than the event index and `ctrlC < rawArrivalIndex(ev, tag)` read false: `got [0,true,false]` on a correct daemon. The same coalescing explains the m8697 rerun that failed at the arrow arm (`got [1,true,false]`: the message WAS delivered once, the order read wrong) while its first pass failed at the paste arm's held check; two mutated runs failing at different labels is why rule 3 reported UNCONFIRMED.
+
+The bareEscapes change of R15b does not touch this: the Esc was seen in the right place in those logs.
+
+## The fix
+The order is now read by byte position in the joined stdin of the engine's boot: the key (the first bare ESC for the Esc arm, the key bytes for the arrow arm, the pasted text for the paste arm), then the first `\x03`, then the message tag; the `ctrl-c-byte` event is still required to exist. A Ctrl-C and the message in one chunk keep their byte order, so the coalescing can no longer read as a violation, and a mutant that releases the message early still puts the message's bytes before the `\x03` (the m8695 mutated logs show `\u001b\u001b[200~[loom:from-manager]...\u0003`).
+
+## Runs at tip 60f121dea (Windows, local, gated-run)
+Unmutated, twice, green. m8695, m8696 and m8697 each killed by an assertion and rule-3 confirmed; control m8699 green (`mutants/`). (Superseded: the Linux verdicts came back, see `../ec1fe86d-r15b-mut/README.md`.) The Linux verdict was asked for in `../ec1fe86d-r15b/request-mutants-r15b.json` (m8695-m8697 are in it) and `request-scenarios-r15b.json` (the scenario is in it). The stability the Lead asked for on Linux: each of the three mutants runs the scenario unmutated twice in its rule-3 confirmation (six unmutated runs), the m00 control job once more, and the scenarios request once, so at least eight unmutated Linux runs of the scenario come back from the two requests; the requests have no repeat field, and a scenario id may not repeat inside one.

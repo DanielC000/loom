@@ -1,0 +1,10 @@
+--- a/crates/loom-store/src/session_lifecycle.rs
++++ b/crates/loom-store/src/session_lifecycle.rs
+@@ -317,7 +317,6 @@
+ /// The retirement's three writes inside a transaction the caller already holds (a guarded claim retires in the same job as its guard).
+ pub(crate) fn retire_recycle_successor(tx: &Connection, id: &str, event: &RetirementEvent) -> Result<Retirement, StoreError> {
+     // A retired successor never auto-resumes, so a park it inherited must not stay on the archived row (@decision be7cda6f).
+-    crate::session_limits::clear_rate_limit(tx, id)?;
+     crate::session_limits::clear_loop_breaker_state(tx, id)?;
+     let archived = archive_row(tx, id, &iso_now())?;
+     let resumability = write_resumability(tx, id, "dead")?;

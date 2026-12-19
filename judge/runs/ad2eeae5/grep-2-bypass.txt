@@ -1,0 +1,59 @@
+RAM-GATE FreePhysicalMemory=26021408KB min=524288KB waited=0s at 2026-12-19T17:24:30.053Z
+== 1. raw mutators in crates/loom-skills/src outside fs_guard.rs and tests (expect only inject/target.rs:79, the session working directory)
+crates/loom-skills/src/inject/target.rs:79:        std::fs::create_dir_all(&located.target_dir)?;
+== 1c. CONTROL: the same pattern on fs_guard.rs (known present)
+15
+== 1d. CONTROL: the same pattern on inject/target.rs (known present)
+1
+== 2. the same pattern in the other crates' non-test source that mention a skill path
+crates/loom/src/spawn/skill_scan.rs:218:    let mut options = fs::OpenOptions::new();
+crates/loom/src/spawn/skill_scan.rs:222:        use std::os::unix::fs::OpenOptionsExt;
+== 2c. CONTROL: a file that names both a raw mutator and 'skill' (gateway skills_routes tests, which the excludes would hide)
+2
+== 3. users of the store's path accessors outside crates/loom-skills/src
+crates/loom-engine/src/claude_config.rs:346:    let mcp_to_disable = discover_project_mcp_server_names(dir, ctx.dirs.home());
+crates/loom-store/src/db_thread.rs:140:        let path = lock.home().join(DB_FILE);
+== 3c. CONTROL: the same accessor pattern inside crates/loom-skills/src (known present)
+crates/loom-skills/src/fs_guard.rs:3
+crates/loom-skills/src/inject/place.rs:1
+crates/loom-skills/src/inject/released.rs:3
+crates/loom-skills/src/inject.rs:2
+crates/loom-skills/src/provenance.rs:2
+== 4. no Root impl for a bare path anywhere (expect none)
+(none)
+== 4c. CONTROL: the same grep for a Root impl that exists (expect 3: AssetRoot, UserRoot, HomeRoot)
+3
+== 4d. AssetRoot::new outside tests (expect exactly one: SkillStore::new in paths.rs)
+crates/loom-skills/src/fs_guard.rs:190:/// `SkillStore::new`, from the `assets` it was given (`AssetRoot::new(self.skills_dir())` would be the same bypass under another name), and
+crates/loom-skills/src/paths.rs:84:            assets: AssetRoot::new(assets),
+== 4f. public constructors in fs_guard.rs (expect none: HomeRoot::new and AssetRoot::new are pub(crate); UserRoot's tuple field is the named residual)
+(none)
+== 4g. CONTROL: the crate-private constructors in the same file (expect 2)
+2
+== 4h. the Root trait is sealed (expect the supertrait and three Sealed impls)
+174:pub trait Root: sealed::Sealed {
+208:impl sealed::Sealed for AssetRoot {}
+209:impl sealed::Sealed for UserRoot {}
+210:impl sealed::Sealed for HomeRoot {}
+== 4e. fs_guard write calls whose first argument is not self.home() (expect placement roots, UserRoot, the probe's HomeRoot, the bundled root)
+crates/loom-skills/src/inject/git_exclude.rs:34:        append_text(&UserRoot(common_dir.to_path_buf()), &["info", "exclude"], &format!("{prefix}{HEADER}\n{}\n", missing.
+crates/loom-skills/src/inject/place.rs:33:                remove_tree(&skills.root, &as_refs(&tmp_c))?;
+crates/loom-skills/src/inject/place.rs:35:            copy_tree(src, &skills.root, &as_refs(&tmp_c), true)?;
+crates/loom-skills/src/inject/place.rs:36:            remove_tree(&skills.root, &as_refs(&dest_c))?;
+crates/loom-skills/src/inject/place.rs:37:            rename(&skills.root, &as_refs(&tmp_c), &as_refs(&dest_c))
+crates/loom-skills/src/inject/place.rs:44:    let _ = remove_tree(&skills.root, &as_refs(&tmp_c));
+crates/loom-skills/src/inject/place.rs:54:        match write_atomic(&skills.root, &as_refs(&comps), text.as_bytes()) {
+crates/loom-skills/src/inject/place.rs:160:        create_dir(root, &[PROBE_AREA]).ok()?;
+crates/loom-skills/src/inject/place.rs:163:            match create_new_dir(root, &[PROBE_AREA, &name]) {
+crates/loom-skills/src/inject/place.rs:194:        let _ = remove_tree(&self.root, &[PROBE_AREA, &self.name]);
+crates/loom-skills/src/inject/place.rs:207:    copy_tree(&src, &dir.root, &[name], true).ok()?;
+crates/loom-skills/src/inject/place.rs:220:        create_dir(&claude.root, &as_refs(&claude.with(&[QUARANTINED_SKILLS_DIRNAME])))?;
+crates/loom-skills/src/inject/place.rs:221:        let _ = remove_tree(&claude.root, &as_refs(&aside));
+crates/loom-skills/src/inject/place.rs:222:        rename(&skills.root, &as_refs(&dest), &as_refs(&aside))
+crates/loom-skills/src/inject/place.rs:232:    let _ = remove_tree(&skills.root, &as_refs(&dest));
+crates/loom-skills/src/inject/place.rs:243:    match write_atomic(&skills.root, &as_refs(&skills.with(&[name, "SKILL.md"])), stub.as_bytes()) {
+crates/loom-skills/src/inject/reclaim.rs:203:        let _ = remove_tree(&c.skills.root, &as_refs(&c.skills.with(&[stale])));
+crates/loom-skills/src/inject.rs:326:            let _ = remove_tree(&skills.root, &as_refs(&skills.with(&[stale])));
+crates/loom-skills/src/inject.rs:361:    if let Err(e) = write_atomic_unique(&placement.root, &as_refs(comps), &bytes) {
+crates/loom-skills/src/store.rs:312:        write_atomic(root, &[name, "SKILL.md"], content.as_bytes())?;
+EXIT=0

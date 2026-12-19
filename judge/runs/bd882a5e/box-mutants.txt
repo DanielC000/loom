@@ -1,0 +1,131 @@
+RAM-GATE FreePhysicalMemory=3200100KB min=524288KB waited=0s at 2026-12-13T03:07:22.146Z
+judgebox run, commit 9f23d478d1671b6bf1ae0b5247f4dad02e3e6336 tree 33db76761c35485a38b6cd2ad5e087311915bbea (card bd882a5e, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/bd882a5e/mutants.json 
+MEM MemAvailable: 11185620 kB
+== control (unmutated): loom lib a_ready_halted_successor_closes_the_alert  ran=1 failed=0
+== m7230 the halt starts a settle, which stops the predecessor once the successor is ready  file=crates/loom/src/recycle.rs  filter=a_ready_halted_successor_closes_the_alert
+-  self.spawn_watch(old.to_owned(), fresh.id.clone());
++  self.spawn_settle(old.to_owned(), fresh.id.clone());
+m7230 KILLED ran=1 failed=1
+test resume::tests::recycle_settle::halted::a_ready_halted_successor_closes_the_alert_and_cancels_no_question ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 775 filtered out; finished in 0.23s
+thread 'resume::tests::recycle_settle::halted::a_ready_halted_successor_closes_the_alert_and_cancels_no_question' (220493) panicked at crates/loom/src/resume/tests/recycle_settle/halted.rs:83:5:
+  left: "cancelled"
+ right: "pending"
+== control (unmutated): loom lib only_a_marker_naming_this_successor  ran=1 failed=0
+== m7231 the watch stands down on any resolved marker, not the one naming its successor  file=crates/loom-store/src/recycle_guard.rs  filter=only_a_marker_naming_this_successor
+-  e.kind == RESOLVED && detail_str(e, "successorId") == Some(fresh_id)
++  e.kind == RESOLVED
+m7231 KILLED ran=1 failed=1
+test recycle::watch::tests::only_a_marker_naming_this_successor_ends_the_watch ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 775 filtered out; finished in 0.00s
+thread 'recycle::watch::tests::only_a_marker_naming_this_successor_ends_the_watch' (221869) panicked at crates/loom/src/recycle/watch/tests.rs:111:5:
+== control (unmutated): loom lib a_resolution_that_cannot_be_recorded_refuses  ran=1 failed=0
+== m7232 a reattempt starts the settle that stops the caller before the resolved marker is filed  file=crates/loom/src/recycle/reattempt.rs  filter=a_resolution_that_cannot_be_recorded_refuses
+-  let handoff = self.retry_handoff(predecessor, &successor.id).await;
++  let handoff = self.retry_handoff(predecessor, &successor.id).await; self.spawn_settle(predecessor.to_owned(), successor.id.clone());
+m7232 KILLED ran=1 failed=1
+test resume::tests::recycle_settle::halted::a_resolution_that_cannot_be_recorded_refuses_and_never_starts_the_settle_that_stops_the_caller ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 775 filtered out; finished in 0.27s
+thread 'resume::tests::recycle_settle::halted::a_resolution_that_cannot_be_recorded_refuses_and_never_starts_the_settle_that_stops_the_caller' (223231) panicked at crates/loom/src/resume/tests/recycle_settle/halted.rs:256:5:
+  left: 1
+ right: 0
+== control (unmutated): loom lib a_halted_successors_self_recycle  ran=1 failed=0
+== m7233 the guard admits a halted successor's self-recycle  file=crates/loom/src/recycle/guard.rs  filter=a_halted_successors_self_recycle
+-  if halted.is_none_or(|fresh| fresh.id != old.id) {
++  if true {
+m7233 KILLED ran=1 failed=1
+test resume::tests::recycle_settle::halted::a_halted_successors_self_recycle_is_refused_once_per_channel_while_its_predecessor_is_live ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 775 filtered out; finished in 0.20s
+thread 'resume::tests::recycle_settle::halted::a_halted_successors_self_recycle_is_refused_once_per_channel_while_its_predecessor_is_live' (223881) panicked at crates/loom/src/resume/tests/recycle_settle/halted.rs:362:72:
+== control (unmutated): loom-store lib a_blocked_note_is_deduped_per_channel  ran=1 failed=0
+== m7234 a blocked note dedupes on the blocked successor alone, so a live note suppresses the dead banner  file=crates/loom-store/src/recycle_guard.rs  filter=a_blocked_note_is_deduped_per_channel
+-  if prior.iter().any(|e| detail_bool(e, "predecessorLive") == Some(live)) {
++  if !prior.is_empty() {
+m7234 KILLED ran=1 failed=1
+test recycle_guard::tests::a_blocked_note_is_deduped_per_channel_and_the_dead_one_stamps_the_banner ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 983 filtered out; finished in 0.05s
+thread 'recycle_guard::tests::a_blocked_note_is_deduped_per_channel_and_the_dead_one_stamps_the_banner' (225659) panicked at crates/loom-store/src/recycle_guard/tests.rs:186:5:
+  left: Blocked { banner_confirmed: false, filed: false }
+ right: Blocked { banner_confirmed: true, filed: true }
+== m7235 the halted watch's ready branch cancels the stale escalation questions  file=crates/loom/src/recycle/watch.rs  filter=a_ready_halted_successor_closes_the_alert
+-  if let Err(error) = self.settler.store.recycle_file_if_alert_open(old.to_owned(), fresh.to_owned(), resolved).await {
++  let filed = self.settler.store.recycle_file_if_alert_open(old.to_owned(), fresh.to_owned(), resolved).await; if let Ok(Some(at)) = &filed { crate::recover::late::shared::cancel_stale_escalation_questions(self.settler.store, old, fresh, at).await; } if let Err(error) = filed {
+m7235 KILLED ran=1 failed=1
+test resume::tests::recycle_settle::halted::a_ready_halted_successor_closes_the_alert_and_cancels_no_question ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 775 filtered out; finished in 0.23s
+thread 'resume::tests::recycle_settle::halted::a_ready_halted_successor_closes_the_alert_and_cancels_no_question' (226707) panicked at crates/loom/src/resume/tests/recycle_settle/halted.rs:83:5:
+  left: "cancelled"
+ right: "pending"
+== control (unmutated): loom lib a_reattempt_never_reclaims_a_resumable_successor  ran=1 failed=0
+== m7236 a reattempt reclaims a resumable successor that completed a turn  file=crates/loom/src/recycle/reattempt.rs  filter=a_reattempt_never_reclaims_a_resumable_successor
+-  if successor.turn_seq > 0 && self.resume.durably_resumable(successor).await {
++  if false && successor.turn_seq > 0 && self.resume.durably_resumable(successor).await {
+m7236 KILLED ran=1 failed=1
+test resume::tests::recycle_settle::halted::a_reattempt_never_reclaims_a_resumable_successor_that_completed_a_turn_and_says_what_happens_next ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 775 filtered out; finished in 0.36s
+thread 'resume::tests::recycle_settle::halted::a_reattempt_never_reclaims_a_resumable_successor_that_completed_a_turn_and_says_what_happens_next' (227356) panicked at crates/loom/src/resume/tests/recycle_settle/halted.rs:322:52:
+== control (unmutated): loom lib the_late_ready_cancel_spares_a_question_filed_before_the_alert  ran=1 failed=0
+== m7247 the late-ready cancel has no lower bound: a question filed before the alert is cancelled too  file=crates/loom/src/recover/late/shared.rs  filter=the_late_ready_cancel_spares_a_question_filed_before_the_alert
+-  let ids = match store.question_pending_ids_created_after(old_id.to_owned(), alerted_at.to_owned()).await {
++  let ids = match store.question_pending_ids_created_after(old_id.to_owned(), String::new()).await {
+m7247 KILLED ran=1 failed=1
+test resume::tests::recycle_settle::halted::the_late_ready_cancel_spares_a_question_filed_before_the_alert ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 775 filtered out; finished in 0.34s
+thread 'resume::tests::recycle_settle::halted::the_late_ready_cancel_spares_a_question_filed_before_the_alert' (227998) panicked at crates/loom/src/resume/tests/recycle_settle/halted.rs:124:5:
+  left: "cancelled"
+ right: "pending"
+== control (unmutated): loom lib a_reattempt_with_a_step_still_failing_stays_split  ran=1 failed=0
+== m7248 a still-split reattempt files no recycle_reattempt_failed event  file=crates/loom/src/recycle/reattempt.rs  filter=a_reattempt_with_a_step_still_failing_stays_split
+-  if let Err(error) = self.store.event_append(failed).await {
++  if let Err(error) = Ok::<(), loom_store::StoreError>(drop(failed)) {
+m7248 KILLED ran=1 failed=1
+test resume::tests::recycle_settle::halted::a_reattempt_with_a_step_still_failing_stays_split_and_files_the_failure ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 775 filtered out; finished in 0.33s
+thread 'resume::tests::recycle_settle::halted::a_reattempt_with_a_step_still_failing_stays_split_and_files_the_failure' (228647) panicked at crates/loom/src/resume/tests/recycle_settle/halted.rs:209:5:
+  left: []
+ right: [Object {"successorId": String("dd92b908-e7f2-43c3-bbee-c6e72f6d15b4"), "gen": Number(1), "failedSteps": Array [String("workers")], "failedMessageRefs": Array []}]
+== control (unmutated): loom lib a_forged_frame_in_the_note_is_escaped  ran=1 failed=0
+== m7249 the reattempt's handoff note is relayed raw, not neutralised  file=crates/loom/src/recycle/text.rs  filter=a_forged_frame_in_the_note_is_escaped
+-  neutralise_relayed(note)
++  note.to_owned()
+m7249 KILLED ran=1 failed=1
+test recycle::text::tests::a_forged_frame_in_the_note_is_escaped_and_only_the_notices_own_prefix_is_live ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 775 filtered out; finished in 0.00s
+thread 'recycle::text::tests::a_forged_frame_in_the_note_is_escaped_and_only_the_notices_own_prefix_is_live' (229280) panicked at crates/loom/src/recycle/text/tests.rs:81:5:
+== control (unmutated): loom-store lib a_resolved_lineage_is_never_reclaimed  ran=1 failed=0
+== m7250 a reclaim claims a lineage a reattempt already resolved  file=crates/loom-store/src/recycle_guard.rs  filter=a_resolved_lineage_is_never_reclaimed
+-  if resolved_for(&for_session(conn, predecessor_id)?, fresh_id) {
++  if false && resolved_for(&for_session(conn, predecessor_id)?, fresh_id) {
+m7250 KILLED ran=1 failed=1
+test recycle_guard::tests::a_resolved_lineage_is_never_reclaimed ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 983 filtered out; finished in 0.05s
+thread 'recycle_guard::tests::a_resolved_lineage_is_never_reclaimed' (229918) panicked at crates/loom-store/src/recycle_guard/tests.rs:77:5:
+  left: Claimed
+ right: Resolved
+== control (unmutated): loom lib a_reattempt_queues_behind_an_actor_that_is_inside_its_move  ran=1 failed=0
+== m7251 a reattempt takes no lock on its lineage  file=crates/loom/src/recycle/reattempt.rs  filter=a_reattempt_queues_behind_an_actor_that_is_inside_its_move
+-  let _lineage = self.lineages.hold(predecessor_id).await;
++  let _lineage = ();
+m7251 KILLED ran=1 failed=1
+test resume::tests::recycle_settle::halted::a_reattempt_queues_behind_an_actor_that_is_inside_its_move_and_then_resolves_wholly ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 775 filtered out; finished in 0.20s
+thread 'resume::tests::recycle_settle::halted::a_reattempt_queues_behind_an_actor_that_is_inside_its_move_and_then_resolves_wholly' (231280) panicked at crates/loom/src/resume/tests/recycle_settle/halted.rs:418:5:
+  left: 1
+ right: 2
+== control (unmutated): loom lib a_hand_back_that_failed_after_the_claim_is_completed  ran=1 failed=0
+== m7252 a reclaim that finds the successor already retired moves nothing instead of running the hand-back again  file=crates/loom/src/recycle/settle.rs  filter=a_hand_back_that_failed_after_the_claim_is_completed
+-  if claim == Claim::Resolved {
++  if claim != Claim::Claimed {
+m7252 KILLED ran=1 failed=1
+test resume::tests::recycle_settle::halted::a_hand_back_that_failed_after_the_claim_is_completed_by_the_next_reclaim ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 775 filtered out; finished in 0.20s
+thread 'resume::tests::recycle_settle::halted::a_hand_back_that_failed_after_the_claim_is_completed_by_the_next_reclaim' (231923) panicked at crates/loom/src/resume/tests/recycle_settle/halted.rs:514:5:
+  left: Settled
+ right: Done
+== control (unmutated): loom lib a_successor_whose_start_is_in_progress_is_alive  ran=1 failed=0
+== m7253 a successor whose start is in progress is read as dead  file=crates/loom/src/recycle/settle.rs  filter=a_successor_whose_start_is_in_progress_is_alive
+-  None => self.registry.is_live_or_starting(id),
++  None => false,
+EXIT-mutants=124
+EXIT=124

@@ -1,0 +1,26 @@
+Node v22.16.0 on Windows, `node judge/runs/647839e6/measure-node-prefix-kinds.mjs <existing local directory>`; labels and results only, no paths.
+plain                                    "repo"           existsSync=true realpathSync.native=ok
+plain                                    "repo."          existsSync=false realpathSync.native=ENOENT
+plain                                    "repo "          existsSync=false realpathSync.native=ENOENT
+plain                                    "repo.\\sub"     existsSync=false realpathSync.native=ENOENT
+plain                                    "x.\\..\\repo"   existsSync=true realpathSync.native=ok
+device \\.\                              "repo"           existsSync=true realpathSync.native=ok
+device \\.\                              "repo."          existsSync=true realpathSync.native=ok
+device \\.\                              "repo "          existsSync=true realpathSync.native=ok
+device \\.\                              "repo.\\sub"     existsSync=true realpathSync.native=ok
+device \\.\                              "x.\\..\\repo"   existsSync=true realpathSync.native=ok
+verbatim \\?\                            "repo"           existsSync=true realpathSync.native=ok
+verbatim \\?\                            "repo."          existsSync=false realpathSync.native=ENOENT
+verbatim \\?\                            "repo "          existsSync=false realpathSync.native=ENOENT
+verbatim \\?\                            "repo.\\sub"     existsSync=false realpathSync.native=ENOENT
+verbatim \\?\                            "x.\\..\\repo"   existsSync=true realpathSync.native=ok
+verbatim UNC \\?\UNC\localhost\C$        "repo"           existsSync=true realpathSync.native=ok
+verbatim UNC \\?\UNC\localhost\C$        "repo."          existsSync=false realpathSync.native=ENOENT
+verbatim UNC \\?\UNC\localhost\C$        "repo "          existsSync=false realpathSync.native=ENOENT
+verbatim UNC \\?\UNC\localhost\C$        "repo.\\sub"     existsSync=false realpathSync.native=ENOENT
+verbatim UNC \\?\UNC\localhost\C$        "x.\\..\\repo"   existsSync=true realpathSync.native=ok
+UNC \\localhost\C$                       "repo"           existsSync=true realpathSync.native=ok
+UNC \\localhost\C$                       "repo."          existsSync=false realpathSync.native=ENOENT
+UNC \\localhost\C$                       "repo "          existsSync=false realpathSync.native=ENOENT
+UNC \\localhost\C$                       "repo.\\sub"     existsSync=false realpathSync.native=ENOENT
+UNC \\localhost\C$                       "x.\\..\\repo"   existsSync=true realpathSync.native=ok

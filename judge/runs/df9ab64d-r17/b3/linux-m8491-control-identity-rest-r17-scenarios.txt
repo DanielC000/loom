@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=10628308KB min=2621440KB waited=0s at 2026-12-18T01:46:20.503Z
+OK   m8491-control-identity-rest-r17-scenarios  exit=0  (control: must be green)  87s
+
+0/0 mutants killed (rule-3 confirmed); 0 no-op rewrite(s) 0 green; control green; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

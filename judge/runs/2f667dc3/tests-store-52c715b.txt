@@ -1,0 +1,112 @@
+RAM-GATE FreePhysicalMemory=4836516KB min=524288KB waited=0s at 2026-12-16T18:41:42.700Z
+# MemAvailable=11146308kB min=6815744kB
+# source sha (git get-tar-commit-id of the uploaded archive): 52c715b290a3ac3ad20c7169edc4a6bfe1de47f9
+# leg: tests  args: 
+# rustc 1.99.0 (b940084d7 2026-09-28)
++ nice -n 10 cargo test -j 4 --locked -p loom-store --no-fail-fast -- --test-threads=4 crash_recovery
+   Compiling libc v0.2.191
+   Compiling syn v3.0.10
+   Compiling smallvec v1.16.5
+   Compiling serde_core v1.0.229
+   Compiling getrandom v0.4.3
+   Compiling serde v1.0.229
+   Compiling serde_json v1.0.154
+   Compiling percent-encoding v2.3.2
+   Compiling indexmap v2.14.2
+   Compiling errno v0.3.15
+   Compiling form_urlencoded v1.2.2
+   Compiling syn v2.0.119
+   Compiling memchr v2.8.3
+   Compiling tracing-core v0.1.36
+   Compiling chrono v0.4.45
+   Compiling synstructure v0.14.0
+   Compiling signal-hook-registry v1.4.8
+   Compiling socket2 v0.6.5
+   Compiling mio v1.2.5
+   Compiling rusqlite v0.43.0
+   Compiling uuid v1.29.2
+   Compiling zerofrom-derive v0.1.8
+   Compiling yoke-derive v0.8.4
+   Compiling zerofrom v0.1.8
+   Compiling zerovec-derive v0.11.7
+   Compiling yoke v0.8.4
+   Compiling displaydoc v0.2.7
+   Compiling serde_derive v1.0.229
+   Compiling tracing-attributes v0.1.31
+   Compiling zerotrie v0.2.5
+   Compiling tokio-macros v2.7.2
+   Compiling zerovec v0.11.9
+   Compiling thiserror-impl v2.0.21
+   Compiling tokio v1.54.1
+   Compiling tinystr v0.8.5
+   Compiling icu_locale_core v2.4.0
+   Compiling potential_utf v0.1.6
+   Compiling icu_collections v2.4.0
+   Compiling icu_provider v2.4.0
+   Compiling thiserror v2.0.21
+   Compiling tracing v0.1.44
+   Compiling icu_normalizer v2.4.0
+   Compiling icu_properties v2.4.0
+   Compiling serde_path_to_error v0.1.20
+   Compiling idna_adapter v1.2.2
+   Compiling idna v1.1.0
+   Compiling url v2.5.8
+   Compiling loom-contract v0.0.0 (<home>/loom-judge/r-2f667dc3-r12/tree/crates/loom-contract)
+   Compiling loom-store v0.0.0 (<home>/loom-judge/r-2f667dc3-r12/tree/crates/loom-store)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 31.50s
+     Running unittests src/lib.rs (target/debug/deps/loom_store-c0b840a2b4cf39f8)
+
+running 12 tests
+test crash_recovery::tests::a_session_recycled_away_files_no_death ... ok
+test crash_recovery::tests::an_attempt_is_refused_when_the_row_changed_or_any_event_is_newer_than_the_read_and_filed_otherwise ... ok
+test crash_recovery::tests::a_death_that_could_not_be_resumed_or_is_not_a_recoverable_role_files_nothing ... ok
+test crash_recovery::tests::a_read_returns_the_session_its_events_in_log_order_and_the_last_seq ... ok
+test crash_recovery::tests::an_intended_stop_closes_the_open_episode_and_a_later_death_opens_a_new_one ... ok
+test crash_recovery::tests::an_unexpected_death_of_a_resumable_session_files_session_died_under_its_parent ... ok
+test crash_recovery::tests::an_intended_stop_with_no_open_episode_files_nothing ... ok
+test crash_recovery::tests::an_undelivered_report_is_filed_for_a_resumable_manager_unless_it_is_parked_or_gone ... ok
+test crash_recovery::tests::retiring_a_killed_worker_files_the_retirement_and_closes_its_open_episode_once ... ok
+test crash_recovery::tests::session_recovered_is_refused_when_a_trigger_was_filed_after_the_read_or_the_row_is_no_longer_live ... ok
+test crash_recovery::tests::the_abandoned_event_and_its_banner_are_one_write ... ok
+test crash_recovery::tests::unfiling_an_attempt_removes_only_the_newest_attempt_of_that_worker_after_the_read ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 1198 filtered out; finished in 0.47s
+
+     Running tests/home_lock_fork.rs (target/debug/deps/home_lock_fork-c2c4a7dd2e0eab9f)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running tests/home_reclaim.rs (target/debug/deps/home_reclaim-6249538debd2e988)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.00s
+
+     Running tests/question_api_names.rs (target/debug/deps/question_api_names-7c2a35ae8b978a92)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running tests/question_inbox_api_names.rs (target/debug/deps/question_inbox_api_names-e665e6a0cf856872)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running tests/two_process.rs (target/debug/deps/two_process-66854138489145ba)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+   Doc-tests loom_store
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+EXIT=0
+EXIT=0

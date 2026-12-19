@@ -1,0 +1,8 @@
+tip commit 4f0c4daf3a6644119aded3d21d72321f772ceff5
+tip tree (windows git rev-parse HEAD^{tree}): 846934d093cb7b4089aa9bd7719998a10fbe41bf
+archive: git -c core.autocrlf=false -c core.eol=lf archive <tip> | tar -x -C ~/cccf796c-r17f/t-1
+v22.22.1
+git version 2.34.1
+10.6.4
+text files containing CR: 7 (six spikes .bin + install.ps1; see tree-compare.txt)
+install.ps1 is the one blob difference: it is pinned eol=crlf, so archive writes CRLF and the hash differs from the LF blob

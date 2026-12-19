@@ -1,0 +1,13 @@
+# card ef086d57 round 3 mutants B1 (second pass) on judgebox, commit 50bc92d2017b8e3929b7a1f613ad70a93229ee36 tree efea8b6f62a9635afba5613476d227509b2fff79
+# the first pass mutant (route_layer -> layer) was equivalent: the per-route fallback is set after the wrap and replaces the wrapped one
+## mutant b1-405-back: guarded.fallback(crate::web::fallback) => guarded
+test tier::tests::a_head_probe_of_a_human_get_is_refused_like_the_get_and_a_public_head_answers ... FAILED
+test tier::tests::a_method_a_route_does_not_answer_is_the_apps_json_404_and_is_never_guarded_first ... FAILED
+test result: FAILED. 36 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+error: test failed, to rerun pass `-p loom-gateway --lib`
+## mutant b1-guard-first: wrap the human guard with the fallback inside and keep that fallback
+test tier::tests::a_method_a_route_does_not_answer_is_the_apps_json_404_and_is_never_guarded_first ... FAILED
+test tier::tests::a_head_probe_of_a_human_get_is_refused_like_the_get_and_a_public_head_answers ... FAILED
+test result: FAILED. 36 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+error: test failed, to rerun pass `-p loom-gateway --lib`
+DONE

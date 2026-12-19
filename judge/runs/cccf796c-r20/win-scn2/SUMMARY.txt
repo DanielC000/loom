@@ -1,0 +1,14 @@
+sourceTree=ce894163212fd1571e9560412d7a60e66352f131
+snapshotTree=a99c7d50aa525827cb0da7a7ae9c77a3dd64d138
+jobsPlanned=1
+mode=scenarios
+tag=db-r20-scenarios
+oses=windows
+target=ts
+scenarios=vault-ticker-files-one-stale-lock-event-per-lock-for-an-idle-vault-and-one-cleared-event-when-it-goes-and-never-removes-a-lock-or-flags-a-fresh-one,db-boot-sweep-files-one-finalize-withheld-event-and-nudge-per-break-not-per-worker-or-boot-and-files-again-after-a-repair,db-finalize-withheld-marker-is-cleared-by-the-watermark-reset-route-a-repo-path-rebind-and-a-project-delete-and-only-for-that-project
+coverage=PARTIAL, the listed scenarios only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+windows-scenarios	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=a5aee52ed624f53e374287cc56864e64a85fa2ec	run=48978737614.1

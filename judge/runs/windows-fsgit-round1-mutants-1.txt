@@ -1,0 +1,6 @@
+OK   m1200-dirty-overlap-probe-sees-no-modified-path  exit=1  killed by merge-canonical-unstaged-edit-on-a-branch-path-refuses-before-the-gate: x (A) the gate never ran -- expected false got true  34s
+OK   m1201-dirty-overlap-keeps-a-path-main-already-carries  exit=1  killed by merge-canonical-edit-on-a-path-main-already-carries-does-not-refuse: x (E) no gate ran and the skip is named already-landed -- expected [false,"already-landed"] got [false,null]  58s
+OK   m1202-dirty-overlap-counts-an-unstaged-delete  exit=1  killed by merge-canonical-staged-change-refuses-before-the-gate-and-unrelated-or-deleted-paths-do-not: x (D) the confirm merges -- expected true got false  91s
+OK   m1203-staged-dirt-not-refused-at-admission  exit=1  killed by merge-canonical-staged-change-refuses-before-the-gate-and-unrelated-or-deleted-paths-do-not: x (S) the gate never ran -- expected false got true  98s
+
+4/4 mutants killed; 0 no-op rewrite(s) 0 green; control NOT green / not run

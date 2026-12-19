@@ -1,0 +1,37 @@
+RAM-GATE FreePhysicalMemory=5905904KB min=524288KB waited=0s at 2026-12-16T22:04:10.839Z
+# MemAvailable=11381296kB min=6815744kB
+# source sha (git get-tar-commit-id of the uploaded archive): d51ef181837e335617ee7cdeb53a207d332ed8a8
+# leg: fmtfix  args: 
+# rustc 1.99.0 (b940084d7 2026-09-28)
++ cargo fmt --all
+FMT-PATCH-BYTES=1512
+diff --git a/crates/loom-engine/src/claude_usage/tests.rs b/crates/loom-engine/src/claude_usage/tests.rs
+index 70df9ec..6cb0caf 100644
+--- a/crates/loom-engine/src/claude_usage/tests.rs
++++ b/crates/loom-engine/src/claude_usage/tests.rs
+@@ -534,7 +534,11 @@ fn a_hit_at_the_edge_of_the_time_range_drops_a_reset_the_range_cannot_hold() {
+         "TS: the merged date is invalid, so no reset is stored"
+     );
+     assert!(members(&usage).get("lastResetsAt").is_none());
+-    assert_eq!(usage.record(8_640_000_000_000_000, Some(8.64e12)).unwrap(), Some(8_640_000_000_000), "the last representable instant is stored");
++    assert_eq!(
++        usage.record(8_640_000_000_000_000, Some(8.64e12)).unwrap(),
++        Some(8_640_000_000_000),
++        "the last representable instant is stored"
++    );
+     assert_eq!(members(&usage)["lastResetsAt"], "+275760-09-13T00:00:00.000Z");
+ }
+ 
+@@ -842,7 +846,10 @@ fn a_record_that_cannot_be_read_within_bounds_is_kept_never_cleared() {
+     let dir = Tmp::new();
+     fs::create_dir_all(file(&dir).path()).unwrap();
+     let result = file(&dir).clear_if_resolved(NOW, Some(HIT), WINDOW);
+-    assert!(matches!(result, Ok(ClearOutcome { cleared: false, reason: ClearReason::Held })), "a directory is neither removed nor an error: {result:?}");
++    assert!(
++        matches!(result, Ok(ClearOutcome { cleared: false, reason: ClearReason::Held })),
++        "a directory is neither removed nor an error: {result:?}"
++    );
+     assert!(file(&dir).path().is_dir());
+ }
+ 
+EXIT=0

@@ -1,0 +1,17 @@
+RAM-GATE FreePhysicalMemory=1785540KB min=524288KB waited=1s at 2026-12-09T11:13:29.655Z
+judgebox run, commit 7d946ce43e6ab073d7887de5924199940f824e6d tree 0e690d6129a7e0ba97d702d0e1d8e0d12bc3983c (card d1f7da42, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/d1f7da42/mutants.json m6674 m6675
+MEM MemAvailable: 11710860 kB
+== control (unmutated): loom boot_order a_fleet_socket_connected_across_the_stop  ran=1 failed=0
+== m6674 the-drain-does-not-stop-the-fleet-sockets  file=crates/loom-gateway/src/listener/mod.rs  filter=a_fleet_socket_connected_across_the_stop
+-              fleet.stop();
++              let _ = &fleet;
+m6674 SURVIVED ran=1
+== m6675 a-pump-ignores-the-hub-stop  file=crates/loom-gateway/src/fleet.rs  filter=a_fleet_socket_connected_across_the_stop
+-  () = hub.stopped.cancelled() => return close_revoked(socket, close_message(CLOSE_GOING_AWAY, "server shutting down")).await,
++  () = std::future::pending::<()>() => return,
+m6675 KILLED ran=1 failed=1
+test a_fleet_socket_connected_across_the_stop_is_closed_by_it_and_the_store_still_closes ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 33 filtered out; finished in 48.15s
+EXIT-mutants=0
+EXIT=0

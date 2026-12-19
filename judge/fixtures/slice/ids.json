@@ -1,0 +1,10 @@
+{
+  "alphaProjectId": "f0c3f696-4a6c-4bd6-a748-bafd20d62855",
+  "betaProjectId": "abff76d7-8028-4347-ae77-33def297bf53",
+  "alphaSessionId": "0842ade8-174b-41cf-8bb0-3df83931c795",
+  "alphaAgentId": "18b84ef4-2748-4042-aec5-836fe77e51bc",
+  "epicTaskId": "bf78b795-3437-45eb-ad26-a3655ed55161",
+  "childTaskId": "5d429ad4-1e3f-471a-be7f-873bc15f5cff",
+  "finishedTaskId": "8a153ea0-e5ee-42cf-942a-8ba91a52bae2",
+  "blockedTaskTitle": "docs(slice): dependent"
+}

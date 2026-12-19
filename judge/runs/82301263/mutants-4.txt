@@ -1,0 +1,78 @@
+RAM-GATE FreePhysicalMemory=5151284KB min=524288KB waited=0s at 2026-12-06T16:37:12.414Z
+judgebox run, commit 558ae1832b6fa5e25e4ea68271bbe67f81ff2352 tree 68bded053a62169858b1fa9424a97fe2123127e4 (card 82301263, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 11371300 kB
+== control (unmutated): loom-mcp lib setup_tools::tests  ran=127 failed=0
+== m5700 create-config-judged-after-the-vault-path  file=crates/loom-mcp/src/setup_tools/project_writers.rs  filter=setup_tools::tests
+-          let config = match self.agent_config(a.config) {
+            Ok(config) => config,
+            Err(error) => return Ok(refusal(error)),
+        };
+        let home = self.validator_env.home.clone();
+        let repo_path = a.repo_path.map(|path| expand_tilde(&path, &home, WINDOWS));
+        let mut vault_path = a.vault_path.map(|path| expand_tilde(&path, &home, WINDOWS));
+        if vault_path.as_deref().is_some_and(|v| !v.is_empty()) {
+            match validate_vault_path(&vault_path.take().unwrap_or_default(), Host { home: &home }) {
+                Ok(valid) => vault_path = Some(valid),
+                Err(error) => return Ok(refusal(error)),
+            }
+        }
+
++          let home = self.validator_env.home.clone();
+        let repo_path = a.repo_path.map(|path| expand_tilde(&path, &home, WINDOWS));
+        let mut vault_path = a.vault_path.map(|path| expand_tilde(&path, &home, WINDOWS));
+        if vault_path.as_deref().is_some_and(|v| !v.is_empty()) {
+            match validate_vault_path(&vault_path.take().unwrap_or_default(), Host { home: &home }) {
+                Ok(valid) => vault_path = Some(valid),
+                Err(error) => return Ok(refusal(error)),
+            }
+        }
+        let config = match self.agent_config(a.config) {
+            Ok(config) => config,
+            Err(error) => return Ok(refusal(error)),
+        };
+
+m5700 SURVIVED ran=127
+== m5701 create-vault-path-not-validated-for-a-code-project  file=crates/loom-mcp/src/setup_tools/project_writers.rs  filter=setup_tools::tests
+-  if vault_path.as_deref().is_some_and(|v| !v.is_empty()) {
++  if repo_path.is_none() && vault_path.as_deref().is_some_and(|v| !v.is_empty()) {
+m5701 KILLED ran=127 failed=1
+test setup_tools::tests::project_create::the_refusals_run_in_the_references_order_and_each_writes_nothing ... FAILED
+test result: FAILED. 126 passed; 1 failed; 0 ignored; 0 measured; 45 filtered out; finished in 1.15s
+thread 'setup_tools::tests::project_create::the_refusals_run_in_the_references_order_and_each_writes_nothing' (2670802) panicked at crates/loom-mcp/src/setup_tools/tests/project_create.rs:137:13:
+  left: "repoPath is not an existing git repository: /no/such/repo"
+ right: "vaultPath must be an absolute path: rel/v"
+== m5702 init-config-never-judged  file=crates/loom-mcp/src/setup_tools/project_writers.rs  filter=setup_tools::tests
+-          let config = match self.agent_config(a.config) {
+            Ok(config) => config,
+            Err(error) => return Ok(refusal(error)),
+        };
+        let is_git
++          let config = json!({});
+        let is_git
+m5702 KILLED ran=127 failed=1
+test setup_tools::tests::project_init::the_config_is_judged_before_the_target_and_a_refused_target_makes_nothing ... FAILED
+test result: FAILED. 126 passed; 1 failed; 0 ignored; 0 measured; 45 filtered out; finished in 1.11s
+thread 'setup_tools::tests::project_init::the_config_is_judged_before_the_target_and_a_refused_target_makes_nothing' (2671541) panicked at crates/loom-mcp/src/setup_tools/tests/project_init.rs:73:5:
+== m5703 template-unknown-template-judged-before-the-reserved-project  file=crates/loom-mcp/src/setup_tools/template_tools.rs  filter=setup_tools::tests
+-                  if let Some(refused) = setup_may_touch_project_error(&project) {
+                    return Err(refused.to_owned());
+                }
+                let Some(template) = find_workflow_template(&a.template_name) else {
+                    return Err(format!("unknown workflow template: \"{}\"", a.template_name));
+                };
+
++                  let Some(template) = find_workflow_template(&a.template_name) else {
+                    return Err(format!("unknown workflow template: \"{}\"", a.template_name));
+                };
+                if let Some(refused) = setup_may_touch_project_error(&project) {
+                    return Err(refused.to_owned());
+                }
+
+m5703 KILLED ran=127 failed=2
+test setup_tools::tests::every_project_writer_refuses_a_reserved_project_and_an_unknown_one_before_anything_else ... FAILED
+test setup_tools::tests::templates::the_refusals_run_in_the_references_order_and_each_writes_nothing ... FAILED
+test result: FAILED. 125 passed; 2 failed; 0 ignored; 0 measured; 45 filtered out; finished in 1.06s
+thread 'setup_tools::tests::every_project_writer_refuses_a_reserved_project_and_an_unknown_one_before_anything_else' (2672069) panicked at crates/loom-mcp/src/setup_tools/tests.rs:491:9:
+thread 'setup_tools::tests::templates::the_refusals_run_in_the_references_order_and_each_writes_nothing' (2672347) panicked at crates/loom-mcp/src/setup_tools/tests/templates.rs:74:5:
+EXIT-mutants=0
+EXIT=0

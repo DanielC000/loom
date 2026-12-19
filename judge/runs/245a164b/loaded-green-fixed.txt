@@ -1,0 +1,10 @@
+(node:2500) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+PASS  pty-assistant-session-runs-in-the-project-repo-with-its-brief-ahead-of-the-agents-prompt-and-a-minimal-tool-surface  an assistant session has the assistant role on its row, works in the project's repo and not a worktree, takes a first turn that opens with the companion brief and carries the agent's own prompt after it, has my_context and notify_lead but no worker_spawn, worker_report or chat_reply, and the bundled companion also gets chat_reply, and after a stop and resume the row still says assistant and the resumed engine is given no prompt  (12 checks, 26528ms)
+PASS  rest-worker-report-done-moves-the-card-to-review-and-notifies-the-manager  a worker whose turn calls worker_report done moves its card to review, files a worker_report event for the manager and the manager's session receives a [loom:worker-report] message  (5 checks, 25107ms)
+PASS  rest-orchestration-events-read-filters-by-kind-across-managers-and-rejects-an-unknown-kind  the events read with kinds returns only rows of those kinds across every manager, the managerId read keeps returning that manager's rows of every kind, no filter at all returns nothing, and one unknown kind in a list is a 400  (5 checks, 14496ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+3/3 scenarios green, 22 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck

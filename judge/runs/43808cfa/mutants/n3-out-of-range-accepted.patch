@@ -1,0 +1,7 @@
+--- a/crates/loom-engine/src/claude_usage.rs
++++ b/crates/loom-engine/src/claude_usage.rs
+@@ -156,3 +156,3 @@
+     let ms = (seconds * 1000.0).trunc();
+-    if ms.abs() > TIME_RANGE_MS {
++    if false && ms.abs() > TIME_RANGE_MS {
+         return Err(io::Error::new(io::ErrorKind::InvalidInput, "the reset is beyond the range of a time value"));

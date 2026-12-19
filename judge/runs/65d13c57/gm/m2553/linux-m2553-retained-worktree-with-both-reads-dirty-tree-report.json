@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m2553-retained-worktree-with-both-reads-dirty-tree",
+  "firstPass": "killed",
+  "scenario": "rest-retained-worktrees-lists-stopped-workers-that-hold-work-with-their-reason-and-excludes-a-clean-one",
+  "check": "(b2) the worker with both is listed as both, one ahead -- expected {\"worktreePath\":\"/tmp/lj-Jx8ZZI/h-worktrees/36326993-f37b-4ff5-ac98-4029e9671c49/10f546e1e0d1\",\"branch\":\"loom/10f546e1e0d1\",\"sessionId\":\"02dff391-3a90-4f44-879c-39c50d4b2169\",\"taskId\":\"70f41b",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(b2) the worker with both is listed as both, one ahead -- expected {\"worktreePath\":\"/tmp/lj-Cfx9eV/h-worktrees/8b8fd2bc-ee8c-44d5-97e9-30ffdb6fb607/a083218f85f1\",\"branch\":\"loom/a083218f85f1\",\"sessionId\":\"22bb6f1b-aed5-4e0a-a953-d4879d4c9091\",\"taskId\":\"2423b6",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(b2) the worker with both is listed as both, one ahead -- expected {\"worktreePath\":\"/tmp/lj-z2BbC5/h-worktrees/cbc20121-c8d0-48bf-80ac-989a25c61d28/68ec49f99080\",\"branch\":\"loom/68ec49f99080\",\"sessionId\":\"6bd6d7b2-1c22-4974-bbec-80477fded5b7\",\"taskId\":\"06cc3f",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "70bbecb2d20fb5e5bbdf2739995ca316d8baba41",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-18T12:34:21.177Z"
+ }
+]

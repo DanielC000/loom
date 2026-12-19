@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=11017108KB min=2621440KB waited=0s at 2026-12-08T15:29:08.924Z
+OK   m6498-the-worktree-cut-is-not-admitted-through-the-canonical-index-lock  exit=1  killed (rule-3 confirmed) by two-worker-spawns-into-one-repository-cut-their-worktrees-one-after-the-other: x the hook's lines come as START, END of one branch, then START, END of the other, never interleaved -- expected [["START","END",true],["START","END",  41s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

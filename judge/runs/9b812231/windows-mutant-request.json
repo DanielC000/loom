@@ -1,0 +1,14 @@
+{
+  "mode": "cargo",
+  "oses": ["windows"],
+  "packages": ["loom", "loom-store"],
+  "testFilter": ["boot::tests::a_lock_file_that_is_a_link_to_a_protected_lock_is_refused_at_the_claim", "boot::tests::a_lock_file_that_is_a_hard_link_to_a_protected_lock_is_refused", "boot::tests::a_plain_home_boots_through_the_lock_identity_check"],
+  "expectTests": [
+    "boot::tests::a_plain_home_boots_through_the_lock_identity_check",
+    "boot::tests::a_lock_file_that_is_a_link_to_a_protected_lock_is_refused_at_the_claim",
+    "boot::tests::a_lock_file_that_is_a_hard_link_to_a_protected_lock_is_refused"
+  ],
+  "expectOses": ["windows"],
+  "tag": "9b812231-mutant",
+  "retention_days": 7
+}

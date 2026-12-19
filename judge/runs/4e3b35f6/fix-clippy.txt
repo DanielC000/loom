@@ -1,0 +1,24 @@
+RAM-GATE FreePhysicalMemory=4831060KB min=524288KB waited=0s at 2026-12-15T06:37:02.081Z
+# card 4e3b35f6 leg=clippy commit=e015c2feb1b1d7553f94ccea73ec79c0fcb613e1 tree=6f0c2fcf6c26b26ba90a626858e098fa792ad676
+MemAvailable=11083796 kB (needs >= 6815744)
+    Checking loom-contract v0.0.0 (<home>/loom-judge/4e3b35f6-r1/crates/loom-contract)
+    Checking loom-pty v0.0.0 (<home>/loom-judge/4e3b35f6-r1/crates/loom-pty)
+    Checking ring v0.17.14
+    Checking loom-authz v0.0.0 (<home>/loom-judge/4e3b35f6-r1/crates/loom-authz)
+   Compiling loom v0.0.0 (<home>/loom-judge/4e3b35f6-r1/crates/loom)
+    Checking loom-session v0.0.0 (<home>/loom-judge/4e3b35f6-r1/crates/loom-session)
+    Checking xtask v0.0.0 (<home>/loom-judge/4e3b35f6-r1/xtask)
+    Checking rustls-webpki v0.103.17
+    Checking rcgen v0.14.11
+    Checking loom-store v0.0.0 (<home>/loom-judge/4e3b35f6-r1/crates/loom-store)
+    Checking loom-setup-host v0.0.0 (<home>/loom-judge/4e3b35f6-r1/crates/loom-setup-host)
+    Checking loom-keys v0.0.0 (<home>/loom-judge/4e3b35f6-r1/crates/loom-keys)
+    Checking loom-skills v0.0.0 (<home>/loom-judge/4e3b35f6-r1/crates/loom-skills)
+    Checking rustls v0.23.47
+    Checking loom-engine v0.0.0 (<home>/loom-judge/4e3b35f6-r1/crates/loom-engine)
+    Checking loom-mcp v0.0.0 (<home>/loom-judge/4e3b35f6-r1/crates/loom-mcp)
+    Checking tokio-rustls v0.26.6
+    Checking loom-gateway v0.0.0 (<home>/loom-judge/4e3b35f6-r1/crates/loom-gateway)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 8.47s
+LEG-EXIT=0
+EXIT=0

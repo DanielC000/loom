@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=3132508KB min=2621440KB waited=0s at 2026-12-17T14:12:22.731Z
+    Checking loom v0.0.0 (<home>\.loom-worktrees\c36e8691-44d8-44ae-91ed-1bae3c632b33\rust-port\dbe0c423f747\crates\loom)
+    Checking loom-store v0.0.0 (<home>\.loom-worktrees\c36e8691-44d8-44ae-91ed-1bae3c632b33\rust-port\dbe0c423f747\crates\loom-store)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 32.37s
+EXIT=0

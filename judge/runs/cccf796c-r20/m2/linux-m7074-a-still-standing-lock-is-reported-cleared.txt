@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=9760460KB min=2621440KB waited=0s at 2026-12-12T08:25:23.455Z
+OK   m7074-a-still-standing-lock-is-reported-cleared  exit=1  killed (rule-3 confirmed) by vault-ticker-files-one-stale-lock-event-per-lock-for-an-idle-vault-and-one-cleared-event-when-it-goes-and-never-removes-a-lock-or-flags-a-fresh-one: x (S) after that later tick, A's still-standing lock has exactly one stale event and no cleared event, and the lock was never removed -- expected [1,0  20s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

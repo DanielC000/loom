@@ -1,0 +1,35 @@
+{
+  "tasks": [
+    "decisions_for",
+    "memory_forget",
+    "memory_history",
+    "memory_list",
+    "memory_read",
+    "memory_write",
+    "task_request_get",
+    "task_requests_list",
+    "tasks_create",
+    "tasks_defer_item",
+    "tasks_defer_item_ack",
+    "tasks_get",
+    "tasks_list",
+    "tasks_update",
+    "wake_cancel",
+    "wake_list",
+    "wake_me"
+  ],
+  "orchestration": [
+    "directive_status",
+    "gate_cancel",
+    "gate_queue",
+    "gate_status",
+    "job_cancel",
+    "job_list",
+    "job_result",
+    "job_run",
+    "my_context",
+    "park_me",
+    "run_gate",
+    "worker_report"
+  ]
+}

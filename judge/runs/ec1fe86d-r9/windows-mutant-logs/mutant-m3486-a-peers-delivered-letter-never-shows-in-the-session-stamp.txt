@@ -1,0 +1,15 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  pty-peer-letter-sent-before-the-sender-has-had-one-delivered-says-none-twice-and-one-sent-after-says-when-the-held-letter-drained  a manager whose peer's letter is still held for its busy session sends a letter of its own that carries last-inbound none for its session and its project, and once the held letter has drained a third letter carries a delivery time inside the window between the held letter's send and the third letter's, for both its session and its project  (9 checks, 49724ms)
+        x the third letter's frame names B's own manager and carries two whole ISO times -- expected ["[loom:from-manager · p-42332-mx2lo4ae-2 · projectId:b88d6325-9a63-4a46-8196-09cca2536263 · sessionId:17c658f3-33e9-47e0-a636-6fe56106204d",true,true] got ["[loom:from-manager · p-42332-mx2lo4ae-2 · projectId:b88d6325-9a63-4a46-8196-09cca2536263 · sessionId:17c658f3-33e9-47e0-a636-6fe56106204d",false,true]
+        x both times lie between the moment the crossing letter had been exchanged, while the held letter was still queued, and the third letter's send, so they are the held letter's delivery and not its queueing -- none 2026-11-30T01:39:57.389Z not in 1796002767369..1796002797606
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 9 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:42332) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] pty-peer-letter-sent-before-the-sender-has-had-one-delivered-says-none-twice-and-one-sent-after-says-when-the-held-letter-drained: kept <home>\AppData\Local\Temp\judge-failures\pty-peer-letter-sent-before-the-sender-has-had-one-delivered-says-none-twice-and-1796002797826.log
+
+EXIT=1

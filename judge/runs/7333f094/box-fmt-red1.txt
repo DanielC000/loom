@@ -1,0 +1,30 @@
+RAM-GATE FreePhysicalMemory=27276944KB min=524288KB waited=0s at 2026-12-19T03:45:04.599Z
+# source sha (git get-tar-commit-id of the uploaded archive): 23c337cef6b859179475ce38f04d779ae1b0c1b9
+# leg: fmt  args: 
+DISK-FREE-KB 148876568
+MEM MemAvailable: 10948368 kB
+Diff in <home>/loom-judge/7333f094-r1/tree-fmt/crates/loom-gateway/src/secret.rs:6:
+ //! replaced and never written through, and a short write leaves no partial key.
+ //! @decision 7333f094 — a key that is not exactly what this module writes (a link, a partial or foreign file) is regenerated, never refused.
+ 
+-#![allow(clippy::disallowed_methods, reason = "blocking fs: the one production caller runs inside the boot's blocking job, never on the async runtime")]
++#![allow(
++    clippy::disallowed_methods,
++    reason = "blocking fs: the one production caller runs inside the boot's blocking job, never on the async runtime"
++)]
+ 
+ use std::ffi::OsString;
+ use std::fmt::Write as _;
+Diff in <home>/loom-judge/7333f094-r1/tree-fmt/crates/loom-gateway/src/secret.rs:13:
+ use std::fs::{self, OpenOptions};
+ use std::io::{self, Read, Write};
+ use std::path::{Path, PathBuf};
+-use std::sync::Arc;
+ use std::sync::atomic::{AtomicU64, Ordering};
++use std::sync::Arc;
+ 
+ use subtle::ConstantTimeEq;
+ 
+EXIT-fmt=1
+EXIT=1
+EXIT=0

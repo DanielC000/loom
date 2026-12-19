@@ -1,0 +1,12 @@
+m8136.txt | m8136 | crate=loom | pkg=loom | compiled=loom-fspath+loom-contract+loom-pty+loom-store+loom-keys+loom-skills+loom-setup-host+loom-mcp+loom-engine+loom+loom-authz+loom-session+loom-gateway | exit=101 | kill=crates/loom/src/resume/tests/parked_hold.rs:20:5: | STALE-CANDIDATES=none
+m8135.txt | m8135 | crate=loom-session | pkg=loom | compiled=loom-session+loom | exit=101 | kill=crates/loom/src/resume/tests/parked_hold.rs:20:5: | STALE-CANDIDATES=none
+m8137.txt | m8137 | crate=loom | pkg=loom | compiled=loom-session+loom | exit=101 | kill=crates/loom/src/start/tests/parked_hold.rs:75:5: | STALE-CANDIDATES=none
+m8138.txt | m8138 | crate=loom | pkg=loom | compiled=loom | exit=101 | kill=crates/loom/src/start/tests/parked_hold.rs:64:5: | STALE-CANDIDATES=none
+m8139.txt | m8139 | crate=loom | pkg=loom | compiled=loom | exit=101 | kill=crates/loom/src/start/tests/parked_hold.rs:75:5: | STALE-CANDIDATES=none
+m8140.txt | m8140 | crate=loom | pkg=loom | compiled=loom | exit=101 | kill=crates/loom/src/start/tests/parked_hold.rs:84:96: | STALE-CANDIDATES=none
+m8141.txt | m8141 | crate=loom-session | pkg=loom | compiled=loom-session+loom | exit=101 | kill=crates/loom/src/start/tests/parked_hold.rs:38:5: | STALE-CANDIDATES=none
+m8135-actor.txt | m8135 | crate=loom-session | pkg=loom-session | compiled=loom-pty+loom-session | exit=101 | kill=crates/loom-session/src/actor.rs:1146:9: | STALE-CANDIDATES=none
+m8135-actor-r4.txt | m8135 | crate=loom-session | pkg=loom-session | compiled=loom-pty+loom-session | exit=101 | kill=crates/loom-session/src/actor.rs:1146:9: | STALE-CANDIDATES=none
+m8245.txt | m8245 | crate=loom | pkg=loom | compiled=loom-fspath+loom-contract+loom-pty+loom-keys+loom-store+loom-skills+loom-setup-host+loom-engine+loom-mcp+loom+loom-authz+loom-gateway+loom-session | exit=101 | kill=crates/loom/src/start/tests.rs:186:65: | STALE-CANDIDATES=none
+m8246.txt | m8246 | crate=loom | pkg=loom | compiled=loom | exit=101 | kill=crates/loom/src/start/tests.rs:186:65: | STALE-CANDIDATES=none
+m8247.txt | m8247 | crate=loom | pkg=loom | compiled=loom | exit=101 | kill=crates/loom/src/start/tests/parked_hold.rs:145:5: | STALE-CANDIDATES=none

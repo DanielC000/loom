@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m1455-checkout-dedupe-ignores-the-owners-reset",
+  "firstPass": "killed",
+  "scenario": "manager-checkout-after-a-reset-made-while-main-is-detached-refuses-the-same-tip-again-and-files-a-fresh-alert",
+  "check": "(EP3) the refusal says the alert was just filed, not that it already exists -- refusing: branch \"master\"'s live tip (b55d70a9) does not match its own trusted baseline (a20d8f7a) exactly — only an EXACT match to the trust record is adopted, never a descendant or any other move (a",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(EP3) the refusal says the alert was just filed, not that it already exists -- refusing: branch \"master\"'s live tip (18628b81) does not match its own trusted baseline (564517f5) exactly — only an EXACT match to the trust record is adopted, never a descendant or any other move (a",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(EP3) the refusal says the alert was just filed, not that it already exists -- refusing: branch \"master\"'s live tip (77883aba) does not match its own trusted baseline (19df1f13) exactly — only an EXACT match to the trust record is adopted, never a descendant or any other move (a",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "7cd63fa033230093ab19c11edc05e34a3851d9f0",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-13T22:47:38.733Z"
+ }
+]

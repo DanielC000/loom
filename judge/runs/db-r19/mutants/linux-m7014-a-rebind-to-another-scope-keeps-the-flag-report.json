@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7014-a-rebind-to-another-scope-keeps-the-flag",
+  "firstPass": "killed",
+  "scenario": "db-companion-a-same-route-rebind-keeps-a-planted-non-private-flag-and-a-changed-route-clears-it",
+  "check": "a re-bind of the flagged binding to the same chat with scope group clears the flag -- expected [201,[\"999999999\",\"group\",false],[\"999999999\",\"group\",false]] got [201,[\"999999999\",\"group\",true],[\"999999999\",\"group\",true]]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a re-bind of the flagged binding to the same chat with scope group clears the flag -- expected [201,[\"999999999\",\"group\",false],[\"999999999\",\"group\",false]] got [201,[\"999999999\",\"group\",true],[\"999999999\",\"group\",true]]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a re-bind of the flagged binding to the same chat with scope group clears the flag -- expected [201,[\"999999999\",\"group\",false],[\"999999999\",\"group\",false]] got [201,[\"999999999\",\"group\",true],[\"999999999\",\"group\",true]]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "12a3f6d31c206ca7631155e3b55d30f054e2b9dd",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-11T23:36:11.574Z"
+ }
+]

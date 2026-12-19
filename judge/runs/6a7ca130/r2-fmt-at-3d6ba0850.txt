@@ -1,0 +1,17 @@
+RAM-GATE FreePhysicalMemory=3111052KB min=524288KB waited=1s at 2026-12-16T05:04:55.919Z
+judgebox run, commit 3d6ba08506cd145086540a145fd4d636dfbde3b7 tree f1a94f0f0e1ebc534638e2527965016dc3bad170 (card 6a7ca130, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 10855416 kB
+Diff in <home>/loom-judge/6a7ca130-fmt-1560/crates/loom-setup-host/src/project_validate/probe/tests.rs:62:
+     std::fs::create_dir_all(s.0.join("plain")).unwrap();
+     let probe = RealProbe;
+     let top = probe.git_toplevel(&text(&repo.join("sub"))).unwrap();
+-    assert!(std::fs::canonicalize(top).unwrap() == std::fs::canonicalize(&repo).unwrap(), "the toplevel of a subdirectory is the repo root");
++    assert!(
++        std::fs::canonicalize(top).unwrap() == std::fs::canonicalize(&repo).unwrap(),
++        "the toplevel of a subdirectory is the repo root"
++    );
+     assert!(probe.git_toplevel(&text(&s.0.join("plain"))).is_none(), "a plain directory has no toplevel");
+     assert!(probe.git_toplevel(&text(&s.0.join("missing"))).is_none(), "a missing path has no toplevel");
+     assert!(probe.git_toplevel("").is_none(), "an empty path has no toplevel");
+EXIT-fmt=1
+EXIT=1

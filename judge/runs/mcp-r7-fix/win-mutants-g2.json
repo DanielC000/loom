@@ -1,0 +1,90 @@
+[
+ {
+  "id": "m2672-gate-history-projection-adds-the-session-id",
+  "firstPass": "killed",
+  "scenario": "mcp-fields-projection-gate-history-keeps-exactly-the-asked-keys-pages-from-the-full-set-and-ignores-an-unknown-name-and-never-adds-an-id",
+  "check": "(2) every row's keys are exactly the two asked for -- expected [[\"durationMs\",\"outcome\"],[\"durationMs\",\"outcome\"]] got [[\"durationMs\",\"outcome\",\"sessionId\"],[\"durationMs\",\"outcome\",\"sessionId\"]]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(2) every row's keys are exactly the two asked for -- expected [[\"durationMs\",\"outcome\"],[\"durationMs\",\"outcome\"]] got [[\"durationMs\",\"outcome\",\"sessionId\"],[\"durationMs\",\"outcome\",\"sessionId\"]]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(2) every row's keys are exactly the two asked for -- expected [[\"durationMs\",\"outcome\"],[\"durationMs\",\"outcome\"]] got [[\"durationMs\",\"outcome\",\"sessionId\"],[\"durationMs\",\"outcome\",\"sessionId\"]]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "e700e4365cdb374a10d871e6ba1f29b31a5c245d",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-25T03:40:29.437Z"
+ },
+ {
+  "id": "m2673-solo-landing-stamps-no-gate-op-id",
+  "firstPass": "killed",
+  "scenario": "mcp-merge-gate-provenance-of-a-landed-card-names-the-gate-that-ran-or-the-skip-and-the-same-op-is-on-its-history-row",
+  "check": "(G) the op id is the merge's own -- expected \"c67d45a7-6298-4ddf-8920-c1709dc0d9ea\" got null",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(G) the op id is the merge's own -- expected \"62686997-b1cc-4bc0-8019-c8451cfaaf2c\" got null",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(G) the op id is the merge's own -- expected \"d3e2b0e2-12e3-474a-ba18-aaa67e9af2c5\" got null",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "e700e4365cdb374a10d871e6ba1f29b31a5c245d",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-25T03:40:29.437Z"
+ }
+]

@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=2861784KB min=2621440KB waited=21s at 2026-12-01T14:46:01.336Z
+OK   m3226-an-interrupted-workers-turn-is-not-cleared-when-the-redirect-settles  exit=1  killed (rule-3 confirmed) by pty-worker-redirect-writes-one-escape-to-a-busy-worker-and-none-to-an-idle-one-and-delivers-the-redirect-as-a-turn-either-way: x the busy worker's redirect reached its terminal before its sleep ended: the interrupt cleared the turn and drained it, not the turn's end -- expecte  267s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

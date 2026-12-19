@@ -1,0 +1,9 @@
+[
+  {"id":"m6728","name":"a-relative-system-root-is-accepted-for-the-tree-kill","file":"crates/loom/src/spawn/claude_version.rs","old":".filter(|root| is_windows_absolute(root))","new":".filter(|root| !root.is_empty())","crate":"loom","filter":"the_tree_kill_path_needs_an_absolute_system_root"},
+  {"id":"m6729","name":"a-rejected-system-root-no-longer-warns","file":"crates/loom/src/spawn/claude_version.rs","old":"if absolute.is_none() {","new":"if false {","crate":"loom","filter":"the_tree_kill_path_needs_an_absolute_system_root"},
+  {"id":"m6730","name":"the-probe-ignores-the-cancel","file":"crates/loom/src/spawn/claude_version.rs","old":"() = cancelled => None,","new":"() = std::future::pending::<()>() => None,","crate":"loom","filter":"a_cancel_ends_a_probe_in_flight"},
+  {"id":"m6731","name":"the-stop-does-not-wait-for-the-prewarm-task","file":"crates/loom/src/spawn/sources.rs","old":"if tokio::time::timeout(bound, &mut self.task).await.is_err() {","new":"if false {","crate":"loom","filter":"the_boot_prewarm_returns_before_the_probe_ends"},
+  {"id":"m6732","name":"the-stop-never-sends-the-cancel","file":"crates/loom/src/spawn/sources.rs","old":"self.version.cancel();","new":"","crate":"loom","filter":"the_boot_prewarm_returns_before_the_probe_ends"},
+  {"id":"m6733","name":"main-cancels-the-version-cache-before-it-starts-the-prewarm","file":"crates/loom/src/main.rs","old":"let prewarm = sources.start_prewarm();","new":"sources.version().cancel();\n    let prewarm = sources.start_prewarm();","scenarios":"boot-prewarms-the-claude-version-with-a-version-probe-that-is-not-an-engine"},
+  {"id":"m6742","name":"a-unc-root-with-an-empty-share-is-accepted","file":"crates/loom/src/spawn/claude_version.rs","old":"parts.next().is_some_and(|share| !share.is_empty())","new":"parts.next().is_some()","crate":"loom","filter":"the_tree_kill_path_needs_an_absolute_system_root"}
+]

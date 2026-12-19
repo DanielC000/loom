@@ -1,0 +1,26 @@
+sourceTree=08518a2134fe56dc43c6311437c9624d404ae74f
+snapshotTree=28bd3505bfd4782aca34a2c82c6007116bdd4cd9
+jobsPlanned=14
+mode=mutants
+tag=r17-mutants
+oses=windows
+mutantsRun=m00-control-identity,m8491-control-identity-rest-r17-scenarios,m8494-commitless-repo-log-lists-a-phantom-commit,m8495-resolvable-head-is-taken-as-commitless,m8492-refused-start-detach-adds-a-log-dir-to-an-existing-home,m8493-start-detach-refuses-whatever-guard-is-held-wide,m8496-co-occupant-route-never-carries-the-latch-id,m8497-in-app-reply-is-never-proactive,m8498-in-app-frame-drops-the-proactive-tag,m8499-in-app-history-row-drops-the-proactive-tag,m8500-in-app-frame-tags-every-reply-proactive,m8501-in-app-history-row-tags-every-reply-proactive,m8502-identity-clear-never-reports-a-kept-latch,m8503-every-clear-reports-a-kept-latch
+coverage=PARTIAL, the listed mutants only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+windows-m00-control-identity	EXIT=0	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=18bdb7497fa775cdac57cfeaea693f799469603c	run=50194838993.1
+windows-m8491-control-identity-rest-r17-scenarios	EXIT=0	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=18bdb7497fa775cdac57cfeaea693f799469603c	run=50194838993.1
+windows-m8492-refused-start-detach-adds-a-log-dir-to-an-existing-home	EXIT=0	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=18bdb7497fa775cdac57cfeaea693f799469603c	run=50194838993.1
+windows-m8493-start-detach-refuses-whatever-guard-is-held-wide	EXIT=0	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=18bdb7497fa775cdac57cfeaea693f799469603c	run=50194838993.1
+windows-m8494-commitless-repo-log-lists-a-phantom-commit	EXIT=0	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=18bdb7497fa775cdac57cfeaea693f799469603c	run=50194838993.1
+windows-m8495-resolvable-head-is-taken-as-commitless	EXIT=0	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=18bdb7497fa775cdac57cfeaea693f799469603c	run=50194838993.1
+windows-m8496-co-occupant-route-never-carries-the-latch-id	EXIT=0	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=18bdb7497fa775cdac57cfeaea693f799469603c	run=50194838993.1
+windows-m8497-in-app-reply-is-never-proactive	EXIT=0	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=18bdb7497fa775cdac57cfeaea693f799469603c	run=50194838993.1
+windows-m8498-in-app-frame-drops-the-proactive-tag	EXIT=0	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=18bdb7497fa775cdac57cfeaea693f799469603c	run=50194838993.1
+windows-m8499-in-app-history-row-drops-the-proactive-tag	EXIT=0	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=18bdb7497fa775cdac57cfeaea693f799469603c	run=50194838993.1
+windows-m8500-in-app-frame-tags-every-reply-proactive	EXIT=0	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=18bdb7497fa775cdac57cfeaea693f799469603c	run=50194838993.1
+windows-m8501-in-app-history-row-tags-every-reply-proactive	EXIT=0	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=18bdb7497fa775cdac57cfeaea693f799469603c	run=50194838993.1
+windows-m8502-identity-clear-never-reports-a-kept-latch	EXIT=0	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=18bdb7497fa775cdac57cfeaea693f799469603c	run=50194838993.1
+windows-m8503-every-clear-reports-a-kept-latch	EXIT=0	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=18bdb7497fa775cdac57cfeaea693f799469603c	run=50194838993.1

@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=8514152KB min=2621440KB waited=0s at 2026-12-14T05:43:17.712Z
+OK   m7481-batch-landing-never-advances-an-established-watermark  exit=1  killed (rule-3 confirmed) by merge-batch-landing-advances-an-established-mainline-watermark-to-the-batch-head: x the created branch starts at the batch head and names the landed branch as the previous one -- expected [true,"313894c2e84b564ec56f8078675c60a7b30d9  389s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

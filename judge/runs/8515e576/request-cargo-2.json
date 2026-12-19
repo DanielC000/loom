@@ -1,0 +1,29 @@
+{
+  "mode": "cargo",
+  "oses": ["windows", "linux"],
+  "packages": ["loom-gateway", "loom-store", "loom"],
+  "testFilter": [
+    "session_feed::tests::",
+    "sessions::tests::items::",
+    "a_session_change_and_an_inbox_change_reach"
+  ],
+  "expectTests": [
+    "session_feed::tests::a_missing_row_is_a_remove_frame_carrying_the_id",
+    "session_feed::tests::a_fault_reading_an_id_sends_nothing_for_it",
+    "session_feed::tests::a_live_row_is_an_upsert_with_the_judge_key_set_the_rest_row_and_the_three_null_projections",
+    "session_feed::tests::a_burst_on_two_ids_is_one_store_job_and_one_frame_each_in_first_marked_order",
+    "session_feed::tests::a_live_row_is_an_upsert_and_a_missing_or_archived_one_is_a_remove",
+    "session_feed::tests::an_id_whose_read_fails_is_skipped_and_the_others_in_the_batch_still_flush",
+    "session_feed::tests::with_no_socket_connected_a_mark_accumulates_nothing_arms_no_timer_and_reads_nothing",
+    "session_feed::tests::a_flush_with_nothing_queued_or_with_the_last_socket_gone_reads_nothing_and_clears_the_batch",
+    "session_feed::tests::a_mark_during_a_read_issues_no_second_read_and_the_last_frame_for_the_id_is_the_fresh_row",
+    "session_feed::tests::a_mark_during_a_read_is_not_lost_it_is_flushed_once_the_read_ends",
+    "session_feed::tests::the_upsert_session_keys_are_in_the_references_order",
+    "sessions::tests::items::a_live_row_is_found_with_its_names_and_a_missing_or_archived_one_is_none_in_the_order_asked",
+    "sessions::tests::items::a_fault_reading_one_id_is_that_ids_result_and_the_ones_after_it_are_still_read",
+    "sessions::tests::items::no_ids_read_nothing",
+    "a_session_change_and_an_inbox_change_reach_a_connected_socket_as_their_frames"
+  ],
+  "tag": "cargo",
+  "retention_days": 7
+}

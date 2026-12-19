@@ -1,0 +1,13 @@
+diff --git a/crates/loom-gateway/src/listener/mod.rs b/crates/loom-gateway/src/listener/mod.rs
+index d9491a1d0..231deeac5 100644
+--- a/crates/loom-gateway/src/listener/mod.rs
++++ b/crates/loom-gateway/src/listener/mod.rs
+@@ -334,7 +334,7 @@ pub async fn serve_listening(
+             cfg.bind_host,
+             bound.endpoint.port
+         );
+-        if is_all_interfaces_bind_host(&cfg.bind_host) {
++        if false && is_all_interfaces_bind_host(&cfg.bind_host) {
+             tracing::warn!(
+                 "[gateway] Loom gateway remote listener bound to all interfaces ({}) — reachable from your local network (still gated by the access token + TLS + the remoteAccess.allowedHosts Host allowlist).",
+                 cfg.bind_host

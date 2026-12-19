@@ -1,0 +1,13 @@
+diff --git a/crates/loom-engine/src/permission_rules.rs b/crates/loom-engine/src/permission_rules.rs
+index b56bc22bc..045a10dd4 100644
+--- a/crates/loom-engine/src/permission_rules.rs
++++ b/crates/loom-engine/src/permission_rules.rs
+@@ -128,7 +128,7 @@ pub fn loom_home_unsafe_deny_root_boot_line(paths: &[&str], platform: EnvPlatfor
+ pub fn claude_config_dir_unsafe_deny_root_boot_line(config_dir: Option<&str>, platform: EnvPlatform, allow_unsafe: bool) -> Option<String> {
+     let env_var = ALLOW_UNSAFE_DENY_ROOTS_ENV_VAR;
+     let dir = config_dir.filter(|dir| !dir.is_empty())?;
+-    let reason = unsafe_glob_root_reason(dir, platform)?;
++    let reason = unsafe_glob_root_reason(dir, platform).unwrap_or_default();
+     Some(if allow_unsafe {
+         format!("[boot] CLAUDE_CONFIG_DIR \"{dir}\" contains {reason}; {env_var}=1 is set, so sessions will spawn but the transcript deny rules may not match (the deny may fail open)")
+     } else {

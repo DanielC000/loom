@@ -1,0 +1,23 @@
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+FAIL  contract-responses-orchestration-project  the manager's agent, board column, schedule, request, escalation, event and gate-read tools answer with their full pinned response shapes  (15 checks, 7555ms)
+        x golden idle-report -- contract-responses-orchestration-project.idle-report.json
+golden 12 lines, actual 12 lines; first difference at line 5
+      "data": {
+        "recorded": true,
+  -     "state": "working",
+  -     "policy": "watching",
+  +     "policy": "watching",
+  +     "state": "working",
+        "snoozeUntil": null,
+        "unanswered": 0,
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 15 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:8516) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] contract-responses-orchestration-project: kept <home>\AppData\Local\Temp\judge-failures\contract-responses-orchestration-project-1796412698997.log
+
+EXIT=1

@@ -1,0 +1,15 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-e4e2cec4ca8dea7941543fd0213ab29043146eb0-87f04594-lane2/packages/daemon/.judge-mutant-m7617-boot-pass-b-reuses-pass-a-s-project-map-r41/index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+FAIL  boot-pass-b-leaves-the-worktree-of-a-project-deleted-during-pass-a-and-removes-the-clean-worktree-of-a-project-kept  after a restart, with the boot's first git read of one project held while that project is deleted, its stopped worker's clean worktree is left on disk and another project's clean worktree is removed  (7 checks, 29692ms)
+        x (victim) the worktree of the deleted project is left on disk -- expected true got false
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 7 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:3105125) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] boot-pass-b-leaves-the-worktree-of-a-project-deleted-during-pass-a-and-removes-the-clean-worktree-of-a-project-kept: kept <home>/loom-judge/r-e4e2cec4ca8dea7941543fd0213ab29043146eb0-87f04594/out-kept-failures-linux-m7617-boot-pass-b-reuses-pass-a-s-project-map-r41/boot-pass-b-leaves-the-worktree-of-a-project-deleted-during-pass-a-and-removes-t-1797455700941.log
+
+EXIT=1

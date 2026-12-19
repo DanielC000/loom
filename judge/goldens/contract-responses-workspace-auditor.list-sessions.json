@@ -1,0 +1,16 @@
+{
+  "isError": false,
+  "data": [
+    {
+      "id": "<id:1>",
+      "projectId": "<id:2>",
+      "projectName": "Contract Project",
+      "agentId": "<id:3>",
+      "agentName": "Contract Auditor",
+      "role": "workspace-auditor",
+      "processState": "live",
+      "archivedAt": null,
+      "createdAt": "<ts>"
+    }
+  ]
+}

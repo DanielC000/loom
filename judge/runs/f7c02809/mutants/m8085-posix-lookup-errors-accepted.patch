@@ -1,0 +1,12 @@
+diff --git a/crates/loom/src/real_home.rs b/crates/loom/src/real_home.rs
+--- a/crates/loom/src/real_home.rs
++++ b/crates/loom/src/real_home.rs
+@@ -305,6 +305,6 @@ fn database_is_link(home: &Path) -> bool {
+ #[allow(clippy::disallowed_methods, reason = "blocking by contract: the boot runs this on the blocking pool")]
+ fn opened_in_home(_home: &Path, pinned: FileIdentity, opened: &OpenedDb<'_>) -> bool {
+-    let unmoved = opened.has_moved().is_ok_and(|moved| !moved);
++    let unmoved = opened.has_moved().map_or(true, |moved| !moved);
+     let dir = opened.path().ok().and_then(Path::parent).and_then(|dir| file_stat(dir).ok());
+-    unmoved && dir.is_some_and(|dir| dir.is_dir && dir.identity == pinned)
++    unmoved && dir.map_or(true, |dir| dir.is_dir && dir.identity == pinned)
+ }

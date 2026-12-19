@@ -1,0 +1,43 @@
+RAM-GATE FreePhysicalMemory=4069372KB min=524288KB waited=0s at 2026-12-10T10:24:21.143Z
+judgebox run, commit 48d2db31a678e0d3e37b3d863d5ecf2f8cea9461 tree 78262de82bbcbd8ac245de4db758d7d057ba7ca7 (card eae46e99, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 11181740 kB
+== control (unmutated): loom lib current_plan::  ran=22 failed=0
+== m6804 a-check-ignore-that-warned-on-exit-1-reads-as-not-ignored  file=crates/loom/src/current_plan.rs  filter=current_plan::
+-              (Some(1), true) => Ok(false),
++              (Some(1), _) => Ok(false),
+m6804 KILLED ran=22 failed=1
+test current_plan::tests::a_rule_source_git_cannot_read_makes_the_plan_unreadable_never_not_ignored ... FAILED
+test result: FAILED. 21 passed; 1 failed; 0 ignored; 0 measured; 435 filtered out; finished in 0.42s
+thread 'current_plan::tests::a_rule_source_git_cannot_read_makes_the_plan_unreadable_never_not_ignored' (3080689) panicked at crates/loom/src/current_plan/tests.rs:433:9:
+  left: "[loom:current-plan docs/PLAN.md · mtime 2026-12-10T10:25:33.342Z · HEAD a2973666] This is the project's CURRENT plan, read live from the primary checkout. Authority order: hard limits (the project's CLAUDE.md, your brief) > this plan > project memory notes. If a memory note conflicts with t
+ right: "[loom:current-plan docs/PLAN.md unavailable: unreadable]"
+== m6805 an-ignored-path-reads-as-not-ignored  file=crates/loom/src/current_plan.rs  filter=current_plan::
+-              (Some(0), _) => Ok(true),
++              (Some(0), _) => Ok(false),
+m6805 KILLED ran=22 failed=1
+test current_plan::tests::git_decides_ignored_from_the_gitignore_the_info_exclude_and_the_global_excludes_file_and_a_tracked_file_is_never_ignored ... FAILED
+test result: FAILED. 21 passed; 1 failed; 0 ignored; 0 measured; 435 filtered out; finished in 0.41s
+thread 'current_plan::tests::git_decides_ignored_from_the_gitignore_the_info_exclude_and_the_global_excludes_file_and_a_tracked_file_is_never_ignored' (3081249) panicked at crates/loom/src/current_plan/tests.rs:367:9:
+== control (unmutated): loom lib pinned  ran=9 failed=0
+== m6806 the-live-toplevel-always-matches-the-pin  file=crates/loom/src/canonical_git/shape.rs  filter=pinned
+-      if fold(&live) == fold(pinned) {
++      if true {
+m6806 KILLED ran=9 failed=2
+test canonical_git::tests::a_git_init_in_a_pinned_subdir_after_the_pin_is_refused ... FAILED
+test current_plan::tests::a_pinned_subdir_bound_project_reads_its_plan_and_a_git_init_after_the_pin_is_refused ... FAILED
+test result: FAILED. 7 passed; 2 failed; 0 ignored; 0 measured; 448 filtered out; finished in 0.28s
+thread 'canonical_git::tests::a_git_init_in_a_pinned_subdir_after_the_pin_is_refused' (3083070) panicked at crates/loom/src/canonical_git/tests.rs:285:5:
+thread 'current_plan::tests::a_pinned_subdir_bound_project_reads_its_plan_and_a_git_init_after_the_pin_is_refused' (3083072) panicked at crates/loom/src/current_plan/tests.rs:111:5:
+  left: "[loom:current-plan docs/PLAN.md · mtime 2026-12-10T10:25:40.604Z · HEAD unknown] This is the project's CURRENT plan, read live from the primary checkout. Authority order: hard limits (the project's CLAUDE.md, your brief) > this plan > project memory notes. If a memory note conflicts with th
+ right: "[loom:current-plan docs/PLAN.md unavailable: unreadable]"
+== m6807 a-fatal-check-ignore-exit-reads-as-not-ignored  file=crates/loom/src/current_plan.rs  filter=current_plan::
+-              (Some(1), true) => Ok(false),
++              (Some(1), true) | (Some(2..), _) => Ok(false),
+m6807 KILLED ran=22 failed=1
+test current_plan::tests::a_repository_git_cannot_read_fails_closed ... FAILED
+test result: FAILED. 21 passed; 1 failed; 0 ignored; 0 measured; 435 filtered out; finished in 0.51s
+thread 'current_plan::tests::a_repository_git_cannot_read_fails_closed' (3085418) panicked at crates/loom/src/current_plan/tests.rs:455:5:
+  left: "[loom:current-plan docs/PLAN.md · mtime 2026-12-10T10:25:43.133Z · HEAD unknown] This is the project's CURRENT plan, read live from the primary checkout. Authority order: hard limits (the project's CLAUDE.md, your brief) > this plan > project memory notes. If a memory note conflicts with th
+ right: "[loom:current-plan docs/PLAN.md unavailable: unreadable]"
+EXIT-mutants=0
+EXIT=0

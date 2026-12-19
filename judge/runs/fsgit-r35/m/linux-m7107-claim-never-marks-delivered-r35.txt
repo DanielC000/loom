@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=10835644KB min=2621440KB waited=0s at 2026-12-12T14:40:38.138Z
+OK   m7107-claim-never-marks-delivered-r35  exit=1  killed (rule-3 confirmed) by boot-filed-first-sight-defer-notice-is-delivered-to-a-manager-on-its-first-mcp-call-and-only-once: x the marker is claimed by that delivery and otherwise unchanged -- expected ["string",["first-sight-resolve-deferred"],"boot","master"] got ["object"  109s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

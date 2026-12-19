@@ -1,0 +1,17 @@
+{
+  "mode": "cargo",
+  "oses": ["windows"],
+  "packages": ["loom-contract", "loom-fspath", "loom-setup-host", "loom-skills", "loom-store", "loom-gateway"],
+  "testFilter": ["worktree_identity", "a_resolved_segment_", "inject::target::tests", "commondir::tests", "vault_guard::tests"],
+  "expectTests": [
+    "worktree_identity::tests::an_empty_path_keeps_the_empty_key_and_never_equals_the_working_directorys",
+    "inject::target::tests::an_empty_worktrees_directory_or_cwd_is_never_a_worktree_cwd_on_any_platform",
+    "commondir::tests::an_empty_path_keeps_the_empty_key_and_never_shares_one_with_the_working_directory",
+    "vault_guard::tests::a_vault_root_or_a_segment_ending_in_a_dot_or_space_names_nothing_though_win32_would_open_the_stripped_one",
+    "tests::a_resolved_segment_after_the_prefix_ending_in_a_dot_or_space_aliases_except_under_a_device_prefix",
+    "project_validate::paths::tests::windows::a_resolved_segment_ending_in_a_dot_or_space_is_an_alias_but_a_dotdot_that_folds_away_is_not"
+  ],
+  "expectOses": ["windows"],
+  "tag": "alias-mutants-2-r3-0227fdcc",
+  "retention_days": 7
+}

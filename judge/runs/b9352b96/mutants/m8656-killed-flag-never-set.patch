@@ -1,0 +1,10 @@
+--- a/crates/loom-session/src/actor.rs
++++ b/crates/loom-session/src/actor.rs
+@@ -371,7 +371,6 @@
+             HookKind::StopFailure { rate_limited: true } => {
+                 self.set_busy(false);
+                 self.holds.rate_limited = true;
+-                self.killed_turn = true;
+             }
+             _ => {}
+         }

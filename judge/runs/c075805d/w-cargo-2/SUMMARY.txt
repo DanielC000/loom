@@ -1,0 +1,18 @@
+sourceTree=952f10fa8c91f2a1c6415c7c8c791f68dcf4bd45
+snapshotTree=f5372d04797227cc4e7d415f941c594030af4f76
+jobsPlanned=2
+mode=cargo
+tag=c075805d-cargo-2
+oses=windows,linux
+packages=loom-engine,loom
+locked=true
+testFilter=claude_usage::tests::,rate_limit::tests::,usage::tests::
+expectTests=claude_usage::tests::a_symlink_at_the_path_is_held_on_windows_even_when_it_points_at_a_regular_file,claude_usage::tests::a_dangling_symlink_is_held_on_windows_and_a_record_over_a_symlink_is_refused_and_its_target_untouched,claude_usage::tests::only_a_record_that_cannot_be_read_or_is_a_link_refuses_a_new_record,claude_usage::tests::a_record_that_cannot_be_read_within_bounds_is_kept_never_cleared,claude_usage::tests::a_hit_at_the_edge_of_the_time_range_drops_a_reset_the_range_cannot_hold,claude_usage::tests::a_symlink_at_the_path_is_kept_by_the_compare_and_clear_and_its_target_untouched,rate_limit::tests::a_failed_read_before_the_resume_leaves_the_park_in_place_so_the_next_tick_retries,rate_limit::tests::another_sessions_later_reset_survives_this_sessions_resume_and_files_no_latch_cleared,rate_limit::tests::a_no_reset_hit_merged_under_an_earlier_reset_is_held_until_its_own_window_ends
+expectOses=windows
+coverage=PARTIAL, the listed packages or filter only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+linux-cargo	EXIT=0	tests=102 passed, 0 failed, 0 ignored	fileSymlink=ok	dirSymlink=ok	junction=ok	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=255727508122b6707551d265e9e799d8728d1e0a	run=49921026966.1
+windows-cargo	EXIT=0	tests=98 passed, 0 failed, 0 ignored	fileSymlink=ok	dirSymlink=ok	junction=ok	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=255727508122b6707551d265e9e799d8728d1e0a	run=49921026966.1

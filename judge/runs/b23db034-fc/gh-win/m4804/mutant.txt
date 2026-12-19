@@ -1,0 +1,33 @@
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+FAIL  session-start-ready  a session boots the external engine, captures its engine id via the hook and reaches ready  (5 checks, 10373ms)
+        x golden row-keys -- session-start-ready.row-keys.json
+golden 53 lines, actual 51 lines; first difference at line 19
+      "cwd",
+      "documentConversion",
+  -   "drainBlock",
+  -   "engineSessionId",
+  -   "forcedPlain",
+  -   "gen",
+  -   "id",
+  -   "lastActivity",
+  -   "lastError",
+  -   "modalHold",
+  +   "engineSessionId",
+  +   "forcedPlain",
+  +   "gen",
+  +   "id",
+  +   "lastActivity",
+  +   "lastError",
+      "model",
+      "noCommit",
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 5 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:4976) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] session-start-ready: kept <home>\AppData\Local\Temp\judge-failures\session-start-ready-1796412735130.log
+
+EXIT=1

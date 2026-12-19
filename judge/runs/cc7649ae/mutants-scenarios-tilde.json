@@ -1,0 +1,18 @@
+[
+  {
+    "id": "m5118",
+    "name": "a-vault-only-create-is-not-an-intentional-pairing",
+    "file": "crates/loom-gateway/src/project_write_routes.rs",
+    "old": "pairing_is_intentional: vault_only,",
+    "new": "pairing_is_intentional: false,",
+    "scenarios": "rest-project-paths-expand-a-leading-tilde-against-the-daemons-home"
+  },
+  {
+    "id": "m5136",
+    "name": "a-vault-only-patch-is-not-an-intentional-pairing",
+    "file": "crates/loom-gateway/src/project_write_routes.rs",
+    "old": "(state.projects.probe.clone(), p.vault_only);",
+    "new": "(state.projects.probe.clone(), false);",
+    "scenarios": "rest-project-paths-expand-a-leading-tilde-against-the-daemons-home"
+  }
+]

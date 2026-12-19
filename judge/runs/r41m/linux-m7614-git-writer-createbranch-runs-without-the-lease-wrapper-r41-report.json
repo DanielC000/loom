@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7614-git-writer-createbranch-runs-without-the-lease-wrapper-r41",
+  "firstPass": "killed",
+  "scenario": "human-git-checkout-branch-and-commit-hold-one-vault-pause-lease-while-their-locked-git-call-runs-and-leave-none",
+  "check": "[createBranch] while its locked git checkout -b is held: one call held, none released, exactly one lease holder -- expected [1,0,1] got [1,0,0]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "[createBranch] while its locked git checkout -b is held: one call held, none released, exactly one lease holder -- expected [1,0,1] got [1,0,0]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "[createBranch] while its locked git checkout -b is held: one call held, none released, exactly one lease holder -- expected [1,0,1] got [1,0,0]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "218217eaf2cd4ace3f010cf1afd4e3c61410bc21",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-16T21:07:29.191Z"
+ }
+]

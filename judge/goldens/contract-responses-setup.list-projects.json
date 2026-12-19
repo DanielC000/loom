@@ -1,0 +1,37 @@
+{
+  "isError": false,
+  "data": [
+    {
+      "id": "<id:1>",
+      "name": "Contract Setup Project",
+      "repoPath": "<repo>",
+      "vaultPath": "",
+      "referenceRepos": [],
+      "repos": [],
+      "config": {},
+      "createdAt": "<ts>",
+      "archivedAt": null,
+      "reserved": false,
+      "noGateByDesign": false,
+      "denyGlobs": [
+        "mockups/**"
+      ],
+      "vaultOnly": false
+    },
+    {
+      "id": "<id:2>",
+      "name": "Platform",
+      "repoPath": "<home>",
+      "vaultPath": "<home>",
+      "referenceRepos": [],
+      "repos": [],
+      "config": {},
+      "createdAt": "<ts>",
+      "archivedAt": null,
+      "reserved": true,
+      "noGateByDesign": false,
+      "denyGlobs": [],
+      "vaultOnly": true
+    }
+  ]
+}

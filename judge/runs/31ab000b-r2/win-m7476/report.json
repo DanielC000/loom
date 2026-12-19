@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7476-held-durable-message-is-queued-live-as-a-warning",
+  "firstPass": "killed",
+  "scenario": "db-a-report-held-behind-a-busy-manager-is-stored-and-redriven-after-a-crash",
+  "check": "(L92) the sleeping manager's live queue holds the report once as a system and agent entry with the stored text -- expected [1,\"system\",\"agent\",\"[loom:worker-report] worker 12d7a348-3da6-47f5-9885-59ea76a57024 (task 1eb2bad5-d909-4813-ac60-0360f81c571a) — done: DID THE THING | ctx: unknown | auto-retired (declared",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(L92) the sleeping manager's live queue holds the report once as a system and agent entry with the stored text -- expected [1,\"system\",\"agent\",\"[loom:worker-report] worker 21f13a9d-b791-49f6-98c1-afb9dfe2a780 (task 0ca2b61b-7748-4a78-bc18-d5ce88874525) — done: DID THE THING | ctx: unknown | auto-retired (declared",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(L92) the sleeping manager's live queue holds the report once as a system and agent entry with the stored text -- expected [1,\"system\",\"agent\",\"[loom:worker-report] worker 842d255a-e6e2-4351-b7e7-e61c46c48648 (task c2e006a3-9860-4dc2-be9c-b35bb2aaefc6) — done: DID THE THING | ctx: unknown | auto-retired (declared",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "4bfbdb6be352e30a32b8deb1372e6fc05c3bb974",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-14T04:06:11.773Z"
+ }
+]

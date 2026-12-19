@@ -1,0 +1,10 @@
+--- a/crates/loom/src/real_home/identity.rs
++++ b/crates/loom/src/real_home/identity.rs
+@@ -42,6 +42,6 @@
+     /// equal, or one is 0, or a UNC spelling is involved, because Node reports `dev` 0 for a local path and the share's serial for its UNC alias.
+     pub fn same_directory(&self, other: &Self) -> bool {
+-        self.same_directory_on(other, cfg!(windows))
++        self.same_directory_on(other, false)
+     }
+
+     pub fn same_directory_on(&self, other: &Self, windows: bool) -> bool {

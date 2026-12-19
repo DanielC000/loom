@@ -1,0 +1,10 @@
+sourceTree=5653cbce941f621875b9e95e886c43aa4ddafb63
+completeness=UNCHECKED, a --tree run has no request to plan from
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+linux-m00-control-identity	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=42ce51287a2dfe8f5d392cc590303c9c9e91f700	run=unset.unset
+linux-m8580-escalation-timer-fires-30s-late	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=42ce51287a2dfe8f5d392cc590303c9c9e91f700	run=unset.unset
+linux-m8581-restart-intent-boot-never-escalates-a-parked-kickoff	EXIT=1	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=42ce51287a2dfe8f5d392cc590303c9c9e91f700	run=unset.unset
+linux-m8582-clean-stop-boot-never-escalates-a-parked-kickoff	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=42ce51287a2dfe8f5d392cc590303c9c9e91f700	run=unset.unset
+linux-m8583-stale-request-scan-skips-a-busy-asker	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=42ce51287a2dfe8f5d392cc590303c9c9e91f700	run=unset.unset

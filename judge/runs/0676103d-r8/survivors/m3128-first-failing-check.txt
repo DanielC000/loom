@@ -1,0 +1,5 @@
+mem=3205888
+OK   m3128-a-second-boot-leaves-a-safety-copy-where-the-first-left-none  exit=1  killed (rule-3 confirmed) by merge-quarantine-boot-keeps-every-token-and-at-most-one-safety-copy-over-six-boots-when-two-missing-folders-share-the-key-of-an-unregistered-repository: x (bounded) there is never more than one safety copy after a boot -- expected [] got [2,2,2,2,2,2]  60s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

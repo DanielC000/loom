@@ -1,0 +1,17 @@
+judge: target=unset elements=2 daemon=C:\hostedtoolcache\windows\node\22.23.5\x64\node.exe D:\a\loom\loom\packages\daemon\.judge-mutant-m7090-a-watermark-reset-keeps-the-withheld-marker\index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+FAIL  db-finalize-withheld-marker-is-cleared-by-the-watermark-reset-route-a-repo-path-rebind-and-a-project-delete-and-only-for-that-project  a project's finalize-withheld marker is gone after the mainline-watermark reset route, after a rebind of its repo path and after the project is deleted, while a bystander project keeps its own  (8 checks, 3704ms)
+        x the reset route clears that project's marker and no other -- expected [true,false,true,true] got [true,true,true,true]
+        x a rebind of the repo path clears that project's marker and no other -- expected [true,false,false,true] got [true,true,false,true]
+        x deleting the project clears its marker and leaves the bystander's -- expected [true,false,false,false] got [true,true,false,false]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 8 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:2992) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] db-finalize-withheld-marker-is-cleared-by-the-watermark-reset-route-a-repo-path-rebind-and-a-project-delete-and-only-for-that-project: kept D:\a\loom\loom\out-kept-failures\db-finalize-withheld-marker-is-cleared-by-the-watermark-reset-route-a-repo-path--1797071104824.log
+
+EXIT=1

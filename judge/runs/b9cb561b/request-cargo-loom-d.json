@@ -1,0 +1,20 @@
+{
+  "mode": "cargo",
+  "oses": ["windows"],
+  "packages": ["loom"],
+  "testFilter": [
+    "recycle::owed::tests",
+    "recycle::finish::tests::only_a_real",
+    "recycle::settle::tests::the_completion"
+  ],
+  "expectTests": [
+    "recycle::owed::tests::refusals_are_counted_per_pair_and_only_since_the_pairs_latest_marker",
+    "recycle::owed::tests::an_alert_is_not_an_episode_boundary_and_a_marker_is_even_with_the_alert_standing",
+    "recycle::owed::tests::an_alert_of_another_reason_or_for_another_pair_neither_resets_the_count_nor_stands_for_it",
+    "recycle::owed::tests::a_recovery_closes_the_alert",
+    "recycle::finish::tests::only_a_real_finish_is_logged_as_finished",
+    "recycle::settle::tests::the_completion_nudge_names_the_workers_that_moved_and_only_those"
+  ],
+  "tag": "cargo",
+  "retention_days": 7
+}

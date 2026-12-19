@@ -1,0 +1,15 @@
+diff --git a/crates/loom-gateway/src/bearer.rs b/crates/loom-gateway/src/bearer.rs
+index 70f72ffc2..59805a52f 100644
+--- a/crates/loom-gateway/src/bearer.rs
++++ b/crates/loom-gateway/src/bearer.rs
+@@ -48,8 +48,8 @@ pub enum AuthError {
+ impl From<AuthFailure> for AuthError {
+     fn from(failure: AuthFailure) -> Self {
+         match failure {
+-            AuthFailure::Paused | AuthFailure::Revoked => Self::Inactive(failure),
+-            AuthFailure::Malformed | AuthFailure::Unknown | AuthFailure::BadSecret => Self::Invalid,
++            AuthFailure::Revoked => Self::Inactive(failure),
++            AuthFailure::Paused | AuthFailure::Malformed | AuthFailure::Unknown | AuthFailure::BadSecret => Self::Invalid,
+         }
+     }
+ }

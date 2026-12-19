@@ -1,0 +1,15 @@
+judge: target=unset elements=2 daemon=C:\Program Files\nodejs\node.exe <home>\.loom-worktrees\c36e8691-44d8-44ae-91ed-1bae3c632b33\rust-port\798d6b709cc6\packages\daemon\.judge-mutant-m7015-a-rebind-is-never-flagged-by-its-shape\index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+FAIL  db-companion-a-dm-binding-of-a-group-shaped-chat-id-is-flagged-on-every-write-and-a-real-fix-clears-it  a telegram dm binding with a negative chat id is flagged by its shape on a fresh bind and on a re-bind over a clean one, stays flagged on a same-route re-bind, and only the group scope or a positive chat id clears it, while group-scope and positive-id re-binds never flag  (8 checks, 2162ms)
+        x (A2) a dm re-bind over that clean binding to a negative chat id is flagged in the same write -- expected [201,"-1009998887776","dm",true,true] got [201,"-1009998887776","dm",false,false]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 8 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:26304) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] db-companion-a-dm-binding-of-a-group-shaped-chat-id-is-flagged-on-every-write-and-a-real-fix-clears-it: kept <home>\AppData\Local\Temp\judge-failures\db-companion-a-dm-binding-of-a-group-shaped-chat-id-is-flagged-on-every-write-an-1797034261300.log
+
+EXIT=1

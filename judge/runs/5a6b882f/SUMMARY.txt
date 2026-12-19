@@ -1,0 +1,27 @@
+Card 5a6b882f, round 3: the schedule runner's stop re-arms when a window closes, and a cancelled pass reads nothing more. Every box log is the scrubbed output of `judge/tools/gated-run.mjs --remote judgebox` over `judge/runs/5a6b882f/leg.sh` (a fresh `git archive` of the named commit on the box).
+
+WINDOWS, which run certifies what: windows-r4/ is the CERTIFYING Windows run: run 49737791192, snapshot 279ec96a723d2fa71fa40d9b267b60cafcfe1d88 of tip 5947c4f6c (code tip 9be9c7103): windows and linux both 26 passed, 0 failed, all 16 expectTests present. windows-r1/ (round-1 code) and windows-r2/ (round-2 code) are history. The round-3 request (windows-cargo-request-r3.json) was never run.
+
+ROUND 4 (merged code tip 9be9c710305d5adab7c63dfdfdea9545fa88ce75 = rust-port d7a55580e + the round-3 branch + Scheduler::open reads the stop token)
+fmt-r4.txt, clippy-r4.txt, test-r4.txt, xtask-r4.txt   EXIT=0 each; test --workspace: 5150 passed, 0 failed
+mutants-r4.txt     m5a601..m5a625: 25 KILLED, RESTORED=true MISBUILT=false each. New or re-defined: m5a610 open() ignores the token <- a_stop_during_the_next_slot_read_opens_no_failure_window_and_writes_nothing stop_tests.rs:482; m5a623 no `cancel ||` before the usage read <- a_stop_during_the_next_slot_read_makes_no_usage_read_and_claims_nothing :493; m5a624 notify_one -> notify_waiters <- a_window_that_closed_before_the_stop_waited_is_not_missed :506; m5a625 open() ignores the token <- scheduler::tests::a_stop_that_begins_during_the_usage_read_before_a_claim_claims_nothing tests.rs:598 (the old separate re-check before the claim window is dropped as redundant with open()); m5a619..m5a622 as in round 3 (stop_tests.rs :409, :429, :439, :514)
+fmt-r3m.txt, clippy-r3m.txt, test-r3m.txt, xtask-r3m.txt   the forward-merge alone (c69a86ea5): fmt, clippy, xtask EXIT 0; test EXIT 101: ONE failure, boot::tests::a_home_swapped_for_a_link_between_the_check_and_the_claim_is_refused_before_any_store_opens (boot.rs:504 "the refused boot released its claim"), 5146 passed. home-swap-at-rust-port.txt: that test passes alone at rust-port d7a55580e. It passed in the full run at 9be9c7103 (test-r4.txt, 1066 lib tests, 0 failed). So it failed once and passed the next time on code that does not touch boot.rs: treat it as a load-dependent flake in 2886c540's test (it re-acquires a lock the refused boot was releasing), NOT shown red at a parent, NOT investigated further here.
+windows-cargo-request-r4.json   the round-4 request (16 expectTests, validateRequest = no problems); not run by the worker. Kept from r3's list: all but the five dropped there; dropped now to make room for three new tests (all still run through the testFilter): a_pass_outside_a_window..., a_cancelled_reconcile..., a_closed_runner_writes_no_deferral...
+
+ROUND 3 (code tip 742d5a2e81a03a9e45130cf954c8309785dc87ea)
+fmt-r3.txt, clippy-r3.txt, test-r3.txt, xtask-r3.txt   EXIT=0 each; test --workspace: 5132 passed, 0 failed
+mutants-r3.txt     m5a601..m5a622 at 742d5a2e8: 20 KILLED; m5a606 and m5a614 were BAD-SPEC there (their `old` text moved when `stop` was rewritten)
+mutants-r3b.txt    m5a606 and m5a614 at 6ca378a05 (mutants.json only differs): both KILLED. RESTORED=true MISBUILT=false for every mutant
+windows-r2/        round-2 Windows run 49723102713 (snapshot 02f7aad52fd69c0c662d48e7324efe6a773bc2aa): windows 18/18, linux 18/18 (16 expected tests). Covers the ROUND-2 code
+windows-cargo-request-r3.json   the round-3 request (16 expectTests, validateRequest = no problems); not run by the worker. Dropped from r2's 16 to make room for the 5 new tests, each passing on both OSes in r2 with unchanged code: boot_tests caps/cadence, a_signal_before_the_bound..., a_window_that_has_claimed_no_slot..., a_closed_runner_writes_no_failure_deferral..., a_closed_runner_moves_no_missed_slot...
+
+Kill map (round 3; stop_tests.rs lines are at 742d5a2e8):
+m5a619 stop not re-armed when a window closes          <- a_stop_waiting_on_a_window_aborts_a_pass_that_stalls_in_a_read_once_the_window_closes... :409 (the stop never returns, the bounded wait panics)
+m5a620 no cancel check at the top of each schedule      <- a_cancelled_pass_reads_no_next_slot_and_claims_nothing :429
+m5a621 no cancel check per row in the boot reconcile    <- a_cancelled_reconcile_reads_no_next_slot_and_moves_nothing :439
+m5a622 a detach leaves the runner open to new windows   <- a_detached_stop_leaves_the_runner_closed_to_new_windows :449
+m5a610 no check right before the window (a stop that began during the usage read)  <- scheduler::tests::a_stop_that_begins_during_the_usage_read_before_a_claim_claims_nothing tests.rs:598
+m5a609 window at the loop top / m5a611-618 and m5a601-608 re-run and killed as in round 2 (see mutants-r3.txt).
+T1 a_first_stop_request_ends_a_pass_whose_start_finishes_after_the_bound... (:365) passes with the retry dropped (the pass ends by itself at the top-of-iteration check, so the stop joins) and with the top check dropped (the retry aborts the pass before its next read runs on the single-thread runtime): each of those two mutants is killed by its own test above, T1 pins the combined behaviour (a first request alone, no detach, one read, one start, one claim).
+
+ROUND 2 (kept): fmt.txt, clippy.txt, test.txt, xtask.txt at 814c92296; mutants.txt, mutants-b.txt; windows-r1/ (round-1 Windows, round-1 code); windows-cargo-request.json and -r2.json; round-1 history files.

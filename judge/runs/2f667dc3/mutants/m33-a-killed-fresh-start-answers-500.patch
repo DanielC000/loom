@@ -1,0 +1,13 @@
+diff --git a/crates/loom/src/resume/error.rs b/crates/loom/src/resume/error.rs
+index 25208e479..f248ca77b 100644
+--- a/crates/loom/src/resume/error.rs
++++ b/crates/loom/src/resume/error.rs
+@@ -150,7 +150,7 @@ impl ResumeError {
+             ResumeError::SecondLiveManager { ref holder } => {
+                 StartFailure::SecondLiveManager { holder_session_id: holder.clone(), message: self.to_string() }
+             }
+-            ResumeError::Claim(_) => StartFailure::Refused(self.to_string()),
++            ResumeError::Claim(_) => StartFailure::Other(self.to_string()),
+             ResumeError::Store(_) => StartFailure::Other(START_STORE_FAULT.to_owned()),
+             ResumeError::TaskFailed => StartFailure::Other("the session could not be started: the start task failed".to_owned()),
+             other => StartFailure::Other(other.to_string()),

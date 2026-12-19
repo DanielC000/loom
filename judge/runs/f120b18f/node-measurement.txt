@@ -1,0 +1,50 @@
+node v22.16.0 win32 x64   (host: Windows 11 Pro 10.0.26300, run 2026-12-16 by `node measure-node-sites.mjs <scratch>`)
+
+# web.ts: @fastify/static serves root/<segments>
+statSync(dist\sub\x.js).isFile => true
+realpathSync(dist\sub\x.js) => "<root>\\dist\\sub\\x.js"
+statSync(dist\sub.\x.js).isFile => THROWS ENOENT
+realpathSync(dist\sub.\x.js) => THROWS ENOENT
+statSync(dist\sub \x.js).isFile => THROWS ENOENT
+realpathSync(dist\sub \x.js) => THROWS ENOENT
+statSync(dist\app.js).isFile => true
+realpathSync(dist\app.js) => "<root>\\dist\\app.js"
+statSync(dist\app.js.).isFile => THROWS ENOENT
+realpathSync(dist\app.js.) => THROWS ENOENT
+statSync(dist\app.js ).isFile => THROWS ENOENT
+realpathSync(dist\app.js ) => THROWS ENOENT
+
+# transcript.ts archivedTranscriptPath: realpath, then the callers' existsSync / mkdir / write
+realpathSync(archives\proj\s1.jsonl) => "<root>\\archives\\proj\\s1.jsonl"
+existsSync(archives\proj\s1.jsonl) => true
+readFileSync(archives\proj\s1.jsonl).length => 3
+realpathSync(archives\proj.\s1.jsonl) => THROWS ENOENT
+existsSync(archives\proj.\s1.jsonl) => false
+readFileSync(archives\proj.\s1.jsonl).length => THROWS ENOENT
+realpathSync(archives\proj \s1.jsonl) => THROWS ENOENT
+existsSync(archives\proj \s1.jsonl) => false
+readFileSync(archives\proj \s1.jsonl).length => THROWS ENOENT
+mkdirSync(archives\wproj., recursive) => "\\\\?\\<root>\\archives\\wproj."
+writeFileSync(archives\wproj.\s2.jsonl) => "ok"
+readdirSync(archives) after => ["proj","wproj."]
+mkdirSync(archives\wproj , recursive) => "\\\\?\\<root>\\archives\\wproj "
+writeFileSync(archives\wproj \s2.jsonl) => "ok"
+readdirSync(archives) after => ["proj","wproj ","wproj."]
+
+# inject.ts escapedAncestor / injectSkills: cwd with a trailing dot or space
+realpathSync(repo) => "<root>\\repo"
+realpathSync(repo\.claude) => "<root>\\repo\\.claude"
+realpathSync(repo.) => THROWS ENOENT
+realpathSync(repo.\.claude) => THROWS ENOENT
+realpathSync(repo ) => THROWS ENOENT
+realpathSync(repo \.claude) => THROWS ENOENT
+mkdirSync(fresh.\.claude\skills, recursive) => "\\\\?\\<root>\\fresh."
+readdirSync(<root>) after => ["archives","dist","fresh.","repo"]
+mkdirSync(fresh \.claude\skills, recursive) => "\\\\?\\<root>\\fresh "
+readdirSync(<root>) after => ["archives","dist","fresh ","fresh.","repo"]
+
+# vault/browser.ts listVaultTree: a child directory literally named with a trailing dot or space (made through the extended prefix)
+readdirSync(vault2) => ["a.","b "]
+readdirSync(path.join(vault2, "a.")) => ["n.md"]
+readdirSync(path.join(vault2, "b ")) => ["n.md"]
+EXIT=0

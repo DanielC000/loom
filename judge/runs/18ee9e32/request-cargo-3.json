@@ -1,0 +1,13 @@
+{
+  "mode": "cargo",
+  "oses": ["windows"],
+  "packages": ["loom-pty"],
+  "testFilter": ["account_home::tests"],
+  "expectTests": [
+    "account_home::tests::the_account_home_is_an_absolute_existing_directory",
+    "account_home::tests::the_account_home_is_the_directory_the_environment_names"
+  ],
+  "expectOses": ["windows"],
+  "tag": "account-home",
+  "retention_days": 7
+}

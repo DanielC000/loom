@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=13527328KB min=2621440KB waited=3s at 2026-12-19T12:12:09.534Z
+OK   m8751-recheck-timer-records-its-escalation-as-immediate  exit=1  killed (rule-3 confirmed) by mcp-never-started-worker-draws-no-broken-spawn-notice-before-the-holdoff-and-one-from-the-recheck-timer-after-it: x (4b) the notice came from the kickoff-confirm recheck timer: a timer-sourced kickoff_confirm_escalated event exists for the worker -- no timer-sourc  439s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

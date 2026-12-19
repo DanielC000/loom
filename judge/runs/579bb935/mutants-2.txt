@@ -1,0 +1,16 @@
+RAM-GATE FreePhysicalMemory=5748316KB min=524288KB waited=0s at 2026-12-10T10:51:40.212Z
+judgebox run, commit 7c6d24794d07322b2c66840ef8acbb244e445628 tree da6854e16ca4b186a75bf661d3ce2977c65f1e1d (card 579bb935, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/579bb935/mutants.json m6808
+MEM MemAvailable: 11131600 kB
+== control (unmutated): loom lib recover::task::tests::  ran=5 failed=0
+== m6808 a-stop-before-the-gateway-is-up-no-longer-ends-the-task  file=crates/loom/src/recover/task.rs  filter=recover::task::tests::
+-                  () = cancel.cancelled() => return,
++                  () = std::future::pending::<()>() => return,
+m6808 KILLED ran=5 failed=1
+test recover::task::tests::a_stop_before_the_gateway_is_up_ends_the_task_without_a_resume_even_if_it_opens_at_once ... FAILED
+test result: FAILED. 4 passed; 1 failed; 0 ignored; 0 measured; 454 filtered out; finished in 0.00s
+thread 'recover::task::tests::a_stop_before_the_gateway_is_up_ends_the_task_without_a_resume_even_if_it_opens_at_once' (3314231) panicked at crates/loom/src/recover/task/tests.rs:137:5:
+  left: 1
+ right: 0
+EXIT-mutants=0
+EXIT=0

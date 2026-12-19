@@ -1,0 +1,965 @@
+RAM-GATE FreePhysicalMemory=29907808KB min=524288KB waited=0s at 2026-12-19T15:15:23.993Z
+judgebox run, commit ab7721d83585649c88ec5d11c8cba0f8833ebf07 tree df8a14a3fbb65a9610f04dde3885c1bdadd079e0 (card 2902c014, leg mutants, fresh git archive via box-cargo-leg.sh, --locked, nice 10)
+DISK-FREE-KB 112549828
+MEM MemAvailable: 11213084 kB
+MUTANT-START-m8790
+   Compiling loom-fspath v0.0.0 (<home>/loom-judge/2902c014-mutants-15915/crates/loom-fspath)
+   Compiling loom-sqlite-handle v0.0.0 (<home>/loom-judge/2902c014-mutants-15915/crates/loom-sqlite-handle)
+   Compiling loom-contract v0.0.0 (<home>/loom-judge/2902c014-mutants-15915/crates/loom-contract)
+   Compiling loom-store v0.0.0 (<home>/loom-judge/2902c014-mutants-15915/crates/loom-store)
+   Compiling loom-skills v0.0.0 (<home>/loom-judge/2902c014-mutants-15915/crates/loom-skills)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 21.75s
+     Running unittests src/lib.rs (<home>/loom-judge/2902c014-target/debug/deps/loom_skills-422b417740f7cb65)
+
+running 157 tests
+test home_root_tests::a_released_pin_hands_out_no_share_and_refuses_every_write ... ok
+test home_root_tests::a_store_built_without_a_home_guard_writes_and_runs_its_lock ... ok
+test home_root_tests::the_pin_is_asserted_before_any_component_is_looked_at ... ok
+test home_root_tests::a_call_waiting_for_the_mutex_already_holds_its_share ... ok
+test home_root_tests::an_agent_write_into_a_shut_home_is_refused_as_the_home_before_its_provenance_stamp ... ok
+test home_root_tests::the_lock_holds_a_share_of_the_home_claim_for_the_whole_job ... ok
+test inject::env::tests::the_fail_closed_check_answers_unknown_for_everything ... ok
+test inject::env::tests::the_fragment_never_follows_the_bundled_skills_override ... ok
+test inject::env::tests::the_production_wiring_finds_the_obsidian_fragment_in_the_package_assets_and_scratches_under_the_home ... ok
+test inject::env::tests::a_git_directory_is_its_own_common_dir ... ok
+test inject::env::tests::a_pointer_that_is_not_gitdir_shaped_or_whose_target_has_no_head_resolves_nothing ... ok
+test inject::env::tests::the_system_clock_reads_a_plausible_time ... ok
+test inject::env::tests::the_cwd_comparison_key_folds_case_only_where_the_file_system_does ... ok
+test inject::env::tests::with_no_package_assets_there_is_no_fragment_and_reading_it_fails ... ok
+test inject::fingerprint::tests::a_recorded_match_a_fallback_match_and_nothing_else_count_as_loom_own ... ok
+test inject::env::tests::a_worktree_pointer_may_be_relative_and_a_submodule_without_commondir_keeps_its_private_dir ... ok
+test inject::env::tests::a_worktree_pointer_resolves_through_its_private_dir_to_the_shared_common_dir ... ok
+test inject::fingerprint::tests::a_junction_at_the_skill_dir_itself_cannot_be_fingerprinted ... ok
+test inject::fingerprint::tests::a_copy_directory_that_is_itself_a_non_surrogate_reparse_point_is_opened_through ... ok
+test inject::fingerprint::tests::a_subdirectory_that_cannot_be_read_is_no_fingerprint_never_an_empty_one ... ok
+test inject::fingerprint::tests::paths_sort_by_utf16_unit_so_an_astral_name_precedes_a_later_bmp_name ... ok
+test inject::fingerprint::tests::a_non_surrogate_reparse_file_or_directory_in_a_copy_gives_no_fingerprint ... ok
+test home_root_tests::each_fs_guard_operation_under_the_home_root_asserts_the_pin_first ... ok
+test inject::git_exclude::tests::the_entries_are_the_skills_then_the_local_settings_file_then_the_quarantine_directory ... ok
+test inject::manifest::tests::a_manifest_is_written_in_the_order_a_javascript_object_lists_its_keys ... ok
+test inject::git_exclude::tests::only_the_missing_entries_are_appended_under_one_header_and_a_second_call_adds_nothing ... ok
+test inject::git_exclude::tests::a_missing_info_directory_is_created_and_a_link_in_the_way_is_refused_not_followed ... ok
+test inject::manifest::tests::only_a_valid_kebab_slug_is_a_safe_entry ... ok
+test inject::manifest::tests::a_manifest_is_read_per_session_with_every_entry_validated ... ok
+test inject::ordered::tests::an_insert_of_an_existing_key_keeps_its_position_and_a_removed_key_goes_to_the_end_when_set_again ... ok
+test inject::ordered::tests::integer_like_keys_list_first_and_numerically_and_the_rest_keep_insertion_order ... ok
+test inject::ordered::tests::parsed_object_entries_follow_object_entries_order ... ok
+test inject::place::tests::a_clean_skill_file_is_never_rewritten ... ok
+test inject::place::tests::a_copy_replaces_the_old_skill_whole_and_leaves_no_temp_directory ... ok
+test inject::manifest::tests::a_legacy_array_becomes_the_current_sessions_record_and_anything_else_reads_as_empty ... ok
+test inject::place::tests::a_link_inside_the_store_source_is_skipped_and_never_delivered ... ok
+test inject::fingerprint::tests::every_fingerprint_the_reference_computed_is_reproduced_byte_for_byte ... ok
+test inject::place::tests::a_probe_whose_every_candidate_name_is_taken_is_not_created ... ok
+test inject::place::tests::a_copy_that_cannot_land_returns_false_and_keeps_the_old_skill ... ok
+test inject::place::tests::a_probe_is_refused_away_from_the_home_and_made_once_it_is_back ... ok
+test inject::place::tests::a_probe_dropped_away_from_the_home_removes_nothing_and_leaves_its_directory ... ok
+test inject::place::tests::a_stale_temp_directory_is_cleared_and_never_merged_into_the_new_copy ... ok
+test inject::place::tests::a_would_place_probe_away_from_the_home_makes_nothing_and_works_once_the_home_is_back ... FAILED
+test inject::place::tests::quarantine_removes_the_dir_and_when_it_cannot_moves_it_outside_the_discovery_tree ... ok
+test inject::place::tests::the_probe_is_never_created_in_a_directory_that_already_sits_at_its_name ... ok
+test inject::place::tests::two_probe_names_drawn_in_a_row_differ ... ok
+test inject::place::tests::quarantine_moves_an_undeliverable_dir_outside_the_discovery_tree ... ok
+test inject::place::tests::the_probe_is_never_created_through_a_link_planted_at_its_name ... ok
+test inject::reclaim::tests::a_cwd_under_the_worktrees_directory_is_a_worktree_cwd_and_the_directory_itself_is_not ... ok
+test inject::reclaim::tests::a_nested_repositorys_skill_dir_is_checked_in_the_repository_that_contains_it ... ok
+test inject::place::tests::the_would_place_probe_matches_a_real_placement_and_leaves_no_scratch_behind ... ok
+test home_root_tests::a_seed_that_only_backfills_writes_nothing_into_a_shut_home ... ok
+test inject::fingerprint::tests::a_junction_or_symlink_child_is_excluded_from_the_fingerprint_and_never_followed ... ok
+test inject::git_exclude::tests::a_file_with_no_trailing_newline_gets_one_and_crlf_lines_still_count_as_listed ... ok
+test inject::reclaim::tests::a_dead_claim_with_no_recorded_fingerprint_is_released_as_unverifiable_and_never_reclaimed ... ok
+test home_root_tests::every_store_write_is_refused_while_the_home_is_shut_and_changes_nothing ... ok
+test inject::fingerprint::tests::a_changed_added_or_renamed_file_changes_the_fingerprint_and_a_missing_directory_has_none ... ok
+test home_root_tests::a_publish_into_a_shut_home_is_refused_and_the_bundled_asset_is_not_written ... ok
+test inject::reclaim::tests::a_worktree_never_keeps_a_pending_reclaim_record ... ok
+test inject::reclaim::tests::a_dead_claim_edited_since_is_released_as_modified_and_its_pending_record_dropped ... ok
+test inject::reclaim::tests::a_worktree_deletes_a_dead_sessions_copy_only_while_it_still_matches_what_loom_placed ... ok
+test inject::reclaim::tests::the_placement_registry_keeps_one_fingerprint_per_name_and_evicts_the_least_recent_cwd ... ok
+test inject::reclaim::tests::a_shared_cwd_never_deletes_a_dead_claim_inline_and_replaces_it_by_a_recopy_once_the_check_says_untracked ... ok
+test inject::reclaim::tests::a_pending_orphan_a_live_session_claims_again_is_resolved_and_not_touched ... ok
+test inject::reclaim::tests::an_edit_landing_after_the_orphan_was_remembered_is_released_as_modified_and_never_replaced ... ok
+test inject::reclaim::tests::a_cached_untracked_verdict_is_consumed_only_by_a_call_that_wants_the_name ... ok
+test inject::reclaim::tests::an_orphan_still_unresolved_after_thirty_days_is_released_as_abandoned ... ok
+test inject::reclaim::tests::an_untracked_verdict_expires_after_a_minute_and_is_then_checked_again ... ok
+test inject::released::tests::a_dot_claude_that_escapes_the_working_directory_reads_as_nothing_released_and_refuses_a_readopt ... ok
+test inject::reclaim::tests::pending_records_over_the_cap_are_dropped_oldest_first_and_recorded_as_abandoned ... ok
+test inject::reclaim::tests::without_a_repository_up_tree_a_wanted_dead_claim_is_replaced_at_once ... ok
+test inject::reclaim::tests::without_a_repository_a_dead_claim_no_call_wants_stays_pending_until_one_does ... ok
+test inject::released::tests::a_diff_file_is_served_only_for_a_path_in_the_live_file_set ... ok
+test inject::released::tests::a_copy_holding_a_non_surrogate_reparse_entry_has_no_fingerprint_and_refuses_a_readopt_until_it_is_gone ... ok
+test inject::reclaim::tests::a_tracked_check_that_fails_backs_off_for_an_hour_and_leaves_the_orphan_pending ... ok
+test inject::reclaim::tests::the_fail_closed_default_never_reclaims_and_leaves_the_orphan_pending ... ok
+test inject::released::tests::a_link_in_the_store_copy_is_never_followed_by_either_side_of_a_diff_read ... ok
+test inject::released::tests::a_file_symlink_in_the_copy_is_never_followed_by_a_diff_read ... ok
+test inject::released::tests::a_directory_link_inside_the_copy_is_never_followed_by_a_diff_read ... ok
+test inject::reclaim::tests::a_worktree_keeps_a_dead_sessions_copy_that_was_edited_or_that_a_live_session_claims_or_that_has_no_recorded_fingerprint ... ok
+test inject::released::tests::a_diff_summary_lists_every_file_either_side_has_and_which_differ ... ok
+test inject::reclaim::tests::a_dead_claim_in_a_tracked_directory_backs_off_for_an_hour_and_is_never_reclaimed ... ok
+test inject::released::tests::nothing_is_released_in_a_fresh_directory_or_one_whose_dot_claude_escapes ... ok
+test inject::released::tests::a_readopt_of_a_copy_whose_child_directory_is_a_link_removes_the_link_and_never_its_target ... ok
+test inject::released::tests::a_readopt_of_a_skill_gone_from_the_store_is_refused ... ok
+test inject::released::tests::a_released_skill_dir_that_is_a_link_out_of_the_working_directory_is_neither_read_nor_written ... ok
+test inject::sidecar::tests::a_file_the_reference_wrote_reads_back_exactly_and_serializes_to_the_same_json ... ok
+test inject::sidecar::tests::a_file_that_is_missing_corrupt_or_not_an_object_reads_as_empty ... ok
+test inject::sidecar::tests::a_fingerprint_longer_than_the_bound_reads_as_none ... ok
+test inject::sidecar::tests::a_last_placed_list_drops_duplicates_and_bad_values_and_is_capped ... ok
+test inject::sidecar::tests::a_pending_records_dead_fingerprints_are_read_without_duplicates_as_the_reference_reads_them ... ok
+test inject::sidecar::tests::a_release_keeps_its_first_reason_and_time_and_a_clear_removes_it ... ok
+test inject::sidecar::tests::a_per_session_record_from_before_lastplaced_folds_in_once_and_its_key_is_never_kept ... ok
+test inject::sidecar::tests::a_timestamp_prints_as_an_integer_when_it_is_one ... ok
+test inject::sidecar::tests::an_empty_sidecar_serializes_to_an_empty_object_and_empty_maps_drop_their_keys ... ok
+test inject::sidecar::tests::the_oldest_entries_beyond_the_cap_are_dropped_first_with_the_name_as_the_tiebreak ... ok
+test inject::sidecar::tests::invalid_pending_released_and_readopted_records_are_dropped ... ok
+test inject::target::tests::a_cwd_below_the_worktrees_directory_is_a_worktree_cwd_and_nothing_else_is ... ok
+test inject::target::tests::a_child_literally_named_with_two_leading_dots_counts_as_escaped_as_the_reference_reads_it ... ok
+test inject::target::tests::a_cwd_ending_in_a_dot_or_space_is_an_ordinary_name_off_windows ... ok
+test inject::target::tests::a_dot_dot_at_the_root_stays_at_the_root_as_path_relative_resolves_it ... ok
+test inject::target::tests::a_missing_dot_claude_is_located_and_created_and_resolves_below_the_real_cwd ... ok
+test inject::target::tests::a_directory_that_resolves_outside_the_cwd_is_refused_and_one_inside_is_not ... ok
+test inject::target::tests::an_empty_worktrees_directory_or_cwd_is_never_a_worktree_cwd_on_any_platform ... ok
+test inject::target::tests::windows_compares_paths_case_insensitively_and_other_platforms_do_not ... ok
+test inject::released::tests::each_side_of_a_diff_read_follows_the_rule_of_its_own_root ... ok
+test inject::released::tests::a_readopt_refuses_a_copy_with_a_tracked_file_and_one_whose_tracked_state_cannot_be_verified ... ok
+test inject::released::tests::a_readopt_refuses_a_name_that_is_not_released_an_invalid_name_and_a_stale_fingerprint ... ok
+test inject::released::tests::the_fail_closed_default_refuses_every_readopt_inside_a_repository ... ok
+test inject::released::tests::a_readopt_bounds_only_the_readopted_records_never_the_released_ones ... ok
+test inject::released::tests::every_released_entry_point_waits_while_a_rest_write_holds_the_store_lock ... ok
+test inject::tests::a_directory_no_session_claims_is_the_repos_own_and_is_never_touched_or_claimed ... ok
+test inject::tests::a_dot_claude_link_that_resolves_inside_the_working_directory_still_gets_its_skills ... ok
+test inject::tests::a_dot_claude_that_resolves_outside_the_working_directory_receives_nothing ... ok
+test inject::released::tests::a_readopt_overwrites_with_the_store_copy_clears_the_release_and_marks_it_for_the_next_session ... ok
+test inject::tests::a_copy_another_session_hand_edited_survives_a_first_time_claimant_and_is_not_claimed_by_it ... ok
+test inject::tests::a_bundled_copy_is_stripped_only_once_it_has_drifted_from_the_shipped_text ... ok
+test inject::tests::a_bundled_name_that_an_agent_stamped_is_withheld_from_a_locked_role_even_as_the_forced_doctrine_skill ... ok
+test inject::tests::a_corrupt_manifest_or_sidecar_is_read_as_empty_and_rewritten ... ok
+test inject::tests::a_copy_that_cannot_land_is_reported_after_everything_else_is_persisted_and_leaves_the_old_copy_intact ... ok
+test inject::released::tests::the_list_names_each_released_copy_by_name_with_one_batched_tracked_check ... ok
+test inject::tests::a_capability_bound_skill_needs_both_the_grant_and_a_worktree_cwd_unless_a_subset_names_it ... ok
+test inject::released::tests::a_readopt_applies_the_same_placement_transforms_a_live_session_would ... ok
+test inject::tests::a_claimed_copy_is_refreshed_from_the_store_while_it_is_still_the_one_loom_placed ... ok
+test inject::tests::a_legacy_array_manifest_is_adopted_as_the_current_sessions_record ... ok
+test inject::tests::a_planted_manifest_cannot_name_a_path_outside_the_skills_directory ... ok
+test inject::tests::a_link_at_a_claimed_skill_dir_is_kept_and_never_written_through_and_its_target_survives ... ok
+test inject::tests::a_legacy_claim_with_no_recorded_fingerprint_is_pruned_only_when_identical_to_what_placement_would_write ... ok
+test inject::released::tests::a_readopted_copy_hand_edited_again_before_any_session_claims_it_is_never_overwritten_unseen ... ok
+test inject::tests::a_locked_role_deliver_all_withholds_an_agent_stamped_bundled_name_and_delivers_human_stamped_and_pristine_bundled_ones ... ok
+test inject::tests::a_session_gets_an_independent_copy_of_every_store_skill_recorded_in_its_manifest_and_sidecar_and_hidden_from_git ... ok
+test inject::tests::a_skill_that_cannot_be_stripped_clean_is_withheld_and_quarantined_not_delivered ... ok
+test inject::tests::a_skills_directory_link_that_resolves_inside_the_working_directory_still_gets_its_skills ... ok
+test inject::tests::a_skills_directory_that_resolves_outside_the_working_directory_receives_nothing ... ok
+test inject::tests::a_store_with_no_skills_directory_injects_nothing_and_creates_nothing ... ok
+test inject::tests::an_explicit_subset_bypasses_the_locked_role_filter_because_only_a_human_sets_it ... ok
+test inject::tests::inject_waits_while_a_rest_write_holds_the_store_lock_and_runs_once_it_is_released ... ok
+test inject::tests::a_real_shape_sidecar_and_manifest_read_and_written_back_equal_the_text_json_stringify_writes ... ok
+test inject::tests::a_hand_edited_copy_survives_a_resume_of_the_same_session_and_is_released_as_modified ... ok
+test inject::tests::a_session_that_may_throw_for_one_id_keeps_that_entry_and_a_dead_one_is_pruned_from_the_manifest ... ok
+test inject::tests::only_a_name_this_process_placed_carries_a_fingerprint_in_the_claim_result ... ok
+test inject::tests::the_locked_roles_are_exactly_the_five_profile_roles_other_than_manager_and_worker ... ok
+test inject::tests::a_session_literally_named_proto_is_an_ordinary_entry_and_integer_like_ids_list_first ... ok
+test inject::tests::a_locked_roles_deliver_all_default_withholds_an_agent_written_or_unstamped_user_skill ... ok
+test inject::tests::a_name_another_live_session_still_claims_is_never_pruned ... ok
+test inject::tests::a_released_name_is_cleared_once_its_unwanted_copy_is_pruned ... ok
+test inject::tests::a_permission_widening_construct_is_stripped_from_an_agent_stamped_copy_and_never_from_a_human_one ... ok
+test inject::tests::an_added_file_alone_makes_a_claimed_copy_hand_modified ... ok
+test inject::tests::a_released_name_is_cleared_once_a_live_session_places_it_again ... ok
+test inject::tests::the_released_and_readopted_records_are_each_bounded_to_two_hundred_and_the_oldest_go_first ... ok
+test inject::tests::the_exclude_entries_land_in_the_common_dir_of_a_linked_worktree_and_are_written_once ... ok
+test inject::tests::without_a_liveness_check_no_session_is_ever_pruned ... ok
+test inject::tests::pruning_a_skill_dir_that_contains_a_nested_junction_leaves_the_target_untouched ... ok
+test inject::tests::a_name_dropped_from_the_session_is_pruned_while_unedited_and_kept_and_released_once_edited ... ok
+test inject::tests::the_liveness_check_is_asked_about_every_other_session_and_never_about_the_calling_one ... ok
+test inject::tests::the_role_doctrine_skill_is_forced_into_a_subset_when_the_store_has_it_and_skipped_when_it_does_not ... ok
+test inject::tests::the_obsidian_fragment_goes_on_the_two_skills_that_take_it_after_the_whole_body_and_only_when_enabled ... ok
+
+failures:
+
+---- inject::place::tests::a_would_place_probe_away_from_the_home_makes_nothing_and_works_once_the_home_is_back stdout ----
+
+thread 'inject::place::tests::a_would_place_probe_away_from_the_home_makes_nothing_and_works_once_the_home_is_back' (1125394) panicked at crates/loom-skills/src/inject/place/tests.rs:163:5:
+a refused probe created the scratch area under the home
+
+
+failures:
+    inject::place::tests::a_would_place_probe_away_from_the_home_makes_nothing_and_works_once_the_home_is_back
+
+test result: FAILED. 156 passed; 1 failed; 0 ignored; 0 measured; 135 filtered out; finished in 2.56s
+
+error: test failed, to rerun pass `-p loom-skills --lib`
+error: 1 target failed:
+    `-p loom-skills --lib`
+MUTANT-END-m8790 rc=101
+MUTANT-START-m8791
+    Blocking waiting for file lock on package cache
+   Compiling loom-skills v0.0.0 (<home>/loom-judge/2902c014-mutants-15915/crates/loom-skills)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.45s
+     Running unittests src/lib.rs (<home>/loom-judge/2902c014-target/debug/deps/loom_skills-422b417740f7cb65)
+
+running 157 tests
+test home_root_tests::a_released_pin_hands_out_no_share_and_refuses_every_write ... ok
+test inject::env::tests::a_git_directory_is_its_own_common_dir ... ok
+test home_root_tests::a_store_built_without_a_home_guard_writes_and_runs_its_lock ... ok
+test inject::env::tests::the_cwd_comparison_key_folds_case_only_where_the_file_system_does ... ok
+test home_root_tests::a_call_waiting_for_the_mutex_already_holds_its_share ... ok
+test inject::env::tests::the_fail_closed_check_answers_unknown_for_everything ... ok
+test inject::env::tests::the_fragment_never_follows_the_bundled_skills_override ... ok
+test home_root_tests::an_agent_write_into_a_shut_home_is_refused_as_the_home_before_its_provenance_stamp ... ok
+test home_root_tests::each_fs_guard_operation_under_the_home_root_asserts_the_pin_first ... FAILED
+test inject::env::tests::the_production_wiring_finds_the_obsidian_fragment_in_the_package_assets_and_scratches_under_the_home ... ok
+test home_root_tests::the_lock_holds_a_share_of_the_home_claim_for_the_whole_job ... ok
+test inject::env::tests::a_pointer_that_is_not_gitdir_shaped_or_whose_target_has_no_head_resolves_nothing ... ok
+test inject::env::tests::with_no_package_assets_there_is_no_fragment_and_reading_it_fails ... ok
+test inject::env::tests::the_system_clock_reads_a_plausible_time ... ok
+test home_root_tests::the_pin_is_asserted_before_any_component_is_looked_at ... ok
+test inject::env::tests::a_worktree_pointer_resolves_through_its_private_dir_to_the_shared_common_dir ... ok
+test inject::env::tests::a_worktree_pointer_may_be_relative_and_a_submodule_without_commondir_keeps_its_private_dir ... ok
+test inject::fingerprint::tests::a_recorded_match_a_fallback_match_and_nothing_else_count_as_loom_own ... ok
+test inject::fingerprint::tests::a_copy_directory_that_is_itself_a_non_surrogate_reparse_point_is_opened_through ... ok
+test inject::fingerprint::tests::a_junction_at_the_skill_dir_itself_cannot_be_fingerprinted ... ok
+test inject::fingerprint::tests::a_non_surrogate_reparse_file_or_directory_in_a_copy_gives_no_fingerprint ... ok
+test inject::git_exclude::tests::only_the_missing_entries_are_appended_under_one_header_and_a_second_call_adds_nothing ... ok
+test inject::fingerprint::tests::a_subdirectory_that_cannot_be_read_is_no_fingerprint_never_an_empty_one ... ok
+test inject::git_exclude::tests::the_entries_are_the_skills_then_the_local_settings_file_then_the_quarantine_directory ... ok
+test inject::fingerprint::tests::paths_sort_by_utf16_unit_so_an_astral_name_precedes_a_later_bmp_name ... ok
+test inject::manifest::tests::a_manifest_is_read_per_session_with_every_entry_validated ... ok
+test inject::git_exclude::tests::a_missing_info_directory_is_created_and_a_link_in_the_way_is_refused_not_followed ... ok
+test inject::manifest::tests::only_a_valid_kebab_slug_is_a_safe_entry ... ok
+test inject::manifest::tests::a_manifest_is_written_in_the_order_a_javascript_object_lists_its_keys ... ok
+test inject::ordered::tests::an_insert_of_an_existing_key_keeps_its_position_and_a_removed_key_goes_to_the_end_when_set_again ... ok
+test inject::ordered::tests::parsed_object_entries_follow_object_entries_order ... ok
+test inject::ordered::tests::integer_like_keys_list_first_and_numerically_and_the_rest_keep_insertion_order ... ok
+test inject::manifest::tests::a_legacy_array_becomes_the_current_sessions_record_and_anything_else_reads_as_empty ... ok
+test inject::place::tests::a_clean_skill_file_is_never_rewritten ... ok
+test inject::fingerprint::tests::every_fingerprint_the_reference_computed_is_reproduced_byte_for_byte ... ok
+test inject::place::tests::a_link_inside_the_store_source_is_skipped_and_never_delivered ... ok
+test inject::place::tests::a_copy_replaces_the_old_skill_whole_and_leaves_no_temp_directory ... ok
+test inject::place::tests::a_copy_that_cannot_land_returns_false_and_keeps_the_old_skill ... ok
+test inject::place::tests::a_probe_dropped_away_from_the_home_removes_nothing_and_leaves_its_directory ... ok
+test inject::place::tests::a_probe_whose_every_candidate_name_is_taken_is_not_created ... ok
+test inject::place::tests::a_probe_is_refused_away_from_the_home_and_made_once_it_is_back ... ok
+test inject::place::tests::quarantine_moves_an_undeliverable_dir_outside_the_discovery_tree ... ok
+test inject::place::tests::quarantine_removes_the_dir_and_when_it_cannot_moves_it_outside_the_discovery_tree ... ok
+test inject::place::tests::a_stale_temp_directory_is_cleared_and_never_merged_into_the_new_copy ... ok
+test inject::place::tests::two_probe_names_drawn_in_a_row_differ ... ok
+test inject::place::tests::a_would_place_probe_away_from_the_home_makes_nothing_and_works_once_the_home_is_back ... ok
+test inject::place::tests::the_probe_is_never_created_in_a_directory_that_already_sits_at_its_name ... ok
+test inject::place::tests::the_probe_is_never_created_through_a_link_planted_at_its_name ... ok
+test inject::reclaim::tests::a_cwd_under_the_worktrees_directory_is_a_worktree_cwd_and_the_directory_itself_is_not ... ok
+test inject::reclaim::tests::a_nested_repositorys_skill_dir_is_checked_in_the_repository_that_contains_it ... ok
+test inject::place::tests::the_would_place_probe_matches_a_real_placement_and_leaves_no_scratch_behind ... ok
+test inject::git_exclude::tests::a_file_with_no_trailing_newline_gets_one_and_crlf_lines_still_count_as_listed ... ok
+test inject::fingerprint::tests::a_junction_or_symlink_child_is_excluded_from_the_fingerprint_and_never_followed ... ok
+test inject::reclaim::tests::a_dead_claim_with_no_recorded_fingerprint_is_released_as_unverifiable_and_never_reclaimed ... ok
+test home_root_tests::a_seed_that_only_backfills_writes_nothing_into_a_shut_home ... ok
+test home_root_tests::every_store_write_is_refused_while_the_home_is_shut_and_changes_nothing ... ok
+test inject::fingerprint::tests::a_changed_added_or_renamed_file_changes_the_fingerprint_and_a_missing_directory_has_none ... ok
+test home_root_tests::a_publish_into_a_shut_home_is_refused_and_the_bundled_asset_is_not_written ... ok
+test inject::reclaim::tests::a_dead_claim_edited_since_is_released_as_modified_and_its_pending_record_dropped ... ok
+test inject::reclaim::tests::a_shared_cwd_never_deletes_a_dead_claim_inline_and_replaces_it_by_a_recopy_once_the_check_says_untracked ... ok
+test inject::reclaim::tests::a_worktree_never_keeps_a_pending_reclaim_record ... ok
+test inject::reclaim::tests::a_pending_orphan_a_live_session_claims_again_is_resolved_and_not_touched ... ok
+test inject::reclaim::tests::the_placement_registry_keeps_one_fingerprint_per_name_and_evicts_the_least_recent_cwd ... ok
+test inject::reclaim::tests::a_worktree_deletes_a_dead_sessions_copy_only_while_it_still_matches_what_loom_placed ... ok
+test inject::reclaim::tests::an_edit_landing_after_the_orphan_was_remembered_is_released_as_modified_and_never_replaced ... ok
+test inject::reclaim::tests::a_cached_untracked_verdict_is_consumed_only_by_a_call_that_wants_the_name ... ok
+test inject::reclaim::tests::an_untracked_verdict_expires_after_a_minute_and_is_then_checked_again ... ok
+test inject::reclaim::tests::pending_records_over_the_cap_are_dropped_oldest_first_and_recorded_as_abandoned ... ok
+test inject::released::tests::a_dot_claude_that_escapes_the_working_directory_reads_as_nothing_released_and_refuses_a_readopt ... ok
+test inject::reclaim::tests::an_orphan_still_unresolved_after_thirty_days_is_released_as_abandoned ... ok
+test inject::reclaim::tests::a_dead_claim_in_a_tracked_directory_backs_off_for_an_hour_and_is_never_reclaimed ... ok
+test inject::reclaim::tests::a_tracked_check_that_fails_backs_off_for_an_hour_and_leaves_the_orphan_pending ... ok
+test inject::released::tests::a_file_symlink_in_the_copy_is_never_followed_by_a_diff_read ... ok
+test inject::reclaim::tests::a_worktree_keeps_a_dead_sessions_copy_that_was_edited_or_that_a_live_session_claims_or_that_has_no_recorded_fingerprint ... ok
+test inject::released::tests::a_diff_file_is_served_only_for_a_path_in_the_live_file_set ... ok
+test inject::reclaim::tests::the_fail_closed_default_never_reclaims_and_leaves_the_orphan_pending ... ok
+test inject::released::tests::a_directory_link_inside_the_copy_is_never_followed_by_a_diff_read ... ok
+test inject::reclaim::tests::without_a_repository_up_tree_a_wanted_dead_claim_is_replaced_at_once ... ok
+test inject::released::tests::a_diff_summary_lists_every_file_either_side_has_and_which_differ ... ok
+test inject::released::tests::a_copy_holding_a_non_surrogate_reparse_entry_has_no_fingerprint_and_refuses_a_readopt_until_it_is_gone ... ok
+test inject::released::tests::a_link_in_the_store_copy_is_never_followed_by_either_side_of_a_diff_read ... ok
+test inject::reclaim::tests::without_a_repository_a_dead_claim_no_call_wants_stays_pending_until_one_does ... ok
+test inject::released::tests::nothing_is_released_in_a_fresh_directory_or_one_whose_dot_claude_escapes ... ok
+test inject::released::tests::a_readopt_of_a_skill_gone_from_the_store_is_refused ... ok
+test inject::released::tests::a_readopt_of_a_copy_whose_child_directory_is_a_link_removes_the_link_and_never_its_target ... ok
+test inject::released::tests::a_readopt_refuses_a_name_that_is_not_released_an_invalid_name_and_a_stale_fingerprint ... ok
+test inject::sidecar::tests::a_file_that_is_missing_corrupt_or_not_an_object_reads_as_empty ... ok
+test inject::released::tests::a_readopt_refuses_a_copy_with_a_tracked_file_and_one_whose_tracked_state_cannot_be_verified ... ok
+test inject::sidecar::tests::a_file_the_reference_wrote_reads_back_exactly_and_serializes_to_the_same_json ... ok
+test inject::released::tests::a_released_skill_dir_that_is_a_link_out_of_the_working_directory_is_neither_read_nor_written ... ok
+test inject::sidecar::tests::a_per_session_record_from_before_lastplaced_folds_in_once_and_its_key_is_never_kept ... ok
+test inject::sidecar::tests::a_release_keeps_its_first_reason_and_time_and_a_clear_removes_it ... ok
+test inject::sidecar::tests::a_fingerprint_longer_than_the_bound_reads_as_none ... ok
+test inject::sidecar::tests::a_last_placed_list_drops_duplicates_and_bad_values_and_is_capped ... ok
+test inject::sidecar::tests::a_timestamp_prints_as_an_integer_when_it_is_one ... ok
+test inject::sidecar::tests::a_pending_records_dead_fingerprints_are_read_without_duplicates_as_the_reference_reads_them ... ok
+test inject::sidecar::tests::an_empty_sidecar_serializes_to_an_empty_object_and_empty_maps_drop_their_keys ... ok
+test inject::sidecar::tests::the_oldest_entries_beyond_the_cap_are_dropped_first_with_the_name_as_the_tiebreak ... ok
+test inject::target::tests::a_cwd_below_the_worktrees_directory_is_a_worktree_cwd_and_nothing_else_is ... ok
+test inject::target::tests::a_cwd_ending_in_a_dot_or_space_is_an_ordinary_name_off_windows ... ok
+test inject::target::tests::a_dot_dot_at_the_root_stays_at_the_root_as_path_relative_resolves_it ... ok
+test inject::target::tests::a_child_literally_named_with_two_leading_dots_counts_as_escaped_as_the_reference_reads_it ... ok
+test inject::sidecar::tests::invalid_pending_released_and_readopted_records_are_dropped ... ok
+test inject::target::tests::an_empty_worktrees_directory_or_cwd_is_never_a_worktree_cwd_on_any_platform ... ok
+test inject::target::tests::windows_compares_paths_case_insensitively_and_other_platforms_do_not ... ok
+test inject::target::tests::a_directory_that_resolves_outside_the_cwd_is_refused_and_one_inside_is_not ... ok
+test inject::target::tests::a_missing_dot_claude_is_located_and_created_and_resolves_below_the_real_cwd ... ok
+test inject::released::tests::each_side_of_a_diff_read_follows_the_rule_of_its_own_root ... ok
+test inject::released::tests::the_fail_closed_default_refuses_every_readopt_inside_a_repository ... ok
+test inject::released::tests::every_released_entry_point_waits_while_a_rest_write_holds_the_store_lock ... ok
+test inject::released::tests::a_readopt_overwrites_with_the_store_copy_clears_the_release_and_marks_it_for_the_next_session ... ok
+test inject::released::tests::a_readopt_bounds_only_the_readopted_records_never_the_released_ones ... ok
+test inject::tests::a_directory_no_session_claims_is_the_repos_own_and_is_never_touched_or_claimed ... ok
+test inject::tests::a_dot_claude_that_resolves_outside_the_working_directory_receives_nothing ... ok
+test inject::tests::a_dot_claude_link_that_resolves_inside_the_working_directory_still_gets_its_skills ... ok
+test inject::released::tests::the_list_names_each_released_copy_by_name_with_one_batched_tracked_check ... ok
+test inject::tests::a_corrupt_manifest_or_sidecar_is_read_as_empty_and_rewritten ... ok
+test inject::tests::a_legacy_array_manifest_is_adopted_as_the_current_sessions_record ... ok
+test inject::released::tests::a_readopted_copy_hand_edited_again_before_any_session_claims_it_is_never_overwritten_unseen ... ok
+test inject::tests::a_copy_another_session_hand_edited_survives_a_first_time_claimant_and_is_not_claimed_by_it ... ok
+test inject::tests::a_bundled_copy_is_stripped_only_once_it_has_drifted_from_the_shipped_text ... ok
+test inject::tests::a_copy_that_cannot_land_is_reported_after_everything_else_is_persisted_and_leaves_the_old_copy_intact ... ok
+test inject::tests::a_bundled_name_that_an_agent_stamped_is_withheld_from_a_locked_role_even_as_the_forced_doctrine_skill ... ok
+test inject::tests::a_capability_bound_skill_needs_both_the_grant_and_a_worktree_cwd_unless_a_subset_names_it ... ok
+test inject::tests::a_legacy_claim_with_no_recorded_fingerprint_is_pruned_only_when_identical_to_what_placement_would_write ... ok
+test inject::tests::a_hand_edited_copy_survives_a_resume_of_the_same_session_and_is_released_as_modified ... ok
+test inject::released::tests::a_readopt_applies_the_same_placement_transforms_a_live_session_would ... ok
+test inject::tests::a_session_gets_an_independent_copy_of_every_store_skill_recorded_in_its_manifest_and_sidecar_and_hidden_from_git ... ok
+test inject::tests::a_claimed_copy_is_refreshed_from_the_store_while_it_is_still_the_one_loom_placed ... ok
+test inject::tests::a_link_at_a_claimed_skill_dir_is_kept_and_never_written_through_and_its_target_survives ... ok
+test inject::tests::a_real_shape_sidecar_and_manifest_read_and_written_back_equal_the_text_json_stringify_writes ... ok
+test inject::tests::a_planted_manifest_cannot_name_a_path_outside_the_skills_directory ... ok
+test inject::tests::a_session_literally_named_proto_is_an_ordinary_entry_and_integer_like_ids_list_first ... ok
+test inject::tests::a_store_with_no_skills_directory_injects_nothing_and_creates_nothing ... ok
+test inject::tests::a_skills_directory_that_resolves_outside_the_working_directory_receives_nothing ... ok
+test inject::tests::a_locked_roles_deliver_all_default_withholds_an_agent_written_or_unstamped_user_skill ... ok
+test inject::tests::a_skills_directory_link_that_resolves_inside_the_working_directory_still_gets_its_skills ... ok
+test inject::tests::an_explicit_subset_bypasses_the_locked_role_filter_because_only_a_human_sets_it ... ok
+test inject::tests::inject_waits_while_a_rest_write_holds_the_store_lock_and_runs_once_it_is_released ... ok
+test inject::tests::a_locked_role_deliver_all_withholds_an_agent_stamped_bundled_name_and_delivers_human_stamped_and_pristine_bundled_ones ... ok
+test inject::tests::a_session_that_may_throw_for_one_id_keeps_that_entry_and_a_dead_one_is_pruned_from_the_manifest ... ok
+test inject::tests::the_locked_roles_are_exactly_the_five_profile_roles_other_than_manager_and_worker ... ok
+test inject::tests::a_permission_widening_construct_is_stripped_from_an_agent_stamped_copy_and_never_from_a_human_one ... ok
+test inject::tests::a_skill_that_cannot_be_stripped_clean_is_withheld_and_quarantined_not_delivered ... ok
+test inject::tests::a_name_another_live_session_still_claims_is_never_pruned ... ok
+test inject::tests::a_released_name_is_cleared_once_its_unwanted_copy_is_pruned ... ok
+test inject::tests::a_released_name_is_cleared_once_a_live_session_places_it_again ... ok
+test inject::tests::an_added_file_alone_makes_a_claimed_copy_hand_modified ... ok
+test inject::tests::pruning_a_skill_dir_that_contains_a_nested_junction_leaves_the_target_untouched ... ok
+test inject::tests::only_a_name_this_process_placed_carries_a_fingerprint_in_the_claim_result ... ok
+test inject::tests::the_released_and_readopted_records_are_each_bounded_to_two_hundred_and_the_oldest_go_first ... ok
+test inject::tests::the_exclude_entries_land_in_the_common_dir_of_a_linked_worktree_and_are_written_once ... ok
+test inject::tests::without_a_liveness_check_no_session_is_ever_pruned ... ok
+test inject::tests::the_role_doctrine_skill_is_forced_into_a_subset_when_the_store_has_it_and_skipped_when_it_does_not ... ok
+test inject::tests::the_liveness_check_is_asked_about_every_other_session_and_never_about_the_calling_one ... ok
+test inject::tests::a_name_dropped_from_the_session_is_pruned_while_unedited_and_kept_and_released_once_edited ... ok
+test inject::tests::the_obsidian_fragment_goes_on_the_two_skills_that_take_it_after_the_whole_body_and_only_when_enabled ... ok
+
+failures:
+
+---- home_root_tests::each_fs_guard_operation_under_the_home_root_asserts_the_pin_first stdout ----
+
+thread 'home_root_tests::each_fs_guard_operation_under_the_home_root_asserts_the_pin_first' (1126512) panicked at crates/loom-skills/src/home_root_tests.rs:59:9:
+create_new_dir was not refused with the home guard's own refusal while the home was shut
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    home_root_tests::each_fs_guard_operation_under_the_home_root_asserts_the_pin_first
+
+test result: FAILED. 156 passed; 1 failed; 0 ignored; 0 measured; 135 filtered out; finished in 4.47s
+
+error: test failed, to rerun pass `-p loom-skills --lib`
+error: 1 target failed:
+    `-p loom-skills --lib`
+MUTANT-END-m8791 rc=101
+MUTANT-START-m8792
+   Compiling loom-skills v0.0.0 (<home>/loom-judge/2902c014-mutants-15915/crates/loom-skills)
+warning: fields `scratch` and `name` are never read
+   --> crates/loom-skills/src/inject/place.rs:144:5
+    |
+142 | struct Probe {
+    |        ----- fields in this struct
+143 |     dir: PathBuf,
+144 |     scratch: HomeRoot,
+    |     ^^^^^^^
+145 |     name: String,
+    |     ^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `loom-skills` (lib test) generated 1 warning
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.58s
+     Running unittests src/lib.rs (<home>/loom-judge/2902c014-target/debug/deps/loom_skills-422b417740f7cb65)
+
+running 157 tests
+test home_root_tests::a_released_pin_hands_out_no_share_and_refuses_every_write ... ok
+test home_root_tests::a_store_built_without_a_home_guard_writes_and_runs_its_lock ... ok
+test home_root_tests::a_call_waiting_for_the_mutex_already_holds_its_share ... ok
+test inject::env::tests::the_cwd_comparison_key_folds_case_only_where_the_file_system_does ... ok
+test inject::env::tests::the_fail_closed_check_answers_unknown_for_everything ... ok
+test inject::env::tests::the_fragment_never_follows_the_bundled_skills_override ... ok
+test inject::env::tests::the_production_wiring_finds_the_obsidian_fragment_in_the_package_assets_and_scratches_under_the_home ... ok
+test inject::env::tests::the_system_clock_reads_a_plausible_time ... ok
+test inject::env::tests::with_no_package_assets_there_is_no_fragment_and_reading_it_fails ... ok
+test home_root_tests::the_pin_is_asserted_before_any_component_is_looked_at ... ok
+test home_root_tests::an_agent_write_into_a_shut_home_is_refused_as_the_home_before_its_provenance_stamp ... ok
+test inject::env::tests::a_worktree_pointer_may_be_relative_and_a_submodule_without_commondir_keeps_its_private_dir ... ok
+test inject::env::tests::a_pointer_that_is_not_gitdir_shaped_or_whose_target_has_no_head_resolves_nothing ... ok
+test inject::env::tests::a_worktree_pointer_resolves_through_its_private_dir_to_the_shared_common_dir ... ok
+test home_root_tests::the_lock_holds_a_share_of_the_home_claim_for_the_whole_job ... ok
+test inject::fingerprint::tests::a_junction_at_the_skill_dir_itself_cannot_be_fingerprinted ... ok
+test inject::env::tests::a_git_directory_is_its_own_common_dir ... ok
+test inject::fingerprint::tests::a_copy_directory_that_is_itself_a_non_surrogate_reparse_point_is_opened_through ... ok
+test inject::fingerprint::tests::a_recorded_match_a_fallback_match_and_nothing_else_count_as_loom_own ... ok
+test home_root_tests::each_fs_guard_operation_under_the_home_root_asserts_the_pin_first ... ok
+test inject::fingerprint::tests::a_subdirectory_that_cannot_be_read_is_no_fingerprint_never_an_empty_one ... ok
+test inject::fingerprint::tests::paths_sort_by_utf16_unit_so_an_astral_name_precedes_a_later_bmp_name ... ok
+test inject::fingerprint::tests::a_non_surrogate_reparse_file_or_directory_in_a_copy_gives_no_fingerprint ... ok
+test inject::git_exclude::tests::a_missing_info_directory_is_created_and_a_link_in_the_way_is_refused_not_followed ... ok
+test inject::git_exclude::tests::the_entries_are_the_skills_then_the_local_settings_file_then_the_quarantine_directory ... ok
+test inject::manifest::tests::a_manifest_is_written_in_the_order_a_javascript_object_lists_its_keys ... ok
+test inject::manifest::tests::only_a_valid_kebab_slug_is_a_safe_entry ... ok
+test inject::git_exclude::tests::only_the_missing_entries_are_appended_under_one_header_and_a_second_call_adds_nothing ... ok
+test inject::ordered::tests::an_insert_of_an_existing_key_keeps_its_position_and_a_removed_key_goes_to_the_end_when_set_again ... ok
+test inject::manifest::tests::a_manifest_is_read_per_session_with_every_entry_validated ... ok
+test inject::ordered::tests::integer_like_keys_list_first_and_numerically_and_the_rest_keep_insertion_order ... ok
+test inject::ordered::tests::parsed_object_entries_follow_object_entries_order ... ok
+test inject::place::tests::a_clean_skill_file_is_never_rewritten ... ok
+test inject::manifest::tests::a_legacy_array_becomes_the_current_sessions_record_and_anything_else_reads_as_empty ... ok
+test inject::fingerprint::tests::every_fingerprint_the_reference_computed_is_reproduced_byte_for_byte ... ok
+test inject::place::tests::a_copy_replaces_the_old_skill_whole_and_leaves_no_temp_directory ... ok
+test inject::place::tests::a_probe_whose_every_candidate_name_is_taken_is_not_created ... ok
+test inject::place::tests::a_probe_is_refused_away_from_the_home_and_made_once_it_is_back ... ok
+test inject::place::tests::a_probe_dropped_away_from_the_home_removes_nothing_and_leaves_its_directory ... FAILED
+test inject::place::tests::a_link_inside_the_store_source_is_skipped_and_never_delivered ... ok
+test inject::place::tests::a_copy_that_cannot_land_returns_false_and_keeps_the_old_skill ... ok
+test inject::place::tests::a_stale_temp_directory_is_cleared_and_never_merged_into_the_new_copy ... ok
+test inject::place::tests::quarantine_removes_the_dir_and_when_it_cannot_moves_it_outside_the_discovery_tree ... ok
+test inject::place::tests::the_probe_is_never_created_in_a_directory_that_already_sits_at_its_name ... ok
+test inject::place::tests::the_probe_is_never_created_through_a_link_planted_at_its_name ... ok
+test inject::place::tests::quarantine_moves_an_undeliverable_dir_outside_the_discovery_tree ... ok
+test inject::place::tests::two_probe_names_drawn_in_a_row_differ ... ok
+test inject::place::tests::a_would_place_probe_away_from_the_home_makes_nothing_and_works_once_the_home_is_back ... ok
+test inject::reclaim::tests::a_cwd_under_the_worktrees_directory_is_a_worktree_cwd_and_the_directory_itself_is_not ... ok
+test inject::reclaim::tests::a_nested_repositorys_skill_dir_is_checked_in_the_repository_that_contains_it ... ok
+test inject::place::tests::the_would_place_probe_matches_a_real_placement_and_leaves_no_scratch_behind ... ok
+test inject::git_exclude::tests::a_file_with_no_trailing_newline_gets_one_and_crlf_lines_still_count_as_listed ... ok
+test inject::fingerprint::tests::a_junction_or_symlink_child_is_excluded_from_the_fingerprint_and_never_followed ... ok
+test home_root_tests::a_seed_that_only_backfills_writes_nothing_into_a_shut_home ... ok
+test inject::reclaim::tests::a_dead_claim_with_no_recorded_fingerprint_is_released_as_unverifiable_and_never_reclaimed ... ok
+test home_root_tests::every_store_write_is_refused_while_the_home_is_shut_and_changes_nothing ... ok
+test home_root_tests::a_publish_into_a_shut_home_is_refused_and_the_bundled_asset_is_not_written ... ok
+test inject::reclaim::tests::a_dead_claim_edited_since_is_released_as_modified_and_its_pending_record_dropped ... ok
+test inject::reclaim::tests::a_worktree_never_keeps_a_pending_reclaim_record ... ok
+test inject::fingerprint::tests::a_changed_added_or_renamed_file_changes_the_fingerprint_and_a_missing_directory_has_none ... ok
+test inject::reclaim::tests::a_worktree_deletes_a_dead_sessions_copy_only_while_it_still_matches_what_loom_placed ... ok
+test inject::reclaim::tests::the_placement_registry_keeps_one_fingerprint_per_name_and_evicts_the_least_recent_cwd ... ok
+test inject::reclaim::tests::a_shared_cwd_never_deletes_a_dead_claim_inline_and_replaces_it_by_a_recopy_once_the_check_says_untracked ... ok
+test inject::reclaim::tests::a_pending_orphan_a_live_session_claims_again_is_resolved_and_not_touched ... ok
+test inject::reclaim::tests::an_edit_landing_after_the_orphan_was_remembered_is_released_as_modified_and_never_replaced ... ok
+test inject::reclaim::tests::an_orphan_still_unresolved_after_thirty_days_is_released_as_abandoned ... ok
+test inject::reclaim::tests::a_cached_untracked_verdict_is_consumed_only_by_a_call_that_wants_the_name ... ok
+test inject::reclaim::tests::an_untracked_verdict_expires_after_a_minute_and_is_then_checked_again ... ok
+test inject::released::tests::a_dot_claude_that_escapes_the_working_directory_reads_as_nothing_released_and_refuses_a_readopt ... ok
+test inject::reclaim::tests::without_a_repository_a_dead_claim_no_call_wants_stays_pending_until_one_does ... ok
+test inject::reclaim::tests::a_worktree_keeps_a_dead_sessions_copy_that_was_edited_or_that_a_live_session_claims_or_that_has_no_recorded_fingerprint ... ok
+test inject::reclaim::tests::a_dead_claim_in_a_tracked_directory_backs_off_for_an_hour_and_is_never_reclaimed ... ok
+test inject::released::tests::a_diff_file_is_served_only_for_a_path_in_the_live_file_set ... ok
+test inject::released::tests::a_diff_summary_lists_every_file_either_side_has_and_which_differ ... ok
+test inject::released::tests::a_directory_link_inside_the_copy_is_never_followed_by_a_diff_read ... ok
+test inject::reclaim::tests::pending_records_over_the_cap_are_dropped_oldest_first_and_recorded_as_abandoned ... ok
+test inject::released::tests::a_copy_holding_a_non_surrogate_reparse_entry_has_no_fingerprint_and_refuses_a_readopt_until_it_is_gone ... ok
+test inject::released::tests::a_file_symlink_in_the_copy_is_never_followed_by_a_diff_read ... ok
+test inject::reclaim::tests::without_a_repository_up_tree_a_wanted_dead_claim_is_replaced_at_once ... ok
+test inject::reclaim::tests::a_tracked_check_that_fails_backs_off_for_an_hour_and_leaves_the_orphan_pending ... ok
+test inject::reclaim::tests::the_fail_closed_default_never_reclaims_and_leaves_the_orphan_pending ... ok
+test inject::released::tests::a_link_in_the_store_copy_is_never_followed_by_either_side_of_a_diff_read ... ok
+test inject::released::tests::nothing_is_released_in_a_fresh_directory_or_one_whose_dot_claude_escapes ... ok
+test inject::released::tests::a_readopt_of_a_skill_gone_from_the_store_is_refused ... ok
+test inject::released::tests::a_readopt_refuses_a_copy_with_a_tracked_file_and_one_whose_tracked_state_cannot_be_verified ... ok
+test inject::sidecar::tests::a_file_that_is_missing_corrupt_or_not_an_object_reads_as_empty ... ok
+test inject::sidecar::tests::a_file_the_reference_wrote_reads_back_exactly_and_serializes_to_the_same_json ... ok
+test inject::released::tests::a_readopt_of_a_copy_whose_child_directory_is_a_link_removes_the_link_and_never_its_target ... ok
+test inject::released::tests::a_readopt_refuses_a_name_that_is_not_released_an_invalid_name_and_a_stale_fingerprint ... ok
+test inject::sidecar::tests::a_fingerprint_longer_than_the_bound_reads_as_none ... ok
+test inject::sidecar::tests::a_last_placed_list_drops_duplicates_and_bad_values_and_is_capped ... ok
+test inject::sidecar::tests::a_pending_records_dead_fingerprints_are_read_without_duplicates_as_the_reference_reads_them ... ok
+test inject::sidecar::tests::a_release_keeps_its_first_reason_and_time_and_a_clear_removes_it ... ok
+test inject::sidecar::tests::a_timestamp_prints_as_an_integer_when_it_is_one ... ok
+test inject::sidecar::tests::a_per_session_record_from_before_lastplaced_folds_in_once_and_its_key_is_never_kept ... ok
+test inject::sidecar::tests::an_empty_sidecar_serializes_to_an_empty_object_and_empty_maps_drop_their_keys ... ok
+test inject::sidecar::tests::the_oldest_entries_beyond_the_cap_are_dropped_first_with_the_name_as_the_tiebreak ... ok
+test inject::target::tests::a_cwd_below_the_worktrees_directory_is_a_worktree_cwd_and_nothing_else_is ... ok
+test inject::sidecar::tests::invalid_pending_released_and_readopted_records_are_dropped ... ok
+test inject::target::tests::a_cwd_ending_in_a_dot_or_space_is_an_ordinary_name_off_windows ... ok
+test inject::target::tests::a_child_literally_named_with_two_leading_dots_counts_as_escaped_as_the_reference_reads_it ... ok
+test inject::target::tests::a_dot_dot_at_the_root_stays_at_the_root_as_path_relative_resolves_it ... ok
+test inject::target::tests::an_empty_worktrees_directory_or_cwd_is_never_a_worktree_cwd_on_any_platform ... ok
+test inject::target::tests::windows_compares_paths_case_insensitively_and_other_platforms_do_not ... ok
+test inject::released::tests::a_released_skill_dir_that_is_a_link_out_of_the_working_directory_is_neither_read_nor_written ... ok
+test inject::target::tests::a_directory_that_resolves_outside_the_cwd_is_refused_and_one_inside_is_not ... ok
+test inject::target::tests::a_missing_dot_claude_is_located_and_created_and_resolves_below_the_real_cwd ... ok
+test inject::released::tests::each_side_of_a_diff_read_follows_the_rule_of_its_own_root ... ok
+test inject::released::tests::the_fail_closed_default_refuses_every_readopt_inside_a_repository ... ok
+test inject::released::tests::a_readopt_bounds_only_the_readopted_records_never_the_released_ones ... ok
+test inject::released::tests::every_released_entry_point_waits_while_a_rest_write_holds_the_store_lock ... ok
+test inject::released::tests::the_list_names_each_released_copy_by_name_with_one_batched_tracked_check ... ok
+test inject::tests::a_directory_no_session_claims_is_the_repos_own_and_is_never_touched_or_claimed ... ok
+test inject::tests::a_dot_claude_link_that_resolves_inside_the_working_directory_still_gets_its_skills ... ok
+test inject::tests::a_dot_claude_that_resolves_outside_the_working_directory_receives_nothing ... ok
+test inject::tests::a_bundled_copy_is_stripped_only_once_it_has_drifted_from_the_shipped_text ... ok
+test inject::released::tests::a_readopt_overwrites_with_the_store_copy_clears_the_release_and_marks_it_for_the_next_session ... ok
+test inject::released::tests::a_readopted_copy_hand_edited_again_before_any_session_claims_it_is_never_overwritten_unseen ... ok
+test inject::tests::a_capability_bound_skill_needs_both_the_grant_and_a_worktree_cwd_unless_a_subset_names_it ... ok
+test inject::tests::a_legacy_array_manifest_is_adopted_as_the_current_sessions_record ... ok
+test inject::released::tests::a_readopt_applies_the_same_placement_transforms_a_live_session_would ... ok
+test inject::tests::a_claimed_copy_is_refreshed_from_the_store_while_it_is_still_the_one_loom_placed ... ok
+test inject::tests::a_copy_another_session_hand_edited_survives_a_first_time_claimant_and_is_not_claimed_by_it ... ok
+test inject::tests::a_corrupt_manifest_or_sidecar_is_read_as_empty_and_rewritten ... ok
+test inject::tests::a_locked_role_deliver_all_withholds_an_agent_stamped_bundled_name_and_delivers_human_stamped_and_pristine_bundled_ones ... ok
+test inject::tests::a_link_at_a_claimed_skill_dir_is_kept_and_never_written_through_and_its_target_survives ... ok
+test inject::tests::a_legacy_claim_with_no_recorded_fingerprint_is_pruned_only_when_identical_to_what_placement_would_write ... ok
+test inject::tests::a_session_gets_an_independent_copy_of_every_store_skill_recorded_in_its_manifest_and_sidecar_and_hidden_from_git ... ok
+test inject::tests::a_bundled_name_that_an_agent_stamped_is_withheld_from_a_locked_role_even_as_the_forced_doctrine_skill ... ok
+test inject::tests::a_real_shape_sidecar_and_manifest_read_and_written_back_equal_the_text_json_stringify_writes ... ok
+test inject::tests::a_session_literally_named_proto_is_an_ordinary_entry_and_integer_like_ids_list_first ... ok
+test inject::tests::a_copy_that_cannot_land_is_reported_after_everything_else_is_persisted_and_leaves_the_old_copy_intact ... ok
+test inject::tests::a_session_that_may_throw_for_one_id_keeps_that_entry_and_a_dead_one_is_pruned_from_the_manifest ... ok
+test inject::tests::a_skills_directory_that_resolves_outside_the_working_directory_receives_nothing ... ok
+test inject::tests::a_store_with_no_skills_directory_injects_nothing_and_creates_nothing ... ok
+test inject::tests::a_skills_directory_link_that_resolves_inside_the_working_directory_still_gets_its_skills ... ok
+test inject::tests::a_skill_that_cannot_be_stripped_clean_is_withheld_and_quarantined_not_delivered ... ok
+test inject::tests::an_explicit_subset_bypasses_the_locked_role_filter_because_only_a_human_sets_it ... ok
+test inject::tests::inject_waits_while_a_rest_write_holds_the_store_lock_and_runs_once_it_is_released ... ok
+test inject::tests::a_planted_manifest_cannot_name_a_path_outside_the_skills_directory ... ok
+test inject::tests::a_released_name_is_cleared_once_its_unwanted_copy_is_pruned ... ok
+test inject::tests::the_locked_roles_are_exactly_the_five_profile_roles_other_than_manager_and_worker ... ok
+test inject::tests::a_locked_roles_deliver_all_default_withholds_an_agent_written_or_unstamped_user_skill ... ok
+test inject::tests::a_permission_widening_construct_is_stripped_from_an_agent_stamped_copy_and_never_from_a_human_one ... ok
+test inject::tests::pruning_a_skill_dir_that_contains_a_nested_junction_leaves_the_target_untouched ... ok
+test inject::tests::only_a_name_this_process_placed_carries_a_fingerprint_in_the_claim_result ... ok
+test inject::tests::a_hand_edited_copy_survives_a_resume_of_the_same_session_and_is_released_as_modified ... ok
+test inject::tests::the_exclude_entries_land_in_the_common_dir_of_a_linked_worktree_and_are_written_once ... ok
+test inject::tests::a_released_name_is_cleared_once_a_live_session_places_it_again ... ok
+test inject::tests::the_released_and_readopted_records_are_each_bounded_to_two_hundred_and_the_oldest_go_first ... ok
+test inject::tests::a_name_another_live_session_still_claims_is_never_pruned ... ok
+test inject::tests::an_added_file_alone_makes_a_claimed_copy_hand_modified ... ok
+test inject::tests::without_a_liveness_check_no_session_is_ever_pruned ... ok
+test inject::tests::the_liveness_check_is_asked_about_every_other_session_and_never_about_the_calling_one ... ok
+test inject::tests::a_name_dropped_from_the_session_is_pruned_while_unedited_and_kept_and_released_once_edited ... ok
+test inject::tests::the_role_doctrine_skill_is_forced_into_a_subset_when_the_store_has_it_and_skipped_when_it_does_not ... ok
+test inject::tests::the_obsidian_fragment_goes_on_the_two_skills_that_take_it_after_the_whole_body_and_only_when_enabled ... ok
+
+failures:
+
+---- inject::place::tests::a_probe_dropped_away_from_the_home_removes_nothing_and_leaves_its_directory stdout ----
+
+thread 'inject::place::tests::a_probe_dropped_away_from_the_home_removes_nothing_and_leaves_its_directory' (1128252) panicked at crates/loom-skills/src/testing.rs:36:27:
+called `Result::unwrap()` on an `Err` value: Os { code: 2, kind: NotFound, message: "No such file or directory" }
+
+
+failures:
+    inject::place::tests::a_probe_dropped_away_from_the_home_removes_nothing_and_leaves_its_directory
+
+test result: FAILED. 156 passed; 1 failed; 0 ignored; 0 measured; 135 filtered out; finished in 5.56s
+
+error: test failed, to rerun pass `-p loom-skills --lib`
+error: 1 target failed:
+    `-p loom-skills --lib`
+MUTANT-END-m8792 rc=101
+MUTANT-START-m8793
+   Compiling loom-skills v0.0.0 (<home>/loom-judge/2902c014-mutants-15915/crates/loom-skills)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.88s
+     Running unittests src/lib.rs (<home>/loom-judge/2902c014-target/debug/deps/loom_skills-422b417740f7cb65)
+
+running 157 tests
+test home_root_tests::a_released_pin_hands_out_no_share_and_refuses_every_write ... ok
+test home_root_tests::a_store_built_without_a_home_guard_writes_and_runs_its_lock ... ok
+test home_root_tests::the_pin_is_asserted_before_any_component_is_looked_at ... ok
+test home_root_tests::the_lock_holds_a_share_of_the_home_claim_for_the_whole_job ... ok
+test home_root_tests::a_call_waiting_for_the_mutex_already_holds_its_share ... ok
+test inject::env::tests::the_fail_closed_check_answers_unknown_for_everything ... ok
+test home_root_tests::an_agent_write_into_a_shut_home_is_refused_as_the_home_before_its_provenance_stamp ... ok
+test inject::env::tests::a_git_directory_is_its_own_common_dir ... ok
+test inject::env::tests::the_cwd_comparison_key_folds_case_only_where_the_file_system_does ... ok
+test inject::env::tests::a_pointer_that_is_not_gitdir_shaped_or_whose_target_has_no_head_resolves_nothing ... ok
+test inject::env::tests::the_fragment_never_follows_the_bundled_skills_override ... ok
+test inject::env::tests::the_production_wiring_finds_the_obsidian_fragment_in_the_package_assets_and_scratches_under_the_home ... ok
+test inject::env::tests::with_no_package_assets_there_is_no_fragment_and_reading_it_fails ... ok
+test inject::env::tests::the_system_clock_reads_a_plausible_time ... ok
+test inject::env::tests::a_worktree_pointer_may_be_relative_and_a_submodule_without_commondir_keeps_its_private_dir ... ok
+test inject::fingerprint::tests::a_recorded_match_a_fallback_match_and_nothing_else_count_as_loom_own ... ok
+test home_root_tests::each_fs_guard_operation_under_the_home_root_asserts_the_pin_first ... ok
+test inject::fingerprint::tests::a_copy_directory_that_is_itself_a_non_surrogate_reparse_point_is_opened_through ... ok
+test inject::fingerprint::tests::a_junction_at_the_skill_dir_itself_cannot_be_fingerprinted ... ok
+test inject::fingerprint::tests::a_subdirectory_that_cannot_be_read_is_no_fingerprint_never_an_empty_one ... ok
+test inject::fingerprint::tests::a_non_surrogate_reparse_file_or_directory_in_a_copy_gives_no_fingerprint ... ok
+test inject::env::tests::a_worktree_pointer_resolves_through_its_private_dir_to_the_shared_common_dir ... ok
+test inject::fingerprint::tests::paths_sort_by_utf16_unit_so_an_astral_name_precedes_a_later_bmp_name ... ok
+test inject::git_exclude::tests::only_the_missing_entries_are_appended_under_one_header_and_a_second_call_adds_nothing ... ok
+test inject::git_exclude::tests::a_missing_info_directory_is_created_and_a_link_in_the_way_is_refused_not_followed ... ok
+test inject::git_exclude::tests::the_entries_are_the_skills_then_the_local_settings_file_then_the_quarantine_directory ... ok
+test inject::manifest::tests::only_a_valid_kebab_slug_is_a_safe_entry ... ok
+test inject::manifest::tests::a_manifest_is_written_in_the_order_a_javascript_object_lists_its_keys ... ok
+test inject::ordered::tests::an_insert_of_an_existing_key_keeps_its_position_and_a_removed_key_goes_to_the_end_when_set_again ... ok
+test inject::ordered::tests::integer_like_keys_list_first_and_numerically_and_the_rest_keep_insertion_order ... ok
+test inject::manifest::tests::a_manifest_is_read_per_session_with_every_entry_validated ... ok
+test inject::ordered::tests::parsed_object_entries_follow_object_entries_order ... ok
+test inject::place::tests::a_clean_skill_file_is_never_rewritten ... ok
+test inject::manifest::tests::a_legacy_array_becomes_the_current_sessions_record_and_anything_else_reads_as_empty ... ok
+test inject::place::tests::a_copy_that_cannot_land_returns_false_and_keeps_the_old_skill ... ok
+test inject::place::tests::a_copy_replaces_the_old_skill_whole_and_leaves_no_temp_directory ... ok
+test inject::fingerprint::tests::every_fingerprint_the_reference_computed_is_reproduced_byte_for_byte ... ok
+test inject::place::tests::a_link_inside_the_store_source_is_skipped_and_never_delivered ... ok
+test inject::place::tests::a_probe_dropped_away_from_the_home_removes_nothing_and_leaves_its_directory ... FAILED
+test inject::place::tests::a_probe_whose_every_candidate_name_is_taken_is_not_created ... ok
+test inject::place::tests::a_probe_is_refused_away_from_the_home_and_made_once_it_is_back ... FAILED
+test inject::place::tests::the_probe_is_never_created_in_a_directory_that_already_sits_at_its_name ... ok
+test inject::place::tests::quarantine_removes_the_dir_and_when_it_cannot_moves_it_outside_the_discovery_tree ... ok
+test inject::place::tests::quarantine_moves_an_undeliverable_dir_outside_the_discovery_tree ... ok
+test inject::place::tests::a_stale_temp_directory_is_cleared_and_never_merged_into_the_new_copy ... ok
+test inject::place::tests::two_probe_names_drawn_in_a_row_differ ... ok
+test inject::place::tests::a_would_place_probe_away_from_the_home_makes_nothing_and_works_once_the_home_is_back ... FAILED
+test inject::place::tests::the_probe_is_never_created_through_a_link_planted_at_its_name ... ok
+test inject::reclaim::tests::a_cwd_under_the_worktrees_directory_is_a_worktree_cwd_and_the_directory_itself_is_not ... ok
+test inject::reclaim::tests::a_nested_repositorys_skill_dir_is_checked_in_the_repository_that_contains_it ... ok
+test inject::place::tests::the_would_place_probe_matches_a_real_placement_and_leaves_no_scratch_behind ... ok
+test inject::git_exclude::tests::a_file_with_no_trailing_newline_gets_one_and_crlf_lines_still_count_as_listed ... ok
+test inject::reclaim::tests::a_dead_claim_with_no_recorded_fingerprint_is_released_as_unverifiable_and_never_reclaimed ... ok
+test home_root_tests::every_store_write_is_refused_while_the_home_is_shut_and_changes_nothing ... ok
+test inject::fingerprint::tests::a_junction_or_symlink_child_is_excluded_from_the_fingerprint_and_never_followed ... ok
+test home_root_tests::a_seed_that_only_backfills_writes_nothing_into_a_shut_home ... ok
+test inject::fingerprint::tests::a_changed_added_or_renamed_file_changes_the_fingerprint_and_a_missing_directory_has_none ... ok
+test inject::reclaim::tests::a_worktree_never_keeps_a_pending_reclaim_record ... ok
+test inject::reclaim::tests::a_dead_claim_edited_since_is_released_as_modified_and_its_pending_record_dropped ... ok
+test inject::reclaim::tests::a_worktree_deletes_a_dead_sessions_copy_only_while_it_still_matches_what_loom_placed ... ok
+test home_root_tests::a_publish_into_a_shut_home_is_refused_and_the_bundled_asset_is_not_written ... ok
+test inject::reclaim::tests::the_placement_registry_keeps_one_fingerprint_per_name_and_evicts_the_least_recent_cwd ... ok
+test inject::reclaim::tests::a_pending_orphan_a_live_session_claims_again_is_resolved_and_not_touched ... ok
+test inject::reclaim::tests::a_shared_cwd_never_deletes_a_dead_claim_inline_and_replaces_it_by_a_recopy_once_the_check_says_untracked ... ok
+test inject::reclaim::tests::an_edit_landing_after_the_orphan_was_remembered_is_released_as_modified_and_never_replaced ... ok
+test inject::reclaim::tests::an_orphan_still_unresolved_after_thirty_days_is_released_as_abandoned ... ok
+test inject::reclaim::tests::a_cached_untracked_verdict_is_consumed_only_by_a_call_that_wants_the_name ... ok
+test inject::reclaim::tests::an_untracked_verdict_expires_after_a_minute_and_is_then_checked_again ... ok
+test inject::reclaim::tests::without_a_repository_up_tree_a_wanted_dead_claim_is_replaced_at_once ... ok
+test inject::released::tests::a_dot_claude_that_escapes_the_working_directory_reads_as_nothing_released_and_refuses_a_readopt ... ok
+test inject::reclaim::tests::a_tracked_check_that_fails_backs_off_for_an_hour_and_leaves_the_orphan_pending ... ok
+test inject::reclaim::tests::a_dead_claim_in_a_tracked_directory_backs_off_for_an_hour_and_is_never_reclaimed ... ok
+test inject::released::tests::a_diff_summary_lists_every_file_either_side_has_and_which_differ ... ok
+test inject::released::tests::a_copy_holding_a_non_surrogate_reparse_entry_has_no_fingerprint_and_refuses_a_readopt_until_it_is_gone ... ok
+test inject::reclaim::tests::without_a_repository_a_dead_claim_no_call_wants_stays_pending_until_one_does ... ok
+test inject::released::tests::a_diff_file_is_served_only_for_a_path_in_the_live_file_set ... ok
+test inject::reclaim::tests::a_worktree_keeps_a_dead_sessions_copy_that_was_edited_or_that_a_live_session_claims_or_that_has_no_recorded_fingerprint ... ok
+test inject::released::tests::a_file_symlink_in_the_copy_is_never_followed_by_a_diff_read ... ok
+test inject::released::tests::a_directory_link_inside_the_copy_is_never_followed_by_a_diff_read ... ok
+test inject::reclaim::tests::the_fail_closed_default_never_reclaims_and_leaves_the_orphan_pending ... ok
+test inject::released::tests::a_link_in_the_store_copy_is_never_followed_by_either_side_of_a_diff_read ... ok
+test inject::released::tests::a_readopt_of_a_copy_whose_child_directory_is_a_link_removes_the_link_and_never_its_target ... ok
+test inject::released::tests::a_readopt_of_a_skill_gone_from_the_store_is_refused ... ok
+test inject::released::tests::nothing_is_released_in_a_fresh_directory_or_one_whose_dot_claude_escapes ... ok
+test inject::released::tests::a_readopt_refuses_a_copy_with_a_tracked_file_and_one_whose_tracked_state_cannot_be_verified ... ok
+test inject::sidecar::tests::a_file_that_is_missing_corrupt_or_not_an_object_reads_as_empty ... ok
+test inject::sidecar::tests::a_file_the_reference_wrote_reads_back_exactly_and_serializes_to_the_same_json ... ok
+test inject::sidecar::tests::a_fingerprint_longer_than_the_bound_reads_as_none ... ok
+test inject::sidecar::tests::a_last_placed_list_drops_duplicates_and_bad_values_and_is_capped ... ok
+test inject::released::tests::a_released_skill_dir_that_is_a_link_out_of_the_working_directory_is_neither_read_nor_written ... ok
+test inject::sidecar::tests::a_pending_records_dead_fingerprints_are_read_without_duplicates_as_the_reference_reads_them ... ok
+test inject::sidecar::tests::a_per_session_record_from_before_lastplaced_folds_in_once_and_its_key_is_never_kept ... ok
+test inject::sidecar::tests::a_release_keeps_its_first_reason_and_time_and_a_clear_removes_it ... ok
+test inject::sidecar::tests::a_timestamp_prints_as_an_integer_when_it_is_one ... ok
+test inject::sidecar::tests::an_empty_sidecar_serializes_to_an_empty_object_and_empty_maps_drop_their_keys ... ok
+test inject::sidecar::tests::the_oldest_entries_beyond_the_cap_are_dropped_first_with_the_name_as_the_tiebreak ... ok
+test inject::sidecar::tests::invalid_pending_released_and_readopted_records_are_dropped ... ok
+test inject::target::tests::a_child_literally_named_with_two_leading_dots_counts_as_escaped_as_the_reference_reads_it ... ok
+test inject::target::tests::a_cwd_below_the_worktrees_directory_is_a_worktree_cwd_and_nothing_else_is ... ok
+test inject::target::tests::a_cwd_ending_in_a_dot_or_space_is_an_ordinary_name_off_windows ... ok
+test inject::target::tests::a_dot_dot_at_the_root_stays_at_the_root_as_path_relative_resolves_it ... ok
+test inject::target::tests::a_directory_that_resolves_outside_the_cwd_is_refused_and_one_inside_is_not ... ok
+test inject::target::tests::a_missing_dot_claude_is_located_and_created_and_resolves_below_the_real_cwd ... ok
+test inject::target::tests::an_empty_worktrees_directory_or_cwd_is_never_a_worktree_cwd_on_any_platform ... ok
+test inject::target::tests::windows_compares_paths_case_insensitively_and_other_platforms_do_not ... ok
+test inject::released::tests::a_readopt_refuses_a_name_that_is_not_released_an_invalid_name_and_a_stale_fingerprint ... ok
+test inject::released::tests::each_side_of_a_diff_read_follows_the_rule_of_its_own_root ... ok
+test inject::released::tests::the_fail_closed_default_refuses_every_readopt_inside_a_repository ... ok
+test inject::released::tests::every_released_entry_point_waits_while_a_rest_write_holds_the_store_lock ... ok
+test inject::released::tests::a_readopt_bounds_only_the_readopted_records_never_the_released_ones ... ok
+test inject::released::tests::the_list_names_each_released_copy_by_name_with_one_batched_tracked_check ... ok
+test inject::released::tests::a_readopt_overwrites_with_the_store_copy_clears_the_release_and_marks_it_for_the_next_session ... ok
+test inject::tests::a_directory_no_session_claims_is_the_repos_own_and_is_never_touched_or_claimed ... ok
+test inject::tests::a_dot_claude_link_that_resolves_inside_the_working_directory_still_gets_its_skills ... ok
+test inject::tests::a_dot_claude_that_resolves_outside_the_working_directory_receives_nothing ... ok
+test inject::tests::a_claimed_copy_is_refreshed_from_the_store_while_it_is_still_the_one_loom_placed ... ok
+test inject::released::tests::a_readopt_applies_the_same_placement_transforms_a_live_session_would ... ok
+test inject::released::tests::a_readopted_copy_hand_edited_again_before_any_session_claims_it_is_never_overwritten_unseen ... ok
+test inject::tests::a_bundled_copy_is_stripped_only_once_it_has_drifted_from_the_shipped_text ... ok
+test inject::tests::a_bundled_name_that_an_agent_stamped_is_withheld_from_a_locked_role_even_as_the_forced_doctrine_skill ... ok
+test inject::tests::a_copy_another_session_hand_edited_survives_a_first_time_claimant_and_is_not_claimed_by_it ... ok
+test inject::tests::a_corrupt_manifest_or_sidecar_is_read_as_empty_and_rewritten ... ok
+test inject::tests::a_capability_bound_skill_needs_both_the_grant_and_a_worktree_cwd_unless_a_subset_names_it ... ok
+test inject::tests::a_legacy_array_manifest_is_adopted_as_the_current_sessions_record ... ok
+test inject::tests::a_copy_that_cannot_land_is_reported_after_everything_else_is_persisted_and_leaves_the_old_copy_intact ... ok
+test inject::tests::a_legacy_claim_with_no_recorded_fingerprint_is_pruned_only_when_identical_to_what_placement_would_write ... ok
+test inject::tests::a_real_shape_sidecar_and_manifest_read_and_written_back_equal_the_text_json_stringify_writes ... ok
+test inject::tests::a_link_at_a_claimed_skill_dir_is_kept_and_never_written_through_and_its_target_survives ... ok
+test inject::tests::a_planted_manifest_cannot_name_a_path_outside_the_skills_directory ... ok
+test inject::tests::a_session_gets_an_independent_copy_of_every_store_skill_recorded_in_its_manifest_and_sidecar_and_hidden_from_git ... ok
+test inject::tests::a_skill_that_cannot_be_stripped_clean_is_withheld_and_quarantined_not_delivered ... ok
+test inject::tests::a_skills_directory_link_that_resolves_inside_the_working_directory_still_gets_its_skills ... ok
+test inject::tests::a_skills_directory_that_resolves_outside_the_working_directory_receives_nothing ... ok
+test inject::tests::a_store_with_no_skills_directory_injects_nothing_and_creates_nothing ... ok
+test inject::tests::a_locked_role_deliver_all_withholds_an_agent_stamped_bundled_name_and_delivers_human_stamped_and_pristine_bundled_ones ... ok
+test inject::tests::an_explicit_subset_bypasses_the_locked_role_filter_because_only_a_human_sets_it ... ok
+test inject::tests::a_hand_edited_copy_survives_a_resume_of_the_same_session_and_is_released_as_modified ... ok
+test inject::tests::inject_waits_while_a_rest_write_holds_the_store_lock_and_runs_once_it_is_released ... ok
+test inject::tests::a_locked_roles_deliver_all_default_withholds_an_agent_written_or_unstamped_user_skill ... ok
+test inject::tests::a_permission_widening_construct_is_stripped_from_an_agent_stamped_copy_and_never_from_a_human_one ... ok
+test inject::tests::a_released_name_is_cleared_once_a_live_session_places_it_again ... ok
+test inject::tests::the_locked_roles_are_exactly_the_five_profile_roles_other_than_manager_and_worker ... ok
+test inject::reclaim::tests::pending_records_over_the_cap_are_dropped_oldest_first_and_recorded_as_abandoned ... ok
+test inject::tests::a_session_literally_named_proto_is_an_ordinary_entry_and_integer_like_ids_list_first ... ok
+test inject::tests::a_session_that_may_throw_for_one_id_keeps_that_entry_and_a_dead_one_is_pruned_from_the_manifest ... ok
+test inject::tests::only_a_name_this_process_placed_carries_a_fingerprint_in_the_claim_result ... ok
+test inject::tests::pruning_a_skill_dir_that_contains_a_nested_junction_leaves_the_target_untouched ... ok
+test inject::tests::a_name_another_live_session_still_claims_is_never_pruned ... ok
+test inject::tests::the_exclude_entries_land_in_the_common_dir_of_a_linked_worktree_and_are_written_once ... ok
+test inject::tests::the_released_and_readopted_records_are_each_bounded_to_two_hundred_and_the_oldest_go_first ... ok
+test inject::tests::a_released_name_is_cleared_once_its_unwanted_copy_is_pruned ... ok
+test inject::tests::a_name_dropped_from_the_session_is_pruned_while_unedited_and_kept_and_released_once_edited ... ok
+test inject::tests::an_added_file_alone_makes_a_claimed_copy_hand_modified ... ok
+test inject::tests::without_a_liveness_check_no_session_is_ever_pruned ... ok
+test inject::tests::the_liveness_check_is_asked_about_every_other_session_and_never_about_the_calling_one ... ok
+test inject::tests::the_role_doctrine_skill_is_forced_into_a_subset_when_the_store_has_it_and_skipped_when_it_does_not ... ok
+test inject::tests::the_obsidian_fragment_goes_on_the_two_skills_that_take_it_after_the_whole_body_and_only_when_enabled ... ok
+
+failures:
+
+---- inject::place::tests::a_probe_dropped_away_from_the_home_removes_nothing_and_leaves_its_directory stdout ----
+
+thread 'inject::place::tests::a_probe_dropped_away_from_the_home_removes_nothing_and_leaves_its_directory' (1129557) panicked at crates/loom-skills/src/testing.rs:36:27:
+called `Result::unwrap()` on an `Err` value: Os { code: 2, kind: NotFound, message: "No such file or directory" }
+
+---- inject::place::tests::a_probe_is_refused_away_from_the_home_and_made_once_it_is_back stdout ----
+
+thread 'inject::place::tests::a_probe_is_refused_away_from_the_home_and_made_once_it_is_back' (1129558) panicked at crates/loom-skills/src/inject/place/tests.rs:192:5:
+assertion failed: Probe::create(&env.scratch).is_none()
+
+---- inject::place::tests::a_would_place_probe_away_from_the_home_makes_nothing_and_works_once_the_home_is_back stdout ----
+
+thread 'inject::place::tests::a_would_place_probe_away_from_the_home_makes_nothing_and_works_once_the_home_is_back' (1129561) panicked at crates/loom-skills/src/inject/place/tests.rs:162:5:
+assertion `left == right` failed: a shut home still built a probe
+  left: Some("3564d7cf6bdf1a9c4c7ccba80fe04299ca145b9d729f2bdff0b65691fa6f6605")
+ right: None
+
+
+failures:
+    inject::place::tests::a_probe_dropped_away_from_the_home_removes_nothing_and_leaves_its_directory
+    inject::place::tests::a_probe_is_refused_away_from_the_home_and_made_once_it_is_back
+    inject::place::tests::a_would_place_probe_away_from_the_home_makes_nothing_and_works_once_the_home_is_back
+
+test result: FAILED. 154 passed; 3 failed; 0 ignored; 0 measured; 135 filtered out; finished in 1.87s
+
+error: test failed, to rerun pass `-p loom-skills --lib`
+error: 1 target failed:
+    `-p loom-skills --lib`
+MUTANT-END-m8793 rc=101
+MUTANT-START-m8794
+   Compiling loom-skills v0.0.0 (<home>/loom-judge/2902c014-mutants-15915/crates/loom-skills)
+warning: unused import: `create_new_dir`
+  --> crates/loom-skills/src/inject/place.rs:15:46
+   |
+15 | use crate::fs_guard::{copy_tree, create_dir, create_new_dir, remove_tree, rename, write_atomic, GuardError, HomeRoot, UserRoot};
+   |                                              ^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `loom-skills` (lib test) generated 1 warning (run `cargo fix --lib -p loom-skills --tests` to apply 1 suggestion)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.19s
+     Running unittests src/lib.rs (<home>/loom-judge/2902c014-target/debug/deps/loom_skills-422b417740f7cb65)
+
+running 157 tests
+test home_root_tests::a_store_built_without_a_home_guard_writes_and_runs_its_lock ... ok
+test home_root_tests::a_released_pin_hands_out_no_share_and_refuses_every_write ... ok
+test home_root_tests::an_agent_write_into_a_shut_home_is_refused_as_the_home_before_its_provenance_stamp ... ok
+test inject::env::tests::a_git_directory_is_its_own_common_dir ... ok
+test inject::env::tests::a_pointer_that_is_not_gitdir_shaped_or_whose_target_has_no_head_resolves_nothing ... ok
+test inject::env::tests::the_fail_closed_check_answers_unknown_for_everything ... ok
+test inject::env::tests::the_fragment_never_follows_the_bundled_skills_override ... ok
+test inject::env::tests::the_production_wiring_finds_the_obsidian_fragment_in_the_package_assets_and_scratches_under_the_home ... ok
+test inject::env::tests::the_cwd_comparison_key_folds_case_only_where_the_file_system_does ... ok
+test home_root_tests::the_pin_is_asserted_before_any_component_is_looked_at ... ok
+test inject::env::tests::with_no_package_assets_there_is_no_fragment_and_reading_it_fails ... ok
+test home_root_tests::the_lock_holds_a_share_of_the_home_claim_for_the_whole_job ... ok
+test inject::env::tests::the_system_clock_reads_a_plausible_time ... ok
+test home_root_tests::a_call_waiting_for_the_mutex_already_holds_its_share ... ok
+test inject::fingerprint::tests::a_recorded_match_a_fallback_match_and_nothing_else_count_as_loom_own ... ok
+test inject::env::tests::a_worktree_pointer_resolves_through_its_private_dir_to_the_shared_common_dir ... ok
+test inject::fingerprint::tests::a_copy_directory_that_is_itself_a_non_surrogate_reparse_point_is_opened_through ... ok
+test inject::env::tests::a_worktree_pointer_may_be_relative_and_a_submodule_without_commondir_keeps_its_private_dir ... ok
+test inject::fingerprint::tests::a_junction_at_the_skill_dir_itself_cannot_be_fingerprinted ... ok
+test inject::fingerprint::tests::a_subdirectory_that_cannot_be_read_is_no_fingerprint_never_an_empty_one ... ok
+test inject::fingerprint::tests::a_non_surrogate_reparse_file_or_directory_in_a_copy_gives_no_fingerprint ... ok
+test inject::fingerprint::tests::paths_sort_by_utf16_unit_so_an_astral_name_precedes_a_later_bmp_name ... ok
+test inject::git_exclude::tests::the_entries_are_the_skills_then_the_local_settings_file_then_the_quarantine_directory ... ok
+test home_root_tests::each_fs_guard_operation_under_the_home_root_asserts_the_pin_first ... ok
+test inject::git_exclude::tests::only_the_missing_entries_are_appended_under_one_header_and_a_second_call_adds_nothing ... ok
+test inject::manifest::tests::a_manifest_is_written_in_the_order_a_javascript_object_lists_its_keys ... ok
+test inject::manifest::tests::a_manifest_is_read_per_session_with_every_entry_validated ... ok
+test inject::manifest::tests::only_a_valid_kebab_slug_is_a_safe_entry ... ok
+test inject::git_exclude::tests::a_missing_info_directory_is_created_and_a_link_in_the_way_is_refused_not_followed ... ok
+test inject::ordered::tests::an_insert_of_an_existing_key_keeps_its_position_and_a_removed_key_goes_to_the_end_when_set_again ... ok
+test inject::ordered::tests::integer_like_keys_list_first_and_numerically_and_the_rest_keep_insertion_order ... ok
+test inject::ordered::tests::parsed_object_entries_follow_object_entries_order ... ok
+test inject::place::tests::a_clean_skill_file_is_never_rewritten ... ok
+test inject::manifest::tests::a_legacy_array_becomes_the_current_sessions_record_and_anything_else_reads_as_empty ... ok
+test inject::place::tests::a_link_inside_the_store_source_is_skipped_and_never_delivered ... ok
+test inject::place::tests::a_copy_replaces_the_old_skill_whole_and_leaves_no_temp_directory ... ok
+test inject::place::tests::a_copy_that_cannot_land_returns_false_and_keeps_the_old_skill ... ok
+test inject::place::tests::a_probe_dropped_away_from_the_home_removes_nothing_and_leaves_its_directory ... ok
+test inject::place::tests::a_probe_is_refused_away_from_the_home_and_made_once_it_is_back ... ok
+test inject::place::tests::a_probe_whose_every_candidate_name_is_taken_is_not_created ... FAILED
+test inject::fingerprint::tests::every_fingerprint_the_reference_computed_is_reproduced_byte_for_byte ... ok
+test inject::place::tests::quarantine_removes_the_dir_and_when_it_cannot_moves_it_outside_the_discovery_tree ... ok
+test inject::place::tests::the_probe_is_never_created_in_a_directory_that_already_sits_at_its_name ... FAILED
+test inject::place::tests::two_probe_names_drawn_in_a_row_differ ... ok
+test inject::place::tests::quarantine_moves_an_undeliverable_dir_outside_the_discovery_tree ... ok
+test inject::place::tests::a_stale_temp_directory_is_cleared_and_never_merged_into_the_new_copy ... ok
+test inject::place::tests::the_probe_is_never_created_through_a_link_planted_at_its_name ... ok
+test inject::place::tests::a_would_place_probe_away_from_the_home_makes_nothing_and_works_once_the_home_is_back ... ok
+test inject::reclaim::tests::a_cwd_under_the_worktrees_directory_is_a_worktree_cwd_and_the_directory_itself_is_not ... ok
+test inject::reclaim::tests::a_nested_repositorys_skill_dir_is_checked_in_the_repository_that_contains_it ... ok
+test inject::place::tests::the_would_place_probe_matches_a_real_placement_and_leaves_no_scratch_behind ... ok
+test inject::git_exclude::tests::a_file_with_no_trailing_newline_gets_one_and_crlf_lines_still_count_as_listed ... ok
+test inject::fingerprint::tests::a_junction_or_symlink_child_is_excluded_from_the_fingerprint_and_never_followed ... ok
+test home_root_tests::a_seed_that_only_backfills_writes_nothing_into_a_shut_home ... ok
+test inject::reclaim::tests::a_dead_claim_with_no_recorded_fingerprint_is_released_as_unverifiable_and_never_reclaimed ... ok
+test home_root_tests::every_store_write_is_refused_while_the_home_is_shut_and_changes_nothing ... ok
+test inject::fingerprint::tests::a_changed_added_or_renamed_file_changes_the_fingerprint_and_a_missing_directory_has_none ... ok
+test home_root_tests::a_publish_into_a_shut_home_is_refused_and_the_bundled_asset_is_not_written ... ok
+test inject::reclaim::tests::a_dead_claim_edited_since_is_released_as_modified_and_its_pending_record_dropped ... ok
+test inject::reclaim::tests::a_worktree_deletes_a_dead_sessions_copy_only_while_it_still_matches_what_loom_placed ... ok
+test inject::reclaim::tests::a_worktree_never_keeps_a_pending_reclaim_record ... ok
+test inject::reclaim::tests::the_placement_registry_keeps_one_fingerprint_per_name_and_evicts_the_least_recent_cwd ... ok
+test inject::reclaim::tests::a_pending_orphan_a_live_session_claims_again_is_resolved_and_not_touched ... ok
+test inject::reclaim::tests::a_shared_cwd_never_deletes_a_dead_claim_inline_and_replaces_it_by_a_recopy_once_the_check_says_untracked ... ok
+test inject::reclaim::tests::an_edit_landing_after_the_orphan_was_remembered_is_released_as_modified_and_never_replaced ... ok
+test inject::reclaim::tests::an_orphan_still_unresolved_after_thirty_days_is_released_as_abandoned ... ok
+test inject::reclaim::tests::an_untracked_verdict_expires_after_a_minute_and_is_then_checked_again ... ok
+test inject::reclaim::tests::a_cached_untracked_verdict_is_consumed_only_by_a_call_that_wants_the_name ... ok
+test inject::released::tests::a_dot_claude_that_escapes_the_working_directory_reads_as_nothing_released_and_refuses_a_readopt ... ok
+test inject::reclaim::tests::without_a_repository_up_tree_a_wanted_dead_claim_is_replaced_at_once ... ok
+test inject::released::tests::a_diff_file_is_served_only_for_a_path_in_the_live_file_set ... ok
+test inject::reclaim::tests::a_worktree_keeps_a_dead_sessions_copy_that_was_edited_or_that_a_live_session_claims_or_that_has_no_recorded_fingerprint ... ok
+test inject::reclaim::tests::pending_records_over_the_cap_are_dropped_oldest_first_and_recorded_as_abandoned ... ok
+test inject::reclaim::tests::a_tracked_check_that_fails_backs_off_for_an_hour_and_leaves_the_orphan_pending ... ok
+test inject::released::tests::a_directory_link_inside_the_copy_is_never_followed_by_a_diff_read ... ok
+test inject::released::tests::a_file_symlink_in_the_copy_is_never_followed_by_a_diff_read ... ok
+test inject::released::tests::a_copy_holding_a_non_surrogate_reparse_entry_has_no_fingerprint_and_refuses_a_readopt_until_it_is_gone ... ok
+test inject::reclaim::tests::a_dead_claim_in_a_tracked_directory_backs_off_for_an_hour_and_is_never_reclaimed ... ok
+test inject::reclaim::tests::without_a_repository_a_dead_claim_no_call_wants_stays_pending_until_one_does ... ok
+test inject::released::tests::a_diff_summary_lists_every_file_either_side_has_and_which_differ ... ok
+test inject::released::tests::a_link_in_the_store_copy_is_never_followed_by_either_side_of_a_diff_read ... ok
+test inject::released::tests::a_readopt_of_a_copy_whose_child_directory_is_a_link_removes_the_link_and_never_its_target ... ok
+test inject::released::tests::a_readopt_refuses_a_copy_with_a_tracked_file_and_one_whose_tracked_state_cannot_be_verified ... ok
+test inject::reclaim::tests::the_fail_closed_default_never_reclaims_and_leaves_the_orphan_pending ... ok
+test inject::released::tests::a_readopt_of_a_skill_gone_from_the_store_is_refused ... ok
+test inject::sidecar::tests::a_file_that_is_missing_corrupt_or_not_an_object_reads_as_empty ... ok
+test inject::sidecar::tests::a_file_the_reference_wrote_reads_back_exactly_and_serializes_to_the_same_json ... ok
+test inject::released::tests::nothing_is_released_in_a_fresh_directory_or_one_whose_dot_claude_escapes ... ok
+test inject::sidecar::tests::a_fingerprint_longer_than_the_bound_reads_as_none ... ok
+test inject::sidecar::tests::a_last_placed_list_drops_duplicates_and_bad_values_and_is_capped ... ok
+test inject::sidecar::tests::a_pending_records_dead_fingerprints_are_read_without_duplicates_as_the_reference_reads_them ... ok
+test inject::sidecar::tests::a_per_session_record_from_before_lastplaced_folds_in_once_and_its_key_is_never_kept ... ok
+test inject::sidecar::tests::a_release_keeps_its_first_reason_and_time_and_a_clear_removes_it ... ok
+test inject::sidecar::tests::a_timestamp_prints_as_an_integer_when_it_is_one ... ok
+test inject::sidecar::tests::an_empty_sidecar_serializes_to_an_empty_object_and_empty_maps_drop_their_keys ... ok
+test inject::sidecar::tests::the_oldest_entries_beyond_the_cap_are_dropped_first_with_the_name_as_the_tiebreak ... ok
+test inject::sidecar::tests::invalid_pending_released_and_readopted_records_are_dropped ... ok
+test inject::target::tests::a_cwd_below_the_worktrees_directory_is_a_worktree_cwd_and_nothing_else_is ... ok
+test inject::target::tests::a_child_literally_named_with_two_leading_dots_counts_as_escaped_as_the_reference_reads_it ... ok
+test inject::target::tests::a_cwd_ending_in_a_dot_or_space_is_an_ordinary_name_off_windows ... ok
+test inject::target::tests::a_dot_dot_at_the_root_stays_at_the_root_as_path_relative_resolves_it ... ok
+test inject::target::tests::a_directory_that_resolves_outside_the_cwd_is_refused_and_one_inside_is_not ... ok
+test inject::target::tests::a_missing_dot_claude_is_located_and_created_and_resolves_below_the_real_cwd ... ok
+test inject::target::tests::an_empty_worktrees_directory_or_cwd_is_never_a_worktree_cwd_on_any_platform ... ok
+test inject::target::tests::windows_compares_paths_case_insensitively_and_other_platforms_do_not ... ok
+test inject::released::tests::a_readopt_refuses_a_name_that_is_not_released_an_invalid_name_and_a_stale_fingerprint ... ok
+test inject::released::tests::a_released_skill_dir_that_is_a_link_out_of_the_working_directory_is_neither_read_nor_written ... ok
+test inject::released::tests::the_fail_closed_default_refuses_every_readopt_inside_a_repository ... ok
+test inject::released::tests::each_side_of_a_diff_read_follows_the_rule_of_its_own_root ... ok
+test inject::released::tests::a_readopt_overwrites_with_the_store_copy_clears_the_release_and_marks_it_for_the_next_session ... ok
+test inject::tests::a_corrupt_manifest_or_sidecar_is_read_as_empty_and_rewritten ... ok
+test inject::released::tests::a_readopt_applies_the_same_placement_transforms_a_live_session_would ... ok
+test inject::tests::a_directory_no_session_claims_is_the_repos_own_and_is_never_touched_or_claimed ... ok
+test inject::tests::a_dot_claude_link_that_resolves_inside_the_working_directory_still_gets_its_skills ... ok
+test inject::tests::a_dot_claude_that_resolves_outside_the_working_directory_receives_nothing ... ok
+test inject::released::tests::the_list_names_each_released_copy_by_name_with_one_batched_tracked_check ... ok
+test inject::tests::a_bundled_copy_is_stripped_only_once_it_has_drifted_from_the_shipped_text ... ok
+test inject::released::tests::a_readopted_copy_hand_edited_again_before_any_session_claims_it_is_never_overwritten_unseen ... ok
+test inject::tests::a_copy_another_session_hand_edited_survives_a_first_time_claimant_and_is_not_claimed_by_it ... ok
+test inject::released::tests::a_readopt_bounds_only_the_readopted_records_never_the_released_ones ... ok
+test inject::tests::a_bundled_name_that_an_agent_stamped_is_withheld_from_a_locked_role_even_as_the_forced_doctrine_skill ... ok
+test inject::tests::a_capability_bound_skill_needs_both_the_grant_and_a_worktree_cwd_unless_a_subset_names_it ... ok
+test inject::released::tests::every_released_entry_point_waits_while_a_rest_write_holds_the_store_lock ... ok
+test inject::tests::a_legacy_array_manifest_is_adopted_as_the_current_sessions_record ... ok
+test inject::tests::a_copy_that_cannot_land_is_reported_after_everything_else_is_persisted_and_leaves_the_old_copy_intact ... ok
+test inject::tests::a_claimed_copy_is_refreshed_from_the_store_while_it_is_still_the_one_loom_placed ... ok
+test inject::tests::a_real_shape_sidecar_and_manifest_read_and_written_back_equal_the_text_json_stringify_writes ... ok
+test inject::tests::a_planted_manifest_cannot_name_a_path_outside_the_skills_directory ... ok
+test inject::tests::a_locked_role_deliver_all_withholds_an_agent_stamped_bundled_name_and_delivers_human_stamped_and_pristine_bundled_ones ... ok
+test inject::tests::a_link_at_a_claimed_skill_dir_is_kept_and_never_written_through_and_its_target_survives ... ok
+test inject::tests::a_session_gets_an_independent_copy_of_every_store_skill_recorded_in_its_manifest_and_sidecar_and_hidden_from_git ... ok
+test inject::tests::a_session_literally_named_proto_is_an_ordinary_entry_and_integer_like_ids_list_first ... ok
+test inject::tests::a_skill_that_cannot_be_stripped_clean_is_withheld_and_quarantined_not_delivered ... ok
+test inject::tests::a_released_name_is_cleared_once_a_live_session_places_it_again ... ok
+test inject::tests::a_session_that_may_throw_for_one_id_keeps_that_entry_and_a_dead_one_is_pruned_from_the_manifest ... ok
+test inject::tests::a_skills_directory_link_that_resolves_inside_the_working_directory_still_gets_its_skills ... ok
+test inject::tests::a_skills_directory_that_resolves_outside_the_working_directory_receives_nothing ... ok
+test inject::tests::a_store_with_no_skills_directory_injects_nothing_and_creates_nothing ... ok
+test inject::tests::a_name_another_live_session_still_claims_is_never_pruned ... ok
+test inject::tests::a_permission_widening_construct_is_stripped_from_an_agent_stamped_copy_and_never_from_a_human_one ... ok
+test inject::tests::a_released_name_is_cleared_once_its_unwanted_copy_is_pruned ... ok
+test inject::tests::the_locked_roles_are_exactly_the_five_profile_roles_other_than_manager_and_worker ... ok
+test inject::tests::a_hand_edited_copy_survives_a_resume_of_the_same_session_and_is_released_as_modified ... ok
+test inject::tests::an_explicit_subset_bypasses_the_locked_role_filter_because_only_a_human_sets_it ... ok
+test inject::tests::inject_waits_while_a_rest_write_holds_the_store_lock_and_runs_once_it_is_released ... ok
+test inject::tests::a_legacy_claim_with_no_recorded_fingerprint_is_pruned_only_when_identical_to_what_placement_would_write ... ok
+test inject::tests::without_a_liveness_check_no_session_is_ever_pruned ... ok
+test inject::tests::a_locked_roles_deliver_all_default_withholds_an_agent_written_or_unstamped_user_skill ... ok
+test inject::tests::a_name_dropped_from_the_session_is_pruned_while_unedited_and_kept_and_released_once_edited ... ok
+test inject::tests::the_exclude_entries_land_in_the_common_dir_of_a_linked_worktree_and_are_written_once ... ok
+test inject::tests::only_a_name_this_process_placed_carries_a_fingerprint_in_the_claim_result ... ok
+test inject::tests::pruning_a_skill_dir_that_contains_a_nested_junction_leaves_the_target_untouched ... ok
+test inject::tests::an_added_file_alone_makes_a_claimed_copy_hand_modified ... ok
+test inject::tests::the_liveness_check_is_asked_about_every_other_session_and_never_about_the_calling_one ... ok
+test inject::tests::the_role_doctrine_skill_is_forced_into_a_subset_when_the_store_has_it_and_skipped_when_it_does_not ... ok
+test inject::tests::the_released_and_readopted_records_are_each_bounded_to_two_hundred_and_the_oldest_go_first ... ok
+test inject::tests::the_obsidian_fragment_goes_on_the_two_skills_that_take_it_after_the_whole_body_and_only_when_enabled ... ok
+
+failures:
+
+---- inject::place::tests::a_probe_whose_every_candidate_name_is_taken_is_not_created stdout ----
+
+thread 'inject::place::tests::a_probe_whose_every_candidate_name_is_taken_is_not_created' (1130641) panicked at crates/loom-skills/src/inject/place/tests.rs:143:5:
+assertion failed: Probe::create_named(&HomeRoot::new(scratch.clone()),
+        &mut || "same".to_owned()).is_none()
+
+---- inject::place::tests::the_probe_is_never_created_in_a_directory_that_already_sits_at_its_name stdout ----
+
+thread 'inject::place::tests::the_probe_is_never_created_in_a_directory_that_already_sits_at_its_name' (1130646) panicked at crates/loom-skills/src/inject/place/tests.rs:112:5:
+assertion `left == right` failed
+  left: "<home>/loom-judge/2902c014-tmp/lsk-1130592-49/scratch/loom-skill-wouldplace-taken"
+ right: "<home>/loom-judge/2902c014-tmp/lsk-1130592-49/scratch/loom-skill-wouldplace-fresh"
+
+
+failures:
+    inject::place::tests::a_probe_whose_every_candidate_name_is_taken_is_not_created
+    inject::place::tests::the_probe_is_never_created_in_a_directory_that_already_sits_at_its_name
+
+test result: FAILED. 155 passed; 2 failed; 0 ignored; 0 measured; 135 filtered out; finished in 4.79s
+
+error: test failed, to rerun pass `-p loom-skills --lib`
+error: 1 target failed:
+    `-p loom-skills --lib`
+MUTANT-END-m8794 rc=101
+MUTANTS killed=5 survived=0
+EXIT-mutants=101
+EXIT-leg-mutants=101
+EXIT=101

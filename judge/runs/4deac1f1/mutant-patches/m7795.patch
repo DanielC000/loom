@@ -1,0 +1,13 @@
+diff --git a/crates/loom-session/src/actor.rs b/crates/loom-session/src/actor.rs
+index a4a3e7287..e3603d4fa 100644
+--- a/crates/loom-session/src/actor.rs
++++ b/crates/loom-session/src/actor.rs
+@@ -616,7 +616,7 @@ impl Actor {
+             alive: self.phase.is_alive(),
+             ready,
+             busy: self.phase.is_busy(),
+-            rate_limited: self.holds.rate_limited,
++            rate_limited: false,
+             stopping,
+             queued: self.slots.len(),
+             submit_generation: self.submit_generation,

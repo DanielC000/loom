@@ -1,0 +1,182 @@
+RAM-GATE FreePhysicalMemory=4428884KB min=524288KB waited=0s at 2026-12-13T12:15:00.656Z
+judgebox run, commit 3b58738cf51dd3fa3f4bf86a839a667f054ce9cc tree 03df8e9697e7a3fe80ba3edbd8b49aeefb481ed4 (card b9cb561b, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: cargo fmt --all -- --check
+MEM MemAvailable: 11097112 kB
+Diff in <home>/loom-judge/b9cb561b-fmt-29678/crates/loom/src/recycle/settle/tests.rs:129:
+ /// that did not move.
+ #[test]
+ fn the_completion_nudge_names_the_workers_that_moved_and_only_those() {
+-    let head = format!("[loom:recycle-failed] your successor {} died before becoming ready — your recycle did not take effect; ", short("12345678-abcd"));
++    let head = format!(
++        "[loom:recycle-failed] your successor {} died before becoming ready — your recycle did not take effect; ",
++        short("12345678-abcd")
++    );
+     let tail = "wakes/questions/cap-queue/pending are back on you — re-read worker_list to continue.";
+     let moved = |live, parked, exited| MovedWorkers { live, parked, exited };
+     let text = |scope, moved| hand_back_text("12345678-abcd", scope, &moved);
+Diff in <home>/loom-judge/b9cb561b-fmt-29678/crates/loom/src/recycle.rs:194:
+         tracing::warn!(%error, session = %short(old_id), "[recycle] finishing an owed hand-back before a recycle failed");
+         let prior = self.store.events_for_session(old_id.to_owned()).await?;
+         let names_pair = |e: &&loom_contract::event::OrchestrationEvent| {
+-            e.kind == OWED_REFUSED && e.detail.as_ref().and_then(|d| d.get("owedSuccessorId")).and_then(Value::as_str) == Some(fresh.as_str())
++            e.kind == OWED_REFUSED
++                && e.detail.as_ref().and_then(|d| d.get("owedSuccessorId")).and_then(Value::as_str) == Some(fresh.as_str())
+         };
+         let refused = prior.iter().filter(names_pair).count();
+         if refused >= MAX_OWED_REFUSALS {
+Diff in <home>/loom-judge/b9cb561b-fmt-29678/crates/loom/src/resume/tests/recycle_settle/halted/finish.rs:66:
+     rig.backend.fake.handle(1).unwrap().exit(1);
+     until("the successor's death", || async { !alive(rig, &fresh) }).await;
+     let (queue, timings) = settler_parts(rig);
+-    let settler =
+-        Settler { store: &rig.store, registry: rig.svc.inner.start.registry(), cap_queue: &queue, timings, lineages: &Default::default(), booted_at: "" };
++    let settler = Settler {
++        store: &rig.store,
++        registry: rig.svc.inner.start.registry(),
++        cap_queue: &queue,
++        timings,
++        lineages: &Default::default(),
++        booted_at: "",
++    };
+     assert!(settler.reclaim(&old.id, &fresh).await.is_err(), "the questions step is planted to fail");
+     assert!(get(rig, &fresh).await.archived_at.is_some(), "the claim committed the retirement before the fleet moved");
+     assert_eq!(question_owner(rig, "qf").await, fresh);
+Diff in <home>/loom-judge/b9cb561b-fmt-29678/crates/loom/src/resume/tests/recycle_settle/halted/finish.rs:199:
+     until("the predecessor's death", || async { !alive(&rig, &old.id) }).await;
+     let (queue, timings) = settler_parts(&rig);
+     let lineages = Default::default();
+-    let settler = Settler { store: &rig.store, registry: rig.svc.inner.start.registry(), cap_queue: &queue, timings, lineages: &lineages, booted_at: "" };
++    let settler = Settler {
++        store: &rig.store,
++        registry: rig.svc.inner.start.registry(),
++        cap_queue: &queue,
++        timings,
++        lineages: &lineages,
++        booted_at: "",
++    };
+     tokio::join!(settler.file_successor_died(&old.id, &fresh), settler.file_successor_died(&old.id, &fresh));
+     let reasons: Vec<_> =
+         events_of(&rig, "recycle_fleet_unresolved", &old.id).await.iter().map(|d| d["reason"].as_str().unwrap().to_owned()).collect();
+Diff in <home>/loom-judge/b9cb561b-fmt-29678/crates/loom/src/resume/tests/recycle_settle/halted/finish.rs:351:
+     let rig = rig_in("finish-archived", &FAST, false).await;
+     let (old, _fresh) = claimed_but_unfinished(&rig).await;
+     sql(&rig, UNPLANT_QUESTIONS).await;
+-    sql(&rig, &format!("UPDATE sessions SET engine_session_id = 'engine-p', archived_at = '2026-01-01T00:00:00.000Z' WHERE id = '{}'", old.id)).await;
++    sql(
++        &rig,
++        &format!("UPDATE sessions SET engine_session_id = 'engine-p', archived_at = '2026-01-01T00:00:00.000Z' WHERE id = '{}'", old.id),
++    )
++    .await;
+     rig.backend.fake.handle(0).unwrap().exit(1);
+     until("the predecessor's death", || async { !alive(&rig, &old.id) }).await;
+     let boot = recycler(&rig);
+Diff in <home>/loom-judge/b9cb561b-fmt-29678/crates/loom/src/resume/tests/recycle_settle/halted/finish.rs:386:
+     recycling.recycle_manager(&old.id, "the handoff").await.expect("the owed hand-back was finished first, then the recycle went on");
+     let recovered = events_of(&rig, "recycle_fleet_recovered", &old.id).await;
+     assert_eq!(recovered.len(), 1);
+-    assert_eq!((recovered[0]["exitedWorkers"].as_u64(), recovered[0]["reparentedWorkers"].as_u64()), (Some(1), Some(1)), "the exited worker was moved");
++    assert_eq!(
++        (recovered[0]["exitedWorkers"].as_u64(), recovered[0]["reparentedWorkers"].as_u64()),
++        (Some(1), Some(1)),
++        "the exited worker was moved"
++    );
+     let nudges = queued_for(&rig, &old.id).await;
+     let nudge = nudges.iter().find(|(text, ..)| text.contains("died before becoming ready")).expect("the died nudge");
+     assert!(nudge.0.contains("workers moved back to you: 0 live, 1 exited (the exited ones need re-dispatch)"), "{}", nudge.0);
+Diff in <home>/loom-judge/b9cb561b-fmt-29678/crates/loom/src/resume/tests/recycle_settle/halted/hand_back.rs:32:
+     rig.backend.fake.handle(1).unwrap().exit(1);
+     until("the successor's death", || async { !alive(&rig, &fresh) }).await;
+     let (queue, timings) = settler_parts(&rig);
+-    let settler =
+-        Settler { store: &rig.store, registry: rig.svc.inner.start.registry(), cap_queue: &queue, timings, lineages: &Default::default(), booted_at: "" };
++    let settler = Settler {
++        store: &rig.store,
++        registry: rig.svc.inner.start.registry(),
++        cap_queue: &queue,
++        timings,
++        lineages: &Default::default(),
++        booted_at: "",
++    };
+     assert!(settler.reclaim(&old.id, &fresh).await.is_err(), "a hand-back whose marker was refused is not done");
+     assert!(get(&rig, &fresh).await.archived_at.is_some(), "the retirement committed before the hand-back's steps");
+     assert!(events_of(&rig, "recycle_fleet_recovered", &old.id).await.is_empty(), "the marker is refused");
+Diff in <home>/loom-judge/b9cb561b-fmt-29678/crates/loom/src/resume/tests/recycle_settle/halted/hand_back.rs:110:
+     rig.backend.fake.handle(1).unwrap().exit(1);
+     until("the successor's death", || async { !alive(&rig, &fresh) }).await;
+     let (queue, timings) = settler_parts(&rig);
+-    let settler =
+-        Settler { store: &rig.store, registry: rig.svc.inner.start.registry(), cap_queue: &queue, timings, lineages: &Default::default(), booted_at: "" };
++    let settler = Settler {
++        store: &rig.store,
++        registry: rig.svc.inner.start.registry(),
++        cap_queue: &queue,
++        timings,
++        lineages: &Default::default(),
++        booted_at: "",
++    };
+     assert!(settler.reclaim(&old.id, &fresh).await.is_err(), "the questions step is planted to fail, after the retirement committed");
+     assert!(get(&rig, &fresh).await.archived_at.is_some(), "the retirement committed before the hand-back's steps");
+     rig.backend.fake.handle(0).unwrap().exit(1);
+Diff in <home>/loom-judge/b9cb561b-fmt-29678/crates/loom/src/resume/tests/recycle_settle/halted.rs:140:
+     plant_question_just_before_alert(&rig, "q0", &old.id).await;
+     plant_question(&rig, "q9", &old.id, "2999-01-01T00:00:00.000Z").await;
+     let (queue, timings) = settler_parts(&rig);
+-    let settler =
+-        Settler { store: &rig.store, registry: rig.svc.inner.start.registry(), cap_queue: &queue, timings, lineages: &Default::default(), booted_at: "" };
++    let settler = Settler {
++        store: &rig.store,
++        registry: rig.svc.inner.start.registry(),
++        cap_queue: &queue,
++        timings,
++        lineages: &Default::default(),
++        booted_at: "",
++    };
+     settler.close_alert(&old.id, &fresh).await;
+     assert_eq!(
+         events_of(&rig, "recycle_fleet_resolved", &old.id).await,
+Diff in <home>/loom-judge/b9cb561b-fmt-29678/crates/loom/src/resume/tests/recycle_settle/halted.rs:558:
+     rig.backend.fake.handle(1).unwrap().exit(1);
+     until("the successor's death", || async { !alive(&rig, &fresh) }).await;
+     let (queue, timings) = settler_parts(&rig);
+-    let settler =
+-        Settler { store: &rig.store, registry: rig.svc.inner.start.registry(), cap_queue: &queue, timings, lineages: &Default::default(), booted_at: "" };
++    let settler = Settler {
++        store: &rig.store,
++        registry: rig.svc.inner.start.registry(),
++        cap_queue: &queue,
++        timings,
++        lineages: &Default::default(),
++        booted_at: "",
++    };
+     assert!(settler.reclaim(&old.id, &fresh).await.is_err(), "the questions step is planted to fail");
+     assert!(get(&rig, &fresh).await.archived_at.is_some(), "the claim committed the retirement before the fleet moved");
+     assert!(events_of(&rig, "recycle_fleet_recovered", &old.id).await.is_empty(), "the hand-back is incomplete");
+Diff in <home>/loom-judge/b9cb561b-fmt-29678/crates/loom/src/resume/tests/recycle_settle/halted.rs:583:
+     rig.backend.fake.handle(0).unwrap().exit(1);
+     until("the predecessor's death", || async { !alive(&rig, &old.id) }).await;
+     let (queue, timings) = settler_parts(&rig);
+-    let settler =
+-        Settler { store: &rig.store, registry: rig.svc.inner.start.registry(), cap_queue: &queue, timings, lineages: &Default::default(), booted_at: "" };
++    let settler = Settler {
++        store: &rig.store,
++        registry: rig.svc.inner.start.registry(),
++        cap_queue: &queue,
++        timings,
++        lineages: &Default::default(),
++        booted_at: "",
++    };
+     assert_eq!(settler.reclaim(&old.id, &fresh).await.unwrap(), Reclaimed::Settled, "the lineage was settled before the predecessor died");
+     assert!(
+         events_of(&rig, "recycle_fleet_unresolved", &old.id).await.is_empty(),
+Diff in <home>/loom-judge/b9cb561b-fmt-29678/crates/loom/src/main.rs:78:
+     let claims = ClaimBuilder::new(store.clone(), Handle::current(), Arc::new(NoMerges));
+     let control = Arc::new(ResumeService::new(store.clone(), Arc::clone(&ctx), sources, claims, Arc::new(RealProbe), env.clone()));
+     let cap_queue = Arc::new(std::sync::Mutex::new(CapQueue::new(Arc::new(loom_session::SystemClock), None)));
+-    let recycler = Arc::new(Recycler::new((*control).clone(), store.clone(), Arc::clone(&ctx), cap_queue, &env, stop.draining(), &booted_at));
++    let recycler =
++        Arc::new(Recycler::new((*control).clone(), store.clone(), Arc::clone(&ctx), cap_queue, &env, stop.draining(), &booted_at));
+     let (accepting, ready) = tokio::sync::oneshot::channel();
+     // The pass is started here but waits for `ready`, which the gateway fires with no await before its first accept (listener/mod.rs), so no
+     // resume runs, or waits on a hook, before Serve is answering. It finishes the early recycle reconciles first, then recovers the crashed fleet.
+EXIT-fmt=1
+EXIT=1

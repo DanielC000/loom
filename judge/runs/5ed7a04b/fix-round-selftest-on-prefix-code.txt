@@ -1,0 +1,74 @@
+PASS  synthetic: helper, wrapper and label-less sites; comment and helper bodies skipped
+PASS  synthetic: labels are the leading literal
+PASS  note grammar: asserted and not asserted ranges
+PASS  note grammar: a keyword that does not start a clause counts for nothing
+PASS  note grammar: unparseable range text is an error, not dropped
+PASS  note grammar: a nested parenthesis is dropped whole
+PASS  note grammar: a semicolon and a sentence stop inside a parenthesis do not split the clause
+PASS  note grammar: a semicolon after the closing parenthesis still splits
+PASS  note grammar: an unclosed parenthesis is a loud error
+PASS  note grammar: a stray closing parenthesis is a loud error
+PASS  note grammar: parentheses closed in the wrong order are a loud error
+PASS  a fully pinned row that lists a not-asserted line is a contradiction
+PASS  a pinned in part row may list not-asserted lines
+PASS  real worker-spawn-held-guard: its six sites are extracted
+PASS  real worker-spawn-held-guard: a note with the TS (4) site omitted is flagged at exactly that line (round 1 finding)
+PASS  real worker-spawn-held-guard: the accounted note is clean
+PASS  real worker-spawn-held-guard: a prose-only note is flagged on every site
+PASS  real worker-spawn-agent-name: the foreign-name (4') site left out is flagged (round 1 overclaim)
+PASS  real connections-redact-variants: the probe lines round 2 named are all extracted sites
+PASS  real connections-redact-variants: a note naming only the first sites flags the later probes (round 2 finding)
+PASS  real operational-home-manager-profile-guard: the ancestor (A1) and exact (A1-exact) sites are both extracted
+PASS  real operational-home-manager-profile-guard: leaving the ancestor case out of the note is flagged
+PASS  committed round 1 rows that carry accounting are clean
+PASS  per-family strict-from: mcp and db round 1 are info only, round 2 is strict
+PASS  per-family strict-from: rest round 1 and any unknown family are strict from round 1
+PASS  checkFiles defaults: the committed mcp and db round 1 rows are info only
+PASS  --strict-from override applies to every file
+PASS  over-wide Asserted range: endpoints that are not sites are errors
+PASS  over-wide Not asserted range is an error too
+PASS  a range covers only the sites inside it (L101-L107 leaves L113, L116, L122)
+PASS  a listed line that is not a site is an error
+PASS  a site on both lists is flagged
+PASS  zero-site row fails
+PASS  the failed++ counter shape extracts sites from workspace-trust-dialog-signature.mjs
+PASS  the failed++ counter shape extracts sites from powershell-env.mjs
+PASS  a wrapper with a prefixed label template is a helper: its calls are the sites
+PASS  real ws-fleet-questions-signal: the expectSignal calls are sites (L128-L142 included)
+PASS  a named node:assert import is a helper
+PASS  end to end: a strict row with no anchor exits 1 naming the re-anchor step
+PASS  end to end: --anchor records the sha and the clean row then exits 0
+PASS  end to end: an anchor at another reference sha is STALE and fails a strict row
+PASS  end to end: the same stale row is only information in a non-strict round
+PASS  end to end: an incomplete strict row exits 1 and names its unaccounted sites
+PASS  end to end: --strict-from NaN is a usage error
+PASS  end to end: a b1 tsv that is not a round file is named, not skipped silently
+PASS  rust: a valid clause naming a real test accounts for its lines (positive control)
+PASS  rust: async fn, #[tokio::test(args)] and attributes and doc comments between are accepted; two refs and Asserted: mix
+PASS  rust: a covered-by-crate row with a valid clause is accepted
+PASS  rust: the prefix trap — naming `foo_ba` when only `foo_bar` exists is refused
+PASS  rust: a nonexistent test fn is refused, and the error names the missing fn
+PASS  rust: a real test file outside crates/ is refused
+PASS  rust: a nonexistent file is refused
+PASS  rust: a path outside crates/ is refused
+PASS  rust: a fn with no #[test] above it is refused
+PASS  rust: an #[ignore]d test is refused
+PASS  rust: a real test still leaves an unaccounted assertion refused
+PASS  rust: a covered-by-crate row with no Rust clause is refused
+PASS  rust: a Rust clause with an unparseable range is an error
+FAIL  rust: a #[cfg(windows)] test is refused 
+FAIL  rust: a #[cfg_attr(..)] test is refused 
+PASS  rust: #[cfg(test)] is accepted
+FAIL  rust: a test inside an inline #[cfg(feature)] mod is refused, and the test after the mod is accepted 
+FAIL  rust: a file-level #![cfg(unix)] is refused 
+FAIL  rust: a file its parent declares under #[cfg(windows)] mod is refused 
+PASS  rust: a file declared under #[cfg(test)] mod is accepted
+FAIL  rust: an orphan file no `mod` declares is refused 
+PASS  rust: a file reached through nested/mod.rs is accepted
+FAIL  rust: a covered-by-crate row naming scenarios is refused 
+FAIL  rust: a non-pinned covered-by-crate row is refused (checkRowValues) 
+PASS  rust: a pinned covered-by-crate row is accepted (checkRowValues)
+FAIL  rust: a NON-pinned row with a bogus Rust clause is refused 
+PASS  rust: a NON-pinned row with a valid Rust clause or none is not reported
+FAIL  rust: a bad Rust range endpoint is reported under the Rust label ["Asserted: L99 is not an assertion site of the TS file"]
+check-row-notes self-test FAILED (10)

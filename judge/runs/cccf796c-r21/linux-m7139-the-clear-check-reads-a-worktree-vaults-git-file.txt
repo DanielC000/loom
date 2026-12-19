@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=10718040KB min=2621440KB waited=0s at 2026-12-12T17:34:21.324Z
+OK   m7139-the-clear-check-reads-a-worktree-vaults-git-file  exit=1  killed (rule-3 confirmed) by vault-ticker-reads-a-linked-worktree-vaults-lock-and-marker-in-its-private-git-dir-and-files-one-stale-and-one-cleared-event: x the removed lock files one cleared event naming the worktree vault, drops the marker from the private git dir and files no further stale event -- ex  173s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

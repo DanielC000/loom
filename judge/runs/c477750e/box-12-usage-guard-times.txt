@@ -1,0 +1,19 @@
+RAM-GATE FreePhysicalMemory=30087828KB min=524288KB waited=0s at 2026-12-19T05:54:49.765Z
+judgebox run, commit 0a3b4b20f143614e1250a69b82ed8e6208e7bd1b tree fb580545cf0138dd1c8b2279672551be09c09e59 (card c477750e, leg usage-guard-times, fresh git archive via box-cargo-leg.sh, --locked, nice 10)
+DISK-FREE-KB 90122148
+MEM MemAvailable: 8644072 kB
+test boot::pin_tests::usage_guard::a_human_clear_over_a_swapped_home_tells_the_client_nothing_about_the_home ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1328 filtered out; finished in 14.80s
+SECONDS 136 a_human_clear_over_a_swapped_home_tells_the_client_nothing_about_the_home
+test boot::pin_tests::usage_guard::a_record_and_both_clears_while_the_home_led_elsewhere_touch_neither_home_and_work_once_it_is_back ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1328 filtered out; finished in 56.91s
+SECONDS 58 a_record_and_both_clears_while_the_home_led_elsewhere_touch_neither_home_and_work_once_it_is_back
+test boot::pin_tests::usage_guard::the_share_the_usage_check_hands_out_keeps_the_home_locked_until_it_is_dropped ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1328 filtered out; finished in 27.10s
+SECONDS 27 the_share_the_usage_check_hands_out_keeps_the_home_locked_until_it_is_dropped
+test boot::pin_tests::usage_guard::a_record_after_the_store_closed_is_refused_as_a_released_pin_and_does_not_mark_the_home_refused ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1328 filtered out; finished in 0.44s
+SECONDS 1 a_record_after_the_store_closed_is_refused_as_a_released_pin_and_does_not_mark_the_home_refused
+EXIT-usage-guard-times=0
+EXIT-leg-usage-guard-times=0
+EXIT=0

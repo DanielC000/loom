@@ -1,0 +1,68 @@
+RAM-GATE FreePhysicalMemory=3958224KB min=524288KB waited=0s at 2026-12-06T00:13:05.869Z
+judgebox run, commit 41532a7c8fb647f20f8f2bdda956878d9fb67f7f tree b7422ef28d4f8aac005bd1cd55a31e3670795d51 (card 2b280a30, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 11406164 kB
+Diff in <home>/loom-judge/2b280a30-fmt-1793/crates/loom-store/src/presets/tests.rs:147:
+     let first = fresh(suggest(&conn, "L1", "  first  ", Some("why")).unwrap());
+     let second = fresh(suggest(&conn, "L2", "second", None).unwrap());
+     assert_eq!((first.position, second.position), (JsNumber(1.0), JsNumber(2.0)));
+-    assert_eq!((first.status.clone(), first.prompt.as_str(), first.rationale.as_deref()), (SuggestionStatus::Pending, "  first  ", Some("why")));
++    assert_eq!(
++        (first.status.clone(), first.prompt.as_str(), first.rationale.as_deref()),
++        (SuggestionStatus::Pending, "  first  ", Some("why"))
++    );
+     assert_eq!(second.rationale, None);
+     assert_eq!(first.created_at, first.updated_at);
+     assert_eq!(list_suggestions(&conn).unwrap(), vec![first.clone(), second]);
+Diff in <home>/loom-judge/2b280a30-fmt-1793/crates/loom-store/src/presets/tests.rs:327:
+     let writes = race(N, |_| {
+         let (store, id) = (store.clone(), s.id.clone());
+         async move {
+-            store.call(move |c| Ok(c.execute("UPDATE preset_prompt_suggestions SET status = 'dismissed' WHERE id = ?", [&id])?)).await.unwrap()
++            store
++                .call(move |c| Ok(c.execute("UPDATE preset_prompt_suggestions SET status = 'dismissed' WHERE id = ?", [&id])?))
++                .await
++                .unwrap()
+         }
+     })
+     .await;
+Diff in <home>/loom-judge/2b280a30-fmt-1793/crates/loom-store/src/presets/tests.rs:377:
+     let (store, _home) = booted("presets-create-split").await;
+     let reads = race(N, |_| {
+         let s = store.clone();
+-        async move { s.call(|c| Ok(c.query_row("SELECT COALESCE(MAX(position), -1) FROM preset_prompts", [], |r| r.get::<_, f64>(0))?)).await.unwrap() }
++        async move {
++            s.call(|c| Ok(c.query_row("SELECT COALESCE(MAX(position), -1) FROM preset_prompts", [], |r| r.get::<_, f64>(0))?))
++                .await
++                .unwrap()
++        }
+     })
+     .await;
+     assert!(reads.iter().all(|max| *max == -1.0));
+Diff in <home>/loom-judge/2b280a30-fmt-1793/crates/loom-store/src/presets/tests.rs:385:
+         let s = store.clone();
+         async move {
+             s.call(move |c| {
+-                c.execute("INSERT INTO preset_prompts (id, label, prompt, position, created_at, updated_at) VALUES (?1, 'L', 'p', 0, 't', 't')", [format!("id{i}")])?;
++                c.execute(
++                    "INSERT INTO preset_prompts (id, label, prompt, position, created_at, updated_at) VALUES (?1, 'L', 'p', 0, 't', 't')",
++                    [format!("id{i}")],
++                )?;
+                 Ok(())
+             })
+             .await
+Diff in <home>/loom-judge/2b280a30-fmt-1793/crates/loom-store/src/presets.rs:130:
+     Ok(None)
+ }
+ 
+-pub(crate) fn insert_suggestion(conn: &Connection, label: &str, prompt: &str, rationale: Option<&str>) -> Result<PresetPromptSuggestion, StoreError> {
++pub(crate) fn insert_suggestion(
++    conn: &Connection,
++    label: &str,
++    prompt: &str,
++    rationale: Option<&str>,
++) -> Result<PresetPromptSuggestion, StoreError> {
+     let (id, now) = (new_id(), iso_now());
+     conn.execute(
+         "INSERT INTO preset_prompt_suggestions (id, label, prompt, rationale, status, position, created_at, updated_at)
+EXIT-fmt=1
+EXIT=1

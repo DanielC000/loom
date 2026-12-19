@@ -1,0 +1,5 @@
+m6679: the resume runs on the caller's own future (spec mutants-r2.json)
+file: crates/loom/src/resume.rs, in `detached`
+-    match tokio::spawn(work).await {
++    match Ok::<_, tokio::task::JoinError>(work.await) {
+red log: mut-r3-a.txt (KILLED by a_caller_that_is_dropped_after_the_flip_still_gets_its_session_started_and_its_bookkeeping_done)

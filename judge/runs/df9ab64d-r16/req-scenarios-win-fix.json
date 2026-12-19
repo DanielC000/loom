@@ -1,0 +1,14 @@
+{
+  "mode": "scenarios",
+  "oses": ["windows"],
+  "target": "ts",
+  "scenarios": [
+    "rest-remote-listener-is-a-separate-tls-server-whose-every-request-is-remote-class",
+    "rest-a-host-shell-whose-log-cannot-be-opened-keeps-running-and-the-daemon-survives",
+    "rest-a-session-whose-log-cannot-be-opened-keeps-running-and-the-daemon-survives",
+    "rest-a-terminal-stop-on-a-codex-agent-session-is-refused-and-a-real-shell-still-stops",
+    "rest-usage-limits-poll-refuses-a-redirect-gives-up-on-a-hang-and-caps-an-oversized-body"
+  ],
+  "tag": "r16fix-scenarios",
+  "retention_days": 7
+}

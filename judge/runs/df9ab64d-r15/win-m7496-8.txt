@@ -1,0 +1,7 @@
+RAM-GATE FreePhysicalMemory=3122044KB min=2621440KB waited=0s at 2026-12-14T06:14:57.458Z
+OK   m7496-control-identity-rest-r15-scenarios  exit=0  (control: must be green)  11s
+OK   m7497-fleet-client-backlog-unbounded  exit=1  killed (rule-3 confirmed) by ws-fleet-closes-a-client-that-stops-reading-and-keeps-serving-the-others: x (1) the client that stopped reading is torn down by the daemon once it reads again, instead of staying open behind the backlog -- still-open  109s
+OK   m7498-fleet-client-bound-raised-to-a-gigabyte  exit=1  killed (rule-3 confirmed) by ws-fleet-closes-a-client-that-stops-reading-and-keeps-serving-the-others: x (1) the client that stopped reading is torn down by the daemon once it reads again, instead of staying open behind the backlog -- still-open  86s
+
+2/2 mutants killed (rule-3 confirmed) [2 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control green; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

@@ -1,0 +1,244 @@
+RAM-GATE FreePhysicalMemory=5093620KB min=524288KB waited=0s at 2026-12-17T12:37:32.142Z
+# MemAvailable=10291920kB min=6815744kB
+# source sha (git get-tar-commit-id of the uploaded archive): 5d478fe3810397a7eb01c9b5031db65915498a0e
+# leg: fmt  args: 
+# rustc 1.99.0 (b940084d7 2026-09-28)
++ cargo fmt --all --check
+Diff in <home>/loom-judge/r-39df0ffa-r1/tree/crates/loom/src/rate_limit/tests/deadline.rs:40:
+     pub async fn new(tag: &str, rate_limit: Value) -> Self {
+         let fx = Fixture::new(tag).await;
+         if !rate_limit.is_null() {
+-            fx.store.platform_config_replace("human".into(), move |_, _| Ok::<_, String>(json!({ "rateLimit": rate_limit }))).await.unwrap();
++            fx.store
++                .platform_config_replace("human".into(), move |_, _| Ok::<_, String>(json!({ "rateLimit": rate_limit })))
++                .await
++                .unwrap();
+         }
+         let (_, typed) = fx.store.platform_config_view().await.unwrap();
+         let cfg = resolve_config(None, Some(&typed), &EnvLayer::default()).platform.rate_limit;
+Diff in <home>/loom-judge/r-39df0ffa-r1/tree/crates/loom/src/rate_limit/tests/deadline.rs:94:
+     ep.cap("s1", Some(reset), at(0)).await;
+     let parked = ep.state("s1").await;
+     assert_eq!(parked.until, Some(iso(reset + 600_000)), "until = reset + 600s");
+-    assert!(ms_of(parked.deadline.as_deref().unwrap()) >= ms_of(parked.until.as_deref().unwrap()) + 60_000, "deadline >= until + grace: {parked:?}");
++    assert!(
++        ms_of(parked.deadline.as_deref().unwrap()) >= ms_of(parked.until.as_deref().unwrap()) + 60_000,
++        "deadline >= until + grace: {parked:?}"
++    );
+     assert_eq!(ep.tick(reset + 61_000).await, TickReport::default(), "past the old deadline (reset + 60s), before until: nothing happens");
+     let waiting = ep.state("s1").await;
+     assert!(waiting.until.is_some() && !waiting.bailed && ep.resumed() == 0);
+Diff in <home>/loom-judge/r-39df0ffa-r1/tree/crates/loom/src/rate_limit/tests/deadline.rs:135:
+     let backoff = ep.cfg.loop_breaker_backoff_base_ms.0 as i64;
+     assert_eq!(backoff_park.until, Some(iso(recap + backoff)), "a quick re-cap parks for the backoff, with no reset");
+     assert!(ms_of(backoff_park.until.as_deref().unwrap()) > ms_of(first.deadline.as_deref().unwrap()), "past the first deadline");
+-    assert_eq!(ep.tick(ms_of(first.deadline.as_deref().unwrap()) + 1000).await, TickReport::default(), "just past the ORIGINAL deadline, before until");
++    assert_eq!(
++        ep.tick(ms_of(first.deadline.as_deref().unwrap()) + 1000).await,
++        TickReport::default(),
++        "just past the ORIGINAL deadline, before until"
++    );
+     assert!(!ep.state("s2").await.bailed);
+     assert_eq!(ep.tick(ms_of(backoff_park.until.as_deref().unwrap()) + 1000).await.resumed, ["s2"]);
+     assert!(!ep.state("s2").await.bailed);
+Diff in <home>/loom-judge/r-39df0ffa-r1/tree/crates/loom/src/rate_limit/tests/deadline.rs:208:
+         caps += 1;
+         let parked = ep.state("w").await;
+         let Some(until) = parked.until.as_deref().map(ms_of) else { break };
+-        assert_eq!(ep.tick(until - 1000).await, TickReport::default(), "cap {caps}: before until the watcher's deadline must not bail the park");
++        assert_eq!(
++            ep.tick(until - 1000).await,
++            TickReport::default(),
++            "cap {caps}: before until the watcher's deadline must not bail the park"
++        );
+         now = until + 1000;
+         assert_eq!(ep.tick(now).await.resumed, ["w"], "cap {caps}: resumed at until");
+         ep.stamp("w", now).await;
+Diff in <home>/loom-judge/r-39df0ffa-r1/tree/crates/loom/src/rate_limit/tests/late.rs:25:
+     ep.cap("a", Some(at(H)), at(0)).await;
+     let first = ep.state("a").await;
+     let late = ms_of(first.deadline.as_deref().unwrap()) + 5 * MIN;
+-    assert_eq!(ep.tick(late).await, TickReport { resumed: vec!["a".to_owned()], ..TickReport::default() }, "late first tick: resumed, not bailed");
++    assert_eq!(
++        ep.tick(late).await,
++        TickReport { resumed: vec!["a".to_owned()], ..TickReport::default() },
++        "late first tick: resumed, not bailed"
++    );
+     let after = ep.state("a").await;
+     assert!(!after.bailed && after.until.is_none());
+     assert_eq!(after.deadline, Some(iso(late + grace_ms(&ep))), "deadline re-based to now + deadlineAfterResetMs");
+Diff in <home>/loom-judge/r-39df0ffa-r1/tree/crates/loom/src/rate_limit/tests/late.rs:179:
+         Seed::live("w1", None, Some(&deadline)).plant(&fx.store).await;
+         fx.host.live(&["w1"]);
+         fx.store.session_set_loop_breaker_state("w1".to_owned(), Some(PAST.to_owned()), 1).await.unwrap();
+-        assert_eq!(fx.watcher().tick(NOW_MS).await.unwrap().resumed, ["w1"], "{tag}: an idle session with no resume since its cap is finished");
++        assert_eq!(
++            fx.watcher().tick(NOW_MS).await.unwrap().resumed,
++            ["w1"],
++            "{tag}: an idle session with no resume since its cap is finished"
++        );
+         let grace = 30 * MIN;
+         let expected = if late { iso(NOW_MS as i64 + grace) } else { deadline };
+         assert_eq!(row(&fx.store, "w1").await.rate_limit_deadline.as_deref(), Some(expected.as_str()), "{tag}");
+Diff in <home>/loom-judge/r-39df0ffa-r1/tree/crates/loom/src/rate_limit/tests.rs:464:
+     fx.host.live(&["w1"]);
+     fx.arm_latch();
+     let report = fx.watcher().tick(NOW_MS).await.unwrap();
+-    assert_eq!(report, TickReport { bailed: vec!["w1".to_owned()], ..TickReport::default() }, "the backstop: a deadline past while the reset is ahead");
++    assert_eq!(
++        report,
++        TickReport { bailed: vec!["w1".to_owned()], ..TickReport::default() },
++        "the backstop: a deadline past while the reset is ahead"
++    );
+     assert!(fx.host.resumed.lock().unwrap().is_empty());
+     assert!(fx.latch_armed(), "a bail does not relax global awareness");
+     let after = row(&fx.store, "w1").await;
+Diff in <home>/loom-judge/r-39df0ffa-r1/tree/crates/loom/src/rate_limit/watcher.rs:182:
+         Ok(RecoveryWindow { late, deadline: stored })
+     }
+ 
+-    async fn replay(&self, id: &str, role: Option<&str>, now_ms: f64, reads: EpisodeReads, window: RecoveryWindow) -> Result<(), StoreError> {
++    async fn replay(
++        &self,
++        id: &str,
++        role: Option<&str>,
++        now_ms: f64,
++        reads: EpisodeReads,
++        window: RecoveryWindow,
++    ) -> Result<(), StoreError> {
+         let cleared = self.clear_usage_record(id, now_ms, reads.cap_at, reads.window_ms).await;
+         self.host.resume_after_rate_limit(id).await;
+         let at = iso_now();
+Diff in <home>/loom-judge/r-39df0ffa-r1/tree/crates/loom/src/start/tests/parked_hold.rs:128:
+         "the start's lift has no turn to replay, so the session is told so first, as after any restart of a parked session"
+     );
+     handle.turn_completed().await.unwrap();
+-    assert_eq!(turn_texts(&rig, 0, 1).await, ["held"], "and the input drains behind it: the start lifted the hold the clear could not reach");
++    assert_eq!(
++        turn_texts(&rig, 0, 1).await,
++        ["held"],
++        "and the input drains behind it: the start lifted the hold the clear could not reach"
++    );
+     assert!(!handle.snapshot().rate_limited);
+ }
+ 
+Diff in <home>/loom-judge/r-39df0ffa-r1/tree/crates/loom-session/src/actor.rs:1171:
+         assert!(published(&actor).rate_limited, "a reader of the snapshot sees the hold");
+         assert!(actor.resume_after_rate_limit());
+         assert_eq!(turns(&fake), ["held"], "the held input goes out at the resume, first");
+-        assert_eq!(queued_texts(&actor), [RATE_LIMIT_NO_REPLAY_NOTE], "and the note that no turn was replayed waits behind it, in addition");
++        assert_eq!(
++            queued_texts(&actor),
++            [RATE_LIMIT_NO_REPLAY_NOTE],
++            "and the note that no turn was replayed waits behind it, in addition"
++        );
+     }
+ 
+     #[tokio::test(start_paused = true)]
+Diff in <home>/loom-judge/r-39df0ffa-r1/tree/crates/loom-store/src/session_limits/tests.rs:195:
+ #[test]
+ fn the_clamp_keeps_the_first_deadline_and_raises_it_only_to_until_plus_grace() {
+     let (existing, grace) = (at(10 * HOUR), 30.0 * MIN as f64);
+-    assert_eq!(clamp_rate_limit_deadline(Some(&existing), &at(20 * HOUR), Some(&at(HOUR)), grace), existing, "an existing deadline wins over a later candidate");
+-    assert_eq!(clamp_rate_limit_deadline(None, &existing, Some(&at(HOUR)), grace), existing, "no existing: the candidate, the floor not binding");
+-    assert_eq!(clamp_rate_limit_deadline(None, &at(HOUR), Some(&at(2 * HOUR)), grace), at(2 * HOUR + 30 * MIN), "the floor binds over the candidate");
+-    assert_eq!(clamp_rate_limit_deadline(Some(&at(HOUR)), &at(20 * HOUR), Some(&at(2 * HOUR)), grace), at(2 * HOUR + 30 * MIN), "and over an existing one");
++    assert_eq!(
++        clamp_rate_limit_deadline(Some(&existing), &at(20 * HOUR), Some(&at(HOUR)), grace),
++        existing,
++        "an existing deadline wins over a later candidate"
++    );
++    assert_eq!(
++        clamp_rate_limit_deadline(None, &existing, Some(&at(HOUR)), grace),
++        existing,
++        "no existing: the candidate, the floor not binding"
++    );
++    assert_eq!(
++        clamp_rate_limit_deadline(None, &at(HOUR), Some(&at(2 * HOUR)), grace),
++        at(2 * HOUR + 30 * MIN),
++        "the floor binds over the candidate"
++    );
++    assert_eq!(
++        clamp_rate_limit_deadline(Some(&at(HOUR)), &at(20 * HOUR), Some(&at(2 * HOUR)), grace),
++        at(2 * HOUR + 30 * MIN),
++        "and over an existing one"
++    );
+     assert_eq!(clamp_rate_limit_deadline(None, &existing, None, grace), existing, "no until: no floor");
+     assert_eq!(clamp_rate_limit_deadline(None, &existing, Some("not a time"), grace), existing, "an unparsable until: no floor");
+-    assert_eq!(clamp_rate_limit_deadline(None, &at(HOUR), Some(&at(2 * HOUR)), f64::NAN), at(2 * HOUR), "a grace that is not finite still floors at until");
++    assert_eq!(
++        clamp_rate_limit_deadline(None, &at(HOUR), Some(&at(2 * HOUR)), f64::NAN),
++        at(2 * HOUR),
++        "a grace that is not finite still floors at until"
++    );
+ }
+ 
+ #[test]
+Diff in <home>/loom-judge/r-39df0ffa-r1/tree/crates/loom-store/src/session_limits/tests.rs:209:
+     let conn = mem();
+     seed_session(&conn, "s", &[]);
+     let grace = 30.0 * MIN as f64;
+-    assert_eq!(arm_rate_limit_deadline(&conn, "s", &at(30 * MIN), None, grace).unwrap(), Some(at(30 * MIN)), "an earlier StopFailure deadline");
++    assert_eq!(
++        arm_rate_limit_deadline(&conn, "s", &at(30 * MIN), None, grace).unwrap(),
++        Some(at(30 * MIN)),
++        "an earlier StopFailure deadline"
++    );
+     let later_until = at(2 * HOUR);
+     assert_eq!(
+         arm_rate_limit_deadline(&conn, "s", &at(6 * HOUR), Some(&later_until), grace).unwrap(),
+Diff in <home>/loom-judge/r-39df0ffa-r1/tree/crates/loom-store/src/session_limits/tests.rs:237:
+     let conn = mem();
+     seed_session(&conn, "g", &[]);
+     arm_rate_limit_deadline(&conn, "g", &at(10 * HOUR), None, 0.0).unwrap();
+-    assert_eq!(rebase_rate_limit_deadline_on_late_resume(&conn, "g", &at(HOUR + 30 * MIN)).unwrap(), Some(at(10 * HOUR)), "a later existing deadline survives");
++    assert_eq!(
++        rebase_rate_limit_deadline_on_late_resume(&conn, "g", &at(HOUR + 30 * MIN)).unwrap(),
++        Some(at(10 * HOUR)),
++        "a later existing deadline survives"
++    );
+     assert_eq!(session_column(&conn, "g", "rate_limit_deadline"), Some(at(10 * HOUR)));
+-    assert_eq!(rebase_rate_limit_deadline_on_late_resume(&conn, "g", &at(20 * HOUR)).unwrap(), Some(at(20 * HOUR)), "a later rebase raises it");
++    assert_eq!(
++        rebase_rate_limit_deadline_on_late_resume(&conn, "g", &at(20 * HOUR)).unwrap(),
++        Some(at(20 * HOUR)),
++        "a later rebase raises it"
++    );
+     assert_eq!(rebase_rate_limit_deadline_on_late_resume(&conn, "nope", &at(HOUR)).unwrap(), None);
+     seed_session(&conn, "bare", &[]);
+-    assert_eq!(rebase_rate_limit_deadline_on_late_resume(&conn, "bare", &at(HOUR)).unwrap(), Some(at(HOUR)), "no existing deadline: the new one");
++    assert_eq!(
++        rebase_rate_limit_deadline_on_late_resume(&conn, "bare", &at(HOUR)).unwrap(),
++        Some(at(HOUR)),
++        "no existing deadline: the new one"
++    );
+ }
+ 
+Diff in <home>/loom-judge/r-39df0ffa-r1/tree/crates/loom-store/src/session_limits.rs:65:
+ }
+ 
+ /// The late-resume writer: stores `max(existing, new_deadline)` and never shortens. Returns the stored deadline, `None` for an unknown session.
+-pub(crate) fn rebase_rate_limit_deadline_on_late_resume(conn: &Connection, id: &str, new_deadline: &str) -> Result<Option<String>, StoreError> {
++pub(crate) fn rebase_rate_limit_deadline_on_late_resume(
++    conn: &Connection,
++    id: &str,
++    new_deadline: &str,
++) -> Result<Option<String>, StoreError> {
+     let Some(existing) = deadline_of(conn, id)? else { return Ok(None) };
+     let later_than_new = |old: &str| parse_iso_ms(old).zip(parse_iso_ms(new_deadline)).is_some_and(|(old, new)| old > new);
+     let next = match existing {
+Diff in <home>/loom-judge/r-39df0ffa-r1/tree/crates/loom-store/src/session_limits.rs:181:
+     }
+ 
+     /// Gives a late-resumed turn a fresh recovery window; never shortens. Returns the stored deadline.
+-    pub async fn session_rebase_rate_limit_deadline_on_late_resume(&self, id: String, new_deadline: String) -> Result<Option<String>, StoreError> {
++    pub async fn session_rebase_rate_limit_deadline_on_late_resume(
++        &self,
++        id: String,
++        new_deadline: String,
++    ) -> Result<Option<String>, StoreError> {
+         self.call(move |conn| rebase_rate_limit_deadline_on_late_resume(conn, &id, &new_deadline)).await
+     }
+ 
+EXIT=1
+EXIT=0

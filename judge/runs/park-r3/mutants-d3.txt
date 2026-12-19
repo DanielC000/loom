@@ -1,0 +1,7 @@
+RAM-GATE FreePhysicalMemory=2643792KB min=2621440KB waited=1s at 2026-12-05T16:07:10.031Z
+judge source sha: a43e8ea89fd11671433c569f4a0fde24a41205d3
+OK   m4863-a-repeated-park-is-not-flagged-already-parked  exit=1  killed (rule-3 confirmed) by worker-park-stops-the-process-keeps-the-session-unretired-with-its-wake-and-a-second-park-is-idempotent-while-stop-retires: x a second park answers alreadyParked with the first wake, and files no second wake and no second event -- expected [{"parked":true,"alreadyParked":tr  269s
+OK   m4899-control-identity-park-r1-scenarios  exit=0  (control: must be green)  548s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control green; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

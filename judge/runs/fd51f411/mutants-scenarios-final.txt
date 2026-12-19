@@ -1,0 +1,35 @@
+RAM-GATE FreePhysicalMemory=3222704KB min=524288KB waited=0s at 2026-12-06T22:27:39.329Z
+judgebox run, commit d7d6905910dbeab8ae4d8bf772185506c1fcb4b1 tree a54ad42052cfabdf464e9b1c809acb7a1b7dc370 (card fd51f411, leg smutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: pnpm install --frozen-lockfile && nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/fd51f411/mutants.json m5798 m5799
+MEM MemAvailable: 11391408 kB
+Scope: all 4 workspace projects
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +433
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 433, reused 433, downloaded 0, added 433, done
+
+devDependencies:
++ @modelcontextprotocol/conformance 0.1.16
++ @types/node 22.19.19
++ turbo 2.9.14
++ typescript 5.9.3
+
+╭ Warning ─────────────────────────────────────────────────────────────────────╮│                                                                              ││   Ignored build scripts: cpu-features, ssh2.                                 ││   Run "pnpm approve-builds" to pick which dependencies should be allowed     ││   to run scripts.                                                            ││                                                                              │╰──────────────────────────────────────────────────────────────────────────────╯
+
+Done in 1.1s using pnpm v10.6.4
+== control (unmutated): scenarios db-backup-b-the-periodic-snapshot-keeps-only-the-newest-by-modified-time-and-never-touches-another-file-and-is-off-when-disabled  ran=1 failed=0
+== m5798 the-judge-sees-rotation-by-name  file=crates/loom-store/src/backup.rs  scenarios=db-backup-b-the-periodic-snapshot-keeps-only-the-newest-by-modified-time-and-never-touches-another-file-and-is-off-when-disabled
+-  snapshots.sort_by(|a, b| (b.0, &b.1).cmp(&(a.0, &a.1)));
++  snapshots.sort_by(|a, b| b.1.cmp(&a.1));
+m5798 KILLED ran=1 failed=1
+FAIL  db-backup-b-the-periodic-snapshot-keeps-only-the-newest-by-modified-time-and-never-touches-another-file-and-is-off-when-disabled  with the platform backup keep and interval set, a daemon with a 
+        x (rotation) three snapshots are left and none of the planted ones, whatever their names sort as, so the pruning went by modified time -- expected {"left":3,"plantedLeft":[],"shapes":true} got {"left":3,"plantedLeft":["loom-2099-01-01T00-00-00.000Z.db"],"shapes":true}
+== m5799 the-judge-sees-the-boot-snapshot-honour-the-override  file=crates/loom/src/backup.rs  scenarios=db-backup-b-the-periodic-snapshot-keeps-only-the-newest-by-modified-time-and-never-touches-another-file-and-is-off-when-disabled
+-  resolve_config(None, None, &env.layer).backup
++  { let stored = match loom_store::Store::open(&env.home.join(DB_FILE)) { Ok(s) => s.platform_config_view().await.map(|v| v.1).ok(), Err(_) => None }; resolve_config(None, stored.as_ref(), &env.layer).backup }
+m5799 KILLED ran=1 failed=1
+FAIL  db-backup-b-the-periodic-snapshot-keeps-only-the-newest-by-modified-time-and-never-touches-another-file-and-is-off-when-disabled  with the platform backup keep and interval set, a daemon with a 
+        x (disabled) the boot wrote a snapshot
+EXIT-smutants=0
+EXIT=0

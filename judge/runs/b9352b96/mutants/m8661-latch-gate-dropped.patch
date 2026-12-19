@@ -1,0 +1,12 @@
+--- a/crates/loom-session/src/plan_drain.rs
++++ b/crates/loom-session/src/plan_drain.rs
+@@ -124,9 +124,6 @@
+     if gates.composer_dirty {
+         return Some(HoldReason::ComposerDirty);
+     }
+-    if gates.kickoff_pending {
+-        return Some(HoldReason::KickoffPending);
+-    }
+     None
+ }
+ 

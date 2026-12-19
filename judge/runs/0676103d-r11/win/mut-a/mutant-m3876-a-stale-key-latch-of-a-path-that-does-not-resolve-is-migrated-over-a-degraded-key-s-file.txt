@@ -1,0 +1,17 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  merge-quarantine-boot-keeps-a-missing-repository-s-latch-and-a-registered-repository-s-torn-latch-as-written-when-the-first-claims-the-key-of-the-second  the latch of a registered repository D that is missing, filed under a name that is not its key and recording the key of a registered repository E, is left byte for byte, E's torn latch at its own key is left as written and not healed, and E is still held with D's token through the list  (5 checks, 3641ms)
+        x (boot) D's own file is byte for byte as planted -- expected "{\n  \"repoPath\": \"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-jCu3Jg\",\n  \"branch\": \"d-branch\",\n  \"reason\": \"D's own prior raise, resolvedKey manufactured to collide with E\",\n  \"enteredAt\": 1796139422077,\n  \"tokens\": [\n    \"d-token\"\n  ],\n  \"resolvedKey\": \"c:\\ got undefined
+        x (boot) E's torn file is left as written -- expected "{" got "{\n  \"repoPath\": \"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-jCu3Jg\",\n  \"branch\": \"d-branch\",\n  \"reason\": \"D's own prior raise, resolvedKey manufactured to collide with E\",\n  \"enteredAt\": 1796139422077,\n  \"tokens\": [\n    \"d-token\",\n    \"4fa7fa2b-06f2-4a0e-a91c-
+        x (boot) no other file appeared -- expected ["1abdd9e6ade00bd10a9a03d0.json","d37596b37e8c9c436e930f64.json"] got ["9edc35f1965cd13989c84e3d.json","d37596b37e8c9c436e930f64.json"]
+        x (boot) two items are listed at E's key: D with its own branch and not a placeholder, and E as a placeholder for its torn latch -- expected [2,["d37596b37e8c9c436e930f64",["d37596b37e8c9c436e930f64"],"d-branch",false],["d37596b37e8c9c436e930f64",["d37596b37e8c9c436e930f64"],"(unknown — corrupt boot-time latch)",true]] got [1,["9edc35f1965cd13989c84e3d",["9edc35f1965cd13989c84e3d","d37596b37e8c9c436e930f64"],"d-branch",false],[null,null,null,null]]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 5 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:44096) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] merge-quarantine-boot-keeps-a-missing-repository-s-latch-and-a-registered-repository-s-torn-latch-as-written-when-the-first-claims-the-key-of-the-second: kept <home>\AppData\Local\Temp\judge-failures\merge-quarantine-boot-keeps-a-missing-repository-s-latch-and-a-registered-reposi-1796139483665.log
+
+EXIT=1

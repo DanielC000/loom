@@ -1,0 +1,17 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  hook-token-bound-to-session  a hook credential drives only its own session, is not an MCP credential, and is never logged  (8 checks, 23440ms)
+        x a session's MCP token is not its hook token -- expected 403 got 200
+        x B's own token -> 200 -- expected 200 got 403
+        x Stop with the right token returns B to idle -- expected 200 got 403
+        ! Error: timed out waiting for Stop clears busy |     at waitFor (file://<home>/loom-judge/r-1514592b484e750b57f342f7e77bbc8cc5048294-eafb3b26/judge/lib/client.mjs:32:9) |     at async Object.run (file://<home>/loom-judge/r-1514592b484e750b57f342f7e77bbc8cc5048294-eafb3b26/judge/scenarios/trust.mjs:40:5) |     at async runScenarios (file://<home>/loom-judge/r-1514592b484e750b57f342f7e77bbc8cc5048294-eafb3b26/judge/lib/runner.mjs:280:9)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 8 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:2242695) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] hook-token-bound-to-session: kept <home>/loom-judge/r-1514592b484e750b57f342f7e77bbc8cc5048294-eafb3b26/t/judge-failures/hook-token-bound-to-session-1796358921508.log
+
+EXIT=1

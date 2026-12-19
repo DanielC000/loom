@@ -1,0 +1,25 @@
+sourceTree=e3b4224ad5341b04c1fbd201222dafa0025b0392
+snapshotTree=2c1fffccac8b4e8b8515d062fafb661e3b0b4a71
+jobsPlanned=13
+mode=mutants
+tag=r36-mut
+oses=windows
+mutantsRun=m00-control-identity,m7225-defer-branch-no-longer-delivers-r36,m7226-live-claim-never-marks-delivered-r36,m7227-live-manager-told-twice-r36,m7228-settings-local-json-is-work-r36,m7229-exclude-forgets-injected-skills-r36,m7109-status-read-bound-is-two-secs-r35,m7110-tracked-edit-is-not-work-r35,m7111-every-status-reads-as-work-r35,m7112-staged-skill-counts-as-work-r35,m7113-untracked-claude-counts-as-work-r35,m7114-tracked-claude-edit-is-noise-r35,m7115-control-status-shapes-r35
+coverage=PARTIAL, the listed mutants only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+windows-m00-control-identity	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=e0ab522ae8a5ed57e27d2bd375902a0bfca9f4bc	run=49056474643.1
+windows-m7109-status-read-bound-is-two-secs-r35	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=e0ab522ae8a5ed57e27d2bd375902a0bfca9f4bc	run=49056474643.1
+windows-m7110-tracked-edit-is-not-work-r35	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=e0ab522ae8a5ed57e27d2bd375902a0bfca9f4bc	run=49056474643.1
+windows-m7111-every-status-reads-as-work-r35	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=e0ab522ae8a5ed57e27d2bd375902a0bfca9f4bc	run=49056474643.1
+windows-m7112-staged-skill-counts-as-work-r35	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=e0ab522ae8a5ed57e27d2bd375902a0bfca9f4bc	run=49056474643.1
+windows-m7113-untracked-claude-counts-as-work-r35	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=e0ab522ae8a5ed57e27d2bd375902a0bfca9f4bc	run=49056474643.1
+windows-m7114-tracked-claude-edit-is-noise-r35	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=e0ab522ae8a5ed57e27d2bd375902a0bfca9f4bc	run=49056474643.1
+windows-m7115-control-status-shapes-r35	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=e0ab522ae8a5ed57e27d2bd375902a0bfca9f4bc	run=49056474643.1
+windows-m7225-defer-branch-no-longer-delivers-r36	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=e0ab522ae8a5ed57e27d2bd375902a0bfca9f4bc	run=49056474643.1
+windows-m7226-live-claim-never-marks-delivered-r36	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=e0ab522ae8a5ed57e27d2bd375902a0bfca9f4bc	run=49056474643.1
+windows-m7227-live-manager-told-twice-r36	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=e0ab522ae8a5ed57e27d2bd375902a0bfca9f4bc	run=49056474643.1
+windows-m7228-settings-local-json-is-work-r36	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=e0ab522ae8a5ed57e27d2bd375902a0bfca9f4bc	run=49056474643.1
+windows-m7229-exclude-forgets-injected-skills-r36	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=e0ab522ae8a5ed57e27d2bd375902a0bfca9f4bc	run=49056474643.1

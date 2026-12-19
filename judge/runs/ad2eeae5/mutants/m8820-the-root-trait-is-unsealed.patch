@@ -1,0 +1,13 @@
+diff --git a/crates/loom-skills/src/fs_guard.rs b/crates/loom-skills/src/fs_guard.rs
+index e02ca7c0d..0ed0ffd18 100644
+--- a/crates/loom-skills/src/fs_guard.rs
++++ b/crates/loom-skills/src/fs_guard.rs
+@@ -171,7 +171,7 @@ mod sealed {
+ /// let store = loom_skills::SkillStore::new("home", "assets");
+ /// loom_skills::fs_guard::write_atomic(store.home(), &["f"], b"x").ok();
+ /// ```
+-pub trait Root: sealed::Sealed {
++pub trait Root {
+     fn path(&self) -> &Path;
+     fn rule(&self) -> LinkRule {
+         LinkRule::AnyReparsePoint

@@ -1,0 +1,13 @@
+diff --git a/crates/loom-gateway/src/secret.rs b/crates/loom-gateway/src/secret.rs
+index 3dc8ba962..cba2b1ece 100644
+--- a/crates/loom-gateway/src/secret.rs
++++ b/crates/loom-gateway/src/secret.rs
+@@ -96,7 +96,7 @@ fn read_existing(path: &Path) -> Option<String> {
+     let read = open_checked(path, &meta).and_then(|file| file.take(MAX_FILE_LEN as u64 + 1).read_to_end(&mut bytes));
+     if let Err(e) = read {
+         tracing::warn!(kind = ?e.kind(), "[boot] the loopback key file is unreadable; a new secret replaces it");
+-        return None;
++        return Some(String::new());
+     }
+     key_in(&bytes)
+ }

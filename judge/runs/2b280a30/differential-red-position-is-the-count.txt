@@ -1,0 +1,144 @@
+RAM-GATE FreePhysicalMemory=2264668KB min=524288KB waited=0s at 2026-12-06T00:18:38.306Z
+judgebox run, commit 813eb368c27ebdffec9713f55884b5af575f4b21 tree a62c54244bc06ef7196a54659f0dcf1bd9378552 (card 2b280a30, leg compare-red-position, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 11291724 kB
+APPLIED   preset-position-is-the-count-not-max-plus-one  (left in the tree; use only on a throwaway copy)
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling stable_deref_trait v1.2.1
+   Compiling libc v0.2.191
+   Compiling litemap v0.8.3
+   Compiling writeable v0.6.4
+   Compiling utf_types v1.0.0
+   Compiling icu_normalizer_data v2.4.0
+   Compiling utf8_iter v1.1.0
+   Compiling icu_properties_data v2.4.0
+   Compiling serde_core v1.0.229
+   Compiling smallvec v1.16.5
+   Compiling foldhash v0.2.0
+   Compiling hashbrown v0.17.1
+   Compiling syn v3.0.10
+   Compiling find-msvc-tools v0.1.15
+   Compiling shlex v2.0.1
+   Compiling cc v1.11.2
+   Compiling vcpkg v0.2.15
+   Compiling pkg-config v0.3.34
+   Compiling zmij v1.0.23
+   Compiling equivalent v1.0.3
+   Compiling getrandom v0.4.3
+   Compiling serde v1.0.229
+   Compiling itoa v1.0.19
+   Compiling libsqlite3-sys v0.40.0
+   Compiling serde_json v1.0.154
+   Compiling percent-encoding v2.3.2
+   Compiling form_urlencoded v1.2.2
+   Compiling indexmap v2.14.2
+   Compiling errno v0.3.15
+   Compiling syn v2.0.119
+   Compiling pin-project-lite v0.2.17
+   Compiling unicode-general-category v1.1.0
+   Compiling synstructure v0.14.0
+   Compiling cfg-if v1.0.5
+   Compiling thiserror v2.0.21
+   Compiling memchr v2.8.3
+   Compiling zerofrom-derive v0.1.8
+   Compiling yoke-derive v0.8.4
+   Compiling zerovec-derive v0.11.7
+   Compiling zerofrom v0.1.8
+   Compiling yoke v0.8.4
+   Compiling displaydoc v0.2.7
+   Compiling zerotrie v0.2.5
+   Compiling zerovec v0.11.9
+   Compiling serde_derive v1.0.229
+   Compiling tinystr v0.8.5
+   Compiling icu_locale_core v2.4.0
+   Compiling potential_utf v0.1.6
+   Compiling icu_collections v2.4.0
+   Compiling icu_provider v2.4.0
+   Compiling icu_normalizer v2.4.0
+   Compiling icu_properties v2.4.0
+   Compiling once_cell v1.21.4
+   Compiling tracing-core v0.1.36
+   Compiling idna_adapter v1.2.2
+   Compiling idna v1.1.0
+   Compiling tracing-attributes v0.1.31
+   Compiling url v2.5.8
+   Compiling thiserror-impl v2.0.21
+   Compiling tokio-macros v2.7.2
+   Compiling signal-hook-registry v1.4.8
+   Compiling hashlink v0.12.2
+   Compiling mio v1.2.5
+   Compiling socket2 v0.6.5
+   Compiling bytes v1.12.1
+   Compiling bitflags v2.13.2
+   Compiling fallible-streaming-iterator v0.1.9
+   Compiling fallible-iterator v0.3.0
+   Compiling loom-contract v0.0.0 (<home>/loom-judge/2b280a30-compare-red-position-2110/crates/loom-contract)
+   Compiling tokio v1.54.1
+   Compiling rusqlite v0.43.0
+   Compiling uuid v1.29.2
+   Compiling tracing v0.1.44
+   Compiling serde_path_to_error v0.1.20
+   Compiling loom-store v0.0.0 (<home>/loom-judge/2b280a30-compare-red-position-2110/crates/loom-store)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 15.21s
+Scope: all 4 workspace projects
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +433
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 433, reused 433, downloaded 0, added 433, done
+
+devDependencies:
++ @modelcontextprotocol/conformance 0.1.16
++ @types/node 22.19.19
++ turbo 2.9.14
++ typescript 5.9.3
+
+╭ Warning ─────────────────────────────────────────────────────────────────────╮│                                                                              ││   Ignored build scripts: cpu-features, ssh2.                                 ││   Run "pnpm approve-builds" to pick which dependencies should be allowed     ││   to run scripts.                                                            ││                                                                              │╰──────────────────────────────────────────────────────────────────────────────╯
+
+Done in 1.1s using pnpm v10.6.4
+
+> @loom/shared@0.0.0 build <home>/loom-judge/2b280a30-compare-red-position-2110/packages/shared
+> node -e "require('fs').rmSync('tsconfig.tsbuildinfo',{force:true})" && node ../../scripts/prune-orphan-dist.mjs . && tsc -p tsconfig.json
+
+[prune-orphan-dist] <home>/loom-judge/2b280a30-compare-red-position-2110/packages/shared: 0 files pruned (no dist/)
+
+> @loom/daemon@0.0.0 build <home>/loom-judge/2b280a30-compare-red-position-2110/packages/daemon
+> node -e "require('fs').rmSync('tsconfig.tsbuildinfo',{force:true})" && node ../../scripts/prune-orphan-dist.mjs . && tsc -p tsconfig.json && node ../../scripts/sync-claude-skills.mjs
+
+[prune-orphan-dist] <home>/loom-judge/2b280a30-compare-red-position-2110/packages/daemon: 0 files pruned (no dist/)
+[sync-claude-skills] refreshed 15 skill(s) → .claude/skills
+FAIL 41 operations (create, list, update, get, delete, suggest, suggestions, adopt, dismiss, suggestion), results and both tables with position column types, 10 differences
+  .results.12.position
+    ts:   1
+    rust: 2
+  .results.13.2.position
+    ts:   1
+    rust: 2
+  .results.26.position
+    ts:   2
+    rust: 3
+  .results.36.position
+    ts:   3
+    rust: 4
+  .results.39.2.position
+    ts:   1
+    rust: 2
+  .results.39.3.position
+    ts:   2
+    rust: 3
+  .results.39.4.position
+    ts:   3
+    rust: 4
+  .tables.presets.2.position
+    ts:   1
+    rust: 2
+  .tables.presets.3.position
+    ts:   2
+    rust: 3
+  .tables.presets.4.position
+    ts:   3
+    rust: 4
+operations: 0:create 1:create 2:create 3:list 4:update 5:update 6:update 7:update 8:get 9:get 10:delete 11:delete 12:create 13:list 14:suggest 15:suggest 16:suggest 17:suggest 18:suggest 19:suggest 20:suggest 21:suggest 22:suggest 23:suggest 24:suggest 25:suggestions 26:adopt 27:adopt 28:suggest 29:dismiss 30:dismiss 31:adopt 32:adopt 33:dismiss 34:suggestion 35:suggestion 36:adopt 37:suggest 38:suggest 39:list 40:suggestions
+EXIT-compare-red-position=1
+EXIT=1

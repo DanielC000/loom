@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=9887336KB min=2621440KB waited=0s at 2026-12-17T12:50:36.875Z
+OK   m8215-usage-poll-has-no-timeout  exit=1  killed (rule-3 confirmed) by rest-usage-limits-poll-refuses-a-redirect-gives-up-on-a-hang-and-caps-an-oversized-body: x (2a) the daemon gave up within 20 s of the request (the production bound is 8 s; only the upper bound is pinned) -- 40088  213s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

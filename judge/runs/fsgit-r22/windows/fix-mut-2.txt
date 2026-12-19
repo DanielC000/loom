@@ -1,0 +1,10 @@
+RAM-GATE FreePhysicalMemory=3468836KB min=2621440KB waited=0s at 2026-12-07T03:47:07.939Z
+OK   m5816-a-torn-latch-shared-by-two-missing-folders-is-attributed-to-the-first-registered-only  exit=1  killed (rule-3 confirmed) by merge-quarantine-boot-attributes-a-torn-latch-to-every-missing-folder-sharing-its-key-registered-first-or-second-order-a: x (boot, PLANTED) both missing folders of Y are listed once each, as registered placeholders; Y and the unrelated repository Z are not listed -- expec  35s
+OK   m5817-the-placeholder-of-a-missing-folder-does-not-record-that-its-latch-file-is-shared  exit=1  killed (rule-3 confirmed) by merge-quarantine-clear-of-one-of-two-missing-folders-sharing-a-torn-latch-keeps-the-file-and-both-return-on-a-restart-until-it-is-cleared-by-id: x (clear w2 alone) the whole reason says the cleared folder shares the file and MAY RE-DIVERT, naming the other folder (the shared-file mark) -- expec  38s
+OK   m5819-a-clear-of-one-claimant-removes-the-latch-file-another-claimant-still-needs  exit=1  killed (rule-3 confirmed) by merge-quarantine-clear-of-one-of-two-missing-folders-sharing-a-torn-latch-keeps-the-file-and-both-return-on-a-restart-until-it-is-cleared-by-id: x (clear w2 alone) the answer says the shared latch is kept and names the other folder as still referencing it -- expected [true,true,["<home>\\AppDat  23s
+OK   m5818-control-identity-fsgit-r22-two-claimant-scenarios  exit=0  (control: must be green)  16s
+OK   m5812-a-clear-by-key-leaves-the-cleared-entry-armed-in-memory  exit=1  killed (rule-3 confirmed) by merge-quarantine-clear-by-path-records-a-cleared-token-durably-unless-a-temp-file-in-a-strict-name-still-holds-it-active-tier: x (lax, clear) the clear by path lifts the repository, except that a same-token writer-shaped temp file is content-kept and not reported as lifted --   25s
+OK   m5814-control-identity-fsgit-r22-scenario  exit=0  (control: must be green)  5s
+
+4/4 mutants killed (rule-3 confirmed) [4 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control green; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

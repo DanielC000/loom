@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7026-a-group-scope-binding-is-not-exempt",
+  "firstPass": "killed",
+  "scenario": "db-companion-boot-flags-a-legacy-unflagged-dm-binding-of-a-non-private-shaped-chat-and-spares-the-others",
+  "check": "setting each row's chat as its home is refused naming the flag for the two flagged rows and accepted for the positive dm row and the group-scope row -- expected [[200,null],[200,null],[400,\"(channel=telegram, chatId=-1009990001112) on session e65da7a9 is flagged non-private — delivery to it is refused; if this is genuinely a shared chat, re-bind it w",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "setting each row's chat as its home is refused naming the flag for the two flagged rows and accepted for the positive dm row and the group-scope row -- expected [[200,null],[200,null],[400,\"(channel=telegram, chatId=-1009990001112) on session f0997eec is flagged non-private — delivery to it is refused; if this is genuinely a shared chat, re-bind it w",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "setting each row's chat as its home is refused naming the flag for the two flagged rows and accepted for the positive dm row and the group-scope row -- expected [[200,null],[200,null],[400,\"(channel=telegram, chatId=-1009990001112) on session b2b2e9db is flagged non-private — delivery to it is refused; if this is genuinely a shared chat, re-bind it w",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "ab5cccbad3e83d08801bf9733042347e46fb1ddd",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-12T04:43:26.233Z"
+ }
+]

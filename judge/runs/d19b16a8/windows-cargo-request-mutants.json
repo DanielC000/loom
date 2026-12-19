@@ -1,0 +1,10 @@
+{
+  "mode": "cargo",
+  "oses": ["windows"],
+  "packages": ["loom-fspath"],
+  "testFilter": ["a_drive_like_segment_stays_a_name_and_verbatim_forward_slashes_fold_as_node_does"],
+  "expectTests": ["tests::a_drive_like_segment_stays_a_name_and_verbatim_forward_slashes_fold_as_node_does"],
+  "expectOses": ["windows"],
+  "tag": "d19b16a8-mutant",
+  "retention_days": 7
+}

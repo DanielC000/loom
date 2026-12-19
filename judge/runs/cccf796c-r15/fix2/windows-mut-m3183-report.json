@@ -1,0 +1,134 @@
+[
+ {
+  "id": "m3183-the-boot-alert-dedupes-on-the-watermark-alone",
+  "firstPass": "killed",
+  "scenario": "db-mainline-boot-alert-is-filed-once-per-move-across-restarts-and-a-different-move-files-again",
+  "check": "a later, different move files again: two alerts, one per tip, both from the same watermark -- expected [[\"3dffd76928893186c438ce498421ee8d308adab4\",\"c29b58753230c9ea6a1af68c686296f23e849ca8\"],[\"2e952e",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a later, different move files again: two alerts, one per tip, both from the same watermark -- expected [[\"aab111785ec2f76a8b7debda7d9e2610d1327cc4\",\"e9e2a14ccd7a7a74503e4a6ff3bb66f29e84a73b\"],[\"ccf393",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a later, different move files again: two alerts, one per tip, both from the same watermark -- expected [[\"116cd1c239cd8456c2bd4d430ac7ffafd59698ae\",\"e8cbd80cf5fcbc543715d9677634641fdc7eb472\"],[\"0bdce6",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "edda843744292034e1cfd316fe6fb9850e695423",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T02:18:09.162Z"
+ },
+ {
+  "id": "m3184-a-boot-alert-stores-the-watermark-too",
+  "firstPass": "killed",
+  "scenario": "db-mainline-boot-alert-is-filed-once-per-move-across-restarts-and-a-different-move-files-again",
+  "check": "a boot alert never stores the watermark: it is still where it was -- expected \"08dd719741bcc1d64a5bb51b63cffc61c81af458\" got \"0e680774be86eff665b0bd2c02ee2c7440e12b07\"",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a boot alert never stores the watermark: it is still where it was -- expected \"782abc73fc0f882e827c8c699730ecdb5e985a25\" got \"1456a319e4ab9220281f71e1c736577057b70e2b\"",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a boot alert never stores the watermark: it is still where it was -- expected \"7f175880bbbfb1ca370cf76a9a721790d4758739\" got \"0a5a0f96edfd195d35e4c28a14bc0ef0a75e2fef\"",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "edda843744292034e1cfd316fe6fb9850e695423",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T02:18:09.162Z"
+ },
+ {
+  "id": "m3185-a-loom-tip-cap-skip-files-nothing",
+  "firstPass": "killed",
+  "scenario": "db-mainline-boot-loom-tip-cap-skip-files-a-low-unverifiable-event-and-still-stores-the-watermark",
+  "check": "the cap skip files one low unverifiable event naming the skip -- expected [1,\"low\",true,\"loom-tip signal skipped (cap)\"] got [0,null,null,null]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the cap skip files one low unverifiable event naming the skip -- expected [1,\"low\",true,\"loom-tip signal skipped (cap)\"] got [0,null,null,null]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the cap skip files one low unverifiable event naming the skip -- expected [1,\"low\",true,\"loom-tip signal skipped (cap)\"] got [0,null,null,null]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "edda843744292034e1cfd316fe6fb9850e695423",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T02:18:09.162Z"
+ }
+]

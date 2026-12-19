@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=15043744KB min=2621440KB waited=0s at 2026-12-19T04:10:33.257Z
+OK   m750-deny-glob-matches-anywhere-in-the-path  exit=1  killed (rule-3 confirmed) by mcp-merge-review-flags-files-added-under-a-deny-glob-without-blocking: x (E) my-mockups/ is not under mockups/, so no warning -- "DENY-GLOB: branch adds 1 file(s) under a project-configured deny path (mockups/**): my-mock  581s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

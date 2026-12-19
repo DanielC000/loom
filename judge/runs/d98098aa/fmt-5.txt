@@ -1,0 +1,47 @@
+RAM-GATE FreePhysicalMemory=3014264KB min=524288KB waited=0s at 2026-12-06T10:03:43.703Z
+judgebox run, commit 8e0993d756541ca15caee1a3f26401fa83c8162b tree 83e73d01a44baf404655c05f36de1063b3e6c326 (card d98098aa, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 11530220 kB
+Diff in <home>/loom-judge/d98098aa-fmt-1161/crates/loom-setup-host/src/git.rs:84:
+                 Ok(None) if started.elapsed() < self.timeout => std::thread::sleep(POLL),
+                 Ok(None) => {
+                     kill_and_reap(&mut child);
+-                    return Err(format!("git {} exceeded {}ms (hung git child?)", args.first().copied().unwrap_or(""), self.timeout.as_millis()));
++                    return Err(format!(
++                        "git {} exceeded {}ms (hung git child?)",
++                        args.first().copied().unwrap_or(""),
++                        self.timeout.as_millis()
++                    ));
+                 }
+                 Err(e) => {
+                     kill_and_reap(&mut child);
+Diff in <home>/loom-judge/d98098aa-fmt-1161/crates/loom-setup-host/src/target/tests.rs:59:
+ #[test]
+ fn windows_device_names_are_refused_in_any_case_with_or_without_an_extension() {
+     for bad in [
+-        "CON", "con", "Prn", "AUX", "nul", "NUL.txt", "com1", "COM9", "lpt1", "LPT9.log", "con.tar.gz", "com0", "LPT0", "COM¹", "lpt²", "COM³.txt",
+-        "CONIN$", "conout$", "con .txt", "nul  .log",
++        "CON",
++        "con",
++        "Prn",
++        "AUX",
++        "nul",
++        "NUL.txt",
++        "com1",
++        "COM9",
++        "lpt1",
++        "LPT9.log",
++        "con.tar.gz",
++        "com0",
++        "LPT0",
++        "COM¹",
++        "lpt²",
++        "COM³.txt",
++        "CONIN$",
++        "conout$",
++        "con .txt",
++        "nul  .log",
+     ] {
+         assert!(project_init_leaf("x", Some(bad)).is_err(), "{bad}");
+     }
+EXIT-fmt=1
+EXIT=1

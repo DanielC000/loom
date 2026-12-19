@@ -1,0 +1,17 @@
+sourceTree=fd178df5f0208191eb92aa7628e1eaf9695c25db
+snapshotTree=51a84e2da58965af5d9a93cffec9a63cc7d90457
+jobsPlanned=1
+mode=cargo
+tag=d19b16a8-mutant
+oses=windows
+packages=loom-fspath
+locked=true
+testFilter=a_drive_like_segment_stays_a_name_and_verbatim_forward_slashes_fold_as_node_does
+expectTests=tests::a_drive_like_segment_stays_a_name_and_verbatim_forward_slashes_fold_as_node_does
+expectOses=windows
+coverage=PARTIAL, the listed packages or filter only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+windows-cargo	EXIT=101	tests=0 passed, 1 failed, 0 ignored	failedTests=tests::a_drive_like_segment_stays_a_name_and_verbatim_forward_slashes_fold_as_node_does	fileSymlink=ok	dirSymlink=ok	junction=ok	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=56dbf11890a26bec7fc33ae5c50118f30541f3d6	run=49810418684.1

@@ -1,0 +1,14 @@
+[
+ {
+  "id": "m7997-skill-warning-is-filed-under-the-session-itself-r25",
+  "firstPass": "crash-or-error-only",
+  "scenario": "db-a-worker-spawned-over-skills-with-permission-frontmatter-gets-one-warning-naming-exactly-those-skills-and-fields",
+  "check": null,
+  "error": "Error: timed out waiting for the worker's skill warning event |     at waitFor (<repo>/judge/lib/client.mjs:32:9) |     at async own.own [as run] (<repo>/judge/scenarios/b1-db-r24-skill-frontmatter-sc",
+  "confirmation": null,
+  "judgeSha": "03ff2e12e442d9f5313bb2a5b636fdb099a86b10",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-17T09:54:28.031Z"
+ }
+]

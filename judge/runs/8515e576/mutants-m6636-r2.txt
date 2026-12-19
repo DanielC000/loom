@@ -1,0 +1,16 @@
+RAM-GATE FreePhysicalMemory=2643808KB min=524288KB waited=0s at 2026-12-09T00:17:19.751Z
+judgebox run, commit 05dea7fbe489f7d714f35c5701dc1ac5b4e8bc3e tree f28d8f765997cc4f04ebad1a720b4b6c37625934 (card 8515e576, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/8515e576/mutants.json m6636
+MEM MemAvailable: 11599048 kB
+== control (unmutated): loom-gateway lib a_burst_on_two_ids  ran=1 failed=0
+== m6636 the-flushed-batch-is-not-cleared  file=crates/loom-gateway/src/session_feed.rs  filter=a_burst_on_two_ids
+-  std::mem::take(&mut pending.order)
++  pending.order.clone()
+m6636 KILLED ran=1 failed=1
+test session_feed::tests::a_burst_on_two_ids_is_one_store_job_and_one_frame_each_in_first_marked_order ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 597 filtered out; finished in 0.06s
+thread 'session_feed::tests::a_burst_on_two_ids_is_one_store_job_and_one_frame_each_in_first_marked_order' (1665571) panicked at crates/loom-gateway/src/session_feed/tests.rs:131:5:
+  left: Object {"t": String("session:upsert"), "session": Object {"id": String("s1"), "projectId": String("fp"), "agentId": String("fa"), "engineSessionId": Null, "title": Null, "reachedReadyAt": Null, "cwd": String("/w"), "processState": String("live"), "resumability": String("unknown"), "busy": Bo
+ right: Object {"t": String("session:remove"), "id": String("sentinel")}
+EXIT-mutants=0
+EXIT=0

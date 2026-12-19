@@ -1,0 +1,173 @@
+# card 016eacf5 run 'slice5', commit 533305d38347e7d2eb128401dd442c2568e39901, patch none
+# box MemAvailable: 11055160 kB
+## pnpm install + build, cargo build -p loom, slice-compare
+╭ Warning ─────────────────────────────────────────────────────────────────────╮│                                                                              ││   Ignored build scripts: cpu-features, ssh2.                                 ││   Run "pnpm approve-builds" to pick which dependencies should be allowed     ││   to run scripts.                                                            ││                                                                              │╰──────────────────────────────────────────────────────────────────────────────╯
+
+Done in 1.1s using pnpm v10.6.4
+
+[prune-orphan-dist] <home>/loom-judge/r-016eacf5-2728610680/packages/shared: 0 files pruned (no dist/)
+[prune-orphan-dist] <home>/loom-judge/r-016eacf5-2728610680/packages/daemon: 0 files pruned (no dist/)
+[sync-claude-skills] refreshed 15 skill(s) → .claude/skills
+   Compiling loom v0.0.0 (<home>/loom-judge/r-016eacf5-2728610680/crates/loom)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 21.27s
+reference: tools/list names = tasks_list,tasks_get,task_requests_list,task_request_get,tasks_create,tasks_update,tasks_defer_item,tasks_defer_item_ack,memory_write,memory_forget,memory_list,memory_read,memory_history,decisions_for,wake_me,wake_cancel,wake_list
+candidate: tools/list names = tasks_list,tasks_get
+compared 109 responses (reference TS daemon vs candidate, same fixture DB, judge normaliser)
+EQUAL   GET /api/sessions
+EQUAL   board alpha
+EQUAL   board beta
+EQUAL   board unknown project
+DIFFER  GET /api/version
+EQUAL   GET /api/web-bundle
+DIFFER  GET /api/deploy-status (the four shared fields: key order, version, webBundle, integer types)
+EQUAL   GET / (the shell)
+EQUAL   GET /board (spa fallback)
+EQUAL   GET /assets/index-abc123.js
+EQUAL   GET /api/does-not-exist
+EQUAL   GET /internal/does-not-exist
+EQUAL   POST /internal/shutdown without the secret
+EQUAL   POST /internal/shutdown with a wrong secret
+EQUAL   GET /api/version with a proxy-shaped header
+EQUAL   GET /api/version with a foreign Origin
+EQUAL   HEAD /api/version status
+EQUAL   POST /api/version (a method the route does not answer)
+EQUAL   OPTIONS /api/version (a method the route does not answer)
+EQUAL   PUT /api/sessions (a method the route does not answer)
+EQUAL   DELETE /api/web-bundle (a method the route does not answer)
+EQUAL   GET /internal/shutdown (a method the route does not answer)
+EQUAL   DELETE /internal/shutdown (a method the route does not answer)
+EQUAL   GET the asset (caching headers)
+EQUAL   GET the shell (caching headers)
+EQUAL   GET the asset with a matching If-None-Match
+EQUAL   GET the asset with a stale If-None-Match
+EQUAL   GET the asset with If-Modified-Since
+EQUAL   GET the asset with an old If-Modified-Since
+EQUAL   GET the asset with a matching If-None-Match and no-cache
+EQUAL   GET the asset with a trailing slash
+EQUAL   GET a path with a NUL byte
+EQUAL   GET a dotfile path
+EQUAL   POST /internal/test/seed with no credential
+EQUAL   POST /internal/test/seed, empty object
+EQUAL   POST /internal/test/seed, an empty known kind and an unknown key
+EQUAL   POST /internal/test/seed, empty body with a JSON content type
+EQUAL   POST /internal/test/seed, empty body and no content type
+EQUAL   GET /internal/test/seed
+EQUAL   GET /api/platform/config (fresh)
+EQUAL   HEAD /api/platform/config
+EQUAL   GET /api/platform/config/history (empty)
+EQUAL   GET the project config history (alpha)
+EQUAL   GET the config history of an unknown project
+EQUAL   DELETE /api/platform/config (a method the route does not answer)
+EQUAL   POST /api/platform/config (a method the route does not answer)
+EQUAL   PUT /api/platform/config/history (a method the route does not answer)
+EQUAL   DELETE /api/projects/f0c3f696-4a6c-4bd6-a748-bafd20d62855/config (a method the route does not answer)
+EQUAL   POST /api/projects/f0c3f696-4a6c-4bd6-a748-bafd20d62855/config/history (a method the route does not answer)
+EQUAL   PATCH /api/platform/config without the secret
+EQUAL   PATCH /api/platform/config with a wrong secret
+EQUAL   PATCH platform, bare
+EQUAL   PATCH platform, wrapped
+EQUAL   PATCH platform, null deletes and a group merges
+EQUAL   PATCH platform, a null config is the whole body
+EQUAL   PATCH platform, invalid
+EQUAL   PATCH platform, malformed JSON
+EQUAL   PATCH platform, no body and no content type
+EQUAL   PATCH platform, text/plain
+EQUAL   PATCH platform, a shared vault roots change
+EQUAL   GET /api/platform/config (after the writes)
+EQUAL   GET /api/platform/config/history (after the writes)
+EQUAL   PATCH project without the secret
+EQUAL   PATCH project, bare
+EQUAL   PATCH project, wrapped with unset
+EQUAL   PATCH project, a write and an unset of one path
+EQUAL   PATCH project, replace
+EQUAL   PATCH project, sessionEnv is masked in the reply
+EQUAL   PATCH project, a masked echo is refused
+EQUAL   PATCH project, a gate command warning
+EQUAL   PATCH project, a webhook url stays unmasked in the reply
+EQUAL   PATCH project, a cadence change
+EQUAL   PATCH project, invalid
+EQUAL   PATCH project, unknown card id in a policy
+EQUAL   PATCH project, malformed JSON
+EQUAL   PATCH unknown project
+EQUAL   GET the project config history (after the writes)
+EQUAL   initialize serverInfo
+EQUAL   MCP envelope (tools/call tasks_get)
+EQUAL   tools/list (tasks_get, tasks_list entries, without `execution`)
+EQUAL   tasks_get epic
+EQUAL   tasks_get held child
+EQUAL   tasks_get done card
+EQUAL   tasks_get blocked card
+EQUAL   tasks_get id prefix
+EQUAL   tasks_get taskId alias
+EQUAL   tasks_get unknown
+EQUAL   tasks_get other project's card
+EQUAL   tasks_get no id
+EQUAL   tasks_get grep and slice
+EQUAL   tasks_get fields
+EQUAL   tasks_get bodyGrep
+EQUAL   tasks_get bodySlice
+EQUAL   tasks_list default
+EQUAL   tasks_list includeBody
+EQUAL   tasks_list excludeDone false
+EQUAL   tasks_list columns
+EQUAL   tasks_list minPriority
+EQUAL   tasks_list idPrefix
+EQUAL   tasks_list titleContains
+EQUAL   tasks_list parentId
+EQUAL   tasks_list parentId no match
+EQUAL   tasks_list ready
+EQUAL   tasks_list limit
+EQUAL   tasks_list limit offset
+EQUAL   tasks_list offset past the end
+EQUAL   tasks_list countsOnly
+EQUAL   tasks_list fields
+EQUAL   tasks_list no match
+reference: 105 raw bodies scanned for non-JS number tokens, 0 with some
+candidate: 105 raw bodies scanned for non-JS number tokens, 0 with some
+
+golden 2977 lines, actual 2977 lines; first difference at line 485
+      "status": 200,
+      "body": {
+  -     "version": "0.32.0"
+  -   }
+  - }
+  - 
+  - ### GET /api/web-bundle
+  - {
+  -   "status": 200,
+  -   "body": {
+  -     "webBundle": "index-abc123.js"
+  -   }
+  - }
+  - 
+  - ... 10 more golden line(s)
+  +     "version": "0.0.0"
+  +   }
+  + }
+  + 
+  + ### GET /api/web-bundle
+  + {
+  +   "status": 200,
+  +   "body": {
+  +     "webBundle": "index-abc123.js"
+  +   }
+  + }
+  + 
+  + ... 10 more actual line(s)
+      "webBundle": "index-abc123.js",
+      "uptimeIsInteger": true,
+raw text compared for 105 responses (keys NOT sorted): 104 equal, 1 differ
+RAW-DIFFER  GET /api/version
+golden 2 lines, actual 2 lines; first difference at line 2
+    GET /api/version
+  - {"version":"0.32.0"}
+  + {"version":"0.0.0"}
+git-backed project: reference merged = {"sha":"ed3b1f0","date":"2026-12-04T15:47:09+01:00","verification":"trailer-only"}, rows with merged in list = 1; candidate tasks_get isError = true, tasks_list isError = true, text = "not supported by this build yet: a card on a project bound to a repository path that exists (its merged ship state needs a git scan)"
+GIT-BACKED OK (the reference computes merged; the candidate refuses instead of answering null)
+slice exit=1
+## raw diff reference vs candidate
+14c14
+< {"version":"0.32.0"}
+---
+> {"version":"0.0.0"}
+# run dir removed

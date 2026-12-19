@@ -1,0 +1,12 @@
+RAM-GATE FreePhysicalMemory=2821808KB min=524288KB waited=1s at 2026-12-04T12:21:36.290Z
+RAM-OK MemAvailable 10478856 kB >= 6815744 kB (0 admitted in the last 150s)
+RUN-START shared
+OK   m4189-a-manager-checkout-does-not-repoint-the-watermark  exit=1  killed (rule-3 confirmed) by mainline-watermark-follows-a-managers-branch-create-and-switch-back-so-landings-onto-each-branch-each-file-a-repoint-record-and-no-high-alert: x the switch filed a second re-point record, from feat-b to the first branch at its tip, besides the create's -- expected ["feat-b>master>5f68525c2680  331s
+OK   m4190-a-manager-checkout-repoints-to-the-wrong-sha  exit=1  killed (rule-3 confirmed) by mainline-watermark-follows-a-managers-branch-create-and-switch-back-so-landings-onto-each-branch-each-file-a-repoint-record-and-no-high-alert: x the switch filed a second re-point record, from feat-b to the first branch at its tip, besides the create's -- expected ["feat-b>master>c2f1e7599d94  199s
+OK   m4191-a-manager-branch-create-does-not-repoint-the-watermark  exit=1  killed (rule-3 confirmed) by mainline-watermark-follows-a-managers-branch-create-and-switch-back-so-landings-onto-each-branch-each-file-a-repoint-record-and-no-high-alert: x the create filed one low re-point record, from the first branch to feat-b at its tip -- expected [["master","feat-b","4c87d86a652cee8b3f5b789dfc01ce  194s
+OK   m4192-a-manager-branch-create-repoints-to-the-old-branch  exit=1  killed (rule-3 confirmed) by mainline-watermark-follows-a-managers-branch-create-and-switch-back-so-landings-onto-each-branch-each-file-a-repoint-record-and-no-high-alert: x the create filed one low re-point record, from the first branch to feat-b at its tip -- expected [["master","feat-b","88e89346e843c5df401fb38ef52df6  195s
+OK   m4199-control-identity-a6-scenarios  exit=0  (control: must be green)  155s
+
+4/4 mutants killed (rule-3 confirmed) [4 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control green; 0 skipped (platform), 0 skipped (requirement)
+RUN-END shared exit=0
+EXIT=0

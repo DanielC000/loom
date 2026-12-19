@@ -1,0 +1,6 @@
+OK   m2318-control-identity-rest-r5-scenarios  exit=0  (control: must be green)  66s
+OK   m2319-usage-text-backstop-gone  exit=1  killed (rule-3 confirmed) by hook-usage-limit-detect-parks-only-a-rate-limit-failure-for-the-default-window-or-the-reset-plus-buffer: x (2) the text-matched failure parks the session for the five-hour default from the hook, to within a second of the window of the call -- null vs 2026  201s
+OK   m2320-billing-error-counts-as-a-usage-limit  exit=1  killed (rule-3 confirmed) by hook-usage-limit-detect-parks-only-a-rate-limit-failure-for-the-default-window-or-the-reset-plus-buffer: x (1) neither parks the session, leaves an error on it, arms the latch or writes the latch file -- expected [[null,false,null],false,false] got [["202  106s
+OK   m2321-default-park-window-shrinks  exit=1  killed (rule-3 confirmed) by hook-usage-limit-detect-parks-only-a-rate-limit-failure-for-the-default-window-or-the-reset-plus-buffer: x (2) the text-matched failure parks the session for the five-hour default from the hook, to within a second of the window of the call -- 2026-11-23T1  106s
+
+3/3 mutants killed (rule-3 confirmed) [3 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control green; 0 skipped (platform), 0 skipped (requirement)

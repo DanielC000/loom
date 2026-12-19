@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m2026-done-card-never-backfills",
+  "firstPass": "killed",
+  "scenario": "rest-done-card-backfills-its-ship-state-on-first-open-and-serves-it-from-the-column-after",
+  "check": "(1) the first GET answers 200 with the resolved short sha, a null repo key and an unchanged updatedAt -- expected [200,\"87b36cb\",null,\"2026-12-13T22:48:23.050Z\"] got [200,null,null,\"2026-12-13T22:48:23.050Z\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) the first GET answers 200 with the resolved short sha, a null repo key and an unchanged updatedAt -- expected [200,\"f69d5ad\",null,\"2026-12-13T22:48:25.481Z\"] got [200,null,null,\"2026-12-13T22:48:25.481Z\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) the first GET answers 200 with the resolved short sha, a null repo key and an unchanged updatedAt -- expected [200,\"2c02b4c\",null,\"2026-12-13T22:48:27.751Z\"] got [200,null,null,\"2026-12-13T22:48:27.751Z\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "7cd63fa033230093ab19c11edc05e34a3851d9f0",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-13T22:47:54.437Z"
+ }
+]

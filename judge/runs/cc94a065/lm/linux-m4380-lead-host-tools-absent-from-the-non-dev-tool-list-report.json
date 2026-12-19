@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m4380-lead-host-tools-absent-from-the-non-dev-tool-list",
+  "firstPass": "killed",
+  "scenario": "contract-tools-list-platform",
+  "check": "golden platform -- contract-tools-list-platform.platform.json",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "golden platform -- contract-tools-list-platform.platform.json",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "golden platform -- contract-tools-list-platform.platform.json",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "629503f07d1fc4ebe7b5ff8f7c53e3c2c4e24db6",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-10T05:24:56.504Z"
+ }
+]

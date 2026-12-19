@@ -1,0 +1,52 @@
+RAM-GATE FreePhysicalMemory=2914588KB min=2621440KB
+     Running unittests src\lib.rs (<win-profile>\.loom-projects\c36e8691-44d8-44ae-91ed-1bae3c632b33/0b909737c989/target\debug\deps\loom-c0e112c00239a2af.exe)
+test env::tests::an_empty_env_has_the_ts_defaults_for_the_paths ... ok
+test env::tests::the_inherited_snapshot_keeps_every_variable_including_non_loom_ones ... ok
+test env::tests::a_loom_value_that_is_not_unicode_is_an_error_and_other_names_are_skipped ... ok
+test env::tests::the_home_falls_back_to_the_user_home_then_the_os_and_errors_without_either ... ok
+test env::tests::the_npm_registry_defaults_and_loses_trailing_slashes ... ok
+test env::tests::packaged_is_a_three_state ... ok
+test env::tests::an_infinite_ms_value_is_the_longest_timer_and_an_infinite_count_stays_infinite ... ok
+test env::tests::a_numeric_knob_replaces_zero_blank_and_nan_and_keeps_a_real_value ... ok
+test env::tests::port_zero_is_a_port_and_blank_is_the_default ... ok
+test env::tests::the_settle_timeout_defaults_to_the_longer_boot_wait_plus_ten_seconds ... ok
+test env::tests::the_prompt_mismatch_window_is_a_positive_timer_length ... ok
+test gitignore::tests::a_fresh_file_gets_every_entry ... ok
+test env::tests::finite_positive_reads_fall_back_on_zero_negative_and_infinity ... ok
+test gitignore::tests::crlf_lines_and_padding_count_as_present ... ok
+test env::tests::an_optional_interval_is_none_unless_it_is_a_nonzero_number ... ok
+test env::tests::windows_names_are_case_insensitive ... ok
+test gitignore::tests::only_missing_entries_are_added_and_a_missing_final_newline_is_supplied ... ok
+test env::tests::the_integer_clamps_follow_their_ts_helpers ... ok
+test env::tests::version_and_supervisor_iteration_follow_their_ts_reads ... ok
+test env::tests::a_text_override_is_none_when_empty_or_unset ... ok
+test gitignore::tests::ensure_is_idempotent_and_keeps_the_users_lines ... ok
+test env::tests::flags_accept_only_the_literal_one ... ok
+test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+     Running unittests src\main.rs (<win-profile>\.loom-projects\c36e8691-44d8-44ae-91ed-1bae3c632b33/0b909737c989/target\debug\deps\loom-2568f918c152b4ec.exe)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests\boot_order.rs (<win-profile>\.loom-projects\c36e8691-44d8-44ae-91ed-1bae3c632b33/0b909737c989/target\debug\deps\boot_order-9efe48ae1b8bf4e2.exe)
+test every_step_is_listed_once ... ok
+test the_home_gitignore_is_written_before_the_key_so_a_failure_to_write_it_leaves_no_key ... ok
+test the_ported_steps_run_in_the_documented_order ... ok
+test a_second_boot_on_the_same_home_is_refused_and_writes_no_key ... ok
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.90s
+     Running tests\env_manifest.rs (<win-profile>\.loom-projects\c36e8691-44d8-44ae-91ed-1bae3c632b33/0b909737c989/target\debug\deps\env_manifest-15be53c648d6bf12.exe)
+test the_scanner_finds_names_and_skips_prefix_fragments ... ok
+test a_later_or_dropped_row_cites_its_scope_row_or_porting_step ... ok
+test the_read_rows_are_exactly_the_variables_env_consults ... ok
+test every_row_has_a_known_status_and_a_reason_and_names_are_unique ... ok
+test the_manifest_names_exactly_the_loom_variables_in_the_ts_reference ... ok
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.37s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+WIN-EXIT=0
+
+RAM-GATE FreePhysicalMemory>=2621440KB (checked just before)
+=== MUTANT windows-names-case-sensitive (normalized() never uppercases)
+warning: in the working copy of 'crates/loom/src/env.rs', LF will be replaced by CRLF the next time Git touches it
+-    if cfg!(windows) {
++    if false {
+test env::tests::windows_names_are_case_insensitive ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 21 filtered out; finished in 0.00s
+error: test failed, to rerun pass `-p loom --lib`
+EXIT=101

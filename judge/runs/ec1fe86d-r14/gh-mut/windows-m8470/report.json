@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m8470-the-cited-reserve-has-no-count-bound",
+  "firstPass": "killed",
+  "scenario": "pty-kickoff-memory-cited-reserve-takes-at-most-three-notes-and-the-rest-keep-their-rotation-place",
+  "check": "the first three cited notes come first, then the uncited note, then the other two cited notes -- expected [\"cntc0\",\"cntc1\",\"cntc2\",\"cnta0\",\"cntc3\",\"cntc4\"] got [\"cntc0\",\"cntc1\",\"cntc2\",\"cntc3\",\"cntc4\",\"cnta0\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the first three cited notes come first, then the uncited note, then the other two cited notes -- expected [\"cntc0\",\"cntc1\",\"cntc2\",\"cnta0\",\"cntc3\",\"cntc4\"] got [\"cntc0\",\"cntc1\",\"cntc2\",\"cntc3\",\"cntc4\",\"cnta0\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the first three cited notes come first, then the uncited note, then the other two cited notes -- expected [\"cntc0\",\"cntc1\",\"cntc2\",\"cnta0\",\"cntc3\",\"cntc4\"] got [\"cntc0\",\"cntc1\",\"cntc2\",\"cntc3\",\"cntc4\",\"cnta0\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "80902dc695ee1dd66b51940957349791aa05c1a1",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-17T23:24:41.885Z"
+ }
+]

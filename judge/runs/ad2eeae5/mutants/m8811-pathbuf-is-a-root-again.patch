@@ -1,0 +1,17 @@
+diff --git a/crates/loom-skills/src/fs_guard.rs b/crates/loom-skills/src/fs_guard.rs
+index c4f8a6f70..7cb50fe6f 100644
+--- a/crates/loom-skills/src/fs_guard.rs
++++ b/crates/loom-skills/src/fs_guard.rs
+@@ -177,6 +177,12 @@ impl AssetRoot {
+     }
+ }
+ 
++impl Root for PathBuf {
++    fn path(&self) -> &Path {
++        self
++    }
++}
++
+ impl AsRef<Path> for AssetRoot {
+     fn as_ref(&self) -> &Path {
+         &self.0

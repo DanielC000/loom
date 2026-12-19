@@ -1,0 +1,18 @@
+sourceTree=0ac38840601b32b1afeff51517080e248eab06f4
+snapshotTree=a557af3bcc027b74079ecc7f23d21e1fe1d72a57
+jobsPlanned=2
+mode=cargo
+tag=dc0dd22e-cargo
+oses=windows,linux
+packages=loom-contract
+locked=true
+testFilter=project_memory::glob::tests::,project_memory::tests::
+expectTests=project_memory::glob::tests::the_reference_semantics_table_holds_row_for_row,project_memory::glob::tests::a_surrogate_pair_is_two_code_units_as_in_the_reference,project_memory::glob::tests::only_the_four_line_terminators_stop_a_double_star,project_memory::glob::tests::the_table_matcher_agrees_with_plain_backtracking_over_every_small_glob_and_token,project_memory::glob::tests::many_stars_over_a_long_token_cost_exactly_pieces_times_length_plus_one,project_memory::glob::tests::the_cost_is_pieces_times_length_plus_one_for_every_shape_of_input,project_memory::tests::trigger_globs_path_tokens_and_cited_keys_match_as_the_reference_does
+expectOses=windows,linux
+coverage=PARTIAL, the listed packages or filter only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+linux-cargo	EXIT=0	tests=18 passed, 0 failed, 0 ignored	fileSymlink=ok	dirSymlink=ok	junction=ok	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=5a2899d0ce5406a30cb7058b92e1ef71fcec2707	run=49078886101.1
+windows-cargo	EXIT=0	tests=18 passed, 0 failed, 0 ignored	fileSymlink=ok	dirSymlink=ok	junction=ok	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=5a2899d0ce5406a30cb7058b92e1ef71fcec2707	run=49078886101.1

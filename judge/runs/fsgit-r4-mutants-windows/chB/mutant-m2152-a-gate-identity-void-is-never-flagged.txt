@@ -1,0 +1,16 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  merge-confirm-never-replays-a-failure-earned-while-the-branch-or-head-moved-or-a-refusal-for-a-canonical-index-lock  a failing gate that committed to the branch, or detached HEAD and committed there, is not replayed once the worker puts the branch back, the re-call re-gates and lands the original commit alone, and a canonical checkout's git index lock refuses the confirm before any gate runs, again on a re-call while it stays, and is not replayed once it is gone  (9 checks, 95404ms)
+        x (P1) the rejection is flagged gateIdentityVoid, so no gated identity is stamped on it -- expected [true,null] got [null,null]
+        x (P1) after the worker resets the branch to where it started the re-call re-gates and lands that commit alone -- expected [2,true,true,true,false] got [1,false,false,false,false]
+        x (P1) the re-call announces that it superseded the earlier verdict as an identity mismatch and was not served from the cache -- expected ["identity-mismatch",null] got [null,true]
+        x (P2) after the worktree is put back on its branch the re-call re-gates and lands the branch's own commit alone -- expected [2,true,true,true,false] got [1,false,false,false,false]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 9 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+
+--- stderr ---
+(node:28972) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

@@ -1,0 +1,18 @@
+RAM-GATE FreePhysicalMemory=5128904KB min=524288KB waited=0s at 2026-12-13T10:55:14.132Z
+judgebox run, commit 9869f8c31da65d64e96559e849cf7ac84655ebe9 tree ff4a0fe59b52b5a2a8cf7fb38bf2d0dfa9f14882 (card 5a43c478, leg mutants-fix2, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/5a43c478/mutants-fix2.json m7386
+MEM MemAvailable: 11324504 kB
+== control (unmutated): loom lib _hides_  ran=2 failed=0
+== m7386 canonical-default-honours-the-shallow-file  file=crates/loom/src/canonical_git/env.rs  filter=_hides_
+-  build_env(base, repo, sentinel_dir, windows, false)
++  build_env(base, repo, sentinel_dir, windows, true)
+m7386 KILLED ran=2 failed=2
+test canonical_git::tests::the_default_env_hides_the_shallow_file_and_only_the_opt_in_env_leaves_it_to_git ... FAILED
+test canonical_git::tests::a_canonical_call_hides_a_shallow_checkouts_history_unless_it_opts_in ... FAILED
+test result: FAILED. 0 passed; 2 failed; 0 ignored; 0 measured; 832 filtered out; finished in 0.05s
+thread 'canonical_git::tests::the_default_env_hides_the_shallow_file_and_only_the_opt_in_env_leaves_it_to_git' (1752468) panicked at crates/loom/src/canonical_git/tests.rs:478:92:
+thread 'canonical_git::tests::a_canonical_call_hides_a_shallow_checkouts_history_unless_it_opts_in' (1752467) panicked at crates/loom/src/canonical_git/tests.rs:499:5:
+  left: Some(0)
+ right: Some(128)
+EXIT-mutants-fix2=0
+EXIT=0

@@ -1,0 +1,90 @@
+[
+ {
+  "id": "m2688-platform-project-init-strips-an-unknown-key-instead-of-refusing",
+  "firstPass": "killed",
+  "scenario": "mcp-operator-project-writes-refuse-a-smuggled-repos-array-and-apply-nothing",
+  "check": "the Platform Lead: project_init with repos is refused naming it -- {\"id\":\"099424dc-cc83-48d2-be70-9204ba5a9c45\",\"name\":\"smuggled-14316-mwvq6623-3\",\"repoPath\":\"<home>\\\\AppData\\\\Local\\\\Temp\\\\lj-LIAw7d\\\\",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the Platform Lead: project_init with repos is refused naming it -- {\"id\":\"d595464b-f010-4b97-b138-7c67d3349897\",\"name\":\"smuggled-14812-mwvq6fk1-3\",\"repoPath\":\"<home>\\\\AppData\\\\Local\\\\Temp\\\\lj-DZ6pnZ\\\\",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the Platform Lead: project_init with repos is refused naming it -- {\"id\":\"92c9d765-588b-42f2-9110-a9840a9ab4b3\",\"name\":\"smuggled-23408-mwvq6p0q-3\",\"repoPath\":\"<home>\\\\AppData\\\\Local\\\\Temp\\\\lj-Ka1nA5\\\\",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "35693991093aec11514e8516eebe16d83ed6dba4",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-25T03:40:29.437Z"
+ },
+ {
+  "id": "m2689-setup-project-create-strips-an-unknown-key-instead-of-refusing",
+  "firstPass": "killed",
+  "scenario": "mcp-operator-project-writes-refuse-a-smuggled-repos-array-and-apply-nothing",
+  "check": "the Setup Assistant: project_create with repos is refused naming it -- {\"id\":\"36c0fa77-a600-47ba-b014-913fa1816325\",\"name\":\"smuggled-8700-mwvq7j0w-6\",\"repoPath\":\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-dK5h",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the Setup Assistant: project_create with repos is refused naming it -- {\"id\":\"ff6ac207-475c-4db1-859b-6cba0ca3862e\",\"name\":\"smuggled-23964-mwvq7su4-6\",\"repoPath\":\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-bHy",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the Setup Assistant: project_create with repos is refused naming it -- {\"id\":\"79daa693-8e91-411f-9d7d-4bf40374a884\",\"name\":\"smuggled-6052-mwvq82ir-6\",\"repoPath\":\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-axK6",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "35693991093aec11514e8516eebe16d83ed6dba4",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-25T03:40:29.437Z"
+ }
+]

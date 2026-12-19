@@ -1,0 +1,334 @@
+[
+ {
+  "id": "m6223-the-by-project-kept-text-at-the-reporting-call-site-is-replaced",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-clear-by-project-of-one-of-two-registered-repositories-naming-an-unmatched-corrupt-latch-file-keeps-the-file-for-the-other",
+  "check": "(clear A by project) the whole reason SAYS A will not re-divert (the same text as the by-path clear; false in this state: see the restart check) -- expected \"this identity's own quarantine is lifted and will NOT itself re-divert, but a latch file it referenced is still needed by 1 other claimant(s) that still structurally depend on it (<home>\\\\Ap",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(clear A by project) the whole reason SAYS A will not re-divert (the same text as the by-path clear; false in this state: see the restart check) -- expected \"this identity's own quarantine is lifted and will NOT itself re-divert, but a latch file it referenced is still needed by 1 other claimant(s) that still structurally depend on it (<home>\\\\Ap",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(clear A by project) the whole reason SAYS A will not re-divert (the same text as the by-path clear; false in this state: see the restart check) -- expected \"this identity's own quarantine is lifted and will NOT itself re-divert, but a latch file it referenced is still needed by 1 other claimant(s) that still structurally depend on it (<home>\\\\Ap",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "f7eb6cdc3d61abb8cb8278a8503c895e6b50d244",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-08T02:15:59.116Z"
+ },
+ {
+  "id": "m6224-the-pending-branch-kept-text-is-replaced",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-clear-keeps-an-unmatched-corrupt-latch-file-the-other-repository-still-needs-and-says-the-cleared-one-will-not-re-divert",
+  "check": "(clear A) the whole reason SAYS A will not re-divert (the daemon's text for a kept file, false in this state: see the restart check) -- expected \"this identity's own quarantine is lifted and will NOT itself re-divert, but a latch file it referenced is still needed by 1 other claimant(s) that still structurally depend on it (<home>\\\\Ap",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(clear A) the whole reason SAYS A will not re-divert (the daemon's text for a kept file, false in this state: see the restart check) -- expected \"this identity's own quarantine is lifted and will NOT itself re-divert, but a latch file it referenced is still needed by 1 other claimant(s) that still structurally depend on it (<home>\\\\Ap",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(clear A) the whole reason SAYS A will not re-divert (the daemon's text for a kept file, false in this state: see the restart check) -- expected \"this identity's own quarantine is lifted and will NOT itself re-divert, but a latch file it referenced is still needed by 1 other claimant(s) that still structurally depend on it (<home>\\\\Ap",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "f7eb6cdc3d61abb8cb8278a8503c895e6b50d244",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-08T02:15:59.116Z"
+ },
+ {
+  "id": "m6225-the-stamped-path-set-digest-joins-paths-with-a-space",
+  "firstPass": "killed",
+  "scenario": "merge-solo-landing-runs-the-commit-msg-hook-once-and-stamps-base-and-path-set-trailers",
+  "check": "(plain) the stamped path-set digest equals the independent digest of the landed change -- expected \"e79741f82e6b71a49b37a0e2f4411ecd25585142f7fdcc0d599218add8d99c2c\" got \"eaa174369472e7237d00479134b4ee6ff372533206ee9d93a73de634cced1865\"",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(plain) the stamped path-set digest equals the independent digest of the landed change -- expected \"e79741f82e6b71a49b37a0e2f4411ecd25585142f7fdcc0d599218add8d99c2c\" got \"eaa174369472e7237d00479134b4ee6ff372533206ee9d93a73de634cced1865\"",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(plain) the stamped path-set digest equals the independent digest of the landed change -- expected \"e79741f82e6b71a49b37a0e2f4411ecd25585142f7fdcc0d599218add8d99c2c\" got \"eaa174369472e7237d00479134b4ee6ff372533206ee9d93a73de634cced1865\"",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "f7eb6cdc3d61abb8cb8278a8503c895e6b50d244",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-08T02:15:59.116Z"
+ },
+ {
+  "id": "m6226-the-squash-message-file-gets-an-extra-line-feed",
+  "firstPass": "killed",
+  "scenario": "merge-solo-landing-takes-a-very-long-card-title-as-the-subject-and-ends-the-message-in-one-line-feed",
+  "check": "(2 verbatim) the landed message ends in exactly one line feed -- expected [true,false] got [true,true]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(2 verbatim) the landed message ends in exactly one line feed -- expected [true,false] got [true,true]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(2 verbatim) the landed message ends in exactly one line feed -- expected [true,false] got [true,true]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "f7eb6cdc3d61abb8cb8278a8503c895e6b50d244",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-08T02:15:59.116Z"
+ },
+ {
+  "id": "m6227-the-squash-commit-gets-no-fallback-identity",
+  "firstPass": "killed",
+  "scenario": "merge-solo-squash-with-no-git-identity-lands-under-the-fallback-identity",
+  "check": "the confirm merges -- expected true got false",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the confirm merges -- expected true got false",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the confirm merges -- expected true got false",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "f7eb6cdc3d61abb8cb8278a8503c895e6b50d244",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-08T02:15:59.116Z"
+ },
+ {
+  "id": "m6228-the-union-merge-commit-gets-no-fallback-identity",
+  "firstPass": "survived",
+  "scenario": null,
+  "check": null,
+  "error": null,
+  "confirmation": null,
+  "judgeSha": "f7eb6cdc3d61abb8cb8278a8503c895e6b50d244",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-08T02:15:59.116Z"
+ },
+ {
+  "id": "m6229-an-already-landed-branch-is-reported-as-an-empty-stage",
+  "firstPass": "survived",
+  "scenario": null,
+  "check": null,
+  "error": null,
+  "confirmation": null,
+  "judgeSha": "f7eb6cdc3d61abb8cb8278a8503c895e6b50d244",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-08T02:15:59.116Z"
+ },
+ {
+  "id": "m6230-the-boot-reason-of-a-tmp-residue-uses-the-json-files-wording",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-boot-reasons-of-two-missing-folders-sharing-json-and-tmp-latch-files-each-carry-their-own-files-wording",
+  "check": "(boot) each folder is listed with the wording of the json file and the wording of the residue, each naming its own file -- expected [[\"boot found a CORRUPT/unparsable quarantine latch (7c054eee6cad321d58cb334c.json) matching this repo's hash, while <home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-Pe84c6\\\\a did not currently resolve — fa",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(boot) each folder is listed with the wording of the json file and the wording of the residue, each naming its own file -- expected [[\"boot found a CORRUPT/unparsable quarantine latch (1b1a856f6bfe702cd93523f7.json) matching this repo's hash, while <home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-DwR0X6\\\\a did not currently resolve — fa",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(boot) each folder is listed with the wording of the json file and the wording of the residue, each naming its own file -- expected [[\"boot found a CORRUPT/unparsable quarantine latch (dd9f74a547624e09bd131d52.json) matching this repo's hash, while <home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-eEtsky\\\\a did not currently resolve — fa",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "f7eb6cdc3d61abb8cb8278a8503c895e6b50d244",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-08T02:15:59.116Z"
+ },
+ {
+  "id": "m6231-the-boot-reason-of-a-safety-tmp-residue-uses-the-json-files-wording",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-boot-reasons-of-two-missing-folders-sharing-json-and-safety-tmp-latch-files-each-carry-their-own-files-wording",
+  "check": "(boot) each folder is listed with the wording of the json file and the wording of the residue, each naming its own file -- expected [[\"boot found a CORRUPT/unparsable quarantine latch (98454574513428140882cee7.json) matching this repo's hash, while <home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-yn0Hsv\\\\a did not currently resolve — fa",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(boot) each folder is listed with the wording of the json file and the wording of the residue, each naming its own file -- expected [[\"boot found a CORRUPT/unparsable quarantine latch (2c9f5e48fb0580a5a777bd82.json) matching this repo's hash, while <home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-pZ1BDO\\\\a did not currently resolve — fa",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(boot) each folder is listed with the wording of the json file and the wording of the residue, each naming its own file -- expected [[\"boot found a CORRUPT/unparsable quarantine latch (2bf7564a81707727d512fcb0.json) matching this repo's hash, while <home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-9sSDRU\\\\a did not currently resolve — fa",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "f7eb6cdc3d61abb8cb8278a8503c895e6b50d244",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-08T02:15:59.116Z"
+ }
+]

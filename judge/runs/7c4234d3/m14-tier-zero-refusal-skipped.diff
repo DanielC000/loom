@@ -1,0 +1,13 @@
+diff --git a/crates/loom-gateway/src/remote_guard.rs b/crates/loom-gateway/src/remote_guard.rs
+index a2fb46f16..2d2146c18 100644
+--- a/crates/loom-gateway/src/remote_guard.rs
++++ b/crates/loom-gateway/src/remote_guard.rs
+@@ -185,7 +185,7 @@ pub async fn wall(mut req: Request, next: Next) -> Response {
+ 
+     let pattern = req.extensions().get::<MatchedPath>().map(|m| m.as_str().to_owned());
+     let tier = pattern.as_deref().map_or(RemoteTier::Zero, |p| remote_tier(req.method().as_str(), p));
+-    if tier == RemoteTier::Zero {
++    if false && tier == RemoteTier::Zero {
+         return if via == Via::Forwarded { forwarded_refusal(req.headers()) } else { refuse(StatusCode::FORBIDDEN, "forbidden") };
+     }
+ 

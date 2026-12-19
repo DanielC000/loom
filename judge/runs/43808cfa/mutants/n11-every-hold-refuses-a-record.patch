@@ -1,0 +1,12 @@
+--- a/crates/loom-engine/src/claude_usage.rs
++++ b/crates/loom-engine/src/claude_usage.rs
+@@ -122,6 +122,6 @@
+             },
+-            Snapshot::Missing | Snapshot::Held(Hold::NotRegular | Hold::Oversize) => Map::new(),
+-            Snapshot::Held(Hold::Unreadable(kind)) => {
+-                return Err(io::Error::new(kind, "the usage record cannot be read, so it is not overwritten"));
++            Snapshot::Missing => Map::new(),
++            Snapshot::Held(_) => {
++                return Err(io::Error::other("held"));
+             }
+         };

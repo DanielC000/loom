@@ -1,0 +1,15 @@
+diff --git a/crates/loom-contract/src/config/patch.rs b/crates/loom-contract/src/config/patch.rs
+index 7128f4077..18ed7b899 100644
+--- a/crates/loom-contract/src/config/patch.rs
++++ b/crates/loom-contract/src/config/patch.rs
+@@ -196,9 +196,7 @@ pub fn merge_platform_patch(before: &Value, patch: &Value) -> Value {
+                 if fields.is_null() {
+                     integrations.shift_remove(name);
+                 } else {
+-                    let mut group = integrations.get(name).map(as_map).unwrap_or_default();
+-                    apply_fields(&mut group, &as_map(fields));
+-                    integrations.insert(name.clone(), Value::Object(group));
++                    integrations.insert(name.clone(), fields.clone());
+                 }
+             }
+             merged.insert(key.clone(), Value::Object(integrations));

@@ -1,0 +1,15 @@
+judge: target=unset elements=2 daemon=C:\hostedtoolcache\windows\node\22.24.0\x64\node.exe D:\a\loom\loom\packages\daemon\.judge-mutant-m8695-a-lone-esc-frees-the-composer-draft\index.js
+reference TS contract: primary main 011789bcace073c480903e597e6c820d759b50d5 (fix(orchestration): keep the parked notice for a resent wedged message), fork point 934382b4
+FAIL  pty-message-queued-behind-a-human-draft-is-not-released-by-a-lone-esc-an-arrow-key-or-a-multi-line-paste-only-by-ctrl-c  a message queued while a human has an unsent draft reaches the engine only after the engine saw Ctrl-C, whether the draft was followed by a lone Esc or an arrow key or was a multi-line bracketed paste  (9 checks, 131998ms)
+        x esc: the engine got the key, then the Ctrl-C byte, and only then the message, delivered once -- expected [1,true,true,true] got [0,true,true,false]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 9 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries, 132 s wall
+
+--- stderr ---
+(node:7116) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] pty-message-queued-behind-a-human-draft-is-not-released-by-a-lone-esc-an-arrow-key-or-a-multi-line-paste-only-by-ctrl-c: kept D:\a\loom\loom\out-kept-failures-windows-m8695-a-lone-esc-frees-the-composer-draft\pty-message-queued-behind-a-human-draft-is-not-released-by-a-lone-esc-an-arrow-k-1797688032721.log
+
+EXIT=1

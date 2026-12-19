@@ -1,0 +1,11 @@
+RAM-GATE FreePhysicalMemory=6768996KB min=524288KB waited=0s at 2026-12-16T07:14:55.647Z
+judgebox run, commit d7a55580e3e8691cb0e9ac94809ecac3f32d9684 (card 4efe2dc4, leg probe par 5, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 11372348 kB
+
+warning: 2 warnings emitted
+
+lockers=1 spawners=0 rounds=1400461 relock_failures=0 children_spawned=0
+lockers=1 spawners=4 rounds=988015 relock_failures=730592 children_spawned=90844
+lockers=1 spawners=4 rounds=981777 relock_failures=715609 children_spawned=90674
+EXIT-probe=0
+EXIT=0

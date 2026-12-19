@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m4313-platform-host-list-tool-is-not-registered",
+  "firstPass": "killed",
+  "scenario": "mcp-conformance-suite",
+  "check": "golden loom-platform -- mcp-conformance-suite.loom-platform.json",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "golden loom-platform -- mcp-conformance-suite.loom-platform.json",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "golden loom-platform -- mcp-conformance-suite.loom-platform.json",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "dd959f3048c170b51f52c04a3f9cc3560778fe5d",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-04T20:01:03.850Z"
+ }
+]

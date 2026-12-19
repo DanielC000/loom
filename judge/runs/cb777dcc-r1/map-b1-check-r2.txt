@@ -1,0 +1,3 @@
+(node:4368) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+b1-tests.tsv regenerates unchanged: 1623 B1 tests; scenario 738, covered-by 82, candidate 0, not yet 768, dropped 35; reviewed 918, round rows 693

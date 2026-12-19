@@ -1,0 +1,17 @@
+{
+  "mode": "cargo",
+  "oses": ["windows"],
+  "packages": ["loom"],
+  "testFilter": ["busy_edge", "a_turn_of_a_session_the_boot_built", "an_edge_the_writer_refuses", "an_edge_on_a_starting_row", "a_rising_edge_whose_exhaustion", "a_turn_the_actor"],
+  "expectTests": [
+    "resume::tests::busy_edge::a_row_a_crash_left_busy_reads_idle_after_its_resume_until_a_turn_starts",
+    "resume::tests::busy_edge::a_turn_that_starts_before_the_resume_has_finished_its_bookkeeping_reads_busy",
+    "start::tests::a_turn_of_a_session_the_boot_built_context_runs_reaches_the_busy_column",
+    "an_edge_the_writer_refuses_signals_nothing",
+    "an_edge_on_a_starting_row_is_written",
+    "a_rising_edge_whose_exhaustion_clear_fails_leaves_the_column_idle",
+    "a_turn_the_actor_starts_and_ends_moves_the_store_column_and_stamps_the_activity"
+  ],
+  "tag": "b96529d1-loom-fix",
+  "retention_days": 7
+}

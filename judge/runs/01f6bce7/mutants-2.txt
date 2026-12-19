@@ -1,0 +1,27 @@
+RAM-GATE FreePhysicalMemory=1964248KB min=524288KB waited=0s at 2026-12-12T18:28:17.774Z
+judgebox run, commit e30bb44e31887ae21e32ac57cc15edbfdf73b588 tree 796a47c812c99648ed445f62ef6303a144bdd658 (card 01f6bce7, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/01f6bce7/mutants.json m7153 m7155
+MEM MemAvailable: 10811888 kB
+== control (unmutated): loom-mcp lib question_ask  ran=21 failed=0
+== m7153 supersede-cancels-the-old-ask-before-the-new-one-is-filed  file=crates/loom-mcp/src/question_ask.rs  filter=question_ask
+-  store.question_insert(question.clone()).await.map_err(|e| store_error(&e))?;
++  if let Some(old) = a.supersedes.as_deref().filter(|s| !s.is_empty()) { let _ = supersede(store, session_id, old, &question).await?; } store.question_insert(question.clone()).await.map_err(|e| store_error(&e))?;
+m7153 KILLED ran=21 failed=2
+test question_ask::tests::a_new_ask_that_cannot_be_filed_leaves_the_ask_it_would_replace_pending ... FAILED
+test question_ask::tests::a_superseded_ask_is_cancelled_with_a_reason_naming_the_new_one_and_the_result_says_so ... FAILED
+test result: FAILED. 19 passed; 2 failed; 0 ignored; 0 measured; 205 filtered out; finished in 0.20s
+thread 'question_ask::tests::a_new_ask_that_cannot_be_filed_leaves_the_ask_it_would_replace_pending' (2846077) panicked at crates/loom-mcp/src/question_ask/tests.rs:362:5:
+  left: Some("cancelled")
+ right: Some("pending")
+thread 'question_ask::tests::a_superseded_ask_is_cancelled_with_a_reason_naming_the_new_one_and_the_result_says_so' (2846105) panicked at crates/loom-mcp/src/question_ask/tests.rs:327:5:
+== m7155 the-unresolved-settle-carve-out-ignores-a-ready-successor  file=crates/loom-store/src/lineage.rs  filter=question_ask
+-  if fresh.reached_ready_at.is_some() {
++  if false && fresh.reached_ready_at.is_some() {
+m7155 KILLED ran=21 failed=1
+test question_ask::tests::the_carve_out_closes_for_a_halted_alert_a_ready_successor_and_another_successors_alert ... FAILED
+test result: FAILED. 20 passed; 1 failed; 0 ignored; 0 measured; 205 filtered out; finished in 0.20s
+thread 'question_ask::tests::the_carve_out_closes_for_a_halted_alert_a_ready_successor_and_another_successors_alert' (2847229) panicked at crates/loom-mcp/src/question_ask/tests.rs:397:5:
+  left: Null
+ right: "you are being retired (recycled); your successor successor-1 owns the fleet"
+EXIT-mutants=0
+EXIT=0

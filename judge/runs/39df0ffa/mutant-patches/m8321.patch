@@ -1,0 +1,11 @@
+--- a/crates/loom/src/rate_limit/watcher.rs
++++ b/crates/loom/src/rate_limit/watcher.rs
+@@ -157,5 +157,5 @@
+     async fn finish_resume(&self, id: &str, role: Option<&str>, now_ms: f64, deadline: Option<&str>) -> Result<(), StoreError> {
+-        let reads = self.episode_reads(id).await?;
+-        let window = self.recovery_window(id, now_ms, deadline, reads.grace_ms).await?;
+-        self.replay(id, role, now_ms, reads, window).await
++        let reads = self.episode_reads(id).await?;
++        let window = RecoveryWindow { late: false, deadline: deadline.map(str::to_owned) };
++        self.replay(id, role, now_ms, reads, window).await
+     }

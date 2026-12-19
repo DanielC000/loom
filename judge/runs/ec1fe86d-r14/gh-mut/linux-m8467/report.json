@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m8467-the-merge-purge-never-drops-an-idle-notice-queued-behind-the-busy-manager",
+  "firstPass": "killed",
+  "scenario": "pty-idle-notice-queued-behind-a-busy-manager-is-dropped-when-its-worker-merges-and-a-siblings-stays",
+  "check": "the merged worker's queued idle notice left the manager's queue and the sibling's stayed -- expected [0,true] got [1,true]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the merged worker's queued idle notice left the manager's queue and the sibling's stayed -- expected [0,true] got [1,true]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the merged worker's queued idle notice left the manager's queue and the sibling's stayed -- expected [0,true] got [1,true]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "80902dc695ee1dd66b51940957349791aa05c1a1",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-17T23:23:53.867Z"
+ }
+]

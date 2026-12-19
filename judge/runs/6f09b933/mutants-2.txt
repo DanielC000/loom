@@ -1,0 +1,16 @@
+RAM-GATE FreePhysicalMemory=3136384KB min=524288KB waited=0s at 2026-12-08T16:50:51.911Z
+judgebox run, commit d66456d9d459b4ed69abb202305f0886f89e5d14 tree 9b7f62da4cf938f0ca3840e40c26af3fe1820394 (card 6f09b933, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/6f09b933/mutants.json m6536
+MEM MemAvailable: 11699076 kB
+== control (unmutated): loom-store lib a_retirement_after_the_park  ran=1 failed=0
+== m6536 a-retirement-after-the-park-no-longer-ends-it  file=crates/loom-store/src/session_parked.rs  filter=a_retirement_after_the_park
+-  OR {retired} <= {parked})
++  OR {retired} <= {parked} OR 1 = 1)
+m6536 KILLED ran=1 failed=1
+test session_parked::tests::a_retirement_after_the_park_ends_the_epoch_for_good_even_once_it_is_lifted ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 903 filtered out; finished in 0.06s
+thread 'session_parked::tests::a_retirement_after_the_park_ends_the_epoch_for_good_even_once_it_is_lifted' (12360) panicked at crates/loom-store/src/session_parked/tests.rs:61:5:
+  left: Some("w1")
+ right: None
+EXIT-mutants=0
+EXIT=0

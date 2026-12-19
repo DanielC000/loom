@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=10574008KB min=2621440KB waited=0s at 2026-12-07T20:18:18.898Z
+OK   m6138-a-clear-by-project-lists-later-kept-claimants-as-lifted  exit=1  killed (rule-3 confirmed) by merge-quarantine-clear-by-project-of-the-last-of-3-missing-folders-sharing-torn-json-latch-files-keeps-them-and-all-return-on-a-restart: x (clear last alone) the whole liftedRepoPaths is the cleared folder alone -- expected ["<home>/loom-judge/r-90bc40fe1af599a8322d8d8e211eeb9d4d985346-  19s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

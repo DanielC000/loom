@@ -1,0 +1,17 @@
+// Mutants for the reference sync's family E (card acff097e): the re-pinned merge, quarantine, forged-base and adopt scenarios.
+const IDENT = "merge-confirm-behind-main-needs-a-git-identity";
+const BATCH = "merge-quarantine-batch-raise";
+const COMMIT = "merge-quarantine-batch-candidate-commit-raise";
+const ARGV = "merge-forged-worker-base-trailer-never-reaches-git-as-an-option";
+const ADOPT = "platform-adopt-orphaned-workers-refusals";
+
+export default [
+  { id: "m4300-solo-squash-step-drops-the-fallback-identity", file: "git/worktrees.js", filter: IDENT, find: '"git merge --squash (canonical)", deps.gitFactory, { ...nonInteractiveEnv(), ...identityEnv }', replace: '"git merge --squash (canonical)", deps.gitFactory, nonInteractiveEnv()', what: "the solo squash merge step runs without Loom's fallback git identity, so a landing behind main on a host with none is refused" },
+  { id: "m4301-batch-fast-forward-latch-carries-no-op-id", file: "git/batch-merge.js", filter: BATCH, find: 'unconfirmedKillReason("fast-forward merge could not be confirmed dead after a kill"), deps.raisingOpId)', replace: 'unconfirmedKillReason("fast-forward merge could not be confirmed dead after a kill"), undefined)', what: "the latch the batch fast-forward raises no longer names the batch op that raised it" },
+  { id: "m4302-batch-commit-latch-carries-no-op-id", file: "git/batch-merge.js", filter: COMMIT, find: "commit landing ${sha.slice(0, 7)} could not be confirmed dead after a kill`), deps.raisingOpId)", replace: "commit landing ${sha.slice(0, 7)} could not be confirmed dead after a kill`), undefined)", what: "a latch raised at a batch candidate's commit no longer names the batch op that raised it" },
+  { id: "m4303-quarantine-raiser-verdict-is-never-replayed", file: "orchestration/pending-ops.js", filter: `${BATCH},${COMMIT}`, find: "if (opts?.quarantineRaiser && !opts.bypassRetained) {", replace: "if (false) {", what: "a same-args re-call while the latch stands is refused again instead of getting the raising op's own verdict" },
+  { id: "m4304-quarantine-raiser-verdict-is-served-to-any-batch", file: "orchestration/pending-ops.js", filter: `${BATCH},${COMMIT}`, edits: [{ find: "const rec = this.quarantineRaiserVerdicts.get(key);", replace: "const rec = this.quarantineRaiserVerdicts.get(key) ?? [...this.quarantineRaiserVerdicts.values()][0];" }, { find: "return identity !== undefined && identity === rec.identity ? rec : undefined;", replace: "return rec;" }], what: "the raising op's verdict is also handed to a batch of a different candidate set, which should still be refused" },
+  { id: "m4308-quarantine-raiser-verdict-outlives-its-latch", file: "orchestration/pending-ops.js", filter: `${BATCH},${COMMIT}`, find: "if (!quarantineHeldByOp(rec.repoPath, rec.opId)) {", replace: "if (false) {", what: "the raising op's verdict is still served after the credentialed clear lifted its latch, instead of the batch being a real attempt" },
+  { id: "m4305-gone-branch-ledger-gate-is-skipped", file: "git/worktrees.js", filter: ARGV, find: "const ledger = deps.goneBranchLedger;", replace: "const ledger = undefined;", what: "a forged trailered commit made after the project's first landing is accepted without any ledger row" },
+  { id: "m4306-adopt-refusal-drops-the-parked-wording", file: "sessions/service.js", filter: ADOPT, find: "has no live workers (and no parked ones) to adopt", replace: "has no live workers to adopt", what: "the adopt refusal for a manager with nothing to adopt no longer says parked workers count" },
+];

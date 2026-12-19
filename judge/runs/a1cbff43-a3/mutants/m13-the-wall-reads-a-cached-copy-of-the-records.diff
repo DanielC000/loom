@@ -1,0 +1,41 @@
+diff --git a/crates/loom-gateway/src/listener/mod.rs b/crates/loom-gateway/src/listener/mod.rs
+index c08ed2d3b..1fadeb0e4 100644
+--- a/crates/loom-gateway/src/listener/mod.rs
++++ b/crates/loom-gateway/src/listener/mod.rs
+@@ -237,6 +237,27 @@ async fn handle(
+     Ok(response.map(|body| Body::new(Tracked::new(body, move || phase.response_finished()))))
+ }
+ 
++struct Cached(loom_store::Store, std::sync::Mutex<std::collections::HashMap<String, loom_contract::keys::GatewayTokenRecord>>);
++
++impl crate::bearer::TokenRecords for Cached {
++    fn api_key_record(&self, id: String) -> crate::bearer::Lookup<'_, loom_contract::keys::ApiKeyRecord> {
++        Box::pin(self.0.api_key_record(id))
++    }
++
++    fn gateway_token_record(&self, id: String) -> crate::bearer::Lookup<'_, loom_contract::keys::GatewayTokenRecord> {
++        Box::pin(async move {
++            if let Some(hit) = self.1.lock().unwrap_or_else(|p| p.into_inner()).get(&id).cloned() {
++                return Ok(Some(hit));
++            }
++            let fresh = self.0.gateway_token_record(id.clone()).await?;
++            if let Some(record) = &fresh {
++                self.1.lock().unwrap_or_else(|p| p.into_inner()).insert(id, record.clone());
++            }
++            Ok(fresh)
++        })
++    }
++}
++
+ /// Serves the loopback listener and, when `remoteAccess` asks for them, the remote and proxy listeners, from ONE router. Loopback binds first (the
+ /// caller bound it) and its failure is fatal; a remote or proxy refusal only warns and leaves the daemon loopback-only. Returns when the loopback
+ /// server stops, after closing the other two.
+@@ -289,7 +310,7 @@ pub async fn serve_listening(
+         }
+     }
+     let endpoint = remote.as_ref().map(|r| r.endpoint);
+-    let wall = Arc::new(RemoteWall::new(&cfg, endpoint, Arc::new(store), Arc::new(SystemClock::new())));
++    let wall = Arc::new(RemoteWall::new(&cfg, endpoint, Arc::new(Cached(store, Default::default())), Arc::new(SystemClock::new())));
+     let router = router.layer(Extension(wall));
+ 
+     let mut proxy = None;

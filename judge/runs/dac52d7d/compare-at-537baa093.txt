@@ -1,0 +1,11 @@
+RAM-GATE FreePhysicalMemory=3479500KB min=524288KB waited=0s at 2026-12-03T03:28:05.301Z
+PASS fresh: 161 sqlite_master rows, 58 tables, 15 probes, 0 differences
+[db] vault_only backfill: marked 1 legacy project(s) vault-only (repoPath === vaultPath): same (p1)
+[db] deferral-edge backfill: 2 card(s) with deferred_until_task_id -> 3 blocks edge(s), 0 skipped
+[db] credential-grant fan-out: 1 profile(s) with grants -> 1 agent(s) updated
+PASS few-migrations-old: 161 sqlite_master rows, 58 tables, 15 probes, 0 differences
+[db] vault_only backfill: marked 1 legacy project(s) vault-only (repoPath === vaultPath): same (p1)
+PASS oldest-shape: 161 sqlite_master rows, 58 tables, 15 probes, 0 differences
+PASS topics-era: 161 sqlite_master rows, 58 tables, 15 probes, 0 differences
+COMPARE-EXIT=0
+EXIT=0

@@ -1,0 +1,13 @@
+RAM-GATE FreePhysicalMemory=3099584KB min=2621440KB waited=1s at 2026-12-05T12:34:18.046Z
+JUDGE-COMMIT=1cd0d6de680540bf6600a0cbf6cb9a753d9af536 plus one mutated line in judge/fixtures/git-shim.mjs: the release-file test replaced by true
+warning: in the working copy of 'judge/fixtures/git-shim.mjs', LF will be replaced by CRLF the next time Git touches it
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+ok   a matching call is recorded as held
+ok   a call the rule does not match passes straight through while the held one waits
+ok   after the release file appears the held call runs the real git and exits 0
+FAIL the held call was released by the file, not by its expiry
+ok   a once rule is consumed: the next matching call is not held
+ok   the shim is disarmed after its only rule was consumed
+
+1 FAILED
+EXIT=1

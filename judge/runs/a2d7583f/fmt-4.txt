@@ -1,0 +1,69 @@
+RAM-GATE FreePhysicalMemory=2305388KB min=524288KB waited=0s at 2026-12-08T22:35:06.968Z
+judgebox run, commit d9cfe914d35dd9260578162b1d348bcee5559f16 tree e8b380b7371a618298794b9239a4573d28800671 (card a2d7583f, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: cargo fmt --all -- --check
+MEM MemAvailable: 11808616 kB
+Diff in <home>/loom-judge/a2d7583f-fmt-18764/crates/loom/src/spawn/resolve/tests.rs:344:
+     for existing in [ExistingRow::Resume, ExistingRow::Recycle] {
+         spawn.check = GrantCheck::ExistingRow(existing);
+         let resolved = ok(&spawn);
+-        assert_eq!(resolved.harness, Some(Harness::Codex), "{existing:?}: the resolution is returned and the caller reads the row's own harness");
++        assert_eq!(
++            resolved.harness,
++            Some(Harness::Codex),
++            "{existing:?}: the resolution is returned and the caller reads the row's own harness"
++        );
+         assert_eq!(resolved.permission.allow, ["Read", "mcp__loom-tasks"], "{existing:?}");
+     }
+     let mut pinned = profile(Some(SessionRole::Worker));
+Diff in <home>/loom-judge/a2d7583f-fmt-18764/crates/loom/src/spawn/resolve/tests.rs:383:
+     let mut spawn = case(Some(empty));
+     assert_eq!(ok(&spawn).harness, None, "no default, no harness");
+     spawn.harness = codex_default(HarnessScope::Workers);
+-    assert!(matches!(run(&spawn), Err(ResolveError::CodexNotSupported)), "a codex default applies where the profile's own harness is empty");
++    assert!(
++        matches!(run(&spawn), Err(ResolveError::CodexNotSupported)),
++        "a codex default applies where the profile's own harness is empty"
++    );
+ }
+ 
+ #[test]
+Diff in <home>/loom-judge/a2d7583f-fmt-18764/crates/loom/src/spawn/resolve.rs:211:
+             return Err(ResolveError::CodexNotSupported);
+         }
+         let pinned_skills = resolved.skills.as_deref().filter(|skills| !skills.is_empty());
+-        let trusted = session_skills_for_role(
+-            role.as_ref().map(SessionRole::as_str),
+-            resolved.role.as_ref().map(SessionRole::as_str),
+-            pinned_skills,
+-        );
++        let trusted =
++            session_skills_for_role(role.as_ref().map(SessionRole::as_str), resolved.role.as_ref().map(SessionRole::as_str), pinned_skills);
+         let skills_dropped = role.clone().filter(|_| trusted.dropped).map(|session_role| SkillsDropped {
+             session_role,
+             agent_id: agent.id.clone(),
+Diff in <home>/loom-judge/a2d7583f-fmt-18764/crates/loom/tests/resolve_spawn.rs:80:
+     let bound = agent(&store, "bound").await?;
+     let refused = resolve(&store, &bound, None, false, GrantCheck::Enforce).await;
+     assert!(matches!(refused, Err(ResolveError::Store(_))), "{refused:?}");
+-    assert_eq!(refused.err().map(|e| e.to_string()).as_deref(), Some("what the spawn resolves from could not be read, so the spawn is refused"));
++    assert_eq!(
++        refused.err().map(|e| e.to_string()).as_deref(),
++        Some("what the spawn resolves from could not be read, so the spawn is refused")
++    );
+     let plain = resolve(&store, &bound, None, true, GrantCheck::Enforce).await?;
+     assert_eq!(plain.role, None, "a forced-plain spawn reads no profile, so the broken table is never reached");
+     store.close().await;
+Diff in <home>/loom-judge/a2d7583f-fmt-18764/crates/loom/tests/resolve_spawn.rs:95:
+     let refused = resolve(&store, &granted, Some(&SessionRole::Worker), false, GrantCheck::Enforce).await;
+     assert!(matches!(refused, Err(ResolveError::GrantCarryover(_))), "{refused:?}");
+     let unreadable = resolve(&store, &granted, Some(&SessionRole::Worker), false, GrantCheck::ExistingRow(ExistingRow::Resume)).await;
+-    assert!(matches!(unreadable, Err(ResolveError::Store(_))), "the harness read does fail once the check no longer refuses: {unreadable:?}");
++    assert!(
++        matches!(unreadable, Err(ResolveError::Store(_))),
++        "the harness read does fail once the check no longer refuses: {unreadable:?}"
++    );
+     store.close().await;
+     Ok(())
+ }
+EXIT-fmt=1
+EXIT=1

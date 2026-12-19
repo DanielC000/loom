@@ -1,0 +1,18 @@
+sourceTree=326ffce943324233ff08b9778d67047d8fe698bf
+snapshotTree=826fcdfddb34e31a68e36a99c541dd290196b3c9
+jobsPlanned=2
+mode=cargo
+tag=300fcdd7-r1-cargo
+oses=windows,linux
+packages=loom
+locked=true
+testFilter=boot::pin_tests::home_guard::,the_state_the_daemon_serves_asserts_the_boots_pin,boot::pin_tests::a_boot_with_no_swap_asserts_at_every_stage_in_order
+expectTests=boot::pin_tests::a_boot_with_no_swap_asserts_at_every_stage_in_order,boot::pin_tests::home_guard::an_unswapped_home_passes_the_shared_guard_as_a_concrete_type_and_as_the_trait_the_gateway_holds,boot::pin_tests::home_guard::a_swap_to_another_plain_home_after_the_boot_refuses_the_shared_guard,boot::pin_tests::home_guard::a_swap_to_the_protected_home_after_the_boot_refuses_the_shared_guard,boot::pin_tests::home_guard::a_held_lock_moved_along_with_a_retargeted_home_refuses_the_shared_guard_by_the_boots_pin,boot::pin_tests::home_guard::a_store_opened_in_a_plain_home_passes_the_shared_guards_opened_check,boot::pin_tests::home_guard::a_store_opened_in_another_home_while_the_link_was_away_is_refused_by_the_shared_guards_opened_check,boot::pin_tests::home_guard::a_write_after_the_store_closed_is_refused_as_a_released_pin_and_does_not_mark_the_home_refused,the_state_the_daemon_serves_asserts_the_boots_pin_until_the_store_closes
+expectOses=windows,linux
+coverage=PARTIAL, the listed packages or filter only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+linux-cargo	EXIT=0	tests=10 passed, 0 failed, 0 ignored	fileSymlink=ok	dirSymlink=ok	junction=ok	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=5457df795c328c9a52d19a4e3e20ad414674e9a6	run=50048101220.1
+windows-cargo	EXIT=0	tests=9 passed, 0 failed, 0 ignored	fileSymlink=ok	dirSymlink=ok	junction=ok	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=5457df795c328c9a52d19a4e3e20ad414674e9a6	run=50048101220.1

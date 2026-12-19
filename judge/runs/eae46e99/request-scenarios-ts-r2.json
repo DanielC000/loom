@@ -1,0 +1,11 @@
+{
+  "mode": "scenarios",
+  "oses": ["windows", "linux"],
+  "target": "ts",
+  "scenarios": [
+    "config-current-plan-file-is-set-validated-and-cleared-by-the-human",
+    "config-current-plan-file-is-set-validated-and-cleared-by-the-lead-and-refused-to-an-agent"
+  ],
+  "tag": "eae46e99-ts-r2",
+  "retention_days": 7
+}

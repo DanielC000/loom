@@ -1,0 +1,178 @@
+[
+ {
+  "id": "m3411-a-legacy-prefix-link-is-not-listed",
+  "firstPass": "killed",
+  "scenario": "mcp-a-request-stored-with-an-id-prefix-for-its-card-is-still-listed-for-that-card-and-never-for-another-projects-same-prefix-card",
+  "check": "(1) tasks_get answers the card and counts the legacy and the full-id Request only -- expected [null,\"baa2cffd-b131-44a0-9224-0119806f495c\",2,[\"6c9c210a-936d-4584-a314-c274810a5a13\",\"a1baca07-ffa9-4f06",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) tasks_get answers the card and counts the legacy and the full-id Request only -- expected [null,\"a39e2cc4-38ce-4928-b31e-0299b3226595\",2,[\"12d9cff5-85d5-401b-8ed1-99cbaf2d8579\",\"33172769-8fa8-4dbc",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) tasks_get answers the card and counts the legacy and the full-id Request only -- expected [null,\"4de48887-3ae5-41d6-9415-f13e4e5ab5ee\",2,[\"685655f9-b1ca-4ea0-b379-237cc6cc8346\",\"a24ec4e2-496e-4914",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "96b8f034e0d1dd1ca6f3df617ad1516b209cb233",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T17:44:57.194Z"
+ },
+ {
+  "id": "m3412-the-request-list-ignores-the-project",
+  "firstPass": "killed",
+  "scenario": "mcp-a-request-stored-with-an-id-prefix-for-its-card-is-still-listed-for-that-card-and-never-for-another-projects-same-prefix-card",
+  "check": "(1) tasks_get answers the card and counts the legacy and the full-id Request only -- expected [null,\"b5a9c6f5-d94c-43e8-af50-041662769bb6\",2,[\"0088d2db-4445-453f-a943-eb91cbde4c84\",\"debeb9b4-067c-400f",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) tasks_get answers the card and counts the legacy and the full-id Request only -- expected [null,\"4f9bd3aa-9903-4103-b7b6-8e4fbafad32a\",2,[\"730818c4-6ad7-4b26-b95d-a694c73603ee\",\"7bc8c5a8-ee3d-4fa9",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) tasks_get answers the card and counts the legacy and the full-id Request only -- expected [null,\"3f7e09df-9405-490f-b50e-dca5704aafe4\",2,[\"12b6bab0-942f-49f4-b497-96979f64fd24\",\"e253c7cb-3895-4203",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "96b8f034e0d1dd1ca6f3df617ad1516b209cb233",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T17:44:57.194Z"
+ },
+ {
+  "id": "m3418-a-short-prefix-reads-not-found",
+  "firstPass": "killed",
+  "scenario": "mcp-the-lead-resolves-an-eight-character-session-prefix-for-message-reap-and-stop-and-names-an-ambiguous-one",
+  "check": "session_message: a prefix two sessions share errors naming both, a prefix under eight characters errors too-short, and an unknown id errors session not found -- expected [\"ambiguous session id-prefix ",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "session_message: a prefix two sessions share errors naming both, a prefix under eight characters errors too-short, and an unknown id errors session not found -- expected [\"ambiguous session id-prefix ",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "session_message: a prefix two sessions share errors naming both, a prefix under eight characters errors too-short, and an unknown id errors session not found -- expected [\"ambiguous session id-prefix ",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "96b8f034e0d1dd1ca6f3df617ad1516b209cb233",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T17:44:57.194Z"
+ },
+ {
+  "id": "m3419-an-unknown-id-reads-ambiguous",
+  "firstPass": "killed",
+  "scenario": "mcp-the-lead-resolves-an-eight-character-session-prefix-for-message-reap-and-stop-and-names-an-ambiguous-one",
+  "check": "session_message: a prefix two sessions share errors naming both, a prefix under eight characters errors too-short, and an unknown id errors session not found -- expected [\"ambiguous session id-prefix ",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "session_message: a prefix two sessions share errors naming both, a prefix under eight characters errors too-short, and an unknown id errors session not found -- expected [\"ambiguous session id-prefix ",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "session_message: a prefix two sessions share errors naming both, a prefix under eight characters errors too-short, and an unknown id errors session not found -- expected [\"ambiguous session id-prefix ",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "96b8f034e0d1dd1ca6f3df617ad1516b209cb233",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T17:44:57.194Z"
+ }
+]

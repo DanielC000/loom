@@ -1,0 +1,7 @@
+--- a/crates/loom-session/src/actor.rs
++++ b/crates/loom-session/src/actor.rs
+@@ -212,3 +212,3 @@
+             phase: Phase::Booting,
+-            holds: Holds { rate_limited: parts.cfg.rate_limit_hold, ..Holds::default() },
++            holds: Holds::default(),
+             slots: Vec::new(),

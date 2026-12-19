@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=28184256KB min=2621440KB waited=1s at 2026-12-19T10:24:32.827Z
+OK   m8697-a-newline-inside-a-bracketed-paste-frees-the-composer-draft  exit=1  killed (rule-3 confirmed) by pty-message-queued-behind-a-human-draft-is-not-released-by-a-lone-esc-an-arrow-key-or-a-multi-line-paste-only-by-ctrl-c: x (setup) paste: a message sent behind the draft is not delivered and waits once -- expected [false,1] got [true,0]  534s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

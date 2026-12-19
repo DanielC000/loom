@@ -1,0 +1,15 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-7954f6916181ed64eff753f0f1c7811658a348fe-fd109d42/packages/daemon/.judge-mutant-m6055-a-clear-by-path-lists-the-kept-claimant-as-lifted/index.js
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+FAIL  merge-quarantine-clear-by-path-of-one-of-two-missing-folders-sharing-a-torn-json-latch-reports-only-the-cleared-folder-as-lifted  a clear by path of one of two missing folders sharing a torn json latch file lists only that folder as lifted, never the one that still holds the file, and both folders are listed again with the same whole reason after a restart  (4 checks, 5160ms)
+        x (clear w2 alone) the whole liftedRepoPaths is the cleared folder alone (the kept sibling is not reported lifted) -- expected ["<home>/loom-judge/r-7954f6916181ed64eff753f0f1c7811658a348fe-fd109d42/t/ljr-XozmK0/b"] got ["<home>/loom-judge/r-7954f6916181ed64eff753f0f1c7811658a348fe-fd109d42/t/ljr-XozmK0/b","<home>/loom-judge/r-7954f6916181ed64eff753f0f1c7811658a348fe-fd109d42/t/ljr-XozmK0/a"]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 4 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:481247) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] merge-quarantine-clear-by-path-of-one-of-two-missing-folders-sharing-a-torn-json-latch-reports-only-the-cleared-folder-as-lifted: kept <home>/loom-judge/r-7954f6916181ed64eff753f0f1c7811658a348fe-fd109d42/t/judge-failures/merge-quarantine-clear-by-path-of-one-of-two-missing-folders-sharing-a-torn-json-1796623798569.log
+
+EXIT=1

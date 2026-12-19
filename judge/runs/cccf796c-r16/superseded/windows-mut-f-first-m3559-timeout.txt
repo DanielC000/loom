@@ -1,0 +1,6 @@
+RAM-OK FreePhysicalMemory=4783488
+BAD  m3559-a-clean-boot-never-stores-the-watermark  exit=1  NOT KILLED (crash/error only): ! Error: timed out waiting for the boot's mainline pass reaching the project's trailing repo key |     at waitFor (file:///<home>/.loom-worktrees/c36e  75s
+OK   m3560-a-first-sight-batch-on-a-stray-branch-files-no-notice  exit=1  killed (rule-3 confirmed) by db-mainline-batch-first-sight-on-a-stray-branch-seeds-with-one-notice-and-a-corrupt-watermark-row-refuses-the-landing-untouched: x a first-sight batch lands, seeds the watermark from the checked-out branch and files ONE low event naming it and the default -- expected [true,2,{"b  736s
+
+1/2 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=1

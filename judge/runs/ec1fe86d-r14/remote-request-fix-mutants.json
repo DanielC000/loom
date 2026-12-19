@@ -1,0 +1,9 @@
+{
+  "mode": "mutants",
+  "oses": ["windows", "linux"],
+  "mutants": [
+    "m8473-every-platform-lead-lineage-claims-the-plain-resume-doc"
+  ],
+  "tag": "ec1fe86d-r14-fix-mut",
+  "retention_days": 7
+}

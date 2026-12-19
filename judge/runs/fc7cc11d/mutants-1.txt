@@ -1,0 +1,44 @@
+RAM-GATE FreePhysicalMemory=4209344KB min=524288KB waited=1s at 2026-12-08T21:39:49.549Z
+judgebox run, commit bceeef0dd73829e28749b9a7005543cf42e93ff5 tree 7b2b1832773ada0bd6e552be01db8746311a51fb (card fc7cc11d, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/fc7cc11d/mutants.json 
+MEM MemAvailable: 10670808 kB
+== control (unmutated): loom lib session_env_keeps_string_entries_and_drops_the_rest  ran=1 failed=0
+== m6591 a-non-string-session-env-value-is-stringified-instead-of-dropped  file=crates/loom/src/spawn/start_env.rs  filter=session_env_keeps_string_entries_and_drops_the_rest
+-  Value::String(text) => pairs.push((key.clone(), text.clone())),
++  Value::String(text) => pairs.push((key.clone(), text.clone())), Value::Number(n) => pairs.push((key.clone(), n.to_string())),
+m6591 KILLED ran=1 failed=1
+test spawn::start_env::tests::session_env_keeps_string_entries_and_drops_the_rest_naming_only_the_key ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 258 filtered out; finished in 0.00s
+thread 'spawn::start_env::tests::session_env_keeps_string_entries_and_drops_the_rest_naming_only_the_key' (955548) panicked at crates/loom/src/spawn/start_env/tests.rs:92:5:
+  left: [("KEEP", "kept-value"), ("NUM", "5")]
+ right: [("KEEP", "kept-value")]
+== control (unmutated): loom lib a_project_less_start_reads_no_credentials  ran=1 failed=0
+== m6592 a-project-less-start-reads-the-credentials-of-the-empty-project  file=crates/loom/src/spawn/start_env.rs  filter=a_project_less_start_reads_no_credentials
+-  match project_id.filter(|id| !id.is_empty()) {
++  match Some(project_id.unwrap_or("")) {
+m6592 KILLED ran=1 failed=1
+test spawn::start_env::tests::a_project_less_start_reads_no_credentials_even_for_an_empty_project_id ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 258 filtered out; finished in 0.16s
+thread 'spawn::start_env::tests::a_project_less_start_reads_no_credentials_even_for_an_empty_project_id' (956344) panicked at crates/loom/src/spawn/start_env/tests.rs:103:5:
+== control (unmutated): loom-store lib rows_come_oldest_delivered_first  ran=1 failed=0
+== m6593 the-credential-read-is-newest-delivered-first  file=crates/loom-store/src/credential_sources.rs  filter=rows_come_oldest_delivered_first
+-  ORDER BY delivered_at ASC, id ASC",
++  ORDER BY delivered_at DESC, id ASC",
+m6593 KILLED ran=1 failed=1
+test credential_sources::tests::rows_come_oldest_delivered_first_and_a_tie_breaks_by_id ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 910 filtered out; finished in 0.05s
+thread 'credential_sources::tests::rows_come_oldest_delivered_first_and_a_tie_breaks_by_id' (959976) panicked at crates/loom-store/src/credential_sources/tests.rs:36:5:
+  left: ["c", "d", "a", "b"]
+ right: ["a", "b", "d", "c"]
+== control (unmutated): loom-store lib a_revoked_row_and_another_projects_row_are_not_sources  ran=1 failed=0
+== m6594 the-credential-read-includes-revoked-rows  file=crates/loom-store/src/credential_sources.rs  filter=a_revoked_row_and_another_projects_row_are_not_sources
+-  AND revoked_at IS NULL ORDER BY
++  ORDER BY
+m6594 KILLED ran=1 failed=1
+test credential_sources::tests::a_revoked_row_and_another_projects_row_are_not_sources ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 910 filtered out; finished in 0.06s
+thread 'credential_sources::tests::a_revoked_row_and_another_projects_row_are_not_sources' (960713) panicked at crates/loom-store/src/credential_sources/tests.rs:48:5:
+  left: ["live", "gone"]
+ right: ["live"]
+EXIT-mutants=0
+EXIT=0

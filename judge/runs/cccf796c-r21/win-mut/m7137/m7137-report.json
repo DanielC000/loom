@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7137-the-lock-check-reads-a-worktree-vaults-git-file",
+  "firstPass": "killed",
+  "scenario": "vault-ticker-reads-a-linked-worktree-vaults-lock-and-marker-in-its-private-git-dir-and-files-one-stale-and-one-cleared-event",
+  "check": "the stale event names the worktree vault and the lock in its PRIVATE git dir, not a path under the vault's .git file -- expected [\"08f6376e-0346-430c-b190-8ecab1c6ff52\",\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljw-x68qzM\\\\wt\",\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-KkULXY\\\\.git\\\\worktrees\\\\wt\\\\index.lock\"] got [null,\"<path>\",\"<path>\"",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the stale event names the worktree vault and the lock in its PRIVATE git dir, not a path under the vault's .git file -- expected [\"651e99ef-8fd7-4fd9-85c9-d11ac155d673\",\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljw-eIuKS0\\\\wt\",\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-oWG4c6\\\\.git\\\\worktrees\\\\wt\\\\index.lock\"] got [null,\"<path>\",\"<path>\"",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the stale event names the worktree vault and the lock in its PRIVATE git dir, not a path under the vault's .git file -- expected [\"8b0e434a-d772-4d4d-96b4-3cdb41bb4459\",\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljw-3No64Q\\\\wt\",\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-8Ir5iA\\\\.git\\\\worktrees\\\\wt\\\\index.lock\"] got [null,\"<path>\",\"<path>\"",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "ebc518a6fa067a1a0c35cbb22307886cb225cf66",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-12T18:09:44.099Z"
+ }
+]

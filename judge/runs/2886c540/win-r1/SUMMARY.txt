@@ -1,0 +1,18 @@
+sourceTree=6a644a4b5d8123b15298210ed232e715c4b0af72
+snapshotTree=c2cf0f2fe523a9062308b84951f9bbadee81a39e
+jobsPlanned=2
+mode=cargo
+tag=2886c540-cargo-1
+oses=windows,linux
+packages=loom
+locked=true
+testFilter=boot::tests::,stopping::tests::,at_every_pause_a_probe_is_refused_exactly_when_the_boot_marks_the_home_locked
+expectTests=boot::tests::a_home_swapped_for_a_link_between_the_check_and_the_claim_is_refused_before_any_store_opens,boot::tests::a_missing_home_created_between_the_check_and_the_claim_still_boots,stopping::tests::a_signal_during_the_recheck_window_writes_no_marker,at_every_pause_a_probe_is_refused_exactly_when_the_boot_marks_the_home_locked
+expectOses=windows,linux
+coverage=PARTIAL, the listed packages or filter only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+linux-cargo	EXIT=0	tests=20 passed, 0 failed, 0 ignored	fileSymlink=ok	dirSymlink=ok	junction=ok	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=b226a6162295fac9c37263df115ab2e0fe2f3257	run=49719042981.1
+windows-cargo	EXIT=0	tests=20 passed, 0 failed, 0 ignored	fileSymlink=ok	dirSymlink=ok	junction=ok	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=b226a6162295fac9c37263df115ab2e0fe2f3257	run=49719042981.1

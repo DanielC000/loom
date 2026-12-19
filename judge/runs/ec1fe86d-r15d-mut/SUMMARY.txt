@@ -1,0 +1,16 @@
+sourceTree=155506549881ad5fa5fcd4c3ca00bb2a16d80578
+snapshotTree=10f760036b01f89bcf8f8bf98e4a3fb380fdc8b1
+jobsPlanned=4
+mode=mutants
+tag=ec1fe86d-r15d-mut
+oses=linux,windows
+mutantsRun=m00-control-identity,m8781-the-settle-notice-goes-to-the-session-that-started-the-op-rejected-only
+coverage=PARTIAL, the listed mutants only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+linux-m00-control-identity	EXIT=0	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=f2ce5fa3a09f134d942b60c4265900ddafe9217d	run=50501326113.1
+linux-m8781-the-settle-notice-goes-to-the-session-that-started-the-op-rejected-o	EXIT=0	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=f2ce5fa3a09f134d942b60c4265900ddafe9217d	run=50501326113.1
+windows-m00-control-identity	EXIT=0	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=f2ce5fa3a09f134d942b60c4265900ddafe9217d	run=50501326113.1
+windows-m8781-the-settle-notice-goes-to-the-session-that-started-the-op-rejected	EXIT=0	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=f2ce5fa3a09f134d942b60c4265900ddafe9217d	run=50501326113.1

@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=13439828KB min=2621440KB waited=3s at 2026-12-13T12:53:19.791Z
+BAD  m7383-every-mainline-git-read-is-bounded-at-1-ms-r39  exit=1  NOT KILLED (crash/error only): ! Error: timed out waiting for the boot's mainline pass reaching the project's trailing repo key |     at waitFor (file:///D:/a/loom/loom/judge/lib/cl  47s
+
+0/1 mutants killed (rule-3 confirmed); 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=1

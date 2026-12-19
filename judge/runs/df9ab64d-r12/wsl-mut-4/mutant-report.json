@@ -1,0 +1,178 @@
+[
+ {
+  "id": "m3750-refresh-acks-without-resending-the-persona",
+  "firstPass": "killed",
+  "scenario": "ws-companion-tier2-commands-ack-in-chat-and-never-become-a-turn-and-help-flags-every-dm-only-command",
+  "check": "(/refresh) re-sent the persona to the engine exactly once -- expected 1 got 0",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(/refresh) re-sent the persona to the engine exactly once -- expected 1 got 0",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(/refresh) re-sent the persona to the engine exactly once -- expected 1 got 0",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-01T10:15:22.992Z"
+ },
+ {
+  "id": "m3751-help-drops-the-dm-only-flag",
+  "firstPass": "killed",
+  "scenario": "ws-companion-tier2-commands-ack-in-chat-and-never-become-a-turn-and-help-flags-every-dm-only-command",
+  "check": "(/help) every command line is marked (DM only) exactly when it is one of the five DM-only commands -- expected [[\"lang\",false],[\"voice\",false],[\"new\",true],[\"reset\",true],[\"status\",false],[\"whoami\",false],[\"lock\",true],[\"refresh\",true],[\"export\",true],[\"start\",false],[\"help\",false]] got [[\"lang\",false",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(/help) every command line is marked (DM only) exactly when it is one of the five DM-only commands -- expected [[\"lang\",false],[\"voice\",false],[\"new\",true],[\"reset\",true],[\"status\",false],[\"whoami\",false],[\"lock\",true],[\"refresh\",true],[\"export\",true],[\"start\",false],[\"help\",false]] got [[\"lang\",false",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(/help) every command line is marked (DM only) exactly when it is one of the five DM-only commands -- expected [[\"lang\",false],[\"voice\",false],[\"new\",true],[\"reset\",true],[\"status\",false],[\"whoami\",false],[\"lock\",true],[\"refresh\",true],[\"export\",true],[\"start\",false],[\"help\",false]] got [[\"lang\",false",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-01T10:15:22.992Z"
+ },
+ {
+  "id": "m3752-start-is-not-a-registered-command",
+  "firstPass": "killed",
+  "scenario": "ws-companion-tier2-commands-ack-in-chat-and-never-become-a-turn-and-help-flags-every-dm-only-command",
+  "check": "(/start) answers one chat frame -- no matching frame; got []",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(/start) answers one chat frame -- no matching frame; got []",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(/start) answers one chat frame -- no matching frame; got []",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-01T10:15:22.992Z"
+ },
+ {
+  "id": "m3753-export-labels-the-owner-me",
+  "firstPass": "killed",
+  "scenario": "ws-companion-tier2-commands-ack-in-chat-and-never-become-a-turn-and-help-flags-every-dm-only-command",
+  "check": "(/export) the dump labels the speaker You and carries the line verbatim, after the heading -- \"📤 Conversation export (1 message):\\n\\n**Me** (2026-12-01T10:37:07.456Z):\\nhello there\"",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(/export) the dump labels the speaker You and carries the line verbatim, after the heading -- \"📤 Conversation export (1 message):\\n\\n**Me** (2026-12-01T10:37:18.843Z):\\nhello there\"",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(/export) the dump labels the speaker You and carries the line verbatim, after the heading -- \"📤 Conversation export (1 message):\\n\\n**Me** (2026-12-01T10:37:30.088Z):\\nhello there\"",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-01T10:15:22.992Z"
+ }
+]

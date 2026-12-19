@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=11244856KB min=2621440KB waited=0s at 2026-12-18T02:03:31.927Z
+BAD  m8574-by-path-edit-on-the-project-clear-legs  exit=0  SURVIVED  5s
+
+0/1 mutants killed (rule-3 confirmed); 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=1

@@ -1,0 +1,13 @@
+diff --git a/crates/loom-store/src/db_thread.rs b/crates/loom-store/src/db_thread.rs
+index 20984fde1..111cadb61 100644
+--- a/crates/loom-store/src/db_thread.rs
++++ b/crates/loom-store/src/db_thread.rs
+@@ -83,7 +83,7 @@ impl Drop for Ending {
+                 }
+             },
+         };
+-        if may_close {
++        if may_close || conn.is_some() {
+             drop(conn.map(ManuallyDrop::into_inner));
+         }
+         drop(home);

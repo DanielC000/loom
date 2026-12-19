@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m5977-a-clear-by-project-drops-the-kept-claimants-from-the-answer",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-clear-by-project-of-the-last-of-3-missing-folders-sharing-torn-json-latch-files-keeps-them-and-all-return-on-a-restart",
+  "check": "(clear last alone) the answer says the shared file is kept and names every other folder as still referencing it -- expected [true,true,[\"<home>/loom-judge/r-90bc40fe1af599a8322d8d8e211eeb9d4d985346-3d7faa88/t/ljr-iogdFp/a\",\"<home>/loom-judge/r-90bc40fe1af599a8322d8d8e211eeb9d4d985346-3d7faa88/t/ljr-iogdFp/b\"]] got",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(clear last alone) the answer says the shared file is kept and names every other folder as still referencing it -- expected [true,true,[\"<home>/loom-judge/r-90bc40fe1af599a8322d8d8e211eeb9d4d985346-3d7faa88/t/ljr-6olnLx/a\",\"<home>/loom-judge/r-90bc40fe1af599a8322d8d8e211eeb9d4d985346-3d7faa88/t/ljr-6olnLx/b\"]] got",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(clear last alone) the answer says the shared file is kept and names every other folder as still referencing it -- expected [true,true,[\"<home>/loom-judge/r-90bc40fe1af599a8322d8d8e211eeb9d4d985346-3d7faa88/t/ljr-JQjpsN/a\",\"<home>/loom-judge/r-90bc40fe1af599a8322d8d8e211eeb9d4d985346-3d7faa88/t/ljr-JQjpsN/b\"]] got",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "14f358099255ec6d676d66d34cc7a18a3613e7b2",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-07T20:16:33.419Z"
+ }
+]

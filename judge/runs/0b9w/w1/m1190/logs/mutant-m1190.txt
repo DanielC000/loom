@@ -1,0 +1,17 @@
+judge: target=unset elements=2 daemon=C:\hostedtoolcache\windows\node\22.23.5\x64\node.exe D:\a\loom\loom\packages\daemon\.judge-mutant-m1190-hard-stop-never-kills-the-engine\index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+FAIL  rest-hard-stop-kills-the-engine  a hard stop of a live session ends its engine process within the bound, so the runner's teardown never has to be the thing that notices a daemon that leaves the engine running  (3 checks, 88999ms)
+        x the engine process is gone and the daemon reports the session not live within 30000ms of the hard stop -- pid 9668 running: true
+        ! teardown: daemon still reports 1 stopped session(s) after 20000ms | scenario left 1 fake engine process(es) alive after teardown: 9668 [pid 9668 image=node.exe ppid=6388 created=2026-12-13T22:48:20.285Z engineBoot=2026-12-13T22:48:20.371Z cmd="node"   "<home>\AppData\Local\Temp\lj-flH2d8\bin\\node_modules\fake-claude\bin\fake-claude.mjs" --settings <home>\AppData\Local\Temp\lj-flH2d8\h\tmp\settings\25e5e9eb-e5ee-41ed-9044-c7f6cdd8367b.json]
+
+pid-reuse verdicts (this process only; a shard prints its own): 1 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 3 checks, 0 skipped, 0 engines outlived a stop, 1 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:9552) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] rest-hard-stop-kills-the-engine: kept D:\a\loom\loom\out-kept-failures\rest-hard-stop-kills-the-engine-1797202134818.log
+[teardown] slow hard stop: 20082ms for 1 session(s): 25e5e9eb=still live
+
+EXIT=1

@@ -1,0 +1,45 @@
+RAM-GATE FreePhysicalMemory=3486000KB min=524288KB waited=0s at 2026-12-04T13:14:56.663Z
+Pseudo-terminal will not be allocated because stdin is not a terminal.
+Pseudo-terminal will not be allocated because stdin is not a terminal.
+judgebox run, commit 583a84ca38498d5423d9e5ec83e19b3f6202b4f3 tree 3fee347397bd5795eaa81d79957cbc08fd6eae44 (card eb54ee43 round 3, node judge/tools/store-events-mutate.mjs all, one source mutant per cargo test -p loom-store --lib run, restored after each, fresh git archive, --locked, nice 10, TMPDIR=$HOME/loom-judge/eb54ee43-tmp outside the checkout)
+MEM MemAvailable:   11480088 kB
+RED       stamp-skipped-for-a-detail-less-event  <- events::tests::a_durable_kind_is_stamped_with_the_project_of_its_session_after_its_own_keys
+RED       stamp-overwrites-a-writers-project  <- events::tests::a_detail_that_names_its_project_or_a_kind_that_is_not_durable_is_left_alone
+RED       stamp-ignores-the-worker-session  <- events::tests::a_durable_kind_is_stamped_with_the_project_of_its_session_after_its_own_keys, events::tests::a_worker_id_that_is_set_but_unknown_is_not_replaced_by_the_manager, events::tests::the_worker_session_wins_over_the_manager_and_an_empty_id_is_skipped
+RED       stamp-takes-an-empty-session-id  <- events::tests::the_worker_session_wins_over_the_manager_and_an_empty_id_is_skipped
+RED       stamp-applies-to-every-kind  <- events::tests::a_detail_that_names_its_project_or_a_kind_that_is_not_durable_is_left_alone, queued_messages::tests::a_hand_off_stamps_the_recipients_turn_and_a_reasoned_one_never_does, session_lifecycle::tests::a_retired_recycle_successor_is_archived_dead_and_marked_at_once
+RED       stamp-has-no-task-fallback  <- events::tests::a_session_row_with_an_empty_project_is_no_project_and_the_task_is_tried, events::tests::the_task_is_the_fallback_when_no_session_resolves
+RED       stamp-falls-back-to-the-manager-when-the-worker-does-not-resolve  <- events::tests::a_worker_id_that_is_set_but_unknown_is_not_replaced_by_the_manager
+RED       stamp-takes-an-empty-project  <- events::tests::a_session_row_with_an_empty_project_is_no_project_and_the_task_is_tried
+RED       no-detail-stored-as-json-null  <- events::tests::a_detail_that_names_its_project_or_a_kind_that_is_not_durable_is_left_alone
+RED       retirement-epoch-inverted  <- event_reads::tests::the_ever_recorded_set_is_distinct_and_the_retirement_epoch_is_compared_by_seq
+RED       branch-seq-ignores-the-repo-scope  <- event_reads::tests::the_branch_seq_lookup_is_scoped_by_repo_and_the_bulk_map_agrees_with_it
+RED       presence-keys-a-non-text-branch-as-branchless  <- event_reads::tests::a_non_text_branch_adds_no_merge_done_key_and_never_aliases_a_branchless_row
+RED       nudged-flag-ignored  <- event_reads::tests::only_a_nudged_true_event_of_the_same_lineage_and_items_counts
+RED       idle-episode-bound-inclusive  <- event_reads::tests::the_idle_episode_lookup_is_keyed_on_seq_strictly_below_and_on_the_two_idle_kinds
+RED       recent-kinds-oldest-first  <- event_reads::tests::recent_by_kinds_is_newest_first_capped_and_empty_for_no_kinds
+RED       resolve-skips-the-delivered-check  <- queued_messages::tests::a_hand_off_stamps_the_recipients_turn_and_a_reasoned_one_never_does, queued_messages::tests::racing_resolutions_of_one_message_write_exactly_one_marker
+RED       resolve-ignores-the-reason  <- queued_messages::tests::a_hand_off_stamps_the_recipients_turn_and_a_reasoned_one_never_does
+RED       delivered-at-counts-a-reasoned-marker  <- queued_messages::tests::the_hand_off_time_is_the_earliest_reasonless_marker
+RED       anti-join-loses-its-index-hint  <- queued_messages::tests::the_anti_join_is_planned_through_the_delivered_msgid_index
+RED       successor-insert-and-marker-not-one-transaction  <- recycle::tests::a_marker_write_that_fails_rolls_the_successor_back
+RED       halted-reparent-not-one-transaction  <- recycle::tests::a_failed_marker_write_rolls_the_whole_halted_reparent_back
+RED       completion-event-and-marker-clear-not-one-transaction  <- recycle::tests::a_failed_marker_clear_leaves_no_completion_event, recycle::tests::the_event_split_from_the_marker_clear_leaves_an_event_with_the_marker_still_set
+RED       halted-reparent-reports-no-owner-message-move  <- recycle::tests::a_halted_recycle_moves_everything_back_unlinks_the_successor_and_stamps_its_marker
+RED       halted-link-cut-unconditionally  <- recycle::tests::a_halted_reparent_never_overwrites_a_link_re_pointed_at_the_same_time, recycle::tests::a_second_halted_reparent_after_a_crash_moves_nothing_and_keeps_the_marker, recycle::tests::the_successor_link_is_cut_only_while_it_still_names_the_predecessor
+RED       children-update-skipped  <- recycle::tests::a_halted_recycle_moves_everything_back_unlinks_the_successor_and_stamps_its_marker, recycle::tests::a_second_halted_reparent_after_a_crash_moves_nothing_and_keeps_the_marker, recycle::tests::racing_reparents_of_one_manager_report_every_child_to_exactly_one_caller (+1)
+RED       live-reparent-moves-every-state  <- recycle::tests::the_live_reparent_moves_only_live_children_and_the_boot_one_moves_every_state
+RED       questions-reparent-moves-the-filer  <- recycle::tests::a_halted_recycle_moves_everything_back_unlinks_the_successor_and_stamps_its_marker, recycle::tests::each_reparent_moves_its_own_table_and_column_and_the_questions_filer_never_moves
+RED       successor-has-no-rowid-tiebreak  <- recycle::tests::the_successor_is_the_newest_with_rowid_breaking_a_same_millisecond_tie
+RED       halted-reparent-leaves-the-pending-owner-message  <- recycle::tests::a_halted_recycle_moves_everything_back_unlinks_the_successor_and_stamps_its_marker
+RED       halted-reparent-leaves-the-webhook-targets  <- recycle::tests::a_halted_recycle_moves_everything_back_unlinks_the_successor_and_stamps_its_marker
+RED       scheduled-manager-count-takes-standing-managers  <- recycle::tests::only_live_scheduler_spawned_managers_and_live_auditors_are_counted
+RED       triage-link-accepts-a-missing-task-id  <- escalations::tests::the_bulk_links_take_the_latest_per_card_skip_terminal_cards_and_bound_the_open_ones, escalations::tests::the_latest_link_wins_and_an_incomplete_or_missing_one_is_no_link
+RED       triage-link-takes-the-oldest  <- escalations::tests::the_latest_link_wins_and_an_incomplete_or_missing_one_is_no_link
+RED       triage-links-keep-superseded-links  <- escalations::tests::the_bulk_links_take_the_latest_per_card_skip_terminal_cards_and_bound_the_open_ones
+RED       triage-links-keep-terminal-cards  <- escalations::tests::the_bulk_links_take_the_latest_per_card_skip_terminal_cards_and_bound_the_open_ones
+RED       archived-projects-left-out-of-the-unfiltered-list  <- projects::tests::the_lists_split_picker_admin_and_archived
+RED       column-keys-read-one-chunk  <- tasks::tests::the_bulk_column_read_crosses_its_chunk_boundary_and_omits_unknown_ids
+RED       children-exclude-archived  <- session_lists::tests::the_children_include_archived_ones_unlike_the_rail_feed
+EXIT-mutants-all=0
+EXIT=0

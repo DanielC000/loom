@@ -1,0 +1,13 @@
+RAM-GATE FreePhysicalMemory=4582580KB min=2621440KB waited=0s at 2026-12-13T14:13:19.038Z
+[diag] rt-red-check: kept <home>\AppData\Local\Temp\rts-NS5Yhj\rt-red-check-1797171200815.log
+[diag] rt-thrown: kept <home>\AppData\Local\Temp\rts-NS5Yhj\rt-thrown-1797171200830.log
+[diag] rt-no-checks: kept <home>\AppData\Local\Temp\rts-NS5Yhj\rt-no-checks-1797171200841.log
+[diag] rt-red-check: kept <home>\AppData\Local\Temp\rts-NS5Yhj\rt-red-check-1797171202731.log
+[diag] rt-thrown: kept <home>\AppData\Local\Temp\rts-NS5Yhj\rt-thrown-1797171202739.log
+[diag] rt-no-checks: kept <home>\AppData\Local\Temp\rts-NS5Yhj\rt-no-checks-1797171202748.log
+[diag] rt-teardown-only: kept <home>\AppData\Local\Temp\rts-NS5Yhj\rt-teardown-only-1797171202765.log
+[diag] rt-leak: kept <home>\AppData\Local\Temp\rts-NS5Yhj\rt-leak-1797171206548.log
+[diag] rt-leak: kept <home>\AppData\Local\Temp\rts-NS5Yhj\rt-leak-1797171208516.log
+[diag] rt-teardown-fails: kept <home>\AppData\Local\Temp\rts-NS5Yhj\rt-teardown-fails-1797171217224.log
+runner teardown selftest green
+EXIT=0

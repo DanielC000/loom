@@ -1,0 +1,7 @@
+OK   m3417-the-ambiguity-error-names-one-candidate  exit=1  killed (rule-3 confirmed) by mcp-the-lead-resolves-an-eight-character-session-prefix-for-message-reap-and-stop-and-names-an-ambiguous-one: x session_message: a prefix two sessions share errors naming both, a prefix under eight characters errors too-short, and an unknown id errors session   142s
+OK   m3418-a-short-prefix-reads-not-found  exit=1  killed (rule-3 confirmed) by mcp-the-lead-resolves-an-eight-character-session-prefix-for-message-reap-and-stop-and-names-an-ambiguous-one: x session_message: a prefix two sessions share errors naming both, a prefix under eight characters errors too-short, and an unknown id errors session   85s
+OK   m3419-an-unknown-id-reads-ambiguous  exit=1  killed (rule-3 confirmed) by mcp-the-lead-resolves-an-eight-character-session-prefix-for-message-reap-and-stop-and-names-an-ambiguous-one: x session_message: a prefix two sessions share errors naming both, a prefix under eight characters errors too-short, and an unknown id errors session   85s
+OK   m3420-memory-list-never-spills  exit=1  killed (rule-3 confirmed) by mcp-memory-list-answers-a-small-store-inline-and-an-oversized-store-as-a-pointer-to-its-ndjson-under-the-callers-scratch-directory: x (a) the store spilled before the loop ran out  42s
+
+4/4 mutants killed (rule-3 confirmed) [4 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+exit=0

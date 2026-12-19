@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m8570-project-clear-drops-the-latch-kept-note",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-project-clear-of-a-latch-strands-the-foreign-orphan-holding-its-token-and-says-so",
+  "check": "(1) the project clear lifts A and reports the latch kept -- expected [true,true,[\"<home>/loom-judge/r-810a8f75d37a56c18a7b24a9aab29a84999f4140-35247837/t/ljr-WdwE4k\"],true] got [true,true,[\"<home>/loom-judge/r-810a8f75d37a56c18a7b24a9aab29a84999f4140-35247837/",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) the project clear lifts A and reports the latch kept -- expected [true,true,[\"<home>/loom-judge/r-810a8f75d37a56c18a7b24a9aab29a84999f4140-35247837/t/ljr-v0Lhfc\"],true] got [true,true,[\"<home>/loom-judge/r-810a8f75d37a56c18a7b24a9aab29a84999f4140-35247837/",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) the project clear lifts A and reports the latch kept -- expected [true,true,[\"<home>/loom-judge/r-810a8f75d37a56c18a7b24a9aab29a84999f4140-35247837/t/ljr-3EPCYE\"],true] got [true,true,[\"<home>/loom-judge/r-810a8f75d37a56c18a7b24a9aab29a84999f4140-35247837/",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "5506d5b19f063a41659f997d830f89fe07653757",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-18T01:52:35.633Z"
+ }
+]

@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m2551-retained-worktree-project-filter-is-ignored",
+  "firstPass": "killed",
+  "scenario": "rest-retained-worktrees-lists-stopped-workers-that-hold-work-with-their-reason-and-excludes-a-clean-one",
+  "check": "(d) another project's filter is empty -- expected {\"count\":0,\"entries\":[]} got {\"count\":3,\"entries\":[{\"worktreePath\":\"/tmp/lj-Jxq3kb/h-worktrees/a7b98cc5-7beb-40e3-b350-e75d0e1750fe/3a4a5cdddfc9\",\"branch\":\"loom/3a4a5cdddfc9\",\"sessionId\":\"1a9",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(d) another project's filter is empty -- expected {\"count\":0,\"entries\":[]} got {\"count\":3,\"entries\":[{\"worktreePath\":\"/tmp/lj-ixXD3p/h-worktrees/8662467b-74a3-4a45-946e-0da328e7d1f5/87e540d798f3\",\"branch\":\"loom/87e540d798f3\",\"sessionId\":\"121",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(d) another project's filter is empty -- expected {\"count\":0,\"entries\":[]} got {\"count\":3,\"entries\":[{\"worktreePath\":\"/tmp/lj-izJ8SB/h-worktrees/faffb1f0-ac29-4ed2-928e-ae8016417a36/779b3319fac6\",\"branch\":\"loom/779b3319fac6\",\"sessionId\":\"d2f",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "70bbecb2d20fb5e5bbdf2739995ca316d8baba41",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-18T12:26:26.906Z"
+ }
+]

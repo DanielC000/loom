@@ -1,0 +1,4 @@
+OK   m1466-manifest-entries-are-neither-validated-nor-confined-to-the-skills-directory  exit=1  killed by skills-a-planted-manifest-cannot-delete-outside-the-skills-directory-or-turn-injection-off: x (A) the sibling directory survives -- expected "do-not-delete" got null  7s
+OK   m1495-a-card-with-a-live-worker-is-claimed-again-by-an-id-prefix  exit=1  killed by worker-spawn-on-a-card-with-a-live-worker-is-replayed-for-the-same-manager-refused-for-another-and-new-once-the-worker-is-stopped: x (1p) the same manager's spawn by id prefix is refused with the live-worker text naming the full card id and the first worker -- expected "worker_spa  11s
+
+2/2 mutants killed; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)

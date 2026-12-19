@@ -1,0 +1,3 @@
+OK   m2780-control-identity-db-r11-scenarios  exit=0  (control: must be green)  36s
+
+0/0 mutants killed (rule-3 confirmed); 0 no-op rewrite(s) 0 green; control green; 0 skipped (platform), 0 skipped (requirement)

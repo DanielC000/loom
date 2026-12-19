@@ -1,0 +1,131 @@
+RAM-GATE FreePhysicalMemory=2536792KB min=524288KB waited=1s at 2026-12-08T13:10:50.587Z
+judgebox run, commit b061d6dc7c93ad0c352a21e7c67c0381db23a894 tree df784a75878e5cbe49898a9856930c227204a8f7 (card 58cf9cb0, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/58cf9cb0/mutants.json m6469 m6470 m6471 m6472 m6473 m6474 m6475 m6476 m6477 m6478 m6479 m6480
+MEM MemAvailable: 11444088 kB
+== control (unmutated): loom-session lib an_id_mid_spawn_is_live_or_starting  ran=1 failed=0
+== m6469 a-starting-id-is-not-live-or-starting  file=crates/loom-session/src/registry.rs  filter=an_id_mid_spawn_is_live_or_starting
+-  .contains_key(session_id)
++  .get(session_id).is_some_and(|slot| matches!(slot, Slot::Live(_)))
+m6469 KILLED ran=1 failed=1
+test tests::an_id_mid_spawn_is_live_or_starting_and_a_failed_spawn_is_not ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 172 filtered out; finished in 0.00s
+thread 'tests::an_id_mid_spawn_is_live_or_starting_and_a_failed_spawn_is_not' (3543321) panicked at crates/loom-session/src/tests.rs:364:5:
+== control (unmutated): loom-session lib an_exited_session_is_live_while  ran=1 failed=0
+== m6470 an-exited-session-with-a-pending-exit-row-is-not-live  file=crates/loom-session/src/registry.rs  filter=an_exited_session_is_live_while
+-  .contains_key(session_id)
++  .get(session_id).is_some_and(|slot| slot.holds().is_some())
+m6470 KILLED ran=1 failed=1
+test tests_exit_write::an_exited_session_is_live_while_its_exit_row_is_pending ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 172 filtered out; finished in 0.00s
+thread 'tests_exit_write::an_exited_session_is_live_while_its_exit_row_is_pending' (3543912) panicked at crates/loom-session/src/tests_exit_write.rs:130:5:
+== control (unmutated): loom lib trust_pause::tests  ran=2 failed=0
+== m6471 the-trust-retry-pause-never-reaches-its-upper-bound  file=crates/loom/src/spawn/trust_pause.rs  filter=trust_pause::tests
+-  TRUST_RETRY_MIN_MS + entropy % (TRUST_RETRY_MAX_MS - TRUST_RETRY_MIN_MS + 1)
++  TRUST_RETRY_MIN_MS + entropy % (TRUST_RETRY_MAX_MS - TRUST_RETRY_MIN_MS)
+m6471 KILLED ran=2 failed=2
+test spawn::trust_pause::tests::the_pause_reaches_both_bounds_and_never_leaves_them ... FAILED
+test spawn::trust_pause::tests::every_pause_in_the_range_is_reachable ... FAILED
+test result: FAILED. 0 passed; 2 failed; 0 ignored; 0 measured; 134 filtered out; finished in 0.00s
+thread 'spawn::trust_pause::tests::the_pause_reaches_both_bounds_and_never_leaves_them' (3549121) panicked at crates/loom/src/spawn/trust_pause.rs:20:9:
+  left: 150
+ right: 400
+thread 'spawn::trust_pause::tests::every_pause_in_the_range_is_reachable' (3549120) panicked at crates/loom/src/spawn/trust_pause.rs:30:9:
+== control (unmutated): loom lib attribution::tests  ran=3 failed=0
+== m6472 the-matcher-omits-the-first-watched-tool  file=crates/loom/src/spawn/attribution.rs  filter=attribution::tests
+-  WATCHED_TOOLS.iter().map(|(server, tool)|
++  WATCHED_TOOLS.iter().skip(1).map(|(server, tool)|
+m6472 KILLED ran=3 failed=2
+test spawn::attribution::tests::the_matcher_is_byte_equal_to_the_literal_read_off_the_reference ... FAILED
+test spawn::attribution::tests::the_matcher_is_the_one_the_reference_builds_from_its_own_table ... FAILED
+test result: FAILED. 1 passed; 2 failed; 0 ignored; 0 measured; 133 filtered out; finished in 0.00s
+thread 'spawn::attribution::tests::the_matcher_is_byte_equal_to_the_literal_read_off_the_reference' (3549719) panicked at crates/loom/src/spawn/attribution.rs:51:9:
+  left: "mcp__loom-orchestration__run_gate|mcp__loom-orchestration__gate_cancel|mcp__loom-tasks__memory_write|mcp__loom-tasks__memory_forget|mcp__loom-tasks__tasks_create|mcp__loom-tasks__tasks_update|mcp__loom-tasks__tasks_defer_item|mcp__loom-tasks__tasks_defer_item_ack|mcp__loom-tasks__wake_me|mc
+ right: "mcp__loom-orchestration__worker_report|mcp__loom-orchestration__run_gate|mcp__loom-orchestration__gate_cancel|mcp__loom-tasks__memory_write|mcp__loom-tasks__memory_forget|mcp__loom-tasks__tasks_create|mcp__loom-tasks__tasks_update|mcp__loom-tasks__tasks_defer_item|mcp__loom-tasks__tasks_def
+thread 'spawn::attribution::tests::the_matcher_is_the_one_the_reference_builds_from_its_own_table' (3549720) panicked at crates/loom/src/spawn/attribution.rs:46:9:
+== control (unmutated): loom lib session_files::tests  ran=8 failed=0
+== m6473 ready-removes-the-settings-file-without-a-session-start  file=crates/loom/src/spawn/session_files.rs  filter=session_files::tests
+-  if session_start_observed { remaining.settings.take() }
++  if true { remaining.settings.take() }
+m6473 KILLED ran=8 failed=1
+test spawn::session_files::tests::ready_without_session_start_removes_the_mcp_config_and_keeps_the_settings_file ... FAILED
+test result: FAILED. 7 passed; 1 failed; 0 ignored; 0 measured; 128 filtered out; finished in 0.00s
+thread 'spawn::session_files::tests::ready_without_session_start_removes_the_mcp_config_and_keeps_the_settings_file' (3550331) panicked at crates/loom/src/spawn/session_files.rs:117:9:
+  left: (false, false)
+ right: (true, false)
+== m6474 exit-leaves-the-mcp-config-file  file=crates/loom/src/spawn/session_files.rs  filter=session_files::tests
+-  [settings, mcp_config].iter().flatten().for_each(|path| remove_file_quietly(path));
++  [settings, None].iter().flatten().for_each(|path| remove_file_quietly(path));
+m6474 KILLED ran=8 failed=2
+test spawn::session_files::tests::exit_removes_both_whether_or_not_the_session_ever_got_ready ... FAILED
+test spawn::session_files::tests::only_the_named_sessions_files_are_touched_and_a_repeat_or_unknown_id_is_harmless ... FAILED
+test result: FAILED. 6 passed; 2 failed; 0 ignored; 0 measured; 128 filtered out; finished in 0.00s
+thread 'spawn::session_files::tests::exit_removes_both_whether_or_not_the_session_ever_got_ready' (3550632) panicked at crates/loom/src/spawn/session_files.rs:146:9:
+  left: (false, true)
+ right: (false, false)
+thread 'spawn::session_files::tests::only_the_named_sessions_files_are_touched_and_a_repeat_or_unknown_id_is_harmless' (3550634) panicked at crates/loom/src/spawn/session_files.rs:167:9:
+== control (unmutated): loom lib settings_gc::tests  ran=8 failed=0
+== m6475 an-mcp-config-name-is-read-only-as-a-dotted-settings-id  file=crates/loom/src/spawn/settings_gc.rs  filter=settings_gc::tests
+-  Some(mcp_config_id) => vec![mcp_config_id, id],
++  Some(_) => vec![id],
+m6475 KILLED ran=8 failed=3
+test spawn::settings_gc::tests::a_name_reads_as_the_session_ids_it_could_belong_to ... FAILED
+test spawn::settings_gc::tests::the_mcp_config_of_a_live_session_is_not_read_as_the_settings_of_a_dead_one ... FAILED
+test spawn::settings_gc::tests::an_orphaned_file_of_either_kind_is_reaped_and_a_live_sessions_file_is_not ... FAILED
+thread 'spawn::settings_gc::tests::a_name_reads_as_the_session_ids_it_could_belong_to' (3551243) panicked at crates/loom/src/spawn/settings_gc.rs:97:13:
+  left: Some(["s1.mcp-config"])
+ right: Some(["s1", "s1.mcp-config"])
+thread 'spawn::settings_gc::tests::the_mcp_config_of_a_live_session_is_not_read_as_the_settings_of_a_dead_one' (3551246) panicked at crates/loom/src/spawn/settings_gc.rs:126:9:
+== m6476 the-sweep-reaps-a-live-sessions-file  file=crates/loom/src/spawn/settings_gc.rs  filter=settings_gc::tests
+-  if candidates.iter().any(|id| is_live_or_starting(id)) {
++  if false && candidates.iter().any(|id| is_live_or_starting(id)) {
+m6476 KILLED ran=8 failed=4
+test spawn::settings_gc::tests::a_dotted_session_id_keeps_its_settings_file_whichever_way_the_name_reads ... FAILED
+test spawn::settings_gc::tests::the_mcp_config_of_a_live_session_is_not_read_as_the_settings_of_a_dead_one ... FAILED
+test spawn::settings_gc::tests::an_orphaned_file_of_either_kind_is_reaped_and_a_live_sessions_file_is_not ... FAILED
+thread 'spawn::settings_gc::tests::a_dotted_session_id_keeps_its_settings_file_whichever_way_the_name_reads' (3551544) panicked at crates/loom/src/spawn/settings_gc.rs:134:9:
+  left: {}
+ right: {"a.mcp-config.json"}
+thread 'spawn::settings_gc::tests::the_mcp_config_of_a_live_session_is_not_read_as_the_settings_of_a_dead_one' (3551551) panicked at crates/loom/src/spawn/settings_gc.rs:126:9:
+== m6477 the-sweep-ignores-atomic-write-temp-files  file=crates/loom/src/spawn/settings_gc.rs  filter=settings_gc::tests
+-  strip_loom_tmp(name).or_else(|| name.strip_suffix(".tmp"))
++  name.strip_suffix(".tmp")
+m6477 KILLED ran=8 failed=2
+test spawn::settings_gc::tests::a_name_reads_as_the_session_ids_it_could_belong_to ... FAILED
+test spawn::settings_gc::tests::stale_atomic_write_temps_of_both_kinds_are_reaped_unless_their_session_is_live ... FAILED
+test result: FAILED. 6 passed; 2 failed; 0 ignored; 0 measured; 128 filtered out; finished in 0.00s
+thread 'spawn::settings_gc::tests::a_name_reads_as_the_session_ids_it_could_belong_to' (3551853) panicked at crates/loom/src/spawn/settings_gc.rs:97:13:
+  left: None
+ right: Some(["s1"])
+thread 'spawn::settings_gc::tests::stale_atomic_write_temps_of_both_kinds_are_reaped_unless_their_session_is_live' (3551855) panicked at crates/loom/src/spawn/settings_gc.rs:152:9:
+== m6478 an-mcp-config-name-is-read-only-as-the-longer-suffix  file=crates/loom/src/spawn/settings_gc.rs  filter=settings_gc::tests
+-  Some(mcp_config_id) => vec![mcp_config_id, id],
++  Some(mcp_config_id) => vec![mcp_config_id],
+m6478 KILLED ran=8 failed=2
+test spawn::settings_gc::tests::a_dotted_session_id_keeps_its_settings_file_whichever_way_the_name_reads ... FAILED
+test spawn::settings_gc::tests::a_name_reads_as_the_session_ids_it_could_belong_to ... FAILED
+test result: FAILED. 6 passed; 2 failed; 0 ignored; 0 measured; 128 filtered out; finished in 0.00s
+thread 'spawn::settings_gc::tests::a_dotted_session_id_keeps_its_settings_file_whichever_way_the_name_reads' (3552154) panicked at crates/loom/src/spawn/settings_gc.rs:134:9:
+  left: {}
+ right: {"a.mcp-config.json"}
+thread 'spawn::settings_gc::tests::a_name_reads_as_the_session_ids_it_could_belong_to' (3552158) panicked at crates/loom/src/spawn/settings_gc.rs:97:13:
+== control (unmutated): loom-engine lib x1_the_reused_inode_really_matches  ran=1 failed=0
+== m6479 the-lock-break-does-not-re-run-the-abandonment-verdict-on-the-moved-aside-file  file=crates/loom-engine/src/trust_lock/removal.rs  filter=x1_the_reused_inode_really_matches
+-  if self.is_incarnation(&aside, expected) && (!breaking || self.aside_is_abandoned(&aside)) {
++  if self.is_incarnation(&aside, expected) {
+m6479 KILLED ran=1 failed=1
+test trust_lock::tests::race::x1_the_reused_inode_really_matches_so_only_the_abandonment_reverdict_protects_the_new_lock ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 425 filtered out; finished in 0.00s
+thread 'trust_lock::tests::race::x1_the_reused_inode_really_matches_so_only_the_abandonment_reverdict_protects_the_new_lock' (3553830) panicked at crates/loom-engine/src/trust_lock/tests/race.rs:110:5:
+  left: None
+ right: Some(7)
+== m6480 a-session-start-after-ready-does-not-remove-the-settings-file  file=crates/loom/src/spawn/session_files.rs  filter=session_files::tests
+-  if !ready {
++  if true {
+m6480 KILLED ran=8 failed=1
+test spawn::session_files::tests::a_session_start_after_ready_removes_the_settings_file_that_ready_kept ... FAILED
+test result: FAILED. 7 passed; 1 failed; 0 ignored; 0 measured; 128 filtered out; finished in 0.00s
+thread 'spawn::session_files::tests::a_session_start_after_ready_removes_the_settings_file_that_ready_kept' (3554340) panicked at crates/loom/src/spawn/session_files.rs:132:9:
+  left: (true, false)
+ right: (false, false)
+EXIT-mutants=0
+EXIT=0

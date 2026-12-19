@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=13547672KB min=2621440KB waited=3s at 2026-12-13T22:48:28.357Z
+OK   m189-worker-gate-result-drops-duration  exit=1  killed (rule-3 confirmed) by worker-run-gate-result-detail-and-manager-surface: x it carries a duration too -- {"ran":true,"passed":false,"reason":"build gate failed","opId":"c6e591ea-75bc-4e57-b281-4d7a57825e39","validatedHead":"  247s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

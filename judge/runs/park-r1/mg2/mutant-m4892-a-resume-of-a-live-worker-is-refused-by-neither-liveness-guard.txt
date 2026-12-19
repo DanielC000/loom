@@ -1,0 +1,14 @@
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+FAIL  worker-resume-guards-refuse-another-managers-worker-a-live-worker-a-merged-task-a-missing-worktree-a-missing-branch-and-a-claimed-task-and-change-nothing  worker_resume refuses a worker of another manager with not your worker, a live worker with already-live, a worker whose task merged with merged naming worker_revive, a worker whose worktree is gone, one whose branch is gone, and one whose task another live worker holds, each whole and with the worker, its wakes and its events exactly as before  (10 checks, 147024ms)
+        x a live worker: refused whole, and nothing changed -- expected [false,{"resumed":false,"refused":true,"reason":"already-live","message":"that worker is already live"},{"processState":"live","parked":false,"parkedWakeAt":null,"wakes":[],"events":[],"boots":1,"archived":false}] got [false,{"resumed":true,"workerSessionId":"9820c28b-3ee9-4a83-9847-615bb1968b21","engineSessionId":"be87a18a-3a72-4365-933c-6ce7e8ad7a62","taskId":"2db35a6e-7893-416e-b0f8-f8ea0afde4fb","branch":"loom/7ee670b728a7","worktreePath":"<home>\\AppData\\Local\\Temp\\lj-8xWQuc\\h-worktrees\\984fbc
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 10 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:22992) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] worker-resume-guards-refuse-another-managers-worker-a-live-worker-a-merged-task-a-missing-worktree-a-missing-branch-and-a-claimed-task-and-change-nothing: kept <home>\AppData\Local\Temp\judge-failures\worker-resume-guards-refuse-another-managers-worker-a-live-worker-a-merged-task--1796442098635.log
+
+EXIT=1

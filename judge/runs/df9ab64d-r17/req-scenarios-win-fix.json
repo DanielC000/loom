@@ -1,0 +1,15 @@
+{
+  "mode": "scenarios",
+  "oses": [
+    "windows"
+  ],
+  "target": "ts",
+  "scenarios": [
+    "merge-quarantine-identity-clear-of-a-latch-strands-the-foreign-orphan-holding-its-token-and-says-so-and-clearing-the-orphan-directly-lifts-it",
+    "merge-quarantine-clear-of-a-latch-no-orphan-references-reports-no-kept-latch-and-no-reason",
+    "merge-quarantine-project-clear-of-a-latch-strands-the-foreign-orphan-holding-its-token-and-says-so",
+    "merge-quarantine-project-clear-of-a-latch-no-orphan-references-reports-no-kept-latch-and-no-reason"
+  ],
+  "tag": "r17-fix-scenarios",
+  "retention_days": 7
+}

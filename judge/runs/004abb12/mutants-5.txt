@@ -1,0 +1,140 @@
+RAM-GATE FreePhysicalMemory=3195140KB min=524288KB waited=0s at 2026-12-06T08:03:29.571Z
+judgebox run, commit b659bfc81ca677ad23f3c2cce853f47f61be613a tree d50b81b2d8a1e7cd463763f4b6cef121d2bf5655 (card 004abb12, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 10791740 kB
+== control (unmutated): loom-store seed::tests  ran=47 failed=0
+== s07 the-operator-always-takes-the-lead-shape  file=crates/loom-store/src/seed/setup.rs  filter=seed::tests
+-  let (profile_name, prompt) = if dev {
++  let (profile_name, prompt) = if false {
+s07 KILLED ran=47 failed=3
+test seed::tests::a_dev_operator_on_the_assistant_prompt_is_not_refreshed_to_the_lead_text ... FAILED
+test seed::tests::a_fresh_dev_boot_seeds_the_setup_assistant_operator_and_no_lead_marker ... FAILED
+test seed::tests::the_legacy_operator_agent_is_renamed_only_when_it_runs_a_setup_role_profile ... FAILED
+thread 'seed::tests::a_dev_operator_on_the_assistant_prompt_is_not_refreshed_to_the_lead_text' (1210930) panicked at crates/loom-store/src/seed/tests.rs:422:5:
+  left: "Load your **/platform-lead** doctrine skill first — it is your operating manual (identity, the full platform tool surface, the safety posture, and your operating loop). This prompt adds only the specifics on top of it.\n\nYou are your workspace's **Platform** — a warm operator with full, hu
+ right: "Load your **/setup-assistant** doctrine skill first — it is your operating manual (your operator identity, the curated loom-setup tool surface, the confirm-first posture, and what you are NOT). This prompt adds only the specifics on top of it.\n\nYou are your workspace's **Platform** operat
+thread 'seed::tests::a_fresh_dev_boot_seeds_the_setup_assistant_operator_and_no_lead_marker' (1210936) panicked at crates/loom-store/src/seed/tests.rs:148:5:
+== s08 the-lead-marker-is-stamped-on-a-dev-install-too  file=crates/loom-store/src/seed/setup.rs  filter=seed::tests
+-          if !dev {
++          if true {
+s08 KILLED ran=47 failed=1
+test seed::tests::a_fresh_dev_boot_seeds_the_setup_assistant_operator_and_no_lead_marker ... FAILED
+test result: FAILED. 46 passed; 1 failed; 0 ignored; 0 measured; 618 filtered out; finished in 2.27s
+thread 'seed::tests::a_fresh_dev_boot_seeds_the_setup_assistant_operator_and_no_lead_marker' (1211339) panicked at crates/loom-store/src/seed/tests.rs:150:5:
+  left: Some("c72a3852-cb27-4edb-8290-18631aa33cf9")
+ right: None
+== s09 the-lead-marker-is-never-stamped  file=crates/loom-store/src/seed/setup.rs  filter=seed::tests
+-  meta::set(tx, LEAD_AGENT_MARKER, &agent.id)?;
++  let _ = &agent.id;
+s09 KILLED ran=47 failed=1
+test seed::tests::a_fresh_non_dev_boot_seeds_the_home_with_the_lead_operator_marker_and_checklist ... FAILED
+test result: FAILED. 46 passed; 1 failed; 0 ignored; 0 measured; 618 filtered out; finished in 2.25s
+thread 'seed::tests::a_fresh_non_dev_boot_seeds_the_home_with_the_lead_operator_marker_and_checklist' (1211732) panicked at crates/loom-store/src/seed/tests.rs:138:5:
+  left: None
+ right: Some("265fc00e-ea50-4ec7-9b75-6edf24d85d0c")
+== s10 the-home-marker-is-never-stamped  file=crates/loom-store/src/seed/homes.rs  filter=seed::tests
+-  meta::set(conn, marker_key, &project.id)
++  Ok(())
+s10 KILLED ran=47 failed=1
+test seed::tests::the_setup_home_is_not_seeded_again_whatever_became_of_it ... FAILED
+test result: FAILED. 46 passed; 1 failed; 0 ignored; 0 measured; 618 filtered out; finished in 2.17s
+thread 'seed::tests::the_setup_home_is_not_seeded_again_whatever_became_of_it' (1212153) panicked at crates/loom-store/src/seed/tests.rs:195:9:
+  left: ["project:Platform", "agent:Platform", "checklist:5"]
+ right: []
+== s11 the-setup-home-is-seeded-even-when-one-exists  file=crates/loom-store/src/seed/setup.rs  filter=seed::tests
+-  if setup_home(conn)?.is_some() {
++  if false {
+s11 KILLED ran=47 failed=4
+test seed::tests::an_archived_home_with_no_marker_counts_as_seeded_and_no_live_twin_is_minted ... FAILED
+test seed::tests::the_legacy_home_is_renamed_before_the_seed_so_no_twin_is_minted ... FAILED
+test seed::tests::the_setup_home_is_not_seeded_again_whatever_became_of_it ... FAILED
+thread 'seed::tests::an_archived_home_with_no_marker_counts_as_seeded_and_no_live_twin_is_minted' (1212526) panicked at crates/loom-store/src/seed/tests.rs:205:5:
+  left: ["project:Platform", "agent:Platform", "checklist:5"]
+ right: []
+thread 'seed::tests::the_legacy_home_is_renamed_before_the_seed_so_no_twin_is_minted' (1212536) panicked at crates/loom-store/src/seed/tests.rs:233:5:
+== s12 the-checklist-lands-in-the-wrong-column  file=crates/loom-store/src/seed/setup.rs  filter=seed::tests
+-  column_key_for_role(&columns, "defaultLanding")
++  column_key_for_role(&columns, "intake")
+s12 KILLED ran=47 failed=1
+test seed::tests::the_checklist_is_five_p2_cards_in_the_default_landing_column_in_order ... FAILED
+test result: FAILED. 46 passed; 1 failed; 0 ignored; 0 measured; 618 filtered out; finished in 2.22s
+thread 'seed::tests::the_checklist_is_five_p2_cards_in_the_default_landing_column_in_order' (1212912) panicked at crates/loom-store/src/seed/tests.rs:170:9:
+  left: ("Pick what you want to build", "inbox", 0.0, "p2", "Tell Platform your goal — a code repo to work on, a research/notes vault, or a personal project. It will translate that into a concrete first setup.", 1)
+ right: ("Pick what you want to build", "backlog", 0.0, "p2", "Tell Platform your goal — a code repo to work on, a research/notes vault, or a personal project. It will translate that into a concrete first setup.", 1)
+== s13 every-checklist-card-takes-position-zero  file=crates/loom-store/src/seed/setup.rs  filter=seed::tests
+-  &column, i, &project.created_at
++  &column, 0, &project.created_at
+s13 KILLED ran=47 failed=1
+test seed::tests::the_checklist_is_five_p2_cards_in_the_default_landing_column_in_order ... FAILED
+test result: FAILED. 46 passed; 1 failed; 0 ignored; 0 measured; 618 filtered out; finished in 2.29s
+thread 'seed::tests::the_checklist_is_five_p2_cards_in_the_default_landing_column_in_order' (1213284) panicked at crates/loom-store/src/seed/tests.rs:170:9:
+  left: ("Create your first project", "backlog", 0.0, "p2", "Have an existing repo or notes folder? Platform binds it. Starting from nothing? Platform initializes a fresh project (a git repo, or a plain vault for research/notes) for you.", 1)
+ right: ("Create your first project", "backlog", 1.0, "p2", "Have an existing repo or notes folder? Platform binds it. Starting from nothing? Platform initializes a fresh project (a git repo, or a plain vault for research/notes) for you.", 1)
+== s14 the-legacy-rename-ignores-the-setup-marker  file=crates/loom-store/src/seed/setup.rs  filter=seed::tests
+-  if meta::get(conn, SETUP_MARKER)?.is_some() {
++  if false {
+s14 KILLED ran=47 failed=1
+test seed::tests::the_legacy_home_rename_stops_once_the_setup_marker_exists ... FAILED
+test result: FAILED. 46 passed; 1 failed; 0 ignored; 0 measured; 618 filtered out; finished in 2.47s
+thread 'seed::tests::the_legacy_home_rename_stops_once_the_setup_marker_exists' (1213669) panicked at crates/loom-store/src/seed/tests.rs:242:5:
+  left: Some("Platform")
+ right: None
+== s15 the-legacy-rename-ignores-the-platform-marker  file=crates/loom-store/src/seed/setup.rs  filter=seed::tests
+-  if meta::get(conn, PLATFORM_MARKER)?.as_deref() == Some(home.id.as_str()) {
++  if false {
+s15 KILLED ran=47 failed=1
+test seed::tests::the_legacy_home_is_left_alone_when_platform_is_taken_it_is_the_platform_home_or_it_is_not_reserved_or_not_exact ... FAILED
+test result: FAILED. 46 passed; 1 failed; 0 ignored; 0 measured; 618 filtered out; finished in 2.83s
+thread 'seed::tests::the_legacy_home_is_left_alone_when_platform_is_taken_it_is_the_platform_home_or_it_is_not_reserved_or_not_exact' (1214906) panicked at crates/loom-store/src/seed/tests.rs:256:5:
+  left: Some("Platform")
+ right: None
+== s16 the-legacy-rename-ignores-a-taken-name  file=crates/loom-store/src/seed/setup.rs  filter=seed::tests
+-  || projects::has_reserved(conn, Some(current))? {
++  || false {
+s16 KILLED ran=47 failed=1
+test seed::tests::the_legacy_home_is_left_alone_when_platform_is_taken_it_is_the_platform_home_or_it_is_not_reserved_or_not_exact ... FAILED
+test result: FAILED. 46 passed; 1 failed; 0 ignored; 0 measured; 618 filtered out; finished in 2.74s
+thread 'seed::tests::the_legacy_home_is_left_alone_when_platform_is_taken_it_is_the_platform_home_or_it_is_not_reserved_or_not_exact' (1215837) panicked at crates/loom-store/src/seed/tests.rs:251:5:
+  left: Some("Platform")
+ right: None
+== s17 the-agent-rename-ignores-the-profile-role  file=crates/loom-store/src/seed/setup.rs  filter=seed::tests
+-  if crate::profiles::get(conn, profile_id)?.and_then(|p| p.role) != Some(SessionRole::Setup) {
++  if false {
+s17 KILLED ran=47 failed=1
+test seed::tests::the_legacy_operator_agent_is_renamed_only_when_it_runs_a_setup_role_profile ... FAILED
+test result: FAILED. 46 passed; 1 failed; 0 ignored; 0 measured; 618 filtered out; finished in 2.45s
+thread 'seed::tests::the_legacy_operator_agent_is_renamed_only_when_it_runs_a_setup_role_profile' (1216816) panicked at crates/loom-store/src/seed/tests.rs:294:5:
+  left: Some("Platform")
+ right: None
+== s18 the-name-sentinel-is-never-recorded  file=crates/loom-store/src/seed/homes.rs  filter=seed::tests
+-  meta::set(tx, &sentinel, &iso_now())
++  Ok(())
+s18 KILLED ran=47 failed=2
+test seed::tests::an_install_from_before_the_marker_pins_its_same_named_agent_once_and_never_adopts_a_later_one ... FAILED
+test seed::tests::the_sentinel_is_recorded_even_when_nothing_matched ... FAILED
+test result: FAILED. 45 passed; 2 failed; 0 ignored; 0 measured; 618 filtered out; finished in 2.43s
+thread 'seed::tests::an_install_from_before_the_marker_pins_its_same_named_agent_once_and_never_adopts_a_later_one' (1217443) panicked at crates/loom-store/src/seed/tests.rs:379:5:
+  left: None
+ right: Some(false)
+thread 'seed::tests::the_sentinel_is_recorded_even_when_nothing_matched' (1217485) panicked at crates/loom-store/src/seed/tests.rs:391:5:
+== s19 a-pre-marker-agent-is-never-pinned  file=crates/loom-store/src/seed/homes.rs  filter=seed::tests
+-  meta::set(tx, marker_key, &first.id)?;
++  let _ = &first.id;
+s19 KILLED ran=47 failed=1
+test seed::tests::an_install_from_before_the_marker_pins_its_same_named_agent_once_and_never_adopts_a_later_one ... FAILED
+test result: FAILED. 46 passed; 1 failed; 0 ignored; 0 measured; 618 filtered out; finished in 2.38s
+thread 'seed::tests::an_install_from_before_the_marker_pins_its_same_named_agent_once_and_never_adopts_a_later_one' (1218333) panicked at crates/loom-store/src/seed/tests.rs:377:5:
+  left: Some("Companion 2")
+ right: None
+== s20 a-standing-agent-is-seeded-on-every-boot  file=crates/loom-store/src/seed/setup.rs  filter=seed::tests
+-  if seeded_agent(conn, &home, marker)?.is_some() {
++  if false {
+s20 KILLED ran=47 failed=4
+test seed::tests::a_renamed_standing_agent_is_found_by_its_marker_so_no_second_copy_is_seeded ... FAILED
+test seed::tests::an_install_from_before_the_marker_pins_its_same_named_agent_once_and_never_adopts_a_later_one ... FAILED
+test seed::tests::the_standing_agents_are_not_seeded_twice_and_not_before_a_home_exists ... FAILED
+thread 'seed::tests::a_renamed_standing_agent_is_found_by_its_marker_so_no_second_copy_is_seeded' (1220365) panicked at crates/loom-store/src/seed/tests.rs:350:5:
+  left: Some("Workspace Auditor")
+ right: None
+thread 'seed::tests::an_install_from_before_the_marker_pins_its_same_named_agent_once_and_never_adopts_a_later_one' (1220374) panicked at crates/loom-store/src/seed/tests.rs:377:5:
+EXIT-mutants=0
+EXIT=0

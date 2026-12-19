@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m8110-stop-warns-for-ordinary-kickoffs",
+  "firstPass": "killed",
+  "scenario": "mcp-worker-stop-of-a-large-unconfirmed-kickoff-warns-and-still-stops-and-no-other-stop-warns",
+  "check": "(3) and carries no warning key at all -- {\"stopped\":true,\"kickoffConfirmPendingWarning\":\"this worker's turn-1 kickoff (772 chars) had not yet confirmed and was still inside its plausible confirm window (up to ~60s for a kickoff this size) wh",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(3) and carries no warning key at all -- {\"stopped\":true,\"kickoffConfirmPendingWarning\":\"this worker's turn-1 kickoff (772 chars) had not yet confirmed and was still inside its plausible confirm window (up to ~60s for a kickoff this size) wh",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(3) and carries no warning key at all -- {\"stopped\":true,\"kickoffConfirmPendingWarning\":\"this worker's turn-1 kickoff (772 chars) had not yet confirmed and was still inside its plausible confirm window (up to ~60s for a kickoff this size) wh",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "3a1dc23e226f1c71f605a1760766b7c6c5976c9e",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-17T10:34:07.711Z"
+ }
+]

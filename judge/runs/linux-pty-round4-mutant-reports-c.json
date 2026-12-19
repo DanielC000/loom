@@ -1,0 +1,178 @@
+[
+ {
+  "id": "m2231-resumed-worker-forgets-the-restricted-tools-flag",
+  "firstPass": "killed",
+  "scenario": "pty-restricted-tools-profile-removes-the-dangerous-native-tools-from-the-engine-and-the-flag-survives-resume-and-recycle",
+  "check": "the resumed worker is a resume of the same engine session and has the same disallowed list -- expected [true,[\"Agent\",\"Artifact\",\"AskUserQuestion\",\"Bash\",\"CronCreate\",\"CronDelete\",\"CronList\",\"Edit\",\"E",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the resumed worker is a resume of the same engine session and has the same disallowed list -- expected [true,[\"Agent\",\"Artifact\",\"AskUserQuestion\",\"Bash\",\"CronCreate\",\"CronDelete\",\"CronList\",\"Edit\",\"E",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the resumed worker is a resume of the same engine session and has the same disallowed list -- expected [true,[\"Agent\",\"Artifact\",\"AskUserQuestion\",\"Bash\",\"CronCreate\",\"CronDelete\",\"CronList\",\"Edit\",\"E",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "95c72233ad1e8f1a5fb40fa44e8d89fe406fdbae",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T08:50:42.087Z"
+ },
+ {
+  "id": "m2232-recycled-worker-forgets-the-restricted-tools-flag",
+  "firstPass": "killed",
+  "scenario": "pty-restricted-tools-profile-removes-the-dangerous-native-tools-from-the-engine-and-the-flag-survives-resume-and-recycle",
+  "check": "the successor of the restricted worker is restricted too -- expected [] got [\"Bash\",\"Edit\",\"Write\",\"NotebookEdit\",\"MultiEdit\",\"Task\",\"Agent\",\"WebFetch\",\"WebSearch\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the successor of the restricted worker is restricted too -- expected [] got [\"Bash\",\"Edit\",\"Write\",\"NotebookEdit\",\"MultiEdit\",\"Task\",\"Agent\",\"WebFetch\",\"WebSearch\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the successor of the restricted worker is restricted too -- expected [] got [\"Bash\",\"Edit\",\"Write\",\"NotebookEdit\",\"MultiEdit\",\"Task\",\"Agent\",\"WebFetch\",\"WebSearch\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "95c72233ad1e8f1a5fb40fa44e8d89fe406fdbae",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T08:50:42.087Z"
+ },
+ {
+  "id": "m2343-fork-row-forgets-the-restricted-tools-flag",
+  "firstPass": "killed",
+  "scenario": "pty-restricted-tools-profile-removes-the-dangerous-native-tools-from-the-engine-and-the-flag-survives-resume-and-recycle",
+  "check": "the fork is an engine fork that is restricted too, and its row says so -- expected [true,[],true] got [true,[],false]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the fork is an engine fork that is restricted too, and its row says so -- expected [true,[],true] got [true,[],false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the fork is an engine fork that is restricted too, and its row says so -- expected [true,[],true] got [true,[],false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "95c72233ad1e8f1a5fb40fa44e8d89fe406fdbae",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T08:50:42.087Z"
+ },
+ {
+  "id": "m2344-forked-engine-is-spawned-without-the-restricted-tools-disallow",
+  "firstPass": "killed",
+  "scenario": "pty-restricted-tools-profile-removes-the-dangerous-native-tools-from-the-engine-and-the-flag-survives-resume-and-recycle",
+  "check": "the fork is an engine fork that is restricted too, and its row says so -- expected [true,[],true] got [true,[\"Bash\",\"Edit\",\"Write\",\"NotebookEdit\",\"MultiEdit\",\"Task\",\"Agent\",\"WebFetch\",\"WebSearch\"],tru",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the fork is an engine fork that is restricted too, and its row says so -- expected [true,[],true] got [true,[\"Bash\",\"Edit\",\"Write\",\"NotebookEdit\",\"MultiEdit\",\"Task\",\"Agent\",\"WebFetch\",\"WebSearch\"],tru",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the fork is an engine fork that is restricted too, and its row says so -- expected [true,[],true] got [true,[\"Bash\",\"Edit\",\"Write\",\"NotebookEdit\",\"MultiEdit\",\"Task\",\"Agent\",\"WebFetch\",\"WebSearch\"],tru",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "95c72233ad1e8f1a5fb40fa44e8d89fe406fdbae",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T08:50:42.087Z"
+ }
+]

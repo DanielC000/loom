@@ -1,0 +1,6 @@
+[
+  {"id":"m7277","name":"git-optional-locks-var-is-missing","file":"crates/loom-engine/src/env.rs","old":"    set(&mut env, \"GIT_OPTIONAL_LOCKS\", \"0\");","new":"    set(&mut env, \"GIT_OPTIONAL_LOCKS_UNSET\", \"0\");","crate":"loom-engine","filter":"git_"},
+  {"id":"m7278","name":"git-optional-locks-set-after-the-session-env-merge","file":"crates/loom-engine/src/env.rs","old":"    with_loopback_no_proxy(&mut env);","new":"    set(&mut env, \"GIT_OPTIONAL_LOCKS\", \"0\");\n    with_loopback_no_proxy(&mut env);","crate":"loom-engine","filter":"git_"},
+  {"id":"m7279","name":"git-config-count-is-injected","file":"crates/loom-engine/src/env.rs","old":"    set(&mut env, \"GIT_OPTIONAL_LOCKS\", \"0\");","new":"    set(&mut env, \"GIT_OPTIONAL_LOCKS\", \"0\");\n    set(&mut env, \"GIT_CONFIG_COUNT\", \"1\");","crate":"loom-engine","filter":"git_"},
+  {"id":"m7280","name":"codex-session-env-loses-git-optional-locks","file":"crates/loom/src/spawn_env.rs","old":"    pin_daemon_values(&mut spawn.env, input);","new":"    pin_daemon_values(&mut spawn.env, input);\n    if input.harness == Harness::Codex {\n        remove_env_name(&mut spawn.env, \"GIT_OPTIONAL_LOCKS\", input.platform);\n    }","crate":"loom","filter":"spawn_env::tests::"}
+]

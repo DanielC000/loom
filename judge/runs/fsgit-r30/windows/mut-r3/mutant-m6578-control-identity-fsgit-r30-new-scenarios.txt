@@ -1,0 +1,27 @@
+judge: target=unset elements=2 daemon=C:\Program Files\nodejs\node.exe <home>\.loom-worktrees\c36e8691-44d8-44ae-91ed-1bae3c632b33\rust-port\79193176150c\packages\daemon\.judge-mutant-m6578-control-identity-fsgit-r30-new-scenarios\index.js
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+        > callSettled b1-fsgit-r30-batch-retry.mjs:18<-runner.mjs:280 merge_batch: went pending (op 43de4725-d081-4be8-8c77-ac46f2850f22) 12384ms
+PASS  merge-batch-answer-read-from-the-settle-note-when-its-gate-outlasts-the-inline-wait  a batch whose first gate run takes longer than the daemon's 12 s inline wait answers pending, and the verdict read from the manager's settle note for that op says both branches landed after the retry  (5 checks, 71671ms)
+        > callSettled b1-fsgit-r30-batch-retry.mjs:31<-runner.mjs:280 merge_batch: answered 8432ms
+PASS  merge-batch-retries-two-failing-files-together-in-one-retry-and-words-the-pass-for-both  a batch gate printing the failure line of two test files is retried for both together in one --only= retry, which passes and lands both branches with the two-file weaker-pass wording  (3 checks, 55278ms)
+        > callSettled b1-fsgit-r30-batch-retry.mjs:42<-runner.mjs:280 merge_batch: answered 11814ms
+PASS  merge-batch-words-a-failed-two-file-retry-as-ruling-out-the-rest-of-the-suite-only  a batch whose two-file retry fails too lands nothing and its warning rules out pollution from the rest of the suite only, never among the two retried files  (3 checks, 58771ms)
+        > callSettled b1-fsgit-r30-batch-retry.mjs:55<-runner.mjs:280 merge_batch: answered 8182ms
+PASS  merge-batch-words-a-passing-retry-of-a-file-killed-on-a-timeout-as-not-evidence-of-pollution  a batch gate whose output shows one file killed on a timeout, retried once and passing, lands both branches with the timeout wording, not the generic one  (4 checks, 55024ms)
+        > callSettled b1-fsgit-r30-batch-retry.mjs:68<-runner.mjs:280 merge_batch: answered 11241ms
+PASS  merge-batch-words-a-failed-retry-of-a-file-killed-on-a-timeout-as-host-contention  a batch gate whose output shows one file killed on a timeout, whose retry fails too, lands nothing and its warning says host contention, never the reproduces-in-isolation claim  (3 checks, 58019ms)
+        > callSettled b1-fsgit-r30-batch-retry.mjs:86<-runner.mjs:280 merge_batch: answered 11401ms
+PASS  merge-batch-retry-keeps-its-gate-slot-so-a-merge-queued-from-another-project-waits-behind-it  with one gate slot, a merge from a second project that queues while the batch's first gate run holds the slot is not admitted into the gap before the batch's retry: the retry runs first and the batch lands  (7 checks, 82595ms)
+PASS  boot-sweep-keeps-a-worker-landed-on-main-when-the-watermark-names-a-branch-that-was-deleted-and-files-the-withheld-event  after a restart, a worker whose trailer commit is on main keeps its worktree and card when the stored watermark names a deleted branch, and the sweep files one withheld event naming that branch, while another project's worker is finalized  (9 checks, 108033ms)
+PASS  boot-sweep-keeps-a-worker-landed-on-main-while-the-watermark-row-is-unreadable-and-finalizes-it-once-the-row-is-repaired  after a restart over a corrupt watermark row, a worker whose trailer commit is on main keeps its worktree and card and the sweep files a withheld event; after a second restart over a repaired row it is finalized  (6 checks, 113866ms)
+PASS  boot-sweep-finalizes-a-worker-landed-on-main-when-no-watermark-row-exists  after a restart over a daemon database whose watermark row for the project was removed while it was stopped, a worker whose trailer commit is on main is finalized and no withheld event is filed (m6577's absent-skip edit does not kill it: whether the row is back by the time of the sweep is not read)  (4 checks, 109819ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+9/9 scenarios green, 44 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:6428) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=0

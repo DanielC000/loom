@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=13620056KB min=2621440KB waited=3s at 2026-12-16T21:37:39.836Z
+BAD  m7616-remove-worktree-no-longer-unlocks-before-it-prunes-r41  exit=1  UNMUTATED-RED (first pass killed by forced-confirm-clears-the-admin-record-of-a-locked-dirty-worktree-and-a-plain-dirty-one-and-sweeps-an-unregistered-directory: x (locked) the admin record is gone, no ghost residue -- expected false got true)  364s
+
+0/1 mutants killed (rule-3 confirmed) [0 confirmed, 0 unconfirmed, 0 order-dependent, 1 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=1

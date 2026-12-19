@@ -1,0 +1,7 @@
+--- a/crates/loom/src/rate_limit/watcher.rs
++++ b/crates/loom/src/rate_limit/watcher.rs
+@@ -116,3 +116,3 @@
+         if let Some(until) = session.rate_limited_until.as_deref() {
+-            if reached(Some(until), now_ms) {
++            if !deadline_passed && reached(Some(until), now_ms) {
+                 self.resume(id, until, session.role.as_deref(), now_ms, raw_deadline).await?;

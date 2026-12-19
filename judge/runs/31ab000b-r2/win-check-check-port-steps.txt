@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=8841464KB min=2621440KB waited=0s at 2026-12-14T05:23:35.397Z
+(node:29256) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+judge/port-steps.json is out of date: run node judge/traceability/scenario-step.mjs
+EXIT=1

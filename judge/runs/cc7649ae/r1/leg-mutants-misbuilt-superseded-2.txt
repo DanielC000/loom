@@ -1,0 +1,342 @@
+RAM-GATE FreePhysicalMemory=1512100KB min=524288KB waited=1s at 2026-12-05T17:51:24.174Z
+# MemAvailable=11068148kB min=6815744kB
+# source sha (git get-tar-commit-id of the uploaded archive): 35143e0781e1b9e8836e4f5a9ab0f75012d93e77
+# leg: mutants  args: 
+# rustc 1.99.0 (b940084d7 2026-09-28)
+TREE BEFORE
+tree-hash-1 (sha1 of git ls-files -s): 89be02ed889f2369c4951eb0a6aee340e5ef6abc
+tree-hash-2 (sha256 of sorted per-file sha256 of crates/**/*.rs): 0f4d514f2272deb49a4ad090a65ddbdf8c665392e038b5a796f27e540c3aa077
+== control (unmutated): loom-gateway project_validate::probe  ran=6 failed=0
+== m01 a-git-dir-counts-as-a-work-tree  file=crates/loom-gateway/src/project_validate/probe.rs  filter=project_validate::probe
+-  out.trim() == "true"
++  !out.trim().is_empty()
+m01 MISBUILT error: test failed, to rerun pass `-p loom-gateway --lib`
+== m02 a-verbatim-volume-prefix-is-stripped  file=crates/loom-gateway/src/project_validate/probe.rs  filter=project_validate::probe
+-  Some(rest) if rest.as_bytes().get(1) == Some(&b':') => rest.to_owned(),
++  Some(rest) => rest.to_owned(),
+m02 MISBUILT error: test failed, to rerun pass `-p loom-gateway --lib`
+== control (unmutated): loom-gateway project_validate::paths  ran=8 failed=0
+== m03 a-dotdot-named-child-is-under  file=crates/loom-gateway/src/project_validate/paths.rs  filter=project_validate::paths
+-   && !rel.to_string_lossy().starts_with("..")
++  
+m03 MISBUILT error: test failed, to rerun pass `-p loom-gateway --lib`
+== m04 equal-paths-are-properly-under  file=crates/loom-gateway/src/project_validate/paths.rs  filter=project_validate::paths
+-  !rel.as_os_str().is_empty()
++  true
+m04 MISBUILT error: test failed, to rerun pass `-p loom-gateway --lib`
+== m05 an-nt-namespace-form-is-safe  file=crates/loom-gateway/src/project_validate/paths.rs  filter=project_validate::paths
+-  p.starts_with(r"\??\")
++  false
+m05 MISBUILT error: test failed, to rerun pass `-p loom-gateway --lib`
+== m06 the-missing-tail-is-joined-reversed  file=crates/loom-gateway/src/project_validate/paths.rs  filter=project_validate::paths
+-  for segment in tail.iter().rev() {
++  for segment in tail.iter() {
+m06 MISBUILT error: test failed, to rerun pass `-p loom-gateway --lib`
+== control (unmutated): loom-gateway project_validate::lists  ran=6 failed=0
+== m07 reference-repos-need-no-absolute-path  file=crates/loom-gateway/src/project_validate/lists.rs  filter=project_validate::lists
+-  if !node_is_absolute(p, WINDOWS) {
++  if false {
+m07 MISBUILT error: test failed, to rerun pass `-p loom-gateway --lib`
+== m08 reference-repos-need-no-git-repo  file=crates/loom-gateway/src/project_validate/lists.rs  filter=project_validate::lists
+-  if !probe.is_git_repo(p) {
++  if false {
+m08 MISBUILT error: test failed, to rerun pass `-p loom-gateway --lib`
+== m09 reference-repos-are-not-tilde-expanded  file=crates/loom-gateway/src/project_validate/lists.rs  filter=project_validate::lists
+-  entries.iter().map(|p| expand_tilde(p, host.home, WINDOWS)).collect()
++  entries.iter().map(|p| (*p).to_owned()).collect()
+m09 MISBUILT error: test failed, to rerun pass `-p loom-gateway --lib`
+== m10 a-blank-deny-glob-only-fails-when-empty  file=crates/loom-gateway/src/project_validate/lists.rs  filter=project_validate::lists
+-  js_trim(g).is_empty()
++  g.is_empty()
+m10 MISBUILT error: test failed, to rerun pass `-p loom-gateway --lib`
+== control (unmutated): loom-gateway project_validate::repos  ran=13 failed=0
+== m11 primary-is-an-allowed-registry-key  file=crates/loom-gateway/src/project_validate/repos.rs  filter=project_validate::repos
+-  if key == "primary" {
++  if false {
+m11 MISBUILT error: test failed, to rerun pass `-p loom-gateway --lib`
+== m12 any-characters-are-allowed-in-a-registry-key  file=crates/loom-gateway/src/project_validate/repos.rs  filter=project_validate::repos
+-  if !key_charset_ok(key) {
++  if false {
+m12 MISBUILT error: test failed, to rerun pass `-p loom-gateway --lib`
+== m13 dot-and-dotdot-are-allowed-keys  file=crates/loom-gateway/src/project_validate/repos.rs  filter=project_validate::repos
+-  if key == "." || key == ".." {
++  if false {
+m13 MISBUILT error: test failed, to rerun pass `-p loom-gateway --lib`
+== m14 a-stale-suffix-key-is-allowed  file=crates/loom-gateway/src/project_validate/repos.rs  filter=project_validate::repos
+-  if has_stale_aside_suffix(key) && !existing.contains(key) {
++  if false {
+m14 MISBUILT error: test failed, to rerun pass `-p loom-gateway --lib`
+== m15 a-stored-stale-suffix-key-is-refused-too  file=crates/loom-gateway/src/project_validate/repos.rs  filter=project_validate::repos
+-  has_stale_aside_suffix(key) && !existing.contains(key)
++  has_stale_aside_suffix(key)
+m15 MISBUILT error: test failed, to rerun pass `-p loom-gateway --lib`
+== m16 a-task-key-shape-is-allowed  file=crates/loom-gateway/src/project_validate/repos.rs  filter=project_validate::repos
+-  if is_task_key_shape(key) && !existing.contains(key) {
++  if false {
+m16 MISBUILT error: test failed, to rerun pass `-p loom-gateway --lib`
+== m17 a-duplicate-key-is-allowed  file=crates/loom-gateway/src/project_validate/repos.rs  filter=project_validate::repos
+-  if seen.contains(key) {
++  if false {
+m17 MISBUILT error: test failed, to rerun pass `-p loom-gateway --lib`
+== m18 case-folds-are-never-tracked  file=crates/loom-gateway/src/project_validate/repos.rs  filter=project_validate::repos
+-  None => folds.push((fold, key.to_owned())),
++  None => {}
+m18 MISBUILT error: test failed, to rerun pass `-p loom-gateway --lib`
+== m19 one-stored-key-exempts-a-case-pair  file=crates/loom-gateway/src/project_validate/repos.rs  filter=project_validate::repos
+-  existing.contains(key) && existing.contains(partner.as_str())
++  existing.contains(key) || existing.contains(partner.as_str())
+m19 MISBUILT error: test failed, to rerun pass `-p loom-gateway --lib`
+== m20 the-key-is-not-trimmed  file=crates/loom-gateway/src/project_validate/repos.rs  filter=project_validate::repos
+-  let key = js_trim(raw);
++  let key = raw;
+m20 MISBUILT error: test failed, to rerun pass `-p loom-gateway --lib`
+== m21 a-blank-path-is-accepted  file=crates/loom-gateway/src/project_validate/repos.rs  filter=project_validate::repos
+-  non_blank(field(raw, "path"))
++  field(raw, "path").and_then(Value::as_str)
+m21 MISBUILT error: test failed, to rerun pass `-p loom-gateway --lib`
+== m22 a-relative-registry-path-is-accepted  file=crates/loom-gateway/src/project_validate/repos.rs  filter=project_validate::repos
+-  if !node_is_absolute(&expanded, WINDOWS) {
++  if false {
+m22 MISBUILT error: test failed, to rerun pass `-p loom-gateway --lib`
+== m23 a-registry-path-needs-no-git-repo  file=crates/loom-gateway/src/project_validate/repos.rs  filter=project_validate::repos
+-  if !probe.is_git_repo(&expanded) {
++  if false {
+m23 MISBUILT error: test failed, to rerun pass `-p loom-gateway --lib`
+== m24 a-registry-path-may-alias-the-primary-repo  file=crates/loom-gateway/src/project_validate/repos.rs  filter=project_validate::repos
+-  if path_key == repo_key {
++  if false {
+m24 MISBUILT error: test failed, to rerun pass `-p loom-gateway --lib`
+== m25 a-registry-path-may-alias-the-vault  file=crates/loom-gateway/src/project_validate/repos.rs  filter=project_validate::repos
+-  if !vault_key.is_empty() && path_key == vault_key {
++  if false {
+m25 MISBUILT error: test failed, to rerun pass `-p loom-gateway --lib`
+== m26 two-entries-may-share-a-path  file=crates/loom-gateway/src/project_validate/repos.rs  filter=project_validate::repos
+-  if seen_paths.contains(&path_key) {
++  if false {
+m26 MISBUILT error: test failed, to rerun pass `-p loom-gateway --lib`
+== m27 a-blank-gate-command-is-accepted  file=crates/loom-gateway/src/project_validate/repos.rs  filter=project_validate::repos
+-  let Some(text) = non_blank(Some(raw)) else {
++  let Some(text) = raw.as_str() else {
+m27 MISBUILT error: test failed, to rerun pass `-p loom-gateway --lib`
+== m28 an-and-only-command-is-accepted  file=crates/loom-gateway/src/project_validate/repos.rs  filter=project_validate::repos
+-  if split_gate_steps(text).is_empty() {
++  if false {
+m28 MISBUILT error: test failed, to rerun pass `-p loom-gateway --lib`
+== m29 a-state-only-step-draws-no-warning  file=crates/loom-gateway/src/project_validate/repos.rs  filter=project_validate::repos
+-  if let Some(w) = gate_state_only_step_warning(text) {
++  if let Some(w) = None::<String> {
+m29 MISBUILT error: test failed, to rerun pass `-p loom-gateway --lib`
+== m30 a-non-boolean-no-gate-is-dropped  file=crates/loom-gateway/src/project_validate/repos.rs  filter=project_validate::repos
+-  Some(_) => return Err(format!("repos entry \"{key}\" noGateByDesign must be a boolean when given")),
++  Some(_) => None,
+m30 MISBUILT error: test failed, to rerun pass `-p loom-gateway --lib`
+== m31 the-stored-path-is-the-typed-one  file=crates/loom-gateway/src/project_validate/repos.rs  filter=project_validate::repos
+-  entry.insert("path".into(), Value::String(canonical));
++  entry.insert("path".into(), Value::String(expanded.clone()));
+m31 MISBUILT error: test failed, to rerun pass `-p loom-gateway --lib`
+== m32 the-key-set-is-never-filled  file=crates/loom-gateway/src/project_validate/repos.rs  filter=project_validate::repos
+-  seen_keys.insert(key.clone());
++  let _ = &seen_keys;
+m32 MISBUILT error: test failed, to rerun pass `-p loom-gateway --lib`
+== m33 the-diff-sorts-by-bytes  file=crates/loom-gateway/src/project_validate/repos.rs  filter=project_validate::repos
+-  keys.sort_by(|a, b| a.encode_utf16().cmp(b.encode_utf16()));
++  keys.sort();
+m33 MISBUILT error: test failed, to rerun pass `-p loom-gateway --lib`
+== m34 a-changed-entry-is-not-an-update  file=crates/loom-gateway/src/project_validate/repos.rs  filter=project_validate::repos
+-  prior.to_string() != entry.to_string()
++  false
+m34 MISBUILT error: test failed, to rerun pass `-p loom-gateway --lib`
+== m35 a-dropped-key-is-not-removed  file=crates/loom-gateway/src/project_validate/repos.rs  filter=project_validate::repos
+-  !a.iter().any(|(ak, _)| ak == k)
++  a.iter().any(|(ak, _)| ak == k)
+m35 MISBUILT error: test failed, to rerun pass `-p loom-gateway --lib`
+== control (unmutated): loom-gateway project_validate::vault_path  ran=16 failed=0
+== m36 a-relative-vault-path-is-accepted  file=crates/loom-gateway/src/project_validate/vault_path.rs  filter=project_validate::vault_path
+-  if !node_is_absolute(&expanded, WINDOWS) {
++  if false {
+m36 MISBUILT error: test failed, to rerun pass `-p loom-gateway --lib`
+== m37 a-vault-equal-to-a-repo-is-allowed  file=crates/loom-gateway/src/project_validate/vault_path.rs  filter=project_validate::vault_path
+-  if candidate_key == repo_key {
++  if false {
+m37 MISBUILT error: test failed, to rerun pass `-p loom-gateway --lib`
+== m38 a-vault-inside-a-repo-is-allowed  file=crates/loom-gateway/src/project_validate/vault_path.rs  filter=project_validate::vault_path
+-  if is_properly_under(&candidate_key, &repo_key) {
++  if false {
+m38 MISBUILT error: test failed, to rerun pass `-p loom-gateway --lib`
+== m39 a-vault-around-a-repo-is-allowed  file=crates/loom-gateway/src/project_validate/vault_path.rs  filter=project_validate::vault_path
+-  if is_properly_under(&repo_key, &candidate_key) {
++  if false {
+m39 MISBUILT error: test failed, to rerun pass `-p loom-gateway --lib`
+== m40 a-vault-inside-another-projects-repo-is-allowed  file=crates/loom-gateway/src/project_validate/vault_path.rs  filter=project_validate::vault_path
+-  if !equal && !is_properly_under(&candidate_key, &repo_key) {
++  if !equal {
+m40 MISBUILT error: test failed, to rerun pass `-p loom-gateway --lib`
+== m41 an-unchanged-stored-vault-is-re-judged  file=crates/loom-gateway/src/project_validate/vault_path.rs  filter=project_validate::vault_path
+-  if foreign.stored_vault_path.as_deref().is_some_and(|s| canonically_paired(probe, candidate, s)) {
++  if false {
+m41 MISBUILT error: test failed, to rerun pass `-p loom-gateway --lib`
+== m42 a-shared-root-never-exempts-a-foreign-repo  file=crates/loom-gateway/src/project_validate/vault_path.rs  filter=project_validate::vault_path
+-  if exempt {
++  if false {
+m42 MISBUILT error: test failed, to rerun pass `-p loom-gateway --lib`
+== m43 a-repo-around-another-projects-vault-is-allowed  file=crates/loom-gateway/src/project_validate/vault_path.rs  filter=project_validate::vault_path
+-  if !equal && !is_properly_under(&vault_key, &repo_key) {
++  if !equal {
+m43 MISBUILT error: test failed, to rerun pass `-p loom-gateway --lib`
+== m44 a-stored-repo-path-is-re-judged  file=crates/loom-gateway/src/project_validate/vault_path.rs  filter=project_validate::vault_path
+-  foreign.stored_repo_paths.iter().any(|s| canonically_paired(probe, repo_path, s))
++  false
+m44 MISBUILT error: test failed, to rerun pass `-p loom-gateway --lib`
+== m45 a-shared-root-never-exempts-a-repo-over-a-vault  file=crates/loom-gateway/src/project_validate/vault_path.rs  filter=project_validate::vault_path
+-  if exempt_by_shared_root(probe, repo_path, &repo_key, foreign).0 {
++  if false {
+m45 MISBUILT error: test failed, to rerun pass `-p loom-gateway --lib`
+== m46 an-intentional-pairing-is-judged-like-an-alias  file=crates/loom-gateway/src/project_validate/vault_path.rs  filter=project_validate::vault_path
+-  if !(pairing_intentional && paired) && probe.is_git_repo(triple.repo_path) {
++  if probe.is_git_repo(triple.repo_path) {
+m46 MISBUILT error: test failed, to rerun pass `-p loom-gateway --lib`
+== m47 a-non-repo-primary-is-a-containment-subject  file=crates/loom-gateway/src/project_validate/vault_path.rs  filter=project_validate::vault_path
+-  !(pairing_intentional && paired) && probe.is_git_repo(triple.repo_path)
++  !(pairing_intentional && paired)
+m47 MISBUILT error: test failed, to rerun pass `-p loom-gateway --lib`
+== m48 registry-paths-are-not-containment-subjects  file=crates/loom-gateway/src/project_validate/vault_path.rs  filter=project_validate::vault_path
+-  repo_paths.extend(triple.repos.iter().cloned());
++  let _ = &repo_paths;
+m48 MISBUILT error: test failed, to rerun pass `-p loom-gateway --lib`
+== m49 the-foreign-repo-check-of-the-vault-is-skipped  file=crates/loom-gateway/src/project_validate/vault_path.rs  filter=project_validate::vault_path
+-  check_vault_foreign_repo_containment(probe, triple.vault_path, foreign)?;
++  let _ = foreign;
+m49 MISBUILT error: test failed, to rerun pass `-p loom-gateway --lib`
+== m50 the-foreign-vault-check-of-the-repos-is-skipped  file=crates/loom-gateway/src/project_validate/vault_path.rs  filter=project_validate::vault_path
+-  check_repo_foreign_vault_containment(probe, &all_repos(), foreign)
+}
++  Ok(())
+}
+m50 BAD-SPEC old occurs 0 times
+== m51 no-vault-skips-the-foreign-vault-check  file=crates/loom-gateway/src/project_validate/vault_path.rs  filter=project_validate::vault_path
+-  return foreign.map_or(Ok(()), |f| check_repo_foreign_vault_containment(probe, &all_repos(), f));
++  return Ok(());
+m51 MISBUILT error: test failed, to rerun pass `-p loom-gateway --lib`
+== m52 a-vault-only-project-may-unbind-its-vault  file=crates/loom-gateway/src/project_validate/vault_path.rs  filter=project_validate::vault_path
+-  if project.vault_only {
+            return Err("cannot unbind
++  if false {
+            return Err("cannot unbind
+m52 BAD-SPEC old occurs 0 times
+== m53 an-unpairing-repo-rebind-keeps-the-vault-only-fact  file=crates/loom-gateway/src/project_validate/vault_path.rs  filter=project_validate::vault_path
+-  return Ok(Some(false));
++  return Ok(None);
+m53 MISBUILT error: test failed, to rerun pass `-p loom-gateway --lib`
+== m54 a-paired-move-is-refused-like-an-unpairing-one  file=crates/loom-gateway/src/project_validate/vault_path.rs  filter=project_validate::vault_path
+-  if canonically_paired(probe, repo, vault) {
++  if false {
+m54 MISBUILT error: test failed, to rerun pass `-p loom-gateway --lib`
+== control (unmutated): loom-gateway project_validate::rebind  ran=10 failed=0
+== m55 a-reserved-project-may-be-rebound-without-a-human  file=crates/loom-gateway/src/project_validate/rebind.rs  filter=project_validate::rebind
+-  if input.project.is_some_and(|p| p.reserved) && !input.human_authorized {
++  if false {
+m55 MISBUILT error: test failed, to rerun pass `-p loom-gateway --lib`
+== m56 a-rebind-needs-no-git-repo  file=crates/loom-gateway/src/project_validate/rebind.rs  filter=project_validate::rebind
+-  if !probe.is_git_repo(repo_path) {
++  if false {
+m56 MISBUILT error: test failed, to rerun pass `-p loom-gateway --lib`
+== m57 a-live-manager-never-blocks-a-barred-target  file=crates/loom-gateway/src/project_validate/rebind.rs  filter=project_validate::rebind
+-  && !input.live_managers.is_empty() {
++  && false {
+m57 MISBUILT error: test failed, to rerun pass `-p loom-gateway --lib`
+== m58 an-ancestor-of-the-home-is-not-barred  file=crates/loom-gateway/src/project_validate/rebind.rs  filter=project_validate::rebind
+-  real_home == real_dir || real_home.starts_with(&format!("{real_dir}/"))
++  real_home == real_dir
+m58 MISBUILT error: test failed, to rerun pass `-p loom-gateway --lib`
+== m59 a-live-worktree-session-never-blocks  file=crates/loom-gateway/src/project_validate/rebind.rs  filter=project_validate::rebind
+-  if live.is_empty() {
++  if true {
+m59 MISBUILT error: test failed, to rerun pass `-p loom-gateway --lib`
+== m60 a-reserved-project-is-not-barred  file=crates/loom-gateway/src/project_validate/rebind.rs  filter=project_validate::rebind
+-  reserved || is_loom_home_or_ancestor(
++  is_loom_home_or_ancestor(
+m60 MISBUILT error: test failed, to rerun pass `-p loom-gateway --lib`
+== control (unmutated): loom-gateway project_validate::create  ran=7 failed=0
+== m61 only-a-literal-true-sets-no-gate  file=crates/loom-gateway/src/project_validate/create.rs  filter=project_validate::create
+-  raw.no_gate_by_design == Some(&Value::Bool(true))
++  raw.no_gate_by_design.is_some()
+m61 MISBUILT error: test failed, to rerun pass `-p loom-gateway --lib`
+== m62 no-default-deny-globs  file=crates/loom-gateway/src/project_validate/create.rs  filter=project_validate::create
+-  DEFAULT_DENY_GLOBS.iter().map(|g| (*g).to_owned()).collect()
++  Vec::new()
+m62 MISBUILT error: test failed, to rerun pass `-p loom-gateway --lib`
+== m63 a-config-error-has-no-prefix  file=crates/loom-gateway/src/project_validate/create.rs  filter=project_validate::create
+-  ctx.env).map_err(|e| format!("invalid config: {e}"))
++  ctx.env).map_err(|e| e)
+m63 MISBUILT error: test failed, to rerun pass `-p loom-gateway --lib`
+== m64 card-policy-ids-are-not-resolved  file=crates/loom-gateway/src/project_validate/create.rs  filter=project_validate::create
+-  resolve_written_card_policy_ids(&config, &[], &Value::Null).map_err(|e| format!("invalid config: {e}"))?
++  config
+m64 MISBUILT error: test failed, to rerun pass `-p loom-gateway --lib`
+== m65 the-triple-check-is-skipped  file=crates/loom-gateway/src/project_validate/create.rs  filter=project_validate::create
+-  check_vault_repo_triple_containment(probe, &triple, ctx.pairing_is_intentional, Some(ctx.foreign))?;
++  let _ = &triple;
+m65 MISBUILT error: test failed, to rerun pass `-p loom-gateway --lib`
+== m66 reference-repos-are-not-validated  file=crates/loom-gateway/src/project_validate/create.rs  filter=project_validate::create
+-  raw.reference_repos.map_or(Ok(Vec::new()), |v| validate_reference_repos(v, ctx.host, probe))?
++  Vec::new()
+m66 MISBUILT error: test failed, to rerun pass `-p loom-gateway --lib`
+== m67 registry-warnings-are-dropped  file=crates/loom-gateway/src/project_validate/create.rs  filter=project_validate::create
+-  let warning = (!registry.warnings.is_empty()).then(|| registry.warnings.join(" | "));
++  let warning = None;
+m67 MISBUILT error: test failed, to rerun pass `-p loom-gateway --lib`
+== control (unmutated): loom-gateway project_validate::foreign  ran=3 failed=0
+== m68 a-reserved-home-is-foreign  file=crates/loom-gateway/src/project_validate/foreign.rs  filter=project_validate::foreign
+-  .filter(|p| !p.reserved && Some(p.id.as_str()) != exclude)
++  .filter(|p| Some(p.id.as_str()) != exclude)
+m68 MISBUILT error: test failed, to rerun pass `-p loom-gateway --lib`
+== m69 the-written-project-is-foreign-to-itself  file=crates/loom-gateway/src/project_validate/foreign.rs  filter=project_validate::foreign
+-  .filter(|p| !p.reserved && Some(p.id.as_str()) != exclude)
++  .filter(|p| !p.reserved)
+m69 MISBUILT error: test failed, to rerun pass `-p loom-gateway --lib`
+== m70 an-empty-stored-vault-is-a-path  file=crates/loom-gateway/src/project_validate/foreign.rs  filter=project_validate::foreign
+-  (!own.vault_path.is_empty()).then(|| own.vault_path.clone())
++  Some(own.vault_path.clone())
+m70 MISBUILT error: test failed, to rerun pass `-p loom-gateway --lib`
+== m71 an-empty-path-is-listed  file=crates/loom-gateway/src/project_validate/foreign.rs  filter=project_validate::foreign
+-  if !path.is_empty() && !into.iter().any(|p| p == path) {
++  if !into.iter().any(|p| p == path) {
+m71 MISBUILT error: test failed, to rerun pass `-p loom-gateway --lib`
+== control (unmutated): loom-gateway project_validate::prompt_lint  ran=6 failed=0
+== m72 a-name-matches-inside-a-longer-segment-before-it  file=crates/loom-gateway/src/project_validate/prompt_lint.rs  filter=project_validate::prompt_lint
+-  before.is_none_or(|c| c == '/' || is_line_end(c))
++  true
+m72 MISBUILT error: test failed, to rerun pass `-p loom-gateway --lib`
+== m73 a-name-matches-inside-a-longer-segment-after-it  file=crates/loom-gateway/src/project_validate/prompt_lint.rs  filter=project_validate::prompt_lint
+-  after.is_none_or(|c| c == '/' || is_line_end(c))
++  true
+m73 MISBUILT error: test failed, to rerun pass `-p loom-gateway --lib`
+== m74 pickup-has-no-word-boundary  file=crates/loom-gateway/src/project_validate/prompt_lint.rs  filter=project_validate::prompt_lint
+-  after.chars().next().is_some_and(is_word) != name_ends_word
++  true
+m74 MISBUILT error: test failed, to rerun pass `-p loom-gateway --lib`
+== m75 pickup-needs-no-space  file=crates/loom-gateway/src/project_validate/prompt_lint.rs  filter=project_validate::prompt_lint
+-  (1..=spaces).any(
++  (0..=spaces).any(
+m75 MISBUILT error: test failed, to rerun pass `-p loom-gateway --lib`
+== m76 an-empty-old-value-counts-as-changed  file=crates/loom-gateway/src/project_validate/prompt_lint.rs  filter=project_validate::prompt_lint
+-  !old.is_empty() && n != old
++  n != old
+m76 MISBUILT error: test failed, to rerun pass `-p loom-gateway --lib`
+== m77 paths-are-compared-without-slash-normalising  file=crates/loom-gateway/src/project_validate/prompt_lint.rs  filter=project_validate::prompt_lint
+-  to_slashes(prompt).contains(&to_slashes(old_path))
++  prompt.contains(old_path)
+m77 MISBUILT error: test failed, to rerun pass `-p loom-gateway --lib`
+== control (unmutated): loom-contract worktree_keys  ran=2 failed=0
+== m78 a-task-key-is-any-length-from-twelve  file=crates/loom-contract/src/worktree_keys.rs  filter=worktree_keys
+-  key.len() == 12 &&
++  key.len() >= 12 &&
+m78 MISBUILT error: test failed, to rerun pass `-p loom-contract --lib`
+== m79 a-stale-suffix-needs-no-digits  file=crates/loom-contract/src/worktree_keys.rs  filter=worktree_keys
+-  !digits.is_empty() && 
++  
+m79 MISBUILT error: test failed, to rerun pass `-p loom-contract --lib`
+TREE AFTER
+tree-hash-1 (sha1 of git ls-files -s): 89be02ed889f2369c4951eb0a6aee340e5ef6abc
+tree-hash-2 (sha256 of sorted per-file sha256 of crates/**/*.rs): 0f4d514f2272deb49a4ad090a65ddbdf8c665392e038b5a796f27e540c3aa077
+EXIT=0

@@ -1,0 +1,14 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  db-reconcile-a-landing-found-for-one-row-in-a-boot-is-not-finished-again-for-a-second-row-sharing-its-branch  two stopped session rows share one worktree and branch whose squash landed while the daemon was down: the boot files one merge_done, for the row it visits first, and none for the other  (6 checks, 54474ms)
+        x (Pass A) exactly one merge_done is filed for the two rows, and it is the first-visited row's (the one active last) -- expected [1,"349da9cd-0c37-4957-8c0a-7968739d0951"] got [2,"349da9cd-0c37-4957-8c0a-7968739d0951-second"]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 6 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:6876) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] db-reconcile-a-landing-found-for-one-row-in-a-boot-is-not-finished-again-for-a-second-row-sharing-its-branch: kept <home>\AppData\Local\Temp\judge-failures\db-reconcile-a-landing-found-for-one-row-in-a-boot-is-not-finished-again-for-a-s-1796285504680.log
+
+EXIT=1

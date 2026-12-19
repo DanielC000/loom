@@ -1,0 +1,16 @@
+diff --git a/crates/loom-store/src/stale_generation.rs b/crates/loom-store/src/stale_generation.rs
+index ca9e5b59f..44a24eba5 100644
+--- a/crates/loom-store/src/stale_generation.rs
++++ b/crates/loom-store/src/stale_generation.rs
+@@ -282,7 +282,10 @@ impl Store {
+         ctx: StaleContext,
+         reason: String,
+     ) -> Result<StaleGenerationUnresolved, StoreError> {
+-        self.call(move |conn| record_watermark(conn, &session_id, &ctx, &reason)).await
++        let rows = self.call(meta_blob::load::<StaleGenerationUnresolved>).await?;
++        let (next, row) = with_watermark_sighting(rows, &session_id, &ctx, &reason, &iso_now());
++        self.call(move |conn| meta_blob::store(conn, &next)).await?;
++        Ok(row)
+     }
+ 
+     /// Marks the content check escalated. True only for the one call that flipped it, so exactly one caller sends the nudge. False when the session

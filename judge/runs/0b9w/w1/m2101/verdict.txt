@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=13586136KB min=2621440KB waited=3s at 2026-12-13T22:48:31.880Z
+OK   m2101-a-resume-of-a-worker-without-a-project-lifts-the-retirement  exit=1  killed (rule-3 confirmed) by db-a-resume-that-throws-does-not-lift-a-workers-retirement-and-a-resume-that-succeeds-does: x the resume that found no project filed no retirement lift and the worker stays archived -- expected [0,"string"] got [1,"string"]  253s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

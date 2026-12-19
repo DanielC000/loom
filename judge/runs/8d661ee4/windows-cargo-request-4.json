@@ -1,0 +1,20 @@
+{
+  "mode": "cargo",
+  "oses": ["windows", "linux"],
+  "packages": ["loom"],
+  "testFilter": [
+    "whose_record_cannot_be_written_answers_not_dispatched",
+    "whose_nudge_could_not_even_be_recorded_keeps_its_marker",
+    "a_watcher_read_never_sees_an_intended_stop_exited",
+    "an_exit_between_the_draining_cancel_and_end_all"
+  ],
+  "expectTests": [
+    "resume::tests::durable_nudge::a_nudge_to_a_session_that_is_not_running_whose_record_cannot_be_written_answers_not_dispatched",
+    "a_halted_recovered_lineage_whose_nudge_could_not_even_be_recorded_keeps_its_marker",
+    "resume::tests::crash_episode::a_watcher_read_never_sees_an_intended_stop_exited_with_its_episode_still_open",
+    "resume::tests::crash_episode::an_exit_between_the_draining_cancel_and_end_all_is_the_daemons_own_and_files_no_death"
+  ],
+  "expectOses": ["windows", "linux"],
+  "tag": "8d661ee4-cargo-4",
+  "retention_days": 7
+}

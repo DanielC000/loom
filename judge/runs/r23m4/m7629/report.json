@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7629-context-watcher-ignores-a-nudge-held-for-the-next-turn-r23",
+  "firstPass": "killed",
+  "scenario": "db-context-watcher-stamps-and-counts-a-nudge-held-for-a-busy-manager-and-delivers-it-when-the-turn-ends",
+  "check": "the held nudge is stamped and counted once, the manager is still busy and no nudge has reached its stdin -- expected [1,true,0] got [1,true,8]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the held nudge is stamped and counted once, the manager is still busy and no nudge has reached its stdin -- expected [1,true,0] got [1,true,7]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the held nudge is stamped and counted once, the manager is still busy and no nudge has reached its stdin -- expected [1,true,0] got [1,true,8]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "c4573686232f836abbeaa4500ea7c69fef156d1a",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-17T00:23:10.491Z"
+ }
+]

@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m8057-remote-listener-requests-are-not-marked-remote",
+  "firstPass": "killed",
+  "scenario": "rest-remote-listener-is-a-separate-tls-server-whose-every-request-is-remote-class",
+  "check": "(A) a loopback peer on the remote port without a token is refused with the token-required body -- expected [401,{\"error\":\"unauthorized\",\"code\":\"gateway-token-required\",\"hint\":\"This remote request needs a gateway token: send it as `Authorization: Bearer <token>`.\"}] got [200,{\"version\":\"0.32.0\"}]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(A) a loopback peer on the remote port without a token is refused with the token-required body -- expected [401,{\"error\":\"unauthorized\",\"code\":\"gateway-token-required\",\"hint\":\"This remote request needs a gateway token: send it as `Authorization: Bearer <token>`.\"}] got [200,{\"version\":\"0.32.0\"}]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(A) a loopback peer on the remote port without a token is refused with the token-required body -- expected [401,{\"error\":\"unauthorized\",\"code\":\"gateway-token-required\",\"hint\":\"This remote request needs a gateway token: send it as `Authorization: Bearer <token>`.\"}] got [200,{\"version\":\"0.32.0\"}]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "8d40915cde7b633b992e92a7e3c048b520ee707b",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-17T09:42:26.791Z"
+ }
+]

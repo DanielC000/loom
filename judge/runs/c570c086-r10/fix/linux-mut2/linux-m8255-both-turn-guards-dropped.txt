@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=9036464KB min=2621440KB waited=0s at 2026-12-17T12:21:19.608Z
+OK   m8255-both-turn-guards-dropped  exit=1  killed (rule-3 confirmed) by mcp-large-size-with-a-started-first-turn-reads-no-pending-field-and-no-stop-warning-and-the-size-outlives-the-stop: x (1) worker_list reads no pending field while the size is large -- expected null got {"composerDirtyLen":12569,"windowMs":105690,"sinceMs":37011}  336s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

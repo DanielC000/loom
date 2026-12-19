@@ -1,0 +1,11 @@
+node v22.16.0 (Windows host), node judge/runs/e77c8572/dir-at-lock.mjs
+win32 openSync(wx) on dir: throws EEXIST
+win32 statSync(bigint) on dir: ok isDirectory=true ino!=0=true
+win32 readFileSync on dir: throws EISDIR
+win32 renameSync dir aside: ok
+win32 statSync(aside): ok true
+win32 rmSync(aside,{force:true}) on dir: throws ERR_FS_EISDIR
+win32 aside still exists after rmSync: true
+win32 linkSync(dir): throws EPERM
+win32 unlinkSync on dir: throws EPERM
+win32 rmdirSync on empty dir: ok

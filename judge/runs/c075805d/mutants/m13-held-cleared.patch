@@ -1,0 +1,13 @@
+diff --git a/crates/loom-engine/src/claude_usage.rs b/crates/loom-engine/src/claude_usage.rs
+index 122ec8746..d56fdbf93 100644
+--- a/crates/loom-engine/src/claude_usage.rs
++++ b/crates/loom-engine/src/claude_usage.rs
+@@ -162,7 +162,7 @@ impl ClaudeUsageFile {
+         let _write = WRITE_LOCK.lock().unwrap_or_else(PoisonError::into_inner);
+         let reason = match self.read() {
+             Snapshot::Missing => ClearReason::NoRecord,
+-            Snapshot::Held(_) => ClearReason::Held,
++            Snapshot::Held(_) => ClearReason::ResetPassed,
+             Snapshot::Text(text) => resolve_clear(&text, now_ms, parked_cap_at, window_ms),
+         };
+         if reason.clears() {

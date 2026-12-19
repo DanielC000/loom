@@ -1,0 +1,134 @@
+[
+ {
+  "id": "m3296-a-boot-alert-is-never-filed",
+  "firstPass": "killed",
+  "scenario": "db-mainline-boot-alert-is-filed-once-per-move-across-restarts-and-a-different-move-files-again",
+  "check": "the first boot after the move files one high alert from the watermark to the new tip -- expected [1,\"high\",\"8b6793e508fb46cb57121de25a61bd15530a9c56\",\"19a5a90a3c97678849c0ccfbb86329a89b460fe5\"] got [0",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the first boot after the move files one high alert from the watermark to the new tip -- expected [1,\"high\",\"c1d00c83f083c2c5d161d6e3b7baa307f8a6c719\",\"7d58fa2e6de9ef082132fdd2527e9dc32de439f3\"] got [0",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the first boot after the move files one high alert from the watermark to the new tip -- expected [1,\"high\",\"63325e080f07987831e27cdf043fc85db2dd80c9\",\"f50c41556ce5baf45164f38182e3fee8e338df58\"] got [0",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "a9ff0405cfc73475edf396da591a940d3b718d81",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T15:57:21.217Z"
+ },
+ {
+  "id": "m3301-a-rebind-event-is-always-high",
+  "firstPass": "killed",
+  "scenario": "db-mainline-rebind-of-the-repo-path-resets-the-baseline-and-files-one-audit-event-and-a-no-op-rebind-does-not",
+  "check": "the rebind deletes the watermark and files one low rebind event naming both paths -- expected [null,1,\"low\",\"rebind\",true,\"primary\",\"/tmp/ljr-jf97Ds/\",\"/tmp/ljr-T76Ubd\"] got [null,1,\"high\",\"rebind\",tr",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the rebind deletes the watermark and files one low rebind event naming both paths -- expected [null,1,\"low\",\"rebind\",true,\"primary\",\"/tmp/ljr-5xYzYF/\",\"/tmp/ljr-c3k15e\"] got [null,1,\"high\",\"rebind\",tr",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the rebind deletes the watermark and files one low rebind event naming both paths -- expected [null,1,\"low\",\"rebind\",true,\"primary\",\"/tmp/ljr-OzkL6S/\",\"/tmp/ljr-tkTOQg\"] got [null,1,\"high\",\"rebind\",tr",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "a9ff0405cfc73475edf396da591a940d3b718d81",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T15:57:21.217Z"
+ },
+ {
+  "id": "m3304-a-delivered-marker-is-read-as-unread-at-a-rebind",
+  "firstPass": "killed",
+  "scenario": "db-mainline-rebind-over-a-boot-alert-marker-carries-an-unread-one-in-a-high-event-and-keeps-a-delivered-one-low",
+  "check": "the rebind over a delivered marker stays low with no discarded alert, and the marker is deleted -- expected [1,\"low\",null,null] got [1,\"high\",{\"branch\":\"master\",\"from\":\"aaaaaaaa11111111\",\"to\":\"bbbbbbb",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the rebind over a delivered marker stays low with no discarded alert, and the marker is deleted -- expected [1,\"low\",null,null] got [1,\"high\",{\"branch\":\"master\",\"from\":\"aaaaaaaa11111111\",\"to\":\"bbbbbbb",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the rebind over a delivered marker stays low with no discarded alert, and the marker is deleted -- expected [1,\"low\",null,null] got [1,\"high\",{\"branch\":\"master\",\"from\":\"aaaaaaaa11111111\",\"to\":\"bbbbbbb",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "a9ff0405cfc73475edf396da591a940d3b718d81",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T15:57:21.217Z"
+ }
+]

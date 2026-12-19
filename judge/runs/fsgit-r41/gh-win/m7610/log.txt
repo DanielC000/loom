@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=13527372KB min=2621440KB waited=3s at 2026-12-16T21:37:21.814Z
+OK   m7610-own-row-cleanup-only-path-passes-no-expected-branch-tip-r41  exit=1  killed (rule-3 confirmed) by boot-removes-the-worktree-and-deletes-the-branch-of-a-worker-whose-landing-is-already-recorded-when-nothing-retains-them: x the branch is deleted -- expected "" got "loom/9354859c64e3"  345s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

@@ -1,0 +1,15 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  mcp-a-request-stored-with-an-id-prefix-for-its-card-is-still-listed-for-that-card-and-never-for-another-projects-same-prefix-card  tasks_get, task_requests_list and task_request_get on a card list a Request whose stored card link was cut to the card id's first eight characters beside a full-id Request, and a second project's Request carrying the same eight characters is not listed for the first card  (5 checks, 10156ms)
+        x (1) tasks_get answers the card and counts the legacy and the full-id Request only -- expected [null,"e962248b-8e46-4810-813b-df378fa59773",2,["8930feae-d188-4a4f-a589-2d4e6d5bd64b","dadc4a15-b113-470c-a123-fdd9c43948a1"]] got [null,"e962248b-8e46-4810-813b-df378fa59773",3,["8930feae-d188-4a4f-a589-2d4e6d5bd64b","b1e07d0b-6bf9-42a0-bfa5-27014cec5f69","dadc4a15-b113-470c-a123-fdd9c43948a1"]]
+        x (1) task_requests_list answers exactly those two rows, the legacy one under its own title -- expected [["8930feae-d188-4a4f-a589-2d4e6d5bd64b","dadc4a15-b113-470c-a123-fdd9c43948a1"],"Legacy prefix-linked decision"] got [["8930feae-d188-4a4f-a589-2d4e6d5bd64b","b1e07d0b-6bf9-42a0-bfa5-27014cec5f69","dadc4a15-b113-470c-a123-fdd9c43948a1"],"Legacy prefix-linked decision"]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 5 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:65250) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] mcp-a-request-stored-with-an-id-prefix-for-its-card-is-still-listed-for-that-card-and-never-for-another-projects-same-prefix-card: kept /tmp/judge-failures/mcp-a-request-stored-with-an-id-prefix-for-its-card-is-still-listed-for-that-car-1795983203805.log
+
+EXIT=1

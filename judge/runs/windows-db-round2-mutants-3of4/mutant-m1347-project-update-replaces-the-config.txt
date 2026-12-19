@@ -1,0 +1,13 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  db-project-update-merges-config-instead-of-replacing-it  a manager's project_update patch is a deep merge onto the stored config: an unrelated patch keeps sessionEnv, the human-only gate command and its timeout, the sibling orchestration keys and the memory budget while its own key lands; a columns-only patch keeps the rest; an agent-submitted gateCommand is refused and leaves the stored one alone  (8 checks, 7594ms)
+        x every other stored key survived the unrelated patch -- expected [["JUDGE_MERGE_FLAG"],"npm run typecheck && npm test",700000,3,5000] got [[],null,null,null,null]
+        x a columns-only patch lands and keeps the session env, the gate command and the other orchestration keys -- expected [["todo","wip"],[["JUDGE_MERGE_FLAG"],"npm run typecheck && npm test",700000,3,5000]] got [["todo","wip"],[[],null,null,null,null]]
+        x and the stored gate command is unchanged -- expected "npm run typecheck && npm test" got undefined
+
+0/1 scenarios green (stopped at first red: --bail), 8 checks, 0 skipped
+
+--- stderr ---
+(node:17460) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

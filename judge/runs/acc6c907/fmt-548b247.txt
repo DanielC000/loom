@@ -1,0 +1,34 @@
+RAM-GATE FreePhysicalMemory=6608444KB min=524288KB waited=0s at 2026-12-16T06:02:47.307Z
+# MemAvailable=8244740kB min=6815744kB
+# source sha (git get-tar-commit-id of the uploaded archive): 548b2475eeee37a9e4f3b751acaa3d2157bd752e
+# leg: fmt  args: 
+# rustc 1.99.0 (b940084d7 2026-09-28)
++ cargo fmt --all --check
+Diff in <home>/loom-judge/r-acc6c907-r1/tree/crates/loom/src/resume/tests/kill_all.rs:46:
+     until("the registry let both go", || !rig.svc.is_live_or_starting("w1") && !rig.svc.is_live_or_starting("w2")).await;
+     assert!(!plain.killed() && rig.svc.is_live_or_starting("plain"), "a session that is not a worker survives the kill");
+     assert_eq!(rig.backend.fake.spawns(), 3, "a parked worker is retired, never started or stopped");
+-    assert_eq!(retired_workers(&rig).await, ["pk", "w1", "w2"], "live and parked workers are retired; an exited unparked one is left alone");
++    assert_eq!(
++        retired_workers(&rig).await,
++        ["pk", "w1", "w2"],
++        "live and parked workers are retired; an exited unparked one is left alone"
++    );
+     let reasons: Vec<_> = event_rows(&rig, "worker_retired").await.into_iter().filter_map(|event| event.detail).collect();
+     assert!(reasons.iter().all(|detail| detail["reason"] == "kill_all_workers"), "every retirement names the kill: {reasons:?}");
+     assert_eq!(rig.store.wake_get("park-wake".to_owned()).await.unwrap(), None, "the parked worker's wake is cancelled");
+Diff in <home>/loom-judge/r-acc6c907-r1/tree/crates/loom/src/resume/tests/kill_all.rs:64:
+ 
+     let stopped = crate::session_stop::kill_workers_with(&rig.store, |id| {
+         attempted.lock().unwrap().push(id.to_owned());
+-        if id == "w2" { Err("the stop of w2 failed".to_owned()) } else { Ok(()) }
++        if id == "w2" {
++            Err("the stop of w2 failed".to_owned())
++        } else {
++            Ok(())
++        }
+     })
+     .await
+     .unwrap();
+EXIT=1
+EXIT=0

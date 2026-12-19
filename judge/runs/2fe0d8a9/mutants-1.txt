@@ -1,0 +1,46 @@
+RAM-GATE FreePhysicalMemory=2494688KB min=524288KB waited=1s at 2026-12-10T16:49:34.821Z
+judgebox run, commit a153f50d4a16278fc006b096c7e5008cfe8189d1 tree cbb5393c76f0ae8e2dc248b33768a25751dd78bf (card 2fe0d8a9, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/2fe0d8a9/mutants.json m6886 m6887 m6888 m6889
+MEM MemAvailable: 10889532 kB
+== control (unmutated): loom lib recover::nul_scan::scan::tests::  ran=11 failed=0
+== m6886 the-file-cap-is-not-applied  file=crates/loom/src/recover/nul_scan/scan.rs  filter=recover::nul_scan::scan::tests::
+-      for (rel, no_head) in files.into_iter().take(limits.max_files) {
++      for (rel, no_head) in files.into_iter().take(usize::MAX) {
+m6886 KILLED ran=11 failed=1
+test recover::nul_scan::scan::tests::only_the_first_files_up_to_the_cap_are_examined_and_only_the_first_paths_are_named ... FAILED
+test result: FAILED. 10 passed; 1 failed; 0 ignored; 0 measured; 542 filtered out; finished in 0.14s
+thread 'recover::nul_scan::scan::tests::only_the_first_files_up_to_the_cap_are_examined_and_only_the_first_paths_are_named' (822336) panicked at crates/loom/src/recover/nul_scan/scan/tests.rs:153:5:
+  left: 4
+ right: 2
+== control (unmutated): loom lib recover::nul_scan::sample::tests::  ran=8 failed=0
+== m6887 one-zero-byte-is-enough-to-flag-a-file  file=crates/loom/src/recover/nul_scan/sample.rs  filter=recover::nul_scan::sample::tests::
+-      !bytes.is_empty() && bytes.iter().all(|b| *b == 0)
++      !bytes.is_empty() && bytes.iter().any(|b| *b == 0)
+m6887 KILLED ran=8 failed=3
+test recover::nul_scan::sample::tests::a_file_between_one_and_two_samples_is_read_whole ... FAILED
+test recover::nul_scan::sample::tests::a_file_of_nothing_but_zero_bytes_is_nul_filled_and_one_other_byte_clears_it ... FAILED
+test recover::nul_scan::sample::tests::a_long_file_is_judged_by_its_head_and_its_tail ... FAILED
+thread 'recover::nul_scan::sample::tests::a_file_between_one_and_two_samples_is_read_whole' (823114) panicked at crates/loom/src/recover/nul_scan/sample/tests.rs:64:5:
+  left: Nul
+ right: Fine
+thread 'recover::nul_scan::sample::tests::a_file_of_nothing_but_zero_bytes_is_nul_filled_and_one_other_byte_clears_it' (823116) panicked at crates/loom/src/recover/nul_scan/sample/tests.rs:29:5:
+== m6888 a-deleted-record-is-scanned  file=crates/loom/src/recover/nul_scan/scan.rs  filter=recover::nul_scan::scan::tests::
+-          .filter(|e| !e.status.contains('D') && !e.path.ends_with('/'))
++          .filter(|e| !e.path.ends_with('/'))
+m6888 KILLED ran=11 failed=1
+test recover::nul_scan::scan::tests::a_file_taken_out_of_the_index_but_still_on_disk_is_counted_once ... FAILED
+test result: FAILED. 10 passed; 1 failed; 0 ignored; 0 measured; 542 filtered out; finished in 0.18s
+thread 'recover::nul_scan::scan::tests::a_file_taken_out_of_the_index_but_still_on_disk_is_counted_once' (823463) panicked at crates/loom/src/recover/nul_scan/scan/tests.rs:110:5:
+  left: (2, ["a.rs"])
+ right: (1, ["a.rs"])
+== m6889 a-newly-added-file-counts-as-tracked  file=crates/loom/src/recover/nul_scan/scan.rs  filter=recover::nul_scan::scan::tests::
+-          .map(|e| (e.path, e.untracked || e.status.starts_with('A')))
++          .map(|e| (e.path, e.untracked))
+m6889 KILLED ran=11 failed=1
+test recover::nul_scan::scan::tests::a_linked_worktree_is_scanned_and_tracked_untracked_and_newly_added_files_are_told_apart ... FAILED
+test result: FAILED. 10 passed; 1 failed; 0 ignored; 0 measured; 542 filtered out; finished in 0.19s
+thread 'recover::nul_scan::scan::tests::a_linked_worktree_is_scanned_and_tracked_untracked_and_newly_added_files_are_told_apart' (824057) panicked at crates/loom/src/recover/nul_scan/scan/tests.rs:79:5:
+  left: (3, 2, 1)
+ right: (3, 1, 2)
+EXIT-mutants=0
+EXIT=0

@@ -1,0 +1,55 @@
+RAM-GATE FreePhysicalMemory=2075176KB min=524288KB waited=1s at 2026-12-10T23:25:51.320Z
+judgebox run, commit 3a82e37f4dc0f824295fb946add48694f845ddf3 tree b68a51a2439e6abfbf713f4deea04ce594c4cfbf (card 14015517, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 10354492 kB
+== control (unmutated): loom-contract lib combining_marks_and_blanks  ran=1 failed=0
+== m6835 a-nonspacing-mark-is-not-a-mark  file=crates/loom-contract/src/current_plan/neutralise.rs  filter=combining_marks_and_blanks
+-      matches!(get_general_category(c), NonspacingMark | SpacingMark | EnclosingMark)
++      matches!(get_general_category(c), SpacingMark | EnclosingMark)
+m6835 KILLED ran=1 failed=1
+test current_plan::neutralise::tests::combining_marks_and_blanks_between_the_parts_do_not_hide_a_frame ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 382 filtered out; finished in 0.00s
+thread 'current_plan::neutralise::tests::combining_marks_and_blanks_between_the_parts_do_not_hide_a_frame' (1601944) panicked at crates/loom-contract/src/current_plan/neutralise/tests.rs:58:5:
+  left: "[\u{301}loom:x]"
+ right: "\\[\u{301}loom:x]"
+== control (unmutated): loom-contract lib the_backslash_run_before  ran=1 failed=0
+== m6836 any-backslash-run-before-the-bracket-counts-as-an-escape  file=crates/loom-contract/src/current_plan/neutralise.rs  filter=the_backslash_run_before
+-          if run % 2 == 0 {
++          if run == 0 {
+m6836 KILLED ran=1 failed=1
+test current_plan::neutralise::tests::the_backslash_run_before_the_bracket_decides_by_parity ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 382 filtered out; finished in 0.00s
+thread 'current_plan::neutralise::tests::the_backslash_run_before_the_bracket_decides_by_parity' (1603057) panicked at crates/loom-contract/src/current_plan/neutralise/tests.rs:100:5:
+  left: "\\\\[loom:x]"
+ right: "\\\\\\[loom:x]"
+== control (unmutated): loom-contract lib every_loom_frame_opener  ran=1 failed=0
+== m6837 the-frame-word-matches-in-lower-case-only  file=crates/loom-contract/src/current_plan/neutralise.rs  filter=every_loom_frame_opener
+-  .map(char::to_ascii_lowercase)
++  .copied()
+m6837 KILLED ran=1 failed=1
+test current_plan::neutralise::tests::every_loom_frame_opener_is_prefixed_wherever_it_sits ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 382 filtered out; finished in 0.00s
+thread 'current_plan::neutralise::tests::every_loom_frame_opener_is_prefixed_wherever_it_sits' (1604916) panicked at crates/loom-contract/src/current_plan/neutralise/tests.rs:25:5:
+  left: "[LoOm:x][/LOOM:y]"
+ right: "\\[LoOm:x]\\[/LOOM:y]"
+== control (unmutated): loom-contract lib a_forged_paste_placeholder  ran=1 failed=0
+== m6904 the-paste-placeholder-alternative-is-never-matched  file=crates/loom-contract/src/current_plan/neutralise.rs  filter=a_forged_paste_placeholder
+-          starts_with_ignoring_case(after_slash, "loom:") || starts_with_ignoring_case(rest, PASTE_PREFIX)
++          starts_with_ignoring_case(after_slash, "loom:")
+m6904 KILLED ran=1 failed=1
+test current_plan::neutralise::tests::a_forged_paste_placeholder_is_escaped_like_a_loom_frame ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 382 filtered out; finished in 0.00s
+thread 'current_plan::neutralise::tests::a_forged_paste_placeholder_is_escaped_like_a_loom_frame' (1606426) panicked at crates/loom-contract/src/current_plan/neutralise/tests.rs:197:31:
+  left: "[Pasted text #1 +348 lines]"
+ right: "\\[Pasted text #1 +348 lines]"
+== control (unmutated): loom-contract lib text_that_only_resembles  ran=1 failed=0
+== m6905 the-paste-placeholder-needs-no-hash  file=crates/loom-contract/src/current_plan/neutralise.rs  filter=text_that_only_resembles
+-  const PASTE_PREFIX: &str = "pastedtext#";
++  const PASTE_PREFIX: &str = "pastedtext";
+m6905 KILLED ran=1 failed=1
+test current_plan::neutralise::tests::text_that_only_resembles_a_paste_placeholder_is_left_alone ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 382 filtered out; finished in 0.00s
+thread 'current_plan::neutralise::tests::text_that_only_resembles_a_paste_placeholder_is_left_alone' (1607833) panicked at crates/loom-contract/src/current_plan/neutralise/tests.rs:252:9:
+  left: "\\[Pasted text 3 +348 lines]"
+ right: "[Pasted text 3 +348 lines]"
+EXIT-mutants=0
+EXIT=0

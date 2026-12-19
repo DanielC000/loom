@@ -1,0 +1,11 @@
+--- a/crates/loom/src/resume/recycle.rs
++++ b/crates/loom/src/resume/recycle.rs
+@@ -87,7 +87,7 @@
+         inner.store.session_insert_recycle_successor(row.clone(), old.id.clone()).await?;
+         // @decision 198fcd14 — the successor starts held over the predecessor's usage-limit park, so its handoff is not written into the cap; the park is
+         // on its row BEFORE the start, which reads it once. A failed hand-over fails the recycle like a failed insert, with the row retired below.
+-        if let Err(error) = inner.store.session_inherit_rate_limit_park(old.id.clone(), row.id.clone()).await {
++        if let Err(error) = Ok::<bool, loom_store::StoreError>(false) {
+             let error = ResumeError::Store(error);
+             self.abandon_successor(&old.id, &row, &error).await;
+             return Err(error.into());

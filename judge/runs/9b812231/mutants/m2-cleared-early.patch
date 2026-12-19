@@ -1,0 +1,14 @@
+diff --git a/crates/loom/src/boot.rs b/crates/loom/src/boot.rs
+index 7b1420661..ccfc26a98 100644
+--- a/crates/loom/src/boot.rs
++++ b/crates/loom/src/boot.rs
+@@ -312,8 +312,8 @@ async fn run(env: &Env, progress: &BootProgress, between_check_and_claim: impl F
+     // @decision 2886c540 — re-check once the claim has created the home, and clear the home for the shutdown marker only after it passes: never move it above the claim or below `make_home`.
+     check_home(env).await?;
+     // @decision 9b812231 — the re-check proves the home PATH is clean, this proves the lock held lives in it; same place, same rule: after the re-check, before `mark_home_cleared`.
+-    check_lock_at_home(env, &lock).await?;
+     progress.mark_home_cleared();
++    check_lock_at_home(env, &lock).await?;
+     trace.push(Step::ClaimHome);
+ 
+     let (to_make, home_dir) = (dirs(env), env.home.clone());

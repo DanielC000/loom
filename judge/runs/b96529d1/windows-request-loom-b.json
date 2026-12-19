@@ -1,0 +1,14 @@
+{
+  "mode": "cargo",
+  "oses": ["windows"],
+  "packages": ["loom"],
+  "testFilter": ["a_rising_edge_that", "an_edge_is_on_the_writer", "a_committed_edge", "a_turn_that_starts_clears"],
+  "expectTests": [
+    "a_rising_edge_that_lands_after_the_exit_row_does_not_leave_the_session_busy",
+    "an_edge_is_on_the_writer_before_record_busy_returns",
+    "a_committed_edge_signals_the_session_and_a_refused_one_signals_nothing",
+    "a_turn_that_starts_clears_the_context_exhaustion_mark_and_one_that_ends_leaves_it"
+  ],
+  "tag": "b96529d1-loom-b",
+  "retention_days": 7
+}

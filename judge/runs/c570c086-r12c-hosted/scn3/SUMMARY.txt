@@ -1,0 +1,14 @@
+sourceTree=61a3f49399158a9d23efe1754df9844351f9f935
+snapshotTree=7357b4da9d337b8ae17c493ef4ddd0d2a4c2bf7e
+jobsPlanned=1
+mode=scenarios
+tag=c570c086-r12c-scen-3
+oses=linux
+target=ts
+scenarios=mcp-never-started-worker-draws-no-broken-spawn-notice-before-the-holdoff-and-one-from-the-recheck-timer-after-it
+coverage=PARTIAL, the listed scenarios only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+linux-scenarios	EXIT=0	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=d7c1fe9aed4b78e4b98e862997b57df1a64eafa0	run=50491380280.1

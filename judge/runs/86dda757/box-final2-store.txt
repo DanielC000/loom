@@ -1,0 +1,85 @@
+RAM-GATE FreePhysicalMemory=3592464KB min=524288KB waited=1s at 2026-12-16T20:57:56.926Z
+judgebox run, commit de665567d055f811140f4ea0213bcc739666781d tree d5f7a5646876840fbc2967293cf5ab196061a7c8 (card 86dda757, leg store, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+/dev/nvme0n1p2  468G  334G  111G  76% /
+MEM MemAvailable: 11262644 kB
+   Compiling libc v0.2.191
+   Compiling syn v3.0.10
+   Compiling serde_core v1.0.229
+   Compiling smallvec v1.16.5
+   Compiling percent-encoding v2.3.2
+   Compiling getrandom v0.4.3
+   Compiling serde_json v1.0.154
+   Compiling serde v1.0.229
+   Compiling indexmap v2.14.2
+   Compiling form_urlencoded v1.2.2
+   Compiling syn v2.0.119
+   Compiling errno v0.3.15
+   Compiling memchr v2.8.3
+   Compiling chrono v0.4.45
+   Compiling synstructure v0.14.0
+   Compiling tracing-core v0.1.36
+   Compiling signal-hook-registry v1.4.8
+   Compiling zerofrom-derive v0.1.8
+   Compiling yoke-derive v0.8.4
+   Compiling zerovec-derive v0.11.7
+   Compiling zerofrom v0.1.8
+   Compiling displaydoc v0.2.7
+   Compiling serde_derive v1.0.229
+   Compiling yoke v0.8.4
+   Compiling zerovec v0.11.9
+   Compiling zerotrie v0.2.5
+   Compiling tracing-attributes v0.1.31
+   Compiling thiserror-impl v2.0.21
+   Compiling tinystr v0.8.5
+   Compiling icu_locale_core v2.4.0
+   Compiling potential_utf v0.1.6
+   Compiling icu_collections v2.4.0
+   Compiling tokio-macros v2.7.2
+   Compiling mio v1.2.5
+   Compiling socket2 v0.6.5
+   Compiling icu_provider v2.4.0
+   Compiling loom-fspath v0.0.0 (<home>/loom-judge/86dda757-store-5129/crates/loom-fspath)
+   Compiling icu_normalizer v2.4.0
+   Compiling icu_properties v2.4.0
+   Compiling rusqlite v0.43.0
+   Compiling tokio v1.54.1
+   Compiling thiserror v2.0.21
+   Compiling tracing v0.1.44
+   Compiling uuid v1.29.2
+   Compiling idna_adapter v1.2.2
+   Compiling serde_path_to_error v0.1.20
+   Compiling idna v1.1.0
+   Compiling url v2.5.8
+   Compiling loom-contract v0.0.0 (<home>/loom-judge/86dda757-store-5129/crates/loom-contract)
+   Compiling loom-store v0.0.0 (<home>/loom-judge/86dda757-store-5129/crates/loom-store)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 34.73s
+     Running unittests src/lib.rs (<home>/loom-judge/86dda757-target/debug/deps/loom_store-c0b840a2b4cf39f8)
+
+running 22 tests
+test backup::tests::a_fresh_install_has_nothing_to_back_up_and_makes_no_directory ... ok
+test backup::tests::a_keep_of_zero_or_less_retains_everything ... ok
+test backup::tests::equal_modified_times_keep_the_larger_names ... ok
+test backup::tests::a_partial_file_never_counts_toward_keep ... ok
+test backup::tests::the_auto_directory_sits_under_the_backups_directory_of_the_home ... ok
+test backup::tests::the_file_name_has_no_colon ... ok
+test backup::tests::a_failed_copy_leaves_no_partial_and_no_snapshot ... ok
+test backup::tests::the_planted_name_that_sorts_last_but_is_oldest_is_pruned_first ... ok
+test backup::tests::rotation_keeps_the_newest_by_modified_time_and_touches_nothing_else ... ok
+test backup::tests::only_an_abandoned_partial_is_swept ... ok
+test home_lock::tests::a_claim_released_meanwhile_is_taken ... ok
+test home_lock::tests::a_second_holder_on_the_same_home_is_refused ... ok
+test home_lock::tests::different_homes_do_not_contend ... ok
+test home_lock::tests::a_claim_that_is_never_released_fails_at_the_bound_naming_the_attempts ... ok
+test backup::tests::a_backup_job_that_does_not_return_is_abandoned_at_the_limit ... ok
+test backup::tests::an_abandoned_snapshot_keeps_the_ticker_busy_until_its_job_returns ... ok
+test backup::tests::a_destination_that_cannot_be_made_does_not_fail_and_leaves_the_source_intact ... ok
+test backup::tests::a_snapshot_completes_while_a_writer_holds_a_transaction_open ... ok
+test backup::tests::the_pre_purge_snapshot_prunes_nothing_and_a_missing_database_is_none ... ok
+test backup::tests::a_crash_image_with_data_only_in_the_log_is_snapshotted_whole ... ok
+test backup::tests::the_async_entry_takes_a_snapshot_and_rotates ... ok
+test backup::tests::a_snapshot_is_never_visible_under_its_final_name_before_it_is_complete ... ok
+
+test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 1188 filtered out; finished in 13.03s
+
+EXIT-store=0
+EXIT=0

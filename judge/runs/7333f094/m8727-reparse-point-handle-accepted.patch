@@ -1,0 +1,18 @@
+diff --git a/crates/loom-gateway/src/secret.rs b/crates/loom-gateway/src/secret.rs
+index 4580cb928..065b8c6ae 100644
+--- a/crates/loom-gateway/src/secret.rs
++++ b/crates/loom-gateway/src/secret.rs
+@@ -75,11 +75,11 @@ fn open_checked(path: &Path, checked: &fs::Metadata) -> io::Result<fs::File> {
+     #[cfg(windows)]
+     std::os::windows::fs::OpenOptionsExt::custom_flags(&mut options, loom_store::NO_FOLLOW_FLAG);
+     let file = options.open(path)?;
+-    if loom_store::opened_a_link(&file) {
++    if false && loom_store::opened_a_link(&file) {
+         return Err(io::Error::other("the loopback key path is a link"));
+     }
+     let opened = file.metadata()?;
+-    if !opened.is_file() || !same_file(checked, &opened) {
++    if !same_file(checked, &opened) {
+         return Err(io::Error::other("the loopback key path changed while it was read"));
+     }
+     Ok(file)

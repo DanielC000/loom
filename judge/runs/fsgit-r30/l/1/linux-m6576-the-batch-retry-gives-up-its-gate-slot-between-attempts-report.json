@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m6576-the-batch-retry-gives-up-its-gate-slot-between-attempts",
+  "firstPass": "killed",
+  "scenario": "merge-batch-retry-keeps-its-gate-slot-so-a-merge-queued-from-another-project-waits-behind-it",
+  "check": "when the retry ran, the queued merge's gate had not run yet (the retry kept its admission: 0 means not run) -- expected [\"0\"] got [\"1\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "when the retry ran, the queued merge's gate had not run yet (the retry kept its admission: 0 means not run) -- expected [\"0\"] got [\"1\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "when the retry ran, the queued merge's gate had not run yet (the retry kept its admission: 0 means not run) -- expected [\"0\"] got [\"1\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "9ac9b37523297477c89cb941d4f538b57b6380e2",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-09T01:31:58.864Z"
+ }
+]

@@ -1,0 +1,134 @@
+[
+ {
+  "id": "m6572-the-boot-sweep-scans-the-checked-out-branch-at-every-site-alone",
+  "firstPass": "killed",
+  "scenario": "boot-sweep-finalizes-a-worker-landed-on-the-mainline-branch-and-keeps-one-landed-only-on-the-branch-the-checkout-was-diverted-to",
+  "check": "the stray-landed worker was not: no merge done event, its card not done, its worktree and branch kept -- expected [0,false,true,true] got [1,true,false,false]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the stray-landed worker was not: no merge done event, its card not done, its worktree and branch kept -- expected [0,false,true,true] got [1,true,false,false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the stray-landed worker was not: no merge done event, its card not done, its worktree and branch kept -- expected [0,false,true,true] got [1,true,false,false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "0e915f31c711616afbf1983ff0432c7e6249279d",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-08T20:05:59.780Z"
+ },
+ {
+  "id": "m6577-the-boot-sweep-loses-its-unreadable-skip-and-ref-check",
+  "firstPass": "killed",
+  "scenario": "boot-sweep-keeps-a-worker-landed-on-main-when-the-watermark-names-a-branch-that-was-deleted-and-files-the-withheld-event",
+  "check": "the sweep filed one withheld event for the subject project, naming the primary repo, the cause and the deleted branch -- expected [{\"projectId\":\"d362e58d-d8be-4405-a632-3bce9fa17912\",\"repoKey\":\"primary\",\"cause\":\"ref-unresolvable\",\"branch\":\"ghost-r30\"}] got []",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the sweep filed one withheld event for the subject project, naming the primary repo, the cause and the deleted branch -- expected [{\"projectId\":\"98dcebf0-4141-41db-81ee-cac9621e3d47\",\"repoKey\":\"primary\",\"cause\":\"ref-unresolvable\",\"branch\":\"ghost-r30\"}] got []",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the sweep filed one withheld event for the subject project, naming the primary repo, the cause and the deleted branch -- expected [{\"projectId\":\"150625dc-db7b-4f4b-924d-c8780301d87a\",\"repoKey\":\"primary\",\"cause\":\"ref-unresolvable\",\"branch\":\"ghost-r30\"}] got []",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "0e915f31c711616afbf1983ff0432c7e6249279d",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-08T20:05:59.780Z"
+ },
+ {
+  "id": "m6647-the-boot-sweep-skips-a-worker-when-no-watermark-row-names-a-branch",
+  "firstPass": "killed",
+  "scenario": "boot-sweep-finalizes-a-worker-landed-on-main-when-no-watermark-row-exists",
+  "check": "the worker was finalized (the watermark row is PLANTED absent): one merge done event, its card done, its worktree and branch gone -- expected [1,\"done\",false,\"\"] got [0,\"review\",true,\"+ loom/b2ea255087db\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the worker was finalized (the watermark row is PLANTED absent): one merge done event, its card done, its worktree and branch gone -- expected [1,\"done\",false,\"\"] got [0,\"review\",true,\"+ loom/bf9a5a648d76\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the worker was finalized (the watermark row is PLANTED absent): one merge done event, its card done, its worktree and branch gone -- expected [1,\"done\",false,\"\"] got [0,\"review\",true,\"+ loom/7d74db269748\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "0e915f31c711616afbf1983ff0432c7e6249279d",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-08T20:05:59.780Z"
+ }
+]

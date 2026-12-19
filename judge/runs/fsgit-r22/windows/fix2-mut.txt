@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=3247948KB min=2621440KB waited=0s at 2026-12-07T04:11:02.978Z
+OK   m5820-a-torn-latch-shared-by-two-missing-folders-is-attributed-to-the-first-registered-only-order-b  exit=1  killed (rule-3 confirmed) by merge-quarantine-boot-attributes-a-torn-latch-to-every-missing-folder-sharing-its-key-registered-first-or-second-order-b: x (boot, PLANTED) both missing folders of Y are listed once each, as registered placeholders; Y and the unrelated repository Z are not listed -- expec  25s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

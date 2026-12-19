@@ -1,0 +1,94 @@
+RAM-GATE FreePhysicalMemory=4215808KB min=524288KB waited=0s at 2026-12-13T06:45:56.585Z
+judgebox run, commit af5c64250b47da107d8f29dde59d90412cf47150 tree b1d4cc040dc4f62248685446fd531cc45e3a2dc5 (card dc0dd22e, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/dc0dd22e/mutants.json m7301 m7302 m7303 m7304 m7305 m7306 m7307 m7308
+MEM MemAvailable: 10768972 kB
+== control (unmutated): loom-contract lib project_memory::glob::tests::  ran=6 failed=0
+== m7301 star-crosses-a-slash  file=crates/loom-contract/src/project_memory/glob.rs  filter=project_memory::glob::tests::
+-  Piece::AnyRun => next[j] || (unit.is_some_and(|u| u != SLASH) && cur[j + 1]),
++  Piece::AnyRun => next[j] || (unit.is_some() && cur[j + 1]),
+m7301 KILLED ran=6 failed=2
+test project_memory::glob::tests::the_reference_semantics_table_holds_row_for_row ... FAILED
+test project_memory::glob::tests::the_table_matcher_agrees_with_plain_backtracking_over_every_small_glob_and_token ... FAILED
+test result: FAILED. 4 passed; 2 failed; 0 ignored; 0 measured; 419 filtered out; finished in 0.01s
+thread 'project_memory::glob::tests::the_reference_semantics_table_holds_row_for_row' (699880) panicked at crates/loom-contract/src/project_memory/glob/tests.rs:62:9:
+  left: true
+ right: false
+thread 'project_memory::glob::tests::the_table_matcher_agrees_with_plain_backtracking_over_every_small_glob_and_token' (699881) panicked at crates/loom-contract/src/project_memory/glob/tests.rs:125:13:
+== m7302 double-star-crosses-a-line-terminator  file=crates/loom-contract/src/project_memory/glob.rs  filter=project_memory::glob::tests::
+-  Piece::AnyDepth => next[j] || (unit.is_some_and(|u| !is_line_terminator(u)) && cur[j + 1]),
++  Piece::AnyDepth => next[j] || (unit.is_some() && cur[j + 1]),
+m7302 KILLED ran=6 failed=2
+test project_memory::glob::tests::the_reference_semantics_table_holds_row_for_row ... FAILED
+test project_memory::glob::tests::the_table_matcher_agrees_with_plain_backtracking_over_every_small_glob_and_token ... FAILED
+test result: FAILED. 4 passed; 2 failed; 0 ignored; 0 measured; 419 filtered out; finished in 0.08s
+thread 'project_memory::glob::tests::the_reference_semantics_table_holds_row_for_row' (700392) panicked at crates/loom-contract/src/project_memory/glob/tests.rs:62:9:
+  left: true
+ right: false
+thread 'project_memory::glob::tests::the_table_matcher_agrees_with_plain_backtracking_over_every_small_glob_and_token' (700393) panicked at crates/loom-contract/src/project_memory/glob/tests.rs:125:13:
+== m7303 double-star-slash-is-not-optional  file=crates/loom-contract/src/project_memory/glob.rs  filter=project_memory::glob::tests::
+-                          next[j] || slash_reachable
++                          slash_reachable
+m7303 KILLED ran=6 failed=2
+test project_memory::glob::tests::the_reference_semantics_table_holds_row_for_row ... FAILED
+test project_memory::glob::tests::the_table_matcher_agrees_with_plain_backtracking_over_every_small_glob_and_token ... FAILED
+test result: FAILED. 4 passed; 2 failed; 0 ignored; 0 measured; 419 filtered out; finished in 0.01s
+thread 'project_memory::glob::tests::the_reference_semantics_table_holds_row_for_row' (700713) panicked at crates/loom-contract/src/project_memory/glob/tests.rs:62:9:
+  left: false
+ right: true
+thread 'project_memory::glob::tests::the_table_matcher_agrees_with_plain_backtracking_over_every_small_glob_and_token' (700714) panicked at crates/loom-contract/src/project_memory/glob/tests.rs:125:13:
+== m7304 bare-leading-star-is-not-auto-prefixed  file=crates/loom-contract/src/project_memory/glob.rs  filter=project_memory::glob::tests::
+-  let glob = if raw.starts_with('*') &&
++  let glob = if false && raw.starts_with('*') &&
+m7304 KILLED ran=6 failed=1
+test project_memory::glob::tests::the_reference_semantics_table_holds_row_for_row ... FAILED
+test result: FAILED. 5 passed; 1 failed; 0 ignored; 0 measured; 419 filtered out; finished in 7.07s
+thread 'project_memory::glob::tests::the_reference_semantics_table_holds_row_for_row' (701050) panicked at crates/loom-contract/src/project_memory/glob/tests.rs:62:9:
+  left: false
+ right: true
+== m7305 question-mark-matches-a-slash  file=crates/loom-contract/src/project_memory/glob.rs  filter=project_memory::glob::tests::
+-  Piece::AnyOne => unit.is_some_and(|u| u != SLASH) && next[j + 1],
++  Piece::AnyOne => unit.is_some() && next[j + 1],
+m7305 KILLED ran=6 failed=2
+test project_memory::glob::tests::the_reference_semantics_table_holds_row_for_row ... FAILED
+test project_memory::glob::tests::the_table_matcher_agrees_with_plain_backtracking_over_every_small_glob_and_token ... FAILED
+test result: FAILED. 4 passed; 2 failed; 0 ignored; 0 measured; 419 filtered out; finished in 0.01s
+thread 'project_memory::glob::tests::the_reference_semantics_table_holds_row_for_row' (702304) panicked at crates/loom-contract/src/project_memory/glob/tests.rs:62:9:
+  left: true
+ right: false
+thread 'project_memory::glob::tests::the_table_matcher_agrees_with_plain_backtracking_over_every_small_glob_and_token' (702305) panicked at crates/loom-contract/src/project_memory/glob/tests.rs:125:13:
+== m7306 token-read-as-code-points-not-code-units  file=crates/loom-contract/src/project_memory/glob.rs  filter=project_memory::glob::tests::
+-  let units: Vec<u16> = token.encode_utf16().collect();
++  let units: Vec<u16> = token.chars().map(|c| c as u32 as u16).collect();
+m7306 KILLED ran=6 failed=1
+test project_memory::glob::tests::a_surrogate_pair_is_two_code_units_as_in_the_reference ... FAILED
+test result: FAILED. 5 passed; 1 failed; 0 ignored; 0 measured; 419 filtered out; finished in 7.31s
+thread 'project_memory::glob::tests::a_surrogate_pair_is_two_code_units_as_in_the_reference' (703187) panicked at crates/loom-contract/src/project_memory/glob/tests.rs:78:9:
+  left: true
+ right: false
+== m7307 star-rescans-the-rest-of-the-token-quadratic  file=crates/loom-contract/src/project_memory/glob.rs  filter=project_memory::glob::tests::
+-  Piece::AnyRun => next[j] || (unit.is_some_and(|u| u != SLASH) && cur[j + 1]),
++  Piece::AnyRun => {
+                        steps += n - j;
+                        (j..=n).any(|k| next[k] && units[j..k].iter().all(|u| *u != SLASH))
+                    }
+m7307 KILLED ran=6 failed=2
+test project_memory::glob::tests::the_cost_is_pieces_times_length_plus_one_for_every_shape_of_input ... FAILED
+test project_memory::glob::tests::many_stars_over_a_long_token_cost_exactly_pieces_times_length_plus_one ... FAILED
+test result: FAILED. 4 passed; 2 failed; 0 ignored; 0 measured; 419 filtered out; finished in 7.58s
+thread 'project_memory::glob::tests::the_cost_is_pieces_times_length_plus_one_for_every_shape_of_input' (704701) panicked at crates/loom-contract/src/project_memory/glob/tests.rs:149:9:
+  left: 110
+ right: 55
+thread 'project_memory::glob::tests::many_stars_over_a_long_token_cost_exactly_pieces_times_length_plus_one' (704699) panicked at crates/loom-contract/src/project_memory/glob/tests.rs:141:5:
+== m7308 unicode-line-separators-are-not-line-terminators  file=crates/loom-contract/src/project_memory/glob.rs  filter=project_memory::glob::tests::
+-  matches!(unit, 0x000A | 0x000D | 0x2028 | 0x2029)
++  matches!(unit, 0x000A | 0x000D)
+m7308 KILLED ran=6 failed=2
+test project_memory::glob::tests::only_the_four_line_terminators_stop_a_double_star ... FAILED
+test project_memory::glob::tests::the_reference_semantics_table_holds_row_for_row ... FAILED
+test result: FAILED. 4 passed; 2 failed; 0 ignored; 0 measured; 419 filtered out; finished in 6.59s
+thread 'project_memory::glob::tests::only_the_four_line_terminators_stop_a_double_star' (705185) panicked at crates/loom-contract/src/project_memory/glob/tests.rs:86:9:
+  left: false
+ right: true
+thread 'project_memory::glob::tests::the_reference_semantics_table_holds_row_for_row' (705187) panicked at crates/loom-contract/src/project_memory/glob/tests.rs:62:9:
+EXIT-mutants=0
+EXIT=0

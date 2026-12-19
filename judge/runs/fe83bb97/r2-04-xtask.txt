@@ -1,0 +1,15 @@
+RAM-GATE FreePhysicalMemory=3024432KB min=524288KB waited=0s at 2026-12-06T15:09:04.859Z
+# MemAvailable kB at start: 11458964
+# TMPDIR: <home>/loom-judge/fe83bb97/tmp
+# command: nice -n 10 cargo xtask ci
+xtask check: ok
+xtask ci: cargo check --locked --workspace: ok
+xtask ci: cargo check -p loom-gateway alone: ok
+xtask ci cargo steps: ok
+xtask ci: ok
+    Checking tokio-rustls v0.26.6
+    Checking rcgen v0.14.11
+    Checking loom-gateway v0.0.0 (<home>/loom-judge/fe83bb97/src/crates/loom-gateway)
+    Checking loom v0.0.0 (<home>/loom-judge/fe83bb97/src/crates/loom)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 3.35s
+EXIT=0

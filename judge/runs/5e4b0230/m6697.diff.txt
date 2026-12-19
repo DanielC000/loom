@@ -1,0 +1,5 @@
+m6697: end_all stops the sessions one after another again: each stop is awaited before the next is asked (spec mutants-r6.json)
+file: crates/loom-session/src/registry.rs, in `SessionRegistry::end_all`
+-                    tokio::spawn(async move {
++                    let _ = handle.clone().stop(how).await; tokio::spawn(async move {
+red log: mut-r6.txt (KILLED by a_slow_kill_does_not_keep_the_other_sessions_from_ending_and_no_run_files_outlive_the_registry: the second kill never begins; 1 of the 2 `a_slow_kill` tests fails)

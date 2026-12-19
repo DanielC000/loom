@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m8751-recheck-timer-records-its-escalation-as-immediate",
+  "firstPass": "killed",
+  "scenario": "mcp-never-started-worker-draws-no-broken-spawn-notice-before-the-holdoff-and-one-from-the-recheck-timer-after-it",
+  "check": "(4b) the notice came from the kickoff-confirm recheck timer: a timer-sourced kickoff_confirm_escalated event exists for the worker -- no timer-sourced event within 30 s of the notice",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(4b) the notice came from the kickoff-confirm recheck timer: a timer-sourced kickoff_confirm_escalated event exists for the worker -- no timer-sourced event within 30 s of the notice",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(4b) the notice came from the kickoff-confirm recheck timer: a timer-sourced kickoff_confirm_escalated event exists for the worker -- no timer-sourced event within 30 s of the notice",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "6ea29aa19c28b43061e50de2e4acadfd0d2f88ab",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-19T12:11:40.566Z"
+ }
+]

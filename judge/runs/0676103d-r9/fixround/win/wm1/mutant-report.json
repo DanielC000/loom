@@ -1,0 +1,266 @@
+[
+ {
+  "id": "m2998-a-union-is-not-marked-unknown-when-the-standing-latch-holds-the-key-by-a-stale-claim",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-boot-unions-two-registered-repositories-and-marks-the-union-unknown-whichever-order-an-unregistered-ghost-claim-is-read-in",
+  "check": "(yzf-y) a bare-id clear of F is refused with the incomplete-provenance text, without the ghost, in full -- expected [400,\"latch id '82d012f37876cae7e0cffaa2' is ambiguous: it is currently armed by '<h",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(yzf-y) a bare-id clear of F is refused with the incomplete-provenance text, without the ghost, in full -- expected [400,\"latch id 'f139241c4cf312a098f7b89a' is ambiguous: it is currently armed by '<h",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(yzf-y) a bare-id clear of F is refused with the incomplete-provenance text, without the ghost, in full -- expected [400,\"latch id 'd9c9f576e76de56783eef873' is ambiguous: it is currently armed by '<h",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "b39ebe75ca5d5cbfd2b0edb5138ba15716bbb24c",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T20:12:21.132Z"
+ },
+ {
+  "id": "m2999-a-union-is-not-marked-unknown-when-the-incoming-latch-claims-the-key-of-another-repository",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-boot-unions-two-registered-repositories-and-marks-the-union-unknown-whichever-order-an-unregistered-ghost-claim-is-read-in",
+  "check": "(zyf-y) a bare-id clear of F is refused with the incomplete-provenance text, without the ghost, in full -- expected [400,\"latch id '737c2b228b2c3e5cab53299e' is ambiguous: it is currently armed by '<h",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(zyf-y) a bare-id clear of F is refused with the incomplete-provenance text, without the ghost, in full -- expected [400,\"latch id '6215dfe2871e575b120d6108' is ambiguous: it is currently armed by '<h",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(zyf-y) a bare-id clear of F is refused with the incomplete-provenance text, without the ghost, in full -- expected [400,\"latch id '646a9f98a6ec3702cfc99a94' is ambiguous: it is currently armed by '<h",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "b39ebe75ca5d5cbfd2b0edb5138ba15716bbb24c",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T20:12:21.132Z"
+ },
+ {
+  "id": "m3133-a-union-of-two-latches-is-never-marked-of-unknown-provenance-at-boot",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-boot-unions-two-registered-repositories-and-marks-the-union-unknown-whichever-order-an-unregistered-ghost-claim-is-read-in",
+  "check": "(yzf-y) a bare-id clear of F is refused with the incomplete-provenance text, without the ghost, in full -- expected [400,\"latch id '9d7182d95f966056798b1530' is ambiguous: it is currently armed by '<h",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(yzf-y) a bare-id clear of F is refused with the incomplete-provenance text, without the ghost, in full -- expected [400,\"latch id 'ddf4a804b05622f86c027984' is ambiguous: it is currently armed by '<h",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(yzf-y) a bare-id clear of F is refused with the incomplete-provenance text, without the ghost, in full -- expected [400,\"latch id 'f678a9db8b00c1f52843fbc1' is ambiguous: it is currently armed by '<h",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "b39ebe75ca5d5cbfd2b0edb5138ba15716bbb24c",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T20:12:21.132Z"
+ },
+ {
+  "id": "m3134-a-genuine-latch-no-longer-evicts-a-stale-claim-so-two-registered-repositories-are-unioned",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-boot-keeps-two-registered-repositories-held-apart-when-the-ghost-claim-never-reaches-the-collision",
+  "check": "(yfz-y) Y is held alone: one entry at its own path with its own latch id only -- expected [[\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-BWoqis\"],[[\"79a881d4d5078d36349bd2ac\"]]] got [[\"<home>\\\\AppData\\\\Local\\\\T",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(yfz-y) Y is held alone: one entry at its own path with its own latch id only -- expected [[\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-qAi7t3\"],[[\"6667dcbf7eab60796cd1ee2d\"]]] got [[\"<home>\\\\AppData\\\\Local\\\\T",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(yfz-y) Y is held alone: one entry at its own path with its own latch id only -- expected [[\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-3l7Aqg\"],[[\"b036cc1179390ed2cfa9a2f2\"]]] got [[\"<home>\\\\AppData\\\\Local\\\\T",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "b39ebe75ca5d5cbfd2b0edb5138ba15716bbb24c",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T20:12:21.132Z"
+ },
+ {
+  "id": "m3135-a-claim-on-a-latch-file-by-another-repository-s-stale-arm-is-credited-as-its-owner",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-clear-of-a-missing-repository-releases-its-latch-file-although-a-token-in-it-is-uncovered-while-a-real-repository-naming-its-key-stays-held",
+  "check": "(byPath, clear) the clear answers that D was held, and D's own latch file is gone -- expected [true,false] got [true,true]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(byPath, clear) the clear answers that D was held, and D's own latch file is gone -- expected [true,false] got [true,true]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(byPath, clear) the clear answers that D was held, and D's own latch file is gone -- expected [true,false] got [true,true]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "b39ebe75ca5d5cbfd2b0edb5138ba15716bbb24c",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T20:12:21.132Z"
+ },
+ {
+  "id": "m3245-a-torn-latch-of-a-repository-mounted-again-is-deleted-after-it-is-consumed-in-place",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-boot-converges-a-torn-latch-of-a-repository-once-it-is-mounted-again-and-leaves-the-genuine-latch-of-its-plain-folder-untouched",
+  "check": "(boot 2, X mounted) X's torn file is consumed in place: the same single file, now valid and naming X -- expected [\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-GEzfNu\\\\nested\",[\"877e66ce798048cbc66069a5.json\"]] ",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(boot 2, X mounted) X's torn file is consumed in place: the same single file, now valid and naming X -- expected [\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-mYiL2k\\\\nested\",[\"62bc0f3886fce88989c737f4.json\"]] ",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(boot 2, X mounted) X's torn file is consumed in place: the same single file, now valid and naming X -- expected [\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-s8aJp9\\\\nested\",[\"09a17dc45141a92c19c10628.json\"]] ",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "b39ebe75ca5d5cbfd2b0edb5138ba15716bbb24c",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T20:12:21.132Z"
+ }
+]

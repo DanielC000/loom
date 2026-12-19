@@ -1,0 +1,40 @@
+RAM-GATE FreePhysicalMemory=6169224KB min=524288KB waited=0s at 2026-12-11T03:53:15.508Z
+judgebox run, commit a0e7f0d4e144b782723bbe1fa4c9014b8d037153 tree 1fbfa0c44ae3047c2a55844249db862e89f078a7 (card 7fe8ff98, leg mutants-fix, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/7fe8ff98/mutants-fix.json 
+MEM MemAvailable: 11113472 kB
+== control (unmutated): loom lib resume::tests::stop::a_hard_stop_during_a_graceful_one_kills_promptly  ran=1 failed=0
+== m6999 a-stop-in-the-stopping-phase-answers-without-killing  file=crates/loom-session/src/actor.rs  filter=resume::tests::stop::a_hard_stop_during_a_graceful_one_kills_promptly
+-  Phase::Stopping { ready, turn, .. } => (ready, turn),
++  Phase::Stopping { .. } => { let _ = reply.send(Ok(None)); return; }
+m6999 KILLED ran=1 failed=1
+test resume::tests::stop::a_hard_stop_during_a_graceful_one_kills_promptly ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 611 filtered out; finished in 6.18s
+thread 'resume::tests::stop::a_hard_stop_during_a_graceful_one_kills_promptly' (3117651) panicked at crates/loom/src/resume/tests/stop.rs:19:9:
+== control (unmutated): loom-session start_with during_a_start  ran=2 failed=0
+== m7000 launch-drops-the-pending-stop  file=crates/loom-session/src/registry.rs  filter=during_a_start
+-  pending_stop: Some(how), .. }) = replaced {
++  pending_stop: Some(how), .. }) = None::<Slot> {
+m7000 KILLED ran=2 failed=2
+test a_hard_stop_during_a_start_kills_the_engine_once_it_is_up ... FAILED
+test a_graceful_stop_during_a_start_reaches_the_engine_once_it_is_up ... FAILED
+test result: FAILED. 0 passed; 2 failed; 0 ignored; 0 measured; 21 filtered out; finished in 21.47s
+thread 'a_hard_stop_during_a_start_kills_the_engine_once_it_is_up' (3119095) panicked at crates/loom-session/tests/start_with.rs:668:69:
+thread 'a_graceful_stop_during_a_start_reaches_the_engine_once_it_is_up' (3119094) panicked at crates/loom-session/tests/start_with.rs:689:5:
+== control (unmutated): loom-session start_with a_hard_stop_outranks_a_graceful_one_recorded_for_the_same_start  ran=1 failed=0
+== m7001 a-later-graceful-stop-softens-a-recorded-hard-one  file=crates/loom-session/src/registry.rs  filter=a_hard_stop_outranks_a_graceful_one_recorded_for_the_same_start
+-  if *pending_stop != Some(KillMode::Hard) {
++  if true {
+m7001 KILLED ran=1 failed=1
+test a_hard_stop_outranks_a_graceful_one_recorded_for_the_same_start ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 22 filtered out; finished in 6.02s
+thread 'a_hard_stop_outranks_a_graceful_one_recorded_for_the_same_start' (3124811) panicked at crates/loom-session/tests/start_with.rs:703:90:
+== control (unmutated): loom-session start_with a_hard_stop_during_a_start_kills_the_engine_once_it_is_up  ran=1 failed=0
+== m7002 a-stop-for-a-starting-slot-is-not-recorded  file=crates/loom-session/src/registry.rs  filter=a_hard_stop_during_a_start_kills_the_engine_once_it_is_up
+-  *pending_stop = Some(how);
++  let _ = how;
+m7002 KILLED ran=1 failed=1
+test a_hard_stop_during_a_start_kills_the_engine_once_it_is_up ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 22 filtered out; finished in 10.00s
+thread 'a_hard_stop_during_a_start_kills_the_engine_once_it_is_up' (3127589) panicked at crates/loom-session/tests/start_with.rs:668:69:
+EXIT-mutants-fix=0
+EXIT=0

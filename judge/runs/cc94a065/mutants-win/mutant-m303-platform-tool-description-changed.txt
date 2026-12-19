@@ -1,0 +1,22 @@
+judge: target=unset elements=2 daemon=C:\Program Files\nodejs\node.exe <home>\.loom-worktrees\c36e8691-44d8-44ae-91ed-1bae3c632b33\rust-port\f8ebe6791977\packages\daemon\.judge-mutant-m303-platform-tool-description-changed\index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+FAIL  contract-tools-list-platform  a platform lead's loom-tasks and loom-platform tools/list are pinned in full  (7 checks, 9313ms)
+        x golden platform -- contract-tools-list-platform.platform.json
+golden 2337 lines, actual 2337 lines; first difference at line 1152
+      {
+        "name": "project_create",
+  -     "description": "Create a Loom project bound to an existing git repo. repoPath MUST exist and be a git repo...
+  +     "description": "Reads nothing. Create a Loom project bound to an existing git repo. repoPath MUST exist an...
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 7 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:15956) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] contract-tools-list-platform: kept <home>\AppData\Local\Temp\judge-failures\contract-tools-list-platform-1796876235068.log
+
+EXIT=1
