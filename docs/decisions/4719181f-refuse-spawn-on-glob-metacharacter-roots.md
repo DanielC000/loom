@@ -31,6 +31,8 @@ All four assert sites now see the unfolded value:
 - `SETTINGS_DIR_REAL_UNFOLDED` (`pty/claude-settings.ts`) in `withSettingsDirDenyForSpawn`.
 - `transcriptRootReadDenyRules` / `otherProjectTranscriptDenyRules` (`pty/claude-transcript.ts`) never folded anything, so they were already correct.
 
+Card `d3b54893`: the one remaining folded comparison, `SETTINGS_DIR_READ_DENY_RULES`'s raw-vs-realpath check that decides whether the realpath rules are emitted, now compares the UNFOLDED paths on POSIX (win32 keeps the slash-fold, `comparisonKey` case-folds on win32 only). Before, a fold-equal but different dir (`/x/we/ird` vs `/x/we\ird`) dropped the real dir's rules under the opt-out. Rule text is unchanged. Test: `settings-dir-realpath-unfolded-compare.mjs` (POSIX alias leg skips on win32).
+
 `LOOM_HOME_REAL` and `SETTINGS_DIR_REAL` remain the forward-slashed twins, byte-identical to before, for comparison and rule text only. Parity reference: the Rust port (card `86cf53d9`) checks all three realpaths unfolded. Test: `glob-metachar-root-refusal-backslash-realpath.mjs` (POSIX-only legs, run on a Linux host; the Windows merge gate skips them).
 
 ## Opt-out: `LOOM_ALLOW_UNSAFE_DENY_ROOTS=1`
