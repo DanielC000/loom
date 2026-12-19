@@ -11,6 +11,8 @@ import type { CapabilityProvisioning } from "./capabilityProvisioning";
 // Type-only — the merge-gate cadence wire contract (card 6f13746c), mirrored in the JSX-free lib module
 // that also owns this feature's state vocabulary and validation copy.
 import type { MergeGateStatus } from "./mergeGate";
+// Type-only — the clear-hold answer (card c42b98b6), owned by the JSX-free module that also owns its copy.
+import type { ClearUsageHoldAnswer } from "./usageHold";
 // The per-call MCP record's wire shape and row limit (card d4d3481e), owned by the strip's record mapper.
 import { MCP_RECORD_LIMIT, type McpCallRecordPage } from "./mcpCallRecord";
 // Card 093981dd — the loopback credential's storage + the "writes are locked" signal (JSX-free, so it
@@ -1258,7 +1260,7 @@ export const api = {
   },
   // Drop the GLOBAL usage-awareness latch so new worker_spawn is unblocked without touching any
   // session — for a transient overload with real headroom (HUMAN-only; no agent MCP surface).
-  clearUsageHold: () => post<{ cleared: boolean }>("/api/usage/clear-hold"),
+  clearUsageHold: () => post<ClearUsageHoldAnswer>("/api/usage/clear-hold"),
   pauseOrchestration: (scope?: string) =>
     post<{ ok: boolean; pausedScopes: string[] }>("/api/orchestration/pause", scope ? { scope } : {}),
   resumeOrchestration: (scope?: string) =>

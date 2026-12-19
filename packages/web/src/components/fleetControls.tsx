@@ -15,6 +15,7 @@ import { api, orchStatusQuery } from "../lib/api";
 import { plural } from "../lib/atlasHome";
 import { isBailed, isRateLimited } from "../lib/fleet";
 import { useDismissable } from "../lib/useDismissable";
+import { clearHoldOutcome, type ClearHoldOutcome } from "../lib/usageHold";
 import { color, font } from "../theme";
 
 /** Whether orchestration is paused DAEMON-WIDE — the same derivation the classic rail pill and Mission
@@ -68,7 +69,8 @@ function useUsageHold(): UsageHold {
  * Global usage-hold override: drop the awareness latch (~/.loom/tmp/claude-usage.json) so new
  * worker_spawn is unblocked WITHOUT touching any session — for a transient overload with real headroom
  * (the plan-usage gauges beside it show the real account figures). HUMAN-only; mirrors the per-session
- * "clear rate limit" but global. Shows a transient "✓ hold cleared" on success.
+ * "clear rate limit" but global. Shows a transient "✓ hold cleared" on success, or, when the answer
+ * carries `gateHeld`, that the record is cleared but the gate stays held until a restart (lib/usageHold.ts).
  *
  * Lives here rather than in Mission Control so the classic page and both Atlas mounts render ONE
  * implementation of it — the four-second confirmation window included. Failures surface through the
@@ -79,11 +81,14 @@ export function ClearUsageHoldButton({ onCleared, hold }: {
   /** Absent (Mission Control) = full weight. `unknown` demotes to a ghost button (see `useUsageHold`). */
   hold?: UsageHold;
 }) {
-  const [done, setDone] = useState(false);
+  // The confirmation window's content; null outside it. A daemon that still holds the gate after the
+  // record is cleared says so (`gateHeld`), and the window says so instead of "✓ hold cleared".
+  const [outcome, setOutcome] = useState<ClearHoldOutcome | null>(null);
+  const done = outcome !== null;
   const quiet = hold === "unknown";
   const clear = useMutation({
     mutationFn: () => api.clearUsageHold(),
-    onSuccess: () => { setDone(true); onCleared(); window.setTimeout(() => setDone(false), 4000); },
+    onSuccess: (answer) => { setOutcome(clearHoldOutcome(answer)); onCleared(); window.setTimeout(() => setOutcome(null), 4000); },
   });
   // `none` hides the button — except through the 4 s "✓ hold cleared" window, since a successful clear is
   // exactly what flips the hold to `none` and the confirmation must not vanish with it.
@@ -91,13 +96,15 @@ export function ClearUsageHoldButton({ onCleared, hold }: {
   return (
     <Button variant={quiet && !done ? "ghost" : "default"} disabled={clear.isPending} data-testid="fleet-clear-hold"
       data-hold={hold ?? "sessions"}
-      title={quiet
+      data-gate-held={outcome?.held ? "true" : undefined}
+      style={outcome?.held ? { color: color.attnFg } : undefined}
+      title={outcome?.title ?? (quiet
         ? "Could not tell whether a usage hold is armed. This still clears the GLOBAL usage hold (the worker_spawn block) if one is."
         : hold === "latch"
           ? "The GLOBAL usage hold is armed (new worker_spawn is blocked). Clear it for a transient overload"
-          : "Clear the GLOBAL usage hold (the worker_spawn block) and resume the parked sessions, for a transient overload"}
+          : "Clear the GLOBAL usage hold (the worker_spawn block) and resume the parked sessions, for a transient overload")}
       onClick={() => clear.mutate()}>
-      {done ? "✓ hold cleared" : clear.isPending ? "Clearing…" : "Clear usage hold"}
+      {outcome ? outcome.label : clear.isPending ? "Clearing…" : "Clear usage hold"}
     </Button>
   );
 }

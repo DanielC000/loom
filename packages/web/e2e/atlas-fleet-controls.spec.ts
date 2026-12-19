@@ -138,6 +138,33 @@ test.describe("Atlas fleet controls (card 7b893d54)", () => {
     }).toBe(false);
   });
 
+  // Card c42b98b6: a daemon that still holds the gate after the record is cleared answers with `gateHeld`.
+  // The TS daemon never sends it (no home pin), so the REAL POST runs and its answer is extended in
+  // flight. The plain shape is the test above; this is the other one.
+  test("clear usage hold says the gate stays held until a restart when the answer carries gateHeld", async ({ page, loomDaemon }) => {
+    const latch = latchPath(loomDaemon.loomHome);
+    mkdirSync(path.dirname(latch), { recursive: true });
+    writeFileSync(latch, JSON.stringify({ lastRateLimitAt: new Date().toISOString() }, null, 2), "utf-8");
+    await page.route((url) => url.pathname === "/api/usage/clear-hold", async (route) => {
+      const res = await route.fetch();
+      const body = (await res.json()) as Record<string, unknown>;
+      await route.fulfill({ response: res, json: { ...body, gateHeld: "home-refused", restartRequired: true } });
+    });
+    await page.goto(loomDaemon.baseURL + "/home");
+
+    const hold = page.getByTestId("atlas-fleet-controls-bar").getByTestId("fleet-clear-hold");
+    await expect(hold).toHaveText(/Clear usage hold/i);
+    await expect(hold).not.toHaveAttribute("data-gate-held");
+    await hold.click();
+
+    await expect(hold).toHaveText("✓ record cleared · held until restart");
+    await expect(hold).toHaveAttribute("data-gate-held", "true");
+    await expect(hold).toHaveAttribute("title", /until it restarts/);
+    await expect(hold).not.toHaveText(/hold cleared/i);
+    // The real clear still ran against the daemon.
+    await expect.poll(() => existsSync(latch), { timeout: 5_000 }).toBe(false);
+  });
+
   // Card 3221d0d9: with NO latch and NO parked session the button is absent altogether. The latch file is
   // removed explicitly (the daemon is shared across specs), and the bar's presence is asserted first so
   // a page that is merely still loading cannot satisfy the zero-count.
