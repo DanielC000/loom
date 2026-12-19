@@ -3,6 +3,7 @@ import path from "node:path";
 import { lineTimestamp, type TranscriptTurn, type TranscriptParseOpts } from "./adapter.js";
 import { claudeUserSettingsDir } from "./claude-config.js";
 import { claudeAbsoluteRules, assertGlobSafeRoot } from "./permission-rules.js";
+import { canonicalizeExistingPath, comparisonKey } from "../projects/repos.js";
 
 /**
  * @decision 2b099e48 — this file OWNS every `~/.claude/projects/...` literal path and Claude Code
@@ -60,11 +61,45 @@ export const TRANSCRIPT_ROOT_READ_DENY_RULE = "Read(~/.claude/projects/**)";
 export function transcriptRootReadDenyRules(): string[] {
   const rules = [TRANSCRIPT_ROOT_READ_DENY_RULE];
   if (process.env.CLAUDE_CONFIG_DIR) {
-    // @decision 4719181f — only when CLAUDE_CONFIG_DIR is set does a host path enter these rules.
-    assertGlobSafeRoot("CLAUDE_CONFIG_DIR", [process.env.CLAUDE_CONFIG_DIR, claudeProjectsRoot()]);
-    rules.push(...claudeAbsoluteRules("Read", claudeProjectsRoot(), "/**"));
+    rules.push(...rulesOverBases(relocatedRootBases(), "/**"));
   }
   return rules;
+}
+
+/**
+ * The base paths the relocated transcript root's `Read()` rules are built over: the RAW root, plus each
+ * DISTINCT realpath (compared UNFOLDED via `comparisonKey`), so a junction/symlink/8.3 alias of the configured
+ * dir or of its `projects` child is denied too, even when `projects` does not exist yet.
+ * Glob-safety is asserted on the raw root AND the UNFOLDED realpath, never the forward-slashed twin.
+ *
+ * @decision a92a0913 — realpath rule added beside the raw one (never instead of it). A trailing-dot alias
+ * cannot be realpath'd (ENOENT, falls back to the raw spelling) and stays a stated residual. Only called
+ * when CLAUDE_CONFIG_DIR is set.
+ *
+ * @decision 4719181f — assert on the UNFOLDED realpath.
+ */
+function relocatedRootBases(): string[] {
+  const root = claudeProjectsRoot();
+  // Two realpaths: the `projects` dir itself (a link planted AT `projects`), and the deepest existing
+  // ancestor — the config dir — joined with "projects" (realpath has no partial resolution, so a link at
+  // the config dir whose `projects` child does not exist yet would otherwise get raw-only rules for life).
+  const realProjects = canonicalizeExistingPath(root);
+  const realViaConfigDir = path.join(canonicalizeExistingPath(claudeUserSettingsDir()), "projects");
+  assertGlobSafeRoot("CLAUDE_CONFIG_DIR", [process.env.CLAUDE_CONFIG_DIR, root, realProjects, realViaConfigDir]);
+  const seen = new Set([comparisonKey(path.resolve(root))]);
+  const bases = [root];
+  for (const real of [realProjects, realViaConfigDir]) {
+    const key = comparisonKey(real);
+    if (seen.has(key)) continue;
+    seen.add(key);
+    bases.push(real.replace(/\\/g, "/"));
+  }
+  return bases;
+}
+
+/** `Read()` rules for every base from {@link relocatedRootBases} with `suffix`, de-duplicated. */
+function rulesOverBases(bases: readonly string[], suffix: string): string[] {
+  return [...new Set(bases.flatMap((b) => claudeAbsoluteRules("Read", b, suffix)))];
 }
 
 /**
@@ -82,11 +117,10 @@ export function otherProjectTranscriptDenyRules(otherProjectId: string, otherPro
     `Read(~/.claude/projects/${encodeProjectDir(otherProjectRepoPath)}/**)`,
   ];
   if (process.env.CLAUDE_CONFIG_DIR) {
-    const root = claudeProjectsRoot();
-    assertGlobSafeRoot("CLAUDE_CONFIG_DIR", [process.env.CLAUDE_CONFIG_DIR, root]);
+    const bases = relocatedRootBases();
     rules.push(
-      ...claudeAbsoluteRules("Read", root, `/*-${otherProjectId}-*/**`),
-      ...claudeAbsoluteRules("Read", root, `/${encodeProjectDir(otherProjectRepoPath)}/**`),
+      ...rulesOverBases(bases, `/*-${otherProjectId}-*/**`),
+      ...rulesOverBases(bases, `/${encodeProjectDir(otherProjectRepoPath)}/**`),
     );
   }
   return rules;

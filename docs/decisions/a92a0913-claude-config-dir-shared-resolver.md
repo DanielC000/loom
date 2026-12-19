@@ -85,6 +85,38 @@ shapes applies, since the two consumers' fallback shapes genuinely differ.
   session whose PROJECT `sessionEnv` overrides that var for its own spawn — it doesn't (see the
   "Correction" paragraph above); that gap is card `fbb6e8ec`'s to close, not this one's.
 
+- Do not drop the realpath rule `relocatedRootRules` (`pty/claude-transcript.ts`) emits beside the raw one,
+  and do not assert glob safety on its forward-slashed twin — assert on the UNFOLDED realpath (see `4719181f`).
+
+## Realpath rule for an aliased `CLAUDE_CONFIG_DIR` (card c8681b1f)
+
+The transcript deny rules used to splice only the RAW spelling of the relocated root. `relocatedRootRules`
+now also emits the rules for `canonicalizeExistingPath(<projects root>)` when it differs from the raw root
+(compared unfolded via `comparisonKey`), so a junction/symlink/8.3 alias of `CLAUDE_CONFIG_DIR` OR of its
+`projects` child is denied by its real path too (same shape as `f2bb9dbe`/`loom-home-deny.ts`). The glob-root
+check runs on the raw value and the unfolded realpath. Un-aliased and unset cases are byte-identical.
+
+Two realpaths feed it: the `projects` dir itself (a link planted AT `projects`), and the deepest existing
+ancestor — `canonicalizeExistingPath(claudeUserSettingsDir())` joined with `"projects"`. The second closes the
+missing-`projects` window: `realpathSync` has no partial resolution, so a linked config dir whose `projects`
+child does not exist yet (before the engine first creates it) would otherwise get raw-only rules for the life
+of every session spawned in that window. Each distinct realpath rule is emitted once and asserted through the
+glob check.
+
+Measured on Windows 11 (`fs.realpathSync.native`): a junction and an 8.3 short name resolve to the long real
+path (covered). **Named residual (case):** a case-variant spelling gets NO separate rule — `comparisonKey`
+case-folds on win32, so the raw-case rule wins and no real-case rule is emitted. That is NOT the `f2bb9dbe`
+shape (`loom-home-deny.ts` emits only the real case). Whether the CLI canonicalises, or matches case-sensitively,
+is unmeasured; behaviour deliberately unchanged here and pinned by the test. **Named residual: a trailing-dot spelling (`...\dir.`) throws ENOENT
+in Node, so `canonicalizeExistingPath` falls back to the raw spelling and no realpath rule exists for it; it is
+not stripped, and whether the claude CLI canonicalises a path before matching `permissions.deny` is
+unmeasured.**
+
+`claudeConfigDirUnsafeDenyRootBootLine` (`loom-home-deny.ts`) still checks only the raw value. That is now a
+boot-warning gap only, not an enforcement one: a clean alias of a bracketed real dir passes the boot line but
+the spawn refuses it (the realpath is asserted per spawn), so the human learns at the first refused spawn
+instead of at boot.
+
 ## Named residual — empty vs. relative `CLAUDE_CONFIG_DIR`
 
 The installed CLI treats an EMPTY *or RELATIVE* `CLAUDE_CONFIG_DIR` specially: rather than a plain
